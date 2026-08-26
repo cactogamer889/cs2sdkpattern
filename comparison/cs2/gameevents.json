@@ -1,0 +1,2732 @@
+[
+  {
+    "name": "achievement_earned",
+    "normalized": "achievement earned",
+    "value": "68",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "achievement_earned_local",
+    "normalized": "achievement earned local",
+    "value": "222",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "achievement_event",
+    "normalized": "achievement event",
+    "value": "67",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "achievement_info_loaded",
+    "normalized": "achievement info loaded",
+    "value": "210",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "achievement_write_failed",
+    "normalized": "achievement write failed",
+    "value": "69",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "add_bullet_hit_marker",
+    "normalized": "add bullet hit marker",
+    "value": "132",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "add_player_sonar_icon",
+    "normalized": "add player sonar icon",
+    "value": "128",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ammo_pickup",
+    "normalized": "ammo pickup",
+    "value": "173",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ammo_refill",
+    "normalized": "ammo refill",
+    "value": "246",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "announce_phase_end",
+    "normalized": "announce phase end",
+    "value": "145",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "begin_new_match",
+    "normalized": "begin new match",
+    "value": "114",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bomb_abortdefuse",
+    "normalized": "bomb abortdefuse",
+    "value": "148",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bomb_abortplant",
+    "normalized": "bomb abortplant",
+    "value": "137",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bomb_beep",
+    "normalized": "bomb beep",
+    "value": "159",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bomb_begindefuse",
+    "normalized": "bomb begindefuse",
+    "value": "147",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bomb_beginplant",
+    "normalized": "bomb beginplant",
+    "value": "136",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bomb_defused",
+    "normalized": "bomb defused",
+    "value": "139",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bomb_dropped",
+    "normalized": "bomb dropped",
+    "value": "141",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bomb_exploded",
+    "normalized": "bomb exploded",
+    "value": "140",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bomb_pickup",
+    "normalized": "bomb pickup",
+    "value": "142",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bomb_planted",
+    "normalized": "bomb planted",
+    "value": "138",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bonus_updated",
+    "normalized": "bonus updated",
+    "value": "70",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bot_takeover",
+    "normalized": "bot takeover",
+    "value": "93",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "break_breakable",
+    "normalized": "break breakable",
+    "value": "56",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "break_prop",
+    "normalized": "break prop",
+    "value": "58",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "broken_breakable",
+    "normalized": "broken breakable",
+    "value": "57",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bullet_damage",
+    "normalized": "bullet damage",
+    "value": "134",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "bullet_impact",
+    "normalized": "bullet impact",
+    "value": "201",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "buymenu_close",
+    "normalized": "buymenu close",
+    "value": "185",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "buymenu_open",
+    "normalized": "buymenu open",
+    "value": "184",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "buytime_ended",
+    "normalized": "buytime ended",
+    "value": "177",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cart_updated",
+    "normalized": "cart updated",
+    "value": "80",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "choppers_incoming_warning",
+    "normalized": "choppers incoming warning",
+    "value": "259",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "client_disconnect",
+    "normalized": "client disconnect",
+    "value": "227",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "client_loadout_changed",
+    "normalized": "client loadout changed",
+    "value": "127",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "clientside_lesson_closed",
+    "normalized": "clientside lesson closed",
+    "value": "91",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "clientside_reload_custom_econ",
+    "normalized": "clientside reload custom econ",
+    "value": "272",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cs_game_disconnected",
+    "normalized": "cs game disconnected",
+    "value": "212",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cs_intermission",
+    "normalized": "cs intermission",
+    "value": "146",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cs_match_end_restart",
+    "normalized": "cs match end restart",
+    "value": "217",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cs_pre_restart",
+    "normalized": "cs pre restart",
+    "value": "218",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cs_prev_next_spectator",
+    "normalized": "cs prev next spectator",
+    "value": "241",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cs_round_final_beep",
+    "normalized": "cs round final beep",
+    "value": "213",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cs_round_start_beep",
+    "normalized": "cs round start beep",
+    "value": "214",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cs_win_panel_match",
+    "normalized": "cs win panel match",
+    "value": "216",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cs_win_panel_round",
+    "normalized": "cs win panel round",
+    "value": "215",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "decoy_detonate",
+    "normalized": "decoy detonate",
+    "value": "194",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "decoy_firing",
+    "normalized": "decoy firing",
+    "value": "200",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "decoy_started",
+    "normalized": "decoy started",
+    "value": "195",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "defuser_dropped",
+    "normalized": "defuser dropped",
+    "value": "143",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "defuser_pickup",
+    "normalized": "defuser pickup",
+    "value": "144",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "demo_skip",
+    "normalized": "demo skip",
+    "value": "4294967295",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "demo_start",
+    "normalized": "demo start",
+    "value": "4294967295",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "demo_stop",
+    "normalized": "demo stop",
+    "value": "39",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "difficulty_changed",
+    "normalized": "difficulty changed",
+    "value": "44",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dm_bonus_weapon_start",
+    "normalized": "dm bonus weapon start",
+    "value": "115",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "door_break",
+    "normalized": "door break",
+    "value": "131",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "door_close",
+    "normalized": "door close",
+    "value": "60",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "door_closed",
+    "normalized": "door closed",
+    "value": "130",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "door_moving",
+    "normalized": "door moving",
+    "value": "205",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "door_open",
+    "normalized": "door open",
+    "value": "129",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "drone_above_roof",
+    "normalized": "drone above roof",
+    "value": "258",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "drone_cargo_detached",
+    "normalized": "drone cargo detached",
+    "value": "257",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "drone_dispatched",
+    "normalized": "drone dispatched",
+    "value": "250",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dronegun_attack",
+    "normalized": "dronegun attack",
+    "value": "249",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "drop_rate_modified",
+    "normalized": "drop rate modified",
+    "value": "83",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dynamic_shadow_light_changed",
+    "normalized": "dynamic shadow light changed",
+    "value": "92",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dz_item_interaction",
+    "normalized": "dz item interaction",
+    "value": "261",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "enable_restart_voting",
+    "normalized": "enable restart voting",
+    "value": "234",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "endmatch_cmm_start_reveal_items",
+    "normalized": "endmatch cmm start reveal items",
+    "value": "126",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "endmatch_mapvote_selecting_map",
+    "normalized": "endmatch mapvote selecting map",
+    "value": "125",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "enter_bombzone",
+    "normalized": "enter bombzone",
+    "value": "178",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "enter_buyzone",
+    "normalized": "enter buyzone",
+    "value": "175",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "enter_rescue_zone",
+    "normalized": "enter rescue zone",
+    "value": "180",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "entity_killed",
+    "normalized": "entity killed",
+    "value": "59",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "entity_visible",
+    "normalized": "entity visible",
+    "value": "73",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "event_ticket_modified",
+    "normalized": "event ticket modified",
+    "value": "84",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "exit_bombzone",
+    "normalized": "exit bombzone",
+    "value": "179",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "exit_buyzone",
+    "normalized": "exit buyzone",
+    "value": "176",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "exit_rescue_zone",
+    "normalized": "exit rescue zone",
+    "value": "181",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "finale_start",
+    "normalized": "finale start",
+    "value": "20",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "firstbombs_incoming_warning",
+    "normalized": "firstbombs incoming warning",
+    "value": "260",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "flare_ignite_npc",
+    "normalized": "flare ignite npc",
+    "value": "76",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "flashbang_detonate",
+    "normalized": "flashbang detonate",
+    "value": "190",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "game_end",
+    "normalized": "game end",
+    "value": "99",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "game_init",
+    "normalized": "game init",
+    "value": "97",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "game_message",
+    "normalized": "game message",
+    "value": "45",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "game_newmap",
+    "normalized": "game newmap",
+    "value": "46",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "game_phase_changed",
+    "normalized": "game phase changed",
+    "value": "271",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "game_start",
+    "normalized": "game start",
+    "value": "98",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "gameinstructor_draw",
+    "normalized": "gameinstructor draw",
+    "value": "74",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "gameinstructor_nodraw",
+    "normalized": "gameinstructor nodraw",
+    "value": "75",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "gameui_hidden",
+    "normalized": "gameui hidden",
+    "value": "94",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "gc_connected",
+    "normalized": "gc connected",
+    "value": "85",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "gg_killed_enemy",
+    "normalized": "gg killed enemy",
+    "value": "228",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "grenade_bounce",
+    "normalized": "grenade bounce",
+    "value": "188",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "grenade_thrown",
+    "normalized": "grenade thrown",
+    "value": "162",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "guardian_wave_restart",
+    "normalized": "guardian wave restart",
+    "value": "268",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hegrenade_detonate",
+    "normalized": "hegrenade detonate",
+    "value": "189",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "helicopter_grenade_punt_miss",
+    "normalized": "helicopter grenade punt miss",
+    "value": "77",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hide_deathpanel",
+    "normalized": "hide deathpanel",
+    "value": "220",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_cameraman",
+    "normalized": "hltv cameraman",
+    "value": "26",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_changed_mode",
+    "normalized": "hltv changed mode",
+    "value": "211",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_chase",
+    "normalized": "hltv chase",
+    "value": "27",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_chat",
+    "normalized": "hltv chat",
+    "value": "34",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_fixed",
+    "normalized": "hltv fixed",
+    "value": "30",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_message",
+    "normalized": "hltv message",
+    "value": "31",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_rank_camera",
+    "normalized": "hltv rank camera",
+    "value": "28",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_rank_entity",
+    "normalized": "hltv rank entity",
+    "value": "29",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_replay",
+    "normalized": "hltv replay",
+    "value": "36",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_replay_status",
+    "normalized": "hltv replay status",
+    "value": "37",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_status",
+    "normalized": "hltv status",
+    "value": "32",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_title",
+    "normalized": "hltv title",
+    "value": "33",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hltv_versioninfo",
+    "normalized": "hltv versioninfo",
+    "value": "35",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hostage_call_for_help",
+    "normalized": "hostage call for help",
+    "value": "155",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hostage_follows",
+    "normalized": "hostage follows",
+    "value": "149",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hostage_hurt",
+    "normalized": "hostage hurt",
+    "value": "150",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hostage_killed",
+    "normalized": "hostage killed",
+    "value": "151",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hostage_rescued",
+    "normalized": "hostage rescued",
+    "value": "152",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hostage_rescued_all",
+    "normalized": "hostage rescued all",
+    "value": "154",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hostage_stops_following",
+    "normalized": "hostage stops following",
+    "value": "153",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "hostname_changed",
+    "normalized": "hostname changed",
+    "value": "43",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "inferno_expire",
+    "normalized": "inferno expire",
+    "value": "198",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "inferno_extinguish",
+    "normalized": "inferno extinguish",
+    "value": "199",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "inferno_startburn",
+    "normalized": "inferno startburn",
+    "value": "197",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "inspect_weapon",
+    "normalized": "inspect weapon",
+    "value": "166",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "instructor_close_lesson",
+    "normalized": "instructor close lesson",
+    "value": "87",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "instructor_server_hint_create",
+    "normalized": "instructor server hint create",
+    "value": "88",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "instructor_server_hint_stop",
+    "normalized": "instructor server hint stop",
+    "value": "89",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "instructor_start_lesson",
+    "normalized": "instructor start lesson",
+    "value": "86",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "inventory_updated",
+    "normalized": "inventory updated",
+    "value": "79",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "item_equip",
+    "normalized": "item equip",
+    "value": "174",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "item_pickup",
+    "normalized": "item pickup",
+    "value": "169",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "item_pickup_failed",
+    "normalized": "item pickup failed",
+    "value": "171",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "item_pickup_slerp",
+    "normalized": "item pickup slerp",
+    "value": "170",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "item_purchase",
+    "normalized": "item purchase",
+    "value": "135",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "item_remove",
+    "normalized": "item remove",
+    "value": "172",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "item_schema_initialized",
+    "normalized": "item schema initialized",
+    "value": "82",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "jointeam_failed",
+    "normalized": "jointeam failed",
+    "value": "238",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "local_player_controller_team",
+    "normalized": "local player controller team",
+    "value": "14",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "local_player_pawn_changed",
+    "normalized": "local player pawn changed",
+    "value": "18",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "local_player_team",
+    "normalized": "local player team",
+    "value": "13",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "loot_crate_opened",
+    "normalized": "loot crate opened",
+    "value": "252",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "loot_crate_visible",
+    "normalized": "loot crate visible",
+    "value": "251",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "map_shutdown",
+    "normalized": "map shutdown",
+    "value": "41",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "map_transition",
+    "normalized": "map transition",
+    "value": "42",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "match_end_conditions",
+    "normalized": "match end conditions",
+    "value": "224",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "material_default_complete",
+    "normalized": "material default complete",
+    "value": "240",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "mb_input_lock_cancel",
+    "normalized": "mb input lock cancel",
+    "value": "207",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "mb_input_lock_success",
+    "normalized": "mb input lock success",
+    "value": "206",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "molotov_detonate",
+    "normalized": "molotov detonate",
+    "value": "193",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "nav_blocked",
+    "normalized": "nav blocked",
+    "value": "208",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "nav_generate",
+    "normalized": "nav generate",
+    "value": "209",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "nextlevel_changed",
+    "normalized": "nextlevel changed",
+    "value": "242",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "open_crate_instr",
+    "normalized": "open crate instr",
+    "value": "253",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "other_death",
+    "normalized": "other death",
+    "value": "133",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "parachute_deploy",
+    "normalized": "parachute deploy",
+    "value": "248",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "parachute_pickup",
+    "normalized": "parachute pickup",
+    "value": "247",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "physgun_pickup",
+    "normalized": "physgun pickup",
+    "value": "78",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_activate",
+    "normalized": "player activate",
+    "value": "5",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_avenged_teammate",
+    "normalized": "player avenged teammate",
+    "value": "221",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_blind",
+    "normalized": "player blind",
+    "value": "203",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_changename",
+    "normalized": "player changename",
+    "value": "15",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_chat",
+    "normalized": "player chat",
+    "value": "17",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_connect",
+    "normalized": "player connect",
+    "value": "8",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_connect_full",
+    "normalized": "player connect full",
+    "value": "6",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_death",
+    "normalized": "player death",
+    "value": "53",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_decal",
+    "normalized": "player decal",
+    "value": "117",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_disconnect",
+    "normalized": "player disconnect",
+    "value": "9",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_falldamage",
+    "normalized": "player falldamage",
+    "value": "204",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_footstep",
+    "normalized": "player footstep",
+    "value": "54",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_full_update",
+    "normalized": "player full update",
+    "value": "7",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_given_c4",
+    "normalized": "player given c4",
+    "value": "237",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_hintmessage",
+    "normalized": "player hintmessage",
+    "value": "55",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_hurt",
+    "normalized": "player hurt",
+    "value": "16",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_info",
+    "normalized": "player info",
+    "value": "10",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_jump",
+    "normalized": "player jump",
+    "value": "202",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_ping",
+    "normalized": "player ping",
+    "value": "265",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_ping_stop",
+    "normalized": "player ping stop",
+    "value": "266",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_radio",
+    "normalized": "player radio",
+    "value": "158",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_reset_vote",
+    "normalized": "player reset vote",
+    "value": "233",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_score",
+    "normalized": "player score",
+    "value": "95",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_shoot",
+    "normalized": "player shoot",
+    "value": "96",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_sound",
+    "normalized": "player sound",
+    "value": "267",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_spawn",
+    "normalized": "player spawn",
+    "value": "11",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_spawned",
+    "normalized": "player spawned",
+    "value": "168",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_stats_updated",
+    "normalized": "player stats updated",
+    "value": "21",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_team",
+    "normalized": "player team",
+    "value": "12",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ragdoll_dissolved",
+    "normalized": "ragdoll dissolved",
+    "value": "23",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "read_game_titledata",
+    "normalized": "read game titledata",
+    "value": "118",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "repost_xbox_achievements",
+    "normalized": "repost xbox achievements",
+    "value": "223",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "reset_game_titledata",
+    "normalized": "reset game titledata",
+    "value": "120",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_announce_final",
+    "normalized": "round announce final",
+    "value": "101",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_announce_last_round_half",
+    "normalized": "round announce last round half",
+    "value": "102",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_announce_match_point",
+    "normalized": "round announce match point",
+    "value": "100",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_announce_match_start",
+    "normalized": "round announce match start",
+    "value": "103",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_announce_warmup",
+    "normalized": "round announce warmup",
+    "value": "104",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_end",
+    "normalized": "round end",
+    "value": "48",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_end_upload_stats",
+    "normalized": "round end upload stats",
+    "value": "106",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_freeze_end",
+    "normalized": "round freeze end",
+    "value": "51",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_mvp",
+    "normalized": "round mvp",
+    "value": "225",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_officially_ended",
+    "normalized": "round officially ended",
+    "value": "107",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_poststart",
+    "normalized": "round poststart",
+    "value": "187",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_prestart",
+    "normalized": "round prestart",
+    "value": "186",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_start",
+    "normalized": "round start",
+    "value": "47",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_start_post_nav",
+    "normalized": "round start post nav",
+    "value": "50",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_start_pre_entity",
+    "normalized": "round start pre entity",
+    "value": "49",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "round_time_warning",
+    "normalized": "round time warning",
+    "value": "108",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "seasoncoin_levelup",
+    "normalized": "seasoncoin levelup",
+    "value": "243",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "server_cvar",
+    "normalized": "server cvar",
+    "value": "4",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "server_message",
+    "normalized": "server message",
+    "value": "3",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "server_pre_shutdown",
+    "normalized": "server pre shutdown",
+    "value": "1",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "server_shutdown",
+    "normalized": "server shutdown",
+    "value": "2",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "server_spawn",
+    "normalized": "server spawn",
+    "value": "0",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "set_instructor_group_enabled",
+    "normalized": "set instructor group enabled",
+    "value": "90",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sfuievent",
+    "normalized": "sfuievent",
+    "value": "235",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "show_deathpanel",
+    "normalized": "show deathpanel",
+    "value": "219",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "show_survival_respawn_status",
+    "normalized": "show survival respawn status",
+    "value": "226",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "silencer_detach",
+    "normalized": "silencer detach",
+    "value": "165",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "silencer_off",
+    "normalized": "silencer off",
+    "value": "182",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "silencer_on",
+    "normalized": "silencer on",
+    "value": "183",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "smoke_beacon_paradrop",
+    "normalized": "smoke beacon paradrop",
+    "value": "254",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "smokegrenade_detonate",
+    "normalized": "smokegrenade detonate",
+    "value": "191",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "smokegrenade_expired",
+    "normalized": "smokegrenade expired",
+    "value": "192",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "spec_mode_updated",
+    "normalized": "spec mode updated",
+    "value": "72",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "spec_target_updated",
+    "normalized": "spec target updated",
+    "value": "71",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "start_halftime",
+    "normalized": "start halftime",
+    "value": "245",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "start_vote",
+    "normalized": "start vote",
+    "value": "236",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "store_pricesheet_updated",
+    "normalized": "store pricesheet updated",
+    "value": "81",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "survival_announce_phase",
+    "normalized": "survival announce phase",
+    "value": "116",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "survival_no_respawns_final",
+    "normalized": "survival no respawns final",
+    "value": "264",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "survival_no_respawns_warning",
+    "normalized": "survival no respawns warning",
+    "value": "263",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "survival_paradrop_break",
+    "normalized": "survival paradrop break",
+    "value": "256",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "survival_paradrop_spawn",
+    "normalized": "survival paradrop spawn",
+    "value": "255",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "survival_teammate_respawn",
+    "normalized": "survival teammate respawn",
+    "value": "262",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "switch_team",
+    "normalized": "switch team",
+    "value": "229",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "tagrenade_detonate",
+    "normalized": "tagrenade detonate",
+    "value": "196",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "team_info",
+    "normalized": "team info",
+    "value": "24",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "team_intro_end",
+    "normalized": "team intro end",
+    "value": "270",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "team_intro_start",
+    "normalized": "team intro start",
+    "value": "269",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "team_score",
+    "normalized": "team score",
+    "value": "25",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "teamchange_pending",
+    "normalized": "teamchange pending",
+    "value": "239",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "teamplay_broadcast_audio",
+    "normalized": "teamplay broadcast audio",
+    "value": "19",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "teamplay_round_start",
+    "normalized": "teamplay round start",
+    "value": "52",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "tournament_reward",
+    "normalized": "tournament reward",
+    "value": "244",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "trial_time_expired",
+    "normalized": "trial time expired",
+    "value": "231",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ugc_file_download_finished",
+    "normalized": "ugc file download finished",
+    "value": "112",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ugc_file_download_start",
+    "normalized": "ugc file download start",
+    "value": "113",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ugc_map_download_error",
+    "normalized": "ugc map download error",
+    "value": "111",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ugc_map_info_received",
+    "normalized": "ugc map info received",
+    "value": "109",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ugc_map_unsubscribed",
+    "normalized": "ugc map unsubscribed",
+    "value": "110",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "update_matchmaking_stats",
+    "normalized": "update matchmaking stats",
+    "value": "232",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "user_data_downloaded",
+    "normalized": "user data downloaded",
+    "value": "22",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "vip_escaped",
+    "normalized": "vip escaped",
+    "value": "156",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "vip_killed",
+    "normalized": "vip killed",
+    "value": "157",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "vote_cast",
+    "normalized": "vote cast",
+    "value": "123",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "vote_cast_no",
+    "normalized": "vote cast no",
+    "value": "66",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "vote_cast_yes",
+    "normalized": "vote cast yes",
+    "value": "65",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "vote_changed",
+    "normalized": "vote changed",
+    "value": "64",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "vote_ended",
+    "normalized": "vote ended",
+    "value": "122",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "vote_failed",
+    "normalized": "vote failed",
+    "value": "62",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "vote_options",
+    "normalized": "vote options",
+    "value": "124",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "vote_passed",
+    "normalized": "vote passed",
+    "value": "63",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "vote_started",
+    "normalized": "vote started",
+    "value": "61",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "warmup_end",
+    "normalized": "warmup end",
+    "value": "105",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_fire",
+    "normalized": "weapon fire",
+    "value": "160",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_fire_on_empty",
+    "normalized": "weapon fire on empty",
+    "value": "161",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_reload",
+    "normalized": "weapon reload",
+    "value": "163",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_zoom",
+    "normalized": "weapon zoom",
+    "value": "164",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_zoom_rifle",
+    "normalized": "weapon zoom rifle",
+    "value": "167",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weaponhud_selection",
+    "normalized": "weaponhud selection",
+    "value": "121",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "write_game_titledata",
+    "normalized": "write game titledata",
+    "value": "119",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "write_profile_data",
+    "normalized": "write profile data",
+    "value": "230",
+    "module": "",
+    "context": "",
+    "source": "gameevents/gameevents.json",
+    "line": 0,
+    "raw": ""
+  }
+]

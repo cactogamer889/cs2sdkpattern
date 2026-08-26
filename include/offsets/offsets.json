@@ -1,0 +1,44 @@
+{
+  "client.dll": {
+    "dwCSGOInput": "0x23DCC80",
+    "dwEntityList": "0x2572230",
+    "dwGameEntitySystem": "0x2572230",
+    "dwGameEntitySystem_highestEntityIndex": "0x2090",
+    "dwGameRules": "0x1A72FA0",
+    "dwGlobalVars": "0x20B05F0",
+    "dwGlowManager": "0x23C3A58",
+    "dwLocalPlayerController": "0x23A1F30",
+    "dwLocalPlayerPawn": "0x23C7268",
+    "dwPlantedC4": "0x2391A18",
+    "dwPrediction": "0x23C7170",
+    "dwSensitivity": "0x23C4578",
+    "dwSensitivity_sensitivity": "0x58",
+    "dwViewAngles": "0x23DD308",
+    "dwViewMatrix": "0x23CC830",
+    "dwViewRender": "0x23CC898",
+    "dwWeaponC4": "0x233FF10"
+  },
+  "engine2.dll": {
+    "dwBuildNumber": "0x60F594",
+    "dwNetworkGameClient": "0x90D4B0",
+    "dwNetworkGameClient_clientTickCount": "0x378",
+    "dwNetworkGameClient_deltaTick": "0x24C",
+    "dwNetworkGameClient_isBackgroundMap": "0x171",
+    "dwNetworkGameClient_localPlayer": "0xF8",
+    "dwNetworkGameClient_maxClients": "0x240",
+    "dwNetworkGameClient_serverTickCount": "0x24C",
+    "dwNetworkGameClient_signOnState": "0x230",
+    "dwWindowHeight": "0x9118DC",
+    "dwWindowWidth": "0x9118D8"
+  },
+  "inputsystem.dll": {
+    "dwInputSystem": "0x45BA0"
+  },
+  "matchmaking.dll": {
+    "dwGameTypes": "0x1ADF80"
+  },
+  "soundsystem.dll": {
+    "dwSoundSystem": "0x54B5D0",
+    "dwSoundSystem_engineViewData": "0x7C"
+  }
+}

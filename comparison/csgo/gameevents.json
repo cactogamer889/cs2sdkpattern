@@ -1,0 +1,142 @@
+[
+  {
+    "name": "bullet_impact",
+    "normalized": "bullet impact",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\listeners.cpp",
+    "line": 13,
+    "raw": "else if ( event_name == FNV1A( \"bullet_impact\" ) )"
+  },
+  {
+    "name": "dmg_health",
+    "normalized": "dmg health",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\resolver.cpp",
+    "line": 498,
+    "raw": "const auto damage = game_event->GetInt( \"dmg_health\" );"
+  },
+  {
+    "name": "game_newmap",
+    "normalized": "game newmap",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\listeners.cpp",
+    "line": 22,
+    "raw": "else if ( event_name == FNV1A( \"game_newmap\" ) )"
+  },
+  {
+    "name": "grenade_thrown",
+    "normalized": "grenade thrown",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\listeners.cpp",
+    "line": 26,
+    "raw": "else if ( event_name == FNV1A( \"grenade_thrown\" ) )"
+  },
+  {
+    "name": "__index",
+    "normalized": "index",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "lua_new\\lua\\script.cpp",
+    "line": 630,
+    "raw": "{ XOR_STR( \"__index\" ), api_def::event::index },"
+  },
+  {
+    "name": "item_equip",
+    "normalized": "item equip",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\listeners.cpp",
+    "line": 30,
+    "raw": "else if ( event_name == FNV1A( \"item_equip\" ) )"
+  },
+  {
+    "name": "item_purchase",
+    "normalized": "item purchase",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\console_log.cpp",
+    "line": 159,
+    "raw": "else if ( vars::misc.buylog->get<bool>() && event_name == FNV1A( \"item_purchase\" ) )"
+  },
+  {
+    "name": "on_",
+    "normalized": "on",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\listeners.cpp",
+    "line": 37,
+    "raw": "const std::string name = XOR_STR( \"on_\" ) + std::string( game_event->GetName() );"
+  },
+  {
+    "name": "on_do_post_screen_space_events",
+    "normalized": "on do post screen space events",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "lua_new\\lua\\script.cpp",
+    "line": 126,
+    "raw": "XOR_STR( \"on_do_post_screen_space_events\" ),"
+  },
+  {
+    "name": "on_game_event",
+    "normalized": "on game event",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "lua_new\\lua\\script.cpp",
+    "line": 128,
+    "raw": "XOR_STR( \"on_game_event\" ),"
+  },
+  {
+    "name": "player_hurt",
+    "normalized": "player hurt",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\console_log.cpp",
+    "line": 157,
+    "raw": "if ( vars::misc.hurtlog->get<bool>() && event_name == FNV1A( \"player_hurt\" ) )"
+  },
+  {
+    "name": "usage: event.get_...",
+    "normalized": "usage event get",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "lua_new\\lua\\api\\event.cpp",
+    "line": 10,
+    "raw": "s.error( XOR_STR( \"usage: event.get_...\" ) );"
+  },
+  {
+    "name": "_VMEVENTS",
+    "normalized": "vmevents",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "lua_new\\compile\\src\\lj_vmevent.h",
+    "line": 12,
+    "raw": "#define LJ_VMEVENTS_REGKEY\t\"_VMEVENTS\""
+  },
+  {
+    "name": "weapon_fire",
+    "normalized": "weapon fire",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\resolver.cpp",
+    "line": 562,
+    "raw": "if ( !strcmp( game_event->GetName(), \"weapon_fire\" ) )"
+  }
+]

@@ -1,0 +1,10 @@
+target/
+.git/
+comparison/csgo/
+comparison/cs2/
+docs/
+*.md
+*.log
+.claude*
+.opencode*
+.github/

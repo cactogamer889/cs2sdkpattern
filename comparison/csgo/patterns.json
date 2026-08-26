@@ -1,0 +1,2612 @@
+[
+  {
+    "name": "sig_accumulate_interleaved_dispatch_layers",
+    "normalized": "accumulate interleaved dispatch layers",
+    "value": "0x9e0ab026c9d786a7",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 158,
+    "raw": "constexpr uint64_t sig_accumulate_interleaved_dispatch_layers = 0x9e0ab026c9d786a7; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_accumulate_interleaved_dispatch_layers",
+    "normalized": "accumulate interleaved dispatch layers",
+    "value": "accumulate_interleaved_dispatch_layers",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 510,
+    "raw": "MFUNC( accumulate_interleaved_dispatch_layers( C_BaseEntity* world_model, void** setup, Vector* pos, Quaternion* q, float time, bool is_local ), void( __thiscall* )( void*, C_BaseEntity*, void**, Vector*, Quaternion*, float, bool ), make_offset( \"client.dll\", sig_accumulate_interleaved_dispatch_layers ) )( world_model, setup, pos, q, time, is_local )"
+  },
+  {
+    "name": "sig_accumulated_bone_mask",
+    "normalized": "accumulated bone mask",
+    "value": "0x7a06f807dd237ebc",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 204,
+    "raw": "constexpr uint64_t sig_accumulated_bone_mask = 0x7a06f807dd237ebc; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_activity_mapping",
+    "normalized": "activity mapping",
+    "value": "0x7fb7c0f4aa8e9e42",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 138,
+    "raw": "constexpr uint64_t sig_activity_mapping = 0x7fb7c0f4aa8e9e42; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_activity_mapping_reinitialize",
+    "normalized": "activity mapping reinitialize",
+    "value": "0x6a268ae97cfcd679",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 161,
+    "raw": "constexpr uint64_t sig_activity_mapping_reinitialize = 0x6a268ae97cfcd679; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_activity_mapping_reinitialize",
+    "normalized": "activity mapping reinitialize",
+    "value": "reinitialize",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\interfaces\\IVModelInfo.h",
+    "line": 593,
+    "raw": "MFUNC( reinitialize( CStudioHdr* hdr ), void( __thiscall* )( void*, CStudioHdr* ), make_offset( \"client.dll\", sig_activity_mapping_reinitialize ) )( hdr )"
+  },
+  {
+    "name": "sig_add_to_dirty_kd_tree",
+    "normalized": "add to dirty kd tree",
+    "value": "0xa3ed8cb40064b085",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 207,
+    "raw": "constexpr uint64_t sig_add_to_dirty_kd_tree = 0xa3ed8cb40064b085; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_allocate_and_merge_bones",
+    "normalized": "allocate and merge bones",
+    "value": "0xb21b578e0aaea1fb",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 154,
+    "raw": "constexpr uint64_t sig_allocate_and_merge_bones = 0xb21b578e0aaea1fb; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_allocate_and_merge_bones",
+    "normalized": "allocate and merge bones",
+    "value": "allocate_and_merge_bones",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 306,
+    "raw": "MFUNC( allocate_and_merge_bones( int32_t mask ), void( __thiscall* )( void*, int32_t ), make_offset( \"client.dll\", sig_allocate_and_merge_bones ) )( mask )"
+  },
+  {
+    "name": "sig_allocate_thread_id",
+    "normalized": "allocate thread id",
+    "value": "0xebbe2b099bac1649",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 142,
+    "raw": "constexpr uint64_t sig_allocate_thread_id = 0xebbe2b099bac1649; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ammodef_get",
+    "normalized": "ammodef get",
+    "value": "0xefc47e99011658ab",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 156,
+    "raw": "constexpr uint64_t sig_ammodef_get = 0xefc47e99011658ab; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_anim_layers",
+    "normalized": "anim layers",
+    "value": "0x9665292c350da9cf",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 180,
+    "raw": "constexpr uint64_t sig_anim_layers = 0x9665292c350da9cf; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_anim_state",
+    "normalized": "anim state",
+    "value": "0xe5eaa2bd622a212b",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 134,
+    "raw": "constexpr uint64_t sig_anim_state = 0xe5eaa2bd622a212b; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_animstate_reset",
+    "normalized": "animstate reset",
+    "value": "0x7a080929481d0ba2",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 111,
+    "raw": "constexpr uint64_t sig_animstate_reset = 0x7a080929481d0ba2; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_animstate_reset",
+    "normalized": "animstate reset",
+    "value": "reset",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\CCSGOPlayerAnimState.h",
+    "line": 35,
+    "raw": "MFUNC( reset(), void( __thiscall* )( void* ), make_offset( \"client.dll\", sig_animstate_reset ) )( );"
+  },
+  {
+    "name": "sig_animstate_update_setabsagles",
+    "normalized": "animstate update setabsagles",
+    "value": "0x54fadacfd08552c6",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 192,
+    "raw": "constexpr uint64_t sig_animstate_update_setabsagles = 0x54fadacfd08552c6; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_assassination_target_addon",
+    "normalized": "assassination target addon",
+    "value": "0x42893065b2bd69ca",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 210,
+    "raw": "constexpr uint64_t sig_assassination_target_addon = 0x42893065b2bd69ca; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_base_cs_grenade_pred_map",
+    "normalized": "base cs grenade pred map",
+    "value": "0x4f4704cac49e99fa",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 100,
+    "raw": "constexpr uint64_t sig_base_cs_grenade_pred_map = 0x4f4704cac49e99fa; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_blend_tick",
+    "normalized": "blend tick",
+    "value": "0xda223f6932869407",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 129,
+    "raw": "constexpr uint64_t sig_blend_tick = 0xda223f6932869407; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_bone_accessor",
+    "normalized": "bone accessor",
+    "value": "0xeb3755e63bc588cf",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 182,
+    "raw": "constexpr uint64_t sig_bone_accessor = 0xeb3755e63bc588cf; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_build_transformations",
+    "normalized": "build transformations",
+    "value": "0x46ff1c838276703c",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 58,
+    "raw": "constexpr uint64_t sig_build_transformations = 0x46ff1c838276703c; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_cl_move_rest",
+    "normalized": "cl move rest",
+    "value": "0xf41f9195e5a4a5d5",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 183,
+    "raw": "constexpr uint64_t sig_cl_move_rest = 0xf41f9195e5a4a5d5; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_cl_send_move_limit",
+    "normalized": "cl send move limit",
+    "value": "0xc1d50290b89296c2",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 83,
+    "raw": "constexpr uint64_t sig_cl_send_move_limit = 0xc1d50290b89296c2; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_clear_deathnotices",
+    "normalized": "clear deathnotices",
+    "value": "0x2dbdf37b105eff46",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 77,
+    "raw": "constexpr uint64_t sig_clear_deathnotices = 0x2dbdf37b105eff46; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_clear_hud_weapon_icon",
+    "normalized": "clear hud weapon icon",
+    "value": "0x907c4b8bf3a6b3d7",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 217,
+    "raw": "constexpr uint64_t sig_clear_hud_weapon_icon = 0x907c4b8bf3a6b3d7; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_client_side_addons_mask",
+    "normalized": "client side addons mask",
+    "value": "0xff4c0d4b3f958c49",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 209,
+    "raw": "constexpr uint64_t sig_client_side_addons_mask = 0xff4c0d4b3f958c49; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_cmbat_get_econ_item_view",
+    "normalized": "cmbat get econ item view",
+    "value": "0xa41fb05fec6f9341",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 67,
+    "raw": "constexpr uint64_t sig_cmbat_get_econ_item_view = 0xa41fb05fec6f9341; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_collision_bounds_change_time",
+    "normalized": "collision bounds change time",
+    "value": "0x6c4d1697ebe311bc",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 187,
+    "raw": "constexpr uint64_t sig_collision_bounds_change_time = 0x6c4d1697ebe311bc; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_collision_viewheight",
+    "normalized": "collision viewheight",
+    "value": "0xae612a2ac926698e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 186,
+    "raw": "constexpr uint64_t sig_collision_viewheight = 0xae612a2ac926698e; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_command_context",
+    "normalized": "command context",
+    "value": "0xa50337dc518ac966",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 135,
+    "raw": "constexpr uint64_t sig_command_context = 0xa50337dc518ac966; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_construct_image",
+    "normalized": "construct image",
+    "value": "0x70530363b711fce4",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 214,
+    "raw": "constexpr uint64_t sig_construct_image = 0x70530363b711fce4; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_create_econ_item",
+    "normalized": "create econ item",
+    "value": "0x764724ad86314692",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 110,
+    "raw": "constexpr uint64_t sig_create_econ_item = 0x764724ad86314692; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_cs_player_pred_map",
+    "normalized": "cs player pred map",
+    "value": "0x9adff1132c3cedb0",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 99,
+    "raw": "constexpr uint64_t sig_cs_player_pred_map = 0x9adff1132c3cedb0; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_custom_material_initialized",
+    "normalized": "custom material initialized",
+    "value": "0xd5797cf7bbf4e6b9",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 121,
+    "raw": "constexpr uint64_t sig_custom_material_initialized = 0xd5797cf7bbf4e6b9; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_custom_materials",
+    "normalized": "custom materials",
+    "value": "0x82ed461e41517960",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 120,
+    "raw": "constexpr uint64_t sig_custom_materials = 0x82ed461e41517960; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_cvar_check",
+    "normalized": "cvar check",
+    "value": "0xedbda6235255216d",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 98,
+    "raw": "constexpr uint64_t sig_cvar_check = 0xedbda6235255216d; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_cvar_vac_check",
+    "normalized": "cvar vac check",
+    "value": "0x5aedb571a8048798",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 219,
+    "raw": "constexpr uint64_t sig_cvar_vac_check = 0x5aedb571a8048798; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_cycle_offset",
+    "normalized": "cycle offset",
+    "value": "0x99e1e9f68a387c13",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 178,
+    "raw": "constexpr uint64_t sig_cycle_offset = 0x99e1e9f68a387c13; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_deathnotice_check",
+    "normalized": "deathnotice check",
+    "value": "0x94dec95c061ed333",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 76,
+    "raw": "constexpr uint64_t sig_deathnotice_check = 0x94dec95c061ed333; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_decoy_map",
+    "normalized": "decoy map",
+    "value": "0xa9d819157ae0fdf2",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 101,
+    "raw": "constexpr uint64_t sig_decoy_map = 0xa9d819157ae0fdf2; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_disable_post_processing",
+    "normalized": "disable post processing",
+    "value": "0x7db4e75e9fb4d408",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 69,
+    "raw": "constexpr uint64_t sig_disable_post_processing = 0x7db4e75e9fb4d408; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_disable_render_target_allocation",
+    "normalized": "disable render target allocation",
+    "value": "0xad19d20f5dc47300",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 196,
+    "raw": "constexpr uint64_t sig_disable_render_target_allocation = 0xad19d20f5dc47300; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_econ_item_destructor",
+    "normalized": "econ item destructor",
+    "value": "0x82fb50c1b49a36b8",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 109,
+    "raw": "constexpr uint64_t sig_econ_item_destructor = 0x82fb50c1b49a36b8; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_econ_item_system",
+    "normalized": "econ item system",
+    "value": "0xa57ad8774ca765fc",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 216,
+    "raw": "constexpr uint64_t sig_econ_item_system = 0xa57ad8774ca765fc; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_emit_sound",
+    "normalized": "emit sound",
+    "value": "0xdf27340985e23ba4",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 206,
+    "raw": "constexpr uint64_t sig_emit_sound = 0xdf27340985e23ba4; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_emit_sound",
+    "normalized": "emit sound",
+    "value": "emit_sound",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 234,
+    "raw": "MFUNC( emit_sound( const char* name ), void( __thiscall* )( void*, const char*, void* ), make_offset( \"client.dll\", sig_emit_sound ) )( name, this )"
+  },
+  {
+    "name": "sig_empty_mapping",
+    "normalized": "empty mapping",
+    "value": "0xd6dbb55482a20627",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 117,
+    "raw": "constexpr uint64_t sig_empty_mapping = 0xd6dbb55482a20627; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_enable_invalidate_bone_cache",
+    "normalized": "enable invalidate bone cache",
+    "value": "0x85f4cad426f73ebb",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 199,
+    "raw": "constexpr uint64_t sig_enable_invalidate_bone_cache = 0x85f4cad426f73ebb; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_equip_glove",
+    "normalized": "equip glove",
+    "value": "0x1f34daea4358b3d9",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 79,
+    "raw": "constexpr uint64_t sig_equip_glove = 0x1f34daea4358b3d9; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_final_predicted_tick",
+    "normalized": "final predicted tick",
+    "value": "0xc293e4b7c6f0b202",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 132,
+    "raw": "constexpr uint64_t sig_final_predicted_tick = 0xc293e4b7c6f0b202; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_find_element",
+    "normalized": "find element",
+    "value": "0xd157c3edd38d6d89",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 65,
+    "raw": "constexpr uint64_t sig_find_element = 0xd157c3edd38d6d89; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_find_element",
+    "normalized": "find element",
+    "value": "FindElement",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\interfaces\\CHud.h",
+    "line": 6,
+    "raw": "MFUNC( FindElement( const char* name ), void* ( __thiscall* )( void*, const char* ), make_offset( \"client.dll\", sig_find_element ) )( name )"
+  },
+  {
+    "name": "sig_find_mapping",
+    "normalized": "find mapping",
+    "value": "0x79ff80b3818739de",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 162,
+    "raw": "constexpr uint64_t sig_find_mapping = 0x79ff80b3818739de; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_find_mapping",
+    "normalized": "find mapping",
+    "value": "find_mapping",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\interfaces\\IVModelInfo.h",
+    "line": 605,
+    "raw": "MFUNC( find_mapping(), activity_mapping* ( __thiscall* )( void* ), make_offset( \"client.dll\", sig_find_mapping ) )( )"
+  },
+  {
+    "name": "sig_flash_map",
+    "normalized": "flash map",
+    "value": "0x3fd82477752d9151",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 106,
+    "raw": "constexpr uint64_t sig_flash_map = 0x3fd82477752d9151; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_free_thread_id",
+    "normalized": "free thread id",
+    "value": "0x368a7026fcdf541f",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 171,
+    "raw": "constexpr uint64_t sig_free_thread_id = 0x368a7026fcdf541f; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_game_tonemap_settings",
+    "normalized": "game tonemap settings",
+    "value": "0xa258d7a07d4b2677",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 143,
+    "raw": "constexpr uint64_t sig_game_tonemap_settings = 0xa258d7a07d4b2677; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_gc_client_system",
+    "normalized": "gc client system",
+    "value": "0xecaa3a90ab162975",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 70,
+    "raw": "constexpr uint64_t sig_gc_client_system = 0xecaa3a90ab162975; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_active_weapon_prefix",
+    "normalized": "get active weapon prefix",
+    "value": "0x3c6f262f8862b3f0",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 145,
+    "raw": "constexpr uint64_t sig_get_active_weapon_prefix = 0x3c6f262f8862b3f0; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_active_weapon_prefix",
+    "normalized": "get active weapon prefix",
+    "value": "get_active_weapon_prefix",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\CCSGOPlayerAnimState.h",
+    "line": 36,
+    "raw": "MFUNC( get_active_weapon_prefix() const, const char* ( __thiscall* )( const void* ), make_offset( \"client.dll\", sig_get_active_weapon_prefix ) )( );"
+  },
+  {
+    "name": "sig_get_any_sequence_anim_tag",
+    "normalized": "get any sequence anim tag",
+    "value": "0xe382250da638268c",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 157,
+    "raw": "constexpr uint64_t sig_get_any_sequence_anim_tag = 0xe382250da638268c; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_any_sequence_anim_tag",
+    "normalized": "get any sequence anim tag",
+    "value": "get_any_sequence_anim_tag",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 509,
+    "raw": "MFUNC( get_any_sequence_anim_tag( int32_t sequence, int32_t tag ), int32_t( __thiscall* )( void*, int32_t, int32_t ), make_offset( \"client.dll\", sig_get_any_sequence_anim_tag ) )( sequence, tag )"
+  },
+  {
+    "name": "sig_get_checksum",
+    "normalized": "get checksum",
+    "value": "0x2b235adcef40a112",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 78,
+    "raw": "constexpr uint64_t sig_get_checksum = 0x2b235adcef40a112; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_econ_item_view",
+    "normalized": "get econ item view",
+    "value": "0xde09f047f2c0b3c3",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 60,
+    "raw": "constexpr uint64_t sig_get_econ_item_view = 0xde09f047f2c0b3c3; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_econ_item_view",
+    "normalized": "get econ item view",
+    "value": "get_econ_item_view",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 142,
+    "raw": "MFUNC( get_econ_item_view(), C_EconItemView* ( __thiscall* )( void* ), make_offset( \"client.dll\", sig_get_econ_item_view ) )( )"
+  },
+  {
+    "name": "sig_get_follow_entity",
+    "normalized": "get follow entity",
+    "value": "0xba7e6a572cb1fd93",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 130,
+    "raw": "constexpr uint64_t sig_get_follow_entity = 0xba7e6a572cb1fd93; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_follow_entity",
+    "normalized": "get follow entity",
+    "value": "follow_entity",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 321,
+    "raw": "MFUNC( follow_entity( C_BaseEntity* ent, bool bBoneMerge ), void( __thiscall* )( void*, C_BaseEntity*, bool ), make_offset( \"client.dll\", sig_get_follow_entity ) )( ent, bBoneMerge )"
+  },
+  {
+    "name": "sig_get_iron_sight_controller",
+    "normalized": "get iron sight controller",
+    "value": "0x7ebc5344bac80a96",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 198,
+    "raw": "constexpr uint64_t sig_get_iron_sight_controller = 0x7ebc5344bac80a96; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_item_schema",
+    "normalized": "get item schema",
+    "value": "0xfb3531a9eb707b56",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 108,
+    "raw": "constexpr uint64_t sig_get_item_schema = 0xfb3531a9eb707b56; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_layer_ideal_weight_from_sequence_cycle",
+    "normalized": "get layer ideal weight from sequence cycle",
+    "value": "0x88f12f1cb5bcfe2e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 146,
+    "raw": "constexpr uint64_t sig_get_layer_ideal_weight_from_sequence_cycle = 0x88f12f1cb5bcfe2e; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_layer_ideal_weight_from_sequence_cycle",
+    "normalized": "get layer ideal weight from sequence cycle",
+    "value": "get_layer_ideal_weight_from_sequence_cycle",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\CCSGOPlayerAnimState.h",
+    "line": 37,
+    "raw": "MFUNC( get_layer_ideal_weight_from_sequence_cycle( int32_t layer ), float( __thiscall* )( void*, int32_t ), make_offset( \"client.dll\", sig_get_layer_ideal_weight_from_sequence_cycle ) )( layer );"
+  },
+  {
+    "name": "sig_get_player_viewmodel_arm_config_for_player_model",
+    "normalized": "get player viewmodel arm config for player model",
+    "value": "0xeaf555c797db5651",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 208,
+    "raw": "constexpr uint64_t sig_get_player_viewmodel_arm_config_for_player_model = 0xeaf555c797db5651; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_root_move_parent",
+    "normalized": "get root move parent",
+    "value": "0x20da1a15cd67abd0",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 148,
+    "raw": "constexpr uint64_t sig_get_root_move_parent = 0x20da1a15cd67abd0; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_root_move_parent",
+    "normalized": "get root move parent",
+    "value": "get_root_move_parent",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 52,
+    "raw": "MFUNC( get_root_move_parent(), C_BaseEntity* ( __thiscall* )( void* ), make_offset( \"client.dll\", sig_get_root_move_parent ) )( )"
+  },
+  {
+    "name": "sig_get_seq_desc",
+    "normalized": "get seq desc",
+    "value": "0x37c02d1d677cd057",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 164,
+    "raw": "constexpr uint64_t sig_get_seq_desc = 0x37c02d1d677cd057; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_sequence_act",
+    "normalized": "get sequence act",
+    "value": "0x7407bc9d7fb27df9",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 61,
+    "raw": "constexpr uint64_t sig_get_sequence_act = 0x7407bc9d7fb27df9; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_sequence_flags",
+    "normalized": "get sequence flags",
+    "value": "0x5a8a09ed34f53102",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 197,
+    "raw": "constexpr uint64_t sig_get_sequence_flags = 0x5a8a09ed34f53102; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_get_static_data",
+    "normalized": "get static data",
+    "value": "0xffd223aaf2c70828",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 68,
+    "raw": "constexpr uint64_t sig_get_static_data = 0xffd223aaf2c70828; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_he_map",
+    "normalized": "he map",
+    "value": "0x23c2b09661bca9d6",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 102,
+    "raw": "constexpr uint64_t sig_he_map = 0x23c2b09661bca9d6; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ik_context",
+    "normalized": "ik context",
+    "value": "0x1aaa2f9406552861",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 126,
+    "raw": "constexpr uint64_t sig_ik_context = 0x1aaa2f9406552861; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ik_context_construct",
+    "normalized": "ik context construct",
+    "value": "0xe1285122e4d32fe7",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 149,
+    "raw": "constexpr uint64_t sig_ik_context_construct = 0xe1285122e4d32fe7; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ik_context_construct",
+    "normalized": "ik context construct",
+    "value": "construct",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 248,
+    "raw": "MFUNC( construct(), void* ( __thiscall* )( void* ), make_offset( \"client.dll\", sig_ik_context_construct ) )( )"
+  },
+  {
+    "name": "sig_ik_context_destruct",
+    "normalized": "ik context destruct",
+    "value": "0x11534a46a7661f25",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 150,
+    "raw": "constexpr uint64_t sig_ik_context_destruct = 0x11534a46a7661f25; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ik_context_destruct",
+    "normalized": "ik context destruct",
+    "value": "destruct",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 249,
+    "raw": "MFUNC( destruct(), void* ( __thiscall* )( void* ), make_offset( \"client.dll\", sig_ik_context_destruct ) )( )"
+  },
+  {
+    "name": "sig_ik_context_init",
+    "normalized": "ik context init",
+    "value": "0xb2c61463d7f39caf",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 151,
+    "raw": "constexpr uint64_t sig_ik_context_init = 0xb2c61463d7f39caf; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ik_context_solve_dependencies",
+    "normalized": "ik context solve dependencies",
+    "value": "0x55c1dbb9af7ced49",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 153,
+    "raw": "constexpr uint64_t sig_ik_context_solve_dependencies = 0x55c1dbb9af7ced49; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ik_context_update_targets",
+    "normalized": "ik context update targets",
+    "value": "0x4243e94ec7d10f48",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 152,
+    "raw": "constexpr uint64_t sig_ik_context_update_targets = 0x4243e94ec7d10f48; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_index_model_sequences",
+    "normalized": "index model sequences",
+    "value": "0x5702b8e6ad354621",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 163,
+    "raw": "constexpr uint64_t sig_index_model_sequences = 0x5702b8e6ad354621; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_index_model_sequences",
+    "normalized": "index model sequences",
+    "value": "index_model_sequences",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\interfaces\\IVModelInfo.h",
+    "line": 606,
+    "raw": "MFUNC( index_model_sequences(), void( __thiscall* )( void* ), make_offset( \"client.dll\", sig_index_model_sequences ) )( )"
+  },
+  {
+    "name": "sig_init_materials",
+    "normalized": "init materials",
+    "value": "0x4a5eccce6ab81636",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 174,
+    "raw": "constexpr uint64_t sig_init_materials = 0x4a5eccce6ab81636; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_interp_clamp",
+    "normalized": "interp clamp",
+    "value": "0xfb2fdd26bb7ac499",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 88,
+    "raw": "constexpr uint64_t sig_interp_clamp = 0xfb2fdd26bb7ac499; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_invalidate_physics_recursive",
+    "normalized": "invalidate physics recursive",
+    "value": "0xe8d207d9e93c6229",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 62,
+    "raw": "constexpr uint64_t sig_invalidate_physics_recursive = 0xe8d207d9e93c6229; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_invalidate_physics_recursive",
+    "normalized": "invalidate physics recursive",
+    "value": "invalidate_physics_recursive",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 233,
+    "raw": "MFUNC( invalidate_physics_recursive( int physbit ), void( __thiscall* )( void*, int ), make_offset( \"client.dll\", sig_invalidate_physics_recursive ) )( physbit )"
+  },
+  {
+    "name": "sig_is_breakable_entity",
+    "normalized": "is breakable entity",
+    "value": "0x3928934de0ad2a4c",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 63,
+    "raw": "constexpr uint64_t sig_is_breakable_entity = 0x3928934de0ad2a4c; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_is_breakable_entity",
+    "normalized": "is breakable entity",
+    "value": "is_breakable_entity",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 47,
+    "raw": "MFUNC( is_breakable_entity(), bool( __thiscall* )( void* ), make_offset( \"client.dll\", sig_is_breakable_entity ) )( )"
+  },
+  {
+    "name": "sig_is_ragdoll",
+    "normalized": "is ragdoll",
+    "value": "0x70a6503e73895f47",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 181,
+    "raw": "constexpr uint64_t sig_is_ragdoll = 0x70a6503e73895f47; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_is_ready",
+    "normalized": "is ready",
+    "value": "0x844414dc8356c216",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 84,
+    "raw": "constexpr uint64_t sig_is_ready = 0x844414dc8356c216; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_item_system",
+    "normalized": "item system",
+    "value": "0x37a20d6d0b3bb13e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 80,
+    "raw": "constexpr uint64_t sig_item_system = 0x37a20d6d0b3bb13e; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_keyvalues_from_netsmg",
+    "normalized": "keyvalues from netsmg",
+    "value": "0x4d6c9d4053587bb6",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 201,
+    "raw": "constexpr uint64_t sig_keyvalues_from_netsmg = 0x4d6c9d4053587bb6; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_keyvalues_init",
+    "normalized": "keyvalues init",
+    "value": "0xdcb56c67431e0f43",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 165,
+    "raw": "constexpr uint64_t sig_keyvalues_init = 0xdcb56c67431e0f43; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_kv_find_key",
+    "normalized": "kv find key",
+    "value": "0x4f9d628d378bc9dc",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 189,
+    "raw": "constexpr uint64_t sig_kv_find_key = 0x4f9d628d378bc9dc; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_kv_set_string",
+    "normalized": "kv set string",
+    "value": "0xa4557c28e192e86e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 190,
+    "raw": "constexpr uint64_t sig_kv_set_string = 0xa4557c28e192e86e; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_last_client_fire_bullet_time",
+    "normalized": "last client fire bullet time",
+    "value": "0x8fef906073f3f319",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 131,
+    "raw": "constexpr uint64_t sig_last_client_fire_bullet_time = 0x8fef906073f3f319; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_length_disasm_game",
+    "normalized": "length disasm game",
+    "value": "0x76BD0 ^ 0xfc01c181da864751 ^ 2166136261",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 144,
+    "raw": "constexpr uint64_t sig_length_disasm_game = 0x76BD0 ^ 0xfc01c181da864751 ^ 2166136261; //t.me/anonteam1337 55 8B EC 53 56 57 8B 7D 08 B8"
+  },
+  {
+    "name": "sig_line_goes_through_smoke",
+    "normalized": "line goes through smoke",
+    "value": "0xab4ea08f292f7c36",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 200,
+    "raw": "constexpr uint64_t sig_line_goes_through_smoke = 0xab4ea08f292f7c36; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_load_from_buffer",
+    "normalized": "load from buffer",
+    "value": "0x13947a2831c37f5a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 139,
+    "raw": "constexpr uint64_t sig_load_from_buffer = 0x13947a2831c37f5a; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_load_named_sky",
+    "normalized": "load named sky",
+    "value": "0x7cc3509ae525c10a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 73,
+    "raw": "constexpr uint64_t sig_load_named_sky = 0x7cc3509ae525c10a; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_load_text_file",
+    "normalized": "load text file",
+    "value": "0xe26232176602d8fc",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 215,
+    "raw": "constexpr uint64_t sig_load_text_file = 0xe26232176602d8fc; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_lod_data",
+    "normalized": "lod data",
+    "value": "0xacbf4f14183d0c92",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 125,
+    "raw": "constexpr uint64_t sig_lod_data = 0xacbf4f14183d0c92; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_lookup_bone",
+    "normalized": "lookup bone",
+    "value": "0xccce944e870e9f67",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 71,
+    "raw": "constexpr uint64_t sig_lookup_bone = 0xccce944e870e9f67; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_lookup_sequence",
+    "normalized": "lookup sequence",
+    "value": "0x1c4a557c1afa7682",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 155,
+    "raw": "constexpr uint64_t sig_lookup_sequence = 0x1c4a557c1afa7682; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_lookup_sequence",
+    "normalized": "lookup sequence",
+    "value": "lookup_sequence",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 320,
+    "raw": "MFUNC( lookup_sequence( const char* name ), int32_t( __thiscall* )( void*, const char* ), make_offset( \"client.dll\", sig_lookup_sequence ) )( name )"
+  },
+  {
+    "name": "sig_mdl_create",
+    "normalized": "mdl create",
+    "value": "0x9789a04a47ed8d82",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 193,
+    "raw": "constexpr uint64_t sig_mdl_create = 0x9789a04a47ed8d82; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_model_bone_counter",
+    "normalized": "model bone counter",
+    "value": "0x14e6506f7f9f7a44",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 202,
+    "raw": "constexpr uint64_t sig_model_bone_counter = 0x14e6506f7f9f7a44; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_modifier_table",
+    "normalized": "modifier table",
+    "value": "0x24abb75efb6b789a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 72,
+    "raw": "constexpr uint64_t sig_modifier_table = 0x24abb75efb6b789a; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_modifier_table_add_string",
+    "normalized": "modifier table add string",
+    "value": "0x8bfc485169ebedb",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 141,
+    "raw": "constexpr uint64_t sig_modifier_table_add_string = 0x8bfc485169ebedb; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_modifier_table_add_string",
+    "normalized": "modifier table add string",
+    "value": "add_string",
+    "module": "",
+    "context": "MFUNC",
+    "source": "features\\animations.cpp",
+    "line": 627,
+    "raw": "MFUNC( add_string( uint16_t* symbol, char* lookup ), uint16_t* ( __thiscall* )( void*, uint16_t*, char* ), make_offset( \"client.dll\", sig_modifier_table_add_string ) )( symbol, lookup );"
+  },
+  {
+    "name": "sig_modifier_table_find",
+    "normalized": "modifier table find",
+    "value": "0x9bffcda77c63d82a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 140,
+    "raw": "constexpr uint64_t sig_modifier_table_find = 0x9bffcda77c63d82a; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_modifier_table_find",
+    "normalized": "modifier table find",
+    "value": "find",
+    "module": "",
+    "context": "MFUNC",
+    "source": "features\\animations.cpp",
+    "line": 626,
+    "raw": "MFUNC( find( uint16_t* symbol, char* lookup ), uint16_t* ( __thiscall* )( void*, uint16_t*, char* ), make_offset( \"client.dll\", sig_modifier_table_find ) )( symbol, lookup );"
+  },
+  {
+    "name": "sig_molotov_map",
+    "normalized": "molotov map",
+    "value": "0xd7807f9e1e2a11cf",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 103,
+    "raw": "constexpr uint64_t sig_molotov_map = 0xd7807f9e1e2a11cf; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_most_recent_model_bone_counter",
+    "normalized": "most recent model bone counter",
+    "value": "0x1cdbca2db4cad8d1",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 203,
+    "raw": "constexpr uint64_t sig_most_recent_model_bone_counter = 0x1cdbca2db4cad8d1; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_msg_voicedata_constructor",
+    "normalized": "msg voicedata constructor",
+    "value": "0xda3234911b157b58",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 212,
+    "raw": "constexpr uint64_t sig_msg_voicedata_constructor = 0xda3234911b157b58; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_occlusion_mask",
+    "normalized": "occlusion mask",
+    "value": "0x9ed793f6cc4430ee",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 133,
+    "raw": "constexpr uint64_t sig_occlusion_mask = 0x9ed793f6cc4430ee; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_on_simulation_time_changing",
+    "normalized": "on simulation time changing",
+    "value": "0x25b320b6906c5a7e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 147,
+    "raw": "constexpr uint64_t sig_on_simulation_time_changing = 0x25b320b6906c5a7e; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_parse_kits_addr",
+    "normalized": "parse kits addr",
+    "value": "0x22fe44c2f5f98b74",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 81,
+    "raw": "constexpr uint64_t sig_parse_kits_addr = 0x22fe44c2f5f98b74; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_parse_svg",
+    "normalized": "parse svg",
+    "value": "0x704eef6d50899593",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 213,
+    "raw": "constexpr uint64_t sig_parse_svg = 0x704eef6d50899593; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_physics_run_think",
+    "normalized": "physics run think",
+    "value": "0xbe65f44bb17d2246",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 66,
+    "raw": "constexpr uint64_t sig_physics_run_think = 0xbe65f44bb17d2246; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_physics_run_think",
+    "normalized": "physics run think",
+    "value": "physics_run_think",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 48,
+    "raw": "MFUNC( physics_run_think(), bool( __thiscall* )( void*, int ), make_offset( \"client.dll\", sig_physics_run_think ) )( 0 )"
+  },
+  {
+    "name": "sig_post_build_transformations",
+    "normalized": "post build transformations",
+    "value": "0xa5d317be05c73e98",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 184,
+    "raw": "constexpr uint64_t sig_post_build_transformations = 0xa5d317be05c73e98; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_post_build_transformations",
+    "normalized": "post build transformations",
+    "value": "post_build_transformations",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 505,
+    "raw": "MFUNC( post_build_transformations( matrix3x4_t* out, uint32_t mask ), void( __thiscall* )( void*, matrix3x4_t*, uint32_t ), make_offset( \"client.dll\", sig_post_build_transformations ) )( out, mask )"
+  },
+  {
+    "name": "sig_post_process_params",
+    "normalized": "post process params",
+    "value": "0x8a472a02d278a631",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 92,
+    "raw": "constexpr uint64_t sig_post_process_params = 0x8a472a02d278a631; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_predictable",
+    "normalized": "predictable",
+    "value": "0x1e735fa66949f69c",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 119,
+    "raw": "constexpr uint64_t sig_predictable = 0x1e735fa66949f69c; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_print_dev_console",
+    "normalized": "print dev console",
+    "value": "0xbe3564b890efde15",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 64,
+    "raw": "constexpr uint64_t sig_print_dev_console = 0xbe3564b890efde15; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_process_sockets",
+    "normalized": "process sockets",
+    "value": "0x3a655f43371e14f2",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 159,
+    "raw": "constexpr uint64_t sig_process_sockets = 0x3a655f43371e14f2; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_projectile_throwtime",
+    "normalized": "projectile throwtime",
+    "value": "0x271b6c0e2c60e5e6",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 173,
+    "raw": "constexpr uint64_t sig_projectile_throwtime = 0x271b6c0e2c60e5e6; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ragdoll",
+    "normalized": "ragdoll",
+    "value": "0x28e7810d44232948",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 124,
+    "raw": "constexpr uint64_t sig_ragdoll = 0x28e7810d44232948; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_random_float",
+    "normalized": "random float",
+    "value": "0x9f28ebb1c1f009d1",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 168,
+    "raw": "constexpr uint64_t sig_random_float = 0x9f28ebb1c1f009d1; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_random_int",
+    "normalized": "random int",
+    "value": "0x6485da387fa70f9a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 167,
+    "raw": "constexpr uint64_t sig_random_int = 0x6485da387fa70f9a; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_random_seed",
+    "normalized": "random seed",
+    "value": "0xa9d0ca2aa104428b",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 169,
+    "raw": "constexpr uint64_t sig_random_seed = 0xa9d0ca2aa104428b; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_render_box",
+    "normalized": "render box",
+    "value": "0xe5e5361cbbc158be",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 175,
+    "raw": "constexpr uint64_t sig_render_box = 0xe5e5361cbbc158be; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_render_triangle",
+    "normalized": "render triangle",
+    "value": "0x4084b1f52e5a03b1",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 176,
+    "raw": "constexpr uint64_t sig_render_triangle = 0x4084b1f52e5a03b1; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_hitbox_to_world_transforms",
+    "normalized": "ret hitbox to world transforms",
+    "value": "0xd944c1fb78f2d004",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 205,
+    "raw": "constexpr uint64_t sig_ret_hitbox_to_world_transforms = 0xd944c1fb78f2d004; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_is_box_visible",
+    "normalized": "ret is box visible",
+    "value": "0x20cb2176c901ba72",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 166,
+    "raw": "constexpr uint64_t sig_ret_is_box_visible = 0x20cb2176c901ba72; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_add_notify",
+    "normalized": "ret to add notify",
+    "value": "0x3e5770e2b6a9782d",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 55,
+    "raw": "constexpr uint64_t sig_ret_to_add_notify = 0x3e5770e2b6a9782d; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_add_viewmodel_stattrak",
+    "normalized": "ret to add viewmodel stattrak",
+    "value": "0x6a6162f1877ad02a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 94,
+    "raw": "constexpr uint64_t sig_ret_to_add_viewmodel_stattrak = 0x6a6162f1877ad02a; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_cam_think",
+    "normalized": "ret to cam think",
+    "value": "0x8e46e062503f02c0",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 52,
+    "raw": "constexpr uint64_t sig_ret_to_cam_think = 0x8e46e062503f02c0; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_console_print",
+    "normalized": "ret to console print",
+    "value": "0xff1351fa85fcf389",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 54,
+    "raw": "constexpr uint64_t sig_ret_to_console_print = 0xff1351fa85fcf389; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_draw_crosshair",
+    "normalized": "ret to draw crosshair",
+    "value": "0xf4d2f297ceea4d75",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 56,
+    "raw": "constexpr uint64_t sig_ret_to_draw_crosshair = 0xf4d2f297ceea4d75; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_draw_notify",
+    "normalized": "ret to draw notify",
+    "value": "0xc42fd79f8a3030ed",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 53,
+    "raw": "constexpr uint64_t sig_ret_to_draw_notify = 0xc42fd79f8a3030ed; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_enable_inventory",
+    "normalized": "ret to enable inventory",
+    "value": "0xf57ee058e58d2fb6",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 87,
+    "raw": "constexpr uint64_t sig_ret_to_enable_inventory = 0xf57ee058e58d2fb6; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_post_build_transformations",
+    "normalized": "ret to post build transformations",
+    "value": "0xf7e51cb5d3a301c9",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 185,
+    "raw": "constexpr uint64_t sig_ret_to_post_build_transformations = 0xf7e51cb5d3a301c9; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_post_data_update",
+    "normalized": "ret to post data update",
+    "value": "0x5cd9aa960a71db6d",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 86,
+    "raw": "constexpr uint64_t sig_ret_to_post_data_update = 0x5cd9aa960a71db6d; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_post_network_data_received",
+    "normalized": "ret to post network data received",
+    "value": "0x2d63be60ef1d8558",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 93,
+    "raw": "constexpr uint64_t sig_ret_to_post_network_data_received = 0x2d63be60ef1d8558; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_scope_arc",
+    "normalized": "ret to scope arc",
+    "value": "0xde35d7f551feffe9",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 90,
+    "raw": "constexpr uint64_t sig_ret_to_scope_arc = 0xde35d7f551feffe9; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_scope_lens",
+    "normalized": "ret to scope lens",
+    "value": "0x80bc033e976bb530",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 91,
+    "raw": "constexpr uint64_t sig_ret_to_scope_lens = 0x80bc033e976bb530; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_setup_velocity",
+    "normalized": "ret to setup velocity",
+    "value": "0xc278b4f361afaf1a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 85,
+    "raw": "constexpr uint64_t sig_ret_to_setup_velocity = 0xc278b4f361afaf1a; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ret_to_trace_ray",
+    "normalized": "ret to trace ray",
+    "value": "0xc42fea95e1cb2027",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 89,
+    "raw": "constexpr uint64_t sig_ret_to_trace_ray = 0xc42fea95e1cb2027; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_reveal_ranks",
+    "normalized": "reveal ranks",
+    "value": "0x490096b3c2ac0f82",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 74,
+    "raw": "constexpr uint64_t sig_reveal_ranks = 0x490096b3c2ac0f82; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_send_matching_sequence",
+    "normalized": "send matching sequence",
+    "value": "0x2ed0be876534ef26",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 136,
+    "raw": "constexpr uint64_t sig_send_matching_sequence = 0x2ed0be876534ef26; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_send_matching_sequence",
+    "normalized": "send matching sequence",
+    "value": "send_matching_sequence",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 576,
+    "raw": "MFUNC( send_matching_sequence( int32_t sequence ), void( __thiscall* )( void*, int32_t ), make_offset( \"client.dll\", sig_send_matching_sequence ) )( sequence )"
+  },
+  {
+    "name": "sig_sensor_map",
+    "normalized": "sensor map",
+    "value": "0x706ab8580377a0a5",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 104,
+    "raw": "constexpr uint64_t sig_sensor_map = 0x706ab8580377a0a5; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_sequence_hash_find_hash",
+    "normalized": "sequence hash find hash",
+    "value": "0xfd495a1c92349968",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 160,
+    "raw": "constexpr uint64_t sig_sequence_hash_find_hash = 0xfd495a1c92349968; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_sequence_hash_find_hash",
+    "normalized": "sequence hash find hash",
+    "value": "find_hash",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\interfaces\\IVModelInfo.h",
+    "line": 584,
+    "raw": "MFUNC( find_hash( hash_value_type* value ), uint32_t( __thiscall* )( void*, hash_value_type* ), make_offset( \"client.dll\", sig_sequence_hash_find_hash ) )( value )"
+  },
+  {
+    "name": "sig_set_abs_angles",
+    "normalized": "set abs angles",
+    "value": "0xc3a1d32bd7bc089f",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 49,
+    "raw": "constexpr uint64_t sig_set_abs_angles = 0xc3a1d32bd7bc089f; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_set_abs_origin",
+    "normalized": "set abs origin",
+    "value": "0xf5fed60f6dae2aec",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 50,
+    "raw": "constexpr uint64_t sig_set_abs_origin = 0xf5fed60f6dae2aec; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_set_abs_origin",
+    "normalized": "set abs origin",
+    "value": "set_abs_origin_game",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 46,
+    "raw": "MFUNC( set_abs_origin_game( Vector orig ), void( __thiscall* )( void*, const Vector& ), make_offset( \"client.dll\", sig_set_abs_origin ) )( orig )"
+  },
+  {
+    "name": "sig_set_clantag",
+    "normalized": "set clantag",
+    "value": "0x64ede7812291d2bc",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 75,
+    "raw": "constexpr uint64_t sig_set_clantag = 0x64ede7812291d2bc; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_set_custom_desc",
+    "normalized": "set custom desc",
+    "value": "0xac82ecfda07eb6af",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 115,
+    "raw": "constexpr uint64_t sig_set_custom_desc = 0xac82ecfda07eb6af; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_set_custom_name",
+    "normalized": "set custom name",
+    "value": "0x57b82724f130663b",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 114,
+    "raw": "constexpr uint64_t sig_set_custom_name = 0x57b82724f130663b; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_set_dynamic_attribute_value",
+    "normalized": "set dynamic attribute value",
+    "value": "0x52778119d3c2de0d",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 116,
+    "raw": "constexpr uint64_t sig_set_dynamic_attribute_value = 0x52778119d3c2de0d; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_set_merged_mdl",
+    "normalized": "set merged mdl",
+    "value": "0x46f1e57a0555d4da",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 194,
+    "raw": "constexpr uint64_t sig_set_merged_mdl = 0x46f1e57a0555d4da; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_set_merged_mdl",
+    "normalized": "set merged mdl",
+    "value": "SetMergedMDL",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\CMergedMDL.h",
+    "line": 71,
+    "raw": "MFUNC( SetMergedMDL( const char* szModelPath, CCustomMaterialOwner* pCustomMaterialOwner = nullptr, void* pProxyData = nullptr ), void( __thiscall* )( void*, const char*, CCustomMaterialOwner*, void*, bool ), make_offset( \"client.dll\", sig_set_merged_mdl ) )( szModelPath, pCustomMaterialOwner, pProxyData, false );"
+  },
+  {
+    "name": "sig_setup_bones_attachment_queries",
+    "normalized": "setup bones attachment queries",
+    "value": "0x2ef716a05cc1838",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 195,
+    "raw": "constexpr uint64_t sig_setup_bones_attachment_queries = 0x2ef716a05cc1838; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_setup_bones_attachment_queries",
+    "normalized": "setup bones attachment queries",
+    "value": "SetupBonesForAttachmentQueries",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\CMergedMDL.h",
+    "line": 72,
+    "raw": "MFUNC( SetupBonesForAttachmentQueries(), void( __thiscall* )( void* ), make_offset( \"client.dll\", sig_setup_bones_attachment_queries ) )( );"
+  },
+  {
+    "name": "sig_should_skip_anim_frame_check",
+    "normalized": "should skip anim frame check",
+    "value": "0xaaf12770a9c49139",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 96,
+    "raw": "constexpr uint64_t sig_should_skip_anim_frame_check = 0xaaf12770a9c49139; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_simulation_tick",
+    "normalized": "simulation tick",
+    "value": "0x8af4a3de0e05db60",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 118,
+    "raw": "constexpr uint64_t sig_simulation_tick = 0x8af4a3de0e05db60; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_skinchanger_spam_patch",
+    "normalized": "skinchanger spam patch",
+    "value": "0xaee4871f0b157c17",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 218,
+    "raw": "constexpr uint64_t sig_skinchanger_spam_patch = 0xaee4871f0b157c17; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_smoke_count",
+    "normalized": "smoke count",
+    "value": "0x6f2142ec80907bd4",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 59,
+    "raw": "constexpr uint64_t sig_smoke_count = 0x6f2142ec80907bd4; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_smoke_map",
+    "normalized": "smoke map",
+    "value": "0x4bdd967cd08c857b",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 105,
+    "raw": "constexpr uint64_t sig_smoke_map = 0x4bdd967cd08c857b; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_snapshot_back",
+    "normalized": "snapshot back",
+    "value": "0x4a0399fdee6b65d7",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 128,
+    "raw": "constexpr uint64_t sig_snapshot_back = 0x4a0399fdee6b65d7; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_snapshot_front",
+    "normalized": "snapshot front",
+    "value": "0x97e44daeccdc4637",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 127,
+    "raw": "constexpr uint64_t sig_snapshot_front = 0x97e44daeccdc4637; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_somelimit",
+    "normalized": "somelimit",
+    "value": "0x553941c275e33fe7",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 97,
+    "raw": "constexpr uint64_t sig_somelimit = 0x553941c275e33fe7; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_sound_channels",
+    "normalized": "sound channels",
+    "value": "0xaed9917e2d919803",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 137,
+    "raw": "constexpr uint64_t sig_sound_channels = 0xaed9917e2d919803; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_spawn_time",
+    "normalized": "spawn time",
+    "value": "0x36d78d396680029c",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 123,
+    "raw": "constexpr uint64_t sig_spawn_time = 0x36d78d396680029c; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_standard_blending_rules",
+    "normalized": "standard blending rules",
+    "value": "0xd84a911417dc07f2",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 57,
+    "raw": "constexpr uint64_t sig_standard_blending_rules = 0xd84a911417dc07f2; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_studio_hdr",
+    "normalized": "studio hdr",
+    "value": "0x563bb319e81e2b5e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 179,
+    "raw": "constexpr uint64_t sig_studio_hdr = 0x563bb319e81e2b5e; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_surface_props",
+    "normalized": "surface props",
+    "value": "0xffab6bcca7022fc0",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 191,
+    "raw": "constexpr uint64_t sig_surface_props = 0xffab6bcca7022fc0; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_tls_slots",
+    "normalized": "tls slots",
+    "value": "0xb7ff556d7edf6ef8",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 172,
+    "raw": "constexpr uint64_t sig_tls_slots = 0xb7ff556d7edf6ef8; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_trace_to_studio_csgo_hitgroups_priority",
+    "normalized": "trace to studio csgo hitgroups priority",
+    "value": "0x2a02701bea9446a4",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 95,
+    "raw": "constexpr uint64_t sig_trace_to_studio_csgo_hitgroups_priority = 0x2a02701bea9446a4; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ui_engine_compile",
+    "normalized": "ui engine compile",
+    "value": "0x22ba178e6144e703",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 248,
+    "raw": "constexpr uint64_t sig_ui_engine_compile = 0x22ba178e6144e703; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ui_engine_compile",
+    "normalized": "ui engine compile",
+    "value": "compile",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 115,
+    "raw": "MFUNC( compile( ui_panel_t* panel, const char* script ), v8::local_t* ( __thiscall* )( void*, void*, const char*, const char* ), make_offset( \"panorama.dll\", sig_ui_engine_compile ) )( panel, script, XOR_STR( \"\" ) );"
+  },
+  {
+    "name": "sig_ui_engine_get_panel_context",
+    "normalized": "ui engine get panel context",
+    "value": "0x4c29beb51b80c9e2",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 247,
+    "raw": "constexpr uint64_t sig_ui_engine_get_panel_context = 0x4c29beb51b80c9e2; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ui_engine_get_panel_context",
+    "normalized": "ui engine get panel context",
+    "value": "get_panel_context",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 116,
+    "raw": "MFUNC( get_panel_context( ui_panel_t* panel ), v8::context_t*** ( __thiscall* )( void*, ui_panel_t* ), make_offset( \"panorama.dll\", sig_ui_engine_get_panel_context ) )( panel );"
+  },
+  {
+    "name": "sig_ui_engine_run_compiled_script",
+    "normalized": "ui engine run compiled script",
+    "value": "0xd5dbbeedd9fc0bc3",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 249,
+    "raw": "constexpr uint64_t sig_ui_engine_run_compiled_script = 0xd5dbbeedd9fc0bc3; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_ui_engine_run_compiled_script",
+    "normalized": "ui engine run compiled script",
+    "value": "run_compiled_script",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 114,
+    "raw": "MFUNC( run_compiled_script( void* unk, ui_panel_t* panel, void* script ), v8::local_t* ( __thiscall* )( void*, void*, void*, void*, int, bool ), make_offset( \"panorama.dll\", sig_ui_engine_run_compiled_script ) )( unk, panel, script, 0, false );"
+  },
+  {
+    "name": "sig_update_addon_models",
+    "normalized": "update addon models",
+    "value": "0xd9be6e58a8500964",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 211,
+    "raw": "constexpr uint64_t sig_update_addon_models = 0xd9be6e58a8500964; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_update_addon_models",
+    "normalized": "update addon models",
+    "value": "update_addon_models",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\entity_classes.h",
+    "line": 511,
+    "raw": "MFUNC( update_addon_models( const bool force ), int( __thiscall* )( void*, bool ), make_offset( \"client.dll\", sig_update_addon_models ) )( force )"
+  },
+  {
+    "name": "sig_update_anim_state",
+    "normalized": "update anim state",
+    "value": "0x36e25bd40f58fb9",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 51,
+    "raw": "constexpr uint64_t sig_update_anim_state = 0x36e25bd40f58fb9; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_update_anim_state",
+    "normalized": "update anim state",
+    "value": "_update",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\CCSGOPlayerAnimState.h",
+    "line": 33,
+    "raw": "MFUNC( _update( const QAngle ang, bool force ), void( __vectorcall* )( void*, void*, float, float, float, bool ), make_offset( \"client.dll\", sig_update_anim_state ) )( nullptr, 0, ang.y, ang.x, force );"
+  },
+  {
+    "name": "sig_update_equipped_state",
+    "normalized": "update equipped state",
+    "value": "0xf9fdcadcfb1a1065",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 113,
+    "raw": "constexpr uint64_t sig_update_equipped_state = 0xf9fdcadcfb1a1065; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_update_layer_order_preset",
+    "normalized": "update layer order preset",
+    "value": "0xd3928a0a815258ef",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 112,
+    "raw": "constexpr uint64_t sig_update_layer_order_preset = 0xd3928a0a815258ef; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_update_layer_order_preset",
+    "normalized": "update layer order preset",
+    "value": "update_layer_order_preset",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\CCSGOPlayerAnimState.h",
+    "line": 38,
+    "raw": "MFUNC( update_layer_order_preset( int32_t index, int32_t sequence ), void( __thiscall* )( void*, int32_t, int32_t ), make_offset_multi( \"client.dll\", sig_update_layer_order_preset ) )( index, sequence );"
+  },
+  {
+    "name": "sig_util_traceline",
+    "normalized": "util traceline",
+    "value": "0x2f246636ddcd739c",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 82,
+    "raw": "constexpr uint64_t sig_util_traceline = 0x2f246636ddcd739c; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_array_get",
+    "normalized": "v8 array get",
+    "value": "0xd2f263411cd78c2f",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 229,
+    "raw": "constexpr uint64_t sig_v8_array_get = 0xd2f263411cd78c2f; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_array_get",
+    "normalized": "v8 array get",
+    "value": "get",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 73,
+    "raw": "MFUNC( get( void* r, int index ), local_t* ( __thiscall* )( void*, void*, int ), make_offset( \"v8.dll\", sig_v8_array_get ) )( r, index );"
+  },
+  {
+    "name": "sig_v8_array_length",
+    "normalized": "v8 array length",
+    "value": "0xa703567883cd3ecf",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 230,
+    "raw": "constexpr uint64_t sig_v8_array_length = 0xa703567883cd3ecf; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_array_length",
+    "normalized": "v8 array length",
+    "value": "length",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 72,
+    "raw": "MFUNC( length(), int( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_array_length ) )( );"
+  },
+  {
+    "name": "sig_v8_context_enter",
+    "normalized": "v8 context enter",
+    "value": "0x9b878b80cf7325d3",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 225,
+    "raw": "constexpr uint64_t sig_v8_context_enter = 0x9b878b80cf7325d3; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_context_enter",
+    "normalized": "v8 context enter",
+    "value": "enter",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 15,
+    "raw": "MFUNC( enter(), void( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_context_enter ) )( );"
+  },
+  {
+    "name": "sig_v8_context_exit",
+    "normalized": "v8 context exit",
+    "value": "0xdcefdd2c64f6e320",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 226,
+    "raw": "constexpr uint64_t sig_v8_context_exit = 0xdcefdd2c64f6e320; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_context_exit",
+    "normalized": "v8 context exit",
+    "value": "exit",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 16,
+    "raw": "MFUNC( exit(), void( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_context_exit ) )( );"
+  },
+  {
+    "name": "sig_v8_handle_scope_create_handle",
+    "normalized": "v8 handle scope create handle",
+    "value": "0xddf663355d4b45ca",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 224,
+    "raw": "constexpr uint64_t sig_v8_handle_scope_create_handle = 0xddf663355d4b45ca; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_handle_scope_ctor",
+    "normalized": "v8 handle scope ctor",
+    "value": "0x6c0ada1422807960",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 222,
+    "raw": "constexpr uint64_t sig_v8_handle_scope_ctor = 0x6c0ada1422807960; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_handle_scope_ctor",
+    "normalized": "v8 handle scope ctor",
+    "value": "enter",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 32,
+    "raw": "MFUNC( enter( isolate_t* isolate ), void( __thiscall* )( void*, void* ), make_offset( \"v8.dll\", sig_v8_handle_scope_ctor ) )( isolate );"
+  },
+  {
+    "name": "sig_v8_handle_scope_dtor",
+    "normalized": "v8 handle scope dtor",
+    "value": "0x5bdb2735b13d980c",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 223,
+    "raw": "constexpr uint64_t sig_v8_handle_scope_dtor = 0x5bdb2735b13d980c; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_handle_scope_dtor",
+    "normalized": "v8 handle scope dtor",
+    "value": "exit",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 33,
+    "raw": "MFUNC( exit(), void( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_handle_scope_dtor ) )( );"
+  },
+  {
+    "name": "sig_v8_isolate_enter",
+    "normalized": "v8 isolate enter",
+    "value": "0x45f80fe26b4fa648",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 227,
+    "raw": "constexpr uint64_t sig_v8_isolate_enter = 0x45f80fe26b4fa648; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_isolate_enter",
+    "normalized": "v8 isolate enter",
+    "value": "enter",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 8,
+    "raw": "MFUNC( enter(), void( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_isolate_enter ) )( );"
+  },
+  {
+    "name": "sig_v8_isolate_exit",
+    "normalized": "v8 isolate exit",
+    "value": "0x6d19cc3d93a89d6c",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 228,
+    "raw": "constexpr uint64_t sig_v8_isolate_exit = 0x6d19cc3d93a89d6c; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_isolate_exit",
+    "normalized": "v8 isolate exit",
+    "value": "exit",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 9,
+    "raw": "MFUNC( exit(), void( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_isolate_exit ) )( );"
+  },
+  {
+    "name": "sig_v8_object_get",
+    "normalized": "v8 object get",
+    "value": "0x7fc0da130bf67f24",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 231,
+    "raw": "constexpr uint64_t sig_v8_object_get = 0x7fc0da130bf67f24; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_object_get",
+    "normalized": "v8 object get",
+    "value": "get",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 65,
+    "raw": "MFUNC( get( void* r, value_t* k ), local_t* ( __thiscall* )( void*, void*, value_t* ), make_offset( \"v8.dll\", sig_v8_object_get ) )( r, k );"
+  },
+  {
+    "name": "sig_v8_object_get_property_names",
+    "normalized": "v8 object get property names",
+    "value": "0xe90245bd2236e62a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 232,
+    "raw": "constexpr uint64_t sig_v8_object_get_property_names = 0xe90245bd2236e62a; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_object_get_property_names",
+    "normalized": "v8 object get property names",
+    "value": "get_property_names",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 66,
+    "raw": "MFUNC( get_property_names( void* r ), local_t* ( __thiscall* )( void*, void* ), make_offset( \"v8.dll\", sig_v8_object_get_property_names ) )( r );"
+  },
+  {
+    "name": "sig_v8_string_utf8_ctor",
+    "normalized": "v8 string utf8 ctor",
+    "value": "0xfad7d6ef77bcdc5a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 245,
+    "raw": "constexpr uint64_t sig_v8_string_utf8_ctor = 0xfad7d6ef77bcdc5a; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_string_utf8_ctor",
+    "normalized": "v8 string utf8 ctor",
+    "value": "ctor",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 79,
+    "raw": "MFUNC( ctor( value_t* val ), void( __thiscall* )( void*, void* ), make_offset( \"v8.dll\", sig_v8_string_utf8_ctor ) )( val );"
+  },
+  {
+    "name": "sig_v8_string_utf8_dtor",
+    "normalized": "v8 string utf8 dtor",
+    "value": "0x15cc74626ce6fc7",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 246,
+    "raw": "constexpr uint64_t sig_v8_string_utf8_dtor = 0x15cc74626ce6fc7; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_string_utf8_dtor",
+    "normalized": "v8 string utf8 dtor",
+    "value": "dtor",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 80,
+    "raw": "MFUNC( dtor(), void( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_string_utf8_dtor ) )( );"
+  },
+  {
+    "name": "sig_v8_try_catch_ctor",
+    "normalized": "v8 try catch ctor",
+    "value": "0x56d1d749879ead0e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 220,
+    "raw": "constexpr uint64_t sig_v8_try_catch_ctor = 0x56d1d749879ead0e; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_try_catch_ctor",
+    "normalized": "v8 try catch ctor",
+    "value": "enter",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 22,
+    "raw": "MFUNC( enter( isolate_t* isolate ), void( __thiscall* )( void*, void* ), make_offset( \"v8.dll\", sig_v8_try_catch_ctor ) )( isolate );"
+  },
+  {
+    "name": "sig_v8_try_catch_dtor",
+    "normalized": "v8 try catch dtor",
+    "value": "0x1b384287178dbf15",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 221,
+    "raw": "constexpr uint64_t sig_v8_try_catch_dtor = 0x1b384287178dbf15; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_try_catch_dtor",
+    "normalized": "v8 try catch dtor",
+    "value": "exit",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 23,
+    "raw": "MFUNC( exit(), void( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_try_catch_dtor ) )( );"
+  },
+  {
+    "name": "sig_v8_value_boolean_value",
+    "normalized": "v8 value boolean value",
+    "value": "0x7e415ee1e064c334",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 242,
+    "raw": "constexpr uint64_t sig_v8_value_boolean_value = 0x7e415ee1e064c334; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_value_boolean_value",
+    "normalized": "v8 value boolean value",
+    "value": "boolean_value",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 57,
+    "raw": "MFUNC( boolean_value(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_boolean_value ) )( );"
+  },
+  {
+    "name": "sig_v8_value_is_array",
+    "normalized": "v8 value is array",
+    "value": "0xae8c9cb172173fb2",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 240,
+    "raw": "constexpr uint64_t sig_v8_value_is_array = 0xae8c9cb172173fb2; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_value_is_array",
+    "normalized": "v8 value is array",
+    "value": "is_array",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 50,
+    "raw": "MFUNC( is_array(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_array ) )( );"
+  },
+  {
+    "name": "sig_v8_value_is_boolean",
+    "normalized": "v8 value is boolean",
+    "value": "0xba1a8d48ca5d3d88",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 233,
+    "raw": "constexpr uint64_t sig_v8_value_is_boolean = 0xba1a8d48ca5d3d88; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_value_is_boolean",
+    "normalized": "v8 value is boolean",
+    "value": "is_boolean",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 52,
+    "raw": "MFUNC( is_boolean(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_boolean ) )( );"
+  },
+  {
+    "name": "sig_v8_value_is_boolean_object",
+    "normalized": "v8 value is boolean object",
+    "value": "0xd5572bd1d425607e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 234,
+    "raw": "constexpr uint64_t sig_v8_value_is_boolean_object = 0xd5572bd1d425607e; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_value_is_boolean_object",
+    "normalized": "v8 value is boolean object",
+    "value": "is_boolean_object",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 53,
+    "raw": "MFUNC( is_boolean_object(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_boolean_object ) )( );"
+  },
+  {
+    "name": "sig_v8_value_is_function",
+    "normalized": "v8 value is function",
+    "value": "0x320bdf6913d3c0f6",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 241,
+    "raw": "constexpr uint64_t sig_v8_value_is_function = 0x320bdf6913d3c0f6; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_value_is_function",
+    "normalized": "v8 value is function",
+    "value": "is_function",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 56,
+    "raw": "MFUNC( is_function(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_function ) )( );"
+  },
+  {
+    "name": "sig_v8_value_is_number",
+    "normalized": "v8 value is number",
+    "value": "0xc177fa825ede9b2d",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 235,
+    "raw": "constexpr uint64_t sig_v8_value_is_number = 0xc177fa825ede9b2d; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_value_is_number",
+    "normalized": "v8 value is number",
+    "value": "is_number",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 54,
+    "raw": "MFUNC( is_number(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_number ) )( );"
+  },
+  {
+    "name": "sig_v8_value_is_number_object",
+    "normalized": "v8 value is number object",
+    "value": "0xc696d67e88b00b34",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 236,
+    "raw": "constexpr uint64_t sig_v8_value_is_number_object = 0xc696d67e88b00b34; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_value_is_number_object",
+    "normalized": "v8 value is number object",
+    "value": "is_number_object",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 55,
+    "raw": "MFUNC( is_number_object(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_number_object ) )( );"
+  },
+  {
+    "name": "sig_v8_value_is_object",
+    "normalized": "v8 value is object",
+    "value": "0xdb10af33fb398a98",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 239,
+    "raw": "constexpr uint64_t sig_v8_value_is_object = 0xdb10af33fb398a98; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_value_is_object",
+    "normalized": "v8 value is object",
+    "value": "is_object",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 51,
+    "raw": "MFUNC( is_object(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_object ) )( );"
+  },
+  {
+    "name": "sig_v8_value_is_string",
+    "normalized": "v8 value is string",
+    "value": "0xfb7c81faecee59bf",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 237,
+    "raw": "constexpr uint64_t sig_v8_value_is_string = 0xfb7c81faecee59bf; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_value_is_string",
+    "normalized": "v8 value is string",
+    "value": "is_string",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 48,
+    "raw": "MFUNC( is_string(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_string ) )( );"
+  },
+  {
+    "name": "sig_v8_value_is_string_object",
+    "normalized": "v8 value is string object",
+    "value": "0xa766d1be9c3ebd58",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 238,
+    "raw": "constexpr uint64_t sig_v8_value_is_string_object = 0xa766d1be9c3ebd58; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_value_is_string_object",
+    "normalized": "v8 value is string object",
+    "value": "is_string_object",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 49,
+    "raw": "MFUNC( is_string_object(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_string_object ) )( );"
+  },
+  {
+    "name": "sig_v8_value_number_value",
+    "normalized": "v8 value number value",
+    "value": "0xdc4039f8f61692dd",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 243,
+    "raw": "constexpr uint64_t sig_v8_value_number_value = 0xdc4039f8f61692dd; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_value_number_value",
+    "normalized": "v8 value number value",
+    "value": "number_value",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 58,
+    "raw": "MFUNC( number_value(), double( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_number_value ) )( );"
+  },
+  {
+    "name": "sig_v8_value_to_object",
+    "normalized": "v8 value to object",
+    "value": "0x8276c837503ea52",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 244,
+    "raw": "constexpr uint64_t sig_v8_value_to_object = 0x8276c837503ea52; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_v8_value_to_object",
+    "normalized": "v8 value to object",
+    "value": "to_object",
+    "module": "",
+    "context": "MFUNC",
+    "source": "sdk\\panorama.h",
+    "line": 59,
+    "raw": "MFUNC( to_object( void* r ), local_t* ( __thiscall* )( void*, void* ), make_offset( \"v8.dll\", sig_v8_value_to_object ) )( r );"
+  },
+  {
+    "name": "sig_var_mapping",
+    "normalized": "var mapping",
+    "value": "0x23f8ce10532a2ecd",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 170,
+    "raw": "constexpr uint64_t sig_var_mapping = 0x23f8ce10532a2ecd; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_velocity_patch",
+    "normalized": "velocity patch",
+    "value": "0xcf3a383100b892c4",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 188,
+    "raw": "constexpr uint64_t sig_velocity_patch = 0xcf3a383100b892c4; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_vertex_color_ignorez",
+    "normalized": "vertex color ignorez",
+    "value": "0x421ad52fa6ad1d3e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 177,
+    "raw": "constexpr uint64_t sig_vertex_color_ignorez = 0x421ad52fa6ad1d3e; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_view_matrix",
+    "normalized": "view matrix",
+    "value": "0x7378065c760cfc52",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 107,
+    "raw": "constexpr uint64_t sig_view_matrix = 0x7378065c760cfc52; //t.me/anonteam1337"
+  },
+  {
+    "name": "sig_visual_data_processors",
+    "normalized": "visual data processors",
+    "value": "0x365df4bdd74f8f9e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 122,
+    "raw": "constexpr uint64_t sig_visual_data_processors = 0x365df4bdd74f8f9e; //t.me/anonteam1337"
+  }
+]

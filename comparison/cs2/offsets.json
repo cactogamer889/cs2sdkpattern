@@ -1,0 +1,322 @@
+[
+  {
+    "name": "dwBuildNumber",
+    "normalized": "build number",
+    "value": "0x60F594",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwCSGOInput",
+    "normalized": "csgoinput",
+    "value": "0x23DCC80",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwEntityList",
+    "normalized": "entity list",
+    "value": "0x2572230",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwGameEntitySystem",
+    "normalized": "game entity system",
+    "value": "0x2572230",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwGameEntitySystem_highestEntityIndex",
+    "normalized": "game entity system highest entity index",
+    "value": "0x2090",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwGameRules",
+    "normalized": "game rules",
+    "value": "0x1A72FA0",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwGameTypes",
+    "normalized": "game types",
+    "value": "0x1ADF80",
+    "module": "matchmaking.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwGlobalVars",
+    "normalized": "global vars",
+    "value": "0x20B05F0",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwGlowManager",
+    "normalized": "glow manager",
+    "value": "0x23C3A58",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwInputSystem",
+    "normalized": "input system",
+    "value": "0x45BA0",
+    "module": "inputsystem.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwLocalPlayerController",
+    "normalized": "local player controller",
+    "value": "0x23A1F30",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwLocalPlayerPawn",
+    "normalized": "local player pawn",
+    "value": "0x23C7268",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwNetworkGameClient",
+    "normalized": "network game client",
+    "value": "0x90D4B0",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwNetworkGameClient_clientTickCount",
+    "normalized": "network game client client tick count",
+    "value": "0x378",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwNetworkGameClient_deltaTick",
+    "normalized": "network game client delta tick",
+    "value": "0x24C",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwNetworkGameClient_isBackgroundMap",
+    "normalized": "network game client is background map",
+    "value": "0x171",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwNetworkGameClient_localPlayer",
+    "normalized": "network game client local player",
+    "value": "0xF8",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwNetworkGameClient_maxClients",
+    "normalized": "network game client max clients",
+    "value": "0x240",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwNetworkGameClient_serverTickCount",
+    "normalized": "network game client server tick count",
+    "value": "0x24C",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwNetworkGameClient_signOnState",
+    "normalized": "network game client sign on state",
+    "value": "0x230",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwPlantedC4",
+    "normalized": "planted c4",
+    "value": "0x2391A18",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwPrediction",
+    "normalized": "prediction",
+    "value": "0x23C7170",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwSensitivity",
+    "normalized": "sensitivity",
+    "value": "0x23C4578",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwSensitivity_sensitivity",
+    "normalized": "sensitivity sensitivity",
+    "value": "0x58",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwSoundSystem",
+    "normalized": "sound system",
+    "value": "0x54B5D0",
+    "module": "soundsystem.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwSoundSystem_engineViewData",
+    "normalized": "sound system engine view data",
+    "value": "0x7C",
+    "module": "soundsystem.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwViewAngles",
+    "normalized": "view angles",
+    "value": "0x23DD308",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwViewMatrix",
+    "normalized": "view matrix",
+    "value": "0x23CC830",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwViewRender",
+    "normalized": "view render",
+    "value": "0x23CC898",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwWeaponC4",
+    "normalized": "weapon c4",
+    "value": "0x233FF10",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwWindowHeight",
+    "normalized": "window height",
+    "value": "0x9118DC",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwWindowWidth",
+    "normalized": "window width",
+    "value": "0x9118D8",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  }
+]

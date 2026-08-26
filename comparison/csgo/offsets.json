@@ -1,0 +1,82 @@
+[
+  {
+    "name": "CBasePlayer_m_vecViewOffset_0_",
+    "normalized": "cbase player m vec view offset 0",
+    "value": "0xe454c0521bc4b4e6",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 598,
+    "raw": "constexpr uint64_t CBasePlayer_m_vecViewOffset_0_ = 0xe454c0521bc4b4e6; //t.me/anonteam1337"
+  },
+  {
+    "name": "CBasePlayer_m_vecViewOffset_1_",
+    "normalized": "cbase player m vec view offset 1",
+    "value": "0x4e166988c46fc684",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 599,
+    "raw": "constexpr uint64_t CBasePlayer_m_vecViewOffset_1_ = 0x4e166988c46fc684; //t.me/anonteam1337"
+  },
+  {
+    "name": "CBasePlayer_m_vecViewOffset_2_",
+    "normalized": "cbase player m vec view offset 2",
+    "value": "0xbc73739b4bcbb982",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 600,
+    "raw": "constexpr uint64_t CBasePlayer_m_vecViewOffset_2_ = 0xbc73739b4bcbb982; //t.me/anonteam1337"
+  },
+  {
+    "name": "CBaseViewModel_m_bShouldIgnoreOffsetAndAccuracy",
+    "normalized": "cbase view model m b should ignore offset and accuracy",
+    "value": "0xb3e518234ec718ea",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 636,
+    "raw": "constexpr uint64_t CBaseViewModel_m_bShouldIgnoreOffsetAndAccuracy = 0xb3e518234ec718ea; //t.me/anonteam1337"
+  },
+  {
+    "name": "CDronegun_m_vecTargetOffset",
+    "normalized": "cdronegun m vec target offset",
+    "value": "0x6fd714a7391ab04b",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 1074,
+    "raw": "constexpr uint64_t CDronegun_m_vecTargetOffset = 0x6fd714a7391ab04b; //t.me/anonteam1337"
+  },
+  {
+    "name": "CPoseController_m_fFModTimeOffset",
+    "normalized": "cpose controller m f fmod time offset",
+    "value": "0x32b48367a6d56879",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 1512,
+    "raw": "constexpr uint64_t CPoseController_m_fFModTimeOffset = 0x32b48367a6d56879; //t.me/anonteam1337"
+  },
+  {
+    "name": "CSunlightShadowControl_m_flNorthOffset",
+    "normalized": "csunlight shadow control m fl north offset",
+    "value": "0xc179a31f803c567d",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 1683,
+    "raw": "constexpr uint64_t CSunlightShadowControl_m_flNorthOffset = 0xc179a31f803c567d; //t.me/anonteam1337"
+  },
+  {
+    "name": "idx_offset",
+    "normalized": "idx offset",
+    "value": "8 / value_size",
+    "module": "",
+    "context": "",
+    "source": "cthash.h",
+    "line": 66,
+    "raw": "constexpr auto idx_offset = 8 / value_size;"
+  }
+]

@@ -1,0 +1,1700 @@
+use std::collections::{BTreeMap, BTreeSet};
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use anyhow::{Context, Result};
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+pub const CATEGORIES: &[&str] = &[
+    "patterns",
+    "vtables",
+    "protobufs",
+    "offsets",
+    "interfaces",
+    "schemas",
+    "convars",
+    "gameevents",
+    "weapons",
+    "buttons",
+];
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Record {
+    pub name: String,
+    pub normalized: String,
+    pub value: String,
+    pub module: String,
+    pub context: String,
+    pub source: String,
+    pub line: usize,
+    pub raw: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Candidate {
+    pub name: String,
+    pub value: String,
+    pub module: String,
+    pub context: String,
+    pub confidence: u8,
+    pub source: String,
+    pub line: usize,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ComparisonRow {
+    pub csgo: Record,
+    pub status: String,
+    pub candidates: Vec<Candidate>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct CategoryReport {
+    pub csgo_count: usize,
+    pub cs2_count: usize,
+    pub exact: usize,
+    pub similar: usize,
+    pub missing: usize,
+    pub rows: Vec<ComparisonRow>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct FeatureInfo {
+    pub group: String,
+    pub name: String,
+    pub category: String,
+    pub summary: String,
+    pub signatures: Vec<String>,
+    pub interfaces: Vec<String>,
+    pub hooks: Vec<String>,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub code_snippet: String,
+}
+
+/// A fatality (CSGO) feature paired with its velocity (CS2) counterpart.
+/// `relation` is one of: matched, fatality_only, velocity_only.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct FeaturePair {
+    pub relation: String,
+    pub confidence: u8,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fatality: Option<FeatureInfo>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub velocity: Option<FeatureInfo>,
+    /// near-miss counterparts that scored just below the match threshold,
+    /// surfaced so a human can review almost-equivalent features.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub alternatives: Vec<FeatureAlternative>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct FeatureAlternative {
+    pub side: String,
+    pub name: String,
+    pub score: u8,
+}
+
+/// Semantic similarity between a fatality feature and a velocity feature.
+/// Combines name similarity, referenced-symbol overlap (signatures, interfaces,
+/// hooks) and summary keyword overlap. A shared name alone is NOT enough —
+/// generic names like "misc" exist in both projects meaning different things,
+/// so symbol evidence is required to reach high confidence.
+fn feature_pair_score(f: &FeatureInfo, v: &FeatureInfo) -> f64 {
+    let fn_ = normalize(&f.name);
+    let vn = normalize(&v.name);
+
+    // name token jaccard
+    let ftoks: BTreeSet<&str> = fn_.split(' ').filter(|t| !t.is_empty()).collect();
+    let vtoks: BTreeSet<&str> = vn.split(' ').filter(|t| !t.is_empty()).collect();
+    let name_score = if ftoks.is_empty() || vtoks.is_empty() {
+        0.0
+    } else {
+        let inter = ftoks.intersection(&vtoks).count();
+        let union = ftoks.union(&vtoks).count();
+        inter as f64 / union.max(1) as f64
+    };
+    // exact/containment boosts the name component but caps below "proven"
+    let name_boost = if fn_ == vn {
+        0.35
+    } else if !fn_.is_empty() && (vn.contains(&fn_) || fn_.contains(&vn)) {
+        0.20
+    } else {
+        0.0
+    };
+
+    // overlap of referenced symbols (signatures + interfaces + hooks)
+    let fsym: BTreeSet<String> = f
+        .signatures
+        .iter()
+        .chain(f.interfaces.iter())
+        .chain(f.hooks.iter())
+        .map(|s| normalize(s))
+        .collect();
+    let vsym: BTreeSet<String> = v
+        .signatures
+        .iter()
+        .chain(v.interfaces.iter())
+        .chain(v.hooks.iter())
+        .map(|s| normalize(s))
+        .collect();
+    let (sym_jaccard, sym_inter) = if fsym.is_empty() || vsym.is_empty() {
+        (0.0, 0usize)
+    } else {
+        let inter = fsym.intersection(&vsym).count();
+        let union = fsym.union(&vsym).count();
+        (inter as f64 / union.max(1) as f64, inter)
+    };
+    // any real shared symbol is strong evidence on its own
+    let sym_evidence = if sym_inter >= 3 {
+        0.45
+    } else if sym_inter >= 1 {
+        0.25
+    } else {
+        0.0
+    };
+
+    // summary keyword overlap (summaries are PT-BR free text; weak signal)
+    let fw: BTreeSet<String> = f
+        .summary
+        .split_whitespace()
+        .map(normalize)
+        .filter(|w| w.len() > 4)
+        .collect();
+    let vw: BTreeSet<String> = v
+        .summary
+        .split_whitespace()
+        .map(normalize)
+        .filter(|w| w.len() > 4)
+        .collect();
+    let sum_score = if fw.is_empty() || vw.is_empty() {
+        0.0
+    } else {
+        let inter = fw.intersection(&vw).count();
+        let union = fw.union(&vw).count();
+        inter as f64 / union.max(1) as f64
+    };
+
+    // fatality hooks/ files pair naturally with velocity hooks category
+    let group_bonus = if f.group == "hooks" && v.category == "hooks" {
+        0.10
+    } else {
+        0.0
+    };
+
+    let combined =
+        name_score * 0.30 + name_boost + sym_jaccard * 0.15 + sym_evidence + sum_score * 0.15 + group_bonus;
+    combined.min(1.0)
+}
+
+fn build_feature_pairs(csgo_feats: &[FeatureInfo], vel_feats: &[FeatureInfo]) -> Vec<FeaturePair> {
+    // score every candidate pair, then assign globally best-first so a weak
+    // greedy match can never steal a counterpart from its true feature.
+    let mut scored: Vec<(usize, usize, f64)> = Vec::new();
+    for (i, f) in csgo_feats.iter().enumerate() {
+        for (j, v) in vel_feats.iter().enumerate() {
+            let s = feature_pair_score(f, v);
+            if s >= 0.50 {
+                scored.push((i, j, s));
+            }
+        }
+    }
+    scored.sort_by(|a, b| b.2.partial_cmp(&a.2).unwrap_or(std::cmp::Ordering::Equal));
+
+    let mut used_f = vec![false; csgo_feats.len()];
+    let mut used_v = vec![false; vel_feats.len()];
+    let mut matched: Vec<(usize, usize, u8)> = Vec::new();
+    for &(i, j, s) in &scored {
+        if used_f[i] || used_v[j] {
+            continue;
+        }
+        used_f[i] = true;
+        used_v[j] = true;
+        matched.push((i, j, (s * 100.0).round() as u8));
+    }
+
+    // near-miss alternatives: best-scoring counterpart that ended up unused
+    let alt_for = |fi: usize, is_velocity_side: bool| -> Vec<FeatureAlternative> {
+        let mut alts: Vec<(usize, f64)> = Vec::new();
+        for &(i, j, s) in &scored {
+            let relevant = if is_velocity_side { i == fi } else { j == fi };
+            if !relevant {
+                continue;
+            }
+            let (other_used, other) = if is_velocity_side {
+                (used_v[j], j)
+            } else {
+                (used_f[i], i)
+            };
+            if !other_used && s >= 0.35 {
+                alts.push((other, s));
+            }
+        }
+        alts.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal));
+        alts.dedup_by(|a, b| a.0 == b.0);
+        alts.into_iter()
+            .take(3)
+            .map(|(idx, s)| FeatureAlternative {
+                side: if is_velocity_side { "velocity" } else { "fatality" }.into(),
+                name: if is_velocity_side {
+                    vel_feats[idx].name.clone()
+                } else {
+                    csgo_feats[idx].name.clone()
+                },
+                score: (s * 100.0).round() as u8,
+            })
+            .collect()
+    };
+
+    let mut pairs: Vec<FeaturePair> = Vec::new();
+    for (i, j, conf) in matched {
+        pairs.push(FeaturePair {
+            relation: "matched".into(),
+            confidence: conf.max(50),
+            fatality: Some(csgo_feats[i].clone()),
+            velocity: Some(vel_feats[j].clone()),
+            alternatives: Vec::new(),
+        });
+    }
+    for (i, f) in csgo_feats.iter().enumerate() {
+        if used_f[i] {
+            continue;
+        }
+        pairs.push(FeaturePair {
+            relation: "fatality_only".into(),
+            confidence: 0,
+            fatality: Some(f.clone()),
+            velocity: None,
+            alternatives: alt_for(i, true),
+        });
+    }
+    for (j, v) in vel_feats.iter().enumerate() {
+        if used_v[j] {
+            continue;
+        }
+        pairs.push(FeaturePair {
+            relation: "velocity_only".into(),
+            confidence: 0,
+            fatality: None,
+            velocity: Some(v.clone()),
+            alternatives: alt_for(j, false),
+        });
+    }
+    pairs.sort_by(|a, b| {
+        b.confidence
+            .cmp(&a.confidence)
+            .then_with(|| a.relation.cmp(&b.relation))
+            .then_with(|| {
+                let an = a.fatality.as_ref().or(a.velocity.as_ref()).map(|x| &x.name);
+                let bn = b.fatality.as_ref().or(b.velocity.as_ref()).map(|x| &x.name);
+                an.cmp(&bn)
+            })
+    });
+    pairs
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Report {
+    pub generated_at: u64,
+    pub csgo_root: String,
+    pub cs2_root: String,
+    pub errors: Vec<String>,
+    pub categories: BTreeMap<String, CategoryReport>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub features: Vec<FeatureInfo>,
+    #[serde(default)]
+    pub feature_pairs: Vec<FeaturePair>,
+}
+
+type Snapshot = BTreeMap<String, Vec<Record>>;
+
+pub fn refresh(project_root: &Path, cs2_root: &Path) -> Result<PathBuf> {
+    let rage_root = project_root
+        .parent()
+        .context("cs2 project has no RAGE parent")?;
+    let csgo_root = rage_root.join("sources/CSGO/fatality-source-fixed");
+    let comparison_root = project_root.join("comparison");
+    let csgo_output = comparison_root.join("csgo");
+    let cs2_output = comparison_root.join("cs2");
+    fs::create_dir_all(&csgo_output)?;
+    fs::create_dir_all(&cs2_output)?;
+
+    let mut errors = Vec::new();
+    let csgo = match extract_csgo(&csgo_root) {
+        Ok(snapshot) => snapshot,
+        Err(error) => {
+            errors.push(format!("CSGO extraction: {error:#}"));
+            empty_snapshot()
+        }
+    };
+    let cs2 = extract_cs2(cs2_root, &mut errors);
+    write_snapshot(&csgo_output, &csgo)?;
+    write_snapshot(&cs2_output, &cs2)?;
+
+    let mut categories = BTreeMap::new();
+    for category in CATEGORIES {
+        let left = csgo.get(*category).map(Vec::as_slice).unwrap_or_default();
+        let right = cs2.get(*category).map(Vec::as_slice).unwrap_or_default();
+        categories.insert((*category).to_string(), compare(left, right));
+    }
+    let mut feature_pairs = Vec::new();
+    let report = Report {
+        generated_at: std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_secs(),
+        csgo_root: csgo_root.display().to_string(),
+        cs2_root: cs2_root.display().to_string(),
+        errors,
+        categories,
+        features: {
+            let mut f = extract_features(&csgo_root);
+            let vel_root = rage_root.join("sources/CS2/velocity-fixed-main");
+            let vel = extract_velocity_features(&vel_root);
+            feature_pairs = build_feature_pairs(&f, &vel);
+            f.extend(vel);
+            f
+        },
+        feature_pairs,
+    };
+    let report_path = comparison_root.join("comparison.json");
+    fs::write(&report_path, serde_json::to_vec_pretty(&report)?)?;
+    Ok(report_path)
+}
+
+/// Scan the fatality feature/hook sources for the signatures, interfaces and
+/// hooked functions each one references, and pair them with a short summary.
+/// The result powers the viewer's "Fatality Features" tab (group = features|hooks).
+fn extract_features(root: &Path) -> Vec<FeatureInfo> {
+    let mut out = Vec::new();
+    for group in ["features", "hooks"] {
+        let dir = root.join(group);
+        let Ok(entries) = fs::read_dir(&dir) else { continue };
+        let mut files: Vec<_> = entries
+            .flatten()
+            .map(|e| e.path())
+            .filter(|p| p.extension().and_then(|x| x.to_str()) == Some("cpp"))
+            .collect();
+        files.sort();
+        for path in files {
+            let name = path
+                .file_stem()
+                .and_then(|n| n.to_str())
+                .unwrap_or("")
+                .to_string();
+            let Ok(text) = fs::read_to_string(&path) else { continue };
+            let get = |pat: &str, cap: usize| -> Vec<String> {
+                let mut v: Vec<String> = text
+                    .split_whitespace()
+                    .filter_map(|t| {
+                        if t.contains(pat) {
+                            let s = t.trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '_');
+                            Some(s.to_string())
+                        } else {
+                            None
+                        }
+                    })
+                    .collect();
+                v.sort();
+                v.dedup();
+                v.truncate(cap);
+                v
+            };
+            let sigs = get("sig_", 24)
+                .into_iter()
+                .filter(|s| !s.is_empty() && s != "sig_rel")
+                .collect::<Vec<_>>();
+            let ifaces: Vec<String> = {
+                let mut set = BTreeSet::new();
+                let mut rest = text.as_str();
+                while let Some(idx) = rest.find("interfaces::") {
+                    rest = &rest[idx + "interfaces::".len()..];
+                    let name: String = rest
+                        .chars()
+                        .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+                        .collect();
+                    if !name.is_empty() {
+                        set.insert(name);
+                    }
+                }
+                set.into_iter().take(24).collect()
+            };
+            let hooks = get("hook::", 12)
+                .into_iter()
+                .map(|h| h.trim_start_matches("hook::").to_string())
+                .collect::<Vec<_>>();
+            let summary = feature_summary(group, &name);
+            let category = path
+                .parent()
+                .and_then(|p| p.file_name())
+                .and_then(|n| n.to_str())
+                .unwrap_or("uncategorized")
+                .to_string();
+            let code_snippet = extract_code_snippet(&text);
+            out.push(FeatureInfo {
+                group: group.to_string(),
+                name,
+                category,
+                summary: summary.to_string(),
+                signatures: sigs,
+                interfaces: ifaces,
+                hooks,
+                code_snippet,
+            });
+        }
+    }
+    out
+}
+
+/// Extract the first ~20 lines of meaningful code from a source file,
+/// skipping preprocessor includes, blank lines, and comment-only lines.
+fn extract_code_snippet(text: &str) -> String {
+    let mut lines = Vec::new();
+    let mut skipped = 0usize;
+    for line in text.lines() {
+        let trimmed = line.trim();
+        if trimmed.is_empty()
+            || trimmed.starts_with("#include")
+            || trimmed.starts_with("#pragma")
+            || trimmed.starts_with("//")
+            || trimmed.starts_with("/*")
+        {
+            skipped += 1;
+            if skipped > 50 {
+                break;
+            }
+            continue;
+        }
+        lines.push(line.trim_end());
+        if lines.len() >= 20 {
+            break;
+        }
+    }
+    lines.join("\n")
+}
+
+/// Scan velocity-CS2 feature/hook sources (core/features/*/impl/*.cpp,
+/// core/hooks/impl/*.cpp) for PATTERN(), g_memory->get_method, and
+/// vtable references, pair them with a short summary, and produce a
+/// FeatureInfo list analogous to the fatality one.
+fn extract_velocity_features(root: &Path) -> Vec<FeatureInfo> {
+    let mut out = Vec::new();
+    let core = root.join("cs2/velocity-cs2/project/core");
+    if !core.is_dir() {
+        return out;
+    }
+
+    // Walk features/*/*.cpp, hooks/impl/*.cpp and systems/impl/*.cpp
+    let mut cpps: Vec<PathBuf> = Vec::new();
+    if let Ok(entries) = fs::read_dir(core.join("features")) {
+        for entry in entries.flatten() {
+            let impl_dir = entry.path().join("impl");
+            if impl_dir.is_dir() {
+                collect_source_files(&impl_dir, &mut cpps).ok();
+            }
+        }
+    }
+    let hooks_dir = core.join("hooks/impl");
+    if hooks_dir.is_dir() {
+        collect_source_files(&hooks_dir, &mut cpps).ok();
+    }
+    // systems are shared building blocks (input, prediction, tracing...) —
+    // include them so their pattern/vtable usage shows up in the comparison too.
+    let systems_dir = core.join("systems/impl");
+    if systems_dir.is_dir() {
+        collect_source_files(&systems_dir, &mut cpps).ok();
+    }
+    cpps.sort();
+
+    for path in &cpps {
+        let Ok(text) = fs::read_to_string(path) else { continue };
+        let relative = path
+            .strip_prefix(&core)
+            .unwrap_or(path)
+            .display()
+            .to_string()
+            .replace('\\', "/");
+
+        // Derive group and category from path:
+        //   features/combat/impl/legit.cpp -> category=combat
+        //   hooks/impl/cheat.cpp           -> category=hooks
+        //   systems/impl/input.cpp         -> category=systems
+        let (category, is_hooks) = if relative.starts_with("features/") {
+            let rest = &relative["features/".len()..];
+            (rest.split('/').next().unwrap_or("uncategorized").to_string(), false)
+        } else if relative.starts_with("hooks/") {
+            ("hooks".to_string(), true)
+        } else if relative.starts_with("systems/") {
+            ("systems".to_string(), false)
+        } else {
+            ("uncategorized".to_string(), false)
+        };
+
+        let name = path
+            .file_stem()
+            .and_then(|n| n.to_str())
+            .unwrap_or("")
+            .to_string();
+
+        // Extract PATTERN (patterns::xxx) / PATTERN(patterns::xxx) names.
+        // Tolerant to arbitrary whitespace between the macro, paren and argument.
+        let patterns: Vec<String> = {
+            let mut v: Vec<String> = Vec::new();
+            let mut rest: &str = &text;
+            while let Some(idx) = rest.find("PATTERN") {
+                rest = rest[idx + "PATTERN".len()..].trim_start();
+                if !rest.starts_with('(') {
+                    continue;
+                }
+                rest = &rest[1..];
+                let end = match rest.find(')') {
+                    Some(e) => e,
+                    None => break,
+                };
+                let inner = rest[..end].trim();
+                let pname = inner
+                    .split("::")
+                    .last()
+                    .unwrap_or(inner)
+                    .trim_matches(|c: char| c.is_whitespace() || c == '"');
+                if pname.len() > 2 && pname != "name" {
+                    v.push(pname.to_string());
+                }
+                rest = &rest[end + 1..];
+            }
+            v.sort();
+            v.dedup();
+            v
+        };
+
+        // Hook registrations look like: xs ("hook_name"), PATTERN (patterns::x)
+        let hook_names: Vec<String> = {
+            let mut v = Vec::new();
+            let mut rest: &str = &text;
+            while let Some(idx) = rest.find("xs") {
+                rest = rest[idx + "xs".len()..].trim_start();
+                if !rest.starts_with('(') {
+                    continue;
+                }
+                rest = &rest[1..];
+                let end = match rest.find(')') {
+                    Some(e) => e,
+                    None => break,
+                };
+                let hname = rest[..end]
+                    .trim()
+                    .trim_matches(|c: char| c == '"' || c.is_whitespace());
+                if !hname.is_empty() && hname.len() > 2 {
+                    v.push(hname.to_string());
+                }
+                rest = &rest[end + 1..];
+            }
+            v.sort();
+            v.dedup();
+            v.truncate(16);
+            v
+        };
+
+        // g_memory->get_method calls (direct vtable slot usage), if any
+        let vtable_methods: Vec<String> = {
+            let mut v = Vec::new();
+            for line in text.lines() {
+                if line.contains("get_method") {
+                    if let Some(idx) = line.find("get_method") {
+                        let after = &line[idx..];
+                        if let Some(idx2) = after.find('(') {
+                            let args = &after[idx2 + 1..];
+                            if let Some(idx3) = args.find(')') {
+                                let args_str = &args[..idx3];
+                                let parts: Vec<&str> = args_str.split(',').collect();
+                                if parts.len() >= 2 {
+                                    v.push(format!("vtable[{}]", parts[1].trim()));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            v.sort();
+            v.dedup();
+            v
+        };
+
+        let summary = if is_hooks {
+            format!(
+                "Hook do velocity: intercepta funções do jogo via assinaturas de memória ({} hook{} registrado{}, {} pattern{} usada{}).",
+                hook_names.len(), plural(hook_names.len()), plural(hook_names.len()),
+                patterns.len(), plural(patterns.len()), plural(patterns.len())
+            )
+        } else {
+            match velocity_feature_summary(&name) {
+                Some(s) => s.to_string(),
+                None => format!(
+                    "Feature do velocity ({}): usa {} pattern{} do engine via PATTERN(). Clique nos chips abaixo pra ver o nome e abrir no SDK.",
+                    name,
+                    patterns.len(),
+                    plural(patterns.len())
+                ),
+            }
+        };
+        let code_snippet = extract_code_snippet(&text);
+
+        out.push(FeatureInfo {
+            group: "velocity".to_string(),
+            name: if is_hooks { format!("hook_{name}") } else { name },
+            category,
+            summary: summary.to_string(),
+            signatures: patterns,
+            interfaces: vtable_methods,
+            hooks: hook_names,
+            code_snippet,
+        });
+    }
+    out
+}
+
+fn plural(n: usize) -> &'static str {
+    if n == 1 {
+        ""
+    } else {
+        "s"
+    }
+}
+
+/// Known one-liners for velocity features; None falls back to an
+/// auto-generated description based on the extracted patterns.
+fn velocity_feature_summary(name: &str) -> Option<&'static str> {
+    Some(match name {
+        "agents" => "Agent changer: altera o model do player local para skins de agent.",
+        "econ_item_system" => "Sistema EconItem: inicializa cache de itens econ para skins.",
+        "gloves" => "Glove changer: substitui o modelo de luvas do player.",
+        "guns" => "Gun changer: altera skins de armas durante a sessão.",
+        "knives" => "Knife changer: substitui o modelo de faca.",
+        "model_changer" => "Model changer: altera modelo de player completo.",
+        "extrapolation" => "Lag compensation: prediz movimento futuro com base em latência.",
+        "legit" => "Legit aimbot: assistência sutil de mira.",
+        "misc" => "Misc combat: anti-aim, jitter, freestanding.",
+        "rage" => "Ragebot: mira agressiva com priorização por chance de hit.",
+        "shared" => "Shared combat: penetração, extrapolation e utils compartilhados.",
+        "item.chams" => "Item chams: material custom em armas/world模型s.",
+        "item.glow" => "Item glow: glow em itens no chão.",
+        "item.overlay" => "Item overlay: ESP de itens/world模型s.",
+        "other.overlay" => "Other overlay: ESP de entidades diversas.",
+        "player.chams" => "Player chams: material custom em players.",
+        "player.glow" => "Player glow: glow em players.",
+        "player.overlay" => "Player overlay: ESP box/health/name em players.",
+        "projectile.overlay" => "Projectile overlay: ESP de granadas projetadas.",
+        "projectile.tracers" => "Projectile tracers: linhas de predição de granadas.",
+        "camera" => "Camera: third-person e FOV custom.",
+        "dlight" => "Dynamic light: lanterna custom seguindo arma.",
+        "hud" => "HUD: elementos custom de HUD/informações.",
+        "impacts" => "Impacts: marcadores de impacto em superfícies.",
+        "other" => "Miscellaneous: features diversas de world/movement.",
+        "projectile.trajectory" => "Projectile trajectory: predição de trajetória de granadas.",
+        "removals" => "Removals: remove elementos visuais indesejados.",
+        "scoreboard_weapons" => "Scoreboard weapons: mostra armas no scoreboard.",
+        "airstrafe" => "Autostrafer: redireciona mouse para bunnyhop no ar.",
+        "bunnyhop" => "Bunnyhop: pula automaticamente ao tocar no chão.",
+        "edgebug" => "Edgebug: timing de duck para anular dano de queda.",
+        "edgejump" => "Edgejump: pulo no último frame de uma borda.",
+        "edgestop" => "Edgestop: trava na borda em vez de cair.",
+        "fastladder" => "Fast ladder: subida rápida em escadas/ladders.",
+        "jumpbug" => "Jumpbug: timing de duck+salt para evitar dano.",
+        "slowwalk" => "Slow walk: velocidade reduzida controlada.",
+        "test_strafer" => "Test strafer: testes de movement helpers.",
+        "motion_blur" => "Motion blur: efeito de blur em movimento.",
+        "scene" => "Scene: renderização de cena/world.",
+        "smoke" => "Smoke: manipulação de smoke grenades.",
+        "weather" => "Weather: controle de clima/visibilidade.",
+        "cheat" => "Cheat hooks: hooks principais do cheat (init, frame, etc).",
+        "utility" => "Utility: helpers de memória, crypto, anti-debug.",
+        _ => return None,
+    })
+}
+
+fn feature_summary(group: &str, name: &str) -> &'static str {
+    // Fatality feature/hook one-liners. Everything not listed falls back
+    // to a generic note so the catalog always renders something useful.
+    let key = if group == "hooks" { format!("hook::{name}") } else { format!("feat::{name}") };
+    match key.as_str() {
+        "feat::aimbot" => "Ragebot: seleciona alvos, resolve hitboxes e decide quando disparar com base na constatação dos alvos, a arma da vez e a janela de lag/legit.",
+        "feat::aimbot_helpers" => "Ajudantes compartilhados do ragebot: scans de alvos, autostop e heurística de priorização.",
+        "feat::animations" => "Animações locais corrigidas/forçadas (visual do player que os outros veem), incluindo snapping, layers e model bones.",
+        "feat::antiaim" => "Anti-aim: controla yaw/pitch e passes de animação para dificultar o hit dos inimigos.",
+        "feat::autostrafer" => "Autostrafer no ar: redireciona o mouse para maximizar velocidade em bunnyhop.",
+        "feat::beams" => "Beams/efeitos simulados (traçadores custom de balas, explosões, etc.).",
+        "feat::bone_setup" => "Cálculo de bones/poses do player para criação fiel do alvo (espelhado de matrizes).",
+        "feat::chams" => "Chams: cor sólida/fresnel/normal nos materiais dos players, com suporte a material custom.",
+        "feat::console_log" => "Log no console do jogo: mensagens informativas do cheat.",
+        "feat::entity_rendering" => "Renderização de entidades adicionais (radar custom, mundo) via material system.",
+        "feat::flashlight" => "Lanterna custom (flashlight) seguindo a câmera/arma, com luz direcional.",
+        "feat::freestanding" => "Freestanding: vira o antiaim para o lado detectado como assistível pelos inimigos.",
+        "feat::glow" => "Glow em players/entidades (caixa brilhante) via glow object manager.",
+        "feat::grenade_pred" => "Predição de granadas: desenha trajetória/impacto de HE, flash, smoke e molotov.",
+        "feat::hitmarker" => "Hitmarker na tela quando acerta o inimigo (com som opcional).",
+        "feat::hitscan" => "Hitscan (HvH): dispara em múltiplos alvos numa mesma execução de shoot.",
+        "feat::inventorychanger" => "Inventory changer: skin/agente/nametag/vagas via econ na conta local.",
+        "feat::knifebot" => "Knifebot: tenta facar inimigos quando em alcance ideal (backstab).",
+        "feat::lag_compensation" => "Lag compensation: armazena snapshots e resolve o melhor momento de tiro num alvo.",
+        "feat::legit" => "Legit assist: aim assist sutil, triggers e anti-recoil para uso em servidores comuns.",
+        "feat::misc" => "Misc: reveal ranks, set clantag, killfeed control, deathnotice limit, smoke clearing e checksum.",
+        "feat::mt" => "Multi-threading: infraestrutura de threadpool usada pelo scan de alvos.",
+        "feat::player_log" => "Log de players vistos (nome, hp, keystrokes) para uso interno no menu.",
+        "feat::playerperf" => "Perf de players: coleta de métricas de latência/frames por jogador.",
+        "feat::prediction" => "Prediction engine: simula o movimento local (tickbase, latency, commands) para decidir tiros.",
+        "feat::resolver" => "Resolver: estima o side/do antiaim inimigo e ajusta o tiro (resolve).",
+        "feat::shared_data" => "Dados compartilhados entre features (voicedata/constructor).",
+        "feat::skinchanger" => "Skin changer: modelos, skins, agents, gloves e statrak customizados.",
+        "feat::sound_esp" => "Sound ESP: indica visualmente sons de passos/tiros/armas inimigas.",
+        "feat::thirdperson" => "Third-person: câmera atrás do player (with camera-offset).",
+        "feat::tickbase" => "Tickbase manipulation: reorder/shift dos comandos para o ragebot.",
+        "feat::visuals" => "Visuals: ESP box/health/name/ammo, chams de parede, glow & mais no mundo.",
+        "feat::wall_penetration" => "Autowall: trail da bala, dano através de paredes e cálculo de penetração.",
+        "hook::con_vars" => "Hook de cvar: intercepta leitura/escrita de cvars para esconder o cheat.",
+        "hook::create_move" => "CreateMove/CL_Move: cria e despacha usercmds (entrada, subtick, escala de mouse).",
+        "hook::do_post_screen_space_effects" => "Pós-processamento de tela: onde o glow/grain custom é aplicado.",
+        "hook::draw_model_execute" => "DrawModelExecute: chams e hides de modelo por material.",
+        "hook::emit_sound" => "EmitSound: omite/permite sons (som de steps, passos) para sound ESP.",
+        "hook::estimate_abs_velocity" => "EstimateAbsVelocity: vel absoluta precisa para predição/autostrafer.",
+        "hook::find_material" => "FindMaterial: intercepta material lookups (usado pelos chams).",
+        "hook::frame_stage_notify" => "FrameStageNotify: hooks por estágio de frame (update, render).",
+        "hook::is_box_visible" => "IsBoxVisible: otimiza visibilidade de caixas (freestanding).",
+        "hook::is_connected" => "IsConnected: controla estado de conexão/inventário.",
+        "hook::level_init_post_entity" => "LevelInit post-entity: reinicializa caches ao trocar de mapa.",
+        "hook::level_shutdown" => "LevelShutdown: limpa estado quando sai do mapa.",
+        "hook::lua" => "Lua engine hook: registra a VM Lua do cheat e executa scripts.",
+        "hook::misc" => "Hooks miscelâneos: NTQueryVirtualMemory, handles e particle draw.",
+        "hook::net_props" => "NetProps: escrita otimizada de propriedades de rede (layers de animação).",
+        "hook::override_view" => "OverrideView: aplica fov/view model offsets e trace de olhar.",
+        "hook::packet_start" => "PacketStart: intercepta inicio de pacote/snapshot de rede.",
+        "hook::paint_traverse" => "PaintTraverse: onde o menu e o HUD custom são desenhados (via panel).",
+        "hook::physics_simulate" => "PhysicsSimulate: simulação física por command (predição de gravidade).",
+        "hook::player" => "Hooks de player: animstate/abs angles, calc view, eye pos e fire events.",
+        "hook::present" => "Present (DX): renderiza o quadro final (overlay/menu).",
+        "hook::process_input" => "ProcessInput: processa input do mouse/réticulo/hud (scope, reticle).",
+        "hook::render_view" => "RenderView: aplica pós-processamento e tweaks de câmera.",
+        "hook::reset" => "Reset (DX): re-cria buffers quando a resolução muda.",
+        "hook::run_command" => "RunCommand: executa comandos de input/prediction no client do player.",
+        "hook::scene_end" => "SceneEnd: última passada de render 3D (chams/esp do mundo).",
+        "hook::sequence" => "Sequence (CStudioHdr): controla efeitos e modelos de animação.",
+        "hook::setup_bones_calls" => "SetupBones: força/controla a montagem de bones para o alvo visual.",
+        "hook::wnd_proc" => "WndProc: captura teclado/mouse para o menu (sem perder input no jogo).",
+        _ => "Feature/hook do fatality (sem resumo específico ainda).",
+    }
+}
+
+fn empty_snapshot() -> Snapshot {
+    CATEGORIES
+        .iter()
+        .map(|category| ((*category).to_string(), Vec::new()))
+        .collect()
+}
+
+fn write_snapshot(root: &Path, snapshot: &Snapshot) -> Result<()> {
+    for category in CATEGORIES {
+        let records = snapshot
+            .get(*category)
+            .map(Vec::as_slice)
+            .unwrap_or_default();
+        fs::write(
+            root.join(format!("{category}.json")),
+            serde_json::to_vec_pretty(records)?,
+        )?;
+    }
+    Ok(())
+}
+
+fn extract_csgo(root: &Path) -> Result<Snapshot> {
+    if !root.is_dir() {
+        anyhow::bail!("source directory not found: {}", root.display());
+    }
+    let mut snapshot = empty_snapshot();
+    let mut files = Vec::new();
+    collect_source_files(root, &mut files)?;
+    files.sort();
+
+    for path in files {
+        let Ok(text) = fs::read_to_string(&path) else {
+            continue;
+        };
+        let relative = path
+            .strip_prefix(root)
+            .unwrap_or(&path)
+            .display()
+            .to_string();
+        let mut class_ctx: Option<String> = None;
+        let mut vtable_slot = 0usize;
+        for (index, line) in text.lines().enumerate() {
+            let trimmed = line.trim();
+            let line_number = index + 1;
+            if let Some((name, value)) = parse_constexpr(trimmed) {
+                let category = if name.starts_with("sig_") {
+                    Some("patterns")
+                } else if name.starts_with("interface_") {
+                    Some("interfaces")
+                } else if name.to_ascii_lowercase().contains("offset") {
+                    Some("offsets")
+                } else {
+                    None
+                };
+                if let Some(category) = category {
+                    push_record(
+                        &mut snapshot,
+                        category,
+                        name,
+                        value,
+                        "",
+                        "",
+                        &relative,
+                        line_number,
+                        trimmed,
+                    );
+                }
+            }
+            if !trimmed.starts_with("#define")
+                && let Some((value, name)) = parse_macro_call(trimmed, "VFUNC")
+            {
+                push_record(
+                    &mut snapshot,
+                    "vtables",
+                    &name,
+                    &value,
+                    "",
+                    "",
+                    &relative,
+                    line_number,
+                    trimmed,
+                );
+            }
+            update_class_ctx(trimmed, &mut class_ctx, &mut vtable_slot);
+            if let Some(vmethod) = parse_virtual_method(trimmed, &class_ctx) {
+                vtable_slot += 1;
+                push_record(
+                    &mut snapshot,
+                    "vtables",
+                    &vmethod.name,
+                    &vtable_slot.to_string(),
+                    "",
+                    &vmethod.class,
+                    &relative,
+                    line_number,
+                    trimmed,
+                );
+            }
+            if !trimmed.starts_with("#define")
+                && let Some((name, value)) = parse_mfunc(trimmed)
+            {
+                push_record(
+                    &mut snapshot,
+                    "patterns",
+                    &name,
+                    &value,
+                    "",
+                    "MFUNC",
+                    &relative,
+                    line_number,
+                    trimmed,
+                );
+            }
+            for macro_name in ["OFFSET", "POFFSET", "AOFFSET", "APOFFSET"] {
+                if let Some((name, value)) = parse_macro_call(trimmed, macro_name) {
+                    push_record(
+                        &mut snapshot,
+                        "schemas",
+                        &name,
+                        &value,
+                        "",
+                        "",
+                        &relative,
+                        line_number,
+                        trimmed,
+                    );
+                }
+            }
+            if let Some(name) = single_macro_arg(trimmed, "var") {
+                push_record(
+                    &mut snapshot,
+                    "convars",
+                    &name,
+                    "",
+                    "",
+                    "",
+                    &relative,
+                    line_number,
+                    trimmed,
+                );
+            }
+            for token in identifier_tokens(trimmed) {
+                if (token.ends_with("PB") || token.contains("Msg_")) && token.len() > 2 {
+                    push_record(
+                        &mut snapshot,
+                        "protobufs",
+                        token,
+                        "",
+                        "",
+                        "",
+                        &relative,
+                        line_number,
+                        trimmed,
+                    );
+                }
+            }
+            if let Some((name, value)) = parse_button_define(trimmed) {
+                push_record(
+                    &mut snapshot,
+                    "buttons",
+                    &name,
+                    &value,
+                    "",
+                    "",
+                    &relative,
+                    line_number,
+                    trimmed,
+                );
+            }
+            for literal in string_literals(trimmed) {
+                if literal.starts_with("weapon_") {
+                    push_record(
+                        &mut snapshot,
+                        "weapons",
+                        &literal,
+                        "",
+                        "",
+                        "",
+                        &relative,
+                        line_number,
+                        trimmed,
+                    );
+                }
+                if looks_like_event(trimmed, &literal) {
+                    push_record(
+                        &mut snapshot,
+                        "gameevents",
+                        &literal,
+                        "",
+                        "",
+                        "",
+                        &relative,
+                        line_number,
+                        trimmed,
+                    );
+                }
+            }
+        }
+    }
+    dedupe_snapshot(&mut snapshot);
+    Ok(snapshot)
+}
+
+fn extract_cs2(root: &Path, errors: &mut Vec<String>) -> Snapshot {
+    let mut snapshot = empty_snapshot();
+    let mut read = |path: &str| -> Value {
+        let full = root.join(path);
+        match fs::read(&full)
+            .with_context(|| format!("read {}", full.display()))
+            .and_then(|bytes| {
+                serde_json::from_slice(&bytes).with_context(|| format!("parse {}", full.display()))
+            }) {
+            Ok(value) => value,
+            Err(error) => {
+                errors.push(format!("CS2 {path}: {error:#}"));
+                Value::Null
+            }
+        }
+    };
+
+    let patterns = read("patterns/patterns.json");
+    for item in patterns["patterns"].as_array().into_iter().flatten() {
+        json_record(
+            &mut snapshot,
+            "patterns",
+            item["name"].as_str().unwrap_or(""),
+            display_json(&item["rva"]),
+            item["module"].as_str().unwrap_or(""),
+            item["prototype"].as_str().unwrap_or(""),
+            "patterns/patterns.json",
+        );
+    }
+
+    let offsets = read("offsets/offsets.json");
+    for (module, values) in object_entries(&offsets) {
+        for (name, value) in object_entries(values) {
+            json_record(
+                &mut snapshot,
+                "offsets",
+                name,
+                display_json(value),
+                module,
+                "",
+                "offsets/offsets.json",
+            );
+        }
+    }
+
+    let buttons = read("buttons.json");
+    for (module, values) in object_entries(&buttons) {
+        for (name, value) in object_entries(values) {
+            json_record(
+                &mut snapshot,
+                "buttons",
+                name,
+                display_json(value),
+                module,
+                "",
+                "buttons.json",
+            );
+        }
+    }
+
+    let protobufs = read("protobufs/protobufs.json");
+    for (module, messages) in object_entries(&protobufs) {
+        for (name, info) in object_entries(messages) {
+            json_record(
+                &mut snapshot,
+                "protobufs",
+                name,
+                display_json(&info["size"]),
+                module,
+                "message",
+                "protobufs/protobufs.json",
+            );
+        }
+    }
+
+    let vtables = read("interfaces/vtables.json");
+    for (module, interfaces) in object_entries(&vtables["modules"]) {
+        for (interface, info) in object_entries(interfaces) {
+            let method_count = info["methods"].as_array().map(Vec::len).unwrap_or(0);
+            json_record(
+                &mut snapshot,
+                "interfaces",
+                interface,
+                method_count.to_string(),
+                module,
+                info["rtti_class"].as_str().unwrap_or(""),
+                "interfaces/vtables.json",
+            );
+            for method in info["methods"].as_array().into_iter().flatten() {
+                let name = method["name"]
+                    .as_str()
+                    .filter(|name| !name.is_empty())
+                    .map(str::to_string)
+                    .unwrap_or_else(|| {
+                        format!("{interface}::method_{}", display_json(&method["index"]))
+                    });
+                json_record(
+                    &mut snapshot,
+                    "vtables",
+                    &name,
+                    display_json(&method["index"]),
+                    module,
+                    interface,
+                    "interfaces/vtables.json",
+                );
+            }
+        }
+    }
+
+    let schemas = read("schemas/schemas.json");
+    for (module, data) in object_entries(&schemas) {
+        for class in data["classes"].as_array().into_iter().flatten() {
+            let class_name = class["name"].as_str().unwrap_or("");
+            for field in class["fields"].as_array().into_iter().flatten() {
+                json_record(
+                    &mut snapshot,
+                    "schemas",
+                    field["name"].as_str().unwrap_or(""),
+                    display_json(&field["offset"]),
+                    module,
+                    class_name,
+                    "schemas/schemas.json",
+                );
+            }
+        }
+    }
+
+    let convars = read("convars/convars.json");
+    for key in ["convars", "commands"] {
+        for item in convars[key].as_array().into_iter().flatten() {
+            json_record(
+                &mut snapshot,
+                "convars",
+                item["name"].as_str().unwrap_or(""),
+                display_json(&item["value"]),
+                "",
+                key,
+                "convars/convars.json",
+            );
+        }
+    }
+
+    let events = read("gameevents/gameevents.json");
+    for item in events["events"].as_array().into_iter().flatten() {
+        json_record(
+            &mut snapshot,
+            "gameevents",
+            item["name"].as_str().unwrap_or(""),
+            display_json(&item["id"]),
+            "",
+            "",
+            "gameevents/gameevents.json",
+        );
+    }
+
+    let weapons = read("weapons/weapons.json");
+    for item in weapons["weapons"].as_array().into_iter().flatten() {
+        json_record(
+            &mut snapshot,
+            "weapons",
+            item["name"].as_str().unwrap_or(""),
+            display_json(&item["damage"]),
+            "client.dll",
+            "damage",
+            "weapons/weapons.json",
+        );
+    }
+    dedupe_snapshot(&mut snapshot);
+    snapshot
+}
+
+fn collect_source_files(root: &Path, output: &mut Vec<PathBuf>) -> Result<()> {
+    for entry in fs::read_dir(root)? {
+        let entry = entry?;
+        let path = entry.path();
+        if path.is_dir() {
+            collect_source_files(&path, output)?;
+        } else if matches!(
+            path.extension()
+                .and_then(|x| x.to_str())
+                .map(str::to_ascii_lowercase)
+                .as_deref(),
+            Some("h" | "hpp" | "cpp" | "cc" | "cxx" | "proto")
+        ) {
+            output.push(path);
+        }
+    }
+    Ok(())
+}
+
+fn parse_constexpr(line: &str) -> Option<(&str, &str)> {
+    if !line.contains("constexpr") || !line.contains('=') {
+        return None;
+    }
+    let (left, right) = line.split_once('=')?;
+    let name = left
+        .split_whitespace()
+        .last()?
+        .trim_matches(|c: char| c == '*' || c == '&');
+    if name.is_empty() || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') {
+        return None;
+    }
+    Some((name, right.split(';').next()?.trim()))
+}
+
+#[derive(Clone)]
+struct VirtualMethod {
+    name: String,
+    class: String,
+}
+
+/// Update the current enclosing class name when a class/struct declaration
+/// is seen, and reset the sequential vtable slot counter for a new class.
+fn update_class_ctx(trimmed: &str, class_ctx: &mut Option<String>, vtable_slot: &mut usize) {
+    if trimmed.starts_with('{') || trimmed.starts_with("};") || trimmed == "" {
+        // closing brace ends the previous class body
+        if trimmed.starts_with("};") {
+            *class_ctx = None;
+        }
+        return;
+    }
+    if let Some(rest) = trimmed.strip_prefix("class ").or_else(|| trimmed.strip_prefix("struct ")) {
+        let name = rest.split(|c: char| c.is_whitespace() || c == ':' || c == '{').next();
+        if let Some(name) = name
+            && !name.is_empty()
+            && name != "__declspec"
+            && !trimmed.contains(";")
+            && !trimmed.contains("(")
+        {
+            *class_ctx = Some(name.to_string());
+            *vtable_slot = 0;
+        }
+    }
+}
+
+/// Extract a `virtual ... name(args...)` method declaration from an interface
+/// header line, tagged with the enclosing class name.
+fn parse_virtual_method(trimmed: &str, class_ctx: &Option<String>) -> Option<VirtualMethod> {
+    if !trimmed.starts_with("virtual ") || trimmed.contains("= delete") {
+        return None;
+    }
+    // Strip the leading `virtual` keyword and any specifiers, then read the method
+    // name that immediately precedes the first `(`.
+    let after = &trimmed["virtual".len()..];
+    let paren = after.find('(')?.min(after.len());
+    let head = &after[..paren];
+    let name = head
+        .split_whitespace()
+        .fold(None, |acc: Option<&str>, tok| {
+            let t = tok.trim_matches(|c: char| c == '*' || c == '&' || c == '~');
+            if t.is_empty() || t.contains(':') || t.contains('<') || t.contains('=') {
+                acc
+            } else {
+                Some(t)
+            }
+        })?;
+    if name.is_empty() {
+        return None;
+    }
+    Some(VirtualMethod {
+        name: name.to_string(),
+        class: class_ctx.clone().unwrap_or_default(),
+    })
+}
+
+fn parse_macro_call(line: &str, macro_name: &str) -> Option<(String, String)> {
+    let start = line.find(&format!("{macro_name}("))? + macro_name.len() + 1;
+    let args = split_args(&line[start..]);
+    if args.len() < 2 {
+        return None;
+    }
+    if macro_name == "VFUNC" {
+        Some((args[0].trim().to_string(), function_name(&args[1])?))
+    } else {
+        Some((function_name(&args[0])?, args.last()?.trim().to_string()))
+    }
+}
+
+fn split_args(input: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut current = String::new();
+    let mut depth = 0i32;
+    for ch in input.chars() {
+        match ch {
+            '(' | '<' | '[' => {
+                depth += 1;
+                current.push(ch);
+            }
+            ')' if depth == 0 => {
+                if !current.trim().is_empty() {
+                    out.push(current.trim().to_string());
+                }
+                break;
+            }
+            ')' | '>' | ']' => {
+                depth -= 1;
+                current.push(ch);
+            }
+            ',' if depth == 0 => {
+                out.push(current.trim().to_string());
+                current.clear();
+            }
+            _ => current.push(ch),
+        }
+    }
+    out
+}
+
+fn function_name(value: &str) -> Option<String> {
+    let name = value
+        .split('(')
+        .next()?
+        .split_whitespace()
+        .last()?
+        .trim_matches(|c: char| c == '*' || c == '&');
+    (!name.is_empty()).then(|| name.to_string())
+}
+
+fn single_macro_arg(line: &str, macro_name: &str) -> Option<String> {
+    let start = line.find(&format!("{macro_name}("))? + macro_name.len() + 1;
+    let end = line[start..].find(')')? + start;
+    let value = line[start..end].trim();
+    (!value.is_empty() && value.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'))
+        .then(|| value.to_string())
+}
+
+fn parse_mfunc(line: &str) -> Option<(String, String)> {
+    let start = line.find("MFUNC(")? + 6;
+    let args = split_args(&line[start..]);
+    let function = function_name(args.first()?)?;
+    let signature = args
+        .get(2)?
+        .split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
+        .find(|token| token.starts_with("sig_"))?;
+    Some((signature.to_string(), function))
+}
+
+fn parse_button_define(line: &str) -> Option<(String, String)> {
+    let rest = line.strip_prefix("#define")?.trim();
+    let mut parts = rest.split_whitespace();
+    let name = parts.next()?.strip_prefix("IN_")?.to_ascii_lowercase();
+    Some((name, parts.collect::<Vec<_>>().join(" ")))
+}
+
+fn identifier_tokens(line: &str) -> Vec<&str> {
+    line.split(|c: char| !c.is_ascii_alphanumeric() && c != '_')
+        .filter(|s| !s.is_empty())
+        .collect()
+}
+
+fn string_literals(line: &str) -> Vec<String> {
+    let mut result = Vec::new();
+    let mut rest = line;
+    while let Some(start) = rest.find('"') {
+        rest = &rest[start + 1..];
+        let Some(end) = rest.find('"') else { break };
+        result.push(rest[..end].to_string());
+        rest = &rest[end + 1..];
+    }
+    result
+}
+
+fn looks_like_event(line: &str, literal: &str) -> bool {
+    literal.contains('_')
+        && !literal.contains('/')
+        && (line.to_ascii_lowercase().contains("event") || line.contains("FireEvent"))
+}
+
+fn push_record(
+    snapshot: &mut Snapshot,
+    category: &str,
+    name: &str,
+    value: &str,
+    module: &str,
+    context: &str,
+    source: &str,
+    line: usize,
+    raw: &str,
+) {
+    if name.is_empty() {
+        return;
+    }
+    snapshot
+        .entry(category.to_string())
+        .or_default()
+        .push(Record {
+            name: name.to_string(),
+            normalized: normalize(name),
+            value: value.to_string(),
+            module: module.to_string(),
+            context: context.to_string(),
+            source: source.to_string(),
+            line,
+            raw: raw.to_string(),
+        });
+}
+
+fn json_record(
+    snapshot: &mut Snapshot,
+    category: &str,
+    name: &str,
+    value: String,
+    module: &str,
+    context: &str,
+    source: &str,
+) {
+    push_record(
+        snapshot, category, name, &value, module, context, source, 0, "",
+    );
+}
+
+fn object_entries(value: &Value) -> impl Iterator<Item = (&str, &Value)> {
+    value
+        .as_object()
+        .into_iter()
+        .flat_map(|object| object.iter().map(|(key, value)| (key.as_str(), value)))
+}
+
+fn display_json(value: &Value) -> String {
+    match value {
+        Value::Null => String::new(),
+        Value::String(value) => value.clone(),
+        other => other.to_string(),
+    }
+}
+
+fn dedupe_snapshot(snapshot: &mut Snapshot) {
+    for records in snapshot.values_mut() {
+        records.sort_by(|a, b| {
+            (&a.normalized, &a.context, &a.value, &a.source, a.line).cmp(&(
+                &b.normalized,
+                &b.context,
+                &b.value,
+                &b.source,
+                b.line,
+            ))
+        });
+        records.dedup_by(|a, b| {
+            a.normalized == b.normalized && a.context == b.context && a.value == b.value
+        });
+    }
+}
+
+pub fn normalize(name: &str) -> String {
+    let mut expanded = String::new();
+    let mut previous_lower = false;
+    for ch in name.chars() {
+        if ch.is_ascii_uppercase() && previous_lower {
+            expanded.push(' ');
+        }
+        if ch.is_ascii_alphanumeric() {
+            expanded.push(ch.to_ascii_lowercase());
+        } else {
+            expanded.push(' ');
+        }
+        previous_lower = ch.is_ascii_lowercase();
+    }
+    let mut tokens: Vec<_> = expanded.split_whitespace().collect();
+    if tokens
+        .first()
+        .is_some_and(|token| ["sig", "dw", "interface", "hook"].contains(token))
+    {
+        tokens.remove(0);
+    }
+    tokens.join(" ")
+}
+
+fn compare(csgo: &[Record], cs2: &[Record]) -> CategoryReport {
+    let mut rows = Vec::with_capacity(csgo.len());
+    let mut exact = 0;
+    let mut similar = 0;
+    let mut missing = 0;
+    for source in csgo {
+        let mut ranked: Vec<(u8, &Record)> = cs2
+            .iter()
+            .map(|target| (similarity(source, target), target))
+            .filter(|(score, _)| *score >= 35)
+            .collect();
+        ranked.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.name.cmp(&b.1.name)));
+        ranked.truncate(3);
+        let status = if ranked
+            .first()
+            .is_some_and(|(score, target)| *score == 100 && source.normalized == target.normalized)
+        {
+            exact += 1;
+            "exact"
+        } else if ranked.is_empty() {
+            missing += 1;
+            "missing"
+        } else {
+            similar += 1;
+            "similar"
+        };
+        rows.push(ComparisonRow {
+            csgo: source.clone(),
+            status: status.to_string(),
+            candidates: ranked
+                .into_iter()
+                .map(|(confidence, target)| Candidate {
+                    name: target.name.clone(),
+                    value: target.value.clone(),
+                    module: target.module.clone(),
+                    context: target.context.clone(),
+                    confidence,
+                    source: target.source.clone(),
+                    line: target.line,
+                })
+                .collect(),
+        });
+    }
+    rows.sort_by(|a, b| {
+        a.csgo
+            .name
+            .cmp(&b.csgo.name)
+            .then_with(|| a.csgo.context.cmp(&b.csgo.context))
+    });
+    CategoryReport {
+        csgo_count: csgo.len(),
+        cs2_count: cs2.len(),
+        exact,
+        similar,
+        missing,
+        rows,
+    }
+}
+
+fn similarity(left: &Record, right: &Record) -> u8 {
+    if left.normalized == right.normalized && !left.normalized.is_empty() {
+        return 100;
+    }
+    let chars = normalized_similarity(&left.normalized, &right.normalized);
+    let tokens = token_similarity(&left.normalized, &right.normalized);
+    let context =
+        if !left.context.is_empty() && normalize(&left.context) == normalize(&right.context) {
+            1.0
+        } else {
+            0.0
+        };
+    ((chars * 0.65 + tokens * 0.25 + context * 0.10) * 99.0)
+        .round()
+        .clamp(0.0, 99.0) as u8
+}
+
+fn normalized_similarity(left: &str, right: &str) -> f64 {
+    let max_len = left.chars().count().max(right.chars().count());
+    if max_len == 0 {
+        return 0.0;
+    }
+    1.0 - levenshtein(left, right) as f64 / max_len as f64
+}
+
+fn token_similarity(left: &str, right: &str) -> f64 {
+    let left: BTreeSet<_> = left.split_whitespace().collect();
+    let right: BTreeSet<_> = right.split_whitespace().collect();
+    let union = left.union(&right).count();
+    if union == 0 {
+        0.0
+    } else {
+        left.intersection(&right).count() as f64 / union as f64
+    }
+}
+
+fn levenshtein(left: &str, right: &str) -> usize {
+    let right: Vec<char> = right.chars().collect();
+    let mut previous: Vec<usize> = (0..=right.len()).collect();
+    for (i, lc) in left.chars().enumerate() {
+        let mut current = vec![i + 1];
+        for (j, rc) in right.iter().enumerate() {
+            current.push(
+                (previous[j + 1] + 1)
+                    .min(current[j] + 1)
+                    .min(previous[j] + usize::from(lc != *rc)),
+            );
+        }
+        previous = current;
+    }
+    previous[right.len()]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn record(name: &str) -> Record {
+        Record {
+            name: name.into(),
+            normalized: normalize(name),
+            value: String::new(),
+            module: String::new(),
+            context: String::new(),
+            source: String::new(),
+            line: 0,
+            raw: String::new(),
+        }
+    }
+
+    #[test]
+    fn normalizes_engine_naming_styles() {
+        assert_eq!(normalize("sig_view_matrix"), "view matrix");
+        assert_eq!(normalize("dwViewMatrix"), "view matrix");
+    }
+
+    #[test]
+    fn exact_and_similar_matches_are_distinct() {
+        let report = compare(
+            &[record("sig_view_matrix"), record("animstate_reset")],
+            &[record("dwViewMatrix"), record("AnimGraphReset")],
+        );
+        assert_eq!(report.exact, 1);
+        assert_eq!(report.similar, 1);
+        assert_eq!(report.rows[0].candidates.len(), 1);
+    }
+
+    #[test]
+    fn macro_parser_reads_vfunc_name_and_index() {
+        assert_eq!(
+            parse_macro_call("VFUNC( 483, get_inaccuracy(), float(*)() )", "VFUNC"),
+            Some(("483".into(), "get_inaccuracy".into()))
+        );
+    }
+
+    #[test]
+    fn parses_mfunc_signature_and_button_definitions() {
+        assert_eq!(
+            parse_mfunc(
+                "MFUNC( reset(), void(*)(), make_offset( \"client.dll\", sig_animstate_reset ) )"
+            ),
+            Some(("sig_animstate_reset".into(), "reset".into()))
+        );
+        assert_eq!(
+            parse_button_define("#define IN_ATTACK (1 << 0)"),
+            Some(("attack".into(), "(1 << 0)".into()))
+        );
+    }
+
+    #[test]
+    fn missing_cs2_files_are_isolated() {
+        let root = std::env::temp_dir().join(format!("cs2-comparison-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("offsets")).unwrap();
+        fs::write(
+            root.join("offsets/offsets.json"),
+            r#"{"client.dll":{"dwViewMatrix":"0x10"}}"#,
+        )
+        .unwrap();
+        let mut errors = Vec::new();
+        let snapshot = extract_cs2(&root, &mut errors);
+        assert_eq!(snapshot["offsets"].len(), 1);
+        assert!(!errors.is_empty());
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn refresh_regenerates_comparison() {
+        let project_root = Path::new(r"D:\projetos\abandonados\cheats\CHEATS\RAGE\cs2-universal-offsets");
+        let include = project_root.join("include");
+        if !include.join("manifest.json").is_file() {
+            eprintln!("skipping: include/manifest.json missing");
+            return;
+        }
+        let path = refresh(project_root, &include).expect("refresh");
+        eprintln!("comparison written: {}", path.display());
+        let raw = fs::read_to_string(&path).unwrap();
+        let report: Report = serde_json::from_str(&raw).unwrap();
+        eprintln!(
+            "vtables={} patterns={} features={} errors={:?}",
+            report.categories["vtables"].csgo_count,
+            report.categories["patterns"].csgo_count,
+            report.features.len(),
+            report.errors
+        );
+        assert!(report.categories["vtables"].csgo_count > 1000);
+    }
+
+    #[test]
+    fn extracts_fatality_features() {
+        let root = Path::new(
+            r"D:\projetos\abandonados\cheats\CHEATS\RAGE\sources\CSGO\fatality-source-fixed",
+        );
+        if !root.is_dir() {
+            eprintln!("skipping: fatality tree not present");
+            return;
+        }
+        let features = extract_features(root);
+        assert!(!features.is_empty(), "no features extracted");
+        let aimbot = features.iter().find(|f| f.name == "aimbot").expect("aimbot feature");
+        assert!(aimbot.group == "features");
+        assert!(features.iter().any(|f| f.group == "hooks"));
+        let named = features
+            .iter()
+            .filter(|f| f.signatures.len() > 0 || f.interfaces.len() > 0)
+            .count();
+        eprintln!(
+            "fatality: {} features total; {} with sigs/interfaces; aimbot ifaces={:?}",
+            features.len(),
+            named,
+            aimbot.interfaces
+        );
+
+        let snapshot = extract_csgo(root).expect("csgo extract");
+        let vtabs = snapshot.get("vtables").map(Vec::len).unwrap_or(0);
+        let mut engine_ctxs = 0usize;
+        for r in snapshot.get("vtables").into_iter().flatten() {
+            if r.context == "IEngineClient" {
+                engine_ctxs += 1;
+            }
+        }
+        eprintln!("fatality vtables total: {vtabs}; IEngineClient virtuals: {engine_ctxs}");
+        assert!(vtabs > 117, "vtables not expanded (only {vtabs})");
+        assert!(engine_ctxs > 100, "IEngineClient virtuals not captured ({engine_ctxs})");
+    }
+}

@@ -1,0 +1,422 @@
+[
+  {
+    "name": "interface_client",
+    "normalized": "client",
+    "value": "0x5f950a0a0560036a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 7,
+    "raw": "constexpr uint64_t interface_client = 0x5f950a0a0560036a; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_client_leaf_system",
+    "normalized": "client leaf system",
+    "value": "0xfaad2edafb3c7264",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 38,
+    "raw": "constexpr uint64_t interface_client_leaf_system = 0xfaad2edafb3c7264; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_client_state",
+    "normalized": "client state",
+    "value": "0x5fbe0848b92abfcb",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 25,
+    "raw": "constexpr uint64_t interface_client_state = 0x5fbe0848b92abfcb; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_client_tools",
+    "normalized": "client tools",
+    "value": "0x56771e6c7138dac6",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 44,
+    "raw": "constexpr uint64_t interface_client_tools = 0x56771e6c7138dac6; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_cvar",
+    "normalized": "cvar",
+    "value": "0x8f55ff2c8ef0f083",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 18,
+    "raw": "constexpr uint64_t interface_cvar = 0x8f55ff2c8ef0f083; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_debug_overlay",
+    "normalized": "debug overlay",
+    "value": "0x9c0d656b67373e7c",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 28,
+    "raw": "constexpr uint64_t interface_debug_overlay = 0x9c0d656b67373e7c; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_effects",
+    "normalized": "effects",
+    "value": "0x20750c86c25e7925",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 39,
+    "raw": "constexpr uint64_t interface_effects = 0x20750c86c25e7925; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_engine",
+    "normalized": "engine",
+    "value": "0x6440607e874b5eb3",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 9,
+    "raw": "constexpr uint64_t interface_engine = 0x6440607e874b5eb3; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_engine_sound",
+    "normalized": "engine sound",
+    "value": "0x45aa27a005c9606d",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 31,
+    "raw": "constexpr uint64_t interface_engine_sound = 0x45aa27a005c9606d; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_engine_trace",
+    "normalized": "engine trace",
+    "value": "0x87f54b60cdea5ada",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 24,
+    "raw": "constexpr uint64_t interface_engine_trace = 0x87f54b60cdea5ada; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_entity_list",
+    "normalized": "entity list",
+    "value": "0x6c385bd2d88bd9c5",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 8,
+    "raw": "constexpr uint64_t interface_entity_list = 0x6c385bd2d88bd9c5; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_file_system",
+    "normalized": "file system",
+    "value": "0x2a8ad007a599b0e3",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 46,
+    "raw": "constexpr uint64_t interface_file_system = 0x2a8ad007a599b0e3; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_game_event_manager",
+    "normalized": "game event manager",
+    "value": "0x6f1b5aa7eac0ad9e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 21,
+    "raw": "constexpr uint64_t interface_game_event_manager = 0x6f1b5aa7eac0ad9e; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_game_movement",
+    "normalized": "game movement",
+    "value": "0xd75d1bef22ec48c8",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 12,
+    "raw": "constexpr uint64_t interface_game_movement = 0xd75d1bef22ec48c8; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_game_rules_proxy",
+    "normalized": "game rules proxy",
+    "value": "0xfbd1b1bb5794d9e5",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 32,
+    "raw": "constexpr uint64_t interface_game_rules_proxy = 0xfbd1b1bb5794d9e5; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_globals",
+    "normalized": "globals",
+    "value": "0xf77913ecbf0799f7",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 13,
+    "raw": "constexpr uint64_t interface_globals = 0xf77913ecbf0799f7; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_glow_object_manager",
+    "normalized": "glow object manager",
+    "value": "0xffded58a3e715e8e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 29,
+    "raw": "constexpr uint64_t interface_glow_object_manager = 0xffded58a3e715e8e; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_hardware_config",
+    "normalized": "hardware config",
+    "value": "0xc52b5fcd0241f48e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 43,
+    "raw": "constexpr uint64_t interface_hardware_config = 0xc52b5fcd0241f48e; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_host_state",
+    "normalized": "host state",
+    "value": "0x7599ce1a802f7235",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 40,
+    "raw": "constexpr uint64_t interface_host_state = 0x7599ce1a802f7235; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_hud",
+    "normalized": "hud",
+    "value": "0x8de9a3e3a6a72b7e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 36,
+    "raw": "constexpr uint64_t interface_hud = 0x8de9a3e3a6a72b7e; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_input",
+    "normalized": "input",
+    "value": "0xde6f3f4e7cb943e9",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 22,
+    "raw": "constexpr uint64_t interface_input = 0xde6f3f4e7cb943e9; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_inventory_manager",
+    "normalized": "inventory manager",
+    "value": "0xe8f710a554722fe",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 34,
+    "raw": "constexpr uint64_t interface_inventory_manager = 0xe8f710a554722fe; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_key_values_system",
+    "normalized": "key values system",
+    "value": "0x3262ce91de15d0a3",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 47,
+    "raw": "constexpr uint64_t interface_key_values_system = 0x3262ce91de15d0a3; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_localize",
+    "normalized": "localize",
+    "value": "0x83f31d18385fe68c",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 35,
+    "raw": "constexpr uint64_t interface_localize = 0x83f31d18385fe68c; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_material_system",
+    "normalized": "material system",
+    "value": "0x3ad18acae725dcd7",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 16,
+    "raw": "constexpr uint64_t interface_material_system = 0x3ad18acae725dcd7; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_mdl_cache",
+    "normalized": "mdl cache",
+    "value": "0x666b408ce30f4ba0",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 41,
+    "raw": "constexpr uint64_t interface_mdl_cache = 0x666b408ce30f4ba0; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_memalloc",
+    "normalized": "memalloc",
+    "value": "0xc6f89eb3ec46f297",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 27,
+    "raw": "constexpr uint64_t interface_memalloc = 0xc6f89eb3ec46f297; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_model_info",
+    "normalized": "model info",
+    "value": "0xe6cac7b268d12498",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 14,
+    "raw": "constexpr uint64_t interface_model_info = 0xe6cac7b268d12498; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_model_render",
+    "normalized": "model render",
+    "value": "0xe3e936ce84c3f44e",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 15,
+    "raw": "constexpr uint64_t interface_model_render = 0xe3e936ce84c3f44e; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_move_helper",
+    "normalized": "move helper",
+    "value": "0x8f4a73c10c6d7685",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 11,
+    "raw": "constexpr uint64_t interface_move_helper = 0x8f4a73c10c6d7685; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_panel",
+    "normalized": "panel",
+    "value": "0x52b684df3ee66e63",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 30,
+    "raw": "constexpr uint64_t interface_panel = 0x52b684df3ee66e63; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_panoroama_ui_engine",
+    "normalized": "panoroama ui engine",
+    "value": "0x78e66385c86c032d",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 48,
+    "raw": "constexpr uint64_t interface_panoroama_ui_engine = 0x78e66385c86c032d; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_player_resource",
+    "normalized": "player resource",
+    "value": "0x836ed98ce95780fb",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 37,
+    "raw": "constexpr uint64_t interface_player_resource = 0x836ed98ce95780fb; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_prediction",
+    "normalized": "prediction",
+    "value": "0x26a97ec0330f7222",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 10,
+    "raw": "constexpr uint64_t interface_prediction = 0x26a97ec0330f7222; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_render_view",
+    "normalized": "render view",
+    "value": "0x790f9909e89adcc9",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 17,
+    "raw": "constexpr uint64_t interface_render_view = 0x790f9909e89adcc9; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_string_tables",
+    "normalized": "string tables",
+    "value": "0x5c84e591d81ed4b1",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 45,
+    "raw": "constexpr uint64_t interface_string_tables = 0x5c84e591d81ed4b1; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_studio_render",
+    "normalized": "studio render",
+    "value": "0xcf8a4047a0511531",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 42,
+    "raw": "constexpr uint64_t interface_studio_render = 0xcf8a4047a0511531; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_surface",
+    "normalized": "surface",
+    "value": "0x19ba827c7ff8863a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 26,
+    "raw": "constexpr uint64_t interface_surface = 0x19ba827c7ff8863a; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_surface_props",
+    "normalized": "surface props",
+    "value": "0x8c0d532171b8ac9a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 23,
+    "raw": "constexpr uint64_t interface_surface_props = 0x8c0d532171b8ac9a; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_view_render",
+    "normalized": "view render",
+    "value": "0xabbccb3b25744fd8",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 19,
+    "raw": "constexpr uint64_t interface_view_render = 0xabbccb3b25744fd8; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_view_render_beams",
+    "normalized": "view render beams",
+    "value": "0xed2603870adc719a",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 20,
+    "raw": "constexpr uint64_t interface_view_render_beams = 0xed2603870adc719a; //t.me/anonteam1337"
+  },
+  {
+    "name": "interface_weapon_system",
+    "normalized": "weapon system",
+    "value": "0x2b0da6691ef7f97d",
+    "module": "",
+    "context": "",
+    "source": "misc\\offsets.h",
+    "line": 33,
+    "raw": "constexpr uint64_t interface_weapon_system = 0x2b0da6691ef7f97d; //t.me/anonteam1337"
+  }
+]

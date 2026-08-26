@@ -1,0 +1,788 @@
+{
+  "build_number": 14177,
+  "note": "Non-schema client struct layouts, reverse-engineered from client.dll. Offsets drift between builds.",
+  "struct_count": 15,
+  "structs": [
+    {
+      "desc": "Client input singleton — turns raw mouse/keyboard state into the per-tick CUserCmd sent to the server. Not a schema (networked) class.",
+      "fields": [
+        {
+          "name": "vtable",
+          "note": "CCSGOInput vftable",
+          "offset": "0x0",
+          "type": "void**"
+        },
+        {
+          "name": "m_pButtons",
+          "note": "registered in_* commands (in_forward, in_jump, ...)",
+          "offset": "0x20",
+          "type": "kbutton*[]"
+        },
+        {
+          "name": "m_flForwardMove",
+          "note": "forward move for current cmd",
+          "offset": "0x260",
+          "type": "float"
+        },
+        {
+          "name": "m_flLeftMove",
+          "note": "left move for current cmd",
+          "offset": "0x264",
+          "type": "float"
+        },
+        {
+          "name": "m_flMouseDX",
+          "note": "accumulated raw mouse delta X",
+          "offset": "0x26C",
+          "type": "int32"
+        },
+        {
+          "name": "m_angSubtickMoveAngle",
+          "note": "per-subtick move-direction source",
+          "offset": "0x270",
+          "type": "QAngle"
+        },
+        {
+          "name": "m_angViewHistory",
+          "note": "previous / interpolated view-angle history",
+          "offset": "0x288",
+          "type": "QAngle"
+        },
+        {
+          "name": "m_angViewAngles",
+          "note": "current command view angles — pitch 0x688 / yaw 0x68C / roll 0x690; mouse delta is added into yaw here each frame",
+          "offset": "0x688",
+          "type": "QAngle"
+        },
+        {
+          "name": "m_mouseAccumHistory",
+          "note": "input-delta smoothing sub-object {int count; void* samples; ...}",
+          "offset": "0x6F8",
+          "type": "struct"
+        },
+        {
+          "name": "m_nTargetEntityIndex",
+          "note": "target entity index for this input frame",
+          "offset": "0x5D8",
+          "type": "int32"
+        },
+        {
+          "name": "m_nCommandNumber",
+          "note": "command / sequence number (add 0x18*slot for splitscreen)",
+          "offset": "0xB50",
+          "type": "int"
+        },
+        {
+          "name": "m_pUserCmds",
+          "note": "ring buffer base, 1088-byte entries (add 0x18*slot for splitscreen)",
+          "offset": "0xB58",
+          "type": "CUserCmd*"
+        }
+      ],
+      "functions": [
+        {
+          "name": "CreateMove",
+          "rva": "0xB1FB80"
+        },
+        {
+          "name": "CreateMove_vtable5",
+          "rva": "0xB09570"
+        },
+        {
+          "name": "MouseInputEnabled_vtable23",
+          "rva": "0xB18B60"
+        },
+        {
+          "name": "EnableCursor_vtable76",
+          "rva": "0x2277D0"
+        },
+        {
+          "name": "GetViewAngles",
+          "rva": "0xAD5CA0"
+        },
+        {
+          "name": "SetViewAngles",
+          "rva": "0xB24580"
+        },
+        {
+          "name": "GetUserCmd",
+          "rva": "0x0"
+        }
+      ],
+      "instance": "(CCSGOInput*)(client.dll + 0x23BA790) — static object embedded at this RVA; the init routine (sub_1800EA030) constructs it in place and its vtable is written to qword_1823BA790",
+      "instance_rva": "0x23BA790",
+      "module": "client.dll",
+      "name": "CCSGOInput"
+    },
+    {
+      "desc": "One entry in CCSGOInput's per-command ring buffer (1088 bytes / 0x440 each) — the resolved view angle + button masks CreateMove writes each tick. This is the client working buffer, not the networked protobuf.",
+      "fields": [
+        {
+          "name": "m_nButtons",
+          "note": "pressed (down) button mask",
+          "offset": "0x0",
+          "type": "uint64"
+        },
+        {
+          "name": "m_nButtonsQueuedDown",
+          "note": "bits forced DOWN this cmd (subtick)",
+          "offset": "0x8",
+          "type": "uint64"
+        },
+        {
+          "name": "m_nButtonsQueuedChange",
+          "note": "bits that CHANGED this cmd (subtick gate)",
+          "offset": "0x10",
+          "type": "uint64"
+        },
+        {
+          "name": "m_angViewAngles",
+          "note": "clamped view angle for this cmd — pitch 0x18 / yaw 0x1C / roll 0x20",
+          "offset": "0x18",
+          "type": "QAngle"
+        },
+        {
+          "name": "m_nSubtickCount",
+          "note": "subtick move-step count",
+          "offset": "0x2C",
+          "type": "int"
+        },
+        {
+          "name": "m_pSubtickData",
+          "note": "subtick move-step data",
+          "offset": "0x30",
+          "type": "void*"
+        },
+        {
+          "name": "m_flMouseDX",
+          "note": "raw mouse-delta X (accumulated)",
+          "offset": "0x430",
+          "type": "float"
+        },
+        {
+          "name": "m_flMouseDY",
+          "note": "raw mouse-delta Y",
+          "offset": "0x434",
+          "type": "float"
+        }
+      ],
+      "functions": [],
+      "instance": "CCSGOInput.m_pUserCmds[i]  (base at CCSGOInput+0xB58, stride 1088)",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CUserCmd"
+    },
+    {
+      "desc": "The legacy protobuf-based user command (`CCSGOUserCmdPB`) still present in the input path — carries movecmds + base command. Superseded by `CSGOUserCmdPB` in the vectorized subtick pipeline but kept for older overlap.",
+      "fields": [
+        {
+          "name": "_has_bits",
+          "note": "proto2 has-bits for optional fields",
+          "offset": "0x0",
+          "type": "uint32"
+        },
+        {
+          "name": "movecmds",
+          "note": "deferred move commands broadcast this tick",
+          "offset": "0x8",
+          "type": "RepeatedPtrField<CMsgMove>"
+        },
+        {
+          "name": "base",
+          "note": "base command (buttons pb + subtick steps)",
+          "offset": "0x18",
+          "type": "CBaseUserCmdPB"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in CUserCmd (newer wrapper) at +0x70 via c_user_cmd::pb",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CCSGOUserCmdPB"
+    },
+    {
+      "desc": "Base of the protobuf user command — holds the `buttons` + `viewangles` protobuf messages and the subtick-move-step repeated field (`+0x18`). APIs read/write the step list via `RepeatedPtrField<CSubtickMoveStep>`.",
+      "fields": [
+        {
+          "name": "_has_bits",
+          "note": "proto2 has-bits (buttons 0x1, viewangles 0x2, ...)",
+          "offset": "0x0",
+          "type": "uint32"
+        },
+        {
+          "name": "subtick_moves",
+          "note": "k_off_subtick_moves — add/read subtick steps; pRep+tElements backed by an arena (pArena)",
+          "offset": "0x18",
+          "type": "RepeatedPtrField<CSubtickMoveStep>"
+        },
+        {
+          "name": "buttons",
+          "note": "mutable_buttons_pb() — 3x uint64 buttonstate1/2/3",
+          "offset": "0x28",
+          "type": "CInButtonStatePB"
+        },
+        {
+          "name": "viewangles",
+          "note": "protobuf view angles",
+          "offset": "0x58",
+          "type": "CMsgQAngle"
+        }
+      ],
+      "functions": [],
+      "instance": "c_user_cmd.pb.mutable_base() → +0x18 from CUserCmd",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CBaseUserCmdPB"
+    },
+    {
+      "desc": "Protobuf mirror of the native button state inside CBaseUserCmdPB. Kept in sync by the subtick recorder so server replication matches the native mask.",
+      "fields": [
+        {
+          "name": "_has_bits",
+          "note": "has-bits",
+          "offset": "0x0",
+          "type": "uint32"
+        },
+        {
+          "name": "buttonstate1",
+          "note": "down mask",
+          "offset": "0x8",
+          "type": "uint64"
+        },
+        {
+          "name": "buttonstate2",
+          "note": "queued-down mask",
+          "offset": "0x10",
+          "type": "uint64"
+        },
+        {
+          "name": "buttonstate3",
+          "note": "queued-change mask",
+          "offset": "0x18",
+          "type": "uint64"
+        }
+      ],
+      "functions": [],
+      "instance": "CBaseUserCmdPB.mutable_buttons_pb()",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CInButtonStatePB"
+    },
+    {
+      "desc": "One subtick move step placed in `CBaseUserCmdPB.subtick_moves` (arena-backed RepeatedPtrField). Each records a single button-edge + the fractional server time it occurred so the server can re-simulate precisely.",
+      "fields": [
+        {
+          "name": "m_button",
+          "note": "button whose edge this step records",
+          "offset": "0x0",
+          "type": "uint64"
+        },
+        {
+          "name": "m_pressed",
+          "note": "true = press, false = release",
+          "offset": "0x8",
+          "type": "bool"
+        },
+        {
+          "name": "m_when",
+          "note": "fractional server time of the edge",
+          "offset": "0x10",
+          "type": "float"
+        }
+      ],
+      "functions": [],
+      "instance": "element of CBaseUserCmdPB.subtick_moves (+0x18) — tElements owns instances created via maintsys CreateSubtickMoveStep/schema",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CSubtickMoveStep"
+    },
+    {
+      "desc": "The camera/view description filled each frame (fov, world origin, view angles). Written by OverrideView; read by the renderer. Not a schema class.",
+      "fields": [
+        {
+          "name": "m_flFov",
+          "note": "field of view",
+          "offset": "0x498",
+          "type": "float"
+        },
+        {
+          "name": "m_vecOrigin",
+          "note": "world eye origin — x 0x4A0 / y 0x4A4 / z 0x4A8",
+          "offset": "0x4A0",
+          "type": "Vector"
+        },
+        {
+          "name": "m_angViewAngles",
+          "note": "view angles — pitch 0x4B8 / yaw 0x4BC / roll 0x4C0",
+          "offset": "0x4B8",
+          "type": "QAngle"
+        }
+      ],
+      "functions": [
+        {
+          "name": "OverrideView",
+          "rva": "0xC987F0"
+        }
+      ],
+      "instance": "received by OverrideView (client.dll + 0xC987F0) in rdx",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CViewSetup"
+    },
+    {
+      "desc": "Client-side network state singleton (engine2) — connection signon state, tick bookkeeping, local player slot, background-map flag. Not a schema class.",
+      "fields": [
+        {
+          "name": "m_pLocalPlayer",
+          "note": "local player slot index",
+          "offset": "0xF8",
+          "type": "CPlayerSlot"
+        },
+        {
+          "name": "m_bIsBackgroundMap",
+          "note": "true while in a background (community) map",
+          "offset": "0x171",
+          "type": "bool"
+        },
+        {
+          "name": "m_nSignOnState",
+          "note": "CSignOnState — 0 none, 1 challenge, 2 connected, 3 new, 4 prespawn, 5 spawn, 6 full",
+          "offset": "0x230",
+          "type": "int"
+        },
+        {
+          "name": "m_nMaxClients",
+          "note": "server max player count",
+          "offset": "0x240",
+          "type": "int"
+        },
+        {
+          "name": "m_nServerTickCount",
+          "note": "server-side current tick (same as deltaTick field base)",
+          "offset": "0x24C",
+          "type": "int"
+        },
+        {
+          "name": "m_nDeltaTick",
+          "note": "delta/base tick for incoming snapshots",
+          "offset": "0x24C",
+          "type": "int"
+        },
+        {
+          "name": "m_nClientTickCount",
+          "note": "client-side predicted tick",
+          "offset": "0x378",
+          "type": "int"
+        }
+      ],
+      "functions": [
+        {
+          "name": "ClientSidePredict",
+          "rva": "0x65C50"
+        },
+        {
+          "name": "ProcessTick",
+          "rva": "0x6A2D0"
+        },
+        {
+          "name": "SetSignonState",
+          "rva": "0x60740"
+        },
+        {
+          "name": "SendMoveInternal",
+          "rva": "0x65130"
+        }
+      ],
+      "instance": "(CNetworkGameClient*)(engine2.dll + 0x90D490) — resolved by the dwNetworkGameClient signature; also reachable via NetworkSystemService",
+      "instance_rva": "0x90D490",
+      "module": "engine2.dll",
+      "name": "CNetworkGameClient"
+    },
+    {
+      "desc": "A registered console variable (tier0). Header of the CUtlTSHash<CConVar> registry; value union at +0x58 holds the current typed value (float / int / bool / string pointer).",
+      "fields": [
+        {
+          "name": "szName",
+          "note": "convar name",
+          "offset": "0x0",
+          "type": "const char*"
+        },
+        {
+          "name": "m_pDefaultValue",
+          "note": "default value pointer",
+          "offset": "0x8",
+          "type": "CVValue_t*"
+        },
+        {
+          "name": "szDescription",
+          "note": "description string",
+          "offset": "0x20",
+          "type": "const char*"
+        },
+        {
+          "name": "nType",
+          "note": "EConVarType enum (short)",
+          "offset": "0x28",
+          "type": "EConVarType"
+        },
+        {
+          "name": "nRegistered",
+          "note": "registration sequence",
+          "offset": "0x2C",
+          "type": "uint32"
+        },
+        {
+          "name": "nFlags",
+          "note": "FCVAR_* flags (FCVAR_HIDDEN bit 4, FCVAR_CHEAT bit 14)",
+          "offset": "0x30",
+          "type": "uint32"
+        },
+        {
+          "name": "value",
+          "note": "current value union — read float at 0x58 for numeric convars",
+          "offset": "0x58",
+          "type": "CVValue_t"
+        }
+      ],
+      "functions": [
+        {
+          "name": "Find",
+          "rva": "0x0"
+        }
+      ],
+      "instance": "(ICvar*)(tier0.dll + 0x3A44F0) — the VEngineCvar007 interface object; Find() walks registry entries",
+      "instance_rva": "0x3A44F0",
+      "module": "tier0.dll",
+      "name": "CConVar"
+    },
+    {
+      "desc": "Per-player movement services (CCSPlayer_MovementServices). Holds input button state, duck, ladder, jump/stamina and ground/move vectors. Not a schema singleton — read via CBasePlayerPawn + m_pMovementServices.",
+      "fields": [
+        {
+          "name": "m_pOuter",
+          "note": "owning pawn",
+          "offset": "0x38",
+          "type": "CBasePlayerPawn*"
+        },
+        {
+          "name": "m_nImpulse",
+          "note": "impulse command",
+          "offset": "0x48",
+          "type": "uint32"
+        },
+        {
+          "name": "m_nButtons",
+          "note": "down/pressed/released button masks",
+          "offset": "0x50",
+          "type": "CInButtonState"
+        },
+        {
+          "name": "m_nQueuedButtonDownMask",
+          "note": "queued subtick button-down mask",
+          "offset": "0x70",
+          "type": "uint64"
+        },
+        {
+          "name": "m_nQueuedButtonChangeMask",
+          "note": "queued subtick button-change mask",
+          "offset": "0x78",
+          "type": "uint64"
+        },
+        {
+          "name": "m_nButtonDoublePressed",
+          "note": "double-press mask",
+          "offset": "0x80",
+          "type": "uint64"
+        },
+        {
+          "name": "m_nLastCommandNumberProcessed",
+          "note": "last processed command number",
+          "offset": "0x190",
+          "type": "uint32"
+        },
+        {
+          "name": "m_flCmdForwardMove",
+          "note": "forward move for current cmd",
+          "offset": "0x1B0",
+          "type": "float"
+        },
+        {
+          "name": "m_flCmdLeftMove",
+          "note": "left move for current cmd",
+          "offset": "0x1B4",
+          "type": "float"
+        },
+        {
+          "name": "m_vecLastMovementImpulses",
+          "note": "last movement impulse",
+          "offset": "0x1E0",
+          "type": "Vector"
+        },
+        {
+          "name": "m_AnimationState",
+          "note": "animation state pointer",
+          "offset": "0x310",
+          "type": "CCSPlayerAnimationState*"
+        },
+        {
+          "name": "m_bDucked",
+          "note": "ducking",
+          "offset": "0x408",
+          "type": "bool"
+        },
+        {
+          "name": "m_flDuckAmount",
+          "note": "duck progress",
+          "offset": "0x40C",
+          "type": "float"
+        },
+        {
+          "name": "m_flDuckSpeed",
+          "note": "duck speed",
+          "offset": "0x410",
+          "type": "float"
+        },
+        {
+          "name": "m_flStamina",
+          "note": "stamina",
+          "offset": "0x69C",
+          "type": "float"
+        },
+        {
+          "name": "m_nLastJumpTick",
+          "note": "last jump tick",
+          "offset": "0x708",
+          "type": "uint32"
+        },
+        {
+          "name": "m_flLastJumpFrac",
+          "note": "last jump fraction",
+          "offset": "0x70C",
+          "type": "float"
+        },
+        {
+          "name": "m_vecForward",
+          "note": "forward vector",
+          "offset": "0x65C",
+          "type": "Vector"
+        },
+        {
+          "name": "m_vecLeft",
+          "note": "left vector",
+          "offset": "0x668",
+          "type": "Vector"
+        },
+        {
+          "name": "m_vecUp",
+          "note": "up vector",
+          "offset": "0x674",
+          "type": "Vector"
+        }
+      ],
+      "functions": [],
+      "instance": "CBasePlayerPawn.m_pMovementServices (schema CPlayerPawnComponent + 0x38 m_pOuter)",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CCSPlayer_MovementServices"
+    },
+    {
+      "desc": "Triple-mask button state used by CUserCmd (m_button_state). Three 64-bit masks encode down / queued-down / queued-change so subtick macros know press vs hold vs release.",
+      "fields": [
+        {
+          "name": "vtable",
+          "note": "CInButtonState vftable",
+          "offset": "0x0",
+          "type": "void**"
+        },
+        {
+          "name": "m_button_state",
+          "note": "currently down mask (IN_ATTACK=1, IN_JUMP=2, IN_DUCK=4, ...)",
+          "offset": "0x8",
+          "type": "uint64"
+        },
+        {
+          "name": "m_button_state2",
+          "note": "queued-down mask (pressed this command)",
+          "offset": "0x10",
+          "type": "uint64"
+        },
+        {
+          "name": "m_button_state3",
+          "note": "queued-change mask (edge transitions, subtick gate)",
+          "offset": "0x18",
+          "type": "uint64"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in CUserCmd at +0x70 (after the CSGOUserCmdPB) and in CCSPlayer_MovementServices.m_nButtons",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CInButtonState"
+    },
+    {
+      "desc": "Economy item system singleton. Reached from CCSource2Client the same way skinchangers do; obscures the global item definition & paint-kit schemas.",
+      "fields": [
+        {
+          "name": "m_ptrItemSchema",
+          "note": "GetEconItemSchema(): reads the schema pointer at +0x8",
+          "offset": "0x8",
+          "type": "CEconItemSchema*"
+        }
+      ],
+      "functions": [
+        {
+          "name": "GetEconItemSchema",
+          "rva": "0x0"
+        }
+      ],
+      "instance": "CCSource2Client::GetEconItemSystem() — vtable slot 128 in the blegacyatt SDK",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CEconItemSystem"
+    },
+    {
+      "desc": "Static definition of all economy items: the sorted item-definition map (every weapon/knife/glove/agent) and the paint-kit map used to enumerate finishes without a live entity. Offsets from the blegacyatt SDK.",
+      "fields": [
+        {
+          "name": "m_sortItemDefMap",
+          "note": "get_sorted_item_definition_map() — all item definitions",
+          "offset": "0xF8",
+          "type": "CUtlMap<defidx,CEconItemDefinition*>"
+        },
+        {
+          "name": "m_paintKits",
+          "note": "get_paint_kits() — every paint kit / finish",
+          "offset": "0x2F0",
+          "type": "CUtlMap<int,CPaintKit*>"
+        },
+        {
+          "name": "m_musicKits",
+          "note": "get_music_kits()",
+          "offset": "0x4D0",
+          "type": "CUtlMap<int,CMusicKit*>"
+        }
+      ],
+      "functions": [],
+      "instance": "CEconItemSystem::GetEconItemSchema() return; maps are CUtlMap red-black trees",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CEconItemSchema"
+    },
+    {
+      "desc": "One item definition from CEconItemSchema's sorted map. `item_type` is a localized hashable string (#CSGO_Type_Knife / #Type_Hands / #Type_CustomPlayer) that drives knife/glove/agent classification; get_model_name() feeds the item-schema walker.",
+      "fields": [
+        {
+          "name": "m_pKvItem",
+          "note": "keyvalues item block",
+          "offset": "0x8",
+          "type": "void*"
+        },
+        {
+          "name": "m_iDefinitionIndex",
+          "note": "definition index — >=500 knife range (CSGO_Type_Knife), 5028/5029 default gloves",
+          "offset": "0x10",
+          "type": "uint16"
+        },
+        {
+          "name": "m_iItemRarity",
+          "note": "item rarity (0=default, 5=gold ...)",
+          "offset": "0x37",
+          "type": "uint8"
+        },
+        {
+          "name": "m_szItemBaseName",
+          "note": "localized base-name token",
+          "offset": "0xA0",
+          "type": "char*"
+        },
+        {
+          "name": "m_szItemType",
+          "note": "item type token (#CSGO_Type_Knife, #Type_Hands, #Type_CustomPlayer, weapon classes)",
+          "offset": "0xB0",
+          "type": "char*"
+        },
+        {
+          "name": "m_szItemDesc",
+          "note": "item description",
+          "offset": "0xC0",
+          "type": "char*"
+        },
+        {
+          "name": "m_pModelName",
+          "note": "get_model_name() — model path used for T/CT agent + knife/glove classification",
+          "offset": "0x148",
+          "type": "const char*"
+        },
+        {
+          "name": "m_pSimpleWeaponName",
+          "note": "get_simple_weapon_name() — e.g. weapon_ak47",
+          "offset": "0x230",
+          "type": "const char*"
+        },
+        {
+          "name": "m_pWeaponName",
+          "note": "get_weapon_name()",
+          "offset": "0x248",
+          "type": "const char*"
+        },
+        {
+          "name": "m_pItemName",
+          "note": "get_item_name() — stem used to match paint kits via default_generated/<stem>_<kit>_light_png.vtex_c",
+          "offset": "0x260",
+          "type": "const char*"
+        },
+        {
+          "name": "m_pViewModel",
+          "note": "get_view_model()",
+          "offset": "0x348",
+          "type": "const char*"
+        }
+      ],
+      "functions": [],
+      "instance": "node value in CEconItemSchema.m_sortItemDefMap",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CEconItemDefinition"
+    },
+    {
+      "desc": "A paint kit / finish inside CEconItemSchema.m_paintKits. m_name is the finish stem (e.g. fade_ak47) matched against default_generated item textures to pair finishes with items.",
+      "fields": [
+        {
+          "name": "m_id",
+          "note": "paint kit id",
+          "offset": "0x0",
+          "type": "int"
+        },
+        {
+          "name": "m_name",
+          "note": "finish name token",
+          "offset": "0x8",
+          "type": "const char*"
+        },
+        {
+          "name": "m_descriptionString",
+          "note": "legacy description string",
+          "offset": "0x10",
+          "type": "const char*"
+        },
+        {
+          "name": "m_descriptionTag",
+          "note": "description localization tag (used for display name)",
+          "offset": "0x18",
+          "type": "const char*"
+        },
+        {
+          "name": "m_rarity",
+          "note": "rarity for phase suffix / sort (emerald/ruby/etc.)",
+          "offset": "0x48",
+          "type": "int"
+        }
+      ],
+      "functions": [],
+      "instance": "node value in CEconItemSchema.m_paintKits",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CPaintKit"
+    }
+  ]
+}

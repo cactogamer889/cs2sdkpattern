@@ -1,0 +1,342 @@
+[
+  {
+    "name": "DisableRenderTargetAllocationForever",
+    "normalized": "disable render target allocation forever",
+    "value": "server_offset( sig_disable_render_target_allocation )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\interfaces\\IMaterialSystem.h",
+    "line": 165,
+    "raw": "OFFSET( DisableRenderTargetAllocationForever, bool, server_offset( sig_disable_render_target_allocation ) )"
+  },
+  {
+    "name": "funcname",
+    "normalized": "funcname",
+    "value": "offset",
+    "module": "",
+    "context": "",
+    "source": "misc\\netvars.h",
+    "line": 99,
+    "raw": "#define OFFSET(funcname, type, offset) type& funcname() \\"
+  },
+  {
+    "name": "get_accumulated_bone_mask",
+    "normalized": "get accumulated bone mask",
+    "value": "server_offset( sig_accumulated_bone_mask )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 518,
+    "raw": "OFFSET( get_accumulated_bone_mask, uint32_t, server_offset( sig_accumulated_bone_mask ) )"
+  },
+  {
+    "name": "get_activity_mapping",
+    "normalized": "get activity mapping",
+    "value": "*reinterpret_cast< byte* >( make_offset( \"client.dll\", sig_activity_mapping ) )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\interfaces\\IVModelInfo.h",
+    "line": 607,
+    "raw": "OFFSET( get_activity_mapping, activity_mapping*, *reinterpret_cast< byte* >( make_offset( \"client.dll\", sig_activity_mapping ) ) )"
+  },
+  {
+    "name": "get_anim_layer_count",
+    "normalized": "get anim layer count",
+    "value": "server_offset_multi( sig_anim_layers ) + 0x10",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 501,
+    "raw": "OFFSET( get_anim_layer_count, int, server_offset_multi( sig_anim_layers ) + 0x10 )"
+  },
+  {
+    "name": "get_anim_layers",
+    "normalized": "get anim layers",
+    "value": "server_offset_multi( sig_anim_layers )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 500,
+    "raw": "APOFFSET( get_anim_layers, C_AnimationLayer, 13, server_offset_multi( sig_anim_layers ) )"
+  },
+  {
+    "name": "get_anim_state",
+    "normalized": "get anim state",
+    "value": "server_offset( sig_anim_state )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 503,
+    "raw": "OFFSET( get_anim_state, CCSGOPlayerAnimState*, server_offset( sig_anim_state ) )"
+  },
+  {
+    "name": "get_assassination_target_addon",
+    "normalized": "get assassination target addon",
+    "value": "server_offset( sig_assassination_target_addon )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 519,
+    "raw": "OFFSET( get_assassination_target_addon, CBaseHandle, server_offset( sig_assassination_target_addon ) )"
+  },
+  {
+    "name": "get_blend_tick",
+    "normalized": "get blend tick",
+    "value": "server_offset( sig_blend_tick )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 315,
+    "raw": "OFFSET( get_blend_tick, int, server_offset( sig_blend_tick ) )"
+  },
+  {
+    "name": "get_bone_accessor",
+    "normalized": "get bone accessor",
+    "value": "server_offset( sig_bone_accessor )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 298,
+    "raw": "POFFSET( get_bone_accessor, CBoneAccessor, server_offset( sig_bone_accessor ) )"
+  },
+  {
+    "name": "get_collision_bounds_change_time",
+    "normalized": "get collision bounds change time",
+    "value": "server_offset( sig_collision_bounds_change_time )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 516,
+    "raw": "OFFSET( get_collision_bounds_change_time, float, server_offset( sig_collision_bounds_change_time ) )"
+  },
+  {
+    "name": "get_collision_viewheight",
+    "normalized": "get collision viewheight",
+    "value": "server_offset( sig_collision_viewheight )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 515,
+    "raw": "OFFSET( get_collision_viewheight, float, server_offset( sig_collision_viewheight ) )"
+  },
+  {
+    "name": "get_command_context",
+    "normalized": "get command context",
+    "value": "server_offset( sig_command_context )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 512,
+    "raw": "OFFSET( get_command_context, command_context, server_offset( sig_command_context ) )"
+  },
+  {
+    "name": "get_cycle_offset",
+    "normalized": "get cycle offset",
+    "value": "server_offset( sig_cycle_offset )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 53,
+    "raw": "OFFSET( get_cycle_offset, float, server_offset( sig_cycle_offset ) )"
+  },
+  {
+    "name": "get_final_predicted_tick",
+    "normalized": "get final predicted tick",
+    "value": "server_offset( sig_final_predicted_tick )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 498,
+    "raw": "OFFSET( get_final_predicted_tick, int, server_offset( sig_final_predicted_tick ) )"
+  },
+  {
+    "name": "get_ik_context",
+    "normalized": "get ik context",
+    "value": "server_offset( sig_ik_context ) + 0x4",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 312,
+    "raw": "OFFSET( get_ik_context, ik_context*, server_offset( sig_ik_context ) + 0x4 )"
+  },
+  {
+    "name": "get_iron_sight_controller",
+    "normalized": "get iron sight controller",
+    "value": "server_offset( sig_get_iron_sight_controller )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 346,
+    "raw": "OFFSET( get_iron_sight_controller, uintptr_t, server_offset( sig_get_iron_sight_controller ) )"
+  },
+  {
+    "name": "get_last_client_fire_bullet_time",
+    "normalized": "get last client fire bullet time",
+    "value": "server_offset( sig_last_client_fire_bullet_time )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 345,
+    "raw": "OFFSET( get_last_client_fire_bullet_time, float, server_offset( sig_last_client_fire_bullet_time ) )"
+  },
+  {
+    "name": "get_lod_data",
+    "normalized": "get lod data",
+    "value": "server_offset( sig_lod_data )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 308,
+    "raw": "OFFSET( get_lod_data, lod_data, server_offset( sig_lod_data ) )"
+  },
+  {
+    "name": "get_model_ptr",
+    "normalized": "get model ptr",
+    "value": "server_offset( sig_studio_hdr )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 297,
+    "raw": "OFFSET( get_model_ptr, CStudioHdr*, server_offset( sig_studio_hdr ) )"
+  },
+  {
+    "name": "get_most_recent_model_bone_counter",
+    "normalized": "get most recent model bone counter",
+    "value": "server_offset( sig_most_recent_model_bone_counter )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 517,
+    "raw": "OFFSET( get_most_recent_model_bone_counter, uint32_t, server_offset( sig_most_recent_model_bone_counter ) )"
+  },
+  {
+    "name": "get_occlusion_mask",
+    "normalized": "get occlusion mask",
+    "value": "server_offset( sig_occlusion_mask )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 499,
+    "raw": "OFFSET( get_occlusion_mask, int, server_offset( sig_occlusion_mask ) )"
+  },
+  {
+    "name": "get_predictable",
+    "normalized": "get predictable",
+    "value": "server_offset( sig_predictable ) + 0x4",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 50,
+    "raw": "OFFSET( get_predictable, bool, server_offset( sig_predictable ) + 0x4 )"
+  },
+  {
+    "name": "get_predicted_commands",
+    "normalized": "get predicted commands",
+    "value": "0x1C",
+    "module": "",
+    "context": "",
+    "source": "sdk\\interfaces\\IPrediction.h",
+    "line": 187,
+    "raw": "OFFSET( get_predicted_commands, int, 0x1C )"
+  },
+  {
+    "name": "get_ragdoll",
+    "normalized": "get ragdoll",
+    "value": "server_offset( sig_ragdoll )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 307,
+    "raw": "OFFSET( get_ragdoll, C_CSRagdoll*, server_offset( sig_ragdoll ) )"
+  },
+  {
+    "name": "get_simulation_tick",
+    "normalized": "get simulation tick",
+    "value": "server_offset( sig_simulation_tick )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 27,
+    "raw": "OFFSET( get_simulation_tick, int, server_offset( sig_simulation_tick ) )"
+  },
+  {
+    "name": "get_snapshot_back",
+    "normalized": "get snapshot back",
+    "value": "server_offset( sig_snapshot_back )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 314,
+    "raw": "OFFSET( get_snapshot_back, bone_snapshot, server_offset( sig_snapshot_back ) )"
+  },
+  {
+    "name": "get_snapshot_front",
+    "normalized": "get snapshot front",
+    "value": "server_offset( sig_snapshot_front )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 313,
+    "raw": "OFFSET( get_snapshot_front, bone_snapshot, server_offset( sig_snapshot_front ) )"
+  },
+  {
+    "name": "get_spawn_time",
+    "normalized": "get spawn time",
+    "value": "server_offset( sig_spawn_time )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 231,
+    "raw": "OFFSET( get_spawn_time, float, server_offset( sig_spawn_time ) )"
+  },
+  {
+    "name": "get_surface_props",
+    "normalized": "get surface props",
+    "value": "server_offset( sig_surface_props )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 232,
+    "raw": "OFFSET( get_surface_props, surfacedata_t*, server_offset( sig_surface_props ) )"
+  },
+  {
+    "name": "get_var_mapping",
+    "normalized": "get var mapping",
+    "value": "server_offset( sig_var_mapping )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 28,
+    "raw": "OFFSET( get_var_mapping, VarMapping_t, server_offset( sig_var_mapping ) )"
+  },
+  {
+    "name": "is_ragdoll",
+    "normalized": "is ragdoll",
+    "value": "server_offset( sig_is_ragdoll )",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 504,
+    "raw": "OFFSET( is_ragdoll, bool, server_offset( sig_is_ragdoll ) )"
+  },
+  {
+    "name": "m_pModelPrecacheTable",
+    "normalized": "m p model precache table",
+    "value": "0x52A4",
+    "module": "",
+    "context": "",
+    "source": "sdk\\interfaces\\IClientState.h",
+    "line": 93,
+    "raw": "OFFSET( m_pModelPrecacheTable, void*, 0x52A4 );"
+  },
+  {
+    "name": "spawn_time",
+    "normalized": "spawn time",
+    "value": "0x20",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.h",
+    "line": 582,
+    "raw": "OFFSET( spawn_time, float, 0x20 );"
+  }
+]

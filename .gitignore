@@ -1,0 +1,23 @@
+# build artifacts
+/target
+/build.log
+
+# in-progress logs (we keep the dumps/ folder itself — the latest
+# session is published with every release)
+dumps/**/logs/
+.xmake/
+build/
+
+# Ruflo local secrets and runtime data
+.env
+.env.local
+.env.*.local
+.claude-flow/data/
+.claude-flow/logs/
+.claude-flow/sessions/
+
+# local runtime state / editor config (not part of the SDK)
+.claude-flow/
+.obsidian/
+.opencode/
+site_export/

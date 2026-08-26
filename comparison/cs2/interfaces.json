@@ -1,0 +1,1102 @@
+[
+  {
+    "name": "AnimationSystem_001",
+    "normalized": "animation system 001",
+    "value": "224",
+    "module": "animationsystem.dll",
+    "context": "CAnimationSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "AnimationSystemUtils_001",
+    "normalized": "animation system utils 001",
+    "value": "3",
+    "module": "animationsystem.dll",
+    "context": "CAnimationSystemUtils",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BenchmarkService001",
+    "normalized": "benchmark service001",
+    "value": "73",
+    "module": "engine2.dll",
+    "context": "CBenchmarkService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugBugService001",
+    "normalized": "bug bug service001",
+    "value": "58",
+    "module": "engine2.dll",
+    "context": "CBugBugService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001",
+    "normalized": "bug service001",
+    "value": "23",
+    "module": "engine2.dll",
+    "context": "CBugService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ClientBugBugServic001_Client",
+    "normalized": "client bug bug servic001 client",
+    "value": "23",
+    "module": "client.dll",
+    "context": "CClientBugBugService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ClientServerEngineLoopService_001",
+    "normalized": "client server engine loop service 001",
+    "value": "32",
+    "module": "engine2.dll",
+    "context": "CLoopTypeClientServerService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ClientServerSharedHandleSystem001",
+    "normalized": "client server shared handle system001",
+    "value": "14",
+    "module": "engine2.dll",
+    "context": "CClientServerSharedHandleSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ClientToolsInfo_001",
+    "normalized": "client tools info 001",
+    "value": "11",
+    "module": "client.dll",
+    "context": "CClientToolsInfo",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "customnavsystem001",
+    "normalized": "customnavsystem001",
+    "value": "14",
+    "module": "server.dll",
+    "context": "CCustomNavGenSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "DebugDrawQueueManager001",
+    "normalized": "debug draw queue manager001",
+    "value": "14",
+    "module": "host.dll",
+    "context": "CDebugDrawQueueMgr",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "EmptyWorldService001_Client",
+    "normalized": "empty world service001 client",
+    "value": "23",
+    "module": "client.dll",
+    "context": "CEmptyWorldService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "EmptyWorldService001_Server",
+    "normalized": "empty world service001 server",
+    "value": "23",
+    "module": "server.dll",
+    "context": "CEmptyWorldService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "EngineGameUI001",
+    "normalized": "engine game ui001",
+    "value": "15",
+    "module": "engine2.dll",
+    "context": "CEngineGameUI",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "EngineServiceMgr001",
+    "normalized": "engine service mgr001",
+    "value": "79",
+    "module": "engine2.dll",
+    "context": "CEngineServiceMgr",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "EntitySubclassUtilsV001",
+    "normalized": "entity subclass utils v001",
+    "value": "13",
+    "module": "server.dll",
+    "context": "CServerEntitySubclassUtils",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "FlattenedSerializersVersion001",
+    "normalized": "flattened serializers version001",
+    "value": "78",
+    "module": "networksystem.dll",
+    "context": "CFlattenedSerializers",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "FontManager_001",
+    "normalized": "font manager 001",
+    "value": "44",
+    "module": "materialsystem2.dll",
+    "context": "CFontManager",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameClientExports001",
+    "normalized": "game client exports001",
+    "value": "19",
+    "module": "client.dll",
+    "context": "CGameClientExports",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameEventSystemClientV001",
+    "normalized": "game event system client v001",
+    "value": "89",
+    "module": "engine2.dll",
+    "context": "CGameEventSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameEventSystemServerV001",
+    "normalized": "game event system server v001",
+    "value": "89",
+    "module": "engine2.dll",
+    "context": "CGameEventSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameModelInfo001",
+    "normalized": "game model info001",
+    "value": "35",
+    "module": "host.dll",
+    "context": "CGameModelInfo",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001",
+    "normalized": "game resource service client v001",
+    "value": "44",
+    "module": "engine2.dll",
+    "context": "CGameResourceService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001",
+    "normalized": "game resource service server v001",
+    "value": "44",
+    "module": "engine2.dll",
+    "context": "CGameResourceService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameSystem2HostHook",
+    "normalized": "game system2host hook",
+    "value": "15",
+    "module": "host.dll",
+    "context": "CGameSystem2HostHook",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameTypes001",
+    "normalized": "game types001",
+    "value": "78",
+    "module": "matchmaking.dll",
+    "context": "GameTypes",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameUIService_001",
+    "normalized": "game uiservice 001",
+    "value": "117",
+    "module": "engine2.dll",
+    "context": "CGameUIService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "HostStateMgr001",
+    "normalized": "host state mgr001",
+    "value": "27",
+    "module": "engine2.dll",
+    "context": "CHostStateMgr",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "HostUtils001",
+    "normalized": "host utils001",
+    "value": "22",
+    "module": "host.dll",
+    "context": "CHostUtils",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "IMEManager001",
+    "normalized": "imemanager001",
+    "value": "23",
+    "module": "imemanager.dll",
+    "context": "CIMEManager",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "INETSUPPORT_001",
+    "normalized": "inetsupport 001",
+    "value": "22",
+    "module": "engine2.dll",
+    "context": "CNetSupportImpl",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "InputService_001",
+    "normalized": "input service 001",
+    "value": "66",
+    "module": "engine2.dll",
+    "context": "CInputService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "InputStackSystemVersion001",
+    "normalized": "input stack system version001",
+    "value": "30",
+    "module": "inputsystem.dll",
+    "context": "CInputStackSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "InputSystemVersion001",
+    "normalized": "input system version001",
+    "value": "107",
+    "module": "inputsystem.dll",
+    "context": "CInputSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "IPulseSystem_001",
+    "normalized": "ipulse system 001",
+    "value": "77",
+    "module": "pulse_system.dll",
+    "context": "CPulseSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "KeyValueCache001",
+    "normalized": "key value cache001",
+    "value": "17",
+    "module": "engine2.dll",
+    "context": "CKeyValueCache",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "LegacyGameUI001",
+    "normalized": "legacy game ui001",
+    "value": "37",
+    "module": "client.dll",
+    "context": "CLegacyGameUI",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Localize_001",
+    "normalized": "localize 001",
+    "value": "115",
+    "module": "localize.dll",
+    "context": "CLocalize",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "MapListService_001",
+    "normalized": "map list service 001",
+    "value": "129",
+    "module": "engine2.dll",
+    "context": "CMapListService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "MATCHFRAMEWORK_001",
+    "normalized": "matchframework 001",
+    "value": "30",
+    "module": "matchmaking.dll",
+    "context": "CMatchFramework",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "MaterialUtils_001",
+    "normalized": "material utils 001",
+    "value": "80",
+    "module": "materialsystem2.dll",
+    "context": "CMaterialSystem2Utils",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "MeshSystem001",
+    "normalized": "mesh system001",
+    "value": "46",
+    "module": "meshsystem.dll",
+    "context": "CMeshSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NavGameTest001",
+    "normalized": "nav game test001",
+    "value": "12",
+    "module": "server.dll",
+    "context": "CNavGameTest",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NavSystem001",
+    "normalized": "nav system001",
+    "value": "13",
+    "module": "navsystem.dll",
+    "context": "CNavSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkClientService_001",
+    "normalized": "network client service 001",
+    "value": "64",
+    "module": "engine2.dll",
+    "context": "CNetworkClientService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkMessagesVersion001",
+    "normalized": "network messages version001",
+    "value": "87",
+    "module": "networksystem.dll",
+    "context": "CNetworkMessages",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkP2PService_001",
+    "normalized": "network p2pservice 001",
+    "value": "33",
+    "module": "engine2.dll",
+    "context": "CNetworkP2PService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001",
+    "normalized": "network server service 001",
+    "value": "52",
+    "module": "engine2.dll",
+    "context": "CNetworkServerService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkService_001",
+    "normalized": "network service 001",
+    "value": "24",
+    "module": "engine2.dll",
+    "context": "CNetworkService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkSystemVersion001",
+    "normalized": "network system version001",
+    "value": "62",
+    "module": "networksystem.dll",
+    "context": "CNetworkSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "PanoramaTextServices001",
+    "normalized": "panorama text services001",
+    "value": "47",
+    "module": "panorama_text_pango.dll",
+    "context": "panorama::CUITextServicesPango",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "PanoramaUIClient001",
+    "normalized": "panorama uiclient001",
+    "value": "37",
+    "module": "panoramauiclient.dll",
+    "context": "CPanoramaUIClient",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "PanoramaUIEngine001",
+    "normalized": "panorama uiengine001",
+    "value": "18",
+    "module": "panorama.dll",
+    "context": "CPanoramaUIEngine",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ParticleSystemMgr003",
+    "normalized": "particle system mgr003",
+    "value": "64",
+    "module": "particles.dll",
+    "context": "CParticleSystemMgr",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "PostProcessingSystem_001",
+    "normalized": "post processing system 001",
+    "value": "22",
+    "module": "materialsystem2.dll",
+    "context": "CPostProcessingSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "PredictionDiffManager001",
+    "normalized": "prediction diff manager001",
+    "value": "15",
+    "module": "host.dll",
+    "context": "CPredictionDiffMgr",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "RenderDeviceMgr001",
+    "normalized": "render device mgr001",
+    "value": "41",
+    "module": "rendersystemdx11.dll",
+    "context": "CRenderDeviceMgrDx11",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "RenderService_001",
+    "normalized": "render service 001",
+    "value": "42",
+    "module": "engine2.dll",
+    "context": "CRenderService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "RenderUtils_001",
+    "normalized": "render utils 001",
+    "value": "17",
+    "module": "rendersystemdx11.dll",
+    "context": "CRenderUtils",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "RenderingPipelines_001",
+    "normalized": "rendering pipelines 001",
+    "value": "11",
+    "module": "scenesystem.dll",
+    "context": "CRenderingPipelines",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ResourceSystem013",
+    "normalized": "resource system013",
+    "value": "144",
+    "module": "resourcesystem.dll",
+    "context": "CResourceSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ResponseRulesCache001",
+    "normalized": "response rules cache001",
+    "value": "19",
+    "module": "scenefilecache.dll",
+    "context": "CResponseRulesFileCache",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SaveRestoreDataVersion001",
+    "normalized": "save restore data version001",
+    "value": "29",
+    "module": "host.dll",
+    "context": "CSaveRestoreDataMgr",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SceneFileCache002",
+    "normalized": "scene file cache002",
+    "value": "14",
+    "module": "scenefilecache.dll",
+    "context": "CSceneFileCache",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SceneSystem_002",
+    "normalized": "scene system 002",
+    "value": "205",
+    "module": "scenesystem.dll",
+    "context": "CSceneSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SceneUtils_001",
+    "normalized": "scene utils 001",
+    "value": "77",
+    "module": "scenesystem.dll",
+    "context": "CSceneUtils",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SchemaSystem_001",
+    "normalized": "schema system 001",
+    "value": "222",
+    "module": "schemasystem.dll",
+    "context": "CSchemaSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ScreenshotService001",
+    "normalized": "screenshot service001",
+    "value": "32",
+    "module": "engine2.dll",
+    "context": "CScreenshotService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SerializedEntitiesVersion001",
+    "normalized": "serialized entities version001",
+    "value": "25",
+    "module": "networksystem.dll",
+    "context": "CSerializedEntities",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ServerToolsInfo_001",
+    "normalized": "server tools info 001",
+    "value": "12",
+    "module": "server.dll",
+    "context": "CServerToolsInfo",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SimpleEngineLoopService_001",
+    "normalized": "simple engine loop service 001",
+    "value": "27",
+    "module": "engine2.dll",
+    "context": "CLoopTypeSimpleService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SinglePlayerSharedMemory001",
+    "normalized": "single player shared memory001",
+    "value": "12",
+    "module": "host.dll",
+    "context": "CSPSharedMemoryManager",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SoundBugBugService001_Client",
+    "normalized": "sound bug bug service001 client",
+    "value": "47",
+    "module": "soundsystem.dll",
+    "context": "CSoundBugBugService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SoundOpSystemEdit001",
+    "normalized": "sound op system edit001",
+    "value": "100",
+    "module": "soundsystem.dll",
+    "context": "CSosEdit",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SoundOpSystem001",
+    "normalized": "sound op system001",
+    "value": "125",
+    "module": "soundsystem.dll",
+    "context": "CSoundOpSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SoundService_001",
+    "normalized": "sound service 001",
+    "value": "37",
+    "module": "engine2.dll",
+    "context": "CSoundService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SoundSystem001",
+    "normalized": "sound system001",
+    "value": "134",
+    "module": "soundsystem.dll",
+    "context": "CSoundSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2ClientConfig001",
+    "normalized": "source2client config001",
+    "value": "64",
+    "module": "client.dll",
+    "context": "CCSGameConfiguration",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2ClientPrediction001",
+    "normalized": "source2client prediction001",
+    "value": "34",
+    "module": "client.dll",
+    "context": "CPrediction",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2ClientUI001",
+    "normalized": "source2client ui001",
+    "value": "29",
+    "module": "client.dll",
+    "context": "CCsgoClientUI",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2Client002",
+    "normalized": "source2client002",
+    "value": "233",
+    "module": "client.dll",
+    "context": "CSource2Client",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2EngineToClientStringTable001",
+    "normalized": "source2engine to client string table001",
+    "value": "93",
+    "module": "engine2.dll",
+    "context": "CNetworkStringTableContainer",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2EngineToClient001",
+    "normalized": "source2engine to client001",
+    "value": "185",
+    "module": "engine2.dll",
+    "context": "CEngineClient",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2EngineToServerStringTable001",
+    "normalized": "source2engine to server string table001",
+    "value": "93",
+    "module": "engine2.dll",
+    "context": "CNetworkStringTableContainer",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2EngineToServer001",
+    "normalized": "source2engine to server001",
+    "value": "163",
+    "module": "engine2.dll",
+    "context": "CEngineServer",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2GameClients001",
+    "normalized": "source2game clients001",
+    "value": "256",
+    "module": "server.dll",
+    "context": "CSource2GameClients",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2GameDirector001",
+    "normalized": "source2game director001",
+    "value": "19",
+    "module": "server.dll",
+    "context": "CCSHLTVDirector",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2GameEntities001",
+    "normalized": "source2game entities001",
+    "value": "23",
+    "module": "server.dll",
+    "context": "CSource2GameEntities",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2Host001",
+    "normalized": "source2host001",
+    "value": "16",
+    "module": "host.dll",
+    "context": "CSource2HostBase",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2ServerConfig001",
+    "normalized": "source2server config001",
+    "value": "29",
+    "module": "server.dll",
+    "context": "CCSGameConfiguration",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2Server001",
+    "normalized": "source2server001",
+    "value": "114",
+    "module": "server.dll",
+    "context": "CSource2Server",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Source2V8System001",
+    "normalized": "source2v8system001",
+    "value": "21",
+    "module": "v8system.dll",
+    "context": "CSource2V8System",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SplitScreenService_001",
+    "normalized": "split screen service 001",
+    "value": "76",
+    "module": "engine2.dll",
+    "context": "CSplitScreenService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "StatsService_001",
+    "normalized": "stats service 001",
+    "value": "211",
+    "module": "engine2.dll",
+    "context": "CStatsService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SteamAudio001",
+    "normalized": "steam audio001",
+    "value": "100",
+    "module": "steamaudio.dll",
+    "context": "CSteamAudio",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "TestScriptMgr001",
+    "normalized": "test script mgr001",
+    "value": "18",
+    "module": "tier0.dll",
+    "context": "CTestScriptMgr",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "TextLayout_001",
+    "normalized": "text layout 001",
+    "value": "21",
+    "module": "materialsystem2.dll",
+    "context": "CTextLayout",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ToolService_001",
+    "normalized": "tool service 001",
+    "value": "91",
+    "module": "engine2.dll",
+    "context": "CToolService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VAsyncFileSystem2_001",
+    "normalized": "vasync file system2 001",
+    "value": "25",
+    "module": "filesystem_stdio.dll",
+    "context": "CAsyncFileSystem2",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VEngineCvar007",
+    "normalized": "vengine cvar007",
+    "value": "48",
+    "module": "tier0.dll",
+    "context": "CCvar",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VENGINE_GAMEUIFUNCS_VERSION005",
+    "normalized": "vengine gameuifuncs version005",
+    "value": "17",
+    "module": "engine2.dll",
+    "context": "CGameUIFuncs",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VFileSystem017",
+    "normalized": "vfile system017",
+    "value": "143",
+    "module": "filesystem_stdio.dll",
+    "context": "CFileSystem_Stdio",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VMaterialSystem2_001",
+    "normalized": "vmaterial system2 001",
+    "value": "57",
+    "module": "materialsystem2.dll",
+    "context": "CMaterialSystem2",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VPhysics2_Interface_001",
+    "normalized": "vphysics2 interface 001",
+    "value": "174",
+    "module": "vphysics2.dll",
+    "context": "CVPhysics2Interface",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VProcessUtils002",
+    "normalized": "vprocess utils002",
+    "value": "59",
+    "module": "tier0.dll",
+    "context": "CProcessUtils",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VProfService_001",
+    "normalized": "vprof service 001",
+    "value": "25",
+    "module": "engine2.dll",
+    "context": "CVProfService",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VRenderDeviceMgrBackdoor001",
+    "normalized": "vrender device mgr backdoor001",
+    "value": "44",
+    "module": "rendersystemdx11.dll",
+    "context": "CRenderDeviceMgrDx11",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VScriptManager010",
+    "normalized": "vscript manager010",
+    "value": "59",
+    "module": "vscript.dll",
+    "context": "CScriptManager",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VStringTokenSystem001",
+    "normalized": "vstring token system001",
+    "value": "12",
+    "module": "tier0.dll",
+    "context": "CUtlStringTokenSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "WorldRendererMgr001",
+    "normalized": "world renderer mgr001",
+    "value": "104",
+    "module": "worldrenderer.dll",
+    "context": "CWorldRendererMgr",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  }
+]

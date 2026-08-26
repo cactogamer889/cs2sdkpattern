@@ -1,0 +1,60 @@
+{
+  "build_number": 14177,
+  "generated_at": "2026-08-25T20:46:04.044486500-03:00",
+  "modules": [
+    "client.dll",
+    "engine2.dll",
+    "server.dll",
+    "schemasystem.dll",
+    "animationsystem.dll",
+    "materialsystem2.dll",
+    "particles.dll",
+    "scenesystem.dll",
+    "soundsystem.dll",
+    "tier0.dll",
+    "vphysics2.dll",
+    "networksystem.dll",
+    "host.dll",
+    "panorama.dll",
+    "rendersystemdx11.dll",
+    "resourcesystem.dll",
+    "pulse_system.dll",
+    "inputsystem.dll",
+    "filesystem_stdio.dll"
+  ],
+  "offsets_ok": true,
+  "process": "cs2.exe",
+  "signature_counts": {
+    "found": 719,
+    "total": 719
+  },
+  "signatures_ok": true,
+  "snapshot_relations": 33641,
+  "snapshot_schema_version": 1,
+  "snapshot_symbols": 32852,
+  "stages": [
+    {
+      "counts": {
+        "relations": 33641,
+        "symbols": 32852
+      },
+      "name": "analysis",
+      "status": "passed"
+    },
+    {
+      "counts": {
+        "found": 719,
+        "total": 719
+      },
+      "name": "patterns",
+      "status": "passed"
+    },
+    {
+      "counts": {
+        "messages": 0
+      },
+      "name": "protobufs",
+      "status": "partial"
+    }
+  ]
+}

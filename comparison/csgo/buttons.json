@@ -1,0 +1,232 @@
+[
+  {
+    "name": "alt1",
+    "normalized": "alt1",
+    "value": "(1 << 14)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 58,
+    "raw": "#define IN_ALT1\t\t\t\t\t(1 << 14)"
+  },
+  {
+    "name": "alt2",
+    "normalized": "alt2",
+    "value": "(1 << 15)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 59,
+    "raw": "#define IN_ALT2\t\t\t\t\t(1 << 15)"
+  },
+  {
+    "name": "attack",
+    "normalized": "attack",
+    "value": "(1 << 0)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 44,
+    "raw": "#define IN_ATTACK\t\t\t\t(1 << 0)"
+  },
+  {
+    "name": "attack2",
+    "normalized": "attack2",
+    "value": "(1 << 11)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 55,
+    "raw": "#define IN_ATTACK2\t\t\t\t(1 << 11)"
+  },
+  {
+    "name": "back",
+    "normalized": "back",
+    "value": "(1 << 4)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 48,
+    "raw": "#define IN_BACK\t\t\t\t\t(1 << 4)"
+  },
+  {
+    "name": "bullrush",
+    "normalized": "bullrush",
+    "value": "(1 << 22)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 66,
+    "raw": "#define IN_BULLRUSH\t\t\t\t(1 << 22)"
+  },
+  {
+    "name": "cancel",
+    "normalized": "cancel",
+    "value": "(1 << 6)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 50,
+    "raw": "#define IN_CANCEL\t\t\t\t(1 << 6)"
+  },
+  {
+    "name": "duck",
+    "normalized": "duck",
+    "value": "(1 << 2)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 46,
+    "raw": "#define IN_DUCK\t\t\t\t\t(1 << 2)"
+  },
+  {
+    "name": "forward",
+    "normalized": "forward",
+    "value": "(1 << 3)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 47,
+    "raw": "#define IN_FORWARD\t\t\t\t(1 << 3)"
+  },
+  {
+    "name": "jump",
+    "normalized": "jump",
+    "value": "(1 << 1)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 45,
+    "raw": "#define IN_JUMP\t\t\t\t\t(1 << 1)"
+  },
+  {
+    "name": "left",
+    "normalized": "left",
+    "value": "(1 << 7)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 51,
+    "raw": "#define IN_LEFT\t\t\t\t\t(1 << 7)"
+  },
+  {
+    "name": "moveleft",
+    "normalized": "moveleft",
+    "value": "(1 << 9)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 53,
+    "raw": "#define IN_MOVELEFT\t\t\t\t(1 << 9)"
+  },
+  {
+    "name": "moveright",
+    "normalized": "moveright",
+    "value": "(1 << 10)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 54,
+    "raw": "#define IN_MOVERIGHT\t\t\t(1 << 10)"
+  },
+  {
+    "name": "reload",
+    "normalized": "reload",
+    "value": "(1 << 13)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 57,
+    "raw": "#define IN_RELOAD\t\t\t\t(1 << 13)"
+  },
+  {
+    "name": "right",
+    "normalized": "right",
+    "value": "(1 << 8)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 52,
+    "raw": "#define IN_RIGHT\t\t\t\t(1 << 8)"
+  },
+  {
+    "name": "run",
+    "normalized": "run",
+    "value": "(1 << 12)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 56,
+    "raw": "#define IN_RUN\t\t\t\t\t(1 << 12)"
+  },
+  {
+    "name": "score",
+    "normalized": "score",
+    "value": "(1 << 16)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 60,
+    "raw": "#define IN_SCORE\t\t\t\t(1 << 16)"
+  },
+  {
+    "name": "speed",
+    "normalized": "speed",
+    "value": "(1 << 17)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 61,
+    "raw": "#define IN_SPEED\t\t\t\t(1 << 17)"
+  },
+  {
+    "name": "use",
+    "normalized": "use",
+    "value": "(1 << 5)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 49,
+    "raw": "#define IN_USE\t\t\t\t\t(1 << 5)"
+  },
+  {
+    "name": "walk",
+    "normalized": "walk",
+    "value": "(1 << 18)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 62,
+    "raw": "#define IN_WALK\t\t\t\t\t(1 << 18)"
+  },
+  {
+    "name": "weapon1",
+    "normalized": "weapon1",
+    "value": "(1 << 20)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 64,
+    "raw": "#define IN_WEAPON1\t\t\t\t(1 << 20)"
+  },
+  {
+    "name": "weapon2",
+    "normalized": "weapon2",
+    "value": "(1 << 21)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 65,
+    "raw": "#define IN_WEAPON2\t\t\t\t(1 << 21)"
+  },
+  {
+    "name": "zoom",
+    "normalized": "zoom",
+    "value": "(1 << 19)",
+    "module": "",
+    "context": "",
+    "source": "sdk\\defines.h",
+    "line": 63,
+    "raw": "#define IN_ZOOM\t\t\t\t\t(1 << 19)"
+  }
+]

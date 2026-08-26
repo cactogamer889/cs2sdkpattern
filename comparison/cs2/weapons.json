@@ -1,0 +1,32 @@
+[
+  {
+    "name": "weapon_deagle",
+    "normalized": "weapon deagle",
+    "value": "86",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_knife",
+    "normalized": "weapon knife",
+    "value": "50",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_ssg08",
+    "normalized": "weapon ssg08",
+    "value": "88",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  }
+]
