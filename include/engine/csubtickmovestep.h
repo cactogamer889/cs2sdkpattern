@@ -1,4 +1,4 @@
-// csubtickmovestep.h  ·  CS2 build 14177  ·  cs2-sdk.com
+// csubtickmovestep.h  ·  CS2 build 14178  ·  cs2-sdk.com
 // One subtick move step placed in `CBaseUserCmdPB.subtick_moves` (arena-backed RepeatedPtrField). Each records a single button-edge + the fractional server time it occurred so the server can re-simulate precisely.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

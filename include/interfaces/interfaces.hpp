@@ -18,7 +18,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace ifc { inline constexpr std::uint32_t CS2_BUILD = 14177; }
+namespace ifc { inline constexpr std::uint32_t CS2_BUILD = 14178; }
 
 namespace ifc {
 
@@ -4729,7 +4729,7 @@ namespace ifc {
     } // namespace panorama_text_pango
 
     namespace panoramauiclient {
-        // CPanoramaUIClient (iface: PanoramaUIClient001) | 37 methods
+        // CPanoramaUIClient (iface: PanoramaUIClient001) | 35 methods
         struct CPanoramaUIClient {
             template <typename Fn>
             Fn vfunc(std::size_t slot) {
@@ -4770,8 +4770,6 @@ namespace ifc {
             static constexpr std::size_t kMethod32Slot = 32;
             static constexpr std::size_t kMethod33Slot = 33;
             static constexpr std::size_t kMethod34Slot = 34;
-            static constexpr std::size_t kMethod35Slot = 35;
-            static constexpr std::size_t kMethod36Slot = 36;
         };
     } // namespace panoramauiclient
 

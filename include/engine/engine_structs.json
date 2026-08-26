@@ -1,5 +1,5 @@
 {
-  "build_number": 14177,
+  "build_number": 14178,
   "note": "Non-schema client struct layouts, reverse-engineered from client.dll. Offsets drift between builds.",
   "struct_count": 15,
   "structs": [

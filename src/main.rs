@@ -21,7 +21,7 @@
 //         cs2-sdk.log                warn+ log
 //         schemas/<module>_dll.hpp   typed schema classes per module
 
-use std::fs::{self, File};
+use std::fs::{self, File, OpenOptions};
 use std::path::{Path, PathBuf};
 use std::str::FromStr;
 
@@ -82,11 +82,6 @@ struct Args {
 fn main() -> Result<()> {
     let args = Args::parse();
 
-    ui::init(args.no_sound);
-    ui::set_verbose(args.verbose > 0);
-    ui::banner();
-    ui::sound(ui::Cue::Start);
-
     let now = Local::now();
     let out_dir = args.output.clone();
     let schemas_dir  = out_dir.join("schemas");
@@ -99,7 +94,12 @@ fn main() -> Result<()> {
             .with_context(|| format!("failed to create {}", d.display()))?;
     }
 
+    ui::init(args.no_sound);
+    ui::set_verbose(args.verbose > 0);
+    ui::init_log(&out_dir.join("cs2-sdk.log"))?;
     init_logging(&out_dir, args.verbose)?;
+    ui::banner();
+    ui::sound(ui::Cue::Start);
 
     ui::section("Session");
     ui::kv("Timestamp", &now.format("%Y-%m-%d %H:%M:%S").to_string());
@@ -605,12 +605,14 @@ fn init_logging(out_dir: &Path, verbose: u8) -> Result<()> {
         TerminalMode::Mixed,
         ColorChoice::Auto,
     ));
-    // File log captures warnings+ only — keeps cs2-sdk.log small and
-    // useful for post-mortem instead of being a multi-megabyte trace dump.
+    // Warnings append to the same complete terminal transcript maintained by ui.rs.
     loggers.push(WriteLogger::new(
         LevelFilter::Warn,
         Config::default(),
-        File::create(out_dir.join("cs2-sdk.log"))?,
+        OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(out_dir.join("cs2-sdk.log"))?,
     ));
     CombinedLogger::init(loggers).ok();
     Ok(())

@@ -1,4 +1,4 @@
-// cinbuttonstatepb.h  ·  CS2 build 14177  ·  cs2-sdk.com
+// cinbuttonstatepb.h  ·  CS2 build 14178  ·  cs2-sdk.com
 // Protobuf mirror of the native button state inside CBaseUserCmdPB. Kept in sync by the subtick recorder so server replication matches the native mask.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

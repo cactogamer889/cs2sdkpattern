@@ -1,4 +1,4 @@
-// ccsgousercmdpb.h  ·  CS2 build 14177  ·  cs2-sdk.com
+// ccsgousercmdpb.h  ·  CS2 build 14178  ·  cs2-sdk.com
 // The legacy protobuf-based user command (`CCSGOUserCmdPB`) still present in the input path — carries movecmds + base command. Superseded by `CSGOUserCmdPB` in the vectorized subtick pipeline but kept for older overlap.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

@@ -3,7 +3,7 @@
 // module:        worldrenderer.dll
 // classes:       29
 // enums:         3
-// generated_at:  2026-08-25T23:46:05.069079300+00:00
+// generated_at:  2026-08-26T23:04:37.359716700+00:00
 //
 // Use:
 //   auto* pawn = reinterpret_cast<C_CSPlayerPawn*>(addr);
@@ -75,54 +75,19 @@ namespace worldrenderer {
         AGGREGATE_INSTANCE_STREAM_VERTEXBLEND_UNORM8 = 0x4,
     };
 
-    // CVoxelVisibility
-    //   fields: 13
-    //   size: 0xA0
+    // AggregateRTProxySceneObject_t
+    //   fields: 7
+    //   size: 0x78
     //   @MGetKV3ClassDefaults
-    class CVoxelVisibility {
+    class AggregateRTProxySceneObject_t {
     public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nBaseClusterCount                             , 0x40) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nPVSBytesPerCluster                           , 0x44) // uint32
-        SCHEMA_FIELD(::Vector                        , m_vMinBounds                                    , 0x48) // Vector
-        SCHEMA_FIELD(::Vector                        , m_vMaxBounds                                    , 0x54) // Vector
-        SCHEMA_FIELD(float                           , m_flGridSize                                    , 0x60) // float32
-        SCHEMA_FIELD(std::uint32_t                   , m_nSkyVisibilityCluster                         , 0x64) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nSunVisibilityCluster                         , 0x68) // uint32
-        SCHEMA_FIELD(VoxelVisBlockOffset_t           , m_NodeBlock                                     , 0x6C) // VoxelVisBlockOffset_t
-        SCHEMA_FIELD(VoxelVisBlockOffset_t           , m_RegionBlock                                   , 0x74) // VoxelVisBlockOffset_t
-        SCHEMA_FIELD(VoxelVisBlockOffset_t           , m_EnclosedClusterListBlock                      , 0x7C) // VoxelVisBlockOffset_t
-        SCHEMA_FIELD(VoxelVisBlockOffset_t           , m_EnclosedClustersBlock                         , 0x84) // VoxelVisBlockOffset_t
-        SCHEMA_FIELD(VoxelVisBlockOffset_t           , m_MasksBlock                                    , 0x8C) // VoxelVisBlockOffset_t
-        SCHEMA_FIELD(VoxelVisBlockOffset_t           , m_nVisBlocks                                    , 0x94) // VoxelVisBlockOffset_t
-    };
-
-    // VMapResourceData_t
-    //   fields: 0
-    //   size: 0x1
-    class VMapResourceData_t {
-    public:
-    };
-
-    // WorldNodeOnDiskBufferData_t
-    //   fields: 4
-    //   size: 0x38
-    //   @MGetKV3ClassDefaults
-    class WorldNodeOnDiskBufferData_t {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nElementCount                                 , 0x0) // int32
-        SCHEMA_FIELD(std::int32_t                    , m_nElementSizeInBytes                           , 0x4) // int32
-        SCHEMA_FIELD(CUtlVector<::rendersystemdx11::RenderInputLayoutField_t>, m_inputLayoutFields                             , 0x8) // CUtlVector<RenderInputLayoutField_t>
-        SCHEMA_FIELD(CUtlVector<uint8>               , m_pData                                         , 0x20) // CUtlVector<uint8>
-    };
-
-    // AggregateInstanceStreamOnDiskData_t
-    //   fields: 2
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class AggregateInstanceStreamOnDiskData_t {
-    public:
-        SCHEMA_FIELD(std::uint32_t                   , m_DecodedSize                                   , 0x0) // uint32
-        SCHEMA_FIELD(::CUtlBinaryBlock               , m_BufferData                                    , 0x8) // CUtlBinaryBlock
+        SCHEMA_FIELD(std::int16_t                    , m_nLayer                                        , 0x0) // int16
+        SCHEMA_FIELD(CUtlVector<RTProxyBLAS_t>       , m_BLASes                                        , 0x8) // CUtlVector<RTProxyBLAS_t>
+        SCHEMA_FIELD(CUtlVector<RTProxyInstanceInfo_t>, m_Instances                                     , 0x20) // CUtlVector<RTProxyInstanceInfo_t>
+        SCHEMA_FIELD(::CUtlBinaryBlock               , m_VBData                                        , 0x38) // CUtlBinaryBlock
+        SCHEMA_FIELD(::CUtlBinaryBlock               , m_IBData                                        , 0x48) // CUtlBinaryBlock
+        SCHEMA_FIELD(::CUtlBinaryBlock               , m_InstanceAlbedoData                            , 0x58) // CUtlBinaryBlock
+        SCHEMA_FIELD(::CUtlBinaryBlock               , m_InstanceEmissiveData                          , 0x68) // CUtlBinaryBlock
     };
 
     // WorldBuilderParams_t
@@ -139,33 +104,35 @@ namespace worldrenderer {
         SCHEMA_FIELD(std::uint64_t                   , m_nCompileFingerprint                           , 0x58) // uint64
     };
 
-    // BakedLightingInfo_t
-    //   fields: 11
-    //   size: 0x48
+    // WorldNodeOnDiskBufferData_t
+    //   fields: 4
+    //   size: 0x38
     //   @MGetKV3ClassDefaults
-    class BakedLightingInfo_t {
+    class WorldNodeOnDiskBufferData_t {
     public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nLightmapVersionNumber                        , 0x0) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nLightmapGameVersionNumber                    , 0x4) // uint32
-        SCHEMA_FIELD(::Vector2D                      , m_vLightmapUvScale                              , 0x8) // Vector2D
-        SCHEMA_FIELD(bool                            , m_bHasLightmaps                                 , 0x10) // bool
-        SCHEMA_FIELD(bool                            , m_bBakedShadowsGamma20                          , 0x11) // bool
-        SCHEMA_FIELD(bool                            , m_bCompressionEnabled                           , 0x12) // bool
-        SCHEMA_FIELD(bool                            , m_bSHLightmaps                                  , 0x13) // bool
-        SCHEMA_FIELD(std::uint8_t                    , m_nChartPackIterations                          , 0x14) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , m_nVradQuality                                  , 0x15) // uint8
-        SCHEMA_FIELD(CUtlVector<CStrongHandle<InfoForResourceTypeCTextureBase>>, m_lightMaps                                     , 0x18) // CUtlVector<CStrongHandle<InfoForResourceTypeCTextureBase>>
-        SCHEMA_FIELD(CUtlVector<BakedLightingInfo_t_BakedShadowAssignment_t>, m_bakedShadows                                  , 0x30) // CUtlVector<BakedLightingInfo_t::BakedShadowAssignment_t>
+        SCHEMA_FIELD(std::int32_t                    , m_nElementCount                                 , 0x0) // int32
+        SCHEMA_FIELD(std::int32_t                    , m_nElementSizeInBytes                           , 0x4) // int32
+        SCHEMA_FIELD(CUtlVector<::rendersystemdx11::RenderInputLayoutField_t>, m_inputLayoutFields                             , 0x8) // CUtlVector<RenderInputLayoutField_t>
+        SCHEMA_FIELD(CUtlVector<uint8>               , m_pData                                         , 0x20) // CUtlVector<uint8>
     };
 
-    // VoxelVisBlockOffset_t
-    //   fields: 2
-    //   size: 0x8
+    // AggregateSceneObject_t
+    //   fields: 11
+    //   size: 0x78
     //   @MGetKV3ClassDefaults
-    class VoxelVisBlockOffset_t {
+    class AggregateSceneObject_t {
     public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nOffset                                       , 0x0) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nElementCount                                 , 0x4) // uint32
+        SCHEMA_FIELD(ObjectTypeFlags_t               , m_allFlags                                      , 0x0) // ObjectTypeFlags_t
+        SCHEMA_FIELD(ObjectTypeFlags_t               , m_anyFlags                                      , 0x4) // ObjectTypeFlags_t
+        SCHEMA_FIELD(std::int16_t                    , m_nLayer                                        , 0x8) // int16
+        SCHEMA_FIELD(std::int16_t                    , m_instanceStream                                , 0xA) // int16
+        SCHEMA_FIELD(std::int16_t                    , m_vertexAlbedoStream                            , 0xC) // int16
+        SCHEMA_FIELD(std::int16_t                    , m_vertexEmissiveStream                          , 0xE) // int16
+        SCHEMA_FIELD(CUtlVector<AggregateMeshInfo_t> , m_aggregateMeshes                               , 0x10) // CUtlVector<AggregateMeshInfo_t>
+        SCHEMA_FIELD(CUtlVector<AggregateLODSetup_t> , m_lodSetups                                     , 0x28) // CUtlVector<AggregateLODSetup_t>
+        SCHEMA_FIELD(CUtlVector<uint16>              , m_visClusterMembership                          , 0x40) // CUtlVector<uint16>
+        SCHEMA_FIELD(CUtlVector<matrix3x4_t>         , m_fragmentTransforms                            , 0x58) // CUtlVector<matrix3x4_t>
+        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCModel>, m_renderableModel                               , 0x70) // CStrongHandle<InfoForResourceTypeCModel>
     };
 
     // RTProxyBLAS_t
@@ -185,13 +152,37 @@ namespace worldrenderer {
         SCHEMA_FIELD(::Vector                        , m_vVertexExtentLs                               , 0x38) // Vector
     };
 
-    // AggregateVertexEmissiveStreamOnDiskData_t
-    //   fields: 1
-    //   size: 0x10
+    // PermEntityLumpData_t
+    //   fields: 3
+    //   size: 0x38
     //   @MGetKV3ClassDefaults
-    class AggregateVertexEmissiveStreamOnDiskData_t {
+    class PermEntityLumpData_t {
     public:
-        SCHEMA_FIELD(::CUtlBinaryBlock               , m_BufferData                                    , 0x0) // CUtlBinaryBlock
+        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x8) // CUtlString
+        SCHEMA_FIELD(CUtlVector<CStrongHandleCopyable<InfoForResourceTypeCEntityLump>>, m_childLumps                                    , 0x10) // CUtlVector<CStrongHandleCopyable<InfoForResourceTypeCEntityLump>>
+        SCHEMA_FIELD(CUtlLeanVector<EntityKeyValueData_t>, m_entityKeyValues                               , 0x28) // CUtlLeanVector<EntityKeyValueData_t>
+    };
+
+    // MaterialOverride_t
+    //   fields: 4
+    //   size: 0x28
+    //   @MGetKV3ClassDefaults
+    class MaterialOverride_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_nSubSceneObject                               , 0x4) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nDrawCallIndex                                , 0x8) // uint32
+        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeIMaterial2>, m_pMaterial                                     , 0x10) // CStrongHandle<InfoForResourceTypeIMaterial2>
+        SCHEMA_FIELD(::Vector                        , m_vLinearTintColor                              , 0x18) // Vector
+    };
+
+    // EntityKeyValueData_t
+    //   fields: 2
+    //   size: 0x38
+    //   @MGetKV3ClassDefaults
+    class EntityKeyValueData_t {
+    public:
+        SCHEMA_FIELD(CUtlVector<EntityIOConnectionData_t>, m_connections                                   , 0x8) // CUtlVector<EntityIOConnectionData_t>
+        SCHEMA_FIELD(::CUtlBinaryBlock               , m_keyValuesData                                 , 0x20) // CUtlBinaryBlock
     };
 
     // ClutterSceneObject_t
@@ -213,6 +204,18 @@ namespace worldrenderer {
         SCHEMA_FIELD(float                           , m_flEndCullSize                                 , 0xA8) // float32
     };
 
+    // ExtraVertexStreamOverride_t
+    //   fields: 4
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class ExtraVertexStreamOverride_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_nSubSceneObject                               , 0x4) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nDrawCallIndex                                , 0x8) // uint32
+        SCHEMA_FIELD(::animationsystem::MeshDrawPrimitiveFlags_t, m_nAdditionalMeshDrawPrimitiveFlags             , 0xC) // MeshDrawPrimitiveFlags_t
+        SCHEMA_FIELD(::CRenderBufferBinding          , m_extraBufferBinding                            , 0x10) // CRenderBufferBinding
+    };
+
     // EntityIOConnectionData_t
     //   fields: 8
     //   size: 0x40
@@ -227,17 +230,6 @@ namespace worldrenderer {
         SCHEMA_FIELD(float                           , m_flDelay                                       , 0x28) // float32
         SCHEMA_FIELD(std::int32_t                    , m_nTimesToFire                                  , 0x2C) // int32
         SCHEMA_FIELD(KeyValues3                      , m_paramMap                                      , 0x30) // KeyValues3
-    };
-
-    // ClutterTile_t
-    //   fields: 3
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class ClutterTile_t {
-    public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nFirstInstance                                , 0x0) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nLastInstance                                 , 0x4) // uint32
-        SCHEMA_FIELD(::AABB_t                        , m_BoundsWs                                      , 0x8) // AABB_t
     };
 
     // RTProxyInstanceInfo_t
@@ -257,39 +249,101 @@ namespace worldrenderer {
         SCHEMA_FIELD(::matrix3x4_t                   , m_mWorldFromLocal                               , 0x18) // matrix3x4_t
     };
 
-    // InfoForResourceTypeVMapResourceData_t
-    //   fields: 0
-    //   size: 0x1
-    //   @MResourceTypeForInfoType
-    class InfoForResourceTypeVMapResourceData_t {
-    public:
-    };
-
-    // ExtraVertexStreamOverride_t
-    //   fields: 4
-    //   size: 0x30
+    // AggregateLODSetup_t
+    //   fields: 3
+    //   size: 0x28
     //   @MGetKV3ClassDefaults
-    class ExtraVertexStreamOverride_t {
+    class AggregateLODSetup_t {
     public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nSubSceneObject                               , 0x4) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nDrawCallIndex                                , 0x8) // uint32
-        SCHEMA_FIELD(::animationsystem::MeshDrawPrimitiveFlags_t, m_nAdditionalMeshDrawPrimitiveFlags             , 0xC) // MeshDrawPrimitiveFlags_t
-        SCHEMA_FIELD(::CRenderBufferBinding          , m_extraBufferBinding                            , 0x10) // CRenderBufferBinding
+        SCHEMA_FIELD(::Vector                        , m_vLODOrigin                                    , 0x0) // Vector
+        SCHEMA_FIELD(float                           , m_fMaxObjectScale                               , 0xC) // float32
+        SCHEMA_FIELD(CUtlVector<float32>             , m_fSwitchDistances                              , 0x10) // CUtlVector<float32>
     };
 
-    // AggregateRTProxySceneObject_t
+    // AggregateInstanceStreamOnDiskData_t
+    //   fields: 2
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class AggregateInstanceStreamOnDiskData_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_DecodedSize                                   , 0x0) // uint32
+        SCHEMA_FIELD(::CUtlBinaryBlock               , m_BufferData                                    , 0x8) // CUtlBinaryBlock
+    };
+
+    // NodeData_t
     //   fields: 7
-    //   size: 0x78
+    //   size: 0x50
     //   @MGetKV3ClassDefaults
-    class AggregateRTProxySceneObject_t {
+    class NodeData_t {
     public:
-        SCHEMA_FIELD(std::int16_t                    , m_nLayer                                        , 0x0) // int16
-        SCHEMA_FIELD(CUtlVector<RTProxyBLAS_t>       , m_BLASes                                        , 0x8) // CUtlVector<RTProxyBLAS_t>
-        SCHEMA_FIELD(CUtlVector<RTProxyInstanceInfo_t>, m_Instances                                     , 0x20) // CUtlVector<RTProxyInstanceInfo_t>
-        SCHEMA_FIELD(::CUtlBinaryBlock               , m_VBData                                        , 0x38) // CUtlBinaryBlock
-        SCHEMA_FIELD(::CUtlBinaryBlock               , m_IBData                                        , 0x48) // CUtlBinaryBlock
-        SCHEMA_FIELD(::CUtlBinaryBlock               , m_InstanceAlbedoData                            , 0x58) // CUtlBinaryBlock
-        SCHEMA_FIELD(::CUtlBinaryBlock               , m_InstanceEmissiveData                          , 0x68) // CUtlBinaryBlock
+        SCHEMA_FIELD(std::int32_t                    , m_nParent                                       , 0x0) // int32
+        SCHEMA_FIELD(::Vector                        , m_vOrigin                                       , 0x4) // Vector
+        SCHEMA_FIELD(::Vector                        , m_vMinBounds                                    , 0x10) // Vector
+        SCHEMA_FIELD(::Vector                        , m_vMaxBounds                                    , 0x1C) // Vector
+        SCHEMA_FIELD(float                           , m_flMinimumDistance                             , 0x28) // float32
+        SCHEMA_FIELD(CUtlVector<int32>               , m_ChildNodeIndices                              , 0x30) // CUtlVector<int32>
+        SCHEMA_FIELD(::CUtlString                    , m_worldNodePrefix                               , 0x48) // CUtlString
+    };
+
+    // BakedLightingInfo_t
+    //   fields: 11
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    class BakedLightingInfo_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_nLightmapVersionNumber                        , 0x0) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nLightmapGameVersionNumber                    , 0x4) // uint32
+        SCHEMA_FIELD(::Vector2D                      , m_vLightmapUvScale                              , 0x8) // Vector2D
+        SCHEMA_FIELD(bool                            , m_bHasLightmaps                                 , 0x10) // bool
+        SCHEMA_FIELD(bool                            , m_bBakedShadowsGamma20                          , 0x11) // bool
+        SCHEMA_FIELD(bool                            , m_bCompressionEnabled                           , 0x12) // bool
+        SCHEMA_FIELD(bool                            , m_bSHLightmaps                                  , 0x13) // bool
+        SCHEMA_FIELD(std::uint8_t                    , m_nChartPackIterations                          , 0x14) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , m_nVradQuality                                  , 0x15) // uint8
+        SCHEMA_FIELD(CUtlVector<CStrongHandle<InfoForResourceTypeCTextureBase>>, m_lightMaps                                     , 0x18) // CUtlVector<CStrongHandle<InfoForResourceTypeCTextureBase>>
+        SCHEMA_FIELD(CUtlVector<BakedLightingInfo_t_BakedShadowAssignment_t>, m_bakedShadows                                  , 0x30) // CUtlVector<BakedLightingInfo_t::BakedShadowAssignment_t>
+    };
+
+    // BaseSceneObjectOverride_t
+    //   fields: 1
+    //   size: 0x4
+    //   @MGetKV3ClassDefaults
+    class BaseSceneObjectOverride_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_nSceneObjectIndex                             , 0x0) // uint32
+    };
+
+    // SceneObject_t
+    //   fields: 14
+    //   size: 0x88
+    //   @MGetKV3ClassDefaults
+    class SceneObject_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_nObjectID                                     , 0x0) // uint32
+        SCHEMA_FIELD(::Vector4D                      , m_vTransform                                    , 0x4) // Vector4D[3]
+        SCHEMA_FIELD(float                           , m_flFadeStartDistance                           , 0x34) // float32
+        SCHEMA_FIELD(float                           , m_flFadeEndDistance                             , 0x38) // float32
+        SCHEMA_FIELD(::Vector4D                      , m_vTintColor                                    , 0x3C) // Vector4D
+        SCHEMA_FIELD(::CUtlString                    , m_skin                                          , 0x50) // CUtlString
+        SCHEMA_FIELD(ObjectTypeFlags_t               , m_nObjectTypeFlags                              , 0x58) // ObjectTypeFlags_t
+        SCHEMA_FIELD(::Vector                        , m_vLightingOrigin                               , 0x5C) // Vector
+        SCHEMA_FIELD(std::int16_t                    , m_nOverlayRenderOrder                           , 0x68) // int16
+        SCHEMA_FIELD(std::int16_t                    , m_nLODOverride                                  , 0x6A) // int16
+        SCHEMA_FIELD(std::int32_t                    , m_nCubeMapPrecomputedHandshake                  , 0x6C) // int32
+        SCHEMA_FIELD(std::int32_t                    , m_nLightProbeVolumePrecomputedHandshake         , 0x70) // int32
+        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCModel>, m_renderableModel                               , 0x78) // CStrongHandle<InfoForResourceTypeCModel>
+        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCRenderMesh>, m_renderable                                    , 0x80) // CStrongHandle<InfoForResourceTypeCRenderMesh>
+    };
+
+    // ClutterTile_t
+    //   fields: 3
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class ClutterTile_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_nFirstInstance                                , 0x0) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nLastInstance                                 , 0x4) // uint32
+        SCHEMA_FIELD(::AABB_t                        , m_BoundsWs                                      , 0x8) // AABB_t
     };
 
     // WorldNode_t
@@ -316,6 +370,34 @@ namespace worldrenderer {
         SCHEMA_FIELD(bool                            , m_bHasBakedGeometryFlag                         , 0x188) // bool
     };
 
+    // InfoForResourceTypeVMapResourceData_t
+    //   fields: 0
+    //   size: 0x1
+    //   @MResourceTypeForInfoType
+    class InfoForResourceTypeVMapResourceData_t {
+    public:
+    };
+
+    // AggregateVertexEmissiveStreamOnDiskData_t
+    //   fields: 1
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class AggregateVertexEmissiveStreamOnDiskData_t {
+    public:
+        SCHEMA_FIELD(::CUtlBinaryBlock               , m_BufferData                                    , 0x0) // CUtlBinaryBlock
+    };
+
+    // BakedLightingInfo_t::BakedShadowAssignment_t
+    //   fields: 3
+    //   size: 0xC
+    //   @MGetKV3ClassDefaults
+    class BakedLightingInfo_t_BakedShadowAssignment_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_nLightHash                                    , 0x0) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nMapHash                                      , 0x4) // uint32
+        SCHEMA_FIELD(std::int8_t                     , m_nShadowChannel                                , 0x8) // int8
+    };
+
     // AggregateMeshInfo_t
     //   fields: 14
     //   size: 0x2C
@@ -338,86 +420,14 @@ namespace worldrenderer {
         SCHEMA_FIELD(float                           , m_fEmissiveFactor                               , 0x28) // float32
     };
 
-    // AggregateSceneObject_t
-    //   fields: 11
-    //   size: 0x78
-    //   @MGetKV3ClassDefaults
-    class AggregateSceneObject_t {
-    public:
-        SCHEMA_FIELD(ObjectTypeFlags_t               , m_allFlags                                      , 0x0) // ObjectTypeFlags_t
-        SCHEMA_FIELD(ObjectTypeFlags_t               , m_anyFlags                                      , 0x4) // ObjectTypeFlags_t
-        SCHEMA_FIELD(std::int16_t                    , m_nLayer                                        , 0x8) // int16
-        SCHEMA_FIELD(std::int16_t                    , m_instanceStream                                , 0xA) // int16
-        SCHEMA_FIELD(std::int16_t                    , m_vertexAlbedoStream                            , 0xC) // int16
-        SCHEMA_FIELD(std::int16_t                    , m_vertexEmissiveStream                          , 0xE) // int16
-        SCHEMA_FIELD(CUtlVector<AggregateMeshInfo_t> , m_aggregateMeshes                               , 0x10) // CUtlVector<AggregateMeshInfo_t>
-        SCHEMA_FIELD(CUtlVector<AggregateLODSetup_t> , m_lodSetups                                     , 0x28) // CUtlVector<AggregateLODSetup_t>
-        SCHEMA_FIELD(CUtlVector<uint16>              , m_visClusterMembership                          , 0x40) // CUtlVector<uint16>
-        SCHEMA_FIELD(CUtlVector<matrix3x4_t>         , m_fragmentTransforms                            , 0x58) // CUtlVector<matrix3x4_t>
-        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCModel>, m_renderableModel                               , 0x70) // CStrongHandle<InfoForResourceTypeCModel>
-    };
-
-    // BakedLightingInfo_t::BakedShadowAssignment_t
-    //   fields: 3
-    //   size: 0xC
-    //   @MGetKV3ClassDefaults
-    class BakedLightingInfo_t_BakedShadowAssignment_t {
-    public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nLightHash                                    , 0x0) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nMapHash                                      , 0x4) // uint32
-        SCHEMA_FIELD(std::int8_t                     , m_nShadowChannel                                , 0x8) // int8
-    };
-
-    // EntityKeyValueData_t
+    // VoxelVisBlockOffset_t
     //   fields: 2
-    //   size: 0x38
+    //   size: 0x8
     //   @MGetKV3ClassDefaults
-    class EntityKeyValueData_t {
+    class VoxelVisBlockOffset_t {
     public:
-        SCHEMA_FIELD(CUtlVector<EntityIOConnectionData_t>, m_connections                                   , 0x8) // CUtlVector<EntityIOConnectionData_t>
-        SCHEMA_FIELD(::CUtlBinaryBlock               , m_keyValuesData                                 , 0x20) // CUtlBinaryBlock
-    };
-
-    // SceneObject_t
-    //   fields: 14
-    //   size: 0x88
-    //   @MGetKV3ClassDefaults
-    class SceneObject_t {
-    public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nObjectID                                     , 0x0) // uint32
-        SCHEMA_FIELD(::Vector4D                      , m_vTransform                                    , 0x4) // Vector4D[3]
-        SCHEMA_FIELD(float                           , m_flFadeStartDistance                           , 0x34) // float32
-        SCHEMA_FIELD(float                           , m_flFadeEndDistance                             , 0x38) // float32
-        SCHEMA_FIELD(::Vector4D                      , m_vTintColor                                    , 0x3C) // Vector4D
-        SCHEMA_FIELD(::CUtlString                    , m_skin                                          , 0x50) // CUtlString
-        SCHEMA_FIELD(ObjectTypeFlags_t               , m_nObjectTypeFlags                              , 0x58) // ObjectTypeFlags_t
-        SCHEMA_FIELD(::Vector                        , m_vLightingOrigin                               , 0x5C) // Vector
-        SCHEMA_FIELD(std::int16_t                    , m_nOverlayRenderOrder                           , 0x68) // int16
-        SCHEMA_FIELD(std::int16_t                    , m_nLODOverride                                  , 0x6A) // int16
-        SCHEMA_FIELD(std::int32_t                    , m_nCubeMapPrecomputedHandshake                  , 0x6C) // int32
-        SCHEMA_FIELD(std::int32_t                    , m_nLightProbeVolumePrecomputedHandshake         , 0x70) // int32
-        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCModel>, m_renderableModel                               , 0x78) // CStrongHandle<InfoForResourceTypeCModel>
-        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCRenderMesh>, m_renderable                                    , 0x80) // CStrongHandle<InfoForResourceTypeCRenderMesh>
-    };
-
-    // PermEntityLumpData_t
-    //   fields: 3
-    //   size: 0x38
-    //   @MGetKV3ClassDefaults
-    class PermEntityLumpData_t {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x8) // CUtlString
-        SCHEMA_FIELD(CUtlVector<CStrongHandleCopyable<InfoForResourceTypeCEntityLump>>, m_childLumps                                    , 0x10) // CUtlVector<CStrongHandleCopyable<InfoForResourceTypeCEntityLump>>
-        SCHEMA_FIELD(CUtlLeanVector<EntityKeyValueData_t>, m_entityKeyValues                               , 0x28) // CUtlLeanVector<EntityKeyValueData_t>
-    };
-
-    // BaseSceneObjectOverride_t
-    //   fields: 1
-    //   size: 0x4
-    //   @MGetKV3ClassDefaults
-    class BaseSceneObjectOverride_t {
-    public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nSceneObjectIndex                             , 0x0) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nOffset                                       , 0x0) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nElementCount                                 , 0x4) // uint32
     };
 
     // AggregateVertexAlbedoStreamOnDiskData_t
@@ -429,19 +439,25 @@ namespace worldrenderer {
         SCHEMA_FIELD(::CUtlBinaryBlock               , m_BufferData                                    , 0x0) // CUtlBinaryBlock
     };
 
-    // NodeData_t
-    //   fields: 7
-    //   size: 0x50
+    // CVoxelVisibility
+    //   fields: 13
+    //   size: 0xA0
     //   @MGetKV3ClassDefaults
-    class NodeData_t {
+    class CVoxelVisibility {
     public:
-        SCHEMA_FIELD(std::int32_t                    , m_nParent                                       , 0x0) // int32
-        SCHEMA_FIELD(::Vector                        , m_vOrigin                                       , 0x4) // Vector
-        SCHEMA_FIELD(::Vector                        , m_vMinBounds                                    , 0x10) // Vector
-        SCHEMA_FIELD(::Vector                        , m_vMaxBounds                                    , 0x1C) // Vector
-        SCHEMA_FIELD(float                           , m_flMinimumDistance                             , 0x28) // float32
-        SCHEMA_FIELD(CUtlVector<int32>               , m_ChildNodeIndices                              , 0x30) // CUtlVector<int32>
-        SCHEMA_FIELD(::CUtlString                    , m_worldNodePrefix                               , 0x48) // CUtlString
+        SCHEMA_FIELD(std::uint32_t                   , m_nBaseClusterCount                             , 0x40) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nPVSBytesPerCluster                           , 0x44) // uint32
+        SCHEMA_FIELD(::Vector                        , m_vMinBounds                                    , 0x48) // Vector
+        SCHEMA_FIELD(::Vector                        , m_vMaxBounds                                    , 0x54) // Vector
+        SCHEMA_FIELD(float                           , m_flGridSize                                    , 0x60) // float32
+        SCHEMA_FIELD(std::uint32_t                   , m_nSkyVisibilityCluster                         , 0x64) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nSunVisibilityCluster                         , 0x68) // uint32
+        SCHEMA_FIELD(VoxelVisBlockOffset_t           , m_NodeBlock                                     , 0x6C) // VoxelVisBlockOffset_t
+        SCHEMA_FIELD(VoxelVisBlockOffset_t           , m_RegionBlock                                   , 0x74) // VoxelVisBlockOffset_t
+        SCHEMA_FIELD(VoxelVisBlockOffset_t           , m_EnclosedClusterListBlock                      , 0x7C) // VoxelVisBlockOffset_t
+        SCHEMA_FIELD(VoxelVisBlockOffset_t           , m_EnclosedClustersBlock                         , 0x84) // VoxelVisBlockOffset_t
+        SCHEMA_FIELD(VoxelVisBlockOffset_t           , m_MasksBlock                                    , 0x8C) // VoxelVisBlockOffset_t
+        SCHEMA_FIELD(VoxelVisBlockOffset_t           , m_nVisBlocks                                    , 0x94) // VoxelVisBlockOffset_t
     };
 
     // World_t
@@ -456,27 +472,11 @@ namespace worldrenderer {
         SCHEMA_FIELD(CUtlVector<CStrongHandleCopyable<InfoForResourceTypeCEntityLump>>, m_entityLumps                                   , 0xC0) // CUtlVector<CStrongHandleCopyable<InfoForResourceTypeCEntityLump>>
     };
 
-    // AggregateLODSetup_t
-    //   fields: 3
-    //   size: 0x28
-    //   @MGetKV3ClassDefaults
-    class AggregateLODSetup_t {
+    // VMapResourceData_t
+    //   fields: 0
+    //   size: 0x1
+    class VMapResourceData_t {
     public:
-        SCHEMA_FIELD(::Vector                        , m_vLODOrigin                                    , 0x0) // Vector
-        SCHEMA_FIELD(float                           , m_fMaxObjectScale                               , 0xC) // float32
-        SCHEMA_FIELD(CUtlVector<float32>             , m_fSwitchDistances                              , 0x10) // CUtlVector<float32>
-    };
-
-    // MaterialOverride_t
-    //   fields: 4
-    //   size: 0x28
-    //   @MGetKV3ClassDefaults
-    class MaterialOverride_t {
-    public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nSubSceneObject                               , 0x4) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nDrawCallIndex                                , 0x8) // uint32
-        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeIMaterial2>, m_pMaterial                                     , 0x10) // CStrongHandle<InfoForResourceTypeIMaterial2>
-        SCHEMA_FIELD(::Vector                        , m_vLinearTintColor                              , 0x18) // Vector
     };
 
 } // namespace worldrenderer

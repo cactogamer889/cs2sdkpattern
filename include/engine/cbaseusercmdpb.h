@@ -1,4 +1,4 @@
-// cbaseusercmdpb.h  ·  CS2 build 14177  ·  cs2-sdk.com
+// cbaseusercmdpb.h  ·  CS2 build 14178  ·  cs2-sdk.com
 // Base of the protobuf user command — holds the `buttons` + `viewangles` protobuf messages and the subtick-move-step repeated field (`+0x18`). APIs read/write the step list via `RepeatedPtrField<CSubtickMoveStep>`.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

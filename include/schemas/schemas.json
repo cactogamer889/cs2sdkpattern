@@ -39021,26 +39021,26 @@
           {
             "metadata": [],
             "name": "m_vecPanelIds",
-            "offset": 1928,
+            "offset": 1920,
             "type": "C_NetworkUtlVectorBase<CUtlString>"
           },
           {
             "metadata": [],
             "name": "m_vecClassNames",
-            "offset": 1952,
+            "offset": 1944,
             "type": "C_NetworkUtlVectorBase<CUtlString>"
           },
           {
             "metadata": [],
             "name": "m_vecDialogVariableNames",
-            "offset": 1976,
+            "offset": 1968,
             "type": "C_NetworkUtlVectorBase<CUtlString>"
           }
         ],
         "metadata": [],
         "name": "CCSCustomHudLayout",
         "parent": "C_BaseEntity",
-        "size": 2096
+        "size": 2088
       },
       {
         "fields": [
@@ -50309,8 +50309,14 @@
         "fields": [
           {
             "metadata": [],
-            "name": "m_bInputCaptureEnabled",
+            "name": "m_playerSlot",
             "offset": 48,
+            "type": "CPlayerSlot"
+          },
+          {
+            "metadata": [],
+            "name": "m_bInputCaptureEnabled",
+            "offset": 52,
             "type": "bool"
           },
           {
@@ -50324,18 +50330,12 @@
             "name": "m_vecDialogVariableStrings",
             "offset": 80,
             "type": "C_NetworkUtlVectorBase<HUDPanelDialogVariableString_t>"
-          },
-          {
-            "metadata": [],
-            "name": "m_playerSlot",
-            "offset": 264,
-            "type": "CPlayerSlot"
           }
         ],
         "metadata": [],
         "name": "CCSCustomHudLayoutState",
         "parent": null,
-        "size": 272
+        "size": 264
       },
       {
         "fields": [],
@@ -108094,26 +108094,26 @@
           {
             "metadata": [],
             "name": "m_vecPanelIds",
-            "offset": 1720,
+            "offset": 1712,
             "type": "CNetworkUtlVectorBase<CUtlString>"
           },
           {
             "metadata": [],
             "name": "m_vecClassNames",
-            "offset": 1744,
+            "offset": 1736,
             "type": "CNetworkUtlVectorBase<CUtlString>"
           },
           {
             "metadata": [],
             "name": "m_vecDialogVariableNames",
-            "offset": 1768,
+            "offset": 1760,
             "type": "CNetworkUtlVectorBase<CUtlString>"
           }
         ],
         "metadata": [],
         "name": "CCSCustomHudLayout",
         "parent": "CBaseEntity",
-        "size": 2032
+        "size": 2024
       },
       {
         "fields": [
@@ -126587,8 +126587,14 @@
         "fields": [
           {
             "metadata": [],
-            "name": "m_bInputCaptureEnabled",
+            "name": "m_playerSlot",
             "offset": 48,
+            "type": "CPlayerSlot"
+          },
+          {
+            "metadata": [],
+            "name": "m_bInputCaptureEnabled",
+            "offset": 52,
             "type": "bool"
           },
           {
@@ -126602,18 +126608,12 @@
             "name": "m_vecDialogVariableStrings",
             "offset": 152,
             "type": "CNetworkUtlVectorBase<HUDPanelDialogVariableString_t>"
-          },
-          {
-            "metadata": [],
-            "name": "m_playerSlot",
-            "offset": 408,
-            "type": "CPlayerSlot"
           }
         ],
         "metadata": [],
         "name": "CCSCustomHudLayoutState",
         "parent": null,
-        "size": 416
+        "size": 408
       },
       {
         "fields": [],

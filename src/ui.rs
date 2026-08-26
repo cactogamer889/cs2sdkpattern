@@ -5,7 +5,10 @@
 //! codes so there is no extra crate dependency and Windows 10+ conhost +
 //! Windows Terminal both render it correctly.
 
+use std::fs::File;
 use std::io::{self, Write};
+use std::path::Path;
+use std::sync::{Mutex, OnceLock};
 
 // ---------------------------------------------------------------------------
 // ANSI palette
@@ -42,6 +45,24 @@ pub const VLINE: &str = "│";
 
 static mut NO_SOUND: bool = false;
 static mut VERBOSE: bool = false;
+static TERMINAL_LOG: OnceLock<Mutex<File>> = OnceLock::new();
+
+/// Mirror the human-facing terminal UI to `cs2-sdk.log` without ANSI codes.
+/// `log::warn!` writes to the same file through an append-only logger.
+pub fn init_log(path: &Path) -> io::Result<()> {
+    let file = File::create(path)?;
+    let _ = TERMINAL_LOG.set(Mutex::new(file));
+    Ok(())
+}
+
+fn log_line(line: &str) {
+    if let Some(file) = TERMINAL_LOG.get()
+        && let Ok(mut file) = file.lock()
+    {
+        let _ = writeln!(file, "{line}");
+        let _ = file.flush();
+    }
+}
 
 /// Enable Windows 10+ virtual-terminal processing so ANSI codes render.
 pub fn init(no_sound: bool) {
@@ -145,6 +166,12 @@ pub fn banner() {
     println!();
     println!("    {FG_CYAN}{BOLD}Cactous Dumper{RESET} {DIM}{FG_GRAY}v{}{RESET} {DIM}— CS2 SDK generator{RESET}", env!("CARGO_PKG_VERSION"));
     println!();
+    log_line("");
+    log_line(&format!(
+        "Cactous Dumper v{} — CS2 SDK generator",
+        env!("CARGO_PKG_VERSION")
+    ));
+    log_line("");
 }
 
 pub fn section(title: &str) {
@@ -163,28 +190,37 @@ pub fn section(title: &str) {
         "  {FG_CYAN}{CORNER_BL}{line}{CORNER_BR}{RESET}",
         line = HLINE.repeat(64)
     );
+    log_line("");
+    log_line(&format!("  ╭{}╮", HLINE.repeat(64)));
+    log_line(&format!("  │ {title_u}{:pad$}│", "", pad = pad));
+    log_line(&format!("  ╰{}╯", HLINE.repeat(64)));
 }
 
 pub fn kv(key: &str, value: &str) {
     println!(
         "    {FG_GRAY}{BULLET}{RESET} {FG_SOFT}{key:<18}{RESET} {FG_WHITE}{value}{RESET}"
     );
+    log_line(&format!("    {BULLET} {key:<18} {value}"));
 }
 
 pub fn ok(msg: &str) {
     println!("    {FG_GREEN}{CHECK}{RESET} {FG_WHITE}{msg}{RESET}");
+    log_line(&format!("    {CHECK} {msg}"));
 }
 
 pub fn warn(msg: &str) {
     println!("    {FG_YELLOW}{WARN}{RESET} {FG_WHITE}{msg}{RESET}");
+    log_line(&format!("    {WARN} {msg}"));
 }
 
 pub fn err(msg: &str) {
     println!("    {FG_RED}{CROSS}{RESET} {FG_WHITE}{msg}{RESET}");
+    log_line(&format!("    {CROSS} {msg}"));
 }
 
 pub fn step(msg: &str) {
     println!("    {FG_MAG}{DIAMOND}{RESET} {BOLD}{FG_WHITE}{msg}{RESET}");
+    log_line(&format!("    {DIAMOND} {msg}"));
 }
 
 /// Redrawable progress line (carriage return, no newline). Hidden in quiet
@@ -237,6 +273,7 @@ pub fn found(name: &str, addr: u64, detail: &str) {
         "    {FG_GREEN}{CHECK}{RESET} {FG_WHITE}{name:<44}{RESET} {FG_CYAN}{ARROW}{RESET} \
          {FG_YELLOW}0x{addr:016X}{RESET} {DIM}{FG_GRAY}{detail}{RESET}"
     );
+    log_line(&format!("    {CHECK} {name:<44} {ARROW} 0x{addr:016X} {detail}"));
 }
 
 pub fn ambiguous(name: &str, matches: u32, module: &str) {
@@ -244,6 +281,9 @@ pub fn ambiguous(name: &str, matches: u32, module: &str) {
     println!(
         "    {FG_YELLOW}{WARN}{RESET} {FG_WHITE}{name:<44}{RESET} {DIM}{FG_GRAY}{matches} matches in {module} — consider tightening{RESET}"
     );
+    log_line(&format!(
+        "    {WARN} {name:<44} {matches} matches in {module} — consider tightening"
+    ));
 }
 
 pub fn not_found(name: &str, reason: &str) {
@@ -251,8 +291,10 @@ pub fn not_found(name: &str, reason: &str) {
     println!(
         "    {FG_RED}{CROSS}{RESET} {FG_WHITE}{name:<44}{RESET} {DIM}{FG_GRAY}{reason}{RESET}"
     );
+    log_line(&format!("    {CROSS} {name:<44} {reason}"));
 }
 
 pub fn divider() {
     println!("  {DIM}{FG_GRAY}{}{RESET}", HLINE.repeat(66));
+    log_line(&format!("  {}", HLINE.repeat(66)));
 }

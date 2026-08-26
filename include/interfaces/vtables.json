@@ -1385,144 +1385,144 @@
             "index": 0,
             "module": "client.dll",
             "name": null,
-            "rva": 7778640
+            "rva": 7778832
           },
           {
             "index": 1,
             "module": "client.dll",
             "name": null,
-            "rva": 7779920
+            "rva": 7780112
           },
           {
             "index": 2,
             "module": "client.dll",
             "name": null,
-            "rva": 7831328
+            "rva": 7831520
           },
           {
             "index": 3,
             "module": "client.dll",
             "name": null,
-            "rva": 7801808
+            "rva": 7802000
           },
           {
             "index": 4,
             "module": "client.dll",
             "name": null,
-            "rva": 7836048
+            "rva": 7836240
           },
           {
             "index": 5,
             "module": "client.dll",
             "name": null,
-            "rva": 7828832
+            "rva": 7829024
           },
           {
             "index": 6,
             "module": "client.dll",
             "name": null,
-            "rva": 7785888
+            "rva": 7786080
           },
           {
             "index": 7,
             "module": "client.dll",
             "name": null,
-            "rva": 7788992
+            "rva": 7789184
           },
           {
             "index": 8,
             "module": "client.dll",
             "name": null,
-            "rva": 7832096
+            "rva": 7832288
           },
           {
             "index": 9,
             "module": "client.dll",
             "name": null,
-            "rva": 7824416
+            "rva": 7824608
           },
           {
             "index": 10,
             "module": "client.dll",
             "name": null,
-            "rva": 7788976
+            "rva": 7789168
           },
           {
             "index": 11,
             "module": "client.dll",
             "name": null,
-            "rva": 7788704
+            "rva": 7788896
           },
           {
             "index": 12,
             "module": "client.dll",
             "name": null,
-            "rva": 7788000
+            "rva": 7788192
           },
           {
             "index": 13,
             "module": "client.dll",
             "name": null,
-            "rva": 11597040
+            "rva": 11597232
           },
           {
             "index": 14,
             "module": "client.dll",
             "name": null,
-            "rva": 7828576
+            "rva": 7828768
           },
           {
             "index": 15,
             "module": "client.dll",
             "name": null,
-            "rva": 7828800
+            "rva": 7828992
           },
           {
             "index": 16,
             "module": "client.dll",
             "name": null,
-            "rva": 7824192
+            "rva": 7824384
           },
           {
             "index": 17,
             "module": "client.dll",
             "name": null,
-            "rva": 7834384
+            "rva": 7834576
           },
           {
             "index": 18,
             "module": "client.dll",
             "name": null,
-            "rva": 7835120
+            "rva": 7835312
           },
           {
             "index": 19,
             "module": "client.dll",
             "name": null,
-            "rva": 11597008
+            "rva": 11597200
           },
           {
             "index": 20,
             "module": "client.dll",
             "name": null,
-            "rva": 7788720
+            "rva": 7788912
           },
           {
             "index": 21,
             "module": "client.dll",
             "name": null,
-            "rva": 7835136
+            "rva": 7835328
           },
           {
             "index": 22,
             "module": "client.dll",
             "name": null,
-            "rva": 11597056
+            "rva": 11597248
           }
         ],
         "rtti_class": "CClientBugBugService",
         "vtable_module": "client.dll",
-        "vtable_rva": 28409816
+        "vtable_rva": 28405736
       },
       "ClientToolsInfo_001": {
         "methods": [
@@ -1530,72 +1530,72 @@
             "index": 0,
             "module": "client.dll",
             "name": null,
-            "rva": 11596560
+            "rva": 11596752
           },
           {
             "index": 1,
             "module": "client.dll",
             "name": null,
-            "rva": 11596656
+            "rva": 11596848
           },
           {
             "index": 2,
             "module": "client.dll",
             "name": null,
-            "rva": 11596480
+            "rva": 11596672
           },
           {
             "index": 3,
             "module": "client.dll",
             "name": null,
-            "rva": 11596816
+            "rva": 11597008
           },
           {
             "index": 4,
             "module": "client.dll",
             "name": null,
-            "rva": 11596864
+            "rva": 11597056
           },
           {
             "index": 5,
             "module": "client.dll",
             "name": null,
-            "rva": 11596496
+            "rva": 11596688
           },
           {
             "index": 6,
             "module": "client.dll",
             "name": null,
-            "rva": 11596880
+            "rva": 11597072
           },
           {
             "index": 7,
             "module": "client.dll",
             "name": null,
-            "rva": 11596544
+            "rva": 11596736
           },
           {
             "index": 8,
             "module": "client.dll",
             "name": null,
-            "rva": 11596720
+            "rva": 11596912
           },
           {
             "index": 9,
             "module": "client.dll",
             "name": null,
-            "rva": 11596512
+            "rva": 11596704
           },
           {
             "index": 10,
             "module": "client.dll",
             "name": null,
-            "rva": 11596528
+            "rva": 11596720
           }
         ],
         "rtti_class": "CClientToolsInfo",
         "vtable_module": "client.dll",
-        "vtable_rva": 28409272
+        "vtable_rva": 28405192
       },
       "EmptyWorldService001_Client": {
         "methods": [
@@ -1603,144 +1603,144 @@
             "index": 0,
             "module": "client.dll",
             "name": null,
-            "rva": 7778640
+            "rva": 7778832
           },
           {
             "index": 1,
             "module": "client.dll",
             "name": null,
-            "rva": 7779920
+            "rva": 7780112
           },
           {
             "index": 2,
             "module": "client.dll",
             "name": null,
-            "rva": 7831328
+            "rva": 7831520
           },
           {
             "index": 3,
             "module": "client.dll",
             "name": null,
-            "rva": 7801808
+            "rva": 7802000
           },
           {
             "index": 4,
             "module": "client.dll",
             "name": null,
-            "rva": 7836048
+            "rva": 7836240
           },
           {
             "index": 5,
             "module": "client.dll",
             "name": null,
-            "rva": 7828832
+            "rva": 7829024
           },
           {
             "index": 6,
             "module": "client.dll",
             "name": null,
-            "rva": 7785888
+            "rva": 7786080
           },
           {
             "index": 7,
             "module": "client.dll",
             "name": null,
-            "rva": 7788992
+            "rva": 7789184
           },
           {
             "index": 8,
             "module": "client.dll",
             "name": null,
-            "rva": 7832096
+            "rva": 7832288
           },
           {
             "index": 9,
             "module": "client.dll",
             "name": null,
-            "rva": 7824416
+            "rva": 7824608
           },
           {
             "index": 10,
             "module": "client.dll",
             "name": null,
-            "rva": 7788976
+            "rva": 7789168
           },
           {
             "index": 11,
             "module": "client.dll",
             "name": null,
-            "rva": 7788704
+            "rva": 7788896
           },
           {
             "index": 12,
             "module": "client.dll",
             "name": null,
-            "rva": 7788000
+            "rva": 7788192
           },
           {
             "index": 13,
             "module": "client.dll",
             "name": null,
-            "rva": 7836016
+            "rva": 7836208
           },
           {
             "index": 14,
             "module": "client.dll",
             "name": null,
-            "rva": 7828592
+            "rva": 7828784
           },
           {
             "index": 15,
             "module": "client.dll",
             "name": null,
-            "rva": 7828816
+            "rva": 7829008
           },
           {
             "index": 16,
             "module": "client.dll",
             "name": null,
-            "rva": 7824192
+            "rva": 7824384
           },
           {
             "index": 17,
             "module": "client.dll",
             "name": null,
-            "rva": 7834384
+            "rva": 7834576
           },
           {
             "index": 18,
             "module": "client.dll",
             "name": null,
-            "rva": 7835120
+            "rva": 7835312
           },
           {
             "index": 19,
             "module": "client.dll",
             "name": null,
-            "rva": 7832176
+            "rva": 7832368
           },
           {
             "index": 20,
             "module": "client.dll",
             "name": null,
-            "rva": 7788720
+            "rva": 7788912
           },
           {
             "index": 21,
             "module": "client.dll",
             "name": null,
-            "rva": 7835136
+            "rva": 7835328
           },
           {
             "index": 22,
             "module": "client.dll",
             "name": null,
-            "rva": 7758256
+            "rva": 7758448
           }
         ],
         "rtti_class": "CEmptyWorldService",
         "vtable_module": "client.dll",
-        "vtable_rva": 27774056
+        "vtable_rva": 27769992
       },
       "GameClientExports001": {
         "methods": [
@@ -1748,120 +1748,120 @@
             "index": 0,
             "module": "client.dll",
             "name": null,
-            "rva": 11597376
+            "rva": 11597568
           },
           {
             "index": 1,
             "module": "client.dll",
             "name": null,
-            "rva": 11597472
+            "rva": 11597664
           },
           {
             "index": 2,
             "module": "client.dll",
             "name": null,
-            "rva": 11597232
+            "rva": 11597424
           },
           {
             "index": 3,
             "module": "client.dll",
             "name": null,
-            "rva": 11597328
+            "rva": 11597520
           },
           {
             "index": 4,
             "module": "client.dll",
             "name": null,
-            "rva": 11597312
+            "rva": 11597504
           },
           {
             "index": 5,
             "module": "client.dll",
             "name": null,
-            "rva": 11597248
+            "rva": 11597440
           },
           {
             "index": 6,
             "module": "client.dll",
             "name": null,
-            "rva": 11597264
+            "rva": 11597456
           },
           {
             "index": 7,
             "module": "client.dll",
             "name": null,
-            "rva": 11597360
+            "rva": 11597552
           },
           {
             "index": 8,
             "module": "client.dll",
             "name": null,
-            "rva": 11597536
+            "rva": 11597728
           },
           {
             "index": 9,
             "module": "client.dll",
             "name": null,
-            "rva": 11597280
+            "rva": 11597472
           },
           {
             "index": 10,
             "module": "client.dll",
             "name": null,
-            "rva": 11597296
+            "rva": 11597488
           },
           {
             "index": 11,
             "module": "client.dll",
             "name": null,
-            "rva": 11597632
+            "rva": 11597824
           },
           {
             "index": 12,
             "module": "client.dll",
             "name": null,
-            "rva": 11597664
+            "rva": 11597856
           },
           {
             "index": 13,
             "module": "client.dll",
             "name": null,
-            "rva": 11597680
+            "rva": 11597872
           },
           {
             "index": 14,
             "module": "client.dll",
             "name": null,
-            "rva": 11597696
+            "rva": 11597888
           },
           {
             "index": 15,
             "module": "client.dll",
             "name": null,
-            "rva": 11597760
+            "rva": 11597952
           },
           {
             "index": 16,
             "module": "client.dll",
             "name": null,
-            "rva": 11597824
+            "rva": 11598016
           },
           {
             "index": 17,
             "module": "client.dll",
             "name": null,
-            "rva": 11597840
+            "rva": 11598032
           },
           {
             "index": 18,
             "module": "client.dll",
             "name": null,
-            "rva": 11597856
+            "rva": 11598048
           }
         ],
         "rtti_class": "CGameClientExports",
         "vtable_module": "client.dll",
-        "vtable_rva": 28410144
+        "vtable_rva": 28406064
       },
       "LegacyGameUI001": {
         "methods": [
@@ -1869,228 +1869,228 @@
             "index": 0,
             "module": "client.dll",
             "name": null,
-            "rva": 13575536
+            "rva": 13574400
           },
           {
             "index": 1,
             "module": "client.dll",
             "name": null,
-            "rva": 13579088
+            "rva": 13577968
           },
           {
             "index": 2,
             "module": "client.dll",
             "name": null,
-            "rva": 13591344
+            "rva": 13590224
           },
           {
             "index": 3,
             "module": "client.dll",
             "name": null,
-            "rva": 13580480
+            "rva": 13579360
           },
           {
             "index": 4,
             "module": "client.dll",
             "name": null,
-            "rva": 13595472
+            "rva": 13594352
           },
           {
             "index": 5,
             "module": "client.dll",
             "name": null,
-            "rva": 13591328
+            "rva": 13590208
           },
           {
             "index": 6,
             "module": "client.dll",
             "name": null,
-            "rva": 13580032
+            "rva": 13578912
           },
           {
             "index": 7,
             "module": "client.dll",
             "name": null,
-            "rva": 13580400
+            "rva": 13579280
           },
           {
             "index": 8,
             "module": "client.dll",
             "name": null,
-            "rva": 13591360
+            "rva": 13590240
           },
           {
             "index": 9,
             "module": "client.dll",
             "name": null,
-            "rva": 13585936
+            "rva": 13584816
           },
           {
             "index": 10,
             "module": "client.dll",
             "name": null,
-            "rva": 13580384
+            "rva": 13579264
           },
           {
             "index": 11,
             "module": "client.dll",
             "name": null,
-            "rva": 13591248
+            "rva": 13590128
           },
           {
             "index": 12,
             "module": "client.dll",
             "name": null,
-            "rva": 13595984
+            "rva": 13594864
           },
           {
             "index": 13,
             "module": "client.dll",
             "name": null,
-            "rva": 13594192
+            "rva": 13593072
           },
           {
             "index": 14,
             "module": "client.dll",
             "name": null,
-            "rva": 13576768
+            "rva": 13575632
           },
           {
             "index": 15,
             "module": "client.dll",
             "name": null,
-            "rva": 13587232
+            "rva": 13586112
           },
           {
             "index": 16,
             "module": "client.dll",
             "name": null,
-            "rva": 13587712
+            "rva": 13586592
           },
           {
             "index": 17,
             "module": "client.dll",
             "name": null,
-            "rva": 13588624
+            "rva": 13587504
           },
           {
             "index": 18,
             "module": "client.dll",
             "name": null,
-            "rva": 13587904
+            "rva": 13586784
           },
           {
             "index": 19,
             "module": "client.dll",
             "name": null,
-            "rva": 13598688
+            "rva": 13597568
           },
           {
             "index": 20,
             "module": "client.dll",
             "name": null,
-            "rva": 13595024
+            "rva": 13593904
           },
           {
             "index": 21,
             "module": "client.dll",
             "name": null,
-            "rva": 13586304
+            "rva": 13585184
           },
           {
             "index": 22,
             "module": "client.dll",
             "name": null,
-            "rva": 13595040
+            "rva": 13593920
           },
           {
             "index": 23,
             "module": "client.dll",
             "name": null,
-            "rva": 13586320
+            "rva": 13585200
           },
           {
             "index": 24,
             "module": "client.dll",
             "name": null,
-            "rva": 13586288
+            "rva": 13585168
           },
           {
             "index": 25,
             "module": "client.dll",
             "name": null,
-            "rva": 13595456
+            "rva": 13594336
           },
           {
             "index": 26,
             "module": "client.dll",
             "name": null,
-            "rva": 13572192
+            "rva": 13571056
           },
           {
             "index": 27,
             "module": "client.dll",
             "name": null,
-            "rva": 13585824
+            "rva": 13584704
           },
           {
             "index": 28,
             "module": "client.dll",
             "name": "ShowMessageBox",
-            "rva": 13575856
+            "rva": 13574720
           },
           {
             "index": 29,
             "module": "client.dll",
             "name": null,
-            "rva": 13576496
+            "rva": 13575360
           },
           {
             "index": 30,
             "module": "client.dll",
             "name": null,
-            "rva": 13577632
+            "rva": 13576512
           },
           {
             "index": 31,
             "module": "client.dll",
             "name": null,
-            "rva": 13578512
+            "rva": 13577392
           },
           {
             "index": 32,
             "module": "client.dll",
             "name": null,
-            "rva": 13578176
+            "rva": 13577056
           },
           {
             "index": 33,
             "module": "client.dll",
             "name": null,
-            "rva": 13585920
+            "rva": 13584800
           },
           {
             "index": 34,
             "module": "client.dll",
             "name": null,
-            "rva": 13585952
+            "rva": 13584832
           },
           {
             "index": 35,
             "module": "client.dll",
             "name": null,
-            "rva": 13595056
+            "rva": 13593936
           },
           {
             "index": 36,
             "module": "client.dll",
             "name": null,
-            "rva": 13595072
+            "rva": 13593952
           }
         ],
         "rtti_class": "CLegacyGameUI",
         "vtable_module": "client.dll",
-        "vtable_rva": 28715728
+        "vtable_rva": 28711584
       },
       "Source2Client002": {
         "methods": [
@@ -2098,1309 +2098,1309 @@
             "index": 0,
             "module": "client.dll",
             "name": null,
-            "rva": 11651008
+            "rva": 11651200
           },
           {
             "index": 1,
             "module": "client.dll",
             "name": null,
-            "rva": 11661776
+            "rva": 11661968
           },
           {
             "index": 2,
             "module": "client.dll",
             "name": null,
-            "rva": 11749536
+            "rva": 11749728
           },
           {
             "index": 3,
             "module": "client.dll",
             "name": null,
-            "rva": 11702448
+            "rva": 11702640
           },
           {
             "index": 4,
             "module": "client.dll",
             "name": "Shutdown",
-            "rva": 11768992
+            "rva": 11769184
           },
           {
             "index": 5,
             "module": "client.dll",
             "name": null,
-            "rva": 11744944
+            "rva": 11745136
           },
           {
             "index": 6,
             "module": "client.dll",
             "name": null,
-            "rva": 11690496
+            "rva": 11690688
           },
           {
             "index": 7,
             "module": "client.dll",
             "name": null,
-            "rva": 11698320
+            "rva": 11698512
           },
           {
             "index": 8,
             "module": "client.dll",
             "name": null,
-            "rva": 11750560
+            "rva": 11750752
           },
           {
             "index": 9,
             "module": "client.dll",
             "name": null,
-            "rva": 11717728
+            "rva": 11717920
           },
           {
             "index": 10,
             "module": "client.dll",
             "name": null,
-            "rva": 11698304
+            "rva": 11698496
           },
           {
             "index": 11,
             "module": "client.dll",
             "name": "UpdateGlobalVars",
-            "rva": 11763472
+            "rva": 11763664
           },
           {
             "index": 12,
             "module": "client.dll",
             "name": null,
-            "rva": 11716912
+            "rva": 11717104
           },
           {
             "index": 13,
             "module": "client.dll",
             "name": null,
-            "rva": 11750016
+            "rva": 11750208
           },
           {
             "index": 14,
             "module": "client.dll",
             "name": null,
-            "rva": 11744288
+            "rva": 11744480
           },
           {
             "index": 15,
             "module": "client.dll",
             "name": null,
-            "rva": 11659584
+            "rva": 11659776
           },
           {
             "index": 16,
             "module": "client.dll",
             "name": null,
-            "rva": 11682896
+            "rva": 11683088
           },
           {
             "index": 17,
             "module": "client.dll",
             "name": null,
-            "rva": 11770400
+            "rva": 11770592
           },
           {
             "index": 18,
             "module": "client.dll",
             "name": null,
-            "rva": 11694608
+            "rva": 11694800
           },
           {
             "index": 19,
             "module": "client.dll",
             "name": null,
-            "rva": 11694656
+            "rva": 11694848
           },
           {
             "index": 20,
             "module": "client.dll",
             "name": null,
-            "rva": 11695152
+            "rva": 11695344
           },
           {
             "index": 21,
             "module": "client.dll",
             "name": null,
-            "rva": 11736944
+            "rva": 11737136
           },
           {
             "index": 22,
             "module": "client.dll",
             "name": null,
-            "rva": 11747696
+            "rva": 11747888
           },
           {
             "index": 23,
             "module": "client.dll",
             "name": null,
-            "rva": 11782624
+            "rva": 11782816
           },
           {
             "index": 24,
             "module": "client.dll",
             "name": null,
-            "rva": 11664400
+            "rva": 11664592
           },
           {
             "index": 25,
             "module": "client.dll",
             "name": null,
-            "rva": 11659648
+            "rva": 11659840
           },
           {
             "index": 26,
             "module": "client.dll",
             "name": null,
-            "rva": 11698576
+            "rva": 11698768
           },
           {
             "index": 27,
             "module": "client.dll",
             "name": null,
-            "rva": 11763440
+            "rva": 11763632
           },
           {
             "index": 28,
             "module": "client.dll",
             "name": null,
-            "rva": 11770496
+            "rva": 11770688
           },
           {
             "index": 29,
             "module": "client.dll",
             "name": null,
-            "rva": 11692784
+            "rva": 11692976
           },
           {
             "index": 30,
             "module": "client.dll",
             "name": null,
-            "rva": 11654688
+            "rva": 11654880
           },
           {
             "index": 31,
             "module": "client.dll",
             "name": null,
-            "rva": 11661520
+            "rva": 11661712
           },
           {
             "index": 32,
             "module": "client.dll",
             "name": null,
-            "rva": 11695744
+            "rva": 11695936
           },
           {
             "index": 33,
             "module": "client.dll",
             "name": null,
-            "rva": 11730848
+            "rva": 11731040
           },
           {
             "index": 34,
             "module": "client.dll",
             "name": null,
-            "rva": 11687968
+            "rva": 11688160
           },
           {
             "index": 35,
             "module": "client.dll",
             "name": null,
-            "rva": 11750464
+            "rva": 11750656
           },
           {
             "index": 36,
             "module": "client.dll",
             "name": "hooks_48895C24",
-            "rva": 11686080
+            "rva": 11686272
           },
           {
             "index": 37,
             "module": "client.dll",
             "name": null,
-            "rva": 11700832
+            "rva": 11701024
           },
           {
             "index": 38,
             "module": "client.dll",
             "name": null,
-            "rva": 11700352
+            "rva": 11700544
           },
           {
             "index": 39,
             "module": "client.dll",
             "name": null,
-            "rva": 11700336
+            "rva": 11700528
           },
           {
             "index": 40,
             "module": "client.dll",
             "name": null,
-            "rva": 11736576
+            "rva": 11736768
           },
           {
             "index": 41,
             "module": "client.dll",
             "name": null,
-            "rva": 11646000
+            "rva": 11646192
           },
           {
             "index": 42,
             "module": "client.dll",
             "name": null,
-            "rva": 11781280
+            "rva": 11781472
           },
           {
             "index": 43,
             "module": "client.dll",
             "name": null,
-            "rva": 11737072
+            "rva": 11737264
           },
           {
             "index": 44,
             "module": "client.dll",
             "name": null,
-            "rva": 11771840
+            "rva": 11772032
           },
           {
             "index": 45,
             "module": "client.dll",
             "name": null,
-            "rva": 11645984
+            "rva": 11646176
           },
           {
             "index": 46,
             "module": "client.dll",
             "name": null,
-            "rva": 11735232
+            "rva": 11735424
           },
           {
             "index": 47,
             "module": "client.dll",
             "name": null,
-            "rva": 11736960
+            "rva": 11737152
           },
           {
             "index": 48,
             "module": "client.dll",
             "name": null,
-            "rva": 11781632
+            "rva": 11781824
           },
           {
             "index": 49,
             "module": "client.dll",
             "name": null,
-            "rva": 11634512
+            "rva": 11634704
           },
           {
             "index": 50,
             "module": "client.dll",
             "name": null,
-            "rva": 11687584
+            "rva": 11687776
           },
           {
             "index": 51,
             "module": "client.dll",
             "name": null,
-            "rva": 11695472
+            "rva": 11695664
           },
           {
             "index": 52,
             "module": "client.dll",
             "name": null,
-            "rva": 11777936
+            "rva": 11778128
           },
           {
             "index": 53,
             "module": "client.dll",
             "name": null,
-            "rva": 11736928
+            "rva": 11737120
           },
           {
             "index": 54,
             "module": "client.dll",
             "name": null,
-            "rva": 11701952
+            "rva": 11702144
           },
           {
             "index": 55,
             "module": "client.dll",
             "name": null,
-            "rva": 11781584
+            "rva": 11781776
           },
           {
             "index": 56,
             "module": "client.dll",
             "name": null,
-            "rva": 11730224
+            "rva": 11730416
           },
           {
             "index": 57,
             "module": "client.dll",
             "name": null,
-            "rva": 11645920
+            "rva": 11646112
           },
           {
             "index": 58,
             "module": "client.dll",
             "name": null,
-            "rva": 11690480
+            "rva": 11690672
           },
           {
             "index": 59,
             "module": "client.dll",
             "name": null,
-            "rva": 11645776
+            "rva": 11645968
           },
           {
             "index": 60,
             "module": "client.dll",
             "name": null,
-            "rva": 11732448
+            "rva": 11732640
           },
           {
             "index": 61,
             "module": "client.dll",
             "name": null,
-            "rva": 11732464
+            "rva": 11732656
           },
           {
             "index": 62,
             "module": "client.dll",
             "name": null,
-            "rva": 11731872
+            "rva": 11732064
           },
           {
             "index": 63,
             "module": "client.dll",
             "name": null,
-            "rva": 11732304
+            "rva": 11732496
           },
           {
             "index": 64,
             "module": "client.dll",
             "name": null,
-            "rva": 11731840
+            "rva": 11732032
           },
           {
             "index": 65,
             "module": "client.dll",
             "name": null,
-            "rva": 11765456
+            "rva": 11765648
           },
           {
             "index": 66,
             "module": "client.dll",
             "name": null,
-            "rva": 11766272
+            "rva": 11766464
           },
           {
             "index": 67,
             "module": "client.dll",
             "name": null,
-            "rva": 11767184
+            "rva": 11767376
           },
           {
             "index": 68,
             "module": "client.dll",
             "name": null,
-            "rva": 11646480
+            "rva": 11646672
           },
           {
             "index": 69,
             "module": "client.dll",
             "name": null,
-            "rva": 11732480
+            "rva": 11732672
           },
           {
             "index": 70,
             "module": "client.dll",
             "name": null,
-            "rva": 11732896
+            "rva": 11733088
           },
           {
             "index": 71,
             "module": "client.dll",
             "name": null,
-            "rva": 11768944
+            "rva": 11769136
           },
           {
             "index": 72,
             "module": "client.dll",
             "name": null,
-            "rva": 11705104
+            "rva": 11705296
           },
           {
             "index": 73,
             "module": "client.dll",
             "name": null,
-            "rva": 11646464
+            "rva": 11646656
           },
           {
             "index": 74,
             "module": "client.dll",
             "name": null,
-            "rva": 11778896
+            "rva": 11779088
           },
           {
             "index": 75,
             "module": "client.dll",
             "name": null,
-            "rva": 11768976
+            "rva": 11769168
           },
           {
             "index": 76,
             "module": "client.dll",
             "name": null,
-            "rva": 11689568
+            "rva": 11689760
           },
           {
             "index": 77,
             "module": "client.dll",
             "name": null,
-            "rva": 11736192
+            "rva": 11736384
           },
           {
             "index": 78,
             "module": "client.dll",
             "name": null,
-            "rva": 11689728
+            "rva": 11689920
           },
           {
             "index": 79,
             "module": "client.dll",
             "name": null,
-            "rva": 11693488
+            "rva": 11693680
           },
           {
             "index": 80,
             "module": "client.dll",
             "name": null,
-            "rva": 11770416
+            "rva": 11770608
           },
           {
             "index": 81,
             "module": "client.dll",
             "name": null,
-            "rva": 11693232
+            "rva": 11693424
           },
           {
             "index": 82,
             "module": "client.dll",
             "name": null,
-            "rva": 11694960
+            "rva": 11695152
           },
           {
             "index": 83,
             "module": "client.dll",
             "name": null,
-            "rva": 11717232
+            "rva": 11717424
           },
           {
             "index": 84,
             "module": "client.dll",
             "name": null,
-            "rva": 11691408
+            "rva": 11691600
           },
           {
             "index": 85,
             "module": "client.dll",
             "name": null,
-            "rva": 11691568
+            "rva": 11691760
           },
           {
             "index": 86,
             "module": "client.dll",
             "name": null,
-            "rva": 11691264
+            "rva": 11691456
           },
           {
             "index": 87,
             "module": "client.dll",
             "name": null,
-            "rva": 11692944
+            "rva": 11693136
           },
           {
             "index": 88,
             "module": "client.dll",
             "name": null,
-            "rva": 11692704
+            "rva": 11692896
           },
           {
             "index": 89,
             "module": "client.dll",
             "name": null,
-            "rva": 11690240
+            "rva": 11690432
           },
           {
             "index": 90,
             "module": "client.dll",
             "name": null,
-            "rva": 11692848
+            "rva": 11693040
           },
           {
             "index": 91,
             "module": "client.dll",
             "name": null,
-            "rva": 11691680
+            "rva": 11691872
           },
           {
             "index": 92,
             "module": "client.dll",
             "name": null,
-            "rva": 11691984
+            "rva": 11692176
           },
           {
             "index": 93,
             "module": "client.dll",
             "name": null,
-            "rva": 11693440
+            "rva": 11693632
           },
           {
             "index": 94,
             "module": "client.dll",
             "name": null,
-            "rva": 11692560
+            "rva": 11692752
           },
           {
             "index": 95,
             "module": "client.dll",
             "name": null,
-            "rva": 11695088
+            "rva": 11695280
           },
           {
             "index": 96,
             "module": "client.dll",
             "name": null,
-            "rva": 11694384
+            "rva": 11694576
           },
           {
             "index": 97,
             "module": "client.dll",
             "name": null,
-            "rva": 11695808
+            "rva": 11696000
           },
           {
             "index": 98,
             "module": "client.dll",
             "name": null,
-            "rva": 11696656
+            "rva": 11696848
           },
           {
             "index": 99,
             "module": "client.dll",
             "name": null,
-            "rva": 11659776
+            "rva": 11659968
           },
           {
             "index": 100,
             "module": "client.dll",
             "name": null,
-            "rva": 11741728
+            "rva": 11741920
           },
           {
             "index": 101,
             "module": "client.dll",
             "name": null,
-            "rva": 11697088
+            "rva": 11697280
           },
           {
             "index": 102,
             "module": "client.dll",
             "name": null,
-            "rva": 11689600
+            "rva": 11689792
           },
           {
             "index": 103,
             "module": "client.dll",
             "name": null,
-            "rva": 11779424
+            "rva": 11779616
           },
           {
             "index": 104,
             "module": "client.dll",
             "name": null,
-            "rva": 11659712
+            "rva": 11659904
           },
           {
             "index": 105,
             "module": "client.dll",
             "name": null,
-            "rva": 11778816
+            "rva": 11779008
           },
           {
             "index": 106,
             "module": "client.dll",
             "name": null,
-            "rva": 11659696
+            "rva": 11659888
           },
           {
             "index": 107,
             "module": "client.dll",
             "name": null,
-            "rva": 11780128
+            "rva": 11780320
           },
           {
             "index": 108,
             "module": "client.dll",
             "name": null,
-            "rva": 11659744
+            "rva": 11659936
           },
           {
             "index": 109,
             "module": "client.dll",
             "name": null,
-            "rva": 11778112
+            "rva": 11778304
           },
           {
             "index": 110,
             "module": "client.dll",
             "name": null,
-            "rva": 11659664
+            "rva": 11659856
           },
           {
             "index": 111,
             "module": "client.dll",
             "name": null,
-            "rva": 11774512
+            "rva": 11774704
           },
           {
             "index": 112,
             "module": "client.dll",
             "name": null,
-            "rva": 11774768
+            "rva": 11774960
           },
           {
             "index": 113,
             "module": "client.dll",
             "name": null,
-            "rva": 11697120
+            "rva": 11697312
           },
           {
             "index": 114,
             "module": "client.dll",
             "name": null,
-            "rva": 11697152
+            "rva": 11697344
           },
           {
             "index": 115,
             "module": "client.dll",
             "name": null,
-            "rva": 11697168
+            "rva": 11697360
           },
           {
             "index": 116,
             "module": "client.dll",
             "name": null,
-            "rva": 11722560
+            "rva": 11722752
           },
           {
             "index": 117,
             "module": "client.dll",
             "name": null,
-            "rva": 11664320
+            "rva": 11664512
           },
           {
             "index": 118,
             "module": "client.dll",
             "name": null,
-            "rva": 11717696
+            "rva": 11717888
           },
           {
             "index": 119,
             "module": "client.dll",
             "name": null,
-            "rva": 11697104
+            "rva": 11697296
           },
           {
             "index": 120,
             "module": "client.dll",
             "name": null,
-            "rva": 11689952
+            "rva": 11690144
           },
           {
             "index": 121,
             "module": "client.dll",
             "name": null,
-            "rva": 11730832
+            "rva": 11731024
           },
           {
             "index": 122,
             "module": "client.dll",
             "name": null,
-            "rva": 11781616
+            "rva": 11781808
           },
           {
             "index": 123,
             "module": "client.dll",
             "name": null,
-            "rva": 11781056
+            "rva": 11781248
           },
           {
             "index": 124,
             "module": "client.dll",
             "name": null,
-            "rva": 11778880
+            "rva": 11779072
           },
           {
             "index": 125,
             "module": "client.dll",
             "name": null,
-            "rva": 11694096
+            "rva": 11694288
           },
           {
             "index": 126,
             "module": "client.dll",
             "name": null,
-            "rva": 11736912
+            "rva": 11737104
           },
           {
             "index": 127,
             "module": "client.dll",
             "name": null,
-            "rva": 11778832
+            "rva": 11779024
           },
           {
             "index": 128,
             "module": "client.dll",
             "name": null,
-            "rva": 11691200
+            "rva": 11691392
           },
           {
             "index": 129,
             "module": "client.dll",
             "name": null,
-            "rva": 11687888
+            "rva": 11688080
           },
           {
             "index": 130,
             "module": "client.dll",
             "name": null,
-            "rva": 11730448
+            "rva": 11730640
           },
           {
             "index": 131,
             "module": "client.dll",
             "name": null,
-            "rva": 11695312
+            "rva": 11695504
           },
           {
             "index": 132,
             "module": "client.dll",
             "name": null,
-            "rva": 11634544
+            "rva": 11634736
           },
           {
             "index": 133,
             "module": "client.dll",
             "name": null,
-            "rva": 11634656
+            "rva": 11634848
           },
           {
             "index": 134,
             "module": "client.dll",
             "name": null,
-            "rva": 11694112
+            "rva": 11694304
           },
           {
             "index": 135,
             "module": "client.dll",
             "name": null,
-            "rva": 11700320
+            "rva": 11700512
           },
           {
             "index": 136,
             "module": "client.dll",
             "name": null,
-            "rva": 11698560
+            "rva": 11698752
           },
           {
             "index": 137,
             "module": "client.dll",
             "name": null,
-            "rva": 11689968
+            "rva": 11690160
           },
           {
             "index": 138,
             "module": "client.dll",
             "name": null,
-            "rva": 11697504
+            "rva": 11697696
           },
           {
             "index": 139,
             "module": "client.dll",
             "name": null,
-            "rva": 11693328
+            "rva": 11693520
           },
           {
             "index": 140,
             "module": "client.dll",
             "name": null,
-            "rva": 11698528
+            "rva": 11698720
           },
           {
             "index": 141,
             "module": "client.dll",
             "name": null,
-            "rva": 11627280
+            "rva": 11627472
           },
           {
             "index": 142,
             "module": "client.dll",
             "name": null,
-            "rva": 11627296
+            "rva": 11627488
           },
           {
             "index": 143,
             "module": "client.dll",
             "name": null,
-            "rva": 11717744
+            "rva": 11717936
           },
           {
             "index": 144,
             "module": "client.dll",
             "name": null,
-            "rva": 11697856
+            "rva": 11698048
           },
           {
             "index": 145,
             "module": "client.dll",
             "name": null,
-            "rva": 11659600
+            "rva": 11659792
           },
           {
             "index": 146,
             "module": "client.dll",
             "name": null,
-            "rva": 11653936
+            "rva": 11654128
           },
           {
             "index": 147,
             "module": "client.dll",
             "name": null,
-            "rva": 11737664
+            "rva": 11737856
           },
           {
             "index": 148,
             "module": "client.dll",
             "name": null,
-            "rva": 11694128
+            "rva": 11694320
           },
           {
             "index": 149,
             "module": "client.dll",
             "name": null,
-            "rva": 11693344
+            "rva": 11693536
           },
           {
             "index": 150,
             "module": "client.dll",
             "name": null,
-            "rva": 11688000
+            "rva": 11688192
           },
           {
             "index": 151,
             "module": "client.dll",
             "name": null,
-            "rva": 11754928
+            "rva": 11755120
           },
           {
             "index": 152,
             "module": "client.dll",
             "name": null,
-            "rva": 11780096
+            "rva": 11780288
           },
           {
             "index": 153,
             "module": "client.dll",
             "name": null,
-            "rva": 11627312
+            "rva": 11627504
           },
           {
             "index": 154,
             "module": "client.dll",
             "name": null,
-            "rva": 11688400
+            "rva": 11688592
           },
           {
             "index": 155,
             "module": "client.dll",
             "name": null,
-            "rva": 11688112
+            "rva": 11688304
           },
           {
             "index": 156,
             "module": "client.dll",
             "name": null,
-            "rva": 11751568
+            "rva": 11751760
           },
           {
             "index": 157,
             "module": "client.dll",
             "name": null,
-            "rva": 11771856
+            "rva": 11772048
           },
           {
             "index": 158,
             "module": "client.dll",
             "name": null,
-            "rva": 11777904
+            "rva": 11778096
           },
           {
             "index": 159,
             "module": "client.dll",
             "name": null,
-            "rva": 11699264
+            "rva": 11699456
           },
           {
             "index": 160,
             "module": "client.dll",
             "name": null,
-            "rva": 11690048
+            "rva": 11690240
           },
           {
             "index": 161,
             "module": "client.dll",
             "name": null,
-            "rva": 11697568
+            "rva": 11697760
           },
           {
             "index": 162,
             "module": "client.dll",
             "name": null,
-            "rva": 11736128
+            "rva": 11736320
           },
           {
             "index": 163,
             "module": "client.dll",
             "name": null,
-            "rva": 11736160
+            "rva": 11736352
           },
           {
             "index": 164,
             "module": "client.dll",
             "name": null,
-            "rva": 11694176
+            "rva": 11694368
           },
           {
             "index": 165,
             "module": "client.dll",
             "name": null,
-            "rva": 11736064
+            "rva": 11736256
           },
           {
             "index": 166,
             "module": "client.dll",
             "name": null,
-            "rva": 11697840
+            "rva": 11698032
           },
           {
             "index": 167,
             "module": "client.dll",
             "name": null,
-            "rva": 11694704
+            "rva": 11694896
           },
           {
             "index": 168,
             "module": "client.dll",
             "name": null,
-            "rva": 11732384
+            "rva": 11732576
           },
           {
             "index": 169,
             "module": "client.dll",
             "name": null,
-            "rva": 11664656
+            "rva": 11664848
           },
           {
             "index": 170,
             "module": "client.dll",
             "name": null,
-            "rva": 11661760
+            "rva": 11661952
           },
           {
             "index": 171,
             "module": "client.dll",
             "name": null,
-            "rva": 11696720
+            "rva": 11696912
           },
           {
             "index": 172,
             "module": "client.dll",
             "name": null,
-            "rva": 11692416
+            "rva": 11692608
           },
           {
             "index": 173,
             "module": "client.dll",
             "name": null,
-            "rva": 11668736
+            "rva": 11668928
           },
           {
             "index": 174,
             "module": "client.dll",
             "name": null,
-            "rva": 11664304
+            "rva": 11664496
           },
           {
             "index": 175,
             "module": "client.dll",
             "name": null,
-            "rva": 11630064
+            "rva": 11630256
           },
           {
             "index": 176,
             "module": "client.dll",
             "name": null,
-            "rva": 11754272
+            "rva": 11754464
           },
           {
             "index": 177,
             "module": "client.dll",
             "name": null,
-            "rva": 11690016
+            "rva": 11690208
           },
           {
             "index": 178,
             "module": "client.dll",
             "name": null,
-            "rva": 11692816
+            "rva": 11693008
           },
           {
             "index": 179,
             "module": "client.dll",
             "name": null,
-            "rva": 11745600
+            "rva": 11745792
           },
           {
             "index": 180,
             "module": "client.dll",
             "name": null,
-            "rva": 11740000
+            "rva": 11740192
           },
           {
             "index": 181,
             "module": "client.dll",
             "name": null,
-            "rva": 11748320
+            "rva": 11748512
           },
           {
             "index": 182,
             "module": "client.dll",
             "name": null,
-            "rva": 11706160
+            "rva": 11706352
           },
           {
             "index": 183,
             "module": "client.dll",
             "name": null,
-            "rva": 11745712
+            "rva": 11745904
           },
           {
             "index": 184,
             "module": "client.dll",
             "name": null,
-            "rva": 11744896
+            "rva": 11745088
           },
           {
             "index": 185,
             "module": "client.dll",
             "name": null,
-            "rva": 11745744
+            "rva": 11745936
           },
           {
             "index": 186,
             "module": "client.dll",
             "name": null,
-            "rva": 11744928
+            "rva": 11745120
           },
           {
             "index": 187,
             "module": "client.dll",
             "name": null,
-            "rva": 11736864
+            "rva": 11737056
           },
           {
             "index": 188,
             "module": "client.dll",
             "name": null,
-            "rva": 11691184
+            "rva": 11691376
           },
           {
             "index": 189,
             "module": "client.dll",
             "name": null,
-            "rva": 11691168
+            "rva": 11691360
           },
           {
             "index": 190,
             "module": "client.dll",
             "name": null,
-            "rva": 11691232
+            "rva": 11691424
           },
           {
             "index": 191,
             "module": "client.dll",
             "name": null,
-            "rva": 11691216
+            "rva": 11691408
           },
           {
             "index": 192,
             "module": "client.dll",
             "name": null,
-            "rva": 11691152
+            "rva": 11691344
           },
           {
             "index": 193,
             "module": "client.dll",
             "name": null,
-            "rva": 11691248
+            "rva": 11691440
           },
           {
             "index": 194,
             "module": "client.dll",
             "name": null,
-            "rva": 11690464
+            "rva": 11690656
           },
           {
             "index": 195,
             "module": "client.dll",
             "name": null,
-            "rva": 11690448
+            "rva": 11690640
           },
           {
             "index": 196,
             "module": "client.dll",
             "name": null,
-            "rva": 11689920
+            "rva": 11690112
           },
           {
             "index": 197,
             "module": "client.dll",
             "name": null,
-            "rva": 11695424
+            "rva": 11695616
           },
           {
             "index": 198,
             "module": "client.dll",
             "name": null,
-            "rva": 11689936
+            "rva": 11690128
           },
           {
             "index": 199,
             "module": "client.dll",
             "name": null,
-            "rva": 11690400
+            "rva": 11690592
           },
           {
             "index": 200,
             "module": "client.dll",
             "name": null,
-            "rva": 11717504
+            "rva": 11717696
           },
           {
             "index": 201,
             "module": "client.dll",
             "name": null,
-            "rva": 11695728
+            "rva": 11695920
           },
           {
             "index": 202,
             "module": "client.dll",
             "name": null,
-            "rva": 11695136
+            "rva": 11695328
           },
           {
             "index": 203,
             "module": "client.dll",
             "name": null,
-            "rva": 11717488
+            "rva": 11717680
           },
           {
             "index": 204,
             "module": "client.dll",
             "name": null,
-            "rva": 11696000
+            "rva": 11696192
           },
           {
             "index": 205,
             "module": "client.dll",
             "name": null,
-            "rva": 31058704
+            "rva": 31054608
           },
           {
             "index": 206,
             "module": "client.dll",
             "name": null,
-            "rva": 11771360
+            "rva": 11771552
           },
           {
             "index": 207,
             "module": "client.dll",
             "name": null,
-            "rva": 31058744
+            "rva": 31054648
           },
           {
             "index": 208,
             "module": "client.dll",
             "name": null,
-            "rva": 11737440
+            "rva": 11737632
           },
           {
             "index": 209,
             "module": "client.dll",
             "name": null,
-            "rva": 31060760
+            "rva": 31056664
           },
           {
             "index": 210,
             "module": "client.dll",
             "name": null,
-            "rva": 11627136
+            "rva": 11627328
           },
           {
             "index": 211,
             "module": "client.dll",
             "name": null,
-            "rva": 9943968
+            "rva": 9944160
           },
           {
             "index": 212,
             "module": "client.dll",
             "name": null,
-            "rva": 9943952
+            "rva": 9944144
           },
           {
             "index": 213,
             "module": "client.dll",
             "name": null,
-            "rva": 9943984
+            "rva": 9944176
           },
           {
             "index": 214,
             "module": "client.dll",
             "name": null,
-            "rva": 9944064
+            "rva": 9944256
           },
           {
             "index": 215,
             "module": "client.dll",
             "name": null,
-            "rva": 31060920
+            "rva": 31056824
           },
           {
             "index": 216,
             "module": "client.dll",
             "name": null,
-            "rva": 11624804
+            "rva": 11624996
           },
           {
             "index": 217,
             "module": "client.dll",
             "name": null,
-            "rva": 18563488
+            "rva": 18562368
           },
           {
             "index": 218,
@@ -3424,13 +3424,13 @@
             "index": 221,
             "module": "client.dll",
             "name": null,
-            "rva": 18563536
+            "rva": 18562416
           },
           {
             "index": 222,
             "module": "client.dll",
             "name": null,
-            "rva": 18560512
+            "rva": 18559392
           },
           {
             "index": 223,
@@ -3466,13 +3466,13 @@
             "index": 228,
             "module": "client.dll",
             "name": null,
-            "rva": 18564848
+            "rva": 18563728
           },
           {
             "index": 229,
             "module": "client.dll",
             "name": null,
-            "rva": 18566672
+            "rva": 18565552
           },
           {
             "index": 230,
@@ -3495,7 +3495,7 @@
         ],
         "rtti_class": "CSource2Client",
         "vtable_module": "client.dll",
-        "vtable_rva": 28422888
+        "vtable_rva": 28418808
       },
       "Source2ClientConfig001": {
         "methods": [
@@ -3503,390 +3503,390 @@
             "index": 0,
             "module": "client.dll",
             "name": null,
-            "rva": 7414624
+            "rva": 7414816
           },
           {
             "index": 1,
             "module": "client.dll",
             "name": null,
-            "rva": 7414752
+            "rva": 7414944
           },
           {
             "index": 2,
             "module": "client.dll",
             "name": null,
-            "rva": 10243888
+            "rva": 10244080
           },
           {
             "index": 3,
             "module": "client.dll",
             "name": null,
-            "rva": 7410336
+            "rva": 7410528
           },
           {
             "index": 4,
             "module": "client.dll",
             "name": null,
-            "rva": 7414608
+            "rva": 7414800
           },
           {
             "index": 5,
             "module": "client.dll",
             "name": null,
-            "rva": 7414544
+            "rva": 7414736
           },
           {
             "index": 6,
             "module": "client.dll",
             "name": null,
-            "rva": 7414560
+            "rva": 7414752
           },
           {
             "index": 7,
             "module": "client.dll",
             "name": null,
-            "rva": 7414816
+            "rva": 7415008
           },
           {
             "index": 8,
             "module": "client.dll",
             "name": null,
-            "rva": 7414688
+            "rva": 7414880
           },
           {
             "index": 9,
             "module": "client.dll",
             "name": null,
-            "rva": 7414576
+            "rva": 7414768
           },
           {
             "index": 10,
             "module": "client.dll",
             "name": null,
-            "rva": 7414592
+            "rva": 7414784
           },
           {
             "index": 11,
             "module": "client.dll",
             "name": null,
-            "rva": 10157808
+            "rva": 10158000
           },
           {
             "index": 12,
             "module": "client.dll",
             "name": null,
-            "rva": 7411072
+            "rva": 7411264
           },
           {
             "index": 13,
             "module": "client.dll",
             "name": null,
-            "rva": 7410736
+            "rva": 7410928
           },
           {
             "index": 14,
             "module": "client.dll",
             "name": null,
-            "rva": 10945136
+            "rva": 10945328
           },
           {
             "index": 15,
             "module": "client.dll",
             "name": null,
-            "rva": 10945120
+            "rva": 10945312
           },
           {
             "index": 16,
             "module": "client.dll",
             "name": null,
-            "rva": 7411360
+            "rva": 7411552
           },
           {
             "index": 17,
             "module": "client.dll",
             "name": null,
-            "rva": 10063440
+            "rva": 10063632
           },
           {
             "index": 18,
             "module": "client.dll",
             "name": null,
-            "rva": 7414528
+            "rva": 7414720
           },
           {
             "index": 19,
             "module": "client.dll",
             "name": null,
-            "rva": 7414928
+            "rva": 7415120
           },
           {
             "index": 20,
             "module": "client.dll",
             "name": null,
-            "rva": 7414944
+            "rva": 7415136
           },
           {
             "index": 21,
             "module": "client.dll",
             "name": null,
-            "rva": 7410400
+            "rva": 7410592
           },
           {
             "index": 22,
             "module": "client.dll",
             "name": null,
-            "rva": 7410416
+            "rva": 7410608
           },
           {
             "index": 23,
             "module": "client.dll",
             "name": null,
-            "rva": 11017808
+            "rva": 11018000
           },
           {
             "index": 24,
             "module": "client.dll",
             "name": null,
-            "rva": 10157824
+            "rva": 10158016
           },
           {
             "index": 25,
             "module": "client.dll",
             "name": null,
-            "rva": 7410704
+            "rva": 7410896
           },
           {
             "index": 26,
             "module": "client.dll",
             "name": null,
-            "rva": 10994832
+            "rva": 10995024
           },
           {
             "index": 27,
             "module": "client.dll",
             "name": null,
-            "rva": 10121024
+            "rva": 10121216
           },
           {
             "index": 28,
             "module": "client.dll",
             "name": null,
-            "rva": 10141312
+            "rva": 10141504
           },
           {
             "index": 29,
             "module": "client.dll",
             "name": null,
-            "rva": 7411488
+            "rva": 7411680
           },
           {
             "index": 30,
             "module": "client.dll",
             "name": null,
-            "rva": 10949856
+            "rva": 10950048
           },
           {
             "index": 31,
             "module": "client.dll",
             "name": null,
-            "rva": 7414960
+            "rva": 7415152
           },
           {
             "index": 32,
             "module": "client.dll",
             "name": null,
-            "rva": 10197024
+            "rva": 10197216
           },
           {
             "index": 33,
             "module": "client.dll",
             "name": null,
-            "rva": 10120848
+            "rva": 10121040
           },
           {
             "index": 34,
             "module": "client.dll",
             "name": null,
-            "rva": 30908768
+            "rva": 30904672
           },
           {
             "index": 35,
             "module": "client.dll",
             "name": null,
-            "rva": 7412100
+            "rva": 7412292
           },
           {
             "index": 36,
             "module": "client.dll",
             "name": null,
-            "rva": 7412112
+            "rva": 7412304
           },
           {
             "index": 37,
             "module": "client.dll",
             "name": null,
-            "rva": 7412124
+            "rva": 7412316
           },
           {
             "index": 38,
             "module": "client.dll",
             "name": null,
-            "rva": 7412232
+            "rva": 7412424
           },
           {
             "index": 39,
             "module": "client.dll",
             "name": null,
-            "rva": 7412136
+            "rva": 7412328
           },
           {
             "index": 40,
             "module": "client.dll",
             "name": null,
-            "rva": 7412148
+            "rva": 7412340
           },
           {
             "index": 41,
             "module": "client.dll",
             "name": null,
-            "rva": 7412160
+            "rva": 7412352
           },
           {
             "index": 42,
             "module": "client.dll",
             "name": null,
-            "rva": 7412172
+            "rva": 7412364
           },
           {
             "index": 43,
             "module": "client.dll",
             "name": null,
-            "rva": 7412184
+            "rva": 7412376
           },
           {
             "index": 44,
             "module": "client.dll",
             "name": null,
-            "rva": 7412196
+            "rva": 7412388
           },
           {
             "index": 45,
             "module": "client.dll",
             "name": null,
-            "rva": 7412208
+            "rva": 7412400
           },
           {
             "index": 46,
             "module": "client.dll",
             "name": null,
-            "rva": 7410320
+            "rva": 7410512
           },
           {
             "index": 47,
             "module": "client.dll",
             "name": null,
-            "rva": 7411296
+            "rva": 7411488
           },
           {
             "index": 48,
             "module": "client.dll",
             "name": null,
-            "rva": 7410368
+            "rva": 7410560
           },
           {
             "index": 49,
             "module": "client.dll",
             "name": null,
-            "rva": 7412220
+            "rva": 7412412
           },
           {
             "index": 50,
             "module": "client.dll",
             "name": null,
-            "rva": 10157792
+            "rva": 10157984
           },
           {
             "index": 51,
             "module": "client.dll",
             "name": null,
-            "rva": 10048576
+            "rva": 10048768
           },
           {
             "index": 52,
             "module": "client.dll",
             "name": null,
-            "rva": 7414832
+            "rva": 7415024
           },
           {
             "index": 53,
             "module": "client.dll",
             "name": null,
-            "rva": 7410752
+            "rva": 7410944
           },
           {
             "index": 54,
             "module": "client.dll",
             "name": null,
-            "rva": 10048560
+            "rva": 10048752
           },
           {
             "index": 55,
             "module": "client.dll",
             "name": null,
-            "rva": 10141344
+            "rva": 10141536
           },
           {
             "index": 56,
             "module": "client.dll",
             "name": null,
-            "rva": 10048592
+            "rva": 10048784
           },
           {
             "index": 57,
             "module": "client.dll",
             "name": null,
-            "rva": 10313200
+            "rva": 10313392
           },
           {
             "index": 58,
             "module": "client.dll",
             "name": null,
-            "rva": 7411200
+            "rva": 7411392
           },
           {
             "index": 59,
             "module": "client.dll",
             "name": null,
-            "rva": 7411248
+            "rva": 7411440
           },
           {
             "index": 60,
             "module": "client.dll",
             "name": null,
-            "rva": 7411280
+            "rva": 7411472
           },
           {
             "index": 61,
             "module": "client.dll",
             "name": null,
-            "rva": 7411472
+            "rva": 7411664
           },
           {
             "index": 62,
             "module": "client.dll",
             "name": null,
-            "rva": 7414912
+            "rva": 7415104
           },
           {
             "index": 63,
             "module": "client.dll",
             "name": null,
-            "rva": 10071584
+            "rva": 10071776
           }
         ],
         "rtti_class": "CCSGameConfiguration",
         "vtable_module": "client.dll",
-        "vtable_rva": 27711000
+        "vtable_rva": 27707032
       },
       "Source2ClientPrediction001": {
         "methods": [
@@ -3894,210 +3894,210 @@
             "index": 0,
             "module": "client.dll",
             "name": null,
-            "rva": 12080272
+            "rva": 12080464
           },
           {
             "index": 1,
             "module": "client.dll",
             "name": null,
-            "rva": 12087328
+            "rva": 12087520
           },
           {
             "index": 2,
             "module": "client.dll",
             "name": null,
-            "rva": 12170688
+            "rva": 12170880
           },
           {
             "index": 3,
             "module": "client.dll",
             "name": null,
-            "rva": 12113888
+            "rva": 12114080
           },
           {
             "index": 4,
             "module": "client.dll",
             "name": null,
-            "rva": 12188848
+            "rva": 12189040
           },
           {
             "index": 5,
             "module": "client.dll",
             "name": null,
-            "rva": 12162368
+            "rva": 12162560
           },
           {
             "index": 6,
             "module": "client.dll",
             "name": null,
-            "rva": 12102992
+            "rva": 12103184
           },
           {
             "index": 7,
             "module": "client.dll",
             "name": null,
-            "rva": 12109696
+            "rva": 12109888
           },
           {
             "index": 8,
             "module": "client.dll",
             "name": null,
-            "rva": 12172272
+            "rva": 12172464
           },
           {
             "index": 9,
             "module": "client.dll",
             "name": null,
-            "rva": 12133760
+            "rva": 12133952
           },
           {
             "index": 10,
             "module": "client.dll",
             "name": null,
-            "rva": 12109680
+            "rva": 12109872
           },
           {
             "index": 11,
             "module": "client.dll",
             "name": "Update",
-            "rva": 12197744
+            "rva": 12197936
           },
           {
             "index": 12,
             "module": "client.dll",
             "name": null,
-            "rva": 12147984
+            "rva": 12148176
           },
           {
             "index": 13,
             "module": "client.dll",
             "name": null,
-            "rva": 12148512
+            "rva": 12148704
           },
           {
             "index": 14,
             "module": "client.dll",
             "name": null,
-            "rva": 12157840
+            "rva": 12158032
           },
           {
             "index": 15,
             "module": "client.dll",
             "name": "post_network_data_received",
-            "rva": 12158624
+            "rva": 12158816
           },
           {
             "index": 16,
             "module": "client.dll",
             "name": null,
-            "rva": 12153344
+            "rva": 12153536
           },
           {
             "index": 17,
             "module": "client.dll",
             "name": null,
-            "rva": 12072016
+            "rva": 12072208
           },
           {
             "index": 18,
             "module": "client.dll",
             "name": null,
-            "rva": 11697312
+            "rva": 11697504
           },
           {
             "index": 19,
             "module": "client.dll",
             "name": null,
-            "rva": 12068400
+            "rva": 12068592
           },
           {
             "index": 20,
             "module": "client.dll",
             "name": null,
-            "rva": 12111408
+            "rva": 12111600
           },
           {
             "index": 21,
             "module": "client.dll",
             "name": null,
-            "rva": 12111664
+            "rva": 12111856
           },
           {
             "index": 22,
             "module": "client.dll",
             "name": null,
-            "rva": 12111584
+            "rva": 12111776
           },
           {
             "index": 23,
             "module": "client.dll",
             "name": null,
-            "rva": 12104800
+            "rva": 12104992
           },
           {
             "index": 24,
             "module": "client.dll",
             "name": null,
-            "rva": 12185680
+            "rva": 12185872
           },
           {
             "index": 25,
             "module": "client.dll",
             "name": null,
-            "rva": 12185728
+            "rva": 12185920
           },
           {
             "index": 26,
             "module": "client.dll",
             "name": null,
-            "rva": 12133712
+            "rva": 12133904
           },
           {
             "index": 27,
             "module": "client.dll",
             "name": null,
-            "rva": 12188144
+            "rva": 12188336
           },
           {
             "index": 28,
             "module": "client.dll",
             "name": null,
-            "rva": 9563488
+            "rva": 9563680
           },
           {
             "index": 29,
             "module": "client.dll",
             "name": null,
-            "rva": 12133776
+            "rva": 12133968
           },
           {
             "index": 30,
             "module": "client.dll",
             "name": null,
-            "rva": 12111392
+            "rva": 12111584
           },
           {
             "index": 31,
             "module": "client.dll",
             "name": null,
-            "rva": 12152160
+            "rva": 12152352
           },
           {
             "index": 32,
             "module": "client.dll",
             "name": null,
-            "rva": 31078000
+            "rva": 31073904
           },
           {
             "index": 33,
             "module": "client.dll",
             "name": null,
-            "rva": 12146240
+            "rva": 12146432
           }
         ],
         "rtti_class": "CPrediction",
         "vtable_module": "client.dll",
-        "vtable_rva": 28480560
+        "vtable_rva": 28476480
       },
       "Source2ClientUI001": {
         "methods": [
@@ -4105,19 +4105,19 @@
             "index": 0,
             "module": "client.dll",
             "name": null,
-            "rva": 13158144
+            "rva": 13158336
           },
           {
             "index": 1,
             "module": "client.dll",
             "name": null,
-            "rva": 13164000
+            "rva": 13164192
           },
           {
             "index": 2,
             "module": "client.dll",
             "name": null,
-            "rva": 13304048
+            "rva": 13304240
           },
           {
             "index": 3,
@@ -4129,49 +4129,49 @@
             "index": 4,
             "module": "client.dll",
             "name": null,
-            "rva": 13324272
+            "rva": 13324464
           },
           {
             "index": 5,
             "module": "client.dll",
             "name": null,
-            "rva": 13301184
+            "rva": 13301376
           },
           {
             "index": 6,
             "module": "client.dll",
             "name": null,
-            "rva": 13202144
+            "rva": 13202336
           },
           {
             "index": 7,
             "module": "client.dll",
             "name": null,
-            "rva": 13209776
+            "rva": 13209968
           },
           {
             "index": 8,
             "module": "client.dll",
             "name": null,
-            "rva": 13308576
+            "rva": 13308768
           },
           {
             "index": 9,
             "module": "client.dll",
             "name": null,
-            "rva": 13262688
+            "rva": 13262880
           },
           {
             "index": 10,
             "module": "client.dll",
             "name": null,
-            "rva": 13209760
+            "rva": 13209952
           },
           {
             "index": 11,
             "module": "client.dll",
             "name": null,
-            "rva": 13160176
+            "rva": 13160368
           },
           {
             "index": 12,
@@ -4207,7 +4207,7 @@
             "index": 17,
             "module": "client.dll",
             "name": null,
-            "rva": 13262272
+            "rva": 13262464
           },
           {
             "index": 18,
@@ -4255,13 +4255,13 @@
             "index": 25,
             "module": "client.dll",
             "name": null,
-            "rva": 31128376
+            "rva": 31124280
           },
           {
             "index": 26,
             "module": "client.dll",
             "name": null,
-            "rva": 13140976
+            "rva": 13141168
           },
           {
             "index": 27,
@@ -4278,7 +4278,7 @@
         ],
         "rtti_class": "CCsgoClientUI",
         "vtable_module": "client.dll",
-        "vtable_rva": 28670016
+        "vtable_rva": 28665920
       }
     },
     "engine2.dll": {
@@ -25419,109 +25419,109 @@
             "index": 0,
             "module": "panorama.dll",
             "name": null,
-            "rva": 448496
+            "rva": 448672
           },
           {
             "index": 1,
             "module": "panorama.dll",
             "name": null,
-            "rva": 448624
+            "rva": 448800
           },
           {
             "index": 2,
             "module": "panorama.dll",
             "name": null,
-            "rva": 448688
+            "rva": 448864
           },
           {
             "index": 3,
             "module": "panorama.dll",
             "name": null,
-            "rva": 448752
+            "rva": 448928
           },
           {
             "index": 4,
             "module": "panorama.dll",
             "name": null,
-            "rva": 449664
+            "rva": 449840
           },
           {
             "index": 5,
             "module": "panorama.dll",
             "name": null,
-            "rva": 449824
+            "rva": 450000
           },
           {
             "index": 6,
             "module": "panorama.dll",
             "name": null,
-            "rva": 448480
+            "rva": 448656
           },
           {
             "index": 7,
             "module": "panorama.dll",
             "name": null,
-            "rva": 449712
+            "rva": 449888
           },
           {
             "index": 8,
             "module": "panorama.dll",
             "name": null,
-            "rva": 449728
+            "rva": 449904
           },
           {
             "index": 9,
             "module": "panorama.dll",
             "name": null,
-            "rva": 449808
+            "rva": 449984
           },
           {
             "index": 10,
             "module": "panorama.dll",
             "name": null,
-            "rva": 449792
+            "rva": 449968
           },
           {
             "index": 11,
             "module": "panorama.dll",
             "name": null,
-            "rva": 448800
+            "rva": 448976
           },
           {
             "index": 12,
             "module": "panorama.dll",
             "name": null,
-            "rva": 448832
+            "rva": 449008
           },
           {
             "index": 13,
             "module": "panorama.dll",
             "name": null,
-            "rva": 448896
+            "rva": 449072
           },
           {
             "index": 14,
             "module": "panorama.dll",
             "name": null,
-            "rva": 448912
+            "rva": 449088
           },
           {
             "index": 15,
             "module": "panorama.dll",
             "name": null,
-            "rva": 449136
+            "rva": 449312
           },
           {
             "index": 16,
             "module": "panorama.dll",
             "name": null,
-            "rva": 449200
+            "rva": 449376
           },
           {
             "index": 17,
             "module": "panorama.dll",
             "name": null,
-            "rva": 449600
+            "rva": 449776
           }
         ],
         "rtti_class": "CPanoramaUIEngine",
@@ -25827,31 +25827,31 @@
             "index": 0,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 93680
+            "rva": 93584
           },
           {
             "index": 1,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91648
+            "rva": 91632
           },
           {
             "index": 2,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91712
+            "rva": 91696
           },
           {
             "index": 3,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 93584
+            "rva": 93488
           },
           {
             "index": 4,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91776
+            "rva": 91760
           },
           {
             "index": 5,
@@ -25863,192 +25863,180 @@
             "index": 6,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91632
+            "rva": 91616
           },
           {
             "index": 7,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 93568
+            "rva": 93472
           },
           {
             "index": 8,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 93616
+            "rva": 93520
           },
           {
             "index": 9,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 93760
+            "rva": 93664
           },
           {
             "index": 10,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 93744
+            "rva": 93648
           },
           {
             "index": 11,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91824
+            "rva": 91808
           },
           {
             "index": 12,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 92288
+            "rva": 92272
           },
           {
             "index": 13,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 92400
+            "rva": 92384
           },
           {
             "index": 14,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 92432
+            "rva": 92416
           },
           {
             "index": 15,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 92464
+            "rva": 92448
           },
           {
             "index": 16,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 92544
+            "rva": 92528
           },
           {
             "index": 17,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 92688
+            "rva": 92672
           },
           {
             "index": 18,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 92736
+            "rva": 2526232
           },
           {
             "index": 19,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91280
+            "rva": 91568
           },
           {
             "index": 20,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 2526360
+            "rva": 91088
           },
           {
             "index": 21,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91584
+            "rva": 91600
           },
           {
             "index": 22,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91088
+            "rva": 2525568
           },
           {
             "index": 23,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91616
+            "rva": 91104
           },
           {
             "index": 24,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 2525696
+            "rva": 93728
           },
           {
             "index": 25,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91104
+            "rva": 93680
           },
           {
             "index": 26,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 93824
+            "rva": 90992
           },
           {
             "index": 27,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 93776
+            "rva": 91024
           },
           {
             "index": 28,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 90992
+            "rva": 1914428
           },
           {
             "index": 29,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91024
+            "rva": 91088
           },
           {
             "index": 30,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 1914524
+            "rva": 2525480
           },
           {
             "index": 31,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91088
+            "rva": 91216
           },
           {
             "index": 32,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 2525608
+            "rva": 1914428
           },
           {
             "index": 33,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 91216
+            "rva": 1914428
           },
           {
             "index": 34,
             "module": "panoramauiclient.dll",
             "name": null,
-            "rva": 1914524
-          },
-          {
-            "index": 35,
-            "module": "panoramauiclient.dll",
-            "name": null,
-            "rva": 1914524
-          },
-          {
-            "index": 36,
-            "module": "panoramauiclient.dll",
-            "name": null,
-            "rva": 1914524
+            "rva": 1914428
           }
         ],
         "rtti_class": "CPanoramaUIClient",
         "vtable_module": "panoramauiclient.dll",
-        "vtable_rva": 2470200
+        "vtable_rva": 2470144
       }
     },
     "particles.dll": {
@@ -31766,144 +31754,144 @@
             "index": 0,
             "module": "server.dll",
             "name": null,
-            "rva": 9751008
+            "rva": 9751152
           },
           {
             "index": 1,
             "module": "server.dll",
             "name": null,
-            "rva": 9751072
+            "rva": 9751216
           },
           {
             "index": 2,
             "module": "server.dll",
             "name": null,
-            "rva": 9789056
+            "rva": 9789200
           },
           {
             "index": 3,
             "module": "server.dll",
             "name": null,
-            "rva": 9760960
+            "rva": 9761104
           },
           {
             "index": 4,
             "module": "server.dll",
             "name": null,
-            "rva": 9792160
+            "rva": 9792304
           },
           {
             "index": 5,
             "module": "server.dll",
             "name": null,
-            "rva": 9788640
+            "rva": 9788784
           },
           {
             "index": 6,
             "module": "server.dll",
             "name": null,
-            "rva": 9753712
+            "rva": 9753856
           },
           {
             "index": 7,
             "module": "server.dll",
             "name": null,
-            "rva": 9757344
+            "rva": 9757488
           },
           {
             "index": 8,
             "module": "server.dll",
             "name": null,
-            "rva": 9789072
+            "rva": 9789216
           },
           {
             "index": 9,
             "module": "server.dll",
             "name": null,
-            "rva": 9781104
+            "rva": 9781248
           },
           {
             "index": 10,
             "module": "server.dll",
             "name": null,
-            "rva": 9757328
+            "rva": 9757472
           },
           {
             "index": 11,
             "module": "server.dll",
             "name": null,
-            "rva": 9757296
+            "rva": 9757440
           },
           {
             "index": 12,
             "module": "server.dll",
             "name": null,
-            "rva": 9755184
+            "rva": 9755328
           },
           {
             "index": 13,
             "module": "server.dll",
             "name": null,
-            "rva": 9792144
+            "rva": 9792288
           },
           {
             "index": 14,
             "module": "server.dll",
             "name": null,
-            "rva": 9786464
+            "rva": 9786608
           },
           {
             "index": 15,
             "module": "server.dll",
             "name": null,
-            "rva": 9786688
+            "rva": 9786832
           },
           {
             "index": 16,
             "module": "server.dll",
             "name": null,
-            "rva": 9781088
+            "rva": 9781232
           },
           {
             "index": 17,
             "module": "server.dll",
             "name": null,
-            "rva": 9790656
+            "rva": 9790800
           },
           {
             "index": 18,
             "module": "server.dll",
             "name": null,
-            "rva": 9791312
+            "rva": 9791456
           },
           {
             "index": 19,
             "module": "server.dll",
             "name": null,
-            "rva": 9789152
+            "rva": 9789296
           },
           {
             "index": 20,
             "module": "server.dll",
             "name": null,
-            "rva": 9757312
+            "rva": 9757456
           },
           {
             "index": 21,
             "module": "server.dll",
             "name": null,
-            "rva": 9791328
+            "rva": 9791472
           },
           {
             "index": 22,
             "module": "server.dll",
             "name": null,
-            "rva": 9744496
+            "rva": 9744640
           }
         ],
         "rtti_class": "CEmptyWorldService",
         "vtable_module": "server.dll",
-        "vtable_rva": 24462712
+        "vtable_rva": 24462728
       },
       "EntitySubclassUtilsV001": {
         "methods": [
@@ -31911,84 +31899,84 @@
             "index": 0,
             "module": "server.dll",
             "name": null,
-            "rva": 5238816
+            "rva": 5238960
           },
           {
             "index": 1,
             "module": "server.dll",
             "name": null,
-            "rva": 5238912
+            "rva": 5239056
           },
           {
             "index": 2,
             "module": "server.dll",
             "name": null,
-            "rva": 5238672
+            "rva": 5238816
           },
           {
             "index": 3,
             "module": "server.dll",
             "name": null,
-            "rva": 5238768
+            "rva": 5238912
           },
           {
             "index": 4,
             "module": "server.dll",
             "name": null,
-            "rva": 5238752
+            "rva": 5238896
           },
           {
             "index": 5,
             "module": "server.dll",
             "name": null,
-            "rva": 5238688
+            "rva": 5238832
           },
           {
             "index": 6,
             "module": "server.dll",
             "name": null,
-            "rva": 5238704
+            "rva": 5238848
           },
           {
             "index": 7,
             "module": "server.dll",
             "name": null,
-            "rva": 5238800
+            "rva": 5238944
           },
           {
             "index": 8,
             "module": "server.dll",
             "name": null,
-            "rva": 5238976
+            "rva": 5239120
           },
           {
             "index": 9,
             "module": "server.dll",
             "name": null,
-            "rva": 5238720
+            "rva": 5238864
           },
           {
             "index": 10,
             "module": "server.dll",
             "name": null,
-            "rva": 5238736
+            "rva": 5238880
           },
           {
             "index": 11,
             "module": "server.dll",
             "name": null,
-            "rva": 5239232
+            "rva": 5239376
           },
           {
             "index": 12,
             "module": "server.dll",
             "name": null,
-            "rva": 5239072
+            "rva": 5239216
           }
         ],
         "rtti_class": "CServerEntitySubclassUtils",
         "vtable_module": "server.dll",
-        "vtable_rva": 23594096
+        "vtable_rva": 23594080
       },
       "NavGameTest001": {
         "methods": [
@@ -31996,78 +31984,78 @@
             "index": 0,
             "module": "server.dll",
             "name": null,
-            "rva": 16598624
+            "rva": 16598768
           },
           {
             "index": 1,
             "module": "server.dll",
             "name": null,
-            "rva": 16598784
+            "rva": 16598928
           },
           {
             "index": 2,
             "module": "server.dll",
             "name": null,
-            "rva": 16598528
+            "rva": 16598672
           },
           {
             "index": 3,
             "module": "server.dll",
             "name": null,
-            "rva": 16598752
+            "rva": 16598896
           },
           {
             "index": 4,
             "module": "server.dll",
             "name": null,
-            "rva": 16598608
+            "rva": 16598752
           },
           {
             "index": 5,
             "module": "server.dll",
             "name": null,
-            "rva": 16598544
+            "rva": 16598688
           },
           {
             "index": 6,
             "module": "server.dll",
             "name": null,
-            "rva": 16598560
+            "rva": 16598704
           },
           {
             "index": 7,
             "module": "server.dll",
             "name": null,
-            "rva": 16598848
+            "rva": 16598992
           },
           {
             "index": 8,
             "module": "server.dll",
             "name": null,
-            "rva": 16598688
+            "rva": 16598832
           },
           {
             "index": 9,
             "module": "server.dll",
             "name": null,
-            "rva": 16598576
+            "rva": 16598720
           },
           {
             "index": 10,
             "module": "server.dll",
             "name": null,
-            "rva": 16598592
+            "rva": 16598736
           },
           {
             "index": 11,
             "module": "server.dll",
             "name": null,
-            "rva": 16598864
+            "rva": 16599008
           }
         ],
         "rtti_class": "CNavGameTest",
         "vtable_module": "server.dll",
-        "vtable_rva": 25736952
+        "vtable_rva": 25736968
       },
       "ServerToolsInfo_001": {
         "methods": [
@@ -32075,78 +32063,78 @@
             "index": 0,
             "module": "server.dll",
             "name": null,
-            "rva": 13892448
+            "rva": 13892592
           },
           {
             "index": 1,
             "module": "server.dll",
             "name": null,
-            "rva": 13892544
+            "rva": 13892688
           },
           {
             "index": 2,
             "module": "server.dll",
             "name": null,
-            "rva": 13892336
+            "rva": 13892480
           },
           {
             "index": 3,
             "module": "server.dll",
             "name": null,
-            "rva": 13892704
+            "rva": 13892848
           },
           {
             "index": 4,
             "module": "server.dll",
             "name": null,
-            "rva": 13892768
+            "rva": 13892912
           },
           {
             "index": 5,
             "module": "server.dll",
             "name": null,
-            "rva": 13892352
+            "rva": 13892496
           },
           {
             "index": 6,
             "module": "server.dll",
             "name": null,
-            "rva": 13892784
+            "rva": 13892928
           },
           {
             "index": 7,
             "module": "server.dll",
             "name": null,
-            "rva": 13892432
+            "rva": 13892576
           },
           {
             "index": 8,
             "module": "server.dll",
             "name": null,
-            "rva": 13892608
+            "rva": 13892752
           },
           {
             "index": 9,
             "module": "server.dll",
             "name": null,
-            "rva": 13892368
+            "rva": 13892512
           },
           {
             "index": 10,
             "module": "server.dll",
             "name": null,
-            "rva": 13892384
+            "rva": 13892528
           },
           {
             "index": 11,
             "module": "server.dll",
             "name": null,
-            "rva": 13892912
+            "rva": 13893056
           }
         ],
         "rtti_class": "CServerToolsInfo",
         "vtable_module": "server.dll",
-        "vtable_rva": 25197272
+        "vtable_rva": 25197288
       },
       "Source2GameClients001": {
         "methods": [
@@ -32154,181 +32142,181 @@
             "index": 0,
             "module": "server.dll",
             "name": null,
-            "rva": 13926656
+            "rva": 13926800
           },
           {
             "index": 1,
             "module": "server.dll",
             "name": null,
-            "rva": 13928288
+            "rva": 13928432
           },
           {
             "index": 2,
             "module": "server.dll",
             "name": null,
-            "rva": 13965088
+            "rva": 13965232
           },
           {
             "index": 3,
             "module": "server.dll",
             "name": null,
-            "rva": 13939360
+            "rva": 13939504
           },
           {
             "index": 4,
             "module": "server.dll",
             "name": null,
-            "rva": 13975968
+            "rva": 13976112
           },
           {
             "index": 5,
             "module": "server.dll",
             "name": null,
-            "rva": 13962480
+            "rva": 13962624
           },
           {
             "index": 6,
             "module": "server.dll",
             "name": null,
-            "rva": 13935936
+            "rva": 13936080
           },
           {
             "index": 7,
             "module": "server.dll",
             "name": null,
-            "rva": 13938704
+            "rva": 13938848
           },
           {
             "index": 8,
             "module": "server.dll",
             "name": null,
-            "rva": 13965376
+            "rva": 13965520
           },
           {
             "index": 9,
             "module": "server.dll",
             "name": null,
-            "rva": 13945744
+            "rva": 13945888
           },
           {
             "index": 10,
             "module": "server.dll",
             "name": null,
-            "rva": 13938672
+            "rva": 13938816
           },
           {
             "index": 11,
             "module": "server.dll",
             "name": null,
-            "rva": 13960320
+            "rva": 13960464
           },
           {
             "index": 12,
             "module": "server.dll",
             "name": null,
-            "rva": 13920544
+            "rva": 13920688
           },
           {
             "index": 13,
             "module": "server.dll",
             "name": null,
-            "rva": 13924528
+            "rva": 13924672
           },
           {
             "index": 14,
             "module": "server.dll",
             "name": null,
-            "rva": 13918976
+            "rva": 13919120
           },
           {
             "index": 15,
             "module": "server.dll",
             "name": null,
-            "rva": 13923552
+            "rva": 13923696
           },
           {
             "index": 16,
             "module": "server.dll",
             "name": null,
-            "rva": 13922640
+            "rva": 13922784
           },
           {
             "index": 17,
             "module": "server.dll",
             "name": null,
-            "rva": 13920160
+            "rva": 13920304
           },
           {
             "index": 18,
             "module": "server.dll",
             "name": null,
-            "rva": 13926144
+            "rva": 13926288
           },
           {
             "index": 19,
             "module": "server.dll",
             "name": null,
-            "rva": 13925440
+            "rva": 13925584
           },
           {
             "index": 20,
             "module": "server.dll",
             "name": null,
-            "rva": 13925488
+            "rva": 13925632
           },
           {
             "index": 21,
             "module": "server.dll",
             "name": null,
-            "rva": 13962880
+            "rva": 13963024
           },
           {
             "index": 22,
             "module": "server.dll",
             "name": null,
-            "rva": 13945472
+            "rva": 13945616
           },
           {
             "index": 23,
             "module": "server.dll",
             "name": null,
-            "rva": 13945648
+            "rva": 13945792
           },
           {
             "index": 24,
             "module": "server.dll",
             "name": null,
-            "rva": 13937872
+            "rva": 13938016
           },
           {
             "index": 25,
             "module": "server.dll",
             "name": null,
-            "rva": 13923456
+            "rva": 13923600
           },
           {
             "index": 26,
             "module": "server.dll",
             "name": null,
-            "rva": 13935248
+            "rva": 13935392
           },
           {
             "index": 27,
             "module": "server.dll",
             "name": null,
-            "rva": 13926160
+            "rva": 13926304
           },
           {
             "index": 28,
             "module": "server.dll",
             "name": null,
-            "rva": 13920480
+            "rva": 13920624
           },
           {
             "index": 29,
             "module": "server.dll",
             "name": null,
-            "rva": 13920736
+            "rva": 13920880
           },
           {
             "index": 30,
@@ -32352,49 +32340,49 @@
             "index": 33,
             "module": "server.dll",
             "name": null,
-            "rva": 13980416
+            "rva": 13980560
           },
           {
             "index": 34,
             "module": "server.dll",
             "name": null,
-            "rva": 13971504
+            "rva": 13971648
           },
           {
             "index": 35,
             "module": "server.dll",
             "name": null,
-            "rva": 13936576
+            "rva": 13936720
           },
           {
             "index": 36,
             "module": "server.dll",
             "name": null,
-            "rva": 13924176
+            "rva": 13924320
           },
           {
             "index": 37,
             "module": "server.dll",
             "name": null,
-            "rva": 13924064
+            "rva": 13924208
           },
           {
             "index": 38,
             "module": "server.dll",
             "name": null,
-            "rva": 13925824
+            "rva": 13925968
           },
           {
             "index": 39,
             "module": "server.dll",
             "name": null,
-            "rva": 13936848
+            "rva": 13936992
           },
           {
             "index": 40,
             "module": "server.dll",
             "name": null,
-            "rva": 13924224
+            "rva": 13924368
           },
           {
             "index": 41,
@@ -32406,115 +32394,115 @@
             "index": 42,
             "module": "server.dll",
             "name": null,
-            "rva": 13975536
+            "rva": 13975680
           },
           {
             "index": 43,
             "module": "server.dll",
             "name": null,
-            "rva": 13911872
+            "rva": 13912016
           },
           {
             "index": 44,
             "module": "server.dll",
             "name": null,
-            "rva": 27198712
+            "rva": 27198664
           },
           {
             "index": 45,
             "module": "server.dll",
             "name": null,
-            "rva": 13905680
+            "rva": 13905824
           },
           {
             "index": 46,
             "module": "server.dll",
             "name": null,
-            "rva": 12846496
+            "rva": 12846640
           },
           {
             "index": 47,
             "module": "server.dll",
             "name": null,
-            "rva": 12846480
+            "rva": 12846624
           },
           {
             "index": 48,
             "module": "server.dll",
             "name": null,
-            "rva": 12846512
+            "rva": 12846656
           },
           {
             "index": 49,
             "module": "server.dll",
             "name": null,
-            "rva": 12846592
+            "rva": 12846736
           },
           {
             "index": 50,
             "module": "server.dll",
             "name": null,
-            "rva": 27199000
+            "rva": 27198952
           },
           {
             "index": 51,
             "module": "server.dll",
             "name": null,
-            "rva": 13904008
+            "rva": 13904152
           },
           {
             "index": 52,
             "module": "server.dll",
             "name": null,
-            "rva": 16783088
+            "rva": 16783232
           },
           {
             "index": 53,
             "module": "server.dll",
             "name": null,
-            "rva": 8511952
+            "rva": 8512096
           },
           {
             "index": 54,
             "module": "server.dll",
             "name": null,
-            "rva": 8512096
+            "rva": 8512240
           },
           {
             "index": 55,
             "module": "server.dll",
             "name": null,
-            "rva": 8512128
+            "rva": 8512272
           },
           {
             "index": 56,
             "module": "server.dll",
             "name": null,
-            "rva": 16783136
+            "rva": 16783280
           },
           {
             "index": 57,
             "module": "server.dll",
             "name": null,
-            "rva": 16780112
+            "rva": 16780256
           },
           {
             "index": 58,
             "module": "server.dll",
             "name": null,
-            "rva": 8512144
+            "rva": 8512288
           },
           {
             "index": 59,
             "module": "server.dll",
             "name": null,
-            "rva": 8512608
+            "rva": 8512752
           },
           {
             "index": 60,
             "module": "server.dll",
             "name": null,
-            "rva": 8512176
+            "rva": 8512320
           },
           {
             "index": 61,
@@ -32526,139 +32514,139 @@
             "index": 62,
             "module": "server.dll",
             "name": null,
-            "rva": 8512496
+            "rva": 8512640
           },
           {
             "index": 63,
             "module": "server.dll",
             "name": null,
-            "rva": 16784448
+            "rva": 16784592
           },
           {
             "index": 64,
             "module": "server.dll",
             "name": null,
-            "rva": 16786272
+            "rva": 16786416
           },
           {
             "index": 65,
             "module": "server.dll",
             "name": null,
-            "rva": 8512624
+            "rva": 8512768
           },
           {
             "index": 66,
             "module": "server.dll",
             "name": null,
-            "rva": 8513040
+            "rva": 8513184
           },
           {
             "index": 67,
             "module": "server.dll",
             "name": null,
-            "rva": 8512896
+            "rva": 8513040
           },
           {
             "index": 68,
             "module": "server.dll",
             "name": null,
-            "rva": 27199040
+            "rva": 27198992
           },
           {
             "index": 69,
             "module": "server.dll",
             "name": null,
-            "rva": 13905776
+            "rva": 13905920
           },
           {
             "index": 70,
             "module": "server.dll",
             "name": null,
-            "rva": 12848704
+            "rva": 12848848
           },
           {
             "index": 71,
             "module": "server.dll",
             "name": null,
-            "rva": 12848688
+            "rva": 12848832
           },
           {
             "index": 72,
             "module": "server.dll",
             "name": null,
-            "rva": 12848720
+            "rva": 12848864
           },
           {
             "index": 73,
             "module": "server.dll",
             "name": null,
-            "rva": 12848800
+            "rva": 12848944
           },
           {
             "index": 74,
             "module": "server.dll",
             "name": null,
-            "rva": 27199328
+            "rva": 27199280
           },
           {
             "index": 75,
             "module": "server.dll",
             "name": null,
-            "rva": 13904020
+            "rva": 13904164
           },
           {
             "index": 76,
             "module": "server.dll",
             "name": null,
-            "rva": 16783088
+            "rva": 16783232
           },
           {
             "index": 77,
             "module": "server.dll",
             "name": null,
-            "rva": 8518608
+            "rva": 8518752
           },
           {
             "index": 78,
             "module": "server.dll",
             "name": null,
-            "rva": 8519600
+            "rva": 8519744
           },
           {
             "index": 79,
             "module": "server.dll",
             "name": null,
-            "rva": 8519632
+            "rva": 8519776
           },
           {
             "index": 80,
             "module": "server.dll",
             "name": null,
-            "rva": 16783136
+            "rva": 16783280
           },
           {
             "index": 81,
             "module": "server.dll",
             "name": null,
-            "rva": 16780112
+            "rva": 16780256
           },
           {
             "index": 82,
             "module": "server.dll",
             "name": null,
-            "rva": 8519648
+            "rva": 8519792
           },
           {
             "index": 83,
             "module": "server.dll",
             "name": null,
-            "rva": 8520496
+            "rva": 8520640
           },
           {
             "index": 84,
             "module": "server.dll",
             "name": null,
-            "rva": 8519824
+            "rva": 8519968
           },
           {
             "index": 85,
@@ -32670,139 +32658,139 @@
             "index": 86,
             "module": "server.dll",
             "name": null,
-            "rva": 8520256
+            "rva": 8520400
           },
           {
             "index": 87,
             "module": "server.dll",
             "name": null,
-            "rva": 16784448
+            "rva": 16784592
           },
           {
             "index": 88,
             "module": "server.dll",
             "name": null,
-            "rva": 16786272
+            "rva": 16786416
           },
           {
             "index": 89,
             "module": "server.dll",
             "name": null,
-            "rva": 8520592
+            "rva": 8520736
           },
           {
             "index": 90,
             "module": "server.dll",
             "name": null,
-            "rva": 8520624
+            "rva": 8520768
           },
           {
             "index": 91,
             "module": "server.dll",
             "name": null,
-            "rva": 8520608
+            "rva": 8520752
           },
           {
             "index": 92,
             "module": "server.dll",
             "name": null,
-            "rva": 27199368
+            "rva": 27199320
           },
           {
             "index": 93,
             "module": "server.dll",
             "name": null,
-            "rva": 13905872
+            "rva": 13906016
           },
           {
             "index": 94,
             "module": "server.dll",
             "name": null,
-            "rva": 12830560
+            "rva": 12830704
           },
           {
             "index": 95,
             "module": "server.dll",
             "name": null,
-            "rva": 12830544
+            "rva": 12830688
           },
           {
             "index": 96,
             "module": "server.dll",
             "name": null,
-            "rva": 12830576
+            "rva": 12830720
           },
           {
             "index": 97,
             "module": "server.dll",
             "name": null,
-            "rva": 12830656
+            "rva": 12830800
           },
           {
             "index": 98,
             "module": "server.dll",
             "name": null,
-            "rva": 27199656
+            "rva": 27199608
           },
           {
             "index": 99,
             "module": "server.dll",
             "name": null,
-            "rva": 13904032
+            "rva": 13904176
           },
           {
             "index": 100,
             "module": "server.dll",
             "name": null,
-            "rva": 16783088
+            "rva": 16783232
           },
           {
             "index": 101,
             "module": "server.dll",
             "name": null,
-            "rva": 8537424
+            "rva": 8537568
           },
           {
             "index": 102,
             "module": "server.dll",
             "name": null,
-            "rva": 8537488
+            "rva": 8537632
           },
           {
             "index": 103,
             "module": "server.dll",
             "name": null,
-            "rva": 8537520
+            "rva": 8537664
           },
           {
             "index": 104,
             "module": "server.dll",
             "name": null,
-            "rva": 16783136
+            "rva": 16783280
           },
           {
             "index": 105,
             "module": "server.dll",
             "name": null,
-            "rva": 16780112
+            "rva": 16780256
           },
           {
             "index": 106,
             "module": "server.dll",
             "name": null,
-            "rva": 8537536
+            "rva": 8537680
           },
           {
             "index": 107,
             "module": "server.dll",
             "name": null,
-            "rva": 8538000
+            "rva": 8538144
           },
           {
             "index": 108,
             "module": "server.dll",
             "name": null,
-            "rva": 8537568
+            "rva": 8537712
           },
           {
             "index": 109,
@@ -32814,139 +32802,139 @@
             "index": 110,
             "module": "server.dll",
             "name": null,
-            "rva": 8537888
+            "rva": 8538032
           },
           {
             "index": 111,
             "module": "server.dll",
             "name": null,
-            "rva": 16784448
+            "rva": 16784592
           },
           {
             "index": 112,
             "module": "server.dll",
             "name": null,
-            "rva": 16786272
+            "rva": 16786416
           },
           {
             "index": 113,
             "module": "server.dll",
             "name": null,
-            "rva": 8538016
+            "rva": 8538160
           },
           {
             "index": 114,
             "module": "server.dll",
             "name": null,
-            "rva": 8538048
+            "rva": 8538192
           },
           {
             "index": 115,
             "module": "server.dll",
             "name": null,
-            "rva": 8538032
+            "rva": 8538176
           },
           {
             "index": 116,
             "module": "server.dll",
             "name": null,
-            "rva": 27199696
+            "rva": 27199648
           },
           {
             "index": 117,
             "module": "server.dll",
             "name": null,
-            "rva": 13904304
+            "rva": 13904448
           },
           {
             "index": 118,
             "module": "server.dll",
             "name": null,
-            "rva": 8812144
+            "rva": 8812288
           },
           {
             "index": 119,
             "module": "server.dll",
             "name": null,
-            "rva": 8812128
+            "rva": 8812272
           },
           {
             "index": 120,
             "module": "server.dll",
             "name": null,
-            "rva": 8812160
+            "rva": 8812304
           },
           {
             "index": 121,
             "module": "server.dll",
             "name": null,
-            "rva": 8812240
+            "rva": 8812384
           },
           {
             "index": 122,
             "module": "server.dll",
             "name": null,
-            "rva": 27199984
+            "rva": 27199936
           },
           {
             "index": 123,
             "module": "server.dll",
             "name": null,
-            "rva": 13903948
+            "rva": 13904092
           },
           {
             "index": 124,
             "module": "server.dll",
             "name": null,
-            "rva": 16783088
+            "rva": 16783232
           },
           {
             "index": 125,
             "module": "server.dll",
             "name": null,
-            "rva": 7527344
+            "rva": 7527488
           },
           {
             "index": 126,
             "module": "server.dll",
             "name": null,
-            "rva": 7528224
+            "rva": 7528368
           },
           {
             "index": 127,
             "module": "server.dll",
             "name": null,
-            "rva": 7528448
+            "rva": 7528592
           },
           {
             "index": 128,
             "module": "server.dll",
             "name": null,
-            "rva": 16783136
+            "rva": 16783280
           },
           {
             "index": 129,
             "module": "server.dll",
             "name": null,
-            "rva": 16780112
+            "rva": 16780256
           },
           {
             "index": 130,
             "module": "server.dll",
             "name": null,
-            "rva": 7528464
+            "rva": 7528608
           },
           {
             "index": 131,
             "module": "server.dll",
             "name": null,
-            "rva": 7529024
+            "rva": 7529168
           },
           {
             "index": 132,
             "module": "server.dll",
             "name": null,
-            "rva": 7528544
+            "rva": 7528688
           },
           {
             "index": 133,
@@ -32958,169 +32946,169 @@
             "index": 134,
             "module": "server.dll",
             "name": null,
-            "rva": 7528912
+            "rva": 7529056
           },
           {
             "index": 135,
             "module": "server.dll",
             "name": null,
-            "rva": 16784448
+            "rva": 16784592
           },
           {
             "index": 136,
             "module": "server.dll",
             "name": null,
-            "rva": 16786272
+            "rva": 16786416
           },
           {
             "index": 137,
             "module": "server.dll",
             "name": null,
-            "rva": 7529264
+            "rva": 7529408
           },
           {
             "index": 138,
             "module": "server.dll",
             "name": null,
-            "rva": 7529296
+            "rva": 7529440
           },
           {
             "index": 139,
             "module": "server.dll",
             "name": null,
-            "rva": 7529280
+            "rva": 7529424
           },
           {
             "index": 140,
             "module": "server.dll",
             "name": null,
-            "rva": 27197088
+            "rva": 27197040
           },
           {
             "index": 141,
             "module": "server.dll",
             "name": null,
-            "rva": 13937408
+            "rva": 13937552
           },
           {
             "index": 142,
             "module": "server.dll",
             "name": null,
-            "rva": 13938656
+            "rva": 13938800
           },
           {
             "index": 143,
             "module": "server.dll",
             "name": null,
-            "rva": 13981760
+            "rva": 13981904
           },
           {
             "index": 144,
             "module": "server.dll",
             "name": null,
-            "rva": 13936272
+            "rva": 13936416
           },
           {
             "index": 145,
             "module": "server.dll",
             "name": null,
-            "rva": 13936432
+            "rva": 13936576
           },
           {
             "index": 146,
             "module": "server.dll",
             "name": null,
-            "rva": 13935232
+            "rva": 13935376
           },
           {
             "index": 147,
             "module": "server.dll",
             "name": null,
-            "rva": 13908784
+            "rva": 13908928
           },
           {
             "index": 148,
             "module": "server.dll",
             "name": null,
-            "rva": 13960304
+            "rva": 13960448
           },
           {
             "index": 149,
             "module": "server.dll",
             "name": null,
-            "rva": 13945616
+            "rva": 13945760
           },
           {
             "index": 150,
             "module": "server.dll",
             "name": null,
-            "rva": 27196728
+            "rva": 27196680
           },
           {
             "index": 151,
             "module": "server.dll",
             "name": null,
-            "rva": 13937152
+            "rva": 13937296
           },
           {
             "index": 152,
             "module": "server.dll",
             "name": null,
-            "rva": 13938640
+            "rva": 13938784
           },
           {
             "index": 153,
             "module": "server.dll",
             "name": null,
-            "rva": 13981488
+            "rva": 13981632
           },
           {
             "index": 154,
             "module": "server.dll",
             "name": null,
-            "rva": 13936256
+            "rva": 13936400
           },
           {
             "index": 155,
             "module": "server.dll",
             "name": null,
-            "rva": 13936288
+            "rva": 13936432
           },
           {
             "index": 156,
             "module": "server.dll",
             "name": null,
-            "rva": 13935216
+            "rva": 13935360
           },
           {
             "index": 157,
             "module": "server.dll",
             "name": null,
-            "rva": 13908624
+            "rva": 13908768
           },
           {
             "index": 158,
             "module": "server.dll",
             "name": null,
-            "rva": 13960288
+            "rva": 13960432
           },
           {
             "index": 159,
             "module": "server.dll",
             "name": null,
-            "rva": 13945600
+            "rva": 13945744
           },
           {
             "index": 160,
             "module": "server.dll",
             "name": null,
-            "rva": 27200024
+            "rva": 27199976
           },
           {
             "index": 161,
             "module": "server.dll",
             "name": null,
-            "rva": 13939424
+            "rva": 13939568
           },
           {
             "index": 162,
@@ -33132,7 +33120,7 @@
             "index": 163,
             "module": "server.dll",
             "name": null,
-            "rva": 13975984
+            "rva": 13976128
           },
           {
             "index": 164,
@@ -33144,7 +33132,7 @@
             "index": 165,
             "module": "server.dll",
             "name": null,
-            "rva": 13935008
+            "rva": 13935152
           },
           {
             "index": 166,
@@ -33216,7 +33204,7 @@
             "index": 177,
             "module": "server.dll",
             "name": null,
-            "rva": 13962304
+            "rva": 13962448
           },
           {
             "index": 178,
@@ -33312,7 +33300,7 @@
             "index": 193,
             "module": "server.dll",
             "name": null,
-            "rva": 13934816
+            "rva": 13934960
           },
           {
             "index": 194,
@@ -33480,7 +33468,7 @@
             "index": 221,
             "module": "server.dll",
             "name": null,
-            "rva": 13973232
+            "rva": 13973376
           },
           {
             "index": 222,
@@ -33492,31 +33480,31 @@
             "index": 223,
             "module": "server.dll",
             "name": null,
-            "rva": 13928352
+            "rva": 13928496
           },
           {
             "index": 224,
             "module": "server.dll",
             "name": null,
-            "rva": 13904688
+            "rva": 13904832
           },
           {
             "index": 225,
             "module": "server.dll",
             "name": null,
-            "rva": 13986320
+            "rva": 13986464
           },
           {
             "index": 226,
             "module": "server.dll",
             "name": null,
-            "rva": 27200160
+            "rva": 27200112
           },
           {
             "index": 227,
             "module": "server.dll",
             "name": null,
-            "rva": 13926528
+            "rva": 13926672
           },
           {
             "index": 228,
@@ -33534,91 +33522,91 @@
             "index": 230,
             "module": "server.dll",
             "name": null,
-            "rva": 6250512
+            "rva": 6250656
           },
           {
             "index": 231,
             "module": "server.dll",
             "name": null,
-            "rva": 13904400
+            "rva": 13904544
           },
           {
             "index": 232,
             "module": "server.dll",
             "name": null,
-            "rva": 3951232
+            "rva": 3951376
           },
           {
             "index": 233,
             "module": "server.dll",
             "name": null,
-            "rva": 19288560
+            "rva": 19288704
           },
           {
             "index": 234,
             "module": "server.dll",
             "name": null,
-            "rva": 4040992
+            "rva": 4041136
           },
           {
             "index": 235,
             "module": "server.dll",
             "name": null,
-            "rva": 13066160
+            "rva": 13066304
           },
           {
             "index": 236,
             "module": "server.dll",
             "name": null,
-            "rva": 13259104
+            "rva": 13259248
           },
           {
             "index": 237,
             "module": "server.dll",
             "name": null,
-            "rva": 19287104
+            "rva": 19287248
           },
           {
             "index": 238,
             "module": "server.dll",
             "name": null,
-            "rva": 19291712
+            "rva": 19291856
           },
           {
             "index": 239,
             "module": "server.dll",
             "name": null,
-            "rva": 19291728
+            "rva": 19291872
           },
           {
             "index": 240,
             "module": "server.dll",
             "name": null,
-            "rva": 13057872
+            "rva": 13058016
           },
           {
             "index": 241,
             "module": "server.dll",
             "name": null,
-            "rva": 13281728
+            "rva": 13281872
           },
           {
             "index": 242,
             "module": "server.dll",
             "name": null,
-            "rva": 13208208
+            "rva": 13208352
           },
           {
             "index": 243,
             "module": "server.dll",
             "name": null,
-            "rva": 13149328
+            "rva": 13149472
           },
           {
             "index": 244,
             "module": "server.dll",
             "name": null,
-            "rva": 13056976
+            "rva": 13057120
           },
           {
             "index": 245,
@@ -33630,49 +33618,49 @@
             "index": 246,
             "module": "server.dll",
             "name": null,
-            "rva": 3969776
+            "rva": 3969920
           },
           {
             "index": 247,
             "module": "server.dll",
             "name": null,
-            "rva": 3963344
+            "rva": 3963488
           },
           {
             "index": 248,
             "module": "server.dll",
             "name": null,
-            "rva": 13230912
+            "rva": 13231056
           },
           {
             "index": 249,
             "module": "server.dll",
             "name": null,
-            "rva": 13227056
+            "rva": 13227200
           },
           {
             "index": 250,
             "module": "server.dll",
             "name": null,
-            "rva": 4036768
+            "rva": 4036912
           },
           {
             "index": 251,
             "module": "server.dll",
             "name": null,
-            "rva": 13208032
+            "rva": 13208176
           },
           {
             "index": 252,
             "module": "server.dll",
             "name": null,
-            "rva": 13206448
+            "rva": 13206592
           },
           {
             "index": 253,
             "module": "server.dll",
             "name": null,
-            "rva": 13205920
+            "rva": 13206064
           },
           {
             "index": 254,
@@ -33689,7 +33677,7 @@
         ],
         "rtti_class": "CSource2GameClients",
         "vtable_module": "server.dll",
-        "vtable_rva": 25201632
+        "vtable_rva": 25201648
       },
       "Source2GameDirector001": {
         "methods": [
@@ -33703,73 +33691,73 @@
             "index": 1,
             "module": "server.dll",
             "name": null,
-            "rva": 13945456
+            "rva": 13945600
           },
           {
             "index": 2,
             "module": "server.dll",
             "name": null,
-            "rva": 1829408
+            "rva": 1829360
           },
           {
             "index": 3,
             "module": "server.dll",
             "name": null,
-            "rva": 13966368
+            "rva": 13966512
           },
           {
             "index": 4,
             "module": "server.dll",
             "name": null,
-            "rva": 13936672
+            "rva": 13936816
           },
           {
             "index": 5,
             "module": "server.dll",
             "name": null,
-            "rva": 13936608
+            "rva": 13936752
           },
           {
             "index": 6,
             "module": "server.dll",
             "name": null,
-            "rva": 13935952
+            "rva": 13936096
           },
           {
             "index": 7,
             "module": "server.dll",
             "name": null,
-            "rva": 13937760
+            "rva": 13937904
           },
           {
             "index": 8,
             "module": "server.dll",
             "name": null,
-            "rva": 13937792
+            "rva": 13937936
           },
           {
             "index": 9,
             "module": "server.dll",
             "name": null,
-            "rva": 13935920
+            "rva": 13936064
           },
           {
             "index": 10,
             "module": "server.dll",
             "name": null,
-            "rva": 1829344
+            "rva": 1829248
           },
           {
             "index": 11,
             "module": "server.dll",
             "name": null,
-            "rva": 13962064
+            "rva": 13962208
           },
           {
             "index": 12,
             "module": "server.dll",
             "name": null,
-            "rva": 13962240
+            "rva": 13962384
           },
           {
             "index": 13,
@@ -33781,25 +33769,25 @@
             "index": 14,
             "module": "server.dll",
             "name": null,
-            "rva": 13913184
+            "rva": 13913328
           },
           {
             "index": 15,
             "module": "server.dll",
             "name": null,
-            "rva": 13926928
+            "rva": 13927072
           },
           {
             "index": 16,
             "module": "server.dll",
             "name": null,
-            "rva": 13961520
+            "rva": 13961664
           },
           {
             "index": 17,
             "module": "server.dll",
             "name": null,
-            "rva": 13961264
+            "rva": 13961408
           },
           {
             "index": 18,
@@ -33818,115 +33806,115 @@
             "index": 0,
             "module": "server.dll",
             "name": null,
-            "rva": 13869568
+            "rva": 13869712
           },
           {
             "index": 1,
             "module": "server.dll",
             "name": null,
-            "rva": 13869664
+            "rva": 13869808
           },
           {
             "index": 2,
             "module": "server.dll",
             "name": null,
-            "rva": 13869440
+            "rva": 13869584
           },
           {
             "index": 3,
             "module": "server.dll",
             "name": null,
-            "rva": 13869520
+            "rva": 13869664
           },
           {
             "index": 4,
             "module": "server.dll",
             "name": null,
-            "rva": 13872848
+            "rva": 13872992
           },
           {
             "index": 5,
             "module": "server.dll",
             "name": null,
-            "rva": 13869456
+            "rva": 13869600
           },
           {
             "index": 6,
             "module": "server.dll",
             "name": null,
-            "rva": 13869472
+            "rva": 13869616
           },
           {
             "index": 7,
             "module": "server.dll",
             "name": null,
-            "rva": 13869552
+            "rva": 13869696
           },
           {
             "index": 8,
             "module": "server.dll",
             "name": null,
-            "rva": 13869728
+            "rva": 13869872
           },
           {
             "index": 9,
             "module": "server.dll",
             "name": null,
-            "rva": 13869488
+            "rva": 13869632
           },
           {
             "index": 10,
             "module": "server.dll",
             "name": null,
-            "rva": 13869504
+            "rva": 13869648
           },
           {
             "index": 11,
             "module": "server.dll",
             "name": null,
-            "rva": 13872912
+            "rva": 13873056
           },
           {
             "index": 12,
             "module": "server.dll",
             "name": "CheckTransmit",
-            "rva": 13869824
+            "rva": 13869968
           },
           {
             "index": 13,
             "module": "server.dll",
             "name": null,
-            "rva": 13871952
+            "rva": 13872096
           },
           {
             "index": 14,
             "module": "server.dll",
             "name": null,
-            "rva": 13872000
+            "rva": 13872144
           },
           {
             "index": 15,
             "module": "server.dll",
             "name": null,
-            "rva": 13872384
+            "rva": 13872528
           },
           {
             "index": 16,
             "module": "server.dll",
             "name": null,
-            "rva": 13872480
+            "rva": 13872624
           },
           {
             "index": 17,
             "module": "server.dll",
             "name": null,
-            "rva": 13872160
+            "rva": 13872304
           },
           {
             "index": 18,
             "module": "server.dll",
             "name": null,
-            "rva": 27193616
+            "rva": 27193568
           },
           {
             "index": 19,
@@ -33938,13 +33926,13 @@
             "index": 20,
             "module": "server.dll",
             "name": null,
-            "rva": 13872608
+            "rva": 13872752
           },
           {
             "index": 21,
             "module": "server.dll",
             "name": null,
-            "rva": 13872752
+            "rva": 13872896
           },
           {
             "index": 22,
@@ -33955,7 +33943,7 @@
         ],
         "rtti_class": "CSource2GameEntities",
         "vtable_module": "server.dll",
-        "vtable_rva": 25193176
+        "vtable_rva": 25193192
       },
       "Source2Server001": {
         "methods": [
@@ -33963,67 +33951,67 @@
             "index": 0,
             "module": "server.dll",
             "name": null,
-            "rva": 13880592
+            "rva": 13880736
           },
           {
             "index": 1,
             "module": "server.dll",
             "name": null,
-            "rva": 13881744
+            "rva": 13881888
           },
           {
             "index": 2,
             "module": "server.dll",
             "name": null,
-            "rva": 13881824
+            "rva": 13881968
           },
           {
             "index": 3,
             "module": "server.dll",
             "name": null,
-            "rva": 13881840
+            "rva": 13881984
           },
           {
             "index": 4,
             "module": "server.dll",
             "name": null,
-            "rva": 13882352
+            "rva": 13882496
           },
           {
             "index": 5,
             "module": "server.dll",
             "name": null,
-            "rva": 13882544
+            "rva": 13882688
           },
           {
             "index": 6,
             "module": "server.dll",
             "name": null,
-            "rva": 13881808
+            "rva": 13881952
           },
           {
             "index": 7,
             "module": "server.dll",
             "name": null,
-            "rva": 13880480
+            "rva": 13880624
           },
           {
             "index": 8,
             "module": "server.dll",
             "name": null,
-            "rva": 13880496
+            "rva": 13880640
           },
           {
             "index": 9,
             "module": "server.dll",
             "name": null,
-            "rva": 13879280
+            "rva": 13879424
           },
           {
             "index": 10,
             "module": "server.dll",
             "name": null,
-            "rva": 13879296
+            "rva": 13879440
           },
           {
             "index": 11,
@@ -34035,37 +34023,37 @@
             "index": 12,
             "module": "server.dll",
             "name": null,
-            "rva": 13882672
+            "rva": 13882816
           },
           {
             "index": 13,
             "module": "server.dll",
             "name": null,
-            "rva": 13882736
+            "rva": 13882880
           },
           {
             "index": 14,
             "module": "server.dll",
             "name": null,
-            "rva": 13882864
+            "rva": 13883008
           },
           {
             "index": 15,
             "module": "server.dll",
             "name": null,
-            "rva": 13883120
+            "rva": 13883264
           },
           {
             "index": 16,
             "module": "server.dll",
             "name": null,
-            "rva": 13883344
+            "rva": 13883488
           },
           {
             "index": 17,
             "module": "server.dll",
             "name": null,
-            "rva": 13883376
+            "rva": 13883520
           },
           {
             "index": 18,
@@ -34077,31 +34065,31 @@
             "index": 19,
             "module": "server.dll",
             "name": null,
-            "rva": 13883632
+            "rva": 13883776
           },
           {
             "index": 20,
             "module": "server.dll",
             "name": null,
-            "rva": 13885312
+            "rva": 13885456
           },
           {
             "index": 21,
             "module": "server.dll",
             "name": null,
-            "rva": 13885328
+            "rva": 13885472
           },
           {
             "index": 22,
             "module": "server.dll",
             "name": null,
-            "rva": 13885344
+            "rva": 13885488
           },
           {
             "index": 23,
             "module": "server.dll",
             "name": null,
-            "rva": 13885360
+            "rva": 13885504
           },
           {
             "index": 24,
@@ -34113,259 +34101,259 @@
             "index": 25,
             "module": "server.dll",
             "name": null,
-            "rva": 13885376
+            "rva": 13885520
           },
           {
             "index": 26,
             "module": "server.dll",
             "name": null,
-            "rva": 13885408
+            "rva": 13885552
           },
           {
             "index": 27,
             "module": "server.dll",
             "name": null,
-            "rva": 13885440
+            "rva": 13885584
           },
           {
             "index": 28,
             "module": "server.dll",
             "name": null,
-            "rva": 13885536
+            "rva": 13885680
           },
           {
             "index": 29,
             "module": "server.dll",
             "name": null,
-            "rva": 13885568
+            "rva": 13885712
           },
           {
             "index": 30,
             "module": "server.dll",
             "name": null,
-            "rva": 13885600
+            "rva": 13885744
           },
           {
             "index": 31,
             "module": "server.dll",
             "name": null,
-            "rva": 13885664
+            "rva": 13885808
           },
           {
             "index": 32,
             "module": "server.dll",
             "name": null,
-            "rva": 13885696
+            "rva": 13885840
           },
           {
             "index": 33,
             "module": "server.dll",
             "name": null,
-            "rva": 13885712
+            "rva": 13885856
           },
           {
             "index": 34,
             "module": "server.dll",
             "name": null,
-            "rva": 13885728
+            "rva": 13885872
           },
           {
             "index": 35,
             "module": "server.dll",
             "name": null,
-            "rva": 13885744
+            "rva": 13885888
           },
           {
             "index": 36,
             "module": "server.dll",
             "name": null,
-            "rva": 13885760
+            "rva": 13885904
           },
           {
             "index": 37,
             "module": "server.dll",
             "name": null,
-            "rva": 13885792
+            "rva": 13885936
           },
           {
             "index": 38,
             "module": "server.dll",
             "name": null,
-            "rva": 13885808
+            "rva": 13885952
           },
           {
             "index": 39,
             "module": "server.dll",
             "name": null,
-            "rva": 13885824
+            "rva": 13885968
           },
           {
             "index": 40,
             "module": "server.dll",
             "name": null,
-            "rva": 13886256
+            "rva": 13886400
           },
           {
             "index": 41,
             "module": "server.dll",
             "name": null,
-            "rva": 13886272
+            "rva": 13886416
           },
           {
             "index": 42,
             "module": "server.dll",
             "name": null,
-            "rva": 13886336
+            "rva": 13886480
           },
           {
             "index": 43,
             "module": "server.dll",
             "name": null,
-            "rva": 13886416
+            "rva": 13886560
           },
           {
             "index": 44,
             "module": "server.dll",
             "name": null,
-            "rva": 13886640
+            "rva": 13886784
           },
           {
             "index": 45,
             "module": "server.dll",
             "name": null,
-            "rva": 13886672
+            "rva": 13886816
           },
           {
             "index": 46,
             "module": "server.dll",
             "name": null,
-            "rva": 13886944
+            "rva": 13887088
           },
           {
             "index": 47,
             "module": "server.dll",
             "name": null,
-            "rva": 13886960
+            "rva": 13887104
           },
           {
             "index": 48,
             "module": "server.dll",
             "name": null,
-            "rva": 13887440
+            "rva": 13887584
           },
           {
             "index": 49,
             "module": "server.dll",
             "name": null,
-            "rva": 13888336
+            "rva": 13888480
           },
           {
             "index": 50,
             "module": "server.dll",
             "name": null,
-            "rva": 13888768
+            "rva": 13888912
           },
           {
             "index": 51,
             "module": "server.dll",
             "name": null,
-            "rva": 13888928
+            "rva": 13889072
           },
           {
             "index": 52,
             "module": "server.dll",
             "name": null,
-            "rva": 13883408
+            "rva": 13883552
           },
           {
             "index": 53,
             "module": "server.dll",
             "name": null,
-            "rva": 13883600
+            "rva": 13883744
           },
           {
             "index": 54,
             "module": "server.dll",
             "name": null,
-            "rva": 13885232
+            "rva": 13885376
           },
           {
             "index": 55,
             "module": "server.dll",
             "name": null,
-            "rva": 13887216
+            "rva": 13887360
           },
           {
             "index": 56,
             "module": "server.dll",
             "name": null,
-            "rva": 13887328
+            "rva": 13887472
           },
           {
             "index": 57,
             "module": "server.dll",
             "name": null,
-            "rva": 13888096
+            "rva": 13888240
           },
           {
             "index": 58,
             "module": "server.dll",
             "name": null,
-            "rva": 13888192
+            "rva": 13888336
           },
           {
             "index": 59,
             "module": "server.dll",
             "name": null,
-            "rva": 13888288
+            "rva": 13888432
           },
           {
             "index": 60,
             "module": "server.dll",
             "name": null,
-            "rva": 13888240
+            "rva": 13888384
           },
           {
             "index": 61,
             "module": "server.dll",
             "name": null,
-            "rva": 13889040
+            "rva": 13889184
           },
           {
             "index": 62,
             "module": "server.dll",
             "name": null,
-            "rva": 13889152
+            "rva": 13889296
           },
           {
             "index": 63,
             "module": "server.dll",
             "name": null,
-            "rva": 13889280
+            "rva": 13889424
           },
           {
             "index": 64,
             "module": "server.dll",
             "name": null,
-            "rva": 13889408
+            "rva": 13889552
           },
           {
             "index": 65,
             "module": "server.dll",
             "name": null,
-            "rva": 13889440
+            "rva": 13889584
           },
           {
             "index": 66,
             "module": "server.dll",
             "name": null,
-            "rva": 13889504
+            "rva": 13889648
           },
           {
             "index": 67,
             "module": "server.dll",
             "name": null,
-            "rva": 13889536
+            "rva": 13889680
           },
           {
             "index": 68,
@@ -34377,13 +34365,13 @@
             "index": 69,
             "module": "server.dll",
             "name": null,
-            "rva": 13889472
+            "rva": 13889616
           },
           {
             "index": 70,
             "module": "server.dll",
             "name": null,
-            "rva": 13889568
+            "rva": 13889712
           },
           {
             "index": 71,
@@ -34395,31 +34383,31 @@
             "index": 72,
             "module": "server.dll",
             "name": null,
-            "rva": 13886896
+            "rva": 13887040
           },
           {
             "index": 73,
             "module": "server.dll",
             "name": null,
-            "rva": 13886928
+            "rva": 13887072
           },
           {
             "index": 74,
             "module": "server.dll",
             "name": null,
-            "rva": 13889616
+            "rva": 13889760
           },
           {
             "index": 75,
             "module": "server.dll",
             "name": null,
-            "rva": 13889680
+            "rva": 13889824
           },
           {
             "index": 76,
             "module": "server.dll",
             "name": null,
-            "rva": 13889696
+            "rva": 13889840
           },
           {
             "index": 77,
@@ -34431,43 +34419,43 @@
             "index": 78,
             "module": "server.dll",
             "name": null,
-            "rva": 13889824
+            "rva": 13889968
           },
           {
             "index": 79,
             "module": "server.dll",
             "name": null,
-            "rva": 13889840
+            "rva": 13889984
           },
           {
             "index": 80,
             "module": "server.dll",
             "name": null,
-            "rva": 13890176
+            "rva": 13890320
           },
           {
             "index": 81,
             "module": "server.dll",
             "name": null,
-            "rva": 13890224
+            "rva": 13890368
           },
           {
             "index": 82,
             "module": "server.dll",
             "name": null,
-            "rva": 13890272
+            "rva": 13890416
           },
           {
             "index": 83,
             "module": "server.dll",
             "name": null,
-            "rva": 13891376
+            "rva": 13891520
           },
           {
             "index": 84,
             "module": "server.dll",
             "name": null,
-            "rva": 13891952
+            "rva": 13892096
           },
           {
             "index": 85,
@@ -34509,144 +34497,144 @@
             "index": 91,
             "module": "server.dll",
             "name": null,
-            "rva": 13891968
+            "rva": 13892112
           },
           {
             "index": 92,
             "module": "server.dll",
             "name": null,
-            "rva": 13891984
+            "rva": 13892128
           },
           {
             "index": 93,
             "module": "server.dll",
             "name": null,
-            "rva": 13892000
+            "rva": 13892144
           },
           {
             "index": 94,
             "module": "server.dll",
             "name": null,
-            "rva": 13892016
+            "rva": 13892160
           },
           {
             "index": 95,
             "module": "server.dll",
             "name": null,
-            "rva": 13892032
+            "rva": 13892176
           },
           {
             "index": 96,
             "module": "server.dll",
             "name": null,
-            "rva": 13892272
+            "rva": 13892416
           },
           {
             "index": 97,
             "module": "server.dll",
             "name": null,
-            "rva": 13892400
+            "rva": 13892544
           },
           {
             "index": 98,
             "module": "server.dll",
             "name": null,
-            "rva": 13892416
+            "rva": 13892560
           },
           {
             "index": 99,
             "module": "server.dll",
             "name": null,
-            "rva": 27194720
+            "rva": 27194672
           },
           {
             "index": 100,
             "module": "server.dll",
             "name": null,
-            "rva": 13892048
+            "rva": 13892192
           },
           {
             "index": 101,
             "module": "server.dll",
             "name": null,
-            "rva": 27194896
+            "rva": 27194848
           },
           {
             "index": 102,
             "module": "server.dll",
             "name": null,
-            "rva": 13892448
+            "rva": 13892592
           },
           {
             "index": 103,
             "module": "server.dll",
             "name": null,
-            "rva": 13892544
+            "rva": 13892688
           },
           {
             "index": 104,
             "module": "server.dll",
             "name": null,
-            "rva": 13892336
+            "rva": 13892480
           },
           {
             "index": 105,
             "module": "server.dll",
             "name": null,
-            "rva": 13892704
+            "rva": 13892848
           },
           {
             "index": 106,
             "module": "server.dll",
             "name": null,
-            "rva": 13892768
+            "rva": 13892912
           },
           {
             "index": 107,
             "module": "server.dll",
             "name": null,
-            "rva": 13892352
+            "rva": 13892496
           },
           {
             "index": 108,
             "module": "server.dll",
             "name": null,
-            "rva": 13892784
+            "rva": 13892928
           },
           {
             "index": 109,
             "module": "server.dll",
             "name": null,
-            "rva": 13892432
+            "rva": 13892576
           },
           {
             "index": 110,
             "module": "server.dll",
             "name": null,
-            "rva": 13892608
+            "rva": 13892752
           },
           {
             "index": 111,
             "module": "server.dll",
             "name": null,
-            "rva": 13892368
+            "rva": 13892512
           },
           {
             "index": 112,
             "module": "server.dll",
             "name": null,
-            "rva": 13892384
+            "rva": 13892528
           },
           {
             "index": 113,
             "module": "server.dll",
             "name": null,
-            "rva": 13892912
+            "rva": 13893056
           }
         ],
         "rtti_class": "CSource2Server",
         "vtable_module": "server.dll",
-        "vtable_rva": 25196456
+        "vtable_rva": 25196472
       },
       "Source2ServerConfig001": {
         "methods": [
@@ -34654,180 +34642,180 @@
             "index": 0,
             "module": "server.dll",
             "name": null,
-            "rva": 9078808
+            "rva": 9078952
           },
           {
             "index": 1,
             "module": "server.dll",
             "name": null,
-            "rva": 9078820
+            "rva": 9078964
           },
           {
             "index": 2,
             "module": "server.dll",
             "name": null,
-            "rva": 9078832
+            "rva": 9078976
           },
           {
             "index": 3,
             "module": "server.dll",
             "name": null,
-            "rva": 9079188
+            "rva": 9079328
           },
           {
             "index": 4,
             "module": "server.dll",
             "name": null,
-            "rva": 9078844
+            "rva": 9078988
           },
           {
             "index": 5,
             "module": "server.dll",
             "name": null,
-            "rva": 9078856
+            "rva": 9079000
           },
           {
             "index": 6,
             "module": "server.dll",
             "name": null,
-            "rva": 9078868
+            "rva": 9079012
           },
           {
             "index": 7,
             "module": "server.dll",
             "name": null,
-            "rva": 9078880
+            "rva": 9079024
           },
           {
             "index": 8,
             "module": "server.dll",
             "name": null,
-            "rva": 9078892
+            "rva": 9079280
           },
           {
             "index": 9,
             "module": "server.dll",
             "name": null,
-            "rva": 9079152
+            "rva": 9079292
           },
           {
             "index": 10,
             "module": "server.dll",
             "name": null,
-            "rva": 9079164
+            "rva": 9079304
           },
           {
             "index": 11,
             "module": "server.dll",
             "name": null,
-            "rva": 9072000
+            "rva": 9072144
           },
           {
             "index": 12,
             "module": "server.dll",
             "name": null,
-            "rva": 9074032
+            "rva": 9074176
           },
           {
             "index": 13,
             "module": "server.dll",
             "name": null,
-            "rva": 9072048
+            "rva": 9072192
           },
           {
             "index": 14,
             "module": "server.dll",
             "name": null,
-            "rva": 9079176
+            "rva": 9079316
           },
           {
             "index": 15,
             "module": "server.dll",
             "name": null,
-            "rva": 12270864
+            "rva": 12271008
           },
           {
             "index": 16,
             "module": "server.dll",
             "name": null,
-            "rva": 12162160
+            "rva": 12162304
           },
           {
             "index": 17,
             "module": "server.dll",
             "name": null,
-            "rva": 9070256
+            "rva": 9070400
           },
           {
             "index": 18,
             "module": "server.dll",
             "name": null,
-            "rva": 9073600
+            "rva": 9073744
           },
           {
             "index": 19,
             "module": "server.dll",
             "name": null,
-            "rva": 12162144
+            "rva": 12162288
           },
           {
             "index": 20,
             "module": "server.dll",
             "name": null,
-            "rva": 12265856
+            "rva": 12266000
           },
           {
             "index": 21,
             "module": "server.dll",
             "name": null,
-            "rva": 12162176
+            "rva": 12162320
           },
           {
             "index": 22,
             "module": "server.dll",
             "name": null,
-            "rva": 12407712
+            "rva": 12407856
           },
           {
             "index": 23,
             "module": "server.dll",
             "name": null,
-            "rva": 9073936
+            "rva": 9074080
           },
           {
             "index": 24,
             "module": "server.dll",
             "name": null,
-            "rva": 9073984
+            "rva": 9074128
           },
           {
             "index": 25,
             "module": "server.dll",
             "name": null,
-            "rva": 9074016
+            "rva": 9074160
           },
           {
             "index": 26,
             "module": "server.dll",
             "name": null,
-            "rva": 9074160
+            "rva": 9074304
           },
           {
             "index": 27,
             "module": "server.dll",
             "name": null,
-            "rva": 9070768
+            "rva": 9070912
           },
           {
             "index": 28,
             "module": "server.dll",
             "name": null,
-            "rva": 12187440
+            "rva": 12187584
           }
         ],
         "rtti_class": "CCSGameConfiguration",
         "vtable_module": "server.dll",
-        "vtable_rva": 24367136
+        "vtable_rva": 24367176
       },
       "customnavsystem001": {
         "methods": [
@@ -34835,90 +34823,90 @@
             "index": 0,
             "module": "server.dll",
             "name": null,
-            "rva": 3723792
+            "rva": 3723936
           },
           {
             "index": 1,
             "module": "server.dll",
             "name": null,
-            "rva": 3723952
+            "rva": 3724096
           },
           {
             "index": 2,
             "module": "server.dll",
             "name": null,
-            "rva": 3723696
+            "rva": 3723840
           },
           {
             "index": 3,
             "module": "server.dll",
             "name": null,
-            "rva": 3723920
+            "rva": 3724064
           },
           {
             "index": 4,
             "module": "server.dll",
             "name": null,
-            "rva": 3723776
+            "rva": 3723920
           },
           {
             "index": 5,
             "module": "server.dll",
             "name": null,
-            "rva": 3723712
+            "rva": 3723856
           },
           {
             "index": 6,
             "module": "server.dll",
             "name": null,
-            "rva": 3723728
+            "rva": 3723872
           },
           {
             "index": 7,
             "module": "server.dll",
             "name": null,
-            "rva": 3724016
+            "rva": 3724160
           },
           {
             "index": 8,
             "module": "server.dll",
             "name": null,
-            "rva": 3723856
+            "rva": 3724000
           },
           {
             "index": 9,
             "module": "server.dll",
             "name": null,
-            "rva": 3723744
+            "rva": 3723888
           },
           {
             "index": 10,
             "module": "server.dll",
             "name": null,
-            "rva": 3723760
+            "rva": 3723904
           },
           {
             "index": 11,
             "module": "server.dll",
             "name": null,
-            "rva": 3724032
+            "rva": 3724176
           },
           {
             "index": 12,
             "module": "server.dll",
             "name": null,
-            "rva": 3724224
+            "rva": 3724368
           },
           {
             "index": 13,
             "module": "server.dll",
             "name": null,
-            "rva": 3724368
+            "rva": 3724512
           }
         ],
         "rtti_class": "CCustomNavGenSystem",
         "vtable_module": "server.dll",
-        "vtable_rva": 23381840
+        "vtable_rva": 23381824
       }
     },
     "soundsystem.dll": {

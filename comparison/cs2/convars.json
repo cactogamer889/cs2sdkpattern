@@ -722,7 +722,7 @@
   {
     "name": "ammo_grenade_limit_flashbang",
     "normalized": "ammo grenade limit flashbang",
-    "value": "1",
+    "value": "2",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -732,7 +732,7 @@
   {
     "name": "ammo_grenade_limit_total",
     "normalized": "ammo grenade limit total",
-    "value": "5",
+    "value": "4",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -1722,7 +1722,7 @@
   {
     "name": "bot_chatter",
     "normalized": "bot chatter",
-    "value": "none",
+    "value": "normal",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -1802,7 +1802,7 @@
   {
     "name": "bot_defer_to_human_goals",
     "normalized": "bot defer to human goals",
-    "value": "false",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -1812,7 +1812,7 @@
   {
     "name": "bot_defer_to_human_items",
     "normalized": "bot defer to human items",
-    "value": "false",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -1822,7 +1822,7 @@
   {
     "name": "bot_difficulty",
     "normalized": "bot difficulty",
-    "value": "0",
+    "value": "2",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2102,7 +2102,7 @@
   {
     "name": "bot_quota",
     "normalized": "bot quota",
-    "value": "0",
+    "value": "10",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2112,7 +2112,7 @@
   {
     "name": "bot_quota_mode",
     "normalized": "bot quota mode",
-    "value": "none",
+    "value": "fill",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2852,7 +2852,7 @@
   {
     "name": "cash_player_bomb_defused",
     "normalized": "cash player bomb defused",
-    "value": "200",
+    "value": "300",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2862,7 +2862,7 @@
   {
     "name": "cash_player_bomb_planted",
     "normalized": "cash player bomb planted",
-    "value": "200",
+    "value": "300",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2872,7 +2872,7 @@
   {
     "name": "cash_player_damage_hostage",
     "normalized": "cash player damage hostage",
-    "value": "200",
+    "value": "-30",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2912,7 +2912,7 @@
   {
     "name": "cash_player_interact_with_hostage",
     "normalized": "cash player interact with hostage",
-    "value": "200",
+    "value": "300",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2922,7 +2922,7 @@
   {
     "name": "cash_player_killed_enemy_default",
     "normalized": "cash player killed enemy default",
-    "value": "200",
+    "value": "300",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2932,7 +2932,7 @@
   {
     "name": "cash_player_killed_enemy_factor",
     "normalized": "cash player killed enemy factor",
-    "value": "200",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2942,7 +2942,7 @@
   {
     "name": "cash_player_killed_hostage",
     "normalized": "cash player killed hostage",
-    "value": "200",
+    "value": "-1000",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2952,7 +2952,7 @@
   {
     "name": "cash_player_killed_teammate",
     "normalized": "cash player killed teammate",
-    "value": "200",
+    "value": "-300",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2962,7 +2962,7 @@
   {
     "name": "cash_player_rescued_hostage",
     "normalized": "cash player rescued hostage",
-    "value": "200",
+    "value": "1000",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2982,7 +2982,7 @@
   {
     "name": "cash_team_bonus_shorthanded",
     "normalized": "cash team bonus shorthanded",
-    "value": "200",
+    "value": "1000",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2992,7 +2992,7 @@
   {
     "name": "cash_team_elimination_bomb_map",
     "normalized": "cash team elimination bomb map",
-    "value": "200",
+    "value": "3250",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3002,7 +3002,7 @@
   {
     "name": "cash_team_elimination_hostage_map_ct",
     "normalized": "cash team elimination hostage map ct",
-    "value": "200",
+    "value": "3000",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3012,7 +3012,7 @@
   {
     "name": "cash_team_elimination_hostage_map_t",
     "normalized": "cash team elimination hostage map t",
-    "value": "200",
+    "value": "3000",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3022,7 +3022,7 @@
   {
     "name": "cash_team_hostage_alive",
     "normalized": "cash team hostage alive",
-    "value": "200",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3032,7 +3032,7 @@
   {
     "name": "cash_team_hostage_interaction",
     "normalized": "cash team hostage interaction",
-    "value": "200",
+    "value": "600",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3042,7 +3042,7 @@
   {
     "name": "cash_team_loser_bonus",
     "normalized": "cash team loser bonus",
-    "value": "200",
+    "value": "1400",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3052,7 +3052,7 @@
   {
     "name": "cash_team_loser_bonus_consecutive_rounds",
     "normalized": "cash team loser bonus consecutive rounds",
-    "value": "200",
+    "value": "500",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3072,7 +3072,7 @@
   {
     "name": "cash_team_planted_bomb_but_defused",
     "normalized": "cash team planted bomb but defused",
-    "value": "200",
+    "value": "600",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3082,7 +3082,7 @@
   {
     "name": "cash_team_rescued_hostage",
     "normalized": "cash team rescued hostage",
-    "value": "200",
+    "value": "600",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3092,7 +3092,7 @@
   {
     "name": "cash_team_terrorist_win_bomb",
     "normalized": "cash team terrorist win bomb",
-    "value": "200",
+    "value": "3500",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3102,7 +3102,7 @@
   {
     "name": "cash_team_win_by_defusing_bomb",
     "normalized": "cash team win by defusing bomb",
-    "value": "200",
+    "value": "3500",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3112,7 +3112,7 @@
   {
     "name": "cash_team_win_by_hostage_rescue",
     "normalized": "cash team win by hostage rescue",
-    "value": "200",
+    "value": "2900",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3122,7 +3122,7 @@
   {
     "name": "cash_team_win_by_time_running_out_bomb",
     "normalized": "cash team win by time running out bomb",
-    "value": "200",
+    "value": "3250",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3132,7 +3132,7 @@
   {
     "name": "cash_team_win_by_time_running_out_hostage",
     "normalized": "cash team win by time running out hostage",
-    "value": "200",
+    "value": "3250",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -8822,7 +8822,7 @@
   {
     "name": "cl_session",
     "normalized": "cl session",
-    "value": "$0",
+    "value": "",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -10862,7 +10862,7 @@
   {
     "name": "contributionscore_participation",
     "normalized": "contributionscore participation",
-    "value": "1",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -11362,7 +11362,7 @@
   {
     "name": "csgo_map_preview_scale",
     "normalized": "csgo map preview scale",
-    "value": "4.9759884",
+    "value": "5.1439853",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -11612,7 +11612,7 @@
   {
     "name": "csm_sst_shadow_focus_region_maxz",
     "normalized": "csm sst shadow focus region maxz",
-    "value": "4260",
+    "value": "5500",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -11622,7 +11622,7 @@
   {
     "name": "csm_sst_shadow_focus_region_minz",
     "normalized": "csm sst shadow focus region minz",
-    "value": "-2740",
+    "value": "-1500",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -14732,7 +14732,7 @@
   {
     "name": "ff_damage_reduction_bullets",
     "normalized": "ff damage reduction bullets",
-    "value": "0",
+    "value": "0.33",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -14742,7 +14742,7 @@
   {
     "name": "ff_damage_reduction_grenade",
     "normalized": "ff damage reduction grenade",
-    "value": "0",
+    "value": "0.85",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -14752,7 +14752,7 @@
   {
     "name": "ff_damage_reduction_grenade_self",
     "normalized": "ff damage reduction grenade self",
-    "value": "0",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -14762,7 +14762,7 @@
   {
     "name": "ff_damage_reduction_other",
     "normalized": "ff damage reduction other",
-    "value": "0",
+    "value": "0.4",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -15772,7 +15772,7 @@
   {
     "name": "game_mode",
     "normalized": "game mode",
-    "value": "0",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -16592,7 +16592,7 @@
   {
     "name": "hostip",
     "normalized": "hostip",
-    "value": "-1062717439",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -21382,7 +21382,7 @@
   {
     "name": "mp_autoteambalance",
     "normalized": "mp autoteambalance",
-    "value": "false",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -21442,7 +21442,7 @@
   {
     "name": "mp_backup_round_file_last",
     "normalized": "mp backup round file last",
-    "value": "backup_round00.txt",
+    "value": "",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -21522,7 +21522,7 @@
   {
     "name": "mp_buytime",
     "normalized": "mp buytime",
-    "value": "500000",
+    "value": "20",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -21612,7 +21612,7 @@
   {
     "name": "mp_ct_default_melee",
     "normalized": "mp ct default melee",
-    "value": "weapon_knife_karambit",
+    "value": "weapon_knife",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -21622,7 +21622,7 @@
   {
     "name": "mp_ct_default_primary",
     "normalized": "mp ct default primary",
-    "value": "weapon_ssg08",
+    "value": "",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -21632,7 +21632,7 @@
   {
     "name": "mp_ct_default_secondary",
     "normalized": "mp ct default secondary",
-    "value": "weapon_revolver",
+    "value": "weapon_hkp2000",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -21722,7 +21722,7 @@
   {
     "name": "mp_death_drop_grenade",
     "normalized": "mp death drop grenade",
-    "value": "0",
+    "value": "2",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -21732,7 +21732,7 @@
   {
     "name": "mp_death_drop_gun",
     "normalized": "mp death drop gun",
-    "value": "0",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -21792,7 +21792,7 @@
   {
     "name": "mp_defuser_allocation",
     "normalized": "mp defuser allocation",
-    "value": "2",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -22162,7 +22162,7 @@
   {
     "name": "mp_force_pick_time",
     "normalized": "mp force pick time",
-    "value": "0",
+    "value": "15",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -22172,7 +22172,7 @@
   {
     "name": "mp_forcecamera",
     "normalized": "mp forcecamera",
-    "value": "0",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -22202,7 +22202,7 @@
   {
     "name": "mp_free_armor",
     "normalized": "mp free armor",
-    "value": "2",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -22212,7 +22212,7 @@
   {
     "name": "mp_freezetime",
     "normalized": "mp freezetime",
-    "value": "5",
+    "value": "15",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -22222,7 +22222,7 @@
   {
     "name": "mp_friendlyfire",
     "normalized": "mp friendlyfire",
-    "value": "false",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -22272,7 +22272,7 @@
   {
     "name": "mp_halftime",
     "normalized": "mp halftime",
-    "value": "false",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -22532,7 +22532,7 @@
   {
     "name": "mp_maxmoney",
     "normalized": "mp maxmoney",
-    "value": "200",
+    "value": "16000",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -22542,7 +22542,7 @@
   {
     "name": "mp_maxrounds",
     "normalized": "mp maxrounds",
-    "value": "199",
+    "value": "24",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -22742,7 +22742,7 @@
   {
     "name": "mp_respawn_immunitytime",
     "normalized": "mp respawn immunitytime",
-    "value": "0",
+    "value": "-1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -22972,7 +22972,7 @@
   {
     "name": "mp_round_restart_delay",
     "normalized": "mp round restart delay",
-    "value": "0",
+    "value": "7",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -22982,7 +22982,7 @@
   {
     "name": "mp_roundtime",
     "normalized": "mp roundtime",
-    "value": "60",
+    "value": "1.92",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -22992,7 +22992,7 @@
   {
     "name": "mp_roundtime_defuse",
     "normalized": "mp roundtime defuse",
-    "value": "60",
+    "value": "1.92",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23002,7 +23002,7 @@
   {
     "name": "mp_roundtime_hostage",
     "normalized": "mp roundtime hostage",
-    "value": "60",
+    "value": "1.92",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23062,7 +23062,7 @@
   {
     "name": "mp_solid_teammates",
     "normalized": "mp solid teammates",
-    "value": "0",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23092,7 +23092,7 @@
   {
     "name": "mp_starting_losses",
     "normalized": "mp starting losses",
-    "value": "0",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23142,7 +23142,7 @@
   {
     "name": "mp_t_default_melee",
     "normalized": "mp t default melee",
-    "value": "weapon_knife_karambit",
+    "value": "weapon_knife",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23152,7 +23152,7 @@
   {
     "name": "mp_t_default_primary",
     "normalized": "mp t default primary",
-    "value": "weapon_ssg08",
+    "value": "",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23162,7 +23162,7 @@
   {
     "name": "mp_t_default_secondary",
     "normalized": "mp t default secondary",
-    "value": "weapon_revolver",
+    "value": "weapon_glock",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23472,7 +23472,7 @@
   {
     "name": "mp_technical_timeout_duration_s",
     "normalized": "mp technical timeout duration s",
-    "value": "0",
+    "value": "120",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23482,7 +23482,7 @@
   {
     "name": "mp_technical_timeout_per_team",
     "normalized": "mp technical timeout per team",
-    "value": "0",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23652,7 +23652,7 @@
   {
     "name": "mp_warmuptime",
     "normalized": "mp warmuptime",
-    "value": "5",
+    "value": "120",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23662,7 +23662,7 @@
   {
     "name": "mp_warmuptime_all_players_connected",
     "normalized": "mp warmuptime all players connected",
-    "value": "0",
+    "value": "15",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23762,7 +23762,7 @@
   {
     "name": "mp_weapons_allow_typecount",
     "normalized": "mp weapons allow typecount",
-    "value": "2",
+    "value": "5",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23772,7 +23772,7 @@
   {
     "name": "mp_weapons_allow_zeus",
     "normalized": "mp weapons allow zeus",
-    "value": "2",
+    "value": "5",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -28150,6 +28150,16 @@
     "raw": ""
   },
   {
+    "name": "panorama_debug_treat_all_addons_as_untrusted",
+    "normalized": "panorama debug treat all addons as untrusted",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "panorama_debugger_theme",
     "normalized": "panorama debugger theme",
     "value": "Light",
@@ -29932,7 +29942,7 @@
   {
     "name": "player_ping_token_cooldown",
     "normalized": "player ping token cooldown",
-    "value": "0",
+    "value": "20",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -29952,7 +29962,7 @@
   {
     "name": "player_teamplayedlast",
     "normalized": "player teamplayedlast",
-    "value": "3",
+    "value": "2",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -41082,7 +41092,7 @@
   {
     "name": "snd_soundmixer",
     "normalized": "snd soundmixer",
-    "value": "Default_Mix",
+    "value": "MainMenu_Mix",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -42592,7 +42602,7 @@
   {
     "name": "spec_freeze_time",
     "normalized": "spec freeze time",
-    "value": "0",
+    "value": "2",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -43252,7 +43262,7 @@
   {
     "name": "steamworks_sessionid_client",
     "normalized": "steamworks sessionid client",
-    "value": "8947559221583",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -43262,7 +43272,7 @@
   {
     "name": "steamworks_sessionid_server",
     "normalized": "steamworks sessionid server",
-    "value": "8947559221581",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -43492,7 +43502,7 @@
   {
     "name": "sv_airaccelerate",
     "normalized": "sv airaccelerate",
-    "value": "185",
+    "value": "12",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -43512,7 +43522,7 @@
   {
     "name": "sv_allow_annotations_access_level",
     "normalized": "sv allow annotations access level",
-    "value": "0",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -43542,7 +43552,7 @@
   {
     "name": "sv_allow_votes",
     "normalized": "sv allow votes",
-    "value": "false",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -43682,7 +43692,7 @@
   {
     "name": "sv_auto_full_alltalk_during_warmup_half_end",
     "normalized": "sv auto full alltalk during warmup half end",
-    "value": "true",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -44902,7 +44912,7 @@
   {
     "name": "sv_grenade_trajectory_time_spectator",
     "normalized": "sv grenade trajectory time spectator",
-    "value": "0",
+    "value": "4",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -45192,7 +45202,7 @@
   {
     "name": "sv_kick_players_with_cooldown",
     "normalized": "sv kick players with cooldown",
-    "value": "-1",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -47312,7 +47322,7 @@
   {
     "name": "sv_talk_enemy_dead",
     "normalized": "sv talk enemy dead",
-    "value": "true",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -47322,7 +47332,7 @@
   {
     "name": "sv_talk_enemy_living",
     "normalized": "sv talk enemy living",
-    "value": "true",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -47762,7 +47772,7 @@
   {
     "name": "sv_vote_issue_kick_allowed",
     "normalized": "sv vote issue kick allowed",
-    "value": "false",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -48902,7 +48912,7 @@
   {
     "name": "tv_delay",
     "normalized": "tv delay",
-    "value": "30",
+    "value": "105",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -49732,7 +49742,7 @@
   {
     "name": "ui_playsettings_custom_preset",
     "normalized": "ui playsettings custom preset",
-    "value": "mg_de_overpass,mg_de_vertigo,mg_de_nuke,mg_de_inferno",
+    "value": "mg_casualalpha",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -50072,7 +50082,7 @@
   {
     "name": "ui_playsettings_mode_official_v20",
     "normalized": "ui playsettings mode official v20",
-    "value": "scrimcomp2v2",
+    "value": "casual",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",

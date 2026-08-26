@@ -15382,7 +15382,7 @@
   {
     "name": "m_bInputCaptureEnabled",
     "normalized": "m b input capture enabled",
-    "value": "48",
+    "value": "52",
     "module": "client.dll",
     "context": "CCSCustomHudLayoutState",
     "source": "schemas/schemas.json",
@@ -126792,18 +126792,8 @@
   {
     "name": "m_playerSlot",
     "normalized": "m player slot",
-    "value": "264",
+    "value": "48",
     "module": "client.dll",
-    "context": "CCSCustomHudLayoutState",
-    "source": "schemas/schemas.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "m_playerSlot",
-    "normalized": "m player slot",
-    "value": "408",
-    "module": "server.dll",
     "context": "CCSCustomHudLayoutState",
     "source": "schemas/schemas.json",
     "line": 0,
@@ -145342,7 +145332,7 @@
   {
     "name": "m_vecClassNames",
     "normalized": "m vec class names",
-    "value": "1744",
+    "value": "1736",
     "module": "server.dll",
     "context": "CCSCustomHudLayout",
     "source": "schemas/schemas.json",
@@ -145352,7 +145342,7 @@
   {
     "name": "m_vecClassNames",
     "normalized": "m vec class names",
-    "value": "1952",
+    "value": "1944",
     "module": "client.dll",
     "context": "CCSCustomHudLayout",
     "source": "schemas/schemas.json",
@@ -146022,7 +146012,7 @@
   {
     "name": "m_vecDialogVariableNames",
     "normalized": "m vec dialog variable names",
-    "value": "1768",
+    "value": "1760",
     "module": "server.dll",
     "context": "CCSCustomHudLayout",
     "source": "schemas/schemas.json",
@@ -146032,7 +146022,7 @@
   {
     "name": "m_vecDialogVariableNames",
     "normalized": "m vec dialog variable names",
-    "value": "1976",
+    "value": "1968",
     "module": "client.dll",
     "context": "CCSCustomHudLayout",
     "source": "schemas/schemas.json",
@@ -147962,7 +147952,7 @@
   {
     "name": "m_vecPanelIds",
     "normalized": "m vec panel ids",
-    "value": "1720",
+    "value": "1712",
     "module": "server.dll",
     "context": "CCSCustomHudLayout",
     "source": "schemas/schemas.json",
@@ -147972,7 +147962,7 @@
   {
     "name": "m_vecPanelIds",
     "normalized": "m vec panel ids",
-    "value": "1928",
+    "value": "1920",
     "module": "client.dll",
     "context": "CCSCustomHudLayout",
     "source": "schemas/schemas.json",

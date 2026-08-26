@@ -1,0 +1,50 @@
+
+Cactous Dumper v1.23.0 — CS2 SDK generator
+
+
+  ╭────────────────────────────────────────────────────────────────╮
+  │ Session                                                     │
+  ╰────────────────────────────────────────────────────────────────╯
+    • Timestamp          2026-08-26 20:04:36
+    • Output             include
+    • Process            cs2.exe
+    • Offsets            enabled
+    • Patterns           enabled
+
+  ╭────────────────────────────────────────────────────────────────╮
+  │ Attach                                                      │
+  ╰────────────────────────────────────────────────────────────────╯
+    ✓ attached to cs2.exe (pid 27360)
+
+  ╭────────────────────────────────────────────────────────────────╮
+  │ Offsets, interfaces, buttons, schemas                       │
+  ╰────────────────────────────────────────────────────────────────╯
+    ✓ interfaces: 111 across 31 modules
+    ✓ offsets: 32 across 5 modules
+    ✓ schemas: 3340 classes, 550 enums across 18 modules
+    ✓ sdk extras emitted
+    ✓ vtables: 110 interfaces, 6698 method slots, 110 RTTI class names
+
+  ╭────────────────────────────────────────────────────────────────╮
+  │ Patterns (PE/section aware)                                 │
+  ╰────────────────────────────────────────────────────────────────╯
+    ✓ 719/719 patterns resolved across 16 module(s)
+    ✓ wrote patterns/patterns.{hpp,json}
+    ✓ buttons emitted (16 entries)
+    ✓ convars emitted (4019 convars, 1179 commands)
+    ! weapons: no weapon entities found (run the dump in a match for coverage)
+    ! game events walk failed: game event manager looks unpopulated (count=0)
+    ✓ entity snapshot emitted (9 entities)
+    ✓ wrote interfaces/vtables.json (6698 methods, 37 names recovered)
+    ✓ interfaces emitted (120 classes)
+    ✓ snapshot emitted (32852 symbols, 33641 relations)
+
+  ╭────────────────────────────────────────────────────────────────╮
+  │ Summary                                                     │
+  ╰────────────────────────────────────────────────────────────────╯
+    • Output dir         include
+    • Offsets            ok
+    • Patterns           719 / 719
+    • Build number       14178
+  ──────────────────────────────────────────────────────────────────
+    ◆ All stages completed successfully.

@@ -25640,26 +25640,6 @@
     "raw": ""
   },
   {
-    "name": "PanoramaUIClient001::method_35",
-    "normalized": "panorama uiclient001 method 35",
-    "value": "35",
-    "module": "panoramauiclient.dll",
-    "context": "PanoramaUIClient001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "PanoramaUIClient001::method_36",
-    "normalized": "panorama uiclient001 method 36",
-    "value": "36",
-    "module": "panoramauiclient.dll",
-    "context": "PanoramaUIClient001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "PanoramaUIClient001::method_4",
     "normalized": "panorama uiclient001 method 4",
     "value": "4",

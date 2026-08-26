@@ -512,7 +512,7 @@
   {
     "name": "PanoramaUIClient001",
     "normalized": "panorama uiclient001",
-    "value": "37",
+    "value": "35",
     "module": "panoramauiclient.dll",
     "context": "CPanoramaUIClient",
     "source": "interfaces/vtables.json",

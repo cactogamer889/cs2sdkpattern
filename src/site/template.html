@@ -460,7 +460,7 @@ const TABS = [
   { id: 'features', label: 'Feature Comparison' },
 ];
 
-let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'patterns', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null };
+let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'patterns', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all' };
 const PAGE_SIZE = 100;
 
 function paged(list) {
@@ -617,6 +617,14 @@ function renderMain() {
 function hexValue(value) {
   const n = Number(value);
   return Number.isFinite(n) ? `0x${n.toString(16).toUpperCase()}` : String(value);
+}
+
+function filterLog(log) {
+  if (!log) return 'no log';
+  const lines = log.split('\n');
+  if (state.logFilter === 'outdated') return lines.filter(line => /outdated pattern/i.test(line) || /\bWARN\b/.test(line)).join('\n');
+  if (state.logFilter === 'warn') return lines.filter(line => /\bWARN\b/.test(line)).join('\n');
+  return lines.join('\n');
 }
 
 function renderOffsets() {
@@ -780,11 +788,15 @@ function renderSignatures() {
 
 const copyBtn = (txt, label) => `<button class="btn-copy" data-copy="${esc(txt)}">${esc(label || 'copy')}</button>`;
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-copy]');
-  if (!b) return;
-  navigator.clipboard.writeText(b.dataset.copy);
-  b.textContent = '✓ copied';
-  setTimeout(() => b.textContent = b.dataset.label || 'copy', 900);
+const b = e.target.closest('[data-copy]');
+if (b) {
+navigator.clipboard.writeText(b.dataset.copy);
+b.textContent = '✓ copied';
+setTimeout(() => b.textContent = b.dataset.label || 'copy', 900);
+return;
+}
+const lf = e.target.closest('[data-log-filter]');
+if (lf) { state.logFilter = lf.dataset.logFilter || 'all'; renderMain(); }
 });
 
 /* ---------- overview ---------- */
@@ -817,8 +829,13 @@ function renderOverview() {
       <div class="cov">${covRows}</div>
       <div class="section-title">Missing / outdated patterns <span class="dim">· ${missing.length} unresolved</span></div>
       <div class="cov">${missRows}</div>
-      <div class="section-title">Dump log <span class="dim">· ${errLines} errors · ${warnLines} warnings</span></div>
-      <div class="cov" style="background:var(--panel3)"><div id="logview-preview" style="font-family:var(--mono);font-size:11.5px;line-height:1.6;padding:12px 16px;white-space:pre-wrap;color:var(--ink-dim);max-height:320px;overflow:auto">${esc(LG.slice(0, 4000) || 'no log')}</div></div>
+<div class="section-title">Dump log <span class="dim">· ${errLines} errors · ${warnLines} warnings</span></div>
+<div class="log-filters" style="display:flex;gap:6px;margin-bottom:8px">
+  <button class="pill ${!state.logFilter || state.logFilter==='all' ? 'on' : ''}" data-log-filter="all">all</button>
+  <button class="pill ${state.logFilter==='outdated' ? 'on' : ''}" data-log-filter="outdated">outdated (${missing.length})</button>
+  <button class="pill ${state.logFilter==='warn' ? 'on' : ''}" data-log-filter="warn">warnings (${warnLines})</button>
+</div>
+<div class="cov" style="background:var(--panel3)"><div id="logview-preview" style="font-family:var(--mono);font-size:11.5px;line-height:1.6;padding:12px 16px;white-space:pre-wrap;color:var(--ink-dim);max-height:400px;overflow:auto">${esc(filterLog(LG))}</div></div>
     </div>`;
 }
 
