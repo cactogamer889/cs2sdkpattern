@@ -509,12 +509,55 @@ fn main() -> Result<()> {
     if all_ok {
         ui::sound(ui::Cue::Success);
         ui::step("All stages completed successfully.");
+        emit_site(&out_dir)?;
         Ok(())
     } else {
         ui::sound(ui::Cue::Failure);
         ui::err("One or more stages failed — see cs2-sdk.log.");
+        let _ = emit_site(&out_dir);
         std::process::exit(1);
     }
+}
+
+/// Emit a self-contained viewer beside the generated SDK. The embedded data
+/// makes the page work through file:// and prevents stale copied HTML files.
+fn emit_site(out_dir: &Path) -> Result<()> {
+    fn read_json(path: &Path) -> serde_json::Value {
+        fs::read(path)
+            .ok()
+            .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+            .unwrap_or(serde_json::Value::Null)
+    }
+
+    let comparison = std::env::current_dir()
+        .ok()
+        .map(|cwd| cwd.join("comparison/comparison.json"))
+        .map(|path| read_json(&path))
+        .unwrap_or_else(|| json!({ "categories": {}, "errors": [] }));
+    let log_text = fs::read_to_string(out_dir.join("cs2-sdk.log")).unwrap_or_default();
+    let data = json!({
+        "patterns": read_json(&out_dir.join("patterns/patterns.json")),
+        "offsets": read_json(&out_dir.join("offsets/offsets.json")),
+        "protobufs": read_json(&out_dir.join("protobufs/protobufs.json")),
+        "buttons": read_json(&out_dir.join("buttons.json")),
+        "manifest": read_json(&out_dir.join("manifest.json")),
+        "convars": read_json(&out_dir.join("convars/convars.json")),
+        "gameevents": read_json(&out_dir.join("gameevents/gameevents.json")),
+        "vtables": read_json(&out_dir.join("interfaces/vtables.json")),
+        "schemas": read_json(&out_dir.join("schemas/schemas.json")),
+        "entities": read_json(&out_dir.join("entities/entities.json")),
+        "weapons": read_json(&out_dir.join("weapons/weapons.json")),
+        "engine": read_json(&out_dir.join("engine/engine_structs.json")),
+        "comparison": comparison,
+        "log": log_text,
+    });
+    let embedded = serde_json::to_string(&data)?.replace("</", "<\\/");
+    let html = include_str!("site/template.html").replace(
+        "const EMBEDDED = __DATA__;",
+        &format!("const EMBEDDED = {embedded};"),
+    );
+    output::atomic::write(&out_dir.join("index.html"), html.as_bytes())?;
+    Ok(())
 }
 
 fn build_os(args: &Args) -> Result<OsInstanceArcBox<'static>> {

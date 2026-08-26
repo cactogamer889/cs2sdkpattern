@@ -1,7 +1,7 @@
 {
-  "generated_at": 1787785595,
-  "csgo_root": "D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\sources/CSGO/fatality-source-fixed",
-  "cs2_root": "D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\cs2-universal-offsets\\include",
+  "generated_at": 1787788578,
+  "csgo_root": "\\\\?\\D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\sources\\CSGO\\fatality-source-fixed",
+  "cs2_root": "\\\\?\\D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\cs2-universal-offsets\\target\\release\\include",
   "errors": [],
   "categories": {
     "buttons": {
@@ -597,7 +597,7 @@
           "candidates": [
             {
               "name": "cam_snapto",
-              "value": "false",
+              "value": "true",
               "module": "",
               "context": "convars",
               "confidence": 100,
@@ -3051,10 +3051,10 @@
     },
     "interfaces": {
       "csgo_count": 42,
-      "cs2_count": 110,
-      "exact": 0,
-      "similar": 14,
-      "missing": 28,
+      "cs2_count": 118,
+      "exact": 2,
+      "similar": 36,
+      "missing": 4,
       "rows": [
         {
           "csgo": {
@@ -3067,8 +3067,18 @@
             "line": 7,
             "raw": "constexpr uint64_t interface_client = 0x5f950a0a0560036a; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "Source2Client002",
+              "value": "233",
+              "module": "client.dll",
+              "context": "CSource2Client",
+              "confidence": 95,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3081,8 +3091,18 @@
             "line": 38,
             "raw": "constexpr uint64_t interface_client_leaf_system = 0xfaad2edafb3c7264; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "SceneSystem_002",
+              "value": "205",
+              "module": "scenesystem.dll",
+              "context": "CSceneSystem",
+              "confidence": 78,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3095,8 +3115,18 @@
             "line": 25,
             "raw": "constexpr uint64_t interface_client_state = 0x5fbe0848b92abfcb; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "NetworkClientService_001",
+              "value": "64",
+              "module": "engine2.dll",
+              "context": "CNetworkClientService",
+              "confidence": 90,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3133,8 +3163,18 @@
             "line": 18,
             "raw": "constexpr uint64_t interface_cvar = 0x8f55ff2c8ef0f083; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "VEngineCvar007",
+              "value": "48",
+              "module": "tier0.dll",
+              "context": "CCvar",
+              "confidence": 95,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3161,8 +3201,18 @@
             "line": 39,
             "raw": "constexpr uint64_t interface_effects = 0x20750c86c25e7925; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "ParticleSystemMgr003",
+              "value": "64",
+              "module": "particles.dll",
+              "context": "CParticleSystemMgr",
+              "confidence": 84,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3175,8 +3225,18 @@
             "line": 9,
             "raw": "constexpr uint64_t interface_engine = 0x6440607e874b5eb3; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "Source2EngineToClient001",
+              "value": "185",
+              "module": "engine2.dll",
+              "context": "CEngineClient",
+              "confidence": 95,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3246,8 +3306,18 @@
             "line": 8,
             "raw": "constexpr uint64_t interface_entity_list = 0x6c385bd2d88bd9c5; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "dwEntityList",
+              "value": "0x2571230",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 98,
+              "source": "offsets/offsets.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3314,6 +3384,15 @@
               "line": 0
             },
             {
+              "name": "dwGlowManager",
+              "value": "0x23C2A58",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 38,
+              "source": "offsets/offsets.json",
+              "line": 0
+            },
+            {
               "name": "GameEventSystemClientV001",
               "value": "89",
               "module": "engine2.dll",
@@ -3354,6 +3433,15 @@
               "confidence": 38,
               "source": "interfaces/vtables.json",
               "line": 0
+            },
+            {
+              "name": "dwGameRules",
+              "value": "0x1A71FB8",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 38,
+              "source": "offsets/offsets.json",
+              "line": 0
             }
           ]
         },
@@ -3368,8 +3456,18 @@
             "line": 32,
             "raw": "constexpr uint64_t interface_game_rules_proxy = 0xfbd1b1bb5794d9e5; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "dwGameRules",
+              "value": "0x1A71FB8",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 96,
+              "source": "offsets/offsets.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3382,8 +3480,18 @@
             "line": 13,
             "raw": "constexpr uint64_t interface_globals = 0xf77913ecbf0799f7; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "dwGlobalVars",
+              "value": "0x20AF5F0",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 98,
+              "source": "offsets/offsets.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3396,8 +3504,18 @@
             "line": 29,
             "raw": "constexpr uint64_t interface_glow_object_manager = 0xffded58a3e715e8e; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "dwGlowManager",
+              "value": "0x23C2A58",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 96,
+              "source": "offsets/offsets.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3410,8 +3528,18 @@
             "line": 43,
             "raw": "constexpr uint64_t interface_hardware_config = 0xc52b5fcd0241f48e; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "RenderDeviceMgr001",
+              "value": "41",
+              "module": "rendersystemdx11.dll",
+              "context": "CRenderDeviceMgrDx11",
+              "confidence": 82,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3457,8 +3585,18 @@
             "line": 36,
             "raw": "constexpr uint64_t interface_hud = 0x8de9a3e3a6a72b7e; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "pHudPanel",
+              "value": "37971728",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 HUD interface)",
+              "confidence": 96,
+              "source": "patterns/patterns.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3471,8 +3609,27 @@
             "line": 22,
             "raw": "constexpr uint64_t interface_input = 0xde6f3f4e7cb943e9; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "InputSystemVersion001",
+              "value": "107",
+              "module": "inputsystem.dll",
+              "context": "CInputSystem",
+              "confidence": 82,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            },
+            {
+              "name": "dwCSGOInput",
+              "value": "0x23DBC80",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 36,
+              "source": "offsets/offsets.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3485,8 +3642,18 @@
             "line": 34,
             "raw": "constexpr uint64_t interface_inventory_manager = 0xe8f710a554722fe; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "dwGlowManager",
+              "value": "0x23C2A58",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 42,
+              "source": "offsets/offsets.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3554,7 +3721,7 @@
               "value": "57",
               "module": "materialsystem2.dll",
               "context": "CMaterialSystem2",
-              "confidence": 46,
+              "confidence": 92,
               "source": "interfaces/vtables.json",
               "line": 0
             },
@@ -3589,8 +3756,18 @@
             "line": 41,
             "raw": "constexpr uint64_t interface_mdl_cache = 0x666b408ce30f4ba0; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "ResourceSystem013",
+              "value": "144",
+              "module": "resourcesystem.dll",
+              "context": "CResourceSystem",
+              "confidence": 82,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3624,7 +3801,7 @@
               "value": "35",
               "module": "host.dll",
               "context": "CGameModelInfo",
-              "confidence": 42,
+              "confidence": 92,
               "source": "interfaces/vtables.json",
               "line": 0
             }
@@ -3641,8 +3818,27 @@
             "line": 15,
             "raw": "constexpr uint64_t interface_model_render = 0xe3e936ce84c3f44e; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "WorldRendererMgr001",
+              "value": "104",
+              "module": "worldrenderer.dll",
+              "context": "CWorldRendererMgr",
+              "confidence": 78,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            },
+            {
+              "name": "dwViewRender",
+              "value": "0x23CB898",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 51,
+              "source": "offsets/offsets.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3669,8 +3865,27 @@
             "line": 30,
             "raw": "constexpr uint64_t interface_panel = 0x52b684df3ee66e63; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "PanoramaUIClient001",
+              "value": "35",
+              "module": "panoramauiclient.dll",
+              "context": "CPanoramaUIClient",
+              "confidence": 78,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            },
+            {
+              "name": "pHudPanel",
+              "value": "37971728",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 HUD interface)",
+              "confidence": 38,
+              "source": "patterns/patterns.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3716,8 +3931,18 @@
             "line": 37,
             "raw": "constexpr uint64_t interface_player_resource = 0x836ed98ce95780fb; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "GameResourceServiceClientV001",
+              "value": "44",
+              "module": "engine2.dll",
+              "context": "CGameResourceService",
+              "confidence": 90,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3730,8 +3955,27 @@
             "line": 10,
             "raw": "constexpr uint64_t interface_prediction = 0x26a97ec0330f7222; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "exact",
+          "candidates": [
+            {
+              "name": "dwPrediction",
+              "value": "0x23C6170",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 100,
+              "source": "offsets/offsets.json",
+              "line": 0
+            },
+            {
+              "name": "Source2ClientPrediction001",
+              "value": "34",
+              "module": "client.dll",
+              "context": "CPrediction",
+              "confidence": 95,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3746,6 +3990,15 @@
           },
           "status": "similar",
           "candidates": [
+            {
+              "name": "dwViewRender",
+              "value": "0x23CB898",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 92,
+              "source": "offsets/offsets.json",
+              "line": 0
+            },
             {
               "name": "RenderService_001",
               "value": "42",
@@ -3763,15 +4016,6 @@
               "confidence": 38,
               "source": "interfaces/vtables.json",
               "line": 0
-            },
-            {
-              "name": "RenderUtils_001",
-              "value": "17",
-              "module": "rendersystemdx11.dll",
-              "context": "CRenderUtils",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
             }
           ]
         },
@@ -3786,8 +4030,18 @@
             "line": 45,
             "raw": "constexpr uint64_t interface_string_tables = 0x5c84e591d81ed4b1; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "Source2EngineToClientStringTable001",
+              "value": "93",
+              "module": "engine2.dll",
+              "context": "CNetworkStringTableContainer",
+              "confidence": 92,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3800,8 +4054,27 @@
             "line": 42,
             "raw": "constexpr uint64_t interface_studio_render = 0xcf8a4047a0511531; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "RenderingPipelines_001",
+              "value": "11",
+              "module": "scenesystem.dll",
+              "context": "CRenderingPipelines",
+              "confidence": 78,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            },
+            {
+              "name": "dwViewRender",
+              "value": "0x23CB898",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 43,
+              "source": "offsets/offsets.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3828,8 +4101,18 @@
             "line": 23,
             "raw": "constexpr uint64_t interface_surface_props = 0x8c0d532171b8ac9a; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "VPhysics2_Interface_001",
+              "value": "174",
+              "module": "vphysics2.dll",
+              "context": "CVPhysics2Interface",
+              "confidence": 80,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3842,8 +4125,27 @@
             "line": 19,
             "raw": "constexpr uint64_t interface_view_render = 0xabbccb3b25744fd8; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "exact",
+          "candidates": [
+            {
+              "name": "dwViewRender",
+              "value": "0x23CB898",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 100,
+              "source": "offsets/offsets.json",
+              "line": 0
+            },
+            {
+              "name": "RenderService_001",
+              "value": "42",
+              "module": "engine2.dll",
+              "context": "CRenderService",
+              "confidence": 80,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -3856,8 +4158,18 @@
             "line": 20,
             "raw": "constexpr uint64_t interface_view_render_beams = 0xed2603870adc719a; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "dwViewRender",
+              "value": "0x23CB898",
+              "module": "client.dll",
+              "context": "Source2 global (replaces Source1 interface)",
+              "confidence": 58,
+              "source": "offsets/offsets.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -4129,7 +4441,7 @@
               "value": "10869728",
               "module": "client.dll",
               "context": "void __fastcall CalculateWorldSpaceBones(__int64 a1, unsigned int a2)",
-              "confidence": 39,
+              "confidence": 78,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -4162,7 +4474,7 @@
               "value": "10869728",
               "module": "client.dll",
               "context": "void __fastcall CalculateWorldSpaceBones(__int64 a1, unsigned int a2)",
-              "confidence": 39,
+              "confidence": 78,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -5181,7 +5493,7 @@
               "value": "14733785",
               "module": "client.dll",
               "context": "_QWORD **__fastcall FindHudElement(__int64 a1, unsigned __int8 a2)",
-              "confidence": 65,
+              "confidence": 92,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -5190,7 +5502,7 @@
               "value": "14741888",
               "module": "client.dll",
               "context": "",
-              "confidence": 65,
+              "confidence": 92,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -5223,7 +5535,7 @@
               "value": "14733785",
               "module": "client.dll",
               "context": "_QWORD **__fastcall FindHudElement(__int64 a1, unsigned __int8 a2)",
-              "confidence": 65,
+              "confidence": 92,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -5232,7 +5544,7 @@
               "value": "14741888",
               "module": "client.dll",
               "context": "",
-              "confidence": 65,
+              "confidence": 92,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -5558,6 +5870,15 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "C_EconItemView_GetStaticData",
+              "value": "17880432",
+              "module": "client.dll",
+              "context": "__int64 __fastcall C_EconItemView_GetStaticData(__int64 a1)",
+              "confidence": 82,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "GetEconItemSystem",
               "value": "17927360",
               "module": "client.dll",
@@ -5572,15 +5893,6 @@
               "module": "rendersystemdx11.dll",
               "context": "",
               "confidence": 49,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "CreateEconItem",
-              "value": "17133584",
-              "module": "client.dll",
-              "context": "",
-              "confidence": 42,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -5600,6 +5912,15 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "C_EconItemView_GetStaticData",
+              "value": "17880432",
+              "module": "client.dll",
+              "context": "__int64 __fastcall C_EconItemView_GetStaticData(__int64 a1)",
+              "confidence": 82,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "GetEconItemSystem",
               "value": "17927360",
               "module": "client.dll",
@@ -5614,15 +5935,6 @@
               "module": "rendersystemdx11.dll",
               "context": "",
               "confidence": 49,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "CreateEconItem",
-              "value": "17133584",
-              "module": "client.dll",
-              "context": "",
-              "confidence": 42,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -6311,7 +6623,7 @@
               "value": "10053584",
               "module": "client.dll",
               "context": "void __fastcall PerformBatchedInvalidatePhysicsRecursive(char a1)",
-              "confidence": 56,
+              "confidence": 92,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -6335,7 +6647,7 @@
               "value": "10053584",
               "module": "client.dll",
               "context": "void __fastcall PerformBatchedInvalidatePhysicsRecursive(char a1)",
-              "confidence": 56,
+              "confidence": 92,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -6800,6 +7112,15 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "ShouldUpdateSequences",
+              "value": "1374544",
+              "module": "animationsystem.dll",
+              "context": "__int64 __fastcall ShouldUpdateSequences(__int64 a1, __int64 a2, __int64 a3)",
+              "confidence": 65,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "LookupBone",
               "value": "9582224",
               "module": "client.dll",
@@ -6823,6 +7144,15 @@
           },
           "status": "similar",
           "candidates": [
+            {
+              "name": "ShouldUpdateSequences",
+              "value": "1374544",
+              "module": "animationsystem.dll",
+              "context": "__int64 __fastcall ShouldUpdateSequences(__int64 a1, __int64 a2, __int64 a3)",
+              "confidence": 65,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
             {
               "name": "LookupBone",
               "value": "9582224",
@@ -7102,19 +7432,19 @@
           "status": "similar",
           "candidates": [
             {
-              "name": "PhysicsRunThink_Ctrl",
-              "value": "9639760",
-              "module": "client.dll",
-              "context": "__int64 __fastcall PhysicsRunThink_Ctrl(__int64 a1)",
-              "confidence": 68,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
               "name": "PhysicsRunThink_Pawn",
               "value": "11935744",
               "module": "client.dll",
               "context": "char __fastcall PhysicsRunThink_Pawn(__int64 a1)",
+              "confidence": 92,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
+              "name": "PhysicsRunThink_Ctrl",
+              "value": "9639760",
+              "module": "client.dll",
+              "context": "__int64 __fastcall PhysicsRunThink_Ctrl(__int64 a1)",
               "confidence": 68,
               "source": "patterns/patterns.json",
               "line": 0
@@ -7144,19 +7474,19 @@
           "status": "similar",
           "candidates": [
             {
-              "name": "PhysicsRunThink_Ctrl",
-              "value": "9639760",
-              "module": "client.dll",
-              "context": "__int64 __fastcall PhysicsRunThink_Ctrl(__int64 a1)",
-              "confidence": 68,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
               "name": "PhysicsRunThink_Pawn",
               "value": "11935744",
               "module": "client.dll",
               "context": "char __fastcall PhysicsRunThink_Pawn(__int64 a1)",
+              "confidence": 92,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
+              "name": "PhysicsRunThink_Ctrl",
+              "value": "9639760",
+              "module": "client.dll",
+              "context": "__int64 __fastcall PhysicsRunThink_Ctrl(__int64 a1)",
               "confidence": 68,
               "source": "patterns/patterns.json",
               "line": 0
@@ -7984,20 +8314,20 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "SetAbsOrigin_Pawn",
+              "value": "2277136",
+              "module": "client.dll",
+              "context": "__int64 __fastcall SetAbsOrigin_Pawn(__int64 a1, __int64 a2)",
+              "confidence": 95,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "GetAbsOrigin",
               "value": "2207120",
               "module": "client.dll",
               "context": "",
               "confidence": 72,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "SetAbsOrigin_Pawn",
-              "value": "2277136",
-              "module": "client.dll",
-              "context": "__int64 __fastcall SetAbsOrigin_Pawn(__int64 a1, __int64 a2)",
-              "confidence": 66,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -8026,20 +8356,20 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "SetAbsOrigin_Pawn",
+              "value": "2277136",
+              "module": "client.dll",
+              "context": "__int64 __fastcall SetAbsOrigin_Pawn(__int64 a1, __int64 a2)",
+              "confidence": 95,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "GetAbsOrigin",
               "value": "2207120",
               "module": "client.dll",
               "context": "",
               "confidence": 72,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "SetAbsOrigin_Pawn",
-              "value": "2277136",
-              "module": "client.dll",
-              "context": "__int64 __fastcall SetAbsOrigin_Pawn(__int64 a1, __int64 a2)",
-              "confidence": 66,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -8240,7 +8570,7 @@
               "value": "8090137",
               "module": "client.dll",
               "context": "void __fastcall SetPlayerModel(__int64 a1, const char *a2)",
-              "confidence": 41,
+              "confidence": 78,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -8249,7 +8579,7 @@
               "value": "1244366763",
               "module": "client.dll",
               "context": "",
-              "confidence": 41,
+              "confidence": 78,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -8282,7 +8612,7 @@
               "value": "8090137",
               "module": "client.dll",
               "context": "void __fastcall SetPlayerModel(__int64 a1, const char *a2)",
-              "confidence": 41,
+              "confidence": 78,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -8291,7 +8621,7 @@
               "value": "1244366763",
               "module": "client.dll",
               "context": "",
-              "confidence": 41,
+              "confidence": 78,
               "source": "patterns/patterns.json",
               "line": 0
             },

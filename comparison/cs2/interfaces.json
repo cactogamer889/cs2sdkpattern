@@ -90,6 +90,16 @@
     "raw": ""
   },
   {
+    "name": "dwCSGOInput",
+    "normalized": "csgoinput",
+    "value": "0x23DBC80",
+    "module": "client.dll",
+    "context": "Source2 global (replaces Source1 interface)",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "customnavsystem001",
     "normalized": "customnavsystem001",
     "value": "14",
@@ -146,6 +156,16 @@
     "module": "engine2.dll",
     "context": "CEngineServiceMgr",
     "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwEntityList",
+    "normalized": "entity list",
+    "value": "0x2571230",
+    "module": "client.dll",
+    "context": "Source2 global (replaces Source1 interface)",
+    "source": "offsets/offsets.json",
     "line": 0,
     "raw": ""
   },
@@ -240,6 +260,16 @@
     "raw": ""
   },
   {
+    "name": "dwGameRules",
+    "normalized": "game rules",
+    "value": "0x1A71FB8",
+    "module": "client.dll",
+    "context": "Source2 global (replaces Source1 interface)",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GameSystem2HostHook",
     "normalized": "game system2host hook",
     "value": "15",
@@ -266,6 +296,26 @@
     "module": "engine2.dll",
     "context": "CGameUIService",
     "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwGlobalVars",
+    "normalized": "global vars",
+    "value": "0x20AF5F0",
+    "module": "client.dll",
+    "context": "Source2 global (replaces Source1 interface)",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwGlowManager",
+    "normalized": "glow manager",
+    "value": "0x23C2A58",
+    "module": "client.dll",
+    "context": "Source2 global (replaces Source1 interface)",
+    "source": "offsets/offsets.json",
     "line": 0,
     "raw": ""
   },
@@ -500,6 +550,16 @@
     "raw": ""
   },
   {
+    "name": "pHudPanel",
+    "normalized": "p hud panel",
+    "value": "37971728",
+    "module": "client.dll",
+    "context": "Source2 global (replaces Source1 HUD interface)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "PanoramaTextServices001",
     "normalized": "panorama text services001",
     "value": "47",
@@ -546,6 +606,16 @@
     "module": "materialsystem2.dll",
     "context": "CPostProcessingSystem",
     "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwPrediction",
+    "normalized": "prediction",
+    "value": "0x23C6170",
+    "module": "client.dll",
+    "context": "Source2 global (replaces Source1 interface)",
+    "source": "offsets/offsets.json",
     "line": 0,
     "raw": ""
   },
@@ -1016,6 +1086,16 @@
     "module": "filesystem_stdio.dll",
     "context": "CFileSystem_Stdio",
     "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwViewRender",
+    "normalized": "view render",
+    "value": "0x23CB898",
+    "module": "client.dll",
+    "context": "Source2 global (replaces Source1 interface)",
+    "source": "offsets/offsets.json",
     "line": 0,
     "raw": ""
   },

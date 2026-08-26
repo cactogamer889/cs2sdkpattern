@@ -335,7 +335,7 @@ pub fn refresh(project_root: &Path, cs2_root: &Path) -> Result<PathBuf> {
     for category in CATEGORIES {
         let left = csgo.get(*category).map(Vec::as_slice).unwrap_or_default();
         let right = cs2.get(*category).map(Vec::as_slice).unwrap_or_default();
-        categories.insert((*category).to_string(), compare(left, right));
+        categories.insert((*category).to_string(), compare(category, left, right));
     }
     let mut feature_pairs = Vec::new();
     let report = Report {
@@ -1028,6 +1028,45 @@ fn extract_cs2(root: &Path, errors: &mut Vec<String>) -> Snapshot {
                 "",
                 "offsets/offsets.json",
             );
+            // Source1 exposed several subsystems as interfaces. Source2 moved
+            // them to module globals; publish those globals in the interface
+            // comparison so the architectural replacement is visible.
+            if matches!(
+                name,
+                "dwEntityList"
+                    | "dwGameRules"
+                    | "dwGlobalVars"
+                    | "dwGlowManager"
+                    | "dwPrediction"
+                    | "dwCSGOInput"
+                    | "dwViewRender"
+            ) {
+                json_record(
+                    &mut snapshot,
+                    "interfaces",
+                    name,
+                    display_json(value),
+                    module,
+                    "Source2 global (replaces Source1 interface)",
+                    "offsets/offsets.json",
+                );
+            }
+        }
+    }
+
+    // Pattern-resolved globals that replaced Source1 singleton interfaces.
+    for item in patterns["patterns"].as_array().into_iter().flatten() {
+        let name = item["name"].as_str().unwrap_or("");
+        if name == "pHudPanel" {
+            json_record(
+                &mut snapshot,
+                "interfaces",
+                name,
+                display_json(&item["rva"]),
+                item["module"].as_str().unwrap_or("client.dll"),
+                "Source2 global (replaces Source1 HUD interface)",
+                "patterns/patterns.json",
+            );
         }
     }
 
@@ -1453,7 +1492,7 @@ pub fn normalize(name: &str) -> String {
     tokens.join(" ")
 }
 
-fn compare(csgo: &[Record], cs2: &[Record]) -> CategoryReport {
+fn compare(category: &str, csgo: &[Record], cs2: &[Record]) -> CategoryReport {
     let mut rows = Vec::with_capacity(csgo.len());
     let mut exact = 0;
     let mut similar = 0;
@@ -1461,7 +1500,7 @@ fn compare(csgo: &[Record], cs2: &[Record]) -> CategoryReport {
     for source in csgo {
         let mut ranked: Vec<(u8, &Record)> = cs2
             .iter()
-            .map(|target| (similarity(source, target), target))
+            .map(|target| (similarity(category, source, target), target))
             .filter(|(score, _)| *score >= 35)
             .collect();
         ranked.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.name.cmp(&b.1.name)));
@@ -1512,7 +1551,10 @@ fn compare(csgo: &[Record], cs2: &[Record]) -> CategoryReport {
     }
 }
 
-fn similarity(left: &Record, right: &Record) -> u8 {
+fn similarity(category: &str, left: &Record, right: &Record) -> u8 {
+    if let Some(score) = known_equivalent(category, &left.normalized, &right.normalized) {
+        return score;
+    }
     if left.normalized == right.normalized && !left.normalized.is_empty() {
         return 100;
     }
@@ -1527,6 +1569,57 @@ fn similarity(left: &Record, right: &Record) -> u8 {
     ((chars * 0.65 + tokens * 0.25 + context * 0.10) * 99.0)
         .round()
         .clamp(0.0, 99.0) as u8
+}
+
+/// Explicit Source1 → Source2 subsystem contracts backed by symbols in the
+/// current dump. Scores remain below 100 so they render as advisory mappings.
+fn known_equivalent(category: &str, left: &str, right: &str) -> Option<u8> {
+    let aliases: &[(&str, &str, u8)] = match category {
+        "interfaces" => &[
+            ("client", "source2client002", 95),
+            ("engine", "source2engine to client001", 95),
+            ("prediction", "source2client prediction001", 95),
+            ("cvar", "vengine cvar007", 95),
+            ("model info", "game model info001", 92),
+            ("material system", "vmaterial system2 001", 92),
+            ("string tables", "source2engine to client string table001", 92),
+            ("input", "input system version001", 82),
+            ("surface props", "vphysics2 interface 001", 80),
+            ("view render", "render service 001", 80),
+            ("model render", "world renderer mgr001", 78),
+            ("studio render", "rendering pipelines 001", 78),
+            ("panel", "panorama uiclient001", 78),
+            ("globals", "global vars", 98),
+            ("entity list", "entity list", 98),
+            ("game rules proxy", "game rules", 96),
+            ("glow object manager", "glow manager", 96),
+            ("client state", "network client service 001", 90),
+            ("render view", "view render", 92),
+            ("client leaf system", "scene system 002", 78),
+            ("effects", "particle system mgr003", 84),
+            ("hardware config", "render device mgr001", 82),
+            ("hud", "p hud panel", 96),
+            ("mdl cache", "resource system013", 82),
+            ("player resource", "game resource service client v001", 90),
+        ],
+        "patterns" => &[
+            ("set abs origin", "set abs origin pawn", 95),
+            ("physics run think", "physics run think pawn", 92),
+            ("find element", "find hud element", 92),
+            ("invalidate physics recursive", "perform batched invalidate physics recursive", 92),
+            ("get econ item view", "c econ item view get static data", 82),
+            ("set merged mdl", "set player model", 78),
+            ("allocate and merge bones", "calculate world space bones", 78),
+            ("ui engine compile", "cpanorama uiengine run script", 76),
+            ("ui engine run compiled script", "cpanorama uiengine run script", 82),
+            ("lookup sequence", "should update sequences", 65),
+        ],
+        _ => &[],
+    };
+    aliases
+        .iter()
+        .find(|(from, to, _)| left == *from && right == *to)
+        .map(|(_, _, score)| *score)
 }
 
 fn normalized_similarity(left: &str, right: &str) -> f64 {
@@ -1591,6 +1684,7 @@ mod tests {
     #[test]
     fn exact_and_similar_matches_are_distinct() {
         let report = compare(
+            "patterns",
             &[record("sig_view_matrix"), record("animstate_reset")],
             &[record("dwViewMatrix"), record("AnimGraphReset")],
         );
