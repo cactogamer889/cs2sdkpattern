@@ -460,7 +460,7 @@ const TABS = [
   { id: 'features', label: 'Feature Comparison' },
 ];
 
-let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'patterns', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all' };
+let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'featuremap', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all' };
 const PAGE_SIZE = 100;
 
 function paged(list) {
@@ -992,6 +992,7 @@ function renderEngine() {
 
 /* ---------- CSGO / CS2 comparison ---------- */
 const COMPARISON_TABS = [
+  ['featuremap', 'Feature Mappings'],
   ['patterns', 'Patterns'], ['vtables', 'VTables'], ['protobufs', 'Protobufs'],
   ['offsets', 'Offsets'], ['interfaces', 'Interfaces'], ['schemas', 'Schemas / Netvars'],
   ['convars', 'ConVars'], ['gameevents', 'Game Events'], ['weapons', 'Weapons'], ['buttons', 'Buttons'],
@@ -999,6 +1000,7 @@ const COMPARISON_TABS = [
 
 function renderComparison() {
   const key = state.comparisonCategory;
+  if (key === 'featuremap') return renderFeatureMappings();
   const category = CMP.categories?.[key] || { rows: [], csgo_count: 0, cs2_count: 0, exact: 0, similar: 0, missing: 0 };
   const q = state.q.toLowerCase();
   let rows = (category.rows || []).filter(row => state.comparisonStatus === 'all' || row.status === state.comparisonStatus);
@@ -1049,6 +1051,43 @@ function renderComparison() {
   bindPager($body);
 }
 
+function renderFeatureMappings() {
+  const fatality = (CMP.features || []).filter(f => f.group !== 'velocity');
+  const uses = new Map();
+  const add = (kind, name, feature) => {
+    const key = `${kind}|${name}`;
+    if (!uses.has(key)) uses.set(key, { kind, name, features: new Set() });
+    uses.get(key).features.add(feature);
+  };
+  for (const f of fatality) {
+    for (const s of (f.signatures || [])) add('patterns', s, f.name);
+    for (const i of (f.interfaces || [])) add('interfaces', i, f.name);
+  }
+  let rows = [...uses.values()].map(u => {
+    const candidates = mappedCandidates(u.kind, u.name);
+    const best = candidates[0];
+    return { ...u, candidate: best, mapped: !!best };
+  });
+  const q = state.q.toLowerCase();
+  if (q) rows = rows.filter(r => `${r.name} ${r.candidate?.name || ''} ${[...r.features].join(' ')}`.toLowerCase().includes(q));
+  if (state.comparisonStatus === 'missing') rows = rows.filter(r => !r.mapped);
+  else if (state.comparisonStatus !== 'all') rows = rows.filter(r => r.mapped);
+  if (state.comparisonConfidence !== 'all') rows = rows.filter(r => (r.candidate?.confidence || 0) >= Number(state.comparisonConfidence));
+  rows.sort((a,b) => Number(b.mapped)-Number(a.mapped) || (b.candidate?.confidence||0)-(a.candidate?.confidence||0) || a.name.localeCompare(b.name));
+  const mapped = rows.filter(r => r.mapped).length;
+  setTitle('Feature Mappings', `${mapped} mapped · ${rows.length - mapped} missing · only symbols used by Fatality features/hooks`);
+  const p = paged(rows);
+  $body.innerHTML = `
+    <div class="comparison-tabs">${COMPARISON_TABS.map(([id,label]) => `<button class="pill ${id === 'featuremap' ? 'on' : ''}" data-comparison-tab="${id}">${label}</button>`).join('')}</div>
+    <div class="toolbar"><div class="count"><b>${rows.length}</b> used symbols · ${mapped} mapped</div><div class="filters"><span class="f-lbl">confidence</span>${[['all','all'],['50','50%+'],['75','75%+']].map(([v,l]) => `<button class="pill ${state.comparisonConfidence===v?'on':''}" data-comparison-confidence="${v}">${l}</button>`).join('')}<span class="f-lbl">status</span>${[['all','all'],['similar','mapped'],['missing','missing']].map(([v,l]) => `<button class="pill ${state.comparisonStatus===v?'on':''}" data-comparison-status="${v}">${l}</button>`).join('')}</div></div>
+    <table class="list"><thead><tr><th>Kind</th><th>Fatality / CSGO</th><th>CS2 equivalent</th><th style="width:120px">Confidence</th><th>Used by</th></tr></thead><tbody>
+    ${p.rows.map(r => `<tr><td><span class="chip">${r.kind === 'patterns' ? 'signature' : 'interface/vtable'}</span></td><td class="mono">${esc(r.name)}</td><td class="name">${r.candidate ? esc(r.candidate.name) : '—'}<div class="dim" style="font-size:10px">${esc(r.candidate?.context || r.candidate?.module || '')}</div></td><td>${r.candidate ? `<span class="conf-bar"><i style="width:${r.candidate.confidence}%"></i></span>${r.candidate.confidence}%` : '—'}</td><td class="dim">${esc([...r.features].join(', '))}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No mappings.</td></tr>'}
+    </tbody></table>${pagerHTML(p)}`;
+  $body.querySelectorAll('[data-comparison-tab]').forEach(el => el.onclick = () => { state.comparisonCategory = el.dataset.comparisonTab; state.page=1; renderMain(); });
+  $body.querySelector('.toolbar').onclick = e => { const c=e.target.closest('[data-comparison-confidence]'); if(c){state.comparisonConfidence=c.dataset.comparisonConfidence;state.page=1;renderMain();return;} const s=e.target.closest('[data-comparison-status]');if(s){state.comparisonStatus=s.dataset.comparisonStatus;state.page=1;renderMain();} };
+  bindPager($body);
+}
+
 function comparisonDetail(row) {
   const candidates = (row.candidates || []).map(candidate => `<tr><td class="mono">${esc(candidate.name)}</td><td>${candidate ? `<span class="conf-bar"><i style="width:${candidate.confidence}%"></i></span>` : ''}${candidate.confidence}%</td><td class="addr">${esc(candidate.value || '—')}</td><td class="comparison-source">${esc(candidate.source)}${candidate.line ? ':' + candidate.line : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No candidate reached the threshold.</td></tr>';
   return `<div class="comparison-detail"><div class="comparison-detail-head">Review · advisory candidates, not confirmed equivalents</div>
@@ -1065,6 +1104,30 @@ function normName(s) {
   return (s||'').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 let SDK_PAT_IDX = null;
+let CMP_ROW_IDX = null;
+
+function comparisonRowIndex() {
+  if (CMP_ROW_IDX) return CMP_ROW_IDX;
+  CMP_ROW_IDX = new Map();
+  for (const [category, report] of Object.entries(CMP.categories || {})) {
+    for (const row of (report.rows || [])) {
+      CMP_ROW_IDX.set(`${category}|${normName(row.csgo?.name)}`, row);
+    }
+  }
+  return CMP_ROW_IDX;
+}
+
+function mappedCandidates(category, sourceName) {
+  const idx = comparisonRowIndex();
+  const names = [sourceName];
+  if (category === 'interfaces' && !/^interface_/i.test(sourceName)) names.push(`interface_${sourceName}`);
+  for (const name of names) {
+    const row = idx.get(`${category}|${normName(name)}`);
+    if (row?.candidates?.length) return row.candidates;
+  }
+  return [];
+}
+
 function sdkPatternIndex() {
   const idx = new Map();
   for (const p of (patternsList || [])) {
@@ -1076,6 +1139,12 @@ function sdkPatternIndex() {
   return idx;
 }
 function sdkCandidates(sigName) {
+  // The comparison backend contains validated Source1→Source2 aliases. Use
+  // those first; exact normalized-name lookup is only the fallback.
+  const mapped = mappedCandidates('patterns', sigName)
+    .filter(c => c.confidence >= 60)
+    .map(c => findPattern(c.name) || { ...c, mapped: true });
+  if (mapped.length) return mapped;
   if (!SDK_PAT_IDX) SDK_PAT_IDX = sdkPatternIndex();
   const base = normName(sigName.replace(/^sig_|^dw|^g_/, ''));
   if (SDK_PAT_IDX.has(base)) return SDK_PAT_IDX.get(base);
@@ -1092,11 +1161,14 @@ const RELATION_LABELS = { matched: 'matched', fatality_only: 'fatality only', ve
 
 function featSideHTML(f, which) {
   if (!f) return `<div class="pair-side empty-side"><div class="side-tag ${which}">${which === 'fatality' ? 'FATALITY · CSGO' : 'VELOCITY · CS2'}</div><div class="empty" style="padding:24px 10px">no counterpart in ${which}</div></div>`;
-  const chipRow = (label, items, cls) => (items||[]).length ? `<div class="feature-block"><span class="f-lbl">${label}</span>${items.map(s => cls ? `<span class="chip ${cls}" data-pat="${esc(s)}">${esc(s)}</span>` : `<span class="chip">${esc(s)}</span>`).join('')}</div>` : '';
+  const chipRow = (label, items) => (items||[]).length ? `<div class="feature-block"><span class="f-lbl">${label}</span>${items.map(s => {
+    const mapped = which === 'fatality' ? mappedCandidates('interfaces', s).filter(c => c.confidence >= 60).slice(0, 2) : [];
+    return `<span class="chip">${esc(s)}</span>${mapped.map(c => `<span class="chip chip-sdk" title="${c.confidence}% · ${esc(c.context || c.module || '')}">→ ${esc(c.name)} (${c.confidence}%)</span>`).join('')}`;
+  }).join('')}</div>` : '';
   const sdkRow = sig => {
     const cands = sdkCandidates(sig).slice(0, 2);
     if (!cands.length) return '';
-    return cands.map(c => `<span class="chip chip-sdk" data-pat="${esc(c.name)}">→ ${esc(c.name)}</span>`).join('');
+    return cands.map(c => `<span class="chip chip-sdk" data-pat="${esc(c.name)}" title="${c.confidence ? c.confidence + '% validated mapping' : 'SDK pattern'}">→ ${esc(c.name)}${c.confidence ? ` (${c.confidence}%)` : ''}</span>`).join('');
   };
   return `<div class="pair-side">
     <div class="side-tag ${which}">${which === 'fatality' ? 'FATALITY · CSGO' : 'VELOCITY · CS2'}<span class="side-name">${esc(f.name)}</span><span class="chip" style="margin-left:auto">${esc(f.category)}</span></div>

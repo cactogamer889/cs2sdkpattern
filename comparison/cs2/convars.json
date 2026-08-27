@@ -2672,7 +2672,7 @@
   {
     "name": "cam_snapto",
     "normalized": "cam snapto",
-    "value": "true",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -11362,7 +11362,7 @@
   {
     "name": "csgo_map_preview_scale",
     "normalized": "csgo map preview scale",
-    "value": "5.1619844",
+    "value": "5.1439853",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
