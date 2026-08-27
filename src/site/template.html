@@ -460,7 +460,7 @@ const TABS = [
   { id: 'features', label: 'Feature Comparison' },
 ];
 
-let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'featuremap', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all' };
+let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'patterns', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all' };
 const PAGE_SIZE = 100;
 
 function paged(list) {
@@ -992,7 +992,6 @@ function renderEngine() {
 
 /* ---------- CSGO / CS2 comparison ---------- */
 const COMPARISON_TABS = [
-  ['featuremap', 'Feature Mappings'],
   ['patterns', 'Patterns'], ['vtables', 'VTables'], ['protobufs', 'Protobufs'],
   ['offsets', 'Offsets'], ['interfaces', 'Interfaces'], ['schemas', 'Schemas / Netvars'],
   ['convars', 'ConVars'], ['gameevents', 'Game Events'], ['weapons', 'Weapons'], ['buttons', 'Buttons'],
@@ -1000,7 +999,6 @@ const COMPARISON_TABS = [
 
 function renderComparison() {
   const key = state.comparisonCategory;
-  if (key === 'featuremap') return renderFeatureMappings();
   const category = CMP.categories?.[key] || { rows: [], csgo_count: 0, cs2_count: 0, exact: 0, similar: 0, missing: 0 };
   const q = state.q.toLowerCase();
   let rows = (category.rows || []).filter(row => state.comparisonStatus === 'all' || row.status === state.comparisonStatus);
@@ -1048,43 +1046,6 @@ function renderComparison() {
   $body.querySelectorAll('[data-comparison-tab]').forEach(el => el.onclick = e => { if (e.target.closest('[data-copy]')) return; state.comparisonCategory = el.dataset.comparisonTab; state.comparisonSelected = null; state.page = 1; renderMain(); });
   $body.querySelector('.toolbar').onclick = e => { const confidence = e.target.closest('[data-comparison-confidence]'); if (confidence) { state.comparisonConfidence = confidence.dataset.comparisonConfidence; state.comparisonSelected = null; state.page = 1; renderMain(); return; } const button = e.target.closest('[data-comparison-status]'); if (!button) return; state.comparisonStatus = button.dataset.comparisonStatus; state.comparisonSelected = null; state.page = 1; renderMain(); };
   $body.querySelector('tbody').onclick = e => { const row = e.target.closest('[data-comparison-row]'); if (!row) return; state.comparisonSelected = Number(row.dataset.comparisonRow); renderMain(); };
-  bindPager($body);
-}
-
-function renderFeatureMappings() {
-  const fatality = (CMP.features || []).filter(f => f.group !== 'velocity');
-  const uses = new Map();
-  const add = (kind, name, feature) => {
-    const key = `${kind}|${name}`;
-    if (!uses.has(key)) uses.set(key, { kind, name, features: new Set() });
-    uses.get(key).features.add(feature);
-  };
-  for (const f of fatality) {
-    for (const s of (f.signatures || [])) add('patterns', s, f.name);
-    for (const i of (f.interfaces || [])) add('interfaces', i, f.name);
-  }
-  let rows = [...uses.values()].map(u => {
-    const candidates = mappedCandidates(u.kind, u.name);
-    const best = candidates[0];
-    return { ...u, candidate: best, mapped: !!best };
-  });
-  const q = state.q.toLowerCase();
-  if (q) rows = rows.filter(r => `${r.name} ${r.candidate?.name || ''} ${[...r.features].join(' ')}`.toLowerCase().includes(q));
-  if (state.comparisonStatus === 'missing') rows = rows.filter(r => !r.mapped);
-  else if (state.comparisonStatus !== 'all') rows = rows.filter(r => r.mapped);
-  if (state.comparisonConfidence !== 'all') rows = rows.filter(r => (r.candidate?.confidence || 0) >= Number(state.comparisonConfidence));
-  rows.sort((a,b) => Number(b.mapped)-Number(a.mapped) || (b.candidate?.confidence||0)-(a.candidate?.confidence||0) || a.name.localeCompare(b.name));
-  const mapped = rows.filter(r => r.mapped).length;
-  setTitle('Feature Mappings', `${mapped} mapped · ${rows.length - mapped} missing · only symbols used by Fatality features/hooks`);
-  const p = paged(rows);
-  $body.innerHTML = `
-    <div class="comparison-tabs">${COMPARISON_TABS.map(([id,label]) => `<button class="pill ${id === 'featuremap' ? 'on' : ''}" data-comparison-tab="${id}">${label}</button>`).join('')}</div>
-    <div class="toolbar"><div class="count"><b>${rows.length}</b> used symbols · ${mapped} mapped</div><div class="filters"><span class="f-lbl">confidence</span>${[['all','all'],['50','50%+'],['75','75%+']].map(([v,l]) => `<button class="pill ${state.comparisonConfidence===v?'on':''}" data-comparison-confidence="${v}">${l}</button>`).join('')}<span class="f-lbl">status</span>${[['all','all'],['similar','mapped'],['missing','missing']].map(([v,l]) => `<button class="pill ${state.comparisonStatus===v?'on':''}" data-comparison-status="${v}">${l}</button>`).join('')}</div></div>
-    <table class="list"><thead><tr><th>Kind</th><th>Fatality / CSGO</th><th>CS2 equivalent</th><th style="width:120px">Confidence</th><th>Used by</th></tr></thead><tbody>
-    ${p.rows.map(r => `<tr><td><span class="chip">${r.kind === 'patterns' ? 'signature' : 'interface/vtable'}</span></td><td class="mono">${esc(r.name)}</td><td class="name">${r.candidate ? esc(r.candidate.name) : '—'}<div class="dim" style="font-size:10px">${esc(r.candidate?.context || r.candidate?.module || '')}</div></td><td>${r.candidate ? `<span class="conf-bar"><i style="width:${r.candidate.confidence}%"></i></span>${r.candidate.confidence}%` : '—'}</td><td class="dim">${esc([...r.features].join(', '))}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No mappings.</td></tr>'}
-    </tbody></table>${pagerHTML(p)}`;
-  $body.querySelectorAll('[data-comparison-tab]').forEach(el => el.onclick = () => { state.comparisonCategory = el.dataset.comparisonTab; state.page=1; renderMain(); });
-  $body.querySelector('.toolbar').onclick = e => { const c=e.target.closest('[data-comparison-confidence]'); if(c){state.comparisonConfidence=c.dataset.comparisonConfidence;state.page=1;renderMain();return;} const s=e.target.closest('[data-comparison-status]');if(s){state.comparisonStatus=s.dataset.comparisonStatus;state.page=1;renderMain();} };
   bindPager($body);
 }
 

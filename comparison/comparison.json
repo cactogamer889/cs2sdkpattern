@@ -1,5 +1,5 @@
 {
-  "generated_at": 1787791818,
+  "generated_at": 1787794011,
   "csgo_root": "D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\sources/CSGO/fatality-source-fixed",
   "cs2_root": "D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\cs2-universal-offsets\\include",
   "errors": [],
@@ -4199,10 +4199,10 @@
     },
     "offsets": {
       "csgo_count": 8,
-      "cs2_count": 32,
+      "cs2_count": 15517,
       "exact": 0,
-      "similar": 0,
-      "missing": 8,
+      "similar": 3,
+      "missing": 5,
       "rows": [
         {
           "csgo": {
@@ -4215,8 +4215,27 @@
             "line": 598,
             "raw": "constexpr uint64_t CBasePlayer_m_vecViewOffset_0_ = 0xe454c0521bc4b4e6; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "m_vecViewOffset",
+              "value": "1848",
+              "module": "server.dll",
+              "context": "CBaseModelEntity",
+              "confidence": 94,
+              "source": "schemas/schemas.json",
+              "line": 0
+            },
+            {
+              "name": "m_vecViewOffset",
+              "value": "3704",
+              "module": "client.dll",
+              "context": "C_BaseModelEntity",
+              "confidence": 94,
+              "source": "schemas/schemas.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -4229,8 +4248,27 @@
             "line": 599,
             "raw": "constexpr uint64_t CBasePlayer_m_vecViewOffset_1_ = 0x4e166988c46fc684; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "m_vecViewOffset",
+              "value": "1848",
+              "module": "server.dll",
+              "context": "CBaseModelEntity",
+              "confidence": 94,
+              "source": "schemas/schemas.json",
+              "line": 0
+            },
+            {
+              "name": "m_vecViewOffset",
+              "value": "3704",
+              "module": "client.dll",
+              "context": "C_BaseModelEntity",
+              "confidence": 94,
+              "source": "schemas/schemas.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -4243,8 +4281,27 @@
             "line": 600,
             "raw": "constexpr uint64_t CBasePlayer_m_vecViewOffset_2_ = 0xbc73739b4bcbb982; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "m_vecViewOffset",
+              "value": "1848",
+              "module": "server.dll",
+              "context": "CBaseModelEntity",
+              "confidence": 94,
+              "source": "schemas/schemas.json",
+              "line": 0
+            },
+            {
+              "name": "m_vecViewOffset",
+              "value": "3704",
+              "module": "client.dll",
+              "context": "C_BaseModelEntity",
+              "confidence": 94,
+              "source": "schemas/schemas.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -11876,9 +11933,9 @@
     "vtables": {
       "csgo_count": 1483,
       "cs2_count": 6698,
-      "exact": 12,
-      "similar": 198,
-      "missing": 1273,
+      "exact": 0,
+      "similar": 8,
+      "missing": 1475,
       "rows": [
         {
           "csgo": {
@@ -12465,18 +12522,8 @@
             "line": 68,
             "raw": "virtual HTOOLHANDLE\t\tAttachToEntity( EntitySearchResult entityToAttach ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "AttachToWindow",
-              "value": "11",
-              "module": "inputsystem.dll",
-              "context": "InputSystemVersion001",
-              "confidence": 53,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -12587,18 +12634,8 @@
             "line": 56,
             "raw": "virtual void BeginFrame( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsInGame",
-              "value": "39",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -13059,18 +13096,8 @@
             "line": 372,
             "raw": "virtual void                  CheckPoint( const char* pName ) = 0; // 80"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CheckTransmit",
-              "value": "12",
-              "module": "server.dll",
-              "context": "Source2GameEntities001",
-              "confidence": 45,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -13254,20 +13281,11 @@
           "status": "similar",
           "candidates": [
             {
-              "name": "ClientCommand",
-              "value": "46",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServer001",
-              "confidence": 54,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
               "name": "engine_client_cmd",
               "value": "51",
               "module": "engine2.dll",
               "context": "Source2EngineToClient001",
-              "confidence": 54,
+              "confidence": 92,
               "source": "interfaces/vtables.json",
               "line": 0
             }
@@ -13284,8 +13302,18 @@
             "line": 406,
             "raw": "virtual void                  ClientCmd_Unrestricted( const char* szCmdString, const char* newFlag = 0 ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "engine_client_cmd",
+              "value": "51",
+              "module": "engine2.dll",
+              "context": "Source2EngineToClient001",
+              "confidence": 88,
+              "source": "interfaces/vtables.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -13424,18 +13452,8 @@
             "line": 471,
             "raw": "virtual void                  ComputeLeavesConnected( const Vector& vecOrigin, int nCount, const int* pLeafIndices, bool* pIsConnected ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "Engine_IsConnected",
-              "value": "40",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 40,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -13686,18 +13704,8 @@
             "line": 476,
             "raw": "virtual void                  ConfigureSystemLevel( int nCPULevel, int nGPULevel ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "resource_system_load",
-              "value": "40",
-              "module": "resourcesystem.dll",
-              "context": "ResourceSystem013",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -13920,27 +13928,8 @@
             "line": 242,
             "raw": "virtual void\t\tCreateBeamRingPoint( const Vector& center, float start_radius, float end_radius, int modelIndex, int haloIndex, float haloScale,"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -13953,27 +13942,8 @@
             "line": 246,
             "raw": "virtual void\t\t*CreateBeamRingPoint( BeamInfo_t &beamInfo );"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -14000,27 +13970,8 @@
             "line": 58,
             "raw": "virtual IGameEvent* CreateEvent( const char* name, bool bForce = false, int* pCookie = NULL ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -14047,27 +13998,8 @@
             "line": 116,
             "raw": "virtual HFont\t\tCreateFont() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -14094,27 +14026,8 @@
             "line": 140,
             "raw": "virtual ModelInstanceHandle_t CreateInstance( IClientRenderable* pRenderable, void* pCache = NULL ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 47,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 47,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -14127,36 +14040,8 @@
             "line": 146,
             "raw": "VFUNC( 83, CreateMaterial( const char* name, KeyValues* kv ), IMaterial* ( __thiscall* )( void*, const char*, KeyValues* ) )( name, kv )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "material_create",
-              "value": "29",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 40,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 40,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -14169,27 +14054,8 @@
             "line": 131,
             "raw": "virtual void                       CreateModelInstance() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -14286,27 +14152,8 @@
             "line": 32,
             "raw": "VFUNC( 0, CreateRenderableHandle( void* obj ), void( __thiscall* )( void*, int, int, char, int, int ) )( reinterpret_cast< uintptr_t >( obj ) + 0x4, 0, 0, 0xFFFFFFFF, 0xFFFFFFFF )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -14319,27 +14166,8 @@
             "line": 111,
             "raw": "virtual ClientShadowHandle_t CreateShadow( CBaseHandle handle, int nFlags ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -14352,27 +14180,8 @@
             "line": 284,
             "raw": "virtual IIndexBuffer* CreateStaticIndexBuffer( MaterialIndexFormat_t fmt, int nIndexCount, const char* pTextureBudgetGroup ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -14385,27 +14194,8 @@
             "line": 251,
             "raw": "virtual IMesh* CreateStaticMesh( VertexFormat_t fmt, const char* pTextureBudgetGroup, IMaterial* pMaterial = NULL, VertexStreamSpec_t* pStreamSpec = NULL ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -14418,27 +14208,8 @@
             "line": 283,
             "raw": "virtual IVertexBuffer* CreateStaticVertexBuffer( VertexFormat_t fmt, int nVertexCount, const char* pTextureBudgetGroup ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -14451,27 +14222,8 @@
             "line": 48,
             "raw": "virtual INetworkStringTable\t*CreateStringTable( const char *tableName, int maxentries, int userdatafixedsize = 0, int userdatanetworkbits = 0, int flags = NSF_NONE ) const = 0;"
           },
-          "status": "exact",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 100,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 100,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -14484,27 +14236,8 @@
             "line": 124,
             "raw": "virtual void* CreateWorldList() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -15567,18 +15300,8 @@
             "line": 409,
             "raw": "virtual void DrawScreenSpaceRectangle("
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetScreenAspectRatio",
-              "value": "88",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -16081,18 +15804,8 @@
             "line": 167,
             "raw": "virtual void\t\t\tEnableParticleSystems( bool bEnable ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "FindParticleSystem",
-              "value": "15",
-              "module": "particles.dll",
-              "context": "ParticleSystemMgr003",
-              "confidence": 50,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -16371,18 +16084,8 @@
             "line": 350,
             "raw": "virtual void                  EngineStats_EndFrame( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "engine_client_cmd",
-              "value": "51",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -16458,7 +16161,7 @@
               "value": "51",
               "module": "engine2.dll",
               "context": "Source2EngineToClient001",
-              "confidence": 59,
+              "confidence": 88,
               "source": "interfaces/vtables.json",
               "line": 0
             }
@@ -16713,18 +16416,8 @@
             "line": 534,
             "raw": "virtual IMaterialVar *\tFindVarFast( char const *pVarName, unsigned int *pToken ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "FindParticleSystem",
-              "value": "15",
-              "module": "particles.dll",
-              "context": "ParticleSystemMgr003",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -16835,18 +16528,8 @@
             "line": 60,
             "raw": "virtual bool FireEventClientSide( IGameEvent* event ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "engine_client_cmd",
-              "value": "51",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -16915,18 +16598,8 @@
             "line": 159,
             "raw": "virtual ParticleSystemSearchResult\tFirstParticleSystem() { return NextParticleSystem( NULL ); }"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "FindParticleSystem",
-              "value": "15",
-              "module": "particles.dll",
-              "context": "ParticleSystemMgr003",
-              "confidence": 68,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -16967,18 +16640,8 @@
             "line": 96,
             "raw": "virtual void        FlashWindow( VPANEL panel, bool state ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "AttachToWindow",
-              "value": "11",
-              "module": "inputsystem.dll",
-              "context": "InputSystemVersion001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -17229,18 +16892,8 @@
             "line": 121,
             "raw": "virtual void ForcedMaterialOverride( IMaterial *newMaterial, OverrideType_t nOverrideType = OVERRIDE_NORMAL, int nMaterialIndex = -1 ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "material_create",
-              "value": "29",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -17253,18 +16906,8 @@
             "line": 135,
             "raw": "virtual void ForcedMaterialOverride( IMaterial* newMaterial = NULL, OverrideType_t nOverrideType = OVERRIDE_NORMAL, int pad = 0 ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "material_create",
-              "value": "29",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -17375,18 +17018,8 @@
             "line": 151,
             "raw": "virtual QAngle\t\t\tGetAbsAngles( HTOOLHANDLE handle ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -17427,18 +17060,8 @@
             "line": 413,
             "raw": "virtual IAchievementMgr* GetAchievementMgr() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -17493,18 +17116,8 @@
             "line": 7,
             "raw": "VFUNC( 8, GetAllClasses(), ClientClass*( __thiscall* )( void* ) )( )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -17629,18 +17242,8 @@
             "line": 135,
             "raw": "virtual   bool                     GetAttachment( int number, Vector &origin, QAngle &angles ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 41,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -17653,18 +17256,8 @@
             "line": 136,
             "raw": "virtual bool                       GetAttachment( int number, matrix3x4_t &matrix ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 41,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -17705,18 +17298,8 @@
             "line": 44,
             "raw": "virtual float\t\tGetAvgChoke( int flow ) const = 0;\t // avg packet choke[0..1]"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -17729,18 +17312,8 @@
             "line": 45,
             "raw": "virtual float\t\tGetAvgData( int flow ) const = 0;\t // data flow in bytes/sec"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -17907,18 +17480,8 @@
             "line": 34,
             "raw": "virtual int\t\t\tGetBufferSize( void ) const = 0;\t// netchannel packet history size"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -17987,27 +17550,8 @@
             "line": 343,
             "raw": "virtual void                  GetChapterName( char* pchBuff, int iMaxLength ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 53,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -18034,18 +17578,8 @@
             "line": 95,
             "raw": "virtual const char* GetClassname( HTOOLHANDLE handle ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 43,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -18072,18 +17606,8 @@
             "line": 153,
             "raw": "virtual ClientClass*\tGetClientClass() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "engine_client_cmd",
-              "value": "51",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -18124,18 +17648,8 @@
             "line": 81,
             "raw": "virtual IClientThinkable*\t\tGetClientThinkable() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -18400,27 +17914,8 @@
             "line": 35,
             "raw": "virtual int\t\t\tGetDataRate( void ) const = 0; // send data rate in byte/sec"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -18447,27 +17942,8 @@
             "line": 246,
             "raw": "VFUNC( 10, GetDebugName(), const char* ( __thiscall* )( void* ) )( );"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 58,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -18564,18 +18040,8 @@
             "line": 33,
             "raw": "virtual const AppSystemInfo_t*\tGetDependencies() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -18714,18 +18180,8 @@
             "line": 130,
             "raw": "virtual int\t\t\t\tGetEntIndex( EntitySearchResult entityToAttach ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -18752,18 +18208,8 @@
             "line": 53,
             "raw": "virtual IHandleEntity*      GetEntityHandle() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -18860,18 +18306,8 @@
             "line": 37,
             "raw": "virtual long\t\t\tGetFileTime( const char* pFileName, const char* pPathID = 0 ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -18912,18 +18348,8 @@
             "line": 480,
             "raw": "virtual IMesh* GetFlexMesh() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -18964,18 +18390,8 @@
             "line": 494,
             "raw": "virtual void GetFogDistances( float* fStart, float* fEnd, float* fFogZ ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19016,18 +18432,8 @@
             "line": 119,
             "raw": "virtual int         GetFontTall( HFont font ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19292,18 +18698,8 @@
             "line": 492,
             "raw": "virtual InputContextHandle_t  GetInputContext( int /*EngineInputContextId_t*/ id ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19372,18 +18768,8 @@
             "line": 306,
             "raw": "virtual float                 GetLastTimeStamp( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19396,18 +18782,8 @@
             "line": 41,
             "raw": "virtual float\t\tGetLatency( int flow ) const = 0;\t // current latency (RTT), more accurate but jittering"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19434,27 +18810,8 @@
             "line": 352,
             "raw": "virtual int                   GetLeavesArea( unsigned short* pLeaves, int nLeaves ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 48,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19467,23 +18824,14 @@
             "line": 344,
             "raw": "virtual char const* GetLevelName( void ) = 0;"
           },
-          "status": "exact",
+          "status": "similar",
           "candidates": [
             {
               "name": "GetLevelName",
               "value": "64",
               "module": "engine2.dll",
               "context": "Source2EngineToClient001",
-              "confidence": 100,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 64,
+              "confidence": 98,
               "source": "interfaces/vtables.json",
               "line": 0
             }
@@ -19500,23 +18848,14 @@
             "line": 345,
             "raw": "virtual char const* GetLevelNameShort( void ) = 0;"
           },
-          "status": "exact",
+          "status": "similar",
           "candidates": [
             {
               "name": "GetLevelNameShort",
               "value": "65",
               "module": "engine2.dll",
               "context": "Source2EngineToClient001",
-              "confidence": 100,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 64,
+              "confidence": 98,
               "source": "interfaces/vtables.json",
               "line": 0
             }
@@ -19533,36 +18872,8 @@
             "line": 795,
             "raw": "virtual void\t\t\t\t\tGetLevelScreenFadeRange( float* pMinArea, float* pMaxArea ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 40,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetScreenAspectRatio",
-              "value": "88",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19603,18 +18914,8 @@
             "line": 485,
             "raw": "virtual ITexture* GetLocalCubemap() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19627,18 +18928,8 @@
             "line": 107,
             "raw": "virtual EntitySearchResult\tGetLocalPlayer() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 41,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19651,18 +18942,8 @@
             "line": 304,
             "raw": "virtual int                   GetLocalPlayer( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 41,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19689,18 +18970,8 @@
             "line": 179,
             "raw": "VFUNC( 12, GetLocalViewAngles( QAngle& ang ), void( __thiscall* )( void*, QAngle& ) )( ang )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19755,18 +19026,8 @@
             "line": 346,
             "raw": "virtual char const* GetMapGroupName( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19807,18 +19068,8 @@
             "line": 151,
             "raw": "VFUNC( 89, GetMaterial( MaterialHandle_t h ), IMaterial* ( __thiscall* )( void*, MaterialHandle_t ) )( h )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19831,18 +19082,8 @@
             "line": 69,
             "raw": "virtual IMaterial* GetMaterial() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19855,27 +19096,8 @@
             "line": 427,
             "raw": "virtual IMaterial\t\t*GetMaterialPage( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "material_create",
-              "value": "29",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 40,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19888,27 +19110,8 @@
             "line": 426,
             "raw": "virtual void\t\t\tGetMaterialScale( float *pScale ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "material_create",
-              "value": "29",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19921,18 +19124,8 @@
             "line": 485,
             "raw": "virtual bool\t\t\tGetMaterialVarFlag( MaterialVarFlags_t flag ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "material_create",
-              "value": "29",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -19987,18 +19180,8 @@
             "line": 312,
             "raw": "virtual int                   GetMaxClients( void ) = 0; // 20"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20123,27 +19306,8 @@
             "line": 110,
             "raw": "virtual VPANEL\t\tGetModalPanel() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20226,27 +19390,8 @@
             "line": 760,
             "raw": "virtual int\t\t\t\t\t\tGetModelFrameCount( const model_t* model ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 40,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20259,18 +19404,8 @@
             "line": 93,
             "raw": "virtual int\t\t\t\tGetModelIndex( HTOOLHANDLE handle ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20283,18 +19418,8 @@
             "line": 751,
             "raw": "virtual int\t\t\t\t\t\tGetModelIndex( const char* name ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20307,18 +19432,8 @@
             "line": 132,
             "raw": "virtual ModelInstanceHandle_t      GetModelInstance() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 41,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20331,18 +19446,8 @@
             "line": 772,
             "raw": "virtual bool\t\t\t\t\tGetModelKeyValue( const model_t* model, CUtlBuffer& buf ) = 0; // supports keyvalue blocks in submodels"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20397,18 +19502,8 @@
             "line": 769,
             "raw": "virtual void\t\t\t\t\tGetModelMaterials( const model_t* model, int count, IMaterial** ppMaterials ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20421,27 +19516,8 @@
             "line": 94,
             "raw": "virtual const char* GetModelName( HTOOLHANDLE handle ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 63,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 45,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20454,27 +19530,8 @@
             "line": 67,
             "raw": "virtual const char* GetModelName( MDLHandle_t handle ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 63,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 45,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20487,27 +19544,8 @@
             "line": 753,
             "raw": "virtual const char* GetModelName( const model_t* model ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 63,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 45,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20520,18 +19558,8 @@
             "line": 773,
             "raw": "virtual float\t\t\t\t\tGetModelRadius( const model_t* model ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20572,18 +19600,8 @@
             "line": 761,
             "raw": "virtual int\t\t\t\t\t\tGetModelType( const model_t* model ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20638,18 +19656,8 @@
             "line": 47,
             "raw": "virtual C_BasePlayer* GetMovingPlayer( void ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20662,36 +19670,8 @@
             "line": 30,
             "raw": "virtual const char* GetName( void ) const = 0;\t// get channel name"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 53,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20704,36 +19684,8 @@
             "line": 6,
             "raw": "VFUNC( 36, GetName( int panel ), const char*( __thiscall* )( void*, int ) )( panel )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 53,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20746,36 +19698,8 @@
             "line": 8,
             "raw": "virtual const char *GetName() const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 53,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20788,36 +19712,8 @@
             "line": 404,
             "raw": "virtual const char *\tGetName() const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 53,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20830,36 +19726,8 @@
             "line": 24,
             "raw": "virtual const char* GetName( void ) const = 0;\t// returns network message name, eg \"svc_serverinfo\""
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 53,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20872,18 +19740,8 @@
             "line": 65,
             "raw": "virtual const char*\t\t\t\tGetNameByIndex( LocalizeStringIndex_t index ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20896,18 +19754,8 @@
             "line": 25,
             "raw": "virtual INetChannel* GetNetChannel( void ) const = 0;"
           },
-          "status": "exact",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 100,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20920,18 +19768,8 @@
             "line": 370,
             "raw": "virtual INetChannelInfo* GetNetChannelInfo( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 67,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -20958,18 +19796,8 @@
             "line": 125,
             "raw": "virtual VPANEL\t\tGetNotifyPanel() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 41,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21066,18 +19894,8 @@
             "line": 500,
             "raw": "virtual int\t\t\t\tGetNumPasses( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21090,18 +19908,8 @@
             "line": 77,
             "raw": "virtual int\t\t\t\tGetNumRecordables() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21114,18 +19922,8 @@
             "line": 22,
             "raw": "virtual int\t\t\t\tGetNumStrings( void ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21138,18 +19936,8 @@
             "line": 54,
             "raw": "virtual int\t\t\t\t\tGetNumTables( void ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21246,18 +20034,8 @@
             "line": 50,
             "raw": "virtual float\t\tGetPacketTime( int flow, int frame_number ) const = 0; // time when packet default send"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21298,27 +20076,8 @@
             "line": 441,
             "raw": "virtual float                 GetPitchScale( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21345,18 +20104,8 @@
             "line": 300,
             "raw": "virtual bool                  GetPlayerInfo( int ent_num, player_info_t* pinfo ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21369,18 +20118,8 @@
             "line": 44,
             "raw": "virtual Vector const& GetPlayerMaxs( bool ducked ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21393,18 +20132,8 @@
             "line": 43,
             "raw": "virtual Vector const& GetPlayerMins( bool ducked ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21501,18 +20230,8 @@
             "line": 416,
             "raw": "virtual PreviewImageRetVal_t GetPreviewImage( unsigned char *data, int width, int height, ImageFormat imageFormat ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 43,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21525,18 +20244,8 @@
             "line": 411,
             "raw": "virtual PreviewImageRetVal_t GetPreviewImageProperties( int *width, int *height, ImageFormat *imageFormat, bool* isTranslucent ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21563,27 +20272,8 @@
             "line": 72,
             "raw": "virtual const char *GetPropName( int surfaceDataIndex ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 54,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21624,18 +20314,8 @@
             "line": 78,
             "raw": "virtual HTOOLHANDLE\t\tGetRecordable( int index ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21662,27 +20342,8 @@
             "line": 42,
             "raw": "virtual const CBaseHandle& GetRefEHandle() const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 44,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21695,18 +20356,8 @@
             "line": 552,
             "raw": "virtual int\t\t\t\tGetReferenceCount() const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21747,27 +20398,8 @@
             "line": 60,
             "raw": "virtual const QAngle&\tGetRenderAngles( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21780,27 +20412,8 @@
             "line": 104,
             "raw": "virtual QAngle const&              GetRenderAngles( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21855,18 +20468,8 @@
             "line": 137,
             "raw": "virtual float*                     GetRenderClipPlane( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21879,18 +20482,8 @@
             "line": 157,
             "raw": "VFUNC( 115, GetRenderContext(), IMatRenderContext* ( __thiscall* )( void* ) )( )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21903,18 +20496,8 @@
             "line": 106,
             "raw": "virtual int                        GetRenderFlags( void ) = 0; // ERENDERFLAGS_xxx"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -21955,27 +20538,8 @@
             "line": 154,
             "raw": "virtual ITexture* GetRenderTarget( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22058,18 +20622,8 @@
             "line": 424,
             "raw": "virtual char* const           GetSaveDirName( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 52,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22082,14 +20636,14 @@
             "line": 393,
             "raw": "virtual float                 GetScreenAspectRatio( int viewportWidth, int viewportHeight ) = 0;"
           },
-          "status": "exact",
+          "status": "similar",
           "candidates": [
             {
               "name": "GetScreenAspectRatio",
               "value": "88",
               "module": "engine2.dll",
               "context": "Source2EngineToClient001",
-              "confidence": 100,
+              "confidence": 98,
               "source": "interfaces/vtables.json",
               "line": 0
             }
@@ -22106,27 +20660,8 @@
             "line": 297,
             "raw": "virtual void                  GetScreenSize( int& width, int& height ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetScreenAspectRatio",
-              "value": "88",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 43,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22139,27 +20674,8 @@
             "line": 89,
             "raw": "virtual void        GetScreenSize( int &wide, int &tall ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetScreenAspectRatio",
-              "value": "88",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 43,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22172,27 +20688,8 @@
             "line": 307,
             "raw": "virtual CSentence* GetSentence( CAudioSource* pAudioSource ) = 0; // 15"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22247,18 +20744,8 @@
             "line": 501,
             "raw": "virtual int                   GetServerTick( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22285,27 +20772,8 @@
             "line": 538,
             "raw": "virtual const char *\tGetShaderName() const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 55,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22318,18 +20786,8 @@
             "line": 518,
             "raw": "virtual IMaterialVar\t**GetShaderParams( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22412,36 +20870,8 @@
             "line": 436,
             "raw": "virtual ISPSharedMemory* GetSinglePlayerSharedMemorySpace( const char* szName, int ent_num = ( 1 << 11 ) ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "SinglePlayerSharedMemory001::method_0",
-              "value": "0",
-              "module": "host.dll",
-              "context": "SinglePlayerSharedMemory001",
-              "confidence": 48,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "SinglePlayerSharedMemory001::method_1",
-              "value": "1",
-              "module": "host.dll",
-              "context": "SinglePlayerSharedMemory001",
-              "confidence": 48,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "SinglePlayerSharedMemory001::method_2",
-              "value": "2",
-              "module": "host.dll",
-              "context": "SinglePlayerSharedMemory001",
-              "confidence": 48,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22496,18 +20926,8 @@
             "line": 266,
             "raw": "virtual bool\tGetSoundChannelVolume( const char* sound, float& flVolumeLeft, float& flVolumeRight ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22604,27 +21024,8 @@
             "line": 18,
             "raw": "virtual const char *GetString( const char *keyName = NULL, const char *defaultValue = \"\" ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22637,27 +21038,8 @@
             "line": 33,
             "raw": "virtual const char\t\t*GetString( int stringNumber ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22670,27 +21052,8 @@
             "line": 71,
             "raw": "virtual const char *GetString( unsigned short stringTableIndex ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22703,18 +21066,8 @@
             "line": 35,
             "raw": "virtual const void\t\t*GetStringUserData( int stringNumber, int *length ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetScreenAspectRatio",
-              "value": "88",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22769,18 +21122,8 @@
             "line": 70,
             "raw": "virtual surfacedata_t *GetSurfaceData( int surfaceDataIndex ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetScreenAspectRatio",
-              "value": "88",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22821,18 +21164,8 @@
             "line": 53,
             "raw": "virtual INetworkStringTable\t*GetTable( TABLEID stringTable ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22859,27 +21192,8 @@
             "line": 20,
             "raw": "virtual const char\t\t*GetTableName( void ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 54,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22892,27 +21206,8 @@
             "line": 124,
             "raw": "virtual void        GetTextSize( HFont font, const wchar_t *text, int &wide, int &tall ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22925,18 +21220,8 @@
             "line": 405,
             "raw": "virtual const char *\tGetTextureGroupName() const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -22991,18 +21276,8 @@
             "line": 33,
             "raw": "virtual float\t\tGetTimeConnected( void ) const = 0;\t// get connection time in seconds"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "Engine_IsConnected",
-              "value": "40",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -23043,18 +21318,8 @@
             "line": 383,
             "raw": "virtual float                 GetTimescale( void ) const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -23109,18 +21374,8 @@
             "line": 47,
             "raw": "virtual int\t\t\tGetTotalData( int flow ) const = 0;\t // total flow in/out in bytes"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -23231,18 +21486,8 @@
             "line": 24,
             "raw": "VFUNC( 8, GetUserCmd( int slot, int seq ), CUserCmd*( __thiscall* )( void*, int, int ) )( slot, seq )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -23255,18 +21500,8 @@
             "line": 63,
             "raw": "virtual void* GetUserData( MDLHandle_t handle ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -23377,18 +21612,8 @@
             "line": 66,
             "raw": "virtual void GetVertexData( BrushVertex_t* pVerts ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -23401,18 +21626,8 @@
             "line": 60,
             "raw": "virtual vertexFileHeader_t* GetVertexData( MDLHandle_t handle ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -23425,18 +21640,8 @@
             "line": 463,
             "raw": "virtual VertexFormat_t\tGetVertexFormat() const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -23449,18 +21654,8 @@
             "line": 411,
             "raw": "virtual VertexFormat_t GetVertexFormat() const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -23473,27 +21668,8 @@
             "line": 310,
             "raw": "virtual void                  GetViewAngles( QAngle& va ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -23926,18 +22102,8 @@
             "line": 424,
             "raw": "virtual bool\t\t\tInMaterialPage( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "material_create",
-              "value": "29",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -24006,18 +22172,8 @@
             "line": 31,
             "raw": "virtual InitReturnVal_t\t\t\tInit() = 0;"
           },
-          "status": "exact",
-          "candidates": [
-            {
-              "name": "Init",
-              "value": "51",
-              "module": "networksystem.dll",
-              "context": "NetworkSystemVersion001",
-              "confidence": 100,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -24030,18 +22186,8 @@
             "line": 6,
             "raw": "virtual void\t\tInit( void ) = 0;"
           },
-          "status": "exact",
-          "candidates": [
-            {
-              "name": "Init",
-              "value": "51",
-              "module": "networksystem.dll",
-              "context": "NetworkSystemVersion001",
-              "confidence": 100,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -24257,7 +22403,7 @@
               "value": "40",
               "module": "engine2.dll",
               "context": "Source2EngineToClient001",
-              "confidence": 57,
+              "confidence": 96,
               "source": "interfaces/vtables.json",
               "line": 0
             }
@@ -24554,18 +22700,8 @@
             "line": 472,
             "raw": "virtual bool                  IsInCommentaryMode( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsInGame",
-              "value": "39",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -24578,18 +22714,8 @@
             "line": 392,
             "raw": "virtual bool                  IsInEditMode( void ) = 0; // 100"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsInGame",
-              "value": "39",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 44,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -24602,14 +22728,14 @@
             "line": 318,
             "raw": "virtual bool                  IsInGame( void ) = 0;"
           },
-          "status": "exact",
+          "status": "similar",
           "candidates": [
             {
               "name": "IsInGame",
               "value": "39",
               "module": "engine2.dll",
               "context": "Source2EngineToClient001",
-              "confidence": 100,
+              "confidence": 98,
               "source": "interfaces/vtables.json",
               "line": 0
             }
@@ -24626,18 +22752,8 @@
             "line": 123,
             "raw": "virtual bool\t\t\tIsInRecordingMode() const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsInGame",
-              "value": "39",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -24734,18 +22850,8 @@
             "line": 95,
             "raw": "virtual bool        IsMinimized( VPANEL panel ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsInGame",
-              "value": "39",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -24856,18 +22962,8 @@
             "line": 374,
             "raw": "virtual bool                  IsPlayingDemo( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsInGame",
-              "value": "39",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -24936,18 +23032,8 @@
             "line": 10,
             "raw": "virtual bool  IsReliable() const = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsInGame",
-              "value": "39",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -24960,18 +23046,8 @@
             "line": 20,
             "raw": "virtual bool\tIsReliable( void ) const = 0;  // true, if message needs reliable handling"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsInGame",
-              "value": "39",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -25348,18 +23424,8 @@
             "line": 74,
             "raw": "virtual bool\t\t\tIsValidHandle( HTOOLHANDLE handle ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsInGame",
-              "value": "39",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -25372,18 +23438,8 @@
             "line": 49,
             "raw": "virtual bool\t\tIsValidPacket( int flow, int frame_number ) const = 0; // true if packet default not lost/dropped/chocked/flushed"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsInGame",
-              "value": "39",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -25438,18 +23494,8 @@
             "line": 143,
             "raw": "virtual bool\t\t\tIsViewModel( EntitySearchResult currentEnt ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsInGame",
-              "value": "39",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -25574,18 +23620,8 @@
             "line": 9,
             "raw": "virtual void\t\tLevelInit( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "Init",
-              "value": "51",
-              "module": "networksystem.dll",
-              "context": "NetworkSystemVersion001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -25612,18 +23648,8 @@
             "line": 10,
             "raw": "virtual void\t\tLevelShutdown( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "Shutdown",
-              "value": "4",
-              "module": "client.dll",
-              "context": "Source2Client002",
-              "confidence": 49,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -26406,18 +24432,8 @@
             "line": 160,
             "raw": "virtual ParticleSystemSearchResult\tNextParticleSystem( ParticleSystemSearchResult sr ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "FindParticleSystem",
-              "value": "15",
-              "module": "particles.dll",
-              "context": "ParticleSystemMgr003",
-              "confidence": 64,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -26486,18 +24502,8 @@
             "line": 154,
             "raw": "virtual void\t\t\tNotifyShouldTransmit( int state ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CheckTransmit",
-              "value": "12",
-              "module": "server.dll",
-              "context": "Source2GameEntities001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -27154,36 +25160,8 @@
             "line": 158,
             "raw": "virtual void\t\t\tPostDataUpdate( int updateType ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "FrameUpdate",
-              "value": "36",
-              "module": "animationsystem.dll",
-              "context": "AnimationSystem_001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "FrameUpdate",
-              "value": "74",
-              "module": "scenesystem.dll",
-              "context": "SceneSystem_002",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "FrameUpdate",
-              "value": "20",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -27210,36 +25188,8 @@
             "line": 157,
             "raw": "virtual void\t\t\tPreDataUpdate( int updateType ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "FrameUpdate",
-              "value": "36",
-              "module": "animationsystem.dll",
-              "context": "AnimationSystem_001",
-              "confidence": 45,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "FrameUpdate",
-              "value": "74",
-              "module": "scenesystem.dll",
-              "context": "SceneSystem_002",
-              "confidence": 45,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "FrameUpdate",
-              "value": "20",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 45,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -27896,18 +25846,8 @@
             "line": 25,
             "raw": "virtual void\t\t\tRegisterConCommand( ConVar *pCommandBase ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "ClientCommand",
-              "value": "46",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServer001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -28004,18 +25944,8 @@
             "line": 156,
             "raw": "virtual void\t\t\tReloadParticleDefintions( const char* pFileName, const void* pBufData, int nLen ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "FindParticleSystem",
-              "value": "15",
-              "module": "particles.dll",
-              "context": "ParticleSystemMgr003",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -28406,18 +26336,8 @@
             "line": 182,
             "raw": "VFUNC( 19, RunCommand( C_BasePlayer* player, CUserCmd* cmd, IMoveHelper* movehelper ), void( __thiscall* )( void*, C_BasePlayer*, CUserCmd*, IMoveHelper* ) )( player, cmd, movehelper )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "ClientCommand",
-              "value": "46",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServer001",
-              "confidence": 50,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -28486,18 +26406,8 @@
             "line": 495,
             "raw": "virtual void                  SaveGame( const char*, bool, char*, int, char*, int ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsInGame",
-              "value": "39",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 45,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -29686,18 +27596,8 @@
             "line": 484,
             "raw": "virtual void\t\t\tSetMaterialVarFlag( MaterialVarFlags_t flag, bool on ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "material_create",
-              "value": "29",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -29808,18 +27708,8 @@
             "line": 12,
             "raw": "virtual void\tSetNetChannel( INetChannel* netchan ) = 0; // netchannel this message is from/for"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 72,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -30112,18 +28002,8 @@
             "line": 408,
             "raw": "virtual void                  SetRestrictClientCommands( bool bRestrict ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "ClientCommand",
-              "value": "46",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServer001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -30248,27 +28128,8 @@
             "line": 25,
             "raw": "virtual void SetString( const char *keyName, const char *value ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -30393,18 +28254,8 @@
             "line": 115,
             "raw": "virtual void        SetTopLevelFocus( VPANEL panel ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -30963,18 +28814,8 @@
             "line": 32,
             "raw": "virtual void\t\t\t\t\tShutdown() = 0;"
           },
-          "status": "exact",
-          "candidates": [
-            {
-              "name": "Shutdown",
-              "value": "4",
-              "module": "client.dll",
-              "context": "Source2Client002",
-              "confidence": 100,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -30987,18 +28828,8 @@
             "line": 13,
             "raw": "virtual void\t\tShutdown( void ) = 0;"
           },
-          "status": "exact",
-          "candidates": [
-            {
-              "name": "Shutdown",
-              "value": "4",
-              "module": "client.dll",
-              "context": "Source2Client002",
-              "confidence": 100,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -31095,36 +28926,8 @@
             "line": 327,
             "raw": "virtual void                  Sound_ExtraUpdate( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "FrameUpdate",
-              "value": "36",
-              "module": "animationsystem.dll",
-              "context": "AnimationSystem_001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "FrameUpdate",
-              "value": "74",
-              "module": "scenesystem.dll",
-              "context": "SceneSystem_002",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "FrameUpdate",
-              "value": "20",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -31543,18 +29346,8 @@
             "line": 302,
             "raw": "virtual client_textmessage_t* TextMessageGet( const char* pName ) = 0; // 10"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "ShowMessageBox",
-              "value": "28",
-              "module": "client.dll",
-              "context": "LegacyGameUI001",
-              "confidence": 41,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -31707,18 +29500,8 @@
             "line": 156,
             "raw": "VFUNC( 47, Transmit( bool onlyreliable = false ), bool( __thiscall* )( void*, bool ) )( onlyreliable )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CheckTransmit",
-              "value": "12",
-              "module": "server.dll",
-              "context": "Source2GameEntities001",
-              "confidence": 49,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -31913,18 +29696,8 @@
             "line": 26,
             "raw": "virtual void\t\t\tUnregisterConCommand( ConVar *pCommandBase ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "ClientCommand",
-              "value": "46",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServer001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -32021,36 +29794,8 @@
             "line": 185,
             "raw": "VFUNC( 3, Update( int startframe, bool validframe, int incoming_acknowledged, int outgoing_command ), void( __thiscall* )( void*, int, bool, int, int ) )( startframe, validframe, incoming_acknowledged, outgoing_command )"
           },
-          "status": "exact",
-          "candidates": [
-            {
-              "name": "Update",
-              "value": "11",
-              "module": "client.dll",
-              "context": "Source2ClientPrediction001",
-              "confidence": 100,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "FrameUpdate",
-              "value": "36",
-              "module": "animationsystem.dll",
-              "context": "AnimationSystem_001",
-              "confidence": 45,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "FrameUpdate",
-              "value": "74",
-              "module": "scenesystem.dll",
-              "context": "SceneSystem_002",
-              "confidence": 45,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -32077,27 +29822,8 @@
             "line": 63,
             "raw": "virtual void UpdateConfig( const StudioRenderConfig_t& config ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "Update",
-              "value": "11",
-              "module": "client.dll",
-              "context": "Source2ClientPrediction001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "UpdateGlobalVars",
-              "value": "11",
-              "module": "client.dll",
-              "context": "Source2Client002",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -32110,18 +29836,8 @@
             "line": 464,
             "raw": "virtual void                  UpdateDAndELights( void ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "UpdateGlobalVars",
-              "value": "11",
-              "module": "client.dll",
-              "context": "Source2Client002",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -32134,18 +29850,8 @@
             "line": 116,
             "raw": "virtual void\t\t\tUpdateFlashlightState( ClientShadowHandle_t h, const FlashlightState_t& lightState ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "UpdateGlobalVars",
-              "value": "11",
-              "module": "client.dll",
-              "context": "Source2Client002",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -32158,18 +29864,8 @@
             "line": 625,
             "raw": "virtual void UpdateGameTime( float flTime ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "UpdateGlobalVars",
-              "value": "11",
-              "module": "client.dll",
-              "context": "Source2Client002",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -32196,18 +29892,8 @@
             "line": 210,
             "raw": "virtual void\t\tUpdateTempEntBeams();"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "UpdateGlobalVars",
-              "value": "11",
-              "module": "client.dll",
-              "context": "Source2Client002",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -32556,36 +30242,8 @@
             "line": 186,
             "raw": "VFUNC( 24, _Update( bool received_new_world_update, bool validframe, int incoming_acknowledged, int outgoing_command ), void( __thiscall* )( void*, int, bool, bool, int, int ) )( 0, received_new_world_update, validframe, incoming_acknowledged, outgoing_command )"
           },
-          "status": "exact",
-          "candidates": [
-            {
-              "name": "Update",
-              "value": "11",
-              "module": "client.dll",
-              "context": "Source2ClientPrediction001",
-              "confidence": 100,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "FrameUpdate",
-              "value": "36",
-              "module": "animationsystem.dll",
-              "context": "AnimationSystem_001",
-              "confidence": 45,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "FrameUpdate",
-              "value": "74",
-              "module": "scenesystem.dll",
-              "context": "SceneSystem_002",
-              "confidence": 45,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -33186,18 +30844,8 @@
             "line": 149,
             "raw": "virtual void create() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "material_create",
-              "value": "29",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -33210,18 +30858,8 @@
             "line": 34,
             "raw": "virtual void create() {}"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "material_create",
-              "value": "29",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -33248,27 +30886,8 @@
             "line": 75,
             "raw": "virtual void* create_texture( void* arr, uint32_t w, uint32_t h, uint32_t p ) { return nullptr; }"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 40,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 40,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -33393,18 +31012,8 @@
             "line": 5916,
             "raw": "virtual bool end_object() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "DeleteSceneObject",
-              "value": "16",
-              "module": "scenesystem.dll",
-              "context": "SceneSystem_002",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -33459,36 +31068,8 @@
             "line": 318,
             "raw": "VFUNC( 221, frame_advance( float amt ), void( __thiscall* )( void*, float ) )( amt )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "FrameUpdate",
-              "value": "36",
-              "module": "animationsystem.dll",
-              "context": "AnimationSystem_001",
-              "confidence": 48,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "FrameUpdate",
-              "value": "74",
-              "module": "scenesystem.dll",
-              "context": "SceneSystem_002",
-              "confidence": 48,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "FrameUpdate",
-              "value": "20",
-              "module": "materialsystem2.dll",
-              "context": "VMaterialSystem2_001",
-              "confidence": 48,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -33683,18 +31264,8 @@
             "line": 41,
             "raw": "VFUNC( 11, get_abs_angles(), QAngle& ( __thiscall* )( void* ) )( )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -33707,27 +31278,8 @@
             "line": 165,
             "raw": "virtual float get_advance( uint32_t a, uint32_t b ) = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -33740,27 +31292,8 @@
             "line": 349,
             "raw": "VFUNC( 2, get_base_name(), const char* ( __thiscall* )( void* ) )( );"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 58,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 42,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -33773,18 +31306,8 @@
             "line": 45,
             "raw": "VFUNC( 166, get_creation_time(), bool( __thiscall* )( void* ) )( )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -33909,18 +31432,8 @@
             "line": 165,
             "raw": "virtual const char* get_inventory_image() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -33933,18 +31446,8 @@
             "line": 112,
             "raw": "VFUNC( 129, get_isolate(), v8::isolate_t* ( __thiscall* )( void* ) )( );"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -33957,27 +31460,8 @@
             "line": 162,
             "raw": "virtual const char* get_item_base_name() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 46,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -34018,18 +31502,8 @@
             "line": 163,
             "raw": "virtual const char* get_item_type_name() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 46,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -34084,36 +31558,8 @@
             "line": 180,
             "raw": "VFUNC( 0, get_name( char* buf, size_t len ), const char* ( __thiscall* )( void*, char*, size_t ) )( buf, len )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 53,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -34126,36 +31572,8 @@
             "line": 20,
             "raw": "VFUNC( 5, get_name(), char* ( __thiscall* )( void* ) )( );"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 53,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -34196,27 +31614,8 @@
             "line": 161,
             "raw": "virtual const char* get_prefab_name() = 0;"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 55,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelNameShort",
-              "value": "65",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -34271,27 +31670,8 @@
             "line": 15,
             "raw": "VFUNC( 7, get_string(), const char* ( __thiscall* )( void* ) )( )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -34332,27 +31712,8 @@
             "line": 6,
             "raw": "VFUNC( 1, get_tex_value(), ITexture* ( __thiscall* )( void* ) )( )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 39,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -34365,18 +31726,8 @@
             "line": 125,
             "raw": "VFUNC( 11, get_ui_engine(), ui_engine_t* ( __thiscall* )( void* ) )( );"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "get_net_channel",
-              "value": "41",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -34403,18 +31754,8 @@
             "line": 21,
             "raw": "VFUNC( 31, get_vector_size(), int( __thiscall* )( void* ) )( )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -34427,18 +31768,8 @@
             "line": 352,
             "raw": "VFUNC( 455, get_weapon_type(), int( __thiscall* )( void* ) )( )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetLevelName",
-              "value": "64",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -34521,18 +31852,8 @@
             "line": 42,
             "raw": "VFUNC( 96, init_as_client_ent( const char* pszModelName, int renderGroup ), bool( __thiscall* )( void*, const char*, int ) )( pszModelName, renderGroup )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "engine_client_cmd",
-              "value": "51",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClient001",
-              "confidence": 36,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -35161,27 +32482,8 @@
             "line": 14,
             "raw": "VFUNC( 6, set_string( const char* val ), void( __thiscall* )( void*, const char* ) )( val )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -35194,27 +32496,8 @@
             "line": 9,
             "raw": "VFUNC( 6, set_string_value( char const* val ), void( __thiscall* )( void*, char const* ) )( val )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToClientStringTable001",
-              "confidence": 46,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStringTable",
-              "value": "12",
-              "module": "engine2.dll",
-              "context": "Source2EngineToServerStringTable001",
-              "confidence": 46,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -35451,27 +32734,8 @@
             "line": 349,
             "raw": "VFUNC( 484, update_accuracy(), void( __thiscall* )( void* ) )( )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "Update",
-              "value": "11",
-              "module": "client.dll",
-              "context": "Source2ClientPrediction001",
-              "confidence": 38,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            },
-            {
-              "name": "UpdateGlobalVars",
-              "value": "11",
-              "module": "client.dll",
-              "context": "Source2Client002",
-              "confidence": 35,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -35484,18 +32748,8 @@
             "line": 310,
             "raw": "VFUNC( 192, update_ik_locks( float time ), void( __thiscall* )( void*, float ) )( time )"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "UpdateGlobalVars",
-              "value": "11",
-              "module": "client.dll",
-              "context": "Source2Client002",
-              "confidence": 37,
-              "source": "interfaces/vtables.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {

@@ -1139,11 +1139,25 @@ fn extract_cs2(root: &Path, errors: &mut Vec<String>) -> Snapshot {
         for class in data["classes"].as_array().into_iter().flatten() {
             let class_name = class["name"].as_str().unwrap_or("");
             for field in class["fields"].as_array().into_iter().flatten() {
+                let field_name = field["name"].as_str().unwrap_or("");
+                let field_offset = display_json(&field["offset"]);
                 json_record(
                     &mut snapshot,
                     "schemas",
-                    field["name"].as_str().unwrap_or(""),
-                    display_json(&field["offset"]),
+                    field_name,
+                    field_offset.clone(),
+                    module,
+                    class_name,
+                    "schemas/schemas.json",
+                );
+                // Source1 netvars were consumed as offsets. Feed Source2 schema
+                // fields into that category as well so normal Offset comparison
+                // can find class-field replacements instead of only globals.
+                json_record(
+                    &mut snapshot,
+                    "offsets",
+                    field_name,
+                    field_offset,
                     module,
                     class_name,
                     "schemas/schemas.json",
@@ -1555,7 +1569,42 @@ fn similarity(category: &str, left: &Record, right: &Record) -> u8 {
     if let Some(score) = known_equivalent(category, &left.normalized, &right.normalized) {
         return score;
     }
+    if category == "patterns"
+        && left.context == "MFUNC"
+        && let Some((_, method)) = parse_mfunc(&left.raw)
+    {
+        let method = normalize(&method);
+        let generic = ["get", "set", "find", "update", "init", "shutdown"];
+        if method == right.normalized && method.len() >= 8 && !generic.contains(&method.as_str()) {
+            return 94;
+        }
+        let score = normalized_similarity(&method, &right.normalized) * 90.0;
+        if method.len() >= 8 && score >= 80.0 {
+            return score.round() as u8;
+        }
+    }
     if category == "patterns" && requires_verified_pattern_mapping(&left.normalized) {
+        return 0;
+    }
+    if category == "offsets" {
+        let left_name = normalize_offset_name(&left.name);
+        let right_name = normalize_offset_name(&right.name);
+        if !left_name.is_empty() && left_name == right_name {
+            return 94;
+        }
+        return 0;
+    }
+    if category == "vtables" {
+        if let Some(score) = known_vtable_equivalent(
+            &left.context,
+            &left.normalized,
+            &right.context,
+            &right.normalized,
+        ) {
+            return score;
+        }
+        // Equal generic method names (Init/Shutdown/Update) across unrelated
+        // interfaces are not evidence of equivalence.
         return 0;
     }
     if left.normalized == right.normalized && !left.normalized.is_empty() {
@@ -1572,6 +1621,51 @@ fn similarity(category: &str, left: &Record, right: &Record) -> u8 {
     ((chars * 0.65 + tokens * 0.25 + context * 0.10) * 99.0)
         .round()
         .clamp(0.0, 99.0) as u8
+}
+
+fn known_vtable_equivalent(
+    source1_interface: &str,
+    source1_method: &str,
+    source2_interface: &str,
+    source2_method: &str,
+) -> Option<u8> {
+    let left_if = normalize(source1_interface);
+    let right_if = normalize(source2_interface);
+    let rules: &[(&str, &str, &str, &str, u8)] = &[
+        ("IEngineClient", "IsInGame", "Source2EngineToClient001", "IsInGame", 98),
+        ("IEngineClient", "IsConnected", "Source2EngineToClient001", "Engine_IsConnected", 96),
+        ("IEngineClient", "ClientCmd", "Source2EngineToClient001", "engine_client_cmd", 92),
+        ("IEngineClient", "ClientCmd_Unrestricted", "Source2EngineToClient001", "engine_client_cmd", 88),
+        ("IEngineClient", "ExecuteClientCmd", "Source2EngineToClient001", "engine_client_cmd", 88),
+        ("IEngineClient", "GetLevelName", "Source2EngineToClient001", "GetLevelName", 98),
+        ("IEngineClient", "GetLevelNameShort", "Source2EngineToClient001", "GetLevelNameShort", 98),
+        ("IEngineClient", "GetScreenAspectRatio", "Source2EngineToClient001", "GetScreenAspectRatio", 98),
+        ("INetworkStringTableContainer", "CreateStringTable", "Source2EngineToClientStringTable001", "CreateStringTable", 98),
+        ("IPrediction", "Update", "Source2ClientPrediction001", "Update", 96),
+        ("IInputSystem", "AttachToWindow", "InputSystemVersion001", "AttachToWindow", 98),
+        ("IMaterialSystem", "CreateMaterial", "VMaterialSystem2_001", "material_create", 94),
+        ("IMaterialSystem", "FrameUpdate", "VMaterialSystem2_001", "FrameUpdate", 96),
+    ];
+    rules
+        .iter()
+        .find(|(li, lm, ri, rm, _)| {
+            left_if == normalize(li)
+                && source1_method == normalize(lm)
+                && right_if == normalize(ri)
+                && source2_method == normalize(rm)
+        })
+        .map(|(_, _, _, _, score)| *score)
+}
+
+fn normalize_offset_name(name: &str) -> String {
+    let mut raw = name.to_string();
+    if let Some(index) = raw.find("_m_") {
+        raw = raw[index + 1..].to_string();
+    }
+    while raw.ends_with(|c: char| c == '_' || c.is_ascii_digit()) {
+        raw.pop();
+    }
+    normalize(&raw)
 }
 
 /// Explicit Source1 → Source2 subsystem contracts backed by symbols in the
