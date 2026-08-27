@@ -545,8 +545,13 @@ function itemsForTab(tab) {
     case 'buttons': return Object.entries(BT || {}).map(([m, values]) => ({ id: m, label: m, meta: Object.keys(values || {}).length }));
     case 'vtables': {
       const out = [];
-      for (const [mod, ifaces] of Object.entries(VT.modules || {})) out.push({ id: mod, label: mod, meta: Object.keys(ifaces || {}).length });
-      return out;
+      for (const [mod, ifaces] of Object.entries(VT.modules || {})) {
+        for (const [name, info] of Object.entries(ifaces || {})) {
+          const ms = Array.isArray(info?.methods) ? info.methods : Object.values(info?.methods || {});
+          out.push({ id: `${mod}::${name}`, label: name, meta: `${ms.length} slots · ${mod}`, module: mod, iface: name });
+        }
+      }
+      return out.sort((a, b) => a.label.localeCompare(b.label));
     }
     case 'classes': {
       const out = [];
@@ -841,17 +846,48 @@ function renderOverview() {
 
 /* ---------- interfaces (vtables) ---------- */
 function renderVtables() {
-  setTitle('Interfaces', state.item ? `module: ${state.item}` : 'all');
-  const mods = state.item ? { [state.item]: VT.modules?.[state.item] || {} } : (VT.modules || {});
   const q = state.q.toLowerCase();
-  let rows = [];
-  for (const [mod, ifaces] of Object.entries(mods)) for (const [name, info] of Object.entries(ifaces || {})) {
-    if (q && !name.toLowerCase().includes(q) && !mod.toLowerCase().includes(q)) continue;
-    rows.push({ mod, name, methods: Object.keys(info?.methods || {}).length });
+  if (state.item) {
+    // Show methods of a specific interface
+    const [mod, iface] = state.item.split('::');
+    const info = VT.modules?.[mod]?.[iface] || {};
+    const ms = Array.isArray(info.methods) ? info.methods : Object.values(info.methods || {});
+    setTitle(iface, `${ms.length} slots · ${mod}${info.rtti_class ? ' · ' + info.rtti_class : ''}`);
+    let rows = ms;
+    if (q) rows = rows.filter(m => (m.name || '').toLowerCase().includes(q) || String(m.index).includes(q));
+    $body.innerHTML = `
+      <div class="back-row"><button class="btn-back" data-vt-back>‹ back to interfaces</button></div>
+      <div class="toolbar"><div class="count"><b>${rows.length}</b> slots</div><div class="dim">RTTI: ${esc(info.rtti_class || 'unknown')}</div></div>
+      <table class="list"><thead><tr><th style="width:70px">Slot</th><th>Method Name</th><th>Module</th></tr></thead><tbody>
+      ${rows.map(m => `<tr><td class="addr">[${m.index}]</td><td class="name mono">${esc(m.name || 'method_' + m.index)}</td><td class="mod"><span class="modtag">${esc(mod)}</span></td></tr>`).join('') || '<tr><td colspan="3" class="empty">no methods</td></tr>'}
+      </tbody></table>`;
+    $body.querySelector('[data-vt-back]').onclick = () => { state.item = null; state.page = 1; renderMain(); };
+    return;
   }
-  $body.innerHTML = `<div class="ov-wrap"><table class="plain"><thead><tr><th>Name</th><th style="width:160px">Module</th><th style="width:90px">Methods</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><td class="mono">${esc(r.name)}</td><td class="modtag">${esc(r.mod)}</td><td class="addr">${r.methods}</td></tr>`).join('') || '<tr><td class="empty">no interfaces</td></tr>'}
-    </tbody></table></div>`;
+  // List all interfaces grouped by module
+  setTitle('Interfaces', 'all modules');
+  let allIfaces = [];
+  for (const [mod, ifaces] of Object.entries(VT.modules || {})) {
+    for (const [name, info] of Object.entries(ifaces || {})) {
+      const ms = Array.isArray(info.methods) ? info.methods : Object.values(info.methods || {});
+      if (q && !name.toLowerCase().includes(q) && !mod.toLowerCase().includes(q)) continue;
+      allIfaces.push({ mod, name, rtti: info.rtti_class || '', count: ms.length, named: ms.filter(m => m.name && !m.name.startsWith('method_')).length });
+    }
+  }
+  allIfaces.sort((a, b) => b.named - a.named || b.count - a.count || a.name.localeCompare(b.name));
+  const p = paged(allIfaces);
+  $body.innerHTML = `
+    <div class="toolbar"><div class="count"><b>${allIfaces.length}</b> interfaces</div></div>
+    <table class="list"><thead><tr><th>Interface</th><th style="width:160px">Module</th><th style="width:100px">RTTI Class</th><th style="width:70px">Slots</th><th style="width:70px">Named</th></tr></thead><tbody>
+    ${p.rows.map(r => `<tr class="pat-row" data-vt-row="${esc(r.mod)}::${esc(r.name)}" style="cursor:pointer"><td class="name mono">${esc(r.name)}</td><td class="mod"><span class="modtag">${esc(r.mod)}</span></td><td class="dim">${esc(r.rtti)}</td><td class="addr">${r.count}</td><td>${r.named ? `<span style="color:var(--green)">${r.named}</span>` : '<span class="dim">0</span>'}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">no interfaces</td></tr>'}
+    </tbody></table>${pagerHTML(p)}`;
+    $body.querySelector('tbody')?.addEventListener('click', e => {
+      const row = e.target.closest('[data-vt-row]');
+      if (!row) return;
+      state.item = row.dataset.vtRow;
+      renderMain();
+    });
+    bindPager($body);
 }
 
 /* ---------- classes ---------- */

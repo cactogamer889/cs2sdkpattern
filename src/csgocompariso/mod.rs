@@ -1632,19 +1632,43 @@ fn known_vtable_equivalent(
     let left_if = normalize(source1_interface);
     let right_if = normalize(source2_interface);
     let rules: &[(&str, &str, &str, &str, u8)] = &[
+        // IEngineClient (blegacyatt slots: MaxClients=34, IsInGame=35, IsConnected=36,
+        //   LocalPlayer=49, LevelName=56, LevelNameShort=57, ProductVersionString=84)
+        ("IEngineClient", "GetMaxClients", "Source2EngineToClient001", "method_34", 90),
         ("IEngineClient", "IsInGame", "Source2EngineToClient001", "IsInGame", 98),
         ("IEngineClient", "IsConnected", "Source2EngineToClient001", "Engine_IsConnected", 96),
-        ("IEngineClient", "ClientCmd", "Source2EngineToClient001", "engine_client_cmd", 92),
-        ("IEngineClient", "ClientCmd_Unrestricted", "Source2EngineToClient001", "engine_client_cmd", 88),
-        ("IEngineClient", "ExecuteClientCmd", "Source2EngineToClient001", "engine_client_cmd", 88),
+        ("IEngineClient", "GetLocalPlayer", "Source2EngineToClient001", "method_49", 86),
         ("IEngineClient", "GetLevelName", "Source2EngineToClient001", "GetLevelName", 98),
         ("IEngineClient", "GetLevelNameShort", "Source2EngineToClient001", "GetLevelNameShort", 98),
         ("IEngineClient", "GetScreenAspectRatio", "Source2EngineToClient001", "GetScreenAspectRatio", 98),
-        ("INetworkStringTableContainer", "CreateStringTable", "Source2EngineToClientStringTable001", "CreateStringTable", 98),
-        ("IPrediction", "Update", "Source2ClientPrediction001", "Update", 96),
-        ("IInputSystem", "AttachToWindow", "InputSystemVersion001", "AttachToWindow", 98),
-        ("IMaterialSystem", "CreateMaterial", "VMaterialSystem2_001", "material_create", 94),
+        ("IEngineClient", "GetProductVersionString", "Source2EngineToClient001", "method_84", 82),
+        ("IEngineClient", "ClientCmd", "Source2EngineToClient001", "engine_client_cmd", 92),
+        ("IEngineClient", "ClientCmd_Unrestricted", "Source2EngineToClient001", "engine_client_cmd", 88),
+        ("IEngineClient", "ExecuteClientCmd", "Source2EngineToClient001", "engine_client_cmd", 88),
+        // ISchemaSystem (blegacyatt slots: find_declared_class=2, find_type_scope_for_module=13)
+        ("ISchemaSystem", "FindDeclaredClass", "SchemaSystem_001", "method_2", 84),
+        ("ISchemaSystem", "FindTypeScopeForModule", "SchemaSystem_001", "RegisterModuleAndBuiltins", 82),
+        // INetworkClientService (blegacyatt: GetNetworkGameClient=23, FullUpdate=28, IsConnected=12)
+        ("INetworkClientService", "GetNetworkGameClient", "NetworkClientService_001", "method_23", 90),
+        // CNetworkGameClient (blegacyatt: IsConnected=12, FullUpdate=28)
+        ("CNetworkGameClient", "IsConnected", "NetworkClientService_001", "method_12", 86),
+        // IMaterialSystem (blegacyatt slots: FindOrCreateFromResource=14, CreateMaterial=29, SetCreateDataByMaterial=37)
+        ("IMaterialSystem", "CreateMaterial", "VMaterialSystem2_001", "material_create", 96),
+        ("IMaterialSystem", "FindOrCreateFromResource", "VMaterialSystem2_001", "method_14", 84),
+        ("IMaterialSystem", "SetCreateDataByMaterial", "VMaterialSystem2_001", "method_37", 84),
         ("IMaterialSystem", "FrameUpdate", "VMaterialSystem2_001", "FrameUpdate", 96),
+        // IResourceSystem (blegacyatt slot: QueryInterface=2)
+        ("IResourceSystem", "QueryInterface", "ResourceSystem013", "method_2", 84),
+        // ILocalize (blegacyatt slot: find_safe=18)
+        ("ILocalize", "FindSafe", "Localize_001", "method_18", 84),
+        // IPrediction
+        ("IPrediction", "Update", "Source2ClientPrediction001", "Update", 96),
+        // IInputSystem
+        ("IInputSystem", "AttachToWindow", "InputSystemVersion001", "AttachToWindow", 98),
+        // INetworkStringTableContainer
+        ("INetworkStringTableContainer", "CreateStringTable", "Source2EngineToClientStringTable001", "CreateStringTable", 98),
+        // ISource2Client (blegacyatt slot: GetDebugOverlay=163)
+        ("ISource2Client", "GetDebugOverlay", "Source2Client002", "method_163", 82),
     ];
     rules
         .iter()
