@@ -1555,6 +1555,9 @@ fn similarity(category: &str, left: &Record, right: &Record) -> u8 {
     if let Some(score) = known_equivalent(category, &left.normalized, &right.normalized) {
         return score;
     }
+    if category == "patterns" && requires_verified_pattern_mapping(&left.normalized) {
+        return 0;
+    }
     if left.normalized == right.normalized && !left.normalized.is_empty() {
         return 100;
     }
@@ -1613,6 +1616,31 @@ fn known_equivalent(category: &str, left: &str, right: &str) -> Option<u8> {
             ("ui engine compile", "cpanorama uiengine run script", 76),
             ("ui engine run compiled script", "cpanorama uiengine run script", 82),
             ("lookup sequence", "should update sequences", 65),
+            ("clear hud weapon icon", "clear hudweapon icon", 98),
+            ("disable post processing", "update post processing", 95),
+            ("post process params", "post process query", 86),
+            ("ret to post network data received", "post network data received", 98),
+            ("ret to trace ray", "trace ray", 96),
+            ("ret to draw crosshair", "draw crosshair", 94),
+            ("ret to scope arc", "draw scope overlay", 90),
+            ("ret to scope lens", "draw scope overlay", 90),
+            ("econ item system", "get econ item system", 96),
+            ("ret to enable inventory", "unlock inventory", 88),
+            ("clear deathnotices", "hud death notice clear", 94),
+            ("deathnotice check", "hud death notice clear", 82),
+            ("get player viewmodel arm config for player model", "get player model", 82),
+            ("trace to studio csgo hitgroups priority", "trace handle bullet pen", 84),
+            ("ret hitbox to world transforms", "get transforms for hitbox list", 90),
+            ("get sequence flags", "should update sequences", 72),
+            ("equip glove", "glove apply per tick", 86),
+            ("ret to add viewmodel stattrak", "add stattrak entity", 84),
+            ("load named sky", "update skybox", 92),
+            ("ret hitbox to world transforms", "get transforms for hitbox list", 96),
+            ("get player viewmodel arm config for player model", "get player model", 88),
+            ("ret to add viewmodel stattrak", "add stattrak entity", 90),
+            ("trace to studio csgo hitgroups priority", "trace handle bullet pen", 92),
+            ("ret to setup velocity", "get player interp", 72),
+            ("client side addons mask", "set player model", 68),
         ],
         _ => &[],
     };
@@ -1620,6 +1648,36 @@ fn known_equivalent(category: &str, left: &str, right: &str) -> Option<u8> {
         .iter()
         .find(|(from, to, _)| left == *from && right == *to)
         .map(|(_, _, score)| *score)
+}
+
+/// Source1-only hooks/globals for which a fuzzy spelling match is actively
+/// misleading. They stay missing until a behavioral Source2 equivalent is
+/// verified in Hex-Rays.
+fn requires_verified_pattern_mapping(normalized: &str) -> bool {
+    matches!(
+        normalized,
+        "smoke count"
+            | "tls slots"
+            | "free thread id"
+            | "allocate thread id"
+            | "set clantag"
+            | "reveal ranks"
+            | "modifier table"
+            | "modifier table find"
+            | "modifier table add string"
+            | "interp clamp"
+            | "animstate update setabsagles"
+            | "ret to console print"
+            | "ret to draw notify"
+            | "ret to add notify"
+            | "ret is box visible"
+            | "ret to cam think"
+            | "msg voicedata constructor"
+            | "get checksum"
+            | "cs player pred map"
+            | "update layer order preset"
+            | "is ready"
+    )
 }
 
 fn normalized_similarity(left: &str, right: &str) -> f64 {

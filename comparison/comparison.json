@@ -1,5 +1,5 @@
 {
-  "generated_at": 1787788578,
+  "generated_at": 1787789967,
   "csgo_root": "\\\\?\\D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\sources\\CSGO\\fatality-source-fixed",
   "cs2_root": "\\\\?\\D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\cs2-universal-offsets\\target\\release\\include",
   "errors": [],
@@ -4322,8 +4322,8 @@
       "csgo_count": 261,
       "cs2_count": 711,
       "exact": 5,
-      "similar": 117,
-      "missing": 139,
+      "similar": 113,
+      "missing": 143,
       "rows": [
         {
           "csgo": {
@@ -4500,18 +4500,8 @@
             "line": 142,
             "raw": "constexpr uint64_t sig_allocate_thread_id = 0xebbe2b099bac1649; //t.me/anonteam1337"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "AllocateAttributeList",
-              "value": "840608",
-              "module": "scenesystem.dll",
-              "context": "",
-              "confidence": 41,
-              "source": "patterns/patterns.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -4788,6 +4778,15 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "hud_death_notice_clear",
+              "value": "1223322706",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 94,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "ClearHUDWeaponIcon",
               "value": "14913424",
               "module": "client.dll",
@@ -4816,7 +4815,7 @@
               "value": "14913424",
               "module": "client.dll",
               "context": "__int64 __fastcall ClearHUDWeaponIcon(__int64 a1, int a2, __int64 a3)",
-              "confidence": 71,
+              "confidence": 98,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -4836,20 +4835,29 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "SetPlayerModel",
+              "value": "8090137",
+              "module": "client.dll",
+              "context": "void __fastcall SetPlayerModel(__int64 a1, const char *a2)",
+              "confidence": 68,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
+              "name": "set_player_model",
+              "value": "1244366763",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 68,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "ClientSidePredict",
               "value": "416848",
               "module": "engine2.dll",
               "context": "",
               "confidence": 43,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "Client_DispatchSpawn",
-              "value": "22234256",
-              "module": "client.dll",
-              "context": "__int64 __fastcall Client_DispatchSpawn(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)",
-              "confidence": 35,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -5054,27 +5062,8 @@
             "line": 99,
             "raw": "constexpr uint64_t sig_cs_player_pred_map = 0x9adff1132c3cedb0; //t.me/anonteam1337"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetPlayerTeamName",
-              "value": "15947424",
-              "module": "client.dll",
-              "context": "",
-              "confidence": 36,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "SetPlayerReady",
-              "value": "16198576",
-              "module": "client.dll",
-              "context": "char __fastcall SetPlayerReady(__int64 a1, __int64 a2)",
-              "confidence": 36,
-              "source": "patterns/patterns.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -5174,7 +5163,7 @@
               "value": "1223322706",
               "module": "client.dll",
               "context": "",
-              "confidence": 41,
+              "confidence": 82,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -5212,7 +5201,7 @@
               "value": "16215392",
               "module": "client.dll",
               "context": "void __fastcall UpdatePostProcessing(__int64 a1, _BYTE *a2)",
-              "confidence": 63,
+              "confidence": 95,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -5301,7 +5290,7 @@
               "value": "17927360",
               "module": "client.dll",
               "context": "__int64 GetEconItemSystem()",
-              "confidence": 70,
+              "confidence": 96,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -5450,6 +5439,15 @@
           },
           "status": "similar",
           "candidates": [
+            {
+              "name": "GloveApply_PerTick",
+              "value": "12642160",
+              "module": "client.dll",
+              "context": "void __fastcall GloveApply_PerTick(__int64 a1)",
+              "confidence": 86,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
             {
               "name": "SetupMove",
               "value": "14063520",
@@ -5834,27 +5832,8 @@
             "line": 78,
             "raw": "constexpr uint64_t sig_get_checksum = 0x2b235adcef40a112; //t.me/anonteam1337"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "GetClientSystem",
-              "value": "17373680",
-              "module": "client.dll",
-              "context": "__int64 *GetClientSystem()",
-              "confidence": 36,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "get_usercmd",
-              "value": "9523936",
-              "module": "client.dll",
-              "context": "",
-              "confidence": 35,
-              "source": "patterns/patterns.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -6147,8 +6126,18 @@
             "line": 208,
             "raw": "constexpr uint64_t sig_get_player_viewmodel_arm_config_for_player_model = 0xeaf555c797db5651; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "GetPlayerModel",
+              "value": "15937232",
+              "module": "client.dll",
+              "context": "char *__fastcall GetPlayerModel(__int64 a1, __int64 a2)",
+              "confidence": 82,
+              "source": "patterns/patterns.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -6313,6 +6302,15 @@
           },
           "status": "similar",
           "candidates": [
+            {
+              "name": "ShouldUpdateSequences",
+              "value": "1374544",
+              "module": "animationsystem.dll",
+              "context": "__int64 __fastcall ShouldUpdateSequences(__int64 a1, __int64 a2, __int64 a3)",
+              "confidence": 72,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
             {
               "name": "GetServerName",
               "value": "15969024",
@@ -6762,18 +6760,8 @@
             "line": 84,
             "raw": "constexpr uint64_t sig_is_ready = 0x844414dc8356c216; //t.me/anonteam1337"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "IsOverwatch",
-              "value": "16069072",
-              "module": "client.dll",
-              "context": "",
-              "confidence": 35,
-              "source": "patterns/patterns.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -6998,6 +6986,15 @@
           },
           "status": "similar",
           "candidates": [
+            {
+              "name": "UpdateSkybox",
+              "value": "2537264",
+              "module": "client.dll",
+              "context": "__int64 __fastcall UpdateSkybox(__int64 a1)",
+              "confidence": 92,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
             {
               "name": "GiveNamedItem",
               "value": "10992896",
@@ -7330,18 +7327,8 @@
             "line": 212,
             "raw": "constexpr uint64_t sig_msg_voicedata_constructor = 0xda3234911b157b58; //t.me/anonteam1337"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "Constructor",
-              "value": "15121216",
-              "module": "client.dll",
-              "context": "",
-              "confidence": 37,
-              "source": "patterns/patterns.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -7548,7 +7535,7 @@
               "value": "1886768",
               "module": "client.dll",
               "context": "void *__fastcall PostProcessQuery(void *state, void *out, unsigned int key, void *def)",
-              "confidence": 56,
+              "confidence": 86,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -7836,8 +7823,27 @@
             "line": 205,
             "raw": "constexpr uint64_t sig_ret_hitbox_to_world_transforms = 0xd944c1fb78f2d004; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "GetTransformsForHitboxList",
+              "value": "10932992",
+              "module": "client.dll",
+              "context": "char __fastcall GetTransformsForHitboxList(__int64 a1, __int64 a2, int *a3)",
+              "confidence": 90,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
+              "name": "get_transforms_for_hitbox_list",
+              "value": "10932992",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 90,
+              "source": "patterns/patterns.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -7864,18 +7870,8 @@
             "line": 55,
             "raw": "constexpr uint64_t sig_ret_to_add_notify = 0x3e5770e2b6a9782d; //t.me/anonteam1337"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "FrameStageNotify",
-              "value": "11686272",
-              "module": "client.dll",
-              "context": "",
-              "confidence": 36,
-              "source": "patterns/patterns.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -7888,8 +7884,18 @@
             "line": 94,
             "raw": "constexpr uint64_t sig_ret_to_add_viewmodel_stattrak = 0x6a6162f1877ad02a; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "AddStattrakEntity",
+              "value": "8228080",
+              "module": "client.dll",
+              "context": "char __fastcall AddStattrakEntity(__int64 a1, __int64 a2)",
+              "confidence": 84,
+              "source": "patterns/patterns.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -7937,7 +7943,7 @@
               "value": "8384336",
               "module": "client.dll",
               "context": "bool __fastcall DrawCrosshair(_QWORD *a1)",
-              "confidence": 55,
+              "confidence": 94,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -7984,7 +7990,7 @@
               "value": "7646512",
               "module": "client.dll",
               "context": "char __fastcall UnlockInventory(__int64 a1)",
-              "confidence": 36,
+              "confidence": 88,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -8064,7 +8070,7 @@
               "value": "12158816",
               "module": "client.dll",
               "context": "",
-              "confidence": 67,
+              "confidence": 98,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -8083,6 +8089,15 @@
           },
           "status": "similar",
           "candidates": [
+            {
+              "name": "DrawScopeOverlay",
+              "value": "9126688",
+              "module": "client.dll",
+              "context": "__int64 __fastcall DrawScopeOverlay(__int64 a1, __int64 a2)",
+              "confidence": 90,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
             {
               "name": "render_scope",
               "value": "9126688",
@@ -8108,6 +8123,15 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "DrawScopeOverlay",
+              "value": "9126688",
+              "module": "client.dll",
+              "context": "__int64 __fastcall DrawScopeOverlay(__int64 a1, __int64 a2)",
+              "confidence": 90,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "render_scope",
               "value": "9126688",
               "module": "client.dll",
@@ -8129,8 +8153,18 @@
             "line": 85,
             "raw": "constexpr uint64_t sig_ret_to_setup_velocity = 0xc278b4f361afaf1a; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "GetPlayerInterp",
+              "value": "9504336",
+              "module": "client.dll",
+              "context": "float __fastcall GetPlayerInterp(__int64 a1)",
+              "confidence": 72,
+              "source": "patterns/patterns.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -8150,7 +8184,7 @@
               "value": "10359712",
               "module": "client.dll",
               "context": "",
-              "confidence": 49,
+              "confidence": 96,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -8395,36 +8429,8 @@
             "line": 75,
             "raw": "constexpr uint64_t sig_set_clantag = 0x64ede7812291d2bc; //t.me/anonteam1337"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "SetPawn",
-              "value": "11746144",
-              "module": "server.dll",
-              "context": "",
-              "confidence": 38,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "SetString",
-              "value": "10334288",
-              "module": "client.dll",
-              "context": "__int64 __fastcall SetString(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
-              "confidence": 38,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "set_info",
-              "value": "1062736",
-              "module": "engine2.dll",
-              "context": "",
-              "confidence": 38,
-              "source": "patterns/patterns.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -8921,8 +8927,18 @@
             "line": 95,
             "raw": "constexpr uint64_t sig_trace_to_studio_csgo_hitgroups_priority = 0x2a02701bea9446a4; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "TraceHandleBulletPen",
+              "value": "8864016",
+              "module": "client.dll",
+              "context": "char __fastcall TraceHandleBulletPen(__int64 a1, float *a2, __int64 a3, int a4, __int64 a5)",
+              "confidence": 84,
+              "source": "patterns/patterns.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -9269,18 +9285,8 @@
             "line": 112,
             "raw": "constexpr uint64_t sig_update_layer_order_preset = 0xd3928a0a815258ef; //t.me/anonteam1337"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "UpdateLightObject",
-              "value": "1676688",
-              "module": "scenesystem.dll",
-              "context": "",
-              "confidence": 35,
-              "source": "patterns/patterns.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
@@ -9293,18 +9299,8 @@
             "line": 38,
             "raw": "MFUNC( update_layer_order_preset( int32_t index, int32_t sequence ), void( __thiscall* )( void*, int32_t, int32_t ), make_offset_multi( \"client.dll\", sig_update_layer_order_preset ) )( index, sequence );"
           },
-          "status": "similar",
-          "candidates": [
-            {
-              "name": "UpdateLightObject",
-              "value": "1676688",
-              "module": "scenesystem.dll",
-              "context": "",
-              "confidence": 35,
-              "source": "patterns/patterns.json",
-              "line": 0
-            }
-          ]
+          "status": "missing",
+          "candidates": []
         },
         {
           "csgo": {
