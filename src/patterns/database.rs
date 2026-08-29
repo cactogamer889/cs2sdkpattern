@@ -1449,7 +1449,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern { name: "CBaseEntity_SetGravityScale", module: "server.dll", needle: "48 89 5C 24 08 57 48 83 EC 30 F3 0F 10 81 FC 03 00 00 48 8B F9 0F 29 74 24 20 0F 28 F1 0F 2E C6 7A 02 74 27", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "CBaseEntity_SetMoveType", module: "server.dll", needle: "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 41 0F B6 F0", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "CBaseFilter_InputTestActivator", module: "server.dll", needle: "48 89 5C 24 ? 57 48 83 EC ? 4C 8B 02", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D 0D FF 4D 01 48 8D 54 24 40 48 8B 01 FF 50 60 48 8B 54 24 40 48 8B CB E8 F5 20 00 00", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall sub_180B31380(__int64 a1, __int64 a2)" },
+Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D 7D 02 4E 01 48 8D 54 24 40 48 8B 01 FF 50 60 48 8B 54 24 40 48 8B CB E8 F5 20 00 00", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall sub_180B31010(__int64 a1, __int64 a2)" },
     Pattern { name: "CBasePlayerController_SetPawn", module: "server.dll", needle: "44 88 4C 24 ? 53 57 41 54 41 56 41 57 48 83 EC", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "CBasePlayerPawn_GetEyeAngles", module: "server.dll", needle: "48 89 5C 24 ? 57 48 81 EC ? ? ? ? 48 8B F9 48 8B DA 48 8B 89 ? ? ? ? 48 85 C9", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "CBasePlayerPawn_RemovePlayerItem", module: "server.dll", needle: "48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 ? 57 48 83 EC ? 48 8B DA 48 8B F9 E8", resolve: NONE, extra_off: 0, prototype: "" },
@@ -1762,4 +1762,9 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern { name: "GetConfirmedMatchPlayerCount", module: "client.dll", needle: "48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 48 83 C1", resolve: NONE, extra_off: 0, prototype: "int GetConfirmedMatchPlayerCount()" },
     Pattern { name: "GetReachableDataCenters", module: "client.dll", needle: "48 89 54 24 ? 53 55 56 57 41 54 41 57", resolve: NONE, extra_off: 0, prototype: "void __fastcall GetReachableDataCenters(__int64 a1, void *out)" },
     Pattern { name: "Engine_RunCommand", module: "engine2.dll", needle: "48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 41 56 41 57 48 81 EC ? ? ? ? 0F 29 70 ? 41 0F B6 E9", resolve: NONE, extra_off: 0, prototype: "void __fastcall Engine_RunCommand(__int64 a1, unsigned int channel, const char *command, char flags, __int64 a5, __int64 a6)" },
+
+    // --- blegacyatt additions (valid build 14178, 1/1 per IDA) ---
+    Pattern { name: "RenderSmoke", module: "client.dll", needle: "48 89 5C 24 28 48 89 44 24 20 E8 ? ? ? ? 48 8B 5C 24 60", resolve: REL32_1, extra_off: 0, prototype: "void __fastcall RenderSmoke()" },
+    Pattern { name: "PhysicsRunThink_Controller", module: "client.dll", needle: "48 89 5C 24 20 57 48 81 EC D0 06 00 00 48 8B 01", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall PhysicsRunThink_Controller(__int64 a1)" },
+    Pattern { name: "C_EconEntity_BuildLegacyWeaponSkinMaterial", module: "client.dll", needle: "40 55 53 41 57 48 8D AC 24 00 FE FF FF 48 81 EC 00 03 00 00 44 0F B6 FA 48 8B D9", resolve: NONE, extra_off: 0, prototype: "void __fastcall C_EconEntity_BuildLegacyWeaponSkinMaterial(__int64 a1, __int64 a2)" },
 ];

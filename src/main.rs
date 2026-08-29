@@ -59,8 +59,9 @@ struct Args {
 
     /// Output directory — the SDK is laid out as an `include/` tree
     /// so the repo can be consumed as a git submodule.
-    #[arg(short, long, default_value = "include")]
-    output: PathBuf,
+    /// Defaults to `include/` beside the executable, independent of cwd.
+    #[arg(short, long)]
+    output: Option<PathBuf>,
 
     #[arg(short, long, default_value = "cs2.exe")]
     process_name: String,
@@ -83,7 +84,13 @@ fn main() -> Result<()> {
     let args = Args::parse();
 
     let now = Local::now();
-    let out_dir = args.output.clone();
+    let out_dir = match args.output.clone() {
+        Some(path) => path,
+        None => std::env::current_exe()?
+            .parent()
+            .context("executable has no parent directory")?
+            .join("include"),
+    };
     let schemas_dir  = out_dir.join("schemas");
     let sig_dir      = out_dir.join("patterns");
     let off_dir      = out_dir.join("offsets");
