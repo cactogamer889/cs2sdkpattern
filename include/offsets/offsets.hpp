@@ -49,14 +49,12 @@ namespace offsets {
         constexpr std::ptrdiff_t ViewMatrix = 0x23CB830;
         constexpr std::ptrdiff_t ViewRender = 0x23CB898;
         constexpr std::ptrdiff_t WeaponC4 = 0x233EF10;
-        constexpr std::ptrdiff_t add_entity = 0x1AE84D0;
         constexpr std::ptrdiff_t create_move = 0x59BF646;
         constexpr std::ptrdiff_t csgo_input = 0x23DBC80;
         constexpr std::ptrdiff_t dynamic_light_manager = 0x23BB410;
         constexpr std::ptrdiff_t entity_list = 0x2239730;
         constexpr std::ptrdiff_t game_entity_system = 0x2571230;
         constexpr std::ptrdiff_t game_event_get_controller = 0x1AEB1B0;
-        constexpr std::ptrdiff_t game_event_get_pawn = 0x1AEB1B8;
         constexpr std::ptrdiff_t game_event_manager = 0x20A3740;
         constexpr std::ptrdiff_t game_rules = 0x23C5D28;
         constexpr std::ptrdiff_t game_trace_manager = 0x20A33F8;
@@ -155,7 +153,6 @@ namespace offsets {
         constexpr std::ptrdiff_t frame_input_ring_idx = 0x90E16C;
         constexpr std::ptrdiff_t pBuildNumber = 0x60F594;
         constexpr std::ptrdiff_t pNetworkGameClient = 0x90D4B0;
-        constexpr std::ptrdiff_t pPVSManager = 0x615E00;
         constexpr std::ptrdiff_t pWindowHeight = 0x9118DC;
         constexpr std::ptrdiff_t pWindowWidth = 0x9118D8;
     }
@@ -244,8 +241,6 @@ namespace offsets {
         constexpr std::ptrdiff_t RenderingPipelines_001 = 0x667F10;
         constexpr std::ptrdiff_t SceneSystem_002 = 0x911530;
         constexpr std::ptrdiff_t SceneUtils_001 = 0x668DD0;
-        constexpr std::ptrdiff_t draw_scene_object = 0x5D8430;
-        constexpr std::ptrdiff_t generate_primitives = 0x5D8448;
         constexpr std::ptrdiff_t light_data_queue = 0x9133E8;
         constexpr std::ptrdiff_t pSceneSystem = 0x911530;
     }

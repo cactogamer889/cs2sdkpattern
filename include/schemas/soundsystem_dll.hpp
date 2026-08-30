@@ -3,7 +3,7 @@
 // module:        soundsystem.dll
 // classes:       150
 // enums:         27
-// generated_at:  2026-08-26T23:04:37.359716700+00:00
+// generated_at:  2026-08-28T21:32:47.411123800+00:00
 //
 // Use:
 //   auto* pawn = reinterpret_cast<C_CSPlayerPawn*>(addr);
@@ -429,16 +429,6 @@ namespace soundsystem {
         Gate = 0x1, // MPropertyFriendlyName
     };
 
-    // SndBeatTimeSignature_t
-    //   fields: 2
-    //   size: 0x2
-    //   @MGetKV3ClassDefaults
-    class SndBeatTimeSignature_t {
-    public:
-        SCHEMA_FIELD(std::uint8_t                    , nNumerator                                      , 0x0) // uint8 [MPropertyFriendlyName]
-        SCHEMA_FIELD(std::uint8_t                    , nDenominator                                    , 0x1) // uint8 [MPropertyFriendlyName]
-    };
-
     // VMixOscDesc_t
     //   fields: 3
     //   size: 0xC
@@ -450,92 +440,64 @@ namespace soundsystem {
         SCHEMA_FIELD(float                           , m_flPhase                                       , 0x8) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
     };
 
-    // CSosGroupActionSchema
-    //   fields: 0
-    //   size: 0x8
-    //   @MGetKV3ClassDefaults
-    class CSosGroupActionSchema {
-    public:
-    };
-
-    // CVoiceContainerTapePlayer
+    // CAudioSentence
     //   fields: 4
-    //   size: 0xC0
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CVoiceContainerTapePlayer {
-    public:
-        SCHEMA_FIELD(bool                            , m_bShouldWraparound                             , 0x80) // bool
-        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCVoiceContainerBase>, m_sourceAudio                                   , 0x88) // CStrongHandle<InfoForResourceTypeCVoiceContainerBase>
-        SCHEMA_FIELD(float                           , m_flTapeSpeedAttackTime                         , 0x90) // float32
-        SCHEMA_FIELD(float                           , m_flTapeSpeedReleaseTime                        , 0x94) // float32
-    };
-
-    // CVMixEffectChainProcessorDesc
-    //   fields: 1
-    //   size: 0x28
-    //   @MGetKV3ClassDefaults
-    class CVMixEffectChainProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixEffectChainDesc_t           , m_desc                                          , 0x20) // VMixEffectChainDesc_t
-    };
-
-    // CVoiceContainerAmpedDecayingSineWave
-    //   fields: 1
-    //   size: 0x80
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerAmpedDecayingSineWave {
-    public:
-        SCHEMA_FIELD(float                           , m_flGainAmount                                  , 0x78) // float32 [MPropertyFriendlyName, MPropertyDescription]
-    };
-
-    // CAudioEmphasisSample
-    //   fields: 2
-    //   size: 0x8
-    //   @MGetKV3ClassDefaults
-    class CAudioEmphasisSample {
-    public:
-        SCHEMA_FIELD(float                           , m_flTime                                        , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_flValue                                       , 0x4) // float32
-    };
-
-    // CVoiceContainerSet
-    //   fields: 1
     //   size: 0xA0
     //   @MGetKV3ClassDefaults
+    class CAudioSentence {
+    public:
+        SCHEMA_FIELD(bool                            , m_bShouldVoiceDuck                              , 0x0) // bool
+        SCHEMA_FIELD(CUtlVector<CAudioPhonemeTag>    , m_RunTimePhonemes                               , 0x8) // CUtlVector<CAudioPhonemeTag>
+        SCHEMA_FIELD(CUtlVector<CAudioEmphasisSample>, m_EmphasisSamples                               , 0x20) // CUtlVector<CAudioEmphasisSample>
+        SCHEMA_FIELD(CAudioMorphData                 , m_morphData                                     , 0x38) // CAudioMorphData
+    };
+
+    // CVsndRadioButtonSlot
+    //   fields: 10
+    //   size: 0x88
+    //   @MGetKV3ClassDefaults
+    class CVsndRadioButtonSlot {
+    public:
+        SCHEMA_FIELD(bool                            , m_bEnableVsnd                                   , 0x0) // bool [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(CSoundContainerReference        , m_vsnd                                          , 0x8) // CSoundContainerReference [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bEnableEndcap                                 , 0x28) // bool [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(CSoundContainerReference        , m_endcapVsnd                                    , 0x30) // CSoundContainerReference [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bEnableLoopcap                                , 0x50) // bool [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(CSoundContainerReference        , m_loopcapVsnd                                   , 0x58) // CSoundContainerReference [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(std::int32_t                    , m_group                                         , 0x78) // int32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_volume                                        , 0x7C) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_fadeOut                                       , 0x80) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(EVsndPlaybackMode               , m_mode                                          , 0x84) // EVsndPlaybackMode [MPropertyFriendlyName]
+    };
+
+    // CVMixControlInputArray
+    //   fields: 1
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class CVMixControlInputArray {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nArrayIndex                                   , 0x10) // int32
+    };
+
+    // CVoiceContainerVMixSnd
+    //   fields: 0
+    //   size: 0x1D8
+    //   @MGetKV3ClassDefaults
     //   @MPropertyFriendlyName
     //   @MPropertyDescription
-    class CVoiceContainerSet {
-    public:
-        SCHEMA_FIELD(CUtlVector<CVoiceContainerSetElement>, m_soundsToPlay                                  , 0x70) // CUtlVector<CVoiceContainerSetElement> [MPropertyFriendlyName]
-    };
-
-    // CVMixAutoFilterProcessorDesc
-    //   fields: 1
-    //   size: 0x50
-    //   @MGetKV3ClassDefaults
-    class CVMixAutoFilterProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixAutoFilterDesc_t            , m_desc                                          , 0x20) // VMixAutoFilterDesc_t
-    };
-
-    // CVMixImpulseResponseInput
-    //   fields: 0
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class CVMixImpulseResponseInput {
+    class CVoiceContainerVMixSnd {
     public:
     };
 
-    // CVMixDynamicsCompressorProcessorDesc
-    //   fields: 1
-    //   size: 0x48
+    // SndBeatEventKeyedMidiNotes_t
+    //   fields: 3
+    //   size: 0x18
     //   @MGetKV3ClassDefaults
-    class CVMixDynamicsCompressorProcessorDesc {
+    class SndBeatEventKeyedMidiNotes_t {
     public:
-        SCHEMA_FIELD(VMixDynamicsCompressorDesc_t    , m_desc                                          , 0x20) // VMixDynamicsCompressorDesc_t
+        SCHEMA_FIELD(std::uint8_t                    , m_nStatus                                       , 0x10) // uint8 [MPropertyFriendlyName]
+        SCHEMA_FIELD(std::uint8_t                    , m_nNote                                         , 0x11) // uint8 [MPropertyFriendlyName]
+        SCHEMA_FIELD(std::uint8_t                    , m_nVelocity                                     , 0x12) // uint8 [MPropertyFriendlyName]
     };
 
     // CSndBeatPatternManager
@@ -549,50 +511,6 @@ namespace soundsystem {
         SCHEMA_FIELD(CUtlVector<CSndBeatTrack>       , m_vecActiveTracks                               , 0x70) // CUtlVector<CSndBeatTrack> [MPropertyFriendlyName, MVDataPromoteField]
     };
 
-    // KeyGroup_t
-    //   fields: 5
-    //   size: 0x10
-    class KeyGroup_t {
-    public:
-        SCHEMA_FIELD(std::uint8_t                    , nCenterNote                                     , 0x0) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , nMinNote                                        , 0x1) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , nMaxNote                                        , 0x2) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , nNumVelocityZones                               , 0x3) // uint8
-        SCHEMA_FIELD(VelocityZone_t*                 , pVelocityZones                                  , 0x8) // VelocityZone_t*
-    };
-
-    // CRandomPannerControls
-    //   fields: 5
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CRandomPannerControls {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_panningControlInputName                       , 0x0) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_volumeControlInputName                        , 0x8) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flMinVolume                                   , 0x10) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flMaxVolume                                   , 0x14) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_strVectorStackParam                           , 0x18) // CUtlString [MPropertyFriendlyName]
-    };
-
-    // CVMixNameInputMeter
-    //   fields: 1
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class CVMixNameInputMeter {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nValueIndex                                   , 0x10) // int32
-    };
-
-    // CSoundInfoHeader
-    //   fields: 0
-    //   size: 0x1
-    //   @MGetKV3ClassDefaults
-    class CSoundInfoHeader {
-    public:
-    };
-
     // CVMixSubgraphSwitchProcessorDesc
     //   fields: 1
     //   size: 0x58
@@ -602,175 +520,46 @@ namespace soundsystem {
         SCHEMA_FIELD(VMixSubgraphSwitchDesc_t        , m_desc                                          , 0x20) // VMixSubgraphSwitchDesc_t
     };
 
-    // CVMixSteamAudioDirectProcessorDesc
-    //   fields: 0
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class CVMixSteamAudioDirectProcessorDesc {
-    public:
-    };
-
-    // CVMixOscProcessorDesc
-    //   fields: 1
-    //   size: 0x30
-    //   @MGetKV3ClassDefaults
-    class CVMixOscProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixOscDesc_t                   , m_desc                                          , 0x20) // VMixOscDesc_t
-    };
-
-    // VMixSubgraphSwitchDesc_t
-    //   fields: 6
-    //   size: 0x38
-    //   @MGetKV3ClassDefaults
-    class VMixSubgraphSwitchDesc_t {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString
-        SCHEMA_FIELD(::CUtlString                    , m_effectName                                    , 0x8) // CUtlString
-        SCHEMA_FIELD(CUtlVector<CUtlString>          , m_subgraphs                                     , 0x10) // CUtlVector<CUtlString>
-        SCHEMA_FIELD(VMixSubgraphSwitchInterpolationType_t, m_interpolationMode                             , 0x28) // VMixSubgraphSwitchInterpolationType_t
-        SCHEMA_FIELD(bool                            , m_bOnlyTailsOnFadeOut                           , 0x2C) // bool
-        SCHEMA_FIELD(float                           , m_flInterpolationTime                           , 0x30) // float32
-    };
-
-    // VMixDynamicsCompressorDesc_t
+    // CVoiceContainerShapedNoise
     //   fields: 9
-    //   size: 0x24
-    //   @MGetKV3ClassDefaults
-    class VMixDynamicsCompressorDesc_t {
-    public:
-        SCHEMA_FIELD(float                           , m_fldbOutputGain                                , 0x0) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_fldbCompressionThreshold                      , 0x4) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_fldbKneeWidth                                 , 0x8) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flCompressionRatio                            , 0xC) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flAttackTimeMS                                , 0x10) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flReleaseTimeMS                               , 0x14) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flRMSTimeMS                                   , 0x18) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flWetMix                                      , 0x1C) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bPeakMode                                     , 0x20) // bool [MPropertyFriendlyName]
-    };
-
-    // CVMixVocoderProcessorDesc
-    //   fields: 1
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    class CVMixVocoderProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixVocoderDesc_t               , m_desc                                          , 0x20) // VMixVocoderDesc_t
-    };
-
-    // CVMixModDelayProcessorDesc
-    //   fields: 1
-    //   size: 0x50
-    //   @MGetKV3ClassDefaults
-    class CVMixModDelayProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixModDelayDesc_t              , m_desc                                          , 0x20) // VMixModDelayDesc_t
-    };
-
-    // VMixDualCompressorDesc_t
-    //   fields: 5
-    //   size: 0x34
-    //   @MGetKV3ClassDefaults
-    class VMixDualCompressorDesc_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flRMSTimeMS                                   , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_fldbKneeWidth                                 , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_flWetMix                                      , 0x8) // float32
-        SCHEMA_FIELD(bool                            , m_bPeakMode                                     , 0xC) // bool
-        SCHEMA_FIELD(VMixDynamicsBand_t              , m_bandDesc                                      , 0x10) // VMixDynamicsBand_t
-    };
-
-    // CVsndTriggerSlot
-    //   fields: 9
-    //   size: 0x88
-    //   @MGetKV3ClassDefaults
-    class CVsndTriggerSlot {
-    public:
-        SCHEMA_FIELD(bool                            , m_bEnableVsnd                                   , 0x0) // bool [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(CSoundContainerReference        , m_vsnd                                          , 0x8) // CSoundContainerReference [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bEnableEndcap                                 , 0x28) // bool [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(CSoundContainerReference        , m_endcapVsnd                                    , 0x30) // CSoundContainerReference [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bEnableLoopcap                                , 0x50) // bool [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(CSoundContainerReference        , m_loopcapVsnd                                   , 0x58) // CSoundContainerReference [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_volume                                        , 0x78) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_fadeOut                                       , 0x7C) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(EVsndTriggerMode                , m_mode                                          , 0x80) // EVsndTriggerMode [MPropertyFriendlyName]
-    };
-
-    // CVMixCurveHeader
-    //   fields: 2
-    //   size: 0x8
-    //   @MGetKV3ClassDefaults
-    class CVMixCurveHeader {
-    public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nControlPointCount                            , 0x0) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nControlPointStart                            , 0x4) // uint32
-    };
-
-    // CVoiceContainerDefault
-    //   fields: 0
-    //   size: 0x70
+    //   size: 0x148
     //   @MGetKV3ClassDefaults
     //   @MPropertyFriendlyName
     //   @MPropertyDescription
-    class CVoiceContainerDefault {
+    class CVoiceContainerShapedNoise {
     public:
+        SCHEMA_FIELD(bool                            , m_bUseCurveForFrequency                         , 0x70) // bool
+        SCHEMA_FIELD(float                           , m_flFrequency                                   , 0x74) // float32 [MPropertySuppressExpr]
+        SCHEMA_FIELD(CPiecewiseCurve                 , m_frequencySweep                                , 0x78) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bUseCurveForResonance                         , 0xB8) // bool
+        SCHEMA_FIELD(float                           , m_flResonance                                   , 0xBC) // float32 [MPropertySuppressExpr]
+        SCHEMA_FIELD(CPiecewiseCurve                 , m_resonanceSweep                                , 0xC0) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bUseCurveForAmplitude                         , 0x100) // bool
+        SCHEMA_FIELD(float                           , m_flGainInDecibels                              , 0x104) // float32 [MPropertySuppressExpr]
+        SCHEMA_FIELD(CPiecewiseCurve                 , m_gainSweep                                     , 0x108) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
     };
 
-    // VMixAutoFilterDesc_t
-    //   fields: 8
-    //   size: 0x2C
-    //   @MGetKV3ClassDefaults
-    class VMixAutoFilterDesc_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flEnvelopeAmount                              , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_flAttackTimeMS                                , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_flReleaseTimeMS                               , 0x8) // float32
-        SCHEMA_FIELD(VMixFilterDesc_t                , m_filter                                        , 0xC) // VMixFilterDesc_t
-        SCHEMA_FIELD(float                           , m_flLFOAmount                                   , 0x1C) // float32
-        SCHEMA_FIELD(float                           , m_flLFORate                                     , 0x20) // float32
-        SCHEMA_FIELD(float                           , m_flPhase                                       , 0x24) // float32
-        SCHEMA_FIELD(VMixLFOShape_t                  , m_nLFOShape                                     , 0x28) // VMixLFOShape_t
-    };
-
-    // VMixEffectChainDesc_t
+    // VMixPresetDSPDesc_t
     //   fields: 1
-    //   size: 0x8
+    //   size: 0x10
     //   @MGetKV3ClassDefaults
-    class VMixEffectChainDesc_t {
+    class VMixPresetDSPDesc_t {
     public:
         SCHEMA_FIELD(::CUtlString                    , m_effectName                                    , 0x0) // CUtlString
     };
 
-    // CVMixShaperProcessorDesc
-    //   fields: 1
-    //   size: 0x38
-    //   @MGetKV3ClassDefaults
-    class CVMixShaperProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixShaperDesc_t                , m_desc                                          , 0x20) // VMixShaperDesc_t
-    };
-
-    // CVMixSteamAudioHybridReverbProcessorDesc
-    //   fields: 0
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class CVMixSteamAudioHybridReverbProcessorDesc {
-    public:
-    };
-
-    // CVoiceContainerMultiBlender
-    //   fields: 3
-    //   size: 0xB0
+    // CSosGroupActionLimitSchema
+    //   fields: 5
+    //   size: 0x18
     //   @MGetKV3ClassDefaults
     //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerMultiBlender {
+    class CSosGroupActionLimitSchema {
     public:
-        SCHEMA_FIELD(CSoundContainerReferenceArray   , m_soundsToPlay                                  , 0x70) // CSoundContainerReferenceArray [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flBlendFactor                                 , 0xA8) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flCrossover                                   , 0xAC) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(std::int32_t                    , m_nMaxCount                                     , 0x8) // int32
+        SCHEMA_FIELD(SosActionStopType_t             , m_nStopType                                     , 0xC) // SosActionStopType_t
+        SCHEMA_FIELD(SosActionLimitSortType_t        , m_nSortType                                     , 0x10) // SosActionLimitSortType_t
+        SCHEMA_FIELD(bool                            , m_bStopImmediate                                , 0x14) // bool
+        SCHEMA_FIELD(bool                            , m_bCountStopped                                 , 0x15) // bool [MPropertyFriendlyName]
     };
 
     // CSosGroupActionSetSoundeventParameterSchema
@@ -787,29 +576,40 @@ namespace soundsystem {
         SCHEMA_FIELD(SosActionSetParamSortType_t     , m_nSortType                                     , 0x20) // SosActionSetParamSortType_t
     };
 
-    // CVoiceContainerEnvelopeAnalyzer
-    //   fields: 3
-    //   size: 0x58
+    // CVMixPresetDSPProcessorDesc
+    //   fields: 1
+    //   size: 0x30
     //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerEnvelopeAnalyzer {
+    class CVMixPresetDSPProcessorDesc {
     public:
-        SCHEMA_FIELD(EMode_t                         , m_mode                                          , 0x48) // EMode_t [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_fAnalysisWindowMs                             , 0x4C) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flThreshold                                   , 0x50) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(VMixPresetDSPDesc_t             , m_desc                                          , 0x20) // VMixPresetDSPDesc_t
     };
 
-    // VMixFreeverbDesc_t
-    //   fields: 4
-    //   size: 0x10
+    // CVMixControlMeter
+    //   fields: 1
+    //   size: 0x18
     //   @MGetKV3ClassDefaults
-    class VMixFreeverbDesc_t {
+    class CVMixControlMeter {
     public:
-        SCHEMA_FIELD(float                           , m_flRoomSize                                    , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_flDamp                                        , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_flWidth                                       , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_flLateReflections                             , 0xC) // float32
+        SCHEMA_FIELD(std::int32_t                    , m_nValueIndex                                   , 0x10) // int32
+    };
+
+    // CVMixControlInput
+    //   fields: 1
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class CVMixControlInput {
+    public:
+        SCHEMA_FIELD(float                           , m_flDefaultValue                                , 0x10) // float32
+    };
+
+    // CVMixShaperProcessorDesc
+    //   fields: 1
+    //   size: 0x38
+    //   @MGetKV3ClassDefaults
+    class CVMixShaperProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixShaperDesc_t                , m_desc                                          , 0x20) // VMixShaperDesc_t
     };
 
     // CVoiceContainerVsndRadioButton
@@ -839,15 +639,263 @@ namespace soundsystem {
         SCHEMA_FIELD(CVsndRadioButtonSlot            , m_slot16                                        , 0x870) // CVsndRadioButtonSlot [MPropertyFriendlyName]
     };
 
-    // CSosGroupActionTimeBlockLimitSchema
-    //   fields: 2
-    //   size: 0x10
+    // CVMixDynamics3BandProcessorDesc
+    //   fields: 1
+    //   size: 0xB0
+    //   @MGetKV3ClassDefaults
+    class CVMixDynamics3BandProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixDynamics3BandDesc_t         , m_desc                                          , 0x20) // VMixDynamics3BandDesc_t
+    };
+
+    // CVMixPlateReverbProcessorDesc
+    //   fields: 1
+    //   size: 0x40
+    //   @MGetKV3ClassDefaults
+    class CVMixPlateReverbProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixPlateverbDesc_t             , m_desc                                          , 0x20) // VMixPlateverbDesc_t
+    };
+
+    // CVoiceContainerDefault
+    //   fields: 0
+    //   size: 0x70
     //   @MGetKV3ClassDefaults
     //   @MPropertyFriendlyName
-    class CSosGroupActionTimeBlockLimitSchema {
+    //   @MPropertyDescription
+    class CVoiceContainerDefault {
     public:
-        SCHEMA_FIELD(std::int32_t                    , m_nMaxCount                                     , 0x8) // int32
-        SCHEMA_FIELD(float                           , m_flMaxDuration                                 , 0xC) // float32
+    };
+
+    // SndBeatTimeSignature_t
+    //   fields: 2
+    //   size: 0x2
+    //   @MGetKV3ClassDefaults
+    class SndBeatTimeSignature_t {
+    public:
+        SCHEMA_FIELD(std::uint8_t                    , nNumerator                                      , 0x0) // uint8 [MPropertyFriendlyName]
+        SCHEMA_FIELD(std::uint8_t                    , nDenominator                                    , 0x1) // uint8 [MPropertyFriendlyName]
+    };
+
+    // CVMixDualCompressorProcessorDesc
+    //   fields: 1
+    //   size: 0x58
+    //   @MGetKV3ClassDefaults
+    class CVMixDualCompressorProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixDualCompressorDesc_t        , m_desc                                          , 0x20) // VMixDualCompressorDesc_t
+    };
+
+    // CSosGroupActionSoundeventMinMaxValuesSchema
+    //   fields: 10
+    //   size: 0x40
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CSosGroupActionSoundeventMinMaxValuesSchema {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_strQueryPublicFieldName                       , 0x8) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_strDelayPublicFieldName                       , 0x10) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bExcludeStoppedSounds                         , 0x18) // bool [MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bExcludeDelayedSounds                         , 0x19) // bool [MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bExcludeSoundsBelowThreshold                  , 0x1A) // bool [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flExcludeSoundsMinThresholdValue              , 0x1C) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bExcludSoundsAboveThreshold                   , 0x20) // bool [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flExcludeSoundsMaxThresholdValue              , 0x24) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_strMinValueName                               , 0x28) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_strMaxValueName                               , 0x30) // CUtlString [MPropertyFriendlyName]
+    };
+
+    // VMixDynamicsDesc_t
+    //   fields: 12
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class VMixDynamicsDesc_t {
+    public:
+        SCHEMA_FIELD(float                           , m_fldbGain                                      , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_fldbNoiseGateThreshold                        , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_fldbCompressionThreshold                      , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_fldbLimiterThreshold                          , 0xC) // float32
+        SCHEMA_FIELD(float                           , m_fldbKneeWidth                                 , 0x10) // float32
+        SCHEMA_FIELD(float                           , m_flRatio                                       , 0x14) // float32
+        SCHEMA_FIELD(float                           , m_flLimiterRatio                                , 0x18) // float32
+        SCHEMA_FIELD(float                           , m_flAttackTimeMS                                , 0x1C) // float32
+        SCHEMA_FIELD(float                           , m_flReleaseTimeMS                               , 0x20) // float32
+        SCHEMA_FIELD(float                           , m_flRMSTimeMS                                   , 0x24) // float32
+        SCHEMA_FIELD(float                           , m_flWetMix                                      , 0x28) // float32
+        SCHEMA_FIELD(bool                            , m_bPeakMode                                     , 0x2C) // bool
+    };
+
+    // CVoiceContainerBase
+    //   fields: 2
+    //   size: 0x70
+    //   @MGetKV3ClassDefaults
+    //   @MVDataNodeType
+    //   @MVDataFileExtension
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerBase {
+    public:
+        SCHEMA_FIELD(CVSound                         , m_vSound                                        , 0x28) // CVSound [MPropertySuppressField]
+        SCHEMA_FIELD(CVoiceContainerAnalysisBase*    , m_pEnvelopeAnalyzer                             , 0x68) // CVoiceContainerAnalysisBase* [MPropertySuppressExpr]
+    };
+
+    // CVMixOscProcessorDesc
+    //   fields: 1
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class CVMixOscProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixOscDesc_t                   , m_desc                                          , 0x20) // VMixOscDesc_t
+    };
+
+    // CVMixInputBase
+    //   fields: 1
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class CVMixInputBase {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString
+    };
+
+    // VMixBoxverbDesc_t
+    //   fields: 17
+    //   size: 0x50
+    //   @MGetKV3ClassDefaults
+    class VMixBoxverbDesc_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flSizeMax                                     , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_flSizeMin                                     , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_flComplexity                                  , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_flDiffusion                                   , 0xC) // float32
+        SCHEMA_FIELD(float                           , m_flModDepth                                    , 0x10) // float32
+        SCHEMA_FIELD(float                           , m_flModRate                                     , 0x14) // float32
+        SCHEMA_FIELD(bool                            , m_bParallel                                     , 0x18) // bool
+        SCHEMA_FIELD(VMixFilterDesc_t                , m_filterType                                    , 0x1C) // VMixFilterDesc_t
+        SCHEMA_FIELD(float                           , m_flWidth                                       , 0x2C) // float32
+        SCHEMA_FIELD(float                           , m_flHeight                                      , 0x30) // float32
+        SCHEMA_FIELD(float                           , m_flDepth                                       , 0x34) // float32
+        SCHEMA_FIELD(float                           , m_flFeedbackScale                               , 0x38) // float32
+        SCHEMA_FIELD(float                           , m_flFeedbackWidth                               , 0x3C) // float32
+        SCHEMA_FIELD(float                           , m_flFeedbackHeight                              , 0x40) // float32
+        SCHEMA_FIELD(float                           , m_flFeedbackDepth                               , 0x44) // float32
+        SCHEMA_FIELD(float                           , m_flOutputGain                                  , 0x48) // float32
+        SCHEMA_FIELD(float                           , m_flTaps                                        , 0x4C) // float32
+    };
+
+    // CVMixDiffusorProcessorDesc
+    //   fields: 1
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class CVMixDiffusorProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixDiffusorDesc_t              , m_desc                                          , 0x20) // VMixDiffusorDesc_t
+    };
+
+    // CVoiceContainerSet
+    //   fields: 1
+    //   size: 0xA0
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerSet {
+    public:
+        SCHEMA_FIELD(CUtlVector<CVoiceContainerSetElement>, m_soundsToPlay                                  , 0x70) // CUtlVector<CVoiceContainerSetElement> [MPropertyFriendlyName]
+    };
+
+    // CVMixConvolutionProcessorDesc
+    //   fields: 1
+    //   size: 0x40
+    //   @MGetKV3ClassDefaults
+    class CVMixConvolutionProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixConvolutionDesc_t           , m_desc                                          , 0x20) // VMixConvolutionDesc_t
+    };
+
+    // CVMixAudioMeter
+    //   fields: 2
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class CVMixAudioMeter {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString
+        SCHEMA_FIELD(::CUtlString                    , m_displayName                                   , 0x8) // CUtlString
+    };
+
+    // SamplerVoice_t
+    //   fields: 1
+    //   size: 0x8
+    class SamplerVoice_t {
+    public:
+        SCHEMA_FIELD(std::uint8_t                    , nNoteNum                                        , 0x0) // uint8
+    };
+
+    // CVoiceContainerDecayingSineWave
+    //   fields: 2
+    //   size: 0x78
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerDecayingSineWave {
+    public:
+        SCHEMA_FIELD(float                           , m_flFrequency                                   , 0x70) // float32 [MPropertyFriendlyName, MPropertyDescription]
+        SCHEMA_FIELD(float                           , m_flDecayTime                                   , 0x74) // float32 [MPropertyFriendlyName, MPropertyDescription]
+    };
+
+    // CVMixNameInputMeter
+    //   fields: 1
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class CVMixNameInputMeter {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nValueIndex                                   , 0x10) // int32
+    };
+
+    // CVMixAdditionalOutput
+    //   fields: 1
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class CVMixAdditionalOutput {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString
+    };
+
+    // CVoiceContainerStaticAdditiveSynth::CHarmonic
+    //   fields: 7
+    //   size: 0x68
+    //   @MGetKV3ClassDefaults
+    class CVoiceContainerStaticAdditiveSynth_CHarmonic {
+    public:
+        SCHEMA_FIELD(EWaveform                       , m_nWaveform                                     , 0x0) // EWaveform [MPropertyFriendlyName]
+        SCHEMA_FIELD(EMidiNote                       , m_nFundamental                                  , 0x1) // EMidiNote [MPropertyFriendlyName]
+        SCHEMA_FIELD(std::int32_t                    , m_nOctave                                       , 0x4) // int32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flCents                                       , 0x8) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flPhase                                       , 0xC) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(CPiecewiseCurve                 , m_curve                                         , 0x10) // CPiecewiseCurve [MPropertyFriendlyName]
+        SCHEMA_FIELD(CVoiceContainerStaticAdditiveSynth_CGainScalePerInstance, m_volumeScaling                                 , 0x50) // CVoiceContainerStaticAdditiveSynth::CGainScalePerInstance
+    };
+
+    // CSndSeqInstBaseSchema
+    //   fields: 5
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class CSndSeqInstBaseSchema {
+    public:
+        SCHEMA_FIELD(SndSeqInstrumentType_t          , m_nType                                         , 0x8) // SndSeqInstrumentType_t
+        SCHEMA_FIELD(bool                            , m_bStopCurrentEvents                            , 0xE) // bool
+        SCHEMA_FIELD(float                           , m_flBPM                                         , 0x10) // float32
+        SCHEMA_FIELD(float                           , m_flBPMFactor                                   , 0x14) // float32
+        SCHEMA_FIELD(float                           , m_flBPMInvFactor                                , 0x18) // float32
+    };
+
+    // VelocityZone_t
+    //   fields: 4
+    //   size: 0x14
+    class VelocityZone_t {
+    public:
+        SCHEMA_FIELD(std::uint8_t                    , nMaxVel                                         , 0x0) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , nNextSelection                                  , 0x1) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , nNumSamples                                     , 0x2) // uint8
+        SCHEMA_FIELD(std::uint32_t                   , pSamples                                        , 0x4) // uint32[4]
     };
 
     // CSosGroupActionTimeLimitSchema
@@ -860,6 +908,58 @@ namespace soundsystem {
         SCHEMA_FIELD(float                           , m_flMaxDuration                                 , 0x8) // float32
     };
 
+    // VMixDualCompressorDesc_t
+    //   fields: 5
+    //   size: 0x34
+    //   @MGetKV3ClassDefaults
+    class VMixDualCompressorDesc_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flRMSTimeMS                                   , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_fldbKneeWidth                                 , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_flWetMix                                      , 0x8) // float32
+        SCHEMA_FIELD(bool                            , m_bPeakMode                                     , 0xC) // bool
+        SCHEMA_FIELD(VMixDynamicsBand_t              , m_bandDesc                                      , 0x10) // VMixDynamicsBand_t
+    };
+
+    // CVoiceContainerStaticAdditiveSynth::CGainScalePerInstance
+    //   fields: 4
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class CVoiceContainerStaticAdditiveSynth_CGainScalePerInstance {
+    public:
+        SCHEMA_FIELD(float                           , m_flMinVolume                                   , 0x0) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(std::int32_t                    , m_nInstancesAtMinVolume                         , 0x4) // int32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flMaxVolume                                   , 0x8) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(std::int32_t                    , m_nInstancesAtMaxVolume                         , 0xC) // int32 [MPropertyFriendlyName]
+    };
+
+    // KeyGroup_t
+    //   fields: 5
+    //   size: 0x10
+    class KeyGroup_t {
+    public:
+        SCHEMA_FIELD(std::uint8_t                    , nCenterNote                                     , 0x0) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , nMinNote                                        , 0x1) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , nMaxNote                                        , 0x2) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , nNumVelocityZones                               , 0x3) // uint8
+        SCHEMA_FIELD(VelocityZone_t*                 , pVelocityZones                                  , 0x8) // VelocityZone_t*
+    };
+
+    // CVoiceContainerGranulator
+    //   fields: 6
+    //   size: 0x158
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CVoiceContainerGranulator {
+    public:
+        SCHEMA_FIELD(float                           , m_flGrainLength                                 , 0x80) // float32
+        SCHEMA_FIELD(float                           , m_flGrainCrossfadeAmount                        , 0x84) // float32
+        SCHEMA_FIELD(float                           , m_flStartJitter                                 , 0x88) // float32
+        SCHEMA_FIELD(float                           , m_flPlaybackJitter                              , 0x8C) // float32
+        SCHEMA_FIELD(bool                            , m_bShouldWraparound                             , 0x90) // bool
+        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCVoiceContainerBase>, m_sourceAudio                                   , 0x98) // CStrongHandle<InfoForResourceTypeCVoiceContainerBase>
+    };
+
     // ISndSeqInstruments
     //   fields: 0
     //   size: 0x8
@@ -867,70 +967,45 @@ namespace soundsystem {
     public:
     };
 
-    // CVMixFilterProcessorDesc
+    // VMixFlangerDesc_t
+    //   fields: 9
+    //   size: 0x24
+    //   @MGetKV3ClassDefaults
+    class VMixFlangerDesc_t {
+    public:
+        SCHEMA_FIELD(bool                            , m_bPhaseInvert                                  , 0x0) // bool
+        SCHEMA_FIELD(float                           , m_flGlideTime                                   , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_flDelay                                       , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_flOutputGain                                  , 0xC) // float32
+        SCHEMA_FIELD(float                           , m_flFeedbackGain                                , 0x10) // float32
+        SCHEMA_FIELD(float                           , m_flFeedforwardGain                             , 0x14) // float32
+        SCHEMA_FIELD(float                           , m_flModRate                                     , 0x18) // float32
+        SCHEMA_FIELD(float                           , m_flModDepth                                    , 0x1C) // float32
+        SCHEMA_FIELD(bool                            , m_bApplyAntialiasing                            , 0x20) // bool
+    };
+
+    // CVoiceContainerAmpedDecayingSineWave
     //   fields: 1
-    //   size: 0x30
-    //   @MGetKV3ClassDefaults
-    class CVMixFilterProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixFilterDesc_t                , m_desc                                          , 0x20) // VMixFilterDesc_t
-    };
-
-    // CVMixControlInput
-    //   fields: 1
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class CVMixControlInput {
-    public:
-        SCHEMA_FIELD(float                           , m_flDefaultValue                                , 0x10) // float32
-    };
-
-    // CSosGroupActionOcclusionSchema
-    //   fields: 6
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CSosGroupActionOcclusionSchema {
-    public:
-        SCHEMA_FIELD(float                           , m_flCalculationInterval                         , 0x8) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flRadius                                      , 0xC) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flOcclusionScale                              , 0x10) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flOcclusionMin                                , 0x14) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flOcclusionMax                                , 0x18) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flTestDepth                                   , 0x1C) // float32 [MPropertyFriendlyName]
-    };
-
-    // CVMixFreeverbProcessorDesc
-    //   fields: 1
-    //   size: 0x30
-    //   @MGetKV3ClassDefaults
-    class CVMixFreeverbProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixFreeverbDesc_t              , m_desc                                          , 0x20) // VMixFreeverbDesc_t
-    };
-
-    // CVoiceContainerLoopTrigger
-    //   fields: 5
-    //   size: 0xA0
+    //   size: 0x80
     //   @MGetKV3ClassDefaults
     //   @MPropertyFriendlyName
     //   @MPropertyDescription
-    class CVoiceContainerLoopTrigger {
+    class CVoiceContainerAmpedDecayingSineWave {
     public:
-        SCHEMA_FIELD(float                           , m_flRetriggerTimeMin                            , 0x70) // float32
-        SCHEMA_FIELD(float                           , m_flRetriggerTimeMax                            , 0x74) // float32
-        SCHEMA_FIELD(float                           , m_flFadeTime                                    , 0x78) // float32
-        SCHEMA_FIELD(bool                            , m_bCrossFade                                    , 0x7C) // bool
-        SCHEMA_FIELD(CSoundContainerReference        , m_sound                                         , 0x80) // CSoundContainerReference [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flGainAmount                                  , 0x78) // float32 [MPropertyFriendlyName, MPropertyDescription]
     };
 
-    // CVMixControlInputArray
-    //   fields: 1
-    //   size: 0x18
+    // CVoiceContainerSelector
+    //   fields: 3
+    //   size: 0xE8
     //   @MGetKV3ClassDefaults
-    class CVMixControlInputArray {
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerSelector {
     public:
-        SCHEMA_FIELD(std::int32_t                    , m_nArrayIndex                                   , 0x10) // int32
+        SCHEMA_FIELD(PlayBackMode_t                  , m_mode                                          , 0x70) // PlayBackMode_t [MPropertyFriendlyName]
+        SCHEMA_FIELD(CSoundContainerReferenceArray   , m_soundsToPlay                                  , 0x78) // CSoundContainerReferenceArray [MPropertyFriendlyName]
+        SCHEMA_FIELD(CUtlVector<float32>             , m_fProbabilityWeights                           , 0xB0) // CUtlVector<float32> [MPropertyFriendlyName]
     };
 
     // CSosGroupActionMemberCountEnvelopeSchema
@@ -950,33 +1025,53 @@ namespace soundsystem {
         SCHEMA_FIELD(bool                            , m_bSaveToGroup                                  , 0x28) // bool [MPropertyFriendlyName]
     };
 
-    // CVMixVsndInput
-    //   fields: 2
-    //   size: 0x20
+    // CSosSoundEventGroupSchema
+    //   fields: 16
+    //   size: 0x70
     //   @MGetKV3ClassDefaults
-    class CVMixVsndInput {
+    class CSosSoundEventGroupSchema {
     public:
-        SCHEMA_FIELD(::CUtlString                    , m_defaultValue                                  , 0x10) // CUtlString
-        SCHEMA_FIELD(std::int32_t                    , m_nProcessor                                    , 0x18) // int32
+        SCHEMA_FIELD(SosGroupType_t                  , m_nGroupType                                    , 0x8) // SosGroupType_t [MPropertyAttributeEditor]
+        SCHEMA_FIELD(bool                            , m_bBlocksEvents                                 , 0xC) // bool [MPropertyStartGroup]
+        SCHEMA_FIELD(std::int32_t                    , m_nBlockMaxCount                                , 0x10) // int32 [MPropertyReadonlyExpr]
+        SCHEMA_FIELD(float                           , m_flMemberLifespanTime                          , 0x14) // float32 [MPropertyStartGroup]
+        SCHEMA_FIELD(bool                            , m_bInvertMatch                                  , 0x18) // bool
+        SCHEMA_FIELD(SosGroupFieldBehavior_t         , m_Behavior_EventName                            , 0x1C) // SosGroupFieldBehavior_t [MPropertyStartGroup, MPropertyAttributeEditor, MPropertyReadonlyExpr]
+        SCHEMA_FIELD(::CUtlString                    , m_matchSoundEventName                           , 0x20) // CUtlString [MPropertyReadonlyExpr]
+        SCHEMA_FIELD(bool                            , m_bMatchEventSubString                          , 0x28) // bool [MPropertyStartGroup]
+        SCHEMA_FIELD(::CUtlString                    , m_matchSoundEventSubString                      , 0x30) // CUtlString [MPropertyReadonlyExpr]
+        SCHEMA_FIELD(SosGroupFieldBehavior_t         , m_Behavior_EntIndex                             , 0x38) // SosGroupFieldBehavior_t [MPropertyStartGroup, MPropertyAttributeEditor]
+        SCHEMA_FIELD(float                           , m_flEntIndex                                    , 0x3C) // float32 [MPropertyReadonlyExpr]
+        SCHEMA_FIELD(SosGroupFieldBehavior_t         , m_Behavior_Opvar                                , 0x40) // SosGroupFieldBehavior_t [MPropertyStartGroup, MPropertySuppressExpr, MPropertyAttributeEditor]
+        SCHEMA_FIELD(float                           , m_flOpvar                                       , 0x44) // float32 [MPropertyReadonlyExpr, MPropertySuppressExpr]
+        SCHEMA_FIELD(SosGroupFieldBehavior_t         , m_Behavior_String                               , 0x48) // SosGroupFieldBehavior_t [MPropertyStartGroup, MPropertySuppressExpr, MPropertyAttributeEditor]
+        SCHEMA_FIELD(::CUtlString                    , m_opvarString                                   , 0x50) // CUtlString [MPropertyReadonlyExpr, MPropertySuppressExpr]
+        SCHEMA_FIELD(CUtlVector<CSosGroupActionSchema*>, m_vActions                                      , 0x58) // CUtlVector<CSosGroupActionSchema*> [MPropertyStartGroup, MPropertyAutoExpandSelf]
     };
 
-    // CVoiceContainerVMixSnd
-    //   fields: 0
-    //   size: 0x1D8
+    // VMixEnvelopeDesc_t
+    //   fields: 3
+    //   size: 0xC
     //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerVMixSnd {
+    class VMixEnvelopeDesc_t {
     public:
+        SCHEMA_FIELD(float                           , m_flAttackTimeMS                                , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_flHoldTimeMS                                  , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_flReleaseTimeMS                               , 0x8) // float32
     };
 
-    // CVMixControlMeter
-    //   fields: 1
+    // VMixUtilityDesc_t
+    //   fields: 6
     //   size: 0x18
     //   @MGetKV3ClassDefaults
-    class CVMixControlMeter {
+    class VMixUtilityDesc_t {
     public:
-        SCHEMA_FIELD(std::int32_t                    , m_nValueIndex                                   , 0x10) // int32
+        SCHEMA_FIELD(VMixChannelOperation_t          , m_nOp                                           , 0x0) // VMixChannelOperation_t [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flInputPan                                    , 0x4) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
+        SCHEMA_FIELD(float                           , m_flOutputBalance                               , 0x8) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
+        SCHEMA_FIELD(float                           , m_fldbOutputGain                                , 0xC) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
+        SCHEMA_FIELD(bool                            , m_bBassMono                                     , 0x10) // bool
+        SCHEMA_FIELD(float                           , m_flBassFreq                                    , 0x14) // float32
     };
 
     // CVMixCommand
@@ -993,6 +1088,331 @@ namespace soundsystem {
         SCHEMA_FIELD(std::int32_t                    , m_nProcessor                                    , 0x14) // int32 [MKV3TransferName]
         SCHEMA_FIELD(std::int32_t                    , m_nInputValue0                                  , 0x18) // int32 [MKV3TransferName]
         SCHEMA_FIELD(std::int32_t                    , m_nInputValue1                                  , 0x1C) // int32 [MKV3TransferName]
+    };
+
+    // CSosGroupActionSoundeventClusterSchema
+    //   fields: 7
+    //   size: 0x50
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CSosGroupActionSoundeventClusterSchema {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nMinNearby                                    , 0x8) // int32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flClusterEpsilon                              , 0xC) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_shouldPlayOpvar                               , 0x10) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_shouldPlayClusterChild                        , 0x18) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_clusterSizeOpvar                              , 0x20) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_groupBoundingBoxMinsOpvar                     , 0x28) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_groupBoundingBoxMaxsOpvar                     , 0x30) // CUtlString [MPropertyFriendlyName]
+    };
+
+    // CSosGroupActionSoundeventCountSchema
+    //   fields: 2
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CSosGroupActionSoundeventCountSchema {
+    public:
+        SCHEMA_FIELD(bool                            , m_bExcludeStoppedSounds                         , 0x8) // bool [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_strCountKeyName                               , 0x10) // CUtlString [MPropertyFriendlyName]
+    };
+
+    // CVMixFlangerProcessorDesc
+    //   fields: 1
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    class CVMixFlangerProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixFlangerDesc_t               , m_desc                                          , 0x20) // VMixFlangerDesc_t
+    };
+
+    // CVoiceContainerGenerator
+    //   fields: 0
+    //   size: 0x70
+    //   @MGetKV3ClassDefaults
+    class CVoiceContainerGenerator {
+    public:
+    };
+
+    // CVMixSteamAudioDirectProcessorDesc
+    //   fields: 0
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class CVMixSteamAudioDirectProcessorDesc {
+    public:
+    };
+
+    // CVMixBoxverbProcessorDesc
+    //   fields: 1
+    //   size: 0x70
+    //   @MGetKV3ClassDefaults
+    class CVMixBoxverbProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixBoxverbDesc_t               , m_desc                                          , 0x20) // VMixBoxverbDesc_t
+    };
+
+    // CRandomPannerControls
+    //   fields: 5
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CRandomPannerControls {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_panningControlInputName                       , 0x0) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_volumeControlInputName                        , 0x8) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flMinVolume                                   , 0x10) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flMaxVolume                                   , 0x14) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_strVectorStackParam                           , 0x18) // CUtlString [MPropertyFriendlyName]
+    };
+
+    // CVMixImpulseResponseInput
+    //   fields: 0
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class CVMixImpulseResponseInput {
+    public:
+    };
+
+    // CVoiceContainerParameterBlender
+    //   fields: 8
+    //   size: 0x1C0
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerParameterBlender {
+    public:
+        SCHEMA_FIELD(CSoundContainerReference        , m_firstSound                                    , 0x70) // CSoundContainerReference [MPropertyFriendlyName]
+        SCHEMA_FIELD(CSoundContainerReference        , m_secondSound                                   , 0x90) // CSoundContainerReference [MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bEnableOcclusionBlend                         , 0xB0) // bool [MPropertyStartGroup, MPropertyFriendlyName]
+        SCHEMA_FIELD(CPiecewiseCurve                 , m_curve1                                        , 0xB8) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
+        SCHEMA_FIELD(CPiecewiseCurve                 , m_curve2                                        , 0xF8) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bEnableDistanceBlend                          , 0x138) // bool [MPropertyStartGroup, MPropertyFriendlyName]
+        SCHEMA_FIELD(CPiecewiseCurve                 , m_curve3                                        , 0x140) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
+        SCHEMA_FIELD(CPiecewiseCurve                 , m_curve4                                        , 0x180) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
+    };
+
+    // CVoiceContainerLoopXFade
+    //   fields: 8
+    //   size: 0xA8
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerLoopXFade {
+    public:
+        SCHEMA_FIELD(CSoundContainerReference        , m_sound                                         , 0x70) // CSoundContainerReference [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flLoopEnd                                     , 0x90) // float32
+        SCHEMA_FIELD(float                           , m_flLoopStart                                   , 0x94) // float32
+        SCHEMA_FIELD(float                           , m_flFadeOut                                     , 0x98) // float32
+        SCHEMA_FIELD(float                           , m_flFadeIn                                      , 0x9C) // float32
+        SCHEMA_FIELD(bool                            , m_bPlayHead                                     , 0xA0) // bool
+        SCHEMA_FIELD(bool                            , m_bPlayTail                                     , 0xA1) // bool
+        SCHEMA_FIELD(bool                            , m_bEqualPow                                     , 0xA2) // bool
+    };
+
+    // CVoiceContainerEnum
+    //   fields: 3
+    //   size: 0xB0
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerEnum {
+    public:
+        SCHEMA_FIELD(CSoundContainerReferenceArray   , m_soundsToPlay                                  , 0x70) // CSoundContainerReferenceArray [MPropertyFriendlyName]
+        SCHEMA_FIELD(std::int32_t                    , m_iSelection                                    , 0xA8) // int32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flCrossfadeTime                               , 0xAC) // float32 [MPropertyFriendlyName]
+    };
+
+    // CVSound
+    //   fields: 9
+    //   size: 0x40
+    //   @MGetKV3ClassDefaults
+    class CVSound {
+    public:
+        SCHEMA_FIELD(CUtlLeanVector<CAudioSentence>  , m_Sentences                                     , 0x0) // CUtlLeanVector<CAudioSentence>
+        SCHEMA_FIELD(std::int32_t                    , m_nRate                                         , 0x10) // int32
+        SCHEMA_FIELD(CVSoundFormat_t                 , m_nFormat                                       , 0x14) // CVSoundFormat_t
+        SCHEMA_FIELD(std::uint32_t                   , m_nChannels                                     , 0x18) // uint32
+        SCHEMA_FIELD(std::int32_t                    , m_nLoopStart                                    , 0x1C) // int32
+        SCHEMA_FIELD(std::uint32_t                   , m_nSampleCount                                  , 0x20) // uint32
+        SCHEMA_FIELD(float                           , m_flDuration                                    , 0x24) // float32
+        SCHEMA_FIELD(std::uint32_t                   , m_nStreamingSize                                , 0x28) // uint32
+        SCHEMA_FIELD(std::int32_t                    , m_nLoopEnd                                      , 0x2C) // int32
+    };
+
+    // CVMixEnvelopeProcessorDesc
+    //   fields: 1
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class CVMixEnvelopeProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixEnvelopeDesc_t              , m_desc                                          , 0x20) // VMixEnvelopeDesc_t
+    };
+
+    // CVoiceContainerTapePlayer
+    //   fields: 4
+    //   size: 0xC0
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CVoiceContainerTapePlayer {
+    public:
+        SCHEMA_FIELD(bool                            , m_bShouldWraparound                             , 0x80) // bool
+        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCVoiceContainerBase>, m_sourceAudio                                   , 0x88) // CStrongHandle<InfoForResourceTypeCVoiceContainerBase>
+        SCHEMA_FIELD(float                           , m_flTapeSpeedAttackTime                         , 0x90) // float32
+        SCHEMA_FIELD(float                           , m_flTapeSpeedReleaseTime                        , 0x94) // float32
+    };
+
+    // VMixSubgraphSwitchDesc_t
+    //   fields: 6
+    //   size: 0x38
+    //   @MGetKV3ClassDefaults
+    class VMixSubgraphSwitchDesc_t {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString
+        SCHEMA_FIELD(::CUtlString                    , m_effectName                                    , 0x8) // CUtlString
+        SCHEMA_FIELD(CUtlVector<CUtlString>          , m_subgraphs                                     , 0x10) // CUtlVector<CUtlString>
+        SCHEMA_FIELD(VMixSubgraphSwitchInterpolationType_t, m_interpolationMode                             , 0x28) // VMixSubgraphSwitchInterpolationType_t
+        SCHEMA_FIELD(bool                            , m_bOnlyTailsOnFadeOut                           , 0x2C) // bool
+        SCHEMA_FIELD(float                           , m_flInterpolationTime                           , 0x30) // float32
+    };
+
+    // CSosGroupActionTimeBlockLimitSchema
+    //   fields: 2
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CSosGroupActionTimeBlockLimitSchema {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nMaxCount                                     , 0x8) // int32
+        SCHEMA_FIELD(float                           , m_flMaxDuration                                 , 0xC) // float32
+    };
+
+    // VMixEffectChainDesc_t
+    //   fields: 1
+    //   size: 0x8
+    //   @MGetKV3ClassDefaults
+    class VMixEffectChainDesc_t {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_effectName                                    , 0x0) // CUtlString
+    };
+
+    // VMixEQ8Desc_t
+    //   fields: 1
+    //   size: 0x80
+    //   @MGetKV3ClassDefaults
+    class VMixEQ8Desc_t {
+    public:
+        SCHEMA_FIELD(VMixFilterDesc_t                , m_stages                                        , 0x0) // VMixFilterDesc_t[8]
+    };
+
+    // CVoiceContainerLoopTrigger
+    //   fields: 5
+    //   size: 0xA0
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerLoopTrigger {
+    public:
+        SCHEMA_FIELD(float                           , m_flRetriggerTimeMin                            , 0x70) // float32
+        SCHEMA_FIELD(float                           , m_flRetriggerTimeMax                            , 0x74) // float32
+        SCHEMA_FIELD(float                           , m_flFadeTime                                    , 0x78) // float32
+        SCHEMA_FIELD(bool                            , m_bCrossFade                                    , 0x7C) // bool
+        SCHEMA_FIELD(CSoundContainerReference        , m_sound                                         , 0x80) // CSoundContainerReference [MPropertyFriendlyName]
+    };
+
+    // CSndBeatPattern
+    //   fields: 15
+    //   size: 0x98
+    //   @MPropertyArrayElementNameKey
+    //   @MVDataOutlinerNameExpr
+    //   @MGetKV3ClassDefaults
+    class CSndBeatPattern {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(SndBeatLaunchSyncType_t         , m_launchSyncType                                , 0xC) // SndBeatLaunchSyncType_t [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flSyncPriority                                , 0x10) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(SndBeatTimeSignature_t          , m_timeSignature                                 , 0x14) // SndBeatTimeSignature_t [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flLength                                      , 0x1C) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bLooping                                      , 0x20) // bool [MPropertyFriendlyName]
+        SCHEMA_FIELD(SndBeatEventType_t              , m_launchSyncEventType                           , 0x24) // SndBeatEventType_t [MPropertyFriendlyName, MPropertyGroupName]
+        SCHEMA_FIELD(float                           , m_flSyncBeatMult                                , 0x28) // float32 [MPropertySuppressExpr, MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(SndBeatEventType_t              , m_playEventType                                 , 0x2C) // SndBeatEventType_t [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flPlayBeatMult                                , 0x30) // float32 [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(SndBeatKeyType_t                , m_keyType                                       , 0x34) // SndBeatKeyType_t [MPropertyFriendlyName]
+        SCHEMA_FIELD(CUtlVector<SndBeatEventKeys_t>  , m_vecPatternKeys                                , 0x38) // CUtlVector<SndBeatEventKeys_t> [MPropertySuppressExpr]
+        SCHEMA_FIELD(CUtlVector<SndBeatEventKeyedFloats_t>, m_vecPatternFloats                              , 0x50) // CUtlVector<SndBeatEventKeyedFloats_t> [MPropertySuppressExpr]
+        SCHEMA_FIELD(CUtlVector<SndBeatEventKeyedSndEvts_t>, m_vecPatternSndEvts                             , 0x68) // CUtlVector<SndBeatEventKeyedSndEvts_t> [MPropertySuppressExpr]
+        SCHEMA_FIELD(CUtlVector<SndBeatEventKeyedMidiNotes_t>, m_vecPatternMidi                                , 0x80) // CUtlVector<SndBeatEventKeyedMidiNotes_t> [MPropertySuppressExpr]
+    };
+
+    // SelectedEditItemInfo_t
+    //   fields: 1
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class SelectedEditItemInfo_t {
+    public:
+        SCHEMA_FIELD(CUtlVector<SosEditItemInfo_t>   , m_EditItems                                     , 0x0) // CUtlVector<SosEditItemInfo_t>
+    };
+
+    // CVMixVsndInput
+    //   fields: 2
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class CVMixVsndInput {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_defaultValue                                  , 0x10) // CUtlString
+        SCHEMA_FIELD(std::int32_t                    , m_nProcessor                                    , 0x18) // int32
+    };
+
+    // CVoiceContainerAnalysisBase
+    //   fields: 1
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    //   @MVDataNodeType
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerAnalysisBase {
+    public:
+        SCHEMA_FIELD(CPiecewiseCurve                 , m_curve                                         , 0x8) // CPiecewiseCurve [MPropertyFriendlyName]
+    };
+
+    // CVMixPitchShiftProcessorDesc
+    //   fields: 1
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class CVMixPitchShiftProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixPitchShiftDesc_t            , m_desc                                          , 0x20) // VMixPitchShiftDesc_t
+    };
+
+    // CVoiceContainerSetElement
+    //   fields: 2
+    //   size: 0x28
+    //   @MGetKV3ClassDefaults
+    class CVoiceContainerSetElement {
+    public:
+        SCHEMA_FIELD(CSoundContainerReference        , m_sound                                         , 0x0) // CSoundContainerReference
+        SCHEMA_FIELD(float                           , m_flVolumeDB                                    , 0x20) // float32 [MPropertyFriendlyName]
+    };
+
+    // CSoundInfoHeader
+    //   fields: 0
+    //   size: 0x1
+    //   @MGetKV3ClassDefaults
+    class CSoundInfoHeader {
+    public:
+    };
+
+    // VMixFreeverbDesc_t
+    //   fields: 4
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class VMixFreeverbDesc_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flRoomSize                                    , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_flDamp                                        , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_flWidth                                       , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_flLateReflections                             , 0xC) // float32
     };
 
     // VMixPannerDesc_t
@@ -1016,66 +1436,159 @@ namespace soundsystem {
         SCHEMA_FIELD(bool                            , m_bSyncInstances                                , 0x58) // bool [MPropertyFriendlyName]
     };
 
-    // CVMixPresetDSPProcessorDesc
+    // SndBeatEventKeys_t
     //   fields: 1
-    //   size: 0x30
+    //   size: 0x10
     //   @MGetKV3ClassDefaults
-    class CVMixPresetDSPProcessorDesc {
+    //   @MVDataNodeType
+    class SndBeatEventKeys_t {
     public:
-        SCHEMA_FIELD(VMixPresetDSPDesc_t             , m_desc                                          , 0x20) // VMixPresetDSPDesc_t
+        SCHEMA_FIELD(float                           , m_flKey                                         , 0x8) // float32 [MPropertyFriendlyName]
     };
 
-    // SosEditItemInfo_t
-    //   fields: 5
-    //   size: 0x30
+    // CVMixBoxverb2ProcessorDesc
+    //   fields: 1
+    //   size: 0x70
     //   @MGetKV3ClassDefaults
-    class SosEditItemInfo_t {
+    class CVMixBoxverb2ProcessorDesc {
     public:
-        SCHEMA_FIELD(SosEditItemType_t               , itemType                                        , 0x0) // SosEditItemType_t
-        SCHEMA_FIELD(::CUtlString                    , itemName                                        , 0x8) // CUtlString
-        SCHEMA_FIELD(::CUtlString                    , itemTypeName                                    , 0x10) // CUtlString
-        SCHEMA_FIELD(::CUtlString                    , itemKVString                                    , 0x20) // CUtlString
-        SCHEMA_FIELD(::Vector2D                      , itemPos                                         , 0x28) // Vector2D
+        SCHEMA_FIELD(VMixBoxverbDesc_t               , m_desc                                          , 0x20) // VMixBoxverbDesc_t
     };
 
-    // CSoundContainerReference
-    //   fields: 4
+    // VMixConvolutionDesc_t
+    //   fields: 8
     //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class VMixConvolutionDesc_t {
+    public:
+        SCHEMA_FIELD(float                           , m_fldbGain                                      , 0x0) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
+        SCHEMA_FIELD(float                           , m_flPreDelayMS                                  , 0x4) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flWetMix                                      , 0x8) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_fldbLow                                       , 0xC) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
+        SCHEMA_FIELD(float                           , m_fldbMid                                       , 0x10) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
+        SCHEMA_FIELD(float                           , m_fldbHigh                                      , 0x14) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
+        SCHEMA_FIELD(float                           , m_flLowCutoffFreq                               , 0x18) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flHighCutoffFreq                              , 0x1C) // float32 [MPropertyFriendlyName]
+    };
+
+    // CVMixUtilityProcessorDesc
+    //   fields: 1
+    //   size: 0x38
+    //   @MGetKV3ClassDefaults
+    class CVMixUtilityProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixUtilityDesc_t               , m_desc                                          , 0x20) // VMixUtilityDesc_t
+    };
+
+    // CVoiceContainerBlender
+    //   fields: 3
+    //   size: 0xB8
     //   @MGetKV3ClassDefaults
     //   @MPropertyFriendlyName
     //   @MPropertyDescription
-    class CSoundContainerReference {
+    class CVoiceContainerBlender {
     public:
-        SCHEMA_FIELD(::CUtlString                    , m_namespace                                     , 0x0) // CUtlString
-        SCHEMA_FIELD(bool                            , m_bUseReference                                 , 0x8) // bool [MPropertyFriendlyName]
-        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCVoiceContainerBase>, m_sound                                         , 0x10) // CStrongHandle<InfoForResourceTypeCVoiceContainerBase> [MPropertySuppressExpr, MPropertyFriendlyName]
-        SCHEMA_FIELD(CVoiceContainerBase*            , m_pSound                                        , 0x18) // CVoiceContainerBase* [MPropertySuppressExpr, MPropertyFriendlyName]
+        SCHEMA_FIELD(CSoundContainerReference        , m_firstSound                                    , 0x70) // CSoundContainerReference
+        SCHEMA_FIELD(CSoundContainerReference        , m_secondSound                                   , 0x90) // CSoundContainerReference
+        SCHEMA_FIELD(float                           , m_flBlendFactor                                 , 0xB0) // float32
     };
 
-    // CVoiceContainerStaticAdditiveSynth::CGainScalePerInstance
-    //   fields: 4
-    //   size: 0x10
+    // CVMixBaseProcessorDesc
+    //   fields: 3
+    //   size: 0x20
     //   @MGetKV3ClassDefaults
-    class CVoiceContainerStaticAdditiveSynth_CGainScalePerInstance {
+    class CVMixBaseProcessorDesc {
     public:
-        SCHEMA_FIELD(float                           , m_flMinVolume                                   , 0x0) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(std::int32_t                    , m_nInstancesAtMinVolume                         , 0x4) // int32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flMaxVolume                                   , 0x8) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(std::int32_t                    , m_nInstancesAtMaxVolume                         , 0xC) // int32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x8) // CUtlString
+        SCHEMA_FIELD(std::int32_t                    , m_nChannels                                     , 0x14) // int32
+        SCHEMA_FIELD(float                           , m_flxfade                                       , 0x18) // float32
     };
 
-    // CSosGroupActionLimitSchema
-    //   fields: 5
-    //   size: 0x18
+    // CSndSeqInstruments
+    //   fields: 0
+    //   size: 0x28
+    class CSndSeqInstruments {
+    public:
+    };
+
+    // CVoiceContainerRandomSampler
+    //   fields: 6
+    //   size: 0x1A8
     //   @MGetKV3ClassDefaults
     //   @MPropertyFriendlyName
-    class CSosGroupActionLimitSchema {
+    //   @MPropertyDescription
+    class CVoiceContainerRandomSampler {
     public:
-        SCHEMA_FIELD(std::int32_t                    , m_nMaxCount                                     , 0x8) // int32
-        SCHEMA_FIELD(SosActionStopType_t             , m_nStopType                                     , 0xC) // SosActionStopType_t
-        SCHEMA_FIELD(SosActionLimitSortType_t        , m_nSortType                                     , 0x10) // SosActionLimitSortType_t
-        SCHEMA_FIELD(bool                            , m_bStopImmediate                                , 0x14) // bool
-        SCHEMA_FIELD(bool                            , m_bCountStopped                                 , 0x15) // bool [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flAmplitude                                   , 0x80) // float32
+        SCHEMA_FIELD(float                           , m_flAmplitudeJitter                             , 0x84) // float32
+        SCHEMA_FIELD(float                           , m_flTimeJitter                                  , 0x88) // float32
+        SCHEMA_FIELD(float                           , m_flMaxLength                                   , 0x8C) // float32
+        SCHEMA_FIELD(std::int32_t                    , m_nNumDelayVariations                           , 0x90) // int32
+        SCHEMA_FIELD(CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>, m_grainResources                                , 0x98) // CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>
+    };
+
+    // VMixDynamicsBand_t
+    //   fields: 10
+    //   size: 0x24
+    //   @MGetKV3ClassDefaults
+    class VMixDynamicsBand_t {
+    public:
+        SCHEMA_FIELD(float                           , m_fldbGainInput                                 , 0x0) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_fldbGainOutput                                , 0x4) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_fldbThresholdBelow                            , 0x8) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_fldbThresholdAbove                            , 0xC) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flRatioBelow                                  , 0x10) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flRatioAbove                                  , 0x14) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flAttackTimeMS                                , 0x18) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flReleaseTimeMS                               , 0x1C) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bEnable                                       , 0x20) // bool [MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bSolo                                         , 0x21) // bool [MPropertyFriendlyName]
+    };
+
+    // VMixPlateverbDesc_t
+    //   fields: 7
+    //   size: 0x1C
+    //   @MGetKV3ClassDefaults
+    class VMixPlateverbDesc_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flPrefilter                                   , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_flInputDiffusion1                             , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_flInputDiffusion2                             , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_flDecay                                       , 0xC) // float32
+        SCHEMA_FIELD(float                           , m_flDamp                                        , 0x10) // float32
+        SCHEMA_FIELD(float                           , m_flFeedbackDiffusion1                          , 0x14) // float32
+        SCHEMA_FIELD(float                           , m_flFeedbackDiffusion2                          , 0x18) // float32
+    };
+
+    // CVoiceContainerStaticAdditiveSynth
+    //   fields: 1
+    //   size: 0xB0
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerStaticAdditiveSynth {
+    public:
+        SCHEMA_FIELD(CUtlVector<CVoiceContainerStaticAdditiveSynth_CTone>, m_tones                                         , 0x80) // CUtlVector<CVoiceContainerStaticAdditiveSynth::CTone>
+    };
+
+    // CVoiceContainerLoopTriggerWithRandomPanner
+    //   fields: 1
+    //   size: 0xC0
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerLoopTriggerWithRandomPanner {
+    public:
+        SCHEMA_FIELD(CRandomPannerControls           , m_randomPannerControls                          , 0xA0) // CRandomPannerControls [MPropertyFriendlyName]
+    };
+
+    // CVMixAutoFilterProcessorDesc
+    //   fields: 1
+    //   size: 0x50
+    //   @MGetKV3ClassDefaults
+    class CVMixAutoFilterProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixAutoFilterDesc_t            , m_desc                                          , 0x20) // VMixAutoFilterDesc_t
     };
 
     // CDSPMixgroupModifier
@@ -1092,12 +1605,49 @@ namespace soundsystem {
         SCHEMA_FIELD(float                           , m_flListenerReverbModifierWhenSourceReverbIsActive, 0x18) // float32 [MPropertyDescription, MPropertyFriendlyName]
     };
 
-    // CVMixSteamAudioHRTFProcessorDesc
-    //   fields: 0
-    //   size: 0x20
+    // CSoundEventMetaData
+    //   fields: 1
+    //   size: 0x8
     //   @MGetKV3ClassDefaults
-    class CVMixSteamAudioHRTFProcessorDesc {
+    class CSoundEventMetaData {
     public:
+        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCVMixListResource>, m_soundEventVMix                                , 0x0) // CStrongHandle<InfoForResourceTypeCVMixListResource>
+    };
+
+    // CSosGroupActionSoundeventPrioritySchema
+    //   fields: 4
+    //   size: 0x38
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CSosGroupActionSoundeventPrioritySchema {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_priorityValue                                 , 0x8) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_priorityVolumeScalar                          , 0x10) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_priorityContributeButDontRead                 , 0x18) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(::CUtlString                    , m_bPriorityReadButDontContribute                , 0x20) // CUtlString [MPropertyFriendlyName]
+    };
+
+    // CAudioMorphData
+    //   fields: 6
+    //   size: 0x68
+    //   @MGetKV3ClassDefaults
+    class CAudioMorphData {
+    public:
+        SCHEMA_FIELD(CUtlVector<float32>             , m_times                                         , 0x0) // CUtlVector<float32>
+        SCHEMA_FIELD(CUtlVector<uint32>              , m_nameHashCodes                                 , 0x18) // CUtlVector<uint32>
+        SCHEMA_FIELD(CUtlVector<CUtlString>          , m_nameStrings                                   , 0x30) // CUtlVector<CUtlString>
+        SCHEMA_FIELD(CUtlVector<CUtlVector<float32>> , m_samples                                       , 0x48) // CUtlVector<CUtlVector<float32>>
+        SCHEMA_FIELD(float                           , m_flEaseIn                                      , 0x60) // float32
+        SCHEMA_FIELD(float                           , m_flEaseOut                                     , 0x64) // float32
+    };
+
+    // SndBeatEventKeyedFloats_t
+    //   fields: 1
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class SndBeatEventKeyedFloats_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flFloat                                       , 0x10) // float32 [MPropertyFriendlyName]
     };
 
     // CVMixPannerProcessorDesc
@@ -1109,15 +1659,531 @@ namespace soundsystem {
         SCHEMA_FIELD(VMixPannerDesc_t                , m_desc                                          , 0x20) // VMixPannerDesc_t
     };
 
-    // CSosGroupActionSoundeventCountSchema
-    //   fields: 2
+    // CVMixControlOutput
+    //   fields: 1
     //   size: 0x18
     //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CSosGroupActionSoundeventCountSchema {
+    class CVMixControlOutput {
     public:
-        SCHEMA_FIELD(bool                            , m_bExcludeStoppedSounds                         , 0x8) // bool [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_strCountKeyName                               , 0x10) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flDefaultValue                                , 0x10) // float32
+    };
+
+    // CVoiceContainerNull
+    //   fields: 0
+    //   size: 0x70
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerNull {
+    public:
+    };
+
+    // CVMixSteamAudioHybridReverbProcessorDesc
+    //   fields: 0
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class CVMixSteamAudioHybridReverbProcessorDesc {
+    public:
+    };
+
+    // CVoiceContainerAsyncGenerator
+    //   fields: 0
+    //   size: 0x80
+    //   @MGetKV3ClassDefaults
+    class CVoiceContainerAsyncGenerator {
+    public:
+    };
+
+    // CAudioPhonemeTag
+    //   fields: 3
+    //   size: 0xC
+    //   @MGetKV3ClassDefaults
+    class CAudioPhonemeTag {
+    public:
+        SCHEMA_FIELD(float                           , m_flStartTime                                   , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_flEndTime                                     , 0x4) // float32
+        SCHEMA_FIELD(std::int32_t                    , m_nPhonemeCode                                  , 0x8) // int32
+    };
+
+    // VMixVocoderDesc_t
+    //   fields: 10
+    //   size: 0x28
+    //   @MGetKV3ClassDefaults
+    class VMixVocoderDesc_t {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nBandCount                                    , 0x0) // int32
+        SCHEMA_FIELD(float                           , m_flBandwidth                                   , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_fldBModGain                                   , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_flFreqRangeStart                              , 0xC) // float32
+        SCHEMA_FIELD(float                           , m_flFreqRangeEnd                                , 0x10) // float32
+        SCHEMA_FIELD(float                           , m_fldBUnvoicedGain                              , 0x14) // float32
+        SCHEMA_FIELD(float                           , m_flAttackTimeMS                                , 0x18) // float32
+        SCHEMA_FIELD(float                           , m_flReleaseTimeMS                               , 0x1C) // float32
+        SCHEMA_FIELD(std::int32_t                    , m_nDebugBand                                    , 0x20) // int32
+        SCHEMA_FIELD(bool                            , m_bPeakMode                                     , 0x24) // bool
+    };
+
+    // CVMixDelayProcessorDesc
+    //   fields: 1
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    class CVMixDelayProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixDelayDesc_t                 , m_desc                                          , 0x20) // VMixDelayDesc_t
+    };
+
+    // VMixDelayDesc_t
+    //   fields: 7
+    //   size: 0x28
+    //   @MGetKV3ClassDefaults
+    class VMixDelayDesc_t {
+    public:
+        SCHEMA_FIELD(VMixFilterDesc_t                , m_feedbackFilter                                , 0x0) // VMixFilterDesc_t
+        SCHEMA_FIELD(bool                            , m_bEnableFilter                                 , 0x10) // bool
+        SCHEMA_FIELD(float                           , m_flDelay                                       , 0x14) // float32
+        SCHEMA_FIELD(float                           , m_flDirectGain                                  , 0x18) // float32
+        SCHEMA_FIELD(float                           , m_flDelayGain                                   , 0x1C) // float32
+        SCHEMA_FIELD(float                           , m_flFeedbackGain                                , 0x20) // float32
+        SCHEMA_FIELD(float                           , m_flWidth                                       , 0x24) // float32
+    };
+
+    // CVMixAutomaticControlInput
+    //   fields: 4
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class CVMixAutomaticControlInput {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString
+        SCHEMA_FIELD(std::int32_t                    , m_nControlInputIndex                            , 0x8) // int32
+        SCHEMA_FIELD(bool                            , m_bIsTrackSend                                  , 0xC) // bool
+        SCHEMA_FIELD(bool                            , m_bIsStackVar                                   , 0xD) // bool
+    };
+
+    // CVMixSteamAudioPathingProcessorDesc
+    //   fields: 0
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class CVMixSteamAudioPathingProcessorDesc {
+    public:
+    };
+
+    // VMixDiffusorDesc_t
+    //   fields: 4
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class VMixDiffusorDesc_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flSize                                        , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_flComplexity                                  , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_flFeedback                                    , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_flOutputGain                                  , 0xC) // float32
+    };
+
+    // VMixShaperDesc_t
+    //   fields: 5
+    //   size: 0x14
+    //   @MGetKV3ClassDefaults
+    class VMixShaperDesc_t {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nShape                                        , 0x0) // int32 [MPropertyFriendlyName, MPropertyAttributeRange]
+        SCHEMA_FIELD(float                           , m_fldbDrive                                     , 0x4) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
+        SCHEMA_FIELD(float                           , m_fldbOutputGain                                , 0x8) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
+        SCHEMA_FIELD(float                           , m_flWetMix                                      , 0xC) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(std::int32_t                    , m_nOversampleFactor                             , 0x10) // int32 [MPropertyFriendlyName]
+    };
+
+    // CVMixEQ8ProcessorDesc
+    //   fields: 1
+    //   size: 0xA0
+    //   @MGetKV3ClassDefaults
+    class CVMixEQ8ProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixEQ8Desc_t                   , m_desc                                          , 0x20) // VMixEQ8Desc_t
+    };
+
+    // CSndSeqInstSndEvtSchema
+    //   fields: 0
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CSndSeqInstSndEvtSchema {
+    public:
+    };
+
+    // CDspPresetModifierList
+    //   fields: 2
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class CDspPresetModifierList {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_dspName                                       , 0x0) // CUtlString [MPropertyDescription, MPropertyFriendlyName]
+        SCHEMA_FIELD(CUtlVector<CDSPMixgroupModifier>, m_modifiers                                     , 0x8) // CUtlVector<CDSPMixgroupModifier> [MPropertyDescription, MPropertyFriendlyName]
+    };
+
+    // CVMixSteamAudioHRTFProcessorDesc
+    //   fields: 0
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class CVMixSteamAudioHRTFProcessorDesc {
+    public:
+    };
+
+    // CVsndTriggerSlot
+    //   fields: 9
+    //   size: 0x88
+    //   @MGetKV3ClassDefaults
+    class CVsndTriggerSlot {
+    public:
+        SCHEMA_FIELD(bool                            , m_bEnableVsnd                                   , 0x0) // bool [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(CSoundContainerReference        , m_vsnd                                          , 0x8) // CSoundContainerReference [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bEnableEndcap                                 , 0x28) // bool [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(CSoundContainerReference        , m_endcapVsnd                                    , 0x30) // CSoundContainerReference [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bEnableLoopcap                                , 0x50) // bool [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(CSoundContainerReference        , m_loopcapVsnd                                   , 0x58) // CSoundContainerReference [MPropertyGroupName, MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_volume                                        , 0x78) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_fadeOut                                       , 0x7C) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(EVsndTriggerMode                , m_mode                                          , 0x80) // EVsndTriggerMode [MPropertyFriendlyName]
+    };
+
+    // CVMixNameInput
+    //   fields: 1
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class CVMixNameInput {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_defaultValue                                  , 0x10) // CUtlString
+    };
+
+    // CAudioEmphasisSample
+    //   fields: 2
+    //   size: 0x8
+    //   @MGetKV3ClassDefaults
+    class CAudioEmphasisSample {
+    public:
+        SCHEMA_FIELD(float                           , m_flTime                                        , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_flValue                                       , 0x4) // float32
+    };
+
+    // SndBeatEventKeyedSndEvts_t
+    //   fields: 1
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class SndBeatEventKeyedSndEvts_t {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_strSoundEventName                             , 0x10) // CUtlString [MPropertyFriendlyName]
+    };
+
+    // CVMixEffectChainProcessorDesc
+    //   fields: 1
+    //   size: 0x28
+    //   @MGetKV3ClassDefaults
+    class CVMixEffectChainProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixEffectChainDesc_t           , m_desc                                          , 0x20) // VMixEffectChainDesc_t
+    };
+
+    // CVMixFilterProcessorDesc
+    //   fields: 1
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class CVMixFilterProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixFilterDesc_t                , m_desc                                          , 0x20) // VMixFilterDesc_t
+    };
+
+    // CSoundContainerReference
+    //   fields: 4
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CSoundContainerReference {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_namespace                                     , 0x0) // CUtlString
+        SCHEMA_FIELD(bool                            , m_bUseReference                                 , 0x8) // bool [MPropertyFriendlyName]
+        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCVoiceContainerBase>, m_sound                                         , 0x10) // CStrongHandle<InfoForResourceTypeCVoiceContainerBase> [MPropertySuppressExpr, MPropertyFriendlyName]
+        SCHEMA_FIELD(CVoiceContainerBase*            , m_pSound                                        , 0x18) // CVoiceContainerBase* [MPropertySuppressExpr, MPropertyFriendlyName]
+    };
+
+    // CVoiceContainerSwitch
+    //   fields: 1
+    //   size: 0x88
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerSwitch {
+    public:
+        SCHEMA_FIELD(CUtlVector<CSoundContainerReference>, m_soundsToPlay                                  , 0x70) // CUtlVector<CSoundContainerReference> [MPropertyFriendlyName]
+    };
+
+    // VMixDynamics3BandDesc_t
+    //   fields: 10
+    //   size: 0x90
+    //   @MGetKV3ClassDefaults
+    class VMixDynamics3BandDesc_t {
+    public:
+        SCHEMA_FIELD(float                           , m_fldbGainOutput                                , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_flRMSTimeMS                                   , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_fldbKneeWidth                                 , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_flDepth                                       , 0xC) // float32
+        SCHEMA_FIELD(float                           , m_flWetMix                                      , 0x10) // float32
+        SCHEMA_FIELD(float                           , m_flTimeScale                                   , 0x14) // float32
+        SCHEMA_FIELD(float                           , m_flLowCutoffFreq                               , 0x18) // float32
+        SCHEMA_FIELD(float                           , m_flHighCutoffFreq                              , 0x1C) // float32
+        SCHEMA_FIELD(bool                            , m_bPeakMode                                     , 0x20) // bool
+        SCHEMA_FIELD(VMixDynamicsBand_t              , m_bandDesc                                      , 0x24) // VMixDynamicsBand_t[3]
+    };
+
+    // CVMixGraphDescData
+    //   fields: 3
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class CVMixGraphDescData {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString [MKV3TransferName]
+        SCHEMA_FIELD(std::int32_t                    , m_nGraphOutputChannels                          , 0x8) // int32
+        SCHEMA_FIELD(bool                            , m_bIsMainGraph                                  , 0xC) // bool
+    };
+
+    // CVoiceContainerEnvelopeAnalyzer
+    //   fields: 3
+    //   size: 0x58
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerEnvelopeAnalyzer {
+    public:
+        SCHEMA_FIELD(EMode_t                         , m_mode                                          , 0x48) // EMode_t [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_fAnalysisWindowMs                             , 0x4C) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flThreshold                                   , 0x50) // float32 [MPropertyFriendlyName]
+    };
+
+    // CVMixFreeverbProcessorDesc
+    //   fields: 1
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class CVMixFreeverbProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixFreeverbDesc_t              , m_desc                                          , 0x20) // VMixFreeverbDesc_t
+    };
+
+    // CVoiceContainerMultiBlender
+    //   fields: 3
+    //   size: 0xB0
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CVoiceContainerMultiBlender {
+    public:
+        SCHEMA_FIELD(CSoundContainerReferenceArray   , m_soundsToPlay                                  , 0x70) // CSoundContainerReferenceArray [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flBlendFactor                                 , 0xA8) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flCrossover                                   , 0xAC) // float32 [MPropertyFriendlyName]
+    };
+
+    // CSndBeatTrack
+    //   fields: 5
+    //   size: 0x98
+    //   @MPropertyArrayElementNameKey
+    //   @MVDataOutlinerNameExpr
+    //   @MGetKV3ClassDefaults
+    class CSndBeatTrack {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString [MPropertyFriendlyName]
+        SCHEMA_FIELD(SndBeatTrackPlaybackType_t      , m_playbackType                                  , 0x20) // SndBeatTrackPlaybackType_t [MPropertyFriendlyName]
+        SCHEMA_FIELD(std::int32_t                    , m_nTranspose                                    , 0x24) // int32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bSyncToVoice                                  , 0x28) // bool [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flBPM                                         , 0x2C) // float32 [MPropertyFriendlyName]
+    };
+
+    // CVMixCurveHeader
+    //   fields: 2
+    //   size: 0x8
+    //   @MGetKV3ClassDefaults
+    class CVMixCurveHeader {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_nControlPointCount                            , 0x0) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nControlPointStart                            , 0x4) // uint32
+    };
+
+    // CVMixStereoDelayProcessorDesc
+    //   fields: 0
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class CVMixStereoDelayProcessorDesc {
+    public:
+    };
+
+    // VMixModDelayDesc_t
+    //   fields: 9
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class VMixModDelayDesc_t {
+    public:
+        SCHEMA_FIELD(VMixFilterDesc_t                , m_feedbackFilter                                , 0x0) // VMixFilterDesc_t
+        SCHEMA_FIELD(bool                            , m_bPhaseInvert                                  , 0x10) // bool
+        SCHEMA_FIELD(float                           , m_flGlideTime                                   , 0x14) // float32
+        SCHEMA_FIELD(float                           , m_flDelay                                       , 0x18) // float32
+        SCHEMA_FIELD(float                           , m_flOutputGain                                  , 0x1C) // float32
+        SCHEMA_FIELD(float                           , m_flFeedbackGain                                , 0x20) // float32
+        SCHEMA_FIELD(float                           , m_flModRate                                     , 0x24) // float32
+        SCHEMA_FIELD(float                           , m_flModDepth                                    , 0x28) // float32
+        SCHEMA_FIELD(bool                            , m_bApplyAntialiasing                            , 0x2C) // bool
+    };
+
+    // CVMixDynamicsCompressorProcessorDesc
+    //   fields: 1
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    class CVMixDynamicsCompressorProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixDynamicsCompressorDesc_t    , m_desc                                          , 0x20) // VMixDynamicsCompressorDesc_t
+    };
+
+    // CSndSeqInstMidiSampler
+    //   fields: 11
+    //   size: 0xE0
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CSndSeqInstMidiSampler {
+    public:
+        SCHEMA_FIELD(bool                            , m_bIsSoundEvent                                 , 0x20) // bool
+        SCHEMA_FIELD(bool                            , m_bStopPrevious                                 , 0x21) // bool
+        SCHEMA_FIELD(std::uint8_t                    , m_nMinNote                                      , 0x22) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , m_nMaxNote                                      , 0x23) // uint8
+        SCHEMA_FIELD(float                           , m_flMinVelocityAtten                            , 0x24) // float32
+        SCHEMA_FIELD(float                           , m_flMaxVelocityAtten                            , 0x28) // float32
+        SCHEMA_FIELD(float                           , m_flAttack                                      , 0x2C) // float32
+        SCHEMA_FIELD(float                           , m_flRelease                                     , 0x30) // float32
+        SCHEMA_FIELD(bool                            , m_bBeatEnvelopes                                , 0x34) // bool
+        SCHEMA_FIELD(std::uint8_t                    , m_nNextVoiceSlot                                , 0xD4) // uint8
+        SCHEMA_FIELD(std::uint32_t                   , m_hSoundEventHash                               , 0xD8) // uint32
+    };
+
+    // SosEditItemInfo_t
+    //   fields: 5
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class SosEditItemInfo_t {
+    public:
+        SCHEMA_FIELD(SosEditItemType_t               , itemType                                        , 0x0) // SosEditItemType_t
+        SCHEMA_FIELD(::CUtlString                    , itemName                                        , 0x8) // CUtlString
+        SCHEMA_FIELD(::CUtlString                    , itemTypeName                                    , 0x10) // CUtlString
+        SCHEMA_FIELD(::CUtlString                    , itemKVString                                    , 0x20) // CUtlString
+        SCHEMA_FIELD(::Vector2D                      , itemPos                                         , 0x28) // Vector2D
+    };
+
+    // CSoundContainerReferenceArray
+    //   fields: 3
+    //   size: 0x38
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    //   @MPropertyDescription
+    class CSoundContainerReferenceArray {
+    public:
+        SCHEMA_FIELD(bool                            , m_bUseReference                                 , 0x0) // bool [MPropertyFriendlyName]
+        SCHEMA_FIELD(CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>, m_sounds                                        , 0x8) // CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>> [MPropertySuppressExpr, MPropertyFriendlyName]
+        SCHEMA_FIELD(CUtlVector<CVoiceContainerBase*>, m_pSounds                                       , 0x20) // CUtlVector<CVoiceContainerBase*> [MPropertySuppressExpr, MPropertyFriendlyName]
+    };
+
+    // VMixPitchShiftDesc_t
+    //   fields: 4
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class VMixPitchShiftDesc_t {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nGrainSampleCount                             , 0x0) // int32
+        SCHEMA_FIELD(float                           , m_flPitchShift                                  , 0x4) // float32
+        SCHEMA_FIELD(std::int32_t                    , m_nQuality                                      , 0x8) // int32
+        SCHEMA_FIELD(std::int32_t                    , m_nProcType                                     , 0xC) // int32
+    };
+
+    // VMixDynamicsCompressorDesc_t
+    //   fields: 9
+    //   size: 0x24
+    //   @MGetKV3ClassDefaults
+    class VMixDynamicsCompressorDesc_t {
+    public:
+        SCHEMA_FIELD(float                           , m_fldbOutputGain                                , 0x0) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_fldbCompressionThreshold                      , 0x4) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_fldbKneeWidth                                 , 0x8) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flCompressionRatio                            , 0xC) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flAttackTimeMS                                , 0x10) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flReleaseTimeMS                               , 0x14) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flRMSTimeMS                                   , 0x18) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flWetMix                                      , 0x1C) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(bool                            , m_bPeakMode                                     , 0x20) // bool [MPropertyFriendlyName]
+    };
+
+    // CSosGroupActionOcclusionSchema
+    //   fields: 6
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    //   @MPropertyFriendlyName
+    class CSosGroupActionOcclusionSchema {
+    public:
+        SCHEMA_FIELD(float                           , m_flCalculationInterval                         , 0x8) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flRadius                                      , 0xC) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flOcclusionScale                              , 0x10) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flOcclusionMin                                , 0x14) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flOcclusionMax                                , 0x18) // float32 [MPropertyFriendlyName]
+        SCHEMA_FIELD(float                           , m_flTestDepth                                   , 0x1C) // float32 [MPropertyFriendlyName]
+    };
+
+    // CVMixDynamicsProcessorDesc
+    //   fields: 1
+    //   size: 0x50
+    //   @MGetKV3ClassDefaults
+    class CVMixDynamicsProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixDynamicsDesc_t              , m_desc                                          , 0x20) // VMixDynamicsDesc_t
+    };
+
+    // CVMixModDelayProcessorDesc
+    //   fields: 1
+    //   size: 0x50
+    //   @MGetKV3ClassDefaults
+    class CVMixModDelayProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixModDelayDesc_t              , m_desc                                          , 0x20) // VMixModDelayDesc_t
+    };
+
+    // CVMixVocoderProcessorDesc
+    //   fields: 1
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    class CVMixVocoderProcessorDesc {
+    public:
+        SCHEMA_FIELD(VMixVocoderDesc_t               , m_desc                                          , 0x20) // VMixVocoderDesc_t
+    };
+
+    // VMixAutoFilterDesc_t
+    //   fields: 8
+    //   size: 0x2C
+    //   @MGetKV3ClassDefaults
+    class VMixAutoFilterDesc_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flEnvelopeAmount                              , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_flAttackTimeMS                                , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_flReleaseTimeMS                               , 0x8) // float32
+        SCHEMA_FIELD(VMixFilterDesc_t                , m_filter                                        , 0xC) // VMixFilterDesc_t
+        SCHEMA_FIELD(float                           , m_flLFOAmount                                   , 0x1C) // float32
+        SCHEMA_FIELD(float                           , m_flLFORate                                     , 0x20) // float32
+        SCHEMA_FIELD(float                           , m_flPhase                                       , 0x24) // float32
+        SCHEMA_FIELD(VMixLFOShape_t                  , m_nLFOShape                                     , 0x28) // VMixLFOShape_t
+    };
+
+    // VMixFilterDesc_t
+    //   fields: 6
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class VMixFilterDesc_t {
+    public:
+        SCHEMA_FIELD(VMixFilterType_t                , m_nFilterType                                   , 0x0) // VMixFilterType_t
+        SCHEMA_FIELD(VMixFilterSlope_t               , m_nFilterSlope                                  , 0x2) // VMixFilterSlope_t
+        SCHEMA_FIELD(bool                            , m_bEnabled                                      , 0x3) // bool
+        SCHEMA_FIELD(float                           , m_fldbGain                                      , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_flCutoffFreq                                  , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_flQ                                           , 0xC) // float32
     };
 
     // CVoiceContainerVsndTrigger
@@ -1147,648 +2213,6 @@ namespace soundsystem {
         SCHEMA_FIELD(CVsndTriggerSlot                , m_slot16                                        , 0x870) // CVsndTriggerSlot [MPropertyFriendlyName]
     };
 
-    // CVoiceContainerShapedNoise
-    //   fields: 9
-    //   size: 0x148
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerShapedNoise {
-    public:
-        SCHEMA_FIELD(bool                            , m_bUseCurveForFrequency                         , 0x70) // bool
-        SCHEMA_FIELD(float                           , m_flFrequency                                   , 0x74) // float32 [MPropertySuppressExpr]
-        SCHEMA_FIELD(CPiecewiseCurve                 , m_frequencySweep                                , 0x78) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bUseCurveForResonance                         , 0xB8) // bool
-        SCHEMA_FIELD(float                           , m_flResonance                                   , 0xBC) // float32 [MPropertySuppressExpr]
-        SCHEMA_FIELD(CPiecewiseCurve                 , m_resonanceSweep                                , 0xC0) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bUseCurveForAmplitude                         , 0x100) // bool
-        SCHEMA_FIELD(float                           , m_flGainInDecibels                              , 0x104) // float32 [MPropertySuppressExpr]
-        SCHEMA_FIELD(CPiecewiseCurve                 , m_gainSweep                                     , 0x108) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
-    };
-
-    // VMixDynamicsBand_t
-    //   fields: 10
-    //   size: 0x24
-    //   @MGetKV3ClassDefaults
-    class VMixDynamicsBand_t {
-    public:
-        SCHEMA_FIELD(float                           , m_fldbGainInput                                 , 0x0) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_fldbGainOutput                                , 0x4) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_fldbThresholdBelow                            , 0x8) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_fldbThresholdAbove                            , 0xC) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flRatioBelow                                  , 0x10) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flRatioAbove                                  , 0x14) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flAttackTimeMS                                , 0x18) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flReleaseTimeMS                               , 0x1C) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bEnable                                       , 0x20) // bool [MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bSolo                                         , 0x21) // bool [MPropertyFriendlyName]
-    };
-
-    // CVMixDiffusorProcessorDesc
-    //   fields: 1
-    //   size: 0x30
-    //   @MGetKV3ClassDefaults
-    class CVMixDiffusorProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixDiffusorDesc_t              , m_desc                                          , 0x20) // VMixDiffusorDesc_t
-    };
-
-    // CVoiceContainerGranulator
-    //   fields: 6
-    //   size: 0x158
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CVoiceContainerGranulator {
-    public:
-        SCHEMA_FIELD(float                           , m_flGrainLength                                 , 0x80) // float32
-        SCHEMA_FIELD(float                           , m_flGrainCrossfadeAmount                        , 0x84) // float32
-        SCHEMA_FIELD(float                           , m_flStartJitter                                 , 0x88) // float32
-        SCHEMA_FIELD(float                           , m_flPlaybackJitter                              , 0x8C) // float32
-        SCHEMA_FIELD(bool                            , m_bShouldWraparound                             , 0x90) // bool
-        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCVoiceContainerBase>, m_sourceAudio                                   , 0x98) // CStrongHandle<InfoForResourceTypeCVoiceContainerBase>
-    };
-
-    // CVoiceContainerStaticAdditiveSynth
-    //   fields: 1
-    //   size: 0xB0
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerStaticAdditiveSynth {
-    public:
-        SCHEMA_FIELD(CUtlVector<CVoiceContainerStaticAdditiveSynth_CTone>, m_tones                                         , 0x80) // CUtlVector<CVoiceContainerStaticAdditiveSynth::CTone>
-    };
-
-    // CVMixAudioMeter
-    //   fields: 2
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class CVMixAudioMeter {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString
-        SCHEMA_FIELD(::CUtlString                    , m_displayName                                   , 0x8) // CUtlString
-    };
-
-    // CVoiceContainerSetElement
-    //   fields: 2
-    //   size: 0x28
-    //   @MGetKV3ClassDefaults
-    class CVoiceContainerSetElement {
-    public:
-        SCHEMA_FIELD(CSoundContainerReference        , m_sound                                         , 0x0) // CSoundContainerReference
-        SCHEMA_FIELD(float                           , m_flVolumeDB                                    , 0x20) // float32 [MPropertyFriendlyName]
-    };
-
-    // CVMixBaseProcessorDesc
-    //   fields: 3
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class CVMixBaseProcessorDesc {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x8) // CUtlString
-        SCHEMA_FIELD(std::int32_t                    , m_nChannels                                     , 0x14) // int32
-        SCHEMA_FIELD(float                           , m_flxfade                                       , 0x18) // float32
-    };
-
-    // VMixShaperDesc_t
-    //   fields: 5
-    //   size: 0x14
-    //   @MGetKV3ClassDefaults
-    class VMixShaperDesc_t {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nShape                                        , 0x0) // int32 [MPropertyFriendlyName, MPropertyAttributeRange]
-        SCHEMA_FIELD(float                           , m_fldbDrive                                     , 0x4) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
-        SCHEMA_FIELD(float                           , m_fldbOutputGain                                , 0x8) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
-        SCHEMA_FIELD(float                           , m_flWetMix                                      , 0xC) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(std::int32_t                    , m_nOversampleFactor                             , 0x10) // int32 [MPropertyFriendlyName]
-    };
-
-    // VelocityZone_t
-    //   fields: 4
-    //   size: 0x14
-    class VelocityZone_t {
-    public:
-        SCHEMA_FIELD(std::uint8_t                    , nMaxVel                                         , 0x0) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , nNextSelection                                  , 0x1) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , nNumSamples                                     , 0x2) // uint8
-        SCHEMA_FIELD(std::uint32_t                   , pSamples                                        , 0x4) // uint32[4]
-    };
-
-    // CVoiceContainerSwitch
-    //   fields: 1
-    //   size: 0x88
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerSwitch {
-    public:
-        SCHEMA_FIELD(CUtlVector<CSoundContainerReference>, m_soundsToPlay                                  , 0x70) // CUtlVector<CSoundContainerReference> [MPropertyFriendlyName]
-    };
-
-    // CVMixEQ8ProcessorDesc
-    //   fields: 1
-    //   size: 0xA0
-    //   @MGetKV3ClassDefaults
-    class CVMixEQ8ProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixEQ8Desc_t                   , m_desc                                          , 0x20) // VMixEQ8Desc_t
-    };
-
-    // VMixPresetDSPDesc_t
-    //   fields: 1
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class VMixPresetDSPDesc_t {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_effectName                                    , 0x0) // CUtlString
-    };
-
-    // SndBeatEventKeyedSndEvts_t
-    //   fields: 1
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class SndBeatEventKeyedSndEvts_t {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_strSoundEventName                             , 0x10) // CUtlString [MPropertyFriendlyName]
-    };
-
-    // CVoiceContainerBase
-    //   fields: 2
-    //   size: 0x70
-    //   @MGetKV3ClassDefaults
-    //   @MVDataNodeType
-    //   @MVDataFileExtension
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerBase {
-    public:
-        SCHEMA_FIELD(CVSound                         , m_vSound                                        , 0x28) // CVSound [MPropertySuppressField]
-        SCHEMA_FIELD(CVoiceContainerAnalysisBase*    , m_pEnvelopeAnalyzer                             , 0x68) // CVoiceContainerAnalysisBase* [MPropertySuppressExpr]
-    };
-
-    // VMixDiffusorDesc_t
-    //   fields: 4
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class VMixDiffusorDesc_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flSize                                        , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_flComplexity                                  , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_flFeedback                                    , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_flOutputGain                                  , 0xC) // float32
-    };
-
-    // CVoiceContainerDecayingSineWave
-    //   fields: 2
-    //   size: 0x78
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerDecayingSineWave {
-    public:
-        SCHEMA_FIELD(float                           , m_flFrequency                                   , 0x70) // float32 [MPropertyFriendlyName, MPropertyDescription]
-        SCHEMA_FIELD(float                           , m_flDecayTime                                   , 0x74) // float32 [MPropertyFriendlyName, MPropertyDescription]
-    };
-
-    // VMixDelayDesc_t
-    //   fields: 7
-    //   size: 0x28
-    //   @MGetKV3ClassDefaults
-    class VMixDelayDesc_t {
-    public:
-        SCHEMA_FIELD(VMixFilterDesc_t                , m_feedbackFilter                                , 0x0) // VMixFilterDesc_t
-        SCHEMA_FIELD(bool                            , m_bEnableFilter                                 , 0x10) // bool
-        SCHEMA_FIELD(float                           , m_flDelay                                       , 0x14) // float32
-        SCHEMA_FIELD(float                           , m_flDirectGain                                  , 0x18) // float32
-        SCHEMA_FIELD(float                           , m_flDelayGain                                   , 0x1C) // float32
-        SCHEMA_FIELD(float                           , m_flFeedbackGain                                , 0x20) // float32
-        SCHEMA_FIELD(float                           , m_flWidth                                       , 0x24) // float32
-    };
-
-    // VMixFilterDesc_t
-    //   fields: 6
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class VMixFilterDesc_t {
-    public:
-        SCHEMA_FIELD(VMixFilterType_t                , m_nFilterType                                   , 0x0) // VMixFilterType_t
-        SCHEMA_FIELD(VMixFilterSlope_t               , m_nFilterSlope                                  , 0x2) // VMixFilterSlope_t
-        SCHEMA_FIELD(bool                            , m_bEnabled                                      , 0x3) // bool
-        SCHEMA_FIELD(float                           , m_fldbGain                                      , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_flCutoffFreq                                  , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_flQ                                           , 0xC) // float32
-    };
-
-    // SndBeatEventKeyedFloats_t
-    //   fields: 1
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class SndBeatEventKeyedFloats_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flFloat                                       , 0x10) // float32 [MPropertyFriendlyName]
-    };
-
-    // CVoiceContainerGenerator
-    //   fields: 0
-    //   size: 0x70
-    //   @MGetKV3ClassDefaults
-    class CVoiceContainerGenerator {
-    public:
-    };
-
-    // CVMixEnvelopeProcessorDesc
-    //   fields: 1
-    //   size: 0x30
-    //   @MGetKV3ClassDefaults
-    class CVMixEnvelopeProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixEnvelopeDesc_t              , m_desc                                          , 0x20) // VMixEnvelopeDesc_t
-    };
-
-    // CVoiceContainerAnalysisBase
-    //   fields: 1
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    //   @MVDataNodeType
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerAnalysisBase {
-    public:
-        SCHEMA_FIELD(CPiecewiseCurve                 , m_curve                                         , 0x8) // CPiecewiseCurve [MPropertyFriendlyName]
-    };
-
-    // VMixEQ8Desc_t
-    //   fields: 1
-    //   size: 0x80
-    //   @MGetKV3ClassDefaults
-    class VMixEQ8Desc_t {
-    public:
-        SCHEMA_FIELD(VMixFilterDesc_t                , m_stages                                        , 0x0) // VMixFilterDesc_t[8]
-    };
-
-    // CSosGroupActionSoundeventPrioritySchema
-    //   fields: 4
-    //   size: 0x38
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CSosGroupActionSoundeventPrioritySchema {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_priorityValue                                 , 0x8) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_priorityVolumeScalar                          , 0x10) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_priorityContributeButDontRead                 , 0x18) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_bPriorityReadButDontContribute                , 0x20) // CUtlString [MPropertyFriendlyName]
-    };
-
-    // CVoiceContainerNull
-    //   fields: 0
-    //   size: 0x70
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerNull {
-    public:
-    };
-
-    // CVoiceContainerBlender
-    //   fields: 3
-    //   size: 0xB8
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerBlender {
-    public:
-        SCHEMA_FIELD(CSoundContainerReference        , m_firstSound                                    , 0x70) // CSoundContainerReference
-        SCHEMA_FIELD(CSoundContainerReference        , m_secondSound                                   , 0x90) // CSoundContainerReference
-        SCHEMA_FIELD(float                           , m_flBlendFactor                                 , 0xB0) // float32
-    };
-
-    // CSndSeqInstMidiSampler
-    //   fields: 11
-    //   size: 0xE0
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CSndSeqInstMidiSampler {
-    public:
-        SCHEMA_FIELD(bool                            , m_bIsSoundEvent                                 , 0x20) // bool
-        SCHEMA_FIELD(bool                            , m_bStopPrevious                                 , 0x21) // bool
-        SCHEMA_FIELD(std::uint8_t                    , m_nMinNote                                      , 0x22) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , m_nMaxNote                                      , 0x23) // uint8
-        SCHEMA_FIELD(float                           , m_flMinVelocityAtten                            , 0x24) // float32
-        SCHEMA_FIELD(float                           , m_flMaxVelocityAtten                            , 0x28) // float32
-        SCHEMA_FIELD(float                           , m_flAttack                                      , 0x2C) // float32
-        SCHEMA_FIELD(float                           , m_flRelease                                     , 0x30) // float32
-        SCHEMA_FIELD(bool                            , m_bBeatEnvelopes                                , 0x34) // bool
-        SCHEMA_FIELD(std::uint8_t                    , m_nNextVoiceSlot                                , 0xD4) // uint8
-        SCHEMA_FIELD(std::uint32_t                   , m_hSoundEventHash                               , 0xD8) // uint32
-    };
-
-    // CSoundContainerReferenceArray
-    //   fields: 3
-    //   size: 0x38
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CSoundContainerReferenceArray {
-    public:
-        SCHEMA_FIELD(bool                            , m_bUseReference                                 , 0x0) // bool [MPropertyFriendlyName]
-        SCHEMA_FIELD(CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>, m_sounds                                        , 0x8) // CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>> [MPropertySuppressExpr, MPropertyFriendlyName]
-        SCHEMA_FIELD(CUtlVector<CVoiceContainerBase*>, m_pSounds                                       , 0x20) // CUtlVector<CVoiceContainerBase*> [MPropertySuppressExpr, MPropertyFriendlyName]
-    };
-
-    // CVMixAdditionalOutput
-    //   fields: 1
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class CVMixAdditionalOutput {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString
-    };
-
-    // CVMixStereoDelayProcessorDesc
-    //   fields: 0
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class CVMixStereoDelayProcessorDesc {
-    public:
-    };
-
-    // CSosGroupActionSoundeventMinMaxValuesSchema
-    //   fields: 10
-    //   size: 0x40
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CSosGroupActionSoundeventMinMaxValuesSchema {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_strQueryPublicFieldName                       , 0x8) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_strDelayPublicFieldName                       , 0x10) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bExcludeStoppedSounds                         , 0x18) // bool [MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bExcludeDelayedSounds                         , 0x19) // bool [MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bExcludeSoundsBelowThreshold                  , 0x1A) // bool [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flExcludeSoundsMinThresholdValue              , 0x1C) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bExcludSoundsAboveThreshold                   , 0x20) // bool [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flExcludeSoundsMaxThresholdValue              , 0x24) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_strMinValueName                               , 0x28) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_strMaxValueName                               , 0x30) // CUtlString [MPropertyFriendlyName]
-    };
-
-    // CVMixBoxverbProcessorDesc
-    //   fields: 1
-    //   size: 0x70
-    //   @MGetKV3ClassDefaults
-    class CVMixBoxverbProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixBoxverbDesc_t               , m_desc                                          , 0x20) // VMixBoxverbDesc_t
-    };
-
-    // CSndSeqInstruments
-    //   fields: 0
-    //   size: 0x28
-    class CSndSeqInstruments {
-    public:
-    };
-
-    // SamplerVoice_t
-    //   fields: 1
-    //   size: 0x8
-    class SamplerVoice_t {
-    public:
-        SCHEMA_FIELD(std::uint8_t                    , nNoteNum                                        , 0x0) // uint8
-    };
-
-    // SndBeatEventKeys_t
-    //   fields: 1
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    //   @MVDataNodeType
-    class SndBeatEventKeys_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flKey                                         , 0x8) // float32 [MPropertyFriendlyName]
-    };
-
-    // CVoiceContainerRandomSampler
-    //   fields: 6
-    //   size: 0x1A8
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerRandomSampler {
-    public:
-        SCHEMA_FIELD(float                           , m_flAmplitude                                   , 0x80) // float32
-        SCHEMA_FIELD(float                           , m_flAmplitudeJitter                             , 0x84) // float32
-        SCHEMA_FIELD(float                           , m_flTimeJitter                                  , 0x88) // float32
-        SCHEMA_FIELD(float                           , m_flMaxLength                                   , 0x8C) // float32
-        SCHEMA_FIELD(std::int32_t                    , m_nNumDelayVariations                           , 0x90) // int32
-        SCHEMA_FIELD(CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>, m_grainResources                                , 0x98) // CUtlVector<CStrongHandle<InfoForResourceTypeCVoiceContainerBase>>
-    };
-
-    // CVMixDelayProcessorDesc
-    //   fields: 1
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    class CVMixDelayProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixDelayDesc_t                 , m_desc                                          , 0x20) // VMixDelayDesc_t
-    };
-
-    // VMixVocoderDesc_t
-    //   fields: 10
-    //   size: 0x28
-    //   @MGetKV3ClassDefaults
-    class VMixVocoderDesc_t {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nBandCount                                    , 0x0) // int32
-        SCHEMA_FIELD(float                           , m_flBandwidth                                   , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_fldBModGain                                   , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_flFreqRangeStart                              , 0xC) // float32
-        SCHEMA_FIELD(float                           , m_flFreqRangeEnd                                , 0x10) // float32
-        SCHEMA_FIELD(float                           , m_fldBUnvoicedGain                              , 0x14) // float32
-        SCHEMA_FIELD(float                           , m_flAttackTimeMS                                , 0x18) // float32
-        SCHEMA_FIELD(float                           , m_flReleaseTimeMS                               , 0x1C) // float32
-        SCHEMA_FIELD(std::int32_t                    , m_nDebugBand                                    , 0x20) // int32
-        SCHEMA_FIELD(bool                            , m_bPeakMode                                     , 0x24) // bool
-    };
-
-    // VMixDynamics3BandDesc_t
-    //   fields: 10
-    //   size: 0x90
-    //   @MGetKV3ClassDefaults
-    class VMixDynamics3BandDesc_t {
-    public:
-        SCHEMA_FIELD(float                           , m_fldbGainOutput                                , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_flRMSTimeMS                                   , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_fldbKneeWidth                                 , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_flDepth                                       , 0xC) // float32
-        SCHEMA_FIELD(float                           , m_flWetMix                                      , 0x10) // float32
-        SCHEMA_FIELD(float                           , m_flTimeScale                                   , 0x14) // float32
-        SCHEMA_FIELD(float                           , m_flLowCutoffFreq                               , 0x18) // float32
-        SCHEMA_FIELD(float                           , m_flHighCutoffFreq                              , 0x1C) // float32
-        SCHEMA_FIELD(bool                            , m_bPeakMode                                     , 0x20) // bool
-        SCHEMA_FIELD(VMixDynamicsBand_t              , m_bandDesc                                      , 0x24) // VMixDynamicsBand_t[3]
-    };
-
-    // CVoiceContainerLoopXFade
-    //   fields: 8
-    //   size: 0xA8
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerLoopXFade {
-    public:
-        SCHEMA_FIELD(CSoundContainerReference        , m_sound                                         , 0x70) // CSoundContainerReference [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flLoopEnd                                     , 0x90) // float32
-        SCHEMA_FIELD(float                           , m_flLoopStart                                   , 0x94) // float32
-        SCHEMA_FIELD(float                           , m_flFadeOut                                     , 0x98) // float32
-        SCHEMA_FIELD(float                           , m_flFadeIn                                      , 0x9C) // float32
-        SCHEMA_FIELD(bool                            , m_bPlayHead                                     , 0xA0) // bool
-        SCHEMA_FIELD(bool                            , m_bPlayTail                                     , 0xA1) // bool
-        SCHEMA_FIELD(bool                            , m_bEqualPow                                     , 0xA2) // bool
-    };
-
-    // CAudioMorphData
-    //   fields: 6
-    //   size: 0x68
-    //   @MGetKV3ClassDefaults
-    class CAudioMorphData {
-    public:
-        SCHEMA_FIELD(CUtlVector<float32>             , m_times                                         , 0x0) // CUtlVector<float32>
-        SCHEMA_FIELD(CUtlVector<uint32>              , m_nameHashCodes                                 , 0x18) // CUtlVector<uint32>
-        SCHEMA_FIELD(CUtlVector<CUtlString>          , m_nameStrings                                   , 0x30) // CUtlVector<CUtlString>
-        SCHEMA_FIELD(CUtlVector<CUtlVector<float32>> , m_samples                                       , 0x48) // CUtlVector<CUtlVector<float32>>
-        SCHEMA_FIELD(float                           , m_flEaseIn                                      , 0x60) // float32
-        SCHEMA_FIELD(float                           , m_flEaseOut                                     , 0x64) // float32
-    };
-
-    // CVoiceContainerSelector
-    //   fields: 3
-    //   size: 0xE8
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerSelector {
-    public:
-        SCHEMA_FIELD(PlayBackMode_t                  , m_mode                                          , 0x70) // PlayBackMode_t [MPropertyFriendlyName]
-        SCHEMA_FIELD(CSoundContainerReferenceArray   , m_soundsToPlay                                  , 0x78) // CSoundContainerReferenceArray [MPropertyFriendlyName]
-        SCHEMA_FIELD(CUtlVector<float32>             , m_fProbabilityWeights                           , 0xB0) // CUtlVector<float32> [MPropertyFriendlyName]
-    };
-
-    // CSosGroupActionSoundeventClusterSchema
-    //   fields: 7
-    //   size: 0x50
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CSosGroupActionSoundeventClusterSchema {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nMinNearby                                    , 0x8) // int32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flClusterEpsilon                              , 0xC) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_shouldPlayOpvar                               , 0x10) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_shouldPlayClusterChild                        , 0x18) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_clusterSizeOpvar                              , 0x20) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_groupBoundingBoxMinsOpvar                     , 0x28) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(::CUtlString                    , m_groupBoundingBoxMaxsOpvar                     , 0x30) // CUtlString [MPropertyFriendlyName]
-    };
-
-    // SelectedEditItemInfo_t
-    //   fields: 1
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class SelectedEditItemInfo_t {
-    public:
-        SCHEMA_FIELD(CUtlVector<SosEditItemInfo_t>   , m_EditItems                                     , 0x0) // CUtlVector<SosEditItemInfo_t>
-    };
-
-    // SndBeatEventKeyedMidiNotes_t
-    //   fields: 3
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class SndBeatEventKeyedMidiNotes_t {
-    public:
-        SCHEMA_FIELD(std::uint8_t                    , m_nStatus                                       , 0x10) // uint8 [MPropertyFriendlyName]
-        SCHEMA_FIELD(std::uint8_t                    , m_nNote                                         , 0x11) // uint8 [MPropertyFriendlyName]
-        SCHEMA_FIELD(std::uint8_t                    , m_nVelocity                                     , 0x12) // uint8 [MPropertyFriendlyName]
-    };
-
-    // CSndBeatTrack
-    //   fields: 5
-    //   size: 0x98
-    //   @MPropertyArrayElementNameKey
-    //   @MVDataOutlinerNameExpr
-    //   @MGetKV3ClassDefaults
-    class CSndBeatTrack {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(SndBeatTrackPlaybackType_t      , m_playbackType                                  , 0x20) // SndBeatTrackPlaybackType_t [MPropertyFriendlyName]
-        SCHEMA_FIELD(std::int32_t                    , m_nTranspose                                    , 0x24) // int32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bSyncToVoice                                  , 0x28) // bool [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flBPM                                         , 0x2C) // float32 [MPropertyFriendlyName]
-    };
-
-    // VMixDynamicsDesc_t
-    //   fields: 12
-    //   size: 0x30
-    //   @MGetKV3ClassDefaults
-    class VMixDynamicsDesc_t {
-    public:
-        SCHEMA_FIELD(float                           , m_fldbGain                                      , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_fldbNoiseGateThreshold                        , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_fldbCompressionThreshold                      , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_fldbLimiterThreshold                          , 0xC) // float32
-        SCHEMA_FIELD(float                           , m_fldbKneeWidth                                 , 0x10) // float32
-        SCHEMA_FIELD(float                           , m_flRatio                                       , 0x14) // float32
-        SCHEMA_FIELD(float                           , m_flLimiterRatio                                , 0x18) // float32
-        SCHEMA_FIELD(float                           , m_flAttackTimeMS                                , 0x1C) // float32
-        SCHEMA_FIELD(float                           , m_flReleaseTimeMS                               , 0x20) // float32
-        SCHEMA_FIELD(float                           , m_flRMSTimeMS                                   , 0x24) // float32
-        SCHEMA_FIELD(float                           , m_flWetMix                                      , 0x28) // float32
-        SCHEMA_FIELD(bool                            , m_bPeakMode                                     , 0x2C) // bool
-    };
-
-    // VMixUtilityDesc_t
-    //   fields: 6
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class VMixUtilityDesc_t {
-    public:
-        SCHEMA_FIELD(VMixChannelOperation_t          , m_nOp                                           , 0x0) // VMixChannelOperation_t [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flInputPan                                    , 0x4) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
-        SCHEMA_FIELD(float                           , m_flOutputBalance                               , 0x8) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
-        SCHEMA_FIELD(float                           , m_fldbOutputGain                                , 0xC) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
-        SCHEMA_FIELD(bool                            , m_bBassMono                                     , 0x10) // bool
-        SCHEMA_FIELD(float                           , m_flBassFreq                                    , 0x14) // float32
-    };
-
-    // CVoiceContainerParameterBlender
-    //   fields: 8
-    //   size: 0x1C0
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerParameterBlender {
-    public:
-        SCHEMA_FIELD(CSoundContainerReference        , m_firstSound                                    , 0x70) // CSoundContainerReference [MPropertyFriendlyName]
-        SCHEMA_FIELD(CSoundContainerReference        , m_secondSound                                   , 0x90) // CSoundContainerReference [MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bEnableOcclusionBlend                         , 0xB0) // bool [MPropertyStartGroup, MPropertyFriendlyName]
-        SCHEMA_FIELD(CPiecewiseCurve                 , m_curve1                                        , 0xB8) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
-        SCHEMA_FIELD(CPiecewiseCurve                 , m_curve2                                        , 0xF8) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bEnableDistanceBlend                          , 0x138) // bool [MPropertyStartGroup, MPropertyFriendlyName]
-        SCHEMA_FIELD(CPiecewiseCurve                 , m_curve3                                        , 0x140) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
-        SCHEMA_FIELD(CPiecewiseCurve                 , m_curve4                                        , 0x180) // CPiecewiseCurve [MPropertySuppressExpr, MPropertyFriendlyName]
-    };
-
-    // VMixPlateverbDesc_t
-    //   fields: 7
-    //   size: 0x1C
-    //   @MGetKV3ClassDefaults
-    class VMixPlateverbDesc_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flPrefilter                                   , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_flInputDiffusion1                             , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_flInputDiffusion2                             , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_flDecay                                       , 0xC) // float32
-        SCHEMA_FIELD(float                           , m_flDamp                                        , 0x10) // float32
-        SCHEMA_FIELD(float                           , m_flFeedbackDiffusion1                          , 0x14) // float32
-        SCHEMA_FIELD(float                           , m_flFeedbackDiffusion2                          , 0x18) // float32
-    };
-
     // CVoiceContainerRealtimeFMSineWave
     //   fields: 3
     //   size: 0x80
@@ -1802,381 +2226,12 @@ namespace soundsystem {
         SCHEMA_FIELD(float                           , m_flModulatorAmount                             , 0x78) // float32 [MPropertyFriendlyName, MPropertyDescription]
     };
 
-    // CVoiceContainerLoopTriggerWithRandomPanner
-    //   fields: 1
-    //   size: 0xC0
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerLoopTriggerWithRandomPanner {
-    public:
-        SCHEMA_FIELD(CRandomPannerControls           , m_randomPannerControls                          , 0xA0) // CRandomPannerControls [MPropertyFriendlyName]
-    };
-
-    // CSosSoundEventGroupSchema
-    //   fields: 16
-    //   size: 0x70
-    //   @MGetKV3ClassDefaults
-    class CSosSoundEventGroupSchema {
-    public:
-        SCHEMA_FIELD(SosGroupType_t                  , m_nGroupType                                    , 0x8) // SosGroupType_t [MPropertyAttributeEditor]
-        SCHEMA_FIELD(bool                            , m_bBlocksEvents                                 , 0xC) // bool [MPropertyStartGroup]
-        SCHEMA_FIELD(std::int32_t                    , m_nBlockMaxCount                                , 0x10) // int32 [MPropertyReadonlyExpr]
-        SCHEMA_FIELD(float                           , m_flMemberLifespanTime                          , 0x14) // float32 [MPropertyStartGroup]
-        SCHEMA_FIELD(bool                            , m_bInvertMatch                                  , 0x18) // bool
-        SCHEMA_FIELD(SosGroupFieldBehavior_t         , m_Behavior_EventName                            , 0x1C) // SosGroupFieldBehavior_t [MPropertyStartGroup, MPropertyAttributeEditor, MPropertyReadonlyExpr]
-        SCHEMA_FIELD(::CUtlString                    , m_matchSoundEventName                           , 0x20) // CUtlString [MPropertyReadonlyExpr]
-        SCHEMA_FIELD(bool                            , m_bMatchEventSubString                          , 0x28) // bool [MPropertyStartGroup]
-        SCHEMA_FIELD(::CUtlString                    , m_matchSoundEventSubString                      , 0x30) // CUtlString [MPropertyReadonlyExpr]
-        SCHEMA_FIELD(SosGroupFieldBehavior_t         , m_Behavior_EntIndex                             , 0x38) // SosGroupFieldBehavior_t [MPropertyStartGroup, MPropertyAttributeEditor]
-        SCHEMA_FIELD(float                           , m_flEntIndex                                    , 0x3C) // float32 [MPropertyReadonlyExpr]
-        SCHEMA_FIELD(SosGroupFieldBehavior_t         , m_Behavior_Opvar                                , 0x40) // SosGroupFieldBehavior_t [MPropertyStartGroup, MPropertySuppressExpr, MPropertyAttributeEditor]
-        SCHEMA_FIELD(float                           , m_flOpvar                                       , 0x44) // float32 [MPropertyReadonlyExpr, MPropertySuppressExpr]
-        SCHEMA_FIELD(SosGroupFieldBehavior_t         , m_Behavior_String                               , 0x48) // SosGroupFieldBehavior_t [MPropertyStartGroup, MPropertySuppressExpr, MPropertyAttributeEditor]
-        SCHEMA_FIELD(::CUtlString                    , m_opvarString                                   , 0x50) // CUtlString [MPropertyReadonlyExpr, MPropertySuppressExpr]
-        SCHEMA_FIELD(CUtlVector<CSosGroupActionSchema*>, m_vActions                                      , 0x58) // CUtlVector<CSosGroupActionSchema*> [MPropertyStartGroup, MPropertyAutoExpandSelf]
-    };
-
-    // CVMixInputBase
-    //   fields: 1
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class CVMixInputBase {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString
-    };
-
-    // VMixConvolutionDesc_t
-    //   fields: 8
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class VMixConvolutionDesc_t {
-    public:
-        SCHEMA_FIELD(float                           , m_fldbGain                                      , 0x0) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
-        SCHEMA_FIELD(float                           , m_flPreDelayMS                                  , 0x4) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flWetMix                                      , 0x8) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_fldbLow                                       , 0xC) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
-        SCHEMA_FIELD(float                           , m_fldbMid                                       , 0x10) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
-        SCHEMA_FIELD(float                           , m_fldbHigh                                      , 0x14) // float32 [MPropertyFriendlyName, MPropertyAttributeRange]
-        SCHEMA_FIELD(float                           , m_flLowCutoffFreq                               , 0x18) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flHighCutoffFreq                              , 0x1C) // float32 [MPropertyFriendlyName]
-    };
-
-    // CVMixGraphDescData
-    //   fields: 3
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class CVMixGraphDescData {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString [MKV3TransferName]
-        SCHEMA_FIELD(std::int32_t                    , m_nGraphOutputChannels                          , 0x8) // int32
-        SCHEMA_FIELD(bool                            , m_bIsMainGraph                                  , 0xC) // bool
-    };
-
-    // VMixPitchShiftDesc_t
-    //   fields: 4
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class VMixPitchShiftDesc_t {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nGrainSampleCount                             , 0x0) // int32
-        SCHEMA_FIELD(float                           , m_flPitchShift                                  , 0x4) // float32
-        SCHEMA_FIELD(std::int32_t                    , m_nQuality                                      , 0x8) // int32
-        SCHEMA_FIELD(std::int32_t                    , m_nProcType                                     , 0xC) // int32
-    };
-
-    // CVMixSteamAudioPathingProcessorDesc
+    // CSosGroupActionSchema
     //   fields: 0
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class CVMixSteamAudioPathingProcessorDesc {
-    public:
-    };
-
-    // CSndSeqInstSndEvtSchema
-    //   fields: 0
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    class CSndSeqInstSndEvtSchema {
-    public:
-    };
-
-    // VMixEnvelopeDesc_t
-    //   fields: 3
-    //   size: 0xC
-    //   @MGetKV3ClassDefaults
-    class VMixEnvelopeDesc_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flAttackTimeMS                                , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_flHoldTimeMS                                  , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_flReleaseTimeMS                               , 0x8) // float32
-    };
-
-    // CVoiceContainerAsyncGenerator
-    //   fields: 0
-    //   size: 0x80
-    //   @MGetKV3ClassDefaults
-    class CVoiceContainerAsyncGenerator {
-    public:
-    };
-
-    // CVMixFlangerProcessorDesc
-    //   fields: 1
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    class CVMixFlangerProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixFlangerDesc_t               , m_desc                                          , 0x20) // VMixFlangerDesc_t
-    };
-
-    // CVMixDualCompressorProcessorDesc
-    //   fields: 1
-    //   size: 0x58
-    //   @MGetKV3ClassDefaults
-    class CVMixDualCompressorProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixDualCompressorDesc_t        , m_desc                                          , 0x20) // VMixDualCompressorDesc_t
-    };
-
-    // CSndSeqInstBaseSchema
-    //   fields: 5
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class CSndSeqInstBaseSchema {
-    public:
-        SCHEMA_FIELD(SndSeqInstrumentType_t          , m_nType                                         , 0x8) // SndSeqInstrumentType_t
-        SCHEMA_FIELD(bool                            , m_bStopCurrentEvents                            , 0xE) // bool
-        SCHEMA_FIELD(float                           , m_flBPM                                         , 0x10) // float32
-        SCHEMA_FIELD(float                           , m_flBPMFactor                                   , 0x14) // float32
-        SCHEMA_FIELD(float                           , m_flBPMInvFactor                                , 0x18) // float32
-    };
-
-    // CAudioPhonemeTag
-    //   fields: 3
-    //   size: 0xC
-    //   @MGetKV3ClassDefaults
-    class CAudioPhonemeTag {
-    public:
-        SCHEMA_FIELD(float                           , m_flStartTime                                   , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_flEndTime                                     , 0x4) // float32
-        SCHEMA_FIELD(std::int32_t                    , m_nPhonemeCode                                  , 0x8) // int32
-    };
-
-    // CSoundEventMetaData
-    //   fields: 1
     //   size: 0x8
     //   @MGetKV3ClassDefaults
-    class CSoundEventMetaData {
+    class CSosGroupActionSchema {
     public:
-        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCVMixListResource>, m_soundEventVMix                                , 0x0) // CStrongHandle<InfoForResourceTypeCVMixListResource>
-    };
-
-    // CVMixControlOutput
-    //   fields: 1
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class CVMixControlOutput {
-    public:
-        SCHEMA_FIELD(float                           , m_flDefaultValue                                , 0x10) // float32
-    };
-
-    // CVMixAutomaticControlInput
-    //   fields: 4
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class CVMixAutomaticControlInput {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString
-        SCHEMA_FIELD(std::int32_t                    , m_nControlInputIndex                            , 0x8) // int32
-        SCHEMA_FIELD(bool                            , m_bIsTrackSend                                  , 0xC) // bool
-        SCHEMA_FIELD(bool                            , m_bIsStackVar                                   , 0xD) // bool
-    };
-
-    // CVMixPlateReverbProcessorDesc
-    //   fields: 1
-    //   size: 0x40
-    //   @MGetKV3ClassDefaults
-    class CVMixPlateReverbProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixPlateverbDesc_t             , m_desc                                          , 0x20) // VMixPlateverbDesc_t
-    };
-
-    // CVMixConvolutionProcessorDesc
-    //   fields: 1
-    //   size: 0x40
-    //   @MGetKV3ClassDefaults
-    class CVMixConvolutionProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixConvolutionDesc_t           , m_desc                                          , 0x20) // VMixConvolutionDesc_t
-    };
-
-    // CVoiceContainerEnum
-    //   fields: 3
-    //   size: 0xB0
-    //   @MGetKV3ClassDefaults
-    //   @MPropertyFriendlyName
-    //   @MPropertyDescription
-    class CVoiceContainerEnum {
-    public:
-        SCHEMA_FIELD(CSoundContainerReferenceArray   , m_soundsToPlay                                  , 0x70) // CSoundContainerReferenceArray [MPropertyFriendlyName]
-        SCHEMA_FIELD(std::int32_t                    , m_iSelection                                    , 0xA8) // int32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flCrossfadeTime                               , 0xAC) // float32 [MPropertyFriendlyName]
-    };
-
-    // CVMixUtilityProcessorDesc
-    //   fields: 1
-    //   size: 0x38
-    //   @MGetKV3ClassDefaults
-    class CVMixUtilityProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixUtilityDesc_t               , m_desc                                          , 0x20) // VMixUtilityDesc_t
-    };
-
-    // VMixBoxverbDesc_t
-    //   fields: 17
-    //   size: 0x50
-    //   @MGetKV3ClassDefaults
-    class VMixBoxverbDesc_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flSizeMax                                     , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_flSizeMin                                     , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_flComplexity                                  , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_flDiffusion                                   , 0xC) // float32
-        SCHEMA_FIELD(float                           , m_flModDepth                                    , 0x10) // float32
-        SCHEMA_FIELD(float                           , m_flModRate                                     , 0x14) // float32
-        SCHEMA_FIELD(bool                            , m_bParallel                                     , 0x18) // bool
-        SCHEMA_FIELD(VMixFilterDesc_t                , m_filterType                                    , 0x1C) // VMixFilterDesc_t
-        SCHEMA_FIELD(float                           , m_flWidth                                       , 0x2C) // float32
-        SCHEMA_FIELD(float                           , m_flHeight                                      , 0x30) // float32
-        SCHEMA_FIELD(float                           , m_flDepth                                       , 0x34) // float32
-        SCHEMA_FIELD(float                           , m_flFeedbackScale                               , 0x38) // float32
-        SCHEMA_FIELD(float                           , m_flFeedbackWidth                               , 0x3C) // float32
-        SCHEMA_FIELD(float                           , m_flFeedbackHeight                              , 0x40) // float32
-        SCHEMA_FIELD(float                           , m_flFeedbackDepth                               , 0x44) // float32
-        SCHEMA_FIELD(float                           , m_flOutputGain                                  , 0x48) // float32
-        SCHEMA_FIELD(float                           , m_flTaps                                        , 0x4C) // float32
-    };
-
-    // CDspPresetModifierList
-    //   fields: 2
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class CDspPresetModifierList {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_dspName                                       , 0x0) // CUtlString [MPropertyDescription, MPropertyFriendlyName]
-        SCHEMA_FIELD(CUtlVector<CDSPMixgroupModifier>, m_modifiers                                     , 0x8) // CUtlVector<CDSPMixgroupModifier> [MPropertyDescription, MPropertyFriendlyName]
-    };
-
-    // CVMixDynamics3BandProcessorDesc
-    //   fields: 1
-    //   size: 0xB0
-    //   @MGetKV3ClassDefaults
-    class CVMixDynamics3BandProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixDynamics3BandDesc_t         , m_desc                                          , 0x20) // VMixDynamics3BandDesc_t
-    };
-
-    // CSndBeatPattern
-    //   fields: 15
-    //   size: 0x98
-    //   @MPropertyArrayElementNameKey
-    //   @MVDataOutlinerNameExpr
-    //   @MGetKV3ClassDefaults
-    class CSndBeatPattern {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString [MPropertyFriendlyName]
-        SCHEMA_FIELD(SndBeatLaunchSyncType_t         , m_launchSyncType                                , 0xC) // SndBeatLaunchSyncType_t [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flSyncPriority                                , 0x10) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(SndBeatTimeSignature_t          , m_timeSignature                                 , 0x14) // SndBeatTimeSignature_t [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flLength                                      , 0x1C) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bLooping                                      , 0x20) // bool [MPropertyFriendlyName]
-        SCHEMA_FIELD(SndBeatEventType_t              , m_launchSyncEventType                           , 0x24) // SndBeatEventType_t [MPropertyFriendlyName, MPropertyGroupName]
-        SCHEMA_FIELD(float                           , m_flSyncBeatMult                                , 0x28) // float32 [MPropertySuppressExpr, MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(SndBeatEventType_t              , m_playEventType                                 , 0x2C) // SndBeatEventType_t [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flPlayBeatMult                                , 0x30) // float32 [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(SndBeatKeyType_t                , m_keyType                                       , 0x34) // SndBeatKeyType_t [MPropertyFriendlyName]
-        SCHEMA_FIELD(CUtlVector<SndBeatEventKeys_t>  , m_vecPatternKeys                                , 0x38) // CUtlVector<SndBeatEventKeys_t> [MPropertySuppressExpr]
-        SCHEMA_FIELD(CUtlVector<SndBeatEventKeyedFloats_t>, m_vecPatternFloats                              , 0x50) // CUtlVector<SndBeatEventKeyedFloats_t> [MPropertySuppressExpr]
-        SCHEMA_FIELD(CUtlVector<SndBeatEventKeyedSndEvts_t>, m_vecPatternSndEvts                             , 0x68) // CUtlVector<SndBeatEventKeyedSndEvts_t> [MPropertySuppressExpr]
-        SCHEMA_FIELD(CUtlVector<SndBeatEventKeyedMidiNotes_t>, m_vecPatternMidi                                , 0x80) // CUtlVector<SndBeatEventKeyedMidiNotes_t> [MPropertySuppressExpr]
-    };
-
-    // CVoiceContainerStaticAdditiveSynth::CHarmonic
-    //   fields: 7
-    //   size: 0x68
-    //   @MGetKV3ClassDefaults
-    class CVoiceContainerStaticAdditiveSynth_CHarmonic {
-    public:
-        SCHEMA_FIELD(EWaveform                       , m_nWaveform                                     , 0x0) // EWaveform [MPropertyFriendlyName]
-        SCHEMA_FIELD(EMidiNote                       , m_nFundamental                                  , 0x1) // EMidiNote [MPropertyFriendlyName]
-        SCHEMA_FIELD(std::int32_t                    , m_nOctave                                       , 0x4) // int32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flCents                                       , 0x8) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_flPhase                                       , 0xC) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(CPiecewiseCurve                 , m_curve                                         , 0x10) // CPiecewiseCurve [MPropertyFriendlyName]
-        SCHEMA_FIELD(CVoiceContainerStaticAdditiveSynth_CGainScalePerInstance, m_volumeScaling                                 , 0x50) // CVoiceContainerStaticAdditiveSynth::CGainScalePerInstance
-    };
-
-    // CVMixBoxverb2ProcessorDesc
-    //   fields: 1
-    //   size: 0x70
-    //   @MGetKV3ClassDefaults
-    class CVMixBoxverb2ProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixBoxverbDesc_t               , m_desc                                          , 0x20) // VMixBoxverbDesc_t
-    };
-
-    // VMixFlangerDesc_t
-    //   fields: 9
-    //   size: 0x24
-    //   @MGetKV3ClassDefaults
-    class VMixFlangerDesc_t {
-    public:
-        SCHEMA_FIELD(bool                            , m_bPhaseInvert                                  , 0x0) // bool
-        SCHEMA_FIELD(float                           , m_flGlideTime                                   , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_flDelay                                       , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_flOutputGain                                  , 0xC) // float32
-        SCHEMA_FIELD(float                           , m_flFeedbackGain                                , 0x10) // float32
-        SCHEMA_FIELD(float                           , m_flFeedforwardGain                             , 0x14) // float32
-        SCHEMA_FIELD(float                           , m_flModRate                                     , 0x18) // float32
-        SCHEMA_FIELD(float                           , m_flModDepth                                    , 0x1C) // float32
-        SCHEMA_FIELD(bool                            , m_bApplyAntialiasing                            , 0x20) // bool
-    };
-
-    // CVsndRadioButtonSlot
-    //   fields: 10
-    //   size: 0x88
-    //   @MGetKV3ClassDefaults
-    class CVsndRadioButtonSlot {
-    public:
-        SCHEMA_FIELD(bool                            , m_bEnableVsnd                                   , 0x0) // bool [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(CSoundContainerReference        , m_vsnd                                          , 0x8) // CSoundContainerReference [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bEnableEndcap                                 , 0x28) // bool [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(CSoundContainerReference        , m_endcapVsnd                                    , 0x30) // CSoundContainerReference [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(bool                            , m_bEnableLoopcap                                , 0x50) // bool [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(CSoundContainerReference        , m_loopcapVsnd                                   , 0x58) // CSoundContainerReference [MPropertyGroupName, MPropertyFriendlyName]
-        SCHEMA_FIELD(std::int32_t                    , m_group                                         , 0x78) // int32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_volume                                        , 0x7C) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(float                           , m_fadeOut                                       , 0x80) // float32 [MPropertyFriendlyName]
-        SCHEMA_FIELD(EVsndPlaybackMode               , m_mode                                          , 0x84) // EVsndPlaybackMode [MPropertyFriendlyName]
-    };
-
-    // CVMixNameInput
-    //   fields: 1
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class CVMixNameInput {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_defaultValue                                  , 0x10) // CUtlString
-    };
-
-    // CVMixPitchShiftProcessorDesc
-    //   fields: 1
-    //   size: 0x30
-    //   @MGetKV3ClassDefaults
-    class CVMixPitchShiftProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixPitchShiftDesc_t            , m_desc                                          , 0x20) // VMixPitchShiftDesc_t
     };
 
     // CDSPPresetMixgroupModifierTable
@@ -2187,61 +2242,6 @@ namespace soundsystem {
     class CDSPPresetMixgroupModifierTable {
     public:
         SCHEMA_FIELD(CUtlVector<CDspPresetModifierList>, m_table                                         , 0x0) // CUtlVector<CDspPresetModifierList> [MPropertyDescription, MPropertyFriendlyName]
-    };
-
-    // VMixModDelayDesc_t
-    //   fields: 9
-    //   size: 0x30
-    //   @MGetKV3ClassDefaults
-    class VMixModDelayDesc_t {
-    public:
-        SCHEMA_FIELD(VMixFilterDesc_t                , m_feedbackFilter                                , 0x0) // VMixFilterDesc_t
-        SCHEMA_FIELD(bool                            , m_bPhaseInvert                                  , 0x10) // bool
-        SCHEMA_FIELD(float                           , m_flGlideTime                                   , 0x14) // float32
-        SCHEMA_FIELD(float                           , m_flDelay                                       , 0x18) // float32
-        SCHEMA_FIELD(float                           , m_flOutputGain                                  , 0x1C) // float32
-        SCHEMA_FIELD(float                           , m_flFeedbackGain                                , 0x20) // float32
-        SCHEMA_FIELD(float                           , m_flModRate                                     , 0x24) // float32
-        SCHEMA_FIELD(float                           , m_flModDepth                                    , 0x28) // float32
-        SCHEMA_FIELD(bool                            , m_bApplyAntialiasing                            , 0x2C) // bool
-    };
-
-    // CVSound
-    //   fields: 9
-    //   size: 0x40
-    //   @MGetKV3ClassDefaults
-    class CVSound {
-    public:
-        SCHEMA_FIELD(CUtlLeanVector<CAudioSentence>  , m_Sentences                                     , 0x0) // CUtlLeanVector<CAudioSentence>
-        SCHEMA_FIELD(std::int32_t                    , m_nRate                                         , 0x10) // int32
-        SCHEMA_FIELD(CVSoundFormat_t                 , m_nFormat                                       , 0x14) // CVSoundFormat_t
-        SCHEMA_FIELD(std::uint32_t                   , m_nChannels                                     , 0x18) // uint32
-        SCHEMA_FIELD(std::int32_t                    , m_nLoopStart                                    , 0x1C) // int32
-        SCHEMA_FIELD(std::uint32_t                   , m_nSampleCount                                  , 0x20) // uint32
-        SCHEMA_FIELD(float                           , m_flDuration                                    , 0x24) // float32
-        SCHEMA_FIELD(std::uint32_t                   , m_nStreamingSize                                , 0x28) // uint32
-        SCHEMA_FIELD(std::int32_t                    , m_nLoopEnd                                      , 0x2C) // int32
-    };
-
-    // CVMixDynamicsProcessorDesc
-    //   fields: 1
-    //   size: 0x50
-    //   @MGetKV3ClassDefaults
-    class CVMixDynamicsProcessorDesc {
-    public:
-        SCHEMA_FIELD(VMixDynamicsDesc_t              , m_desc                                          , 0x20) // VMixDynamicsDesc_t
-    };
-
-    // CAudioSentence
-    //   fields: 4
-    //   size: 0xA0
-    //   @MGetKV3ClassDefaults
-    class CAudioSentence {
-    public:
-        SCHEMA_FIELD(bool                            , m_bShouldVoiceDuck                              , 0x0) // bool
-        SCHEMA_FIELD(CUtlVector<CAudioPhonemeTag>    , m_RunTimePhonemes                               , 0x8) // CUtlVector<CAudioPhonemeTag>
-        SCHEMA_FIELD(CUtlVector<CAudioEmphasisSample>, m_EmphasisSamples                               , 0x20) // CUtlVector<CAudioEmphasisSample>
-        SCHEMA_FIELD(CAudioMorphData                 , m_morphData                                     , 0x38) // CAudioMorphData
     };
 
 } // namespace soundsystem

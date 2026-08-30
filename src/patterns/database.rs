@@ -424,14 +424,6 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         prototype: "__int64 __fastcall sub_180A2DB50(__int64 a1, __int64 a2)",
     },
     Pattern {
-        name: "CSkeletonInstance_SetMeshGroupMask",
-        module: "client.dll",
-        needle: "40 53 48 83 EC 20 4C 8B 02 48 8B D9 4C 39 81 08 02 00 00 74 ? 80 B9 AA 02 00 00 00",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "__int64 __fastcall sub_180A748A0(__int64 a1, _QWORD *a2)",
-    },
-    Pattern {
         name: "CSource2Client_Shutdown",
         module: "client.dll",
         needle: "48 8B C4 48 81 EC ? ? ? ? 8B 0D ? ? ? ? BA 02 00 00 00 48 89 58 08 48 89 70 F0 48 89 78 E8",
@@ -1552,7 +1544,6 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     // ============================================================================
     // tier0.dll
     // ============================================================================
-    Pattern { name: "CreateInterface",               module: "tier0.dll", needle: "4C 8B 0D ? ? ? ? 4C 8B D2 4C 8B D9 4D 85 C9 74 2E 49 8B 41 08 4D 8B C3 4C 2B C0", resolve: NONE, extra_off: 0, prototype: "void *__fastcall CreateInterface(const char *pName, int *pReturnCode)" },
     Pattern { name: "LoadKeyValues",                 module: "tier0.dll", needle: "E8 ? ? ? ? 8B 4C 24 34 0F B6 D8", resolve: REL32_1, extra_off: 0, prototype: "" },
     Pattern { name: "LoadKV3",                       module: "tier0.dll", needle: "48 89 5C 24 08 57 48 83 EC 70 4C 8B D1 48 C7 C0 FF FF FF FF 48 FF C0 41 80 3C 00 00 75 F6", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "pCVar",                             module: "tier0.dll", needle: "48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC E9", resolve: RIPREL_3, extra_off: 0, prototype: "" },
@@ -1767,4 +1758,13 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     Pattern { name: "RenderSmoke", module: "client.dll", needle: "48 89 5C 24 28 48 89 44 24 20 E8 ? ? ? ? 48 8B 5C 24 60", resolve: REL32_1, extra_off: 0, prototype: "void __fastcall RenderSmoke()" },
     Pattern { name: "PhysicsRunThink_Controller", module: "client.dll", needle: "48 89 5C 24 20 57 48 81 EC D0 06 00 00 48 8B 01", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall PhysicsRunThink_Controller(__int64 a1)" },
     Pattern { name: "C_EconEntity_BuildLegacyWeaponSkinMaterial", module: "client.dll", needle: "40 55 53 41 57 48 8D AC 24 00 FE FF FF 48 81 EC 00 03 00 00 44 0F B6 FA 48 8B D9", resolve: NONE, extra_off: 0, prototype: "void __fastcall C_EconEntity_BuildLegacyWeaponSkinMaterial(__int64 a1, __int64 a2)" },
+    Pattern { name: "set_voice_data", module: "client.dll", needle: "48 89 5C 24 28 48 89 44 24 20 E8", resolve: NONE, extra_off: 0, prototype: "" },
+    // --- CS2Fixes additions (verified, windows bytes) ---
+    Pattern { name: "ServerMovementUnlock", module: "server.dll", needle: "0F 86 AF ? ? ? 0F 57 C0 0F 2E C2", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "CheckJumpButtonWater", module: "server.dll", needle: "C8 42 EB ? 4C 8B 77 ? 4D 39 66", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "CNavMesh_GetNearestNavArea", module: "server.dll", needle: "48 89 5C 24 ? 44 89 4C 24 ? 48 89 54 24 ? 48 89 4C 24 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "CS_Script_SetModel", module: "server.dll", needle: "40 55 56 41 56 48 83 EC ? 48 8B F1 BA ? ? ? ? 8B 0D ? ? ? ? FF 15 ? ? ? ? 4C 8D 35 ? ? ? ? 84 C0 74", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "BotNavIgnore", module: "server.dll", needle: "0F 84 ? ? ? ? 80 B8 ? ? ? ? 00 0F 84 ? ? ? ? 80 3D ? ? ? ? 00 74 15", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "TraceFunc", module: "server.dll", needle: "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 54 41 56 41 57 48 81 EC ? ? ? ? 45 33 E4", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "CBasePlayerPawn_GetEyePosition", module: "server.dll", needle: "48 89 5C 24 ? 57 48 83 EC ? 48 8B F9 48 8B DA 48 8B 89 ? ? ? ? 48 85 C9 74 ? 48 8B 01", resolve: NONE, extra_off: 0, prototype: "" },
 ];

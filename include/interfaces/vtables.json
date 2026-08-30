@@ -12262,7 +12262,7 @@
           {
             "index": 51,
             "module": "engine2.dll",
-            "name": "engine_client_cmd",
+            "name": "Engine_RunCommand",
             "rva": 480336
           },
           {
@@ -23333,7 +23333,7 @@
           {
             "index": 30,
             "module": "materialsystem2.dll",
-            "name": "memory_48895C24",
+            "name": "CreateMaterial",
             "rva": 241120
           },
           {
@@ -26153,7 +26153,7 @@
           {
             "index": 18,
             "module": "particles.dll",
-            "name": "visuals_4C8BDC49",
+            "name": "CreateParticleCollection",
             "rva": 678128
           },
           {
