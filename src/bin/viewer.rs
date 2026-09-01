@@ -48,15 +48,16 @@ fn main() -> Result<()> {
     let args: Vec<String> = std::env::args().collect();
     let (mut output, port, headless, comparison_override) = parse_args(&args);
 
-    // Default output: <cwd>/include, then target/release/include.
+    // Default output: <cwd>/target/release/include first, then <cwd>/include.
     if output.is_relative() {
-        let cwd_include = std::env::current_dir()?.join(&output);
-        if cwd_include.join("manifest.json").exists() {
-            output = cwd_include;
-        } else if let Ok(rel) = std::env::current_dir() {
-            let target_include = rel.join("target/release").join(&output);
-            if target_include.join("manifest.json").exists() {
-                output = target_include;
+        let cwd = std::env::current_dir()?;
+        let target_include = cwd.join("target/release").join(&output);
+        if target_include.join("manifest.json").exists() {
+            output = target_include;
+        } else {
+            let cwd_include = cwd.join(&output);
+            if cwd_include.join("manifest.json").exists() {
+                output = cwd_include;
             }
         }
     }
