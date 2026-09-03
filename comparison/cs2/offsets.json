@@ -562,7 +562,7 @@
   {
     "name": "dwCSGOInput",
     "normalized": "csgoinput",
-    "value": "0x23DBC80",
+    "value": "0x23DBC70",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -902,7 +902,7 @@
   {
     "name": "dwEntityList",
     "normalized": "entity list",
-    "value": "0x2571230",
+    "value": "0x2571220",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -2182,7 +2182,7 @@
   {
     "name": "dwGameEntitySystem",
     "normalized": "game entity system",
-    "value": "0x2571230",
+    "value": "0x2571220",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -154872,7 +154872,7 @@
   {
     "name": "dwViewAngles",
     "normalized": "view angles",
-    "value": "0x23DC308",
+    "value": "0x23DC2F8",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -155022,7 +155022,7 @@
   {
     "name": "dwWindowHeight",
     "normalized": "window height",
-    "value": "0x9118DC",
+    "value": "0x9118D4",
     "module": "engine2.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -155032,7 +155032,7 @@
   {
     "name": "dwWindowWidth",
     "normalized": "window width",
-    "value": "0x9118D8",
+    "value": "0x9118D0",
     "module": "engine2.dll",
     "context": "",
     "source": "offsets/offsets.json",

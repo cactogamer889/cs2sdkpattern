@@ -72,7 +72,7 @@
   {
     "name": "lookatweapon",
     "normalized": "lookatweapon",
-    "value": "37600160",
+    "value": "37600144",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -102,7 +102,7 @@
   {
     "name": "showscores",
     "normalized": "showscores",
-    "value": "37599872",
+    "value": "37599856",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -152,7 +152,7 @@
   {
     "name": "zoom",
     "normalized": "zoom",
-    "value": "37600016",
+    "value": "37600000",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",

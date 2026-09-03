@@ -22,7 +22,7 @@
   {
     "name": "BenchmarkService001",
     "normalized": "benchmark service001",
-    "value": "73",
+    "value": "24",
     "module": "engine2.dll",
     "context": "CBenchmarkService",
     "source": "interfaces/vtables.json",
@@ -32,7 +32,7 @@
   {
     "name": "BugBugService001",
     "normalized": "bug bug service001",
-    "value": "58",
+    "value": "64",
     "module": "engine2.dll",
     "context": "CBugBugService",
     "source": "interfaces/vtables.json",
@@ -42,7 +42,7 @@
   {
     "name": "BugService001",
     "normalized": "bug service001",
-    "value": "23",
+    "value": "38",
     "module": "engine2.dll",
     "context": "CBugService",
     "source": "interfaces/vtables.json",
@@ -92,7 +92,7 @@
   {
     "name": "dwCSGOInput",
     "normalized": "csgoinput",
-    "value": "0x23DBC80",
+    "value": "0x23DBC70",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 interface)",
     "source": "offsets/offsets.json",
@@ -152,7 +152,7 @@
   {
     "name": "EngineServiceMgr001",
     "normalized": "engine service mgr001",
-    "value": "79",
+    "value": "61",
     "module": "engine2.dll",
     "context": "CEngineServiceMgr",
     "source": "interfaces/vtables.json",
@@ -162,7 +162,7 @@
   {
     "name": "dwEntityList",
     "normalized": "entity list",
-    "value": "0x2571230",
+    "value": "0x2571220",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 interface)",
     "source": "offsets/offsets.json",
@@ -212,7 +212,7 @@
   {
     "name": "GameEventSystemClientV001",
     "normalized": "game event system client v001",
-    "value": "89",
+    "value": "47",
     "module": "engine2.dll",
     "context": "CGameEventSystem",
     "source": "interfaces/vtables.json",
@@ -222,7 +222,7 @@
   {
     "name": "GameEventSystemServerV001",
     "normalized": "game event system server v001",
-    "value": "89",
+    "value": "47",
     "module": "engine2.dll",
     "context": "CGameEventSystem",
     "source": "interfaces/vtables.json",
@@ -242,7 +242,7 @@
   {
     "name": "GameResourceServiceClientV001",
     "normalized": "game resource service client v001",
-    "value": "44",
+    "value": "80",
     "module": "engine2.dll",
     "context": "CGameResourceService",
     "source": "interfaces/vtables.json",
@@ -252,7 +252,7 @@
   {
     "name": "GameResourceServiceServerV001",
     "normalized": "game resource service server v001",
-    "value": "44",
+    "value": "80",
     "module": "engine2.dll",
     "context": "CGameResourceService",
     "source": "interfaces/vtables.json",
@@ -292,7 +292,7 @@
   {
     "name": "GameUIService_001",
     "normalized": "game uiservice 001",
-    "value": "117",
+    "value": "121",
     "module": "engine2.dll",
     "context": "CGameUIService",
     "source": "interfaces/vtables.json",
@@ -322,7 +322,7 @@
   {
     "name": "HostStateMgr001",
     "normalized": "host state mgr001",
-    "value": "27",
+    "value": "25",
     "module": "engine2.dll",
     "context": "CHostStateMgr",
     "source": "interfaces/vtables.json",
@@ -362,7 +362,7 @@
   {
     "name": "InputService_001",
     "normalized": "input service 001",
-    "value": "66",
+    "value": "64",
     "module": "engine2.dll",
     "context": "CInputService",
     "source": "interfaces/vtables.json",
@@ -492,7 +492,7 @@
   {
     "name": "NetworkClientService_001",
     "normalized": "network client service 001",
-    "value": "64",
+    "value": "66",
     "module": "engine2.dll",
     "context": "CNetworkClientService",
     "source": "interfaces/vtables.json",
@@ -522,7 +522,7 @@
   {
     "name": "NetworkServerService_001",
     "normalized": "network server service 001",
-    "value": "52",
+    "value": "83",
     "module": "engine2.dll",
     "context": "CNetworkServerService",
     "source": "interfaces/vtables.json",
@@ -772,7 +772,7 @@
   {
     "name": "SimpleEngineLoopService_001",
     "normalized": "simple engine loop service 001",
-    "value": "27",
+    "value": "29",
     "module": "engine2.dll",
     "context": "CLoopTypeSimpleService",
     "source": "interfaces/vtables.json",
@@ -992,7 +992,7 @@
   {
     "name": "SplitScreenService_001",
     "normalized": "split screen service 001",
-    "value": "76",
+    "value": "43",
     "module": "engine2.dll",
     "context": "CSplitScreenService",
     "source": "interfaces/vtables.json",
@@ -1002,7 +1002,7 @@
   {
     "name": "StatsService_001",
     "normalized": "stats service 001",
-    "value": "211",
+    "value": "218",
     "module": "engine2.dll",
     "context": "CStatsService",
     "source": "interfaces/vtables.json",
@@ -1132,7 +1132,7 @@
   {
     "name": "VProfService_001",
     "normalized": "vprof service 001",
-    "value": "25",
+    "value": "31",
     "module": "engine2.dll",
     "context": "CVProfService",
     "source": "interfaces/vtables.json",

@@ -1,8 +1,9 @@
-//! Curated **engine struct** layouts — the non-schema (non-networked) client
-//! structs that tool authors constantly re-reverse because they never appear in
-//! schema dumps: `CCSGOInput`, its per-command `CUserCmd` ring entry, and
-//! `CViewSetup`. Offsets are reverse-engineered from client.dll (build 14169)
-//! and emitted as `engine/engine_structs.json` plus a drop-in `.h` per struct.
+//! Curated **engine struct** layouts — non-schema client structs and protobuf
+//! message definitions recovered from libprotobuf reflection tables. The
+//! protobuf structs carry `_has_bits_` at +0x10 (proto2 optional tracking) and
+//! follow `#pragma pack(1)` with exact padding. Offsets are reverse-engineered
+//! from client.dll and emitted as `engine/engine_structs.json` plus a drop-in
+//! `.h` per struct.
 //!
 //! These are hand-curated constants (like `verified_features`), not read from
 //! live memory — struct layouts aren't values. Re-verify after a CS2 update.
@@ -30,7 +31,567 @@ pub struct EStruct {
     pub functions: &'static [EFunc],
 }
 
+// ───────────────────────────────────────────────────────────────────
+//  Helper: all protobuf messages share a 0x10-byte common header
+//  (_InternalMetadata + arena). has_bits_ sits at +0x10 for proto2
+//  messages; proto3 messages have no has_bits.
+// ───────────────────────────────────────────────────────────────────
+
+/// Offset of the has_bits_ word inside any proto2 message.
+const HB: u32 = 0x10;
+/// Size of the common protobuf message header (metadata + arena pointer).
+const HDR: u32 = 0x18;
+
 pub const ENGINE_STRUCTS: &[EStruct] = &[
+    // ═══════════════════════════════════════════════════════════════
+    //  A. Protobuf base types (shared across all CS2 network messages)
+    // ═══════════════════════════════════════════════════════════════
+    EStruct {
+        name: "CMsgVector",
+        module: "protobuf",
+        desc: "Generic 3D vector protobuf message. Base type used by shoot positions, world offsets, and many CS2 network messages. has-bit i: *(uint32_t*)((char*)msg + 0x10) & (1u << i)",
+        instance_rva: None,
+        instance_note: "embedded in many network messages",
+        fields: &[
+            EField { name: "x", offset: HDR, ty: "float", note: "has-bit 0" },
+            EField { name: "y", offset: HDR + 4, ty: "float", note: "has-bit 1" },
+            EField { name: "z", offset: HDR + 8, ty: "float", note: "has-bit 2" },
+            EField { name: "w", offset: HDR + 12, ty: "float", note: "has-bit 3" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CMsgVector2D",
+        module: "protobuf",
+        desc: "2D vector protobuf message. Has x/y fields.",
+        instance_rva: None,
+        instance_note: "embedded in protobuf messages",
+        fields: &[
+            EField { name: "x", offset: HDR, ty: "float", note: "has-bit 0" },
+            EField { name: "y", offset: HDR + 4, ty: "float", note: "has-bit 1" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CMsgQAngle",
+        module: "protobuf",
+        desc: "Quaternion angle (pitch/yaw/roll) protobuf message. Primary view-angle transport in CBaseUserCmdPB and CSGOInputHistoryEntryPB.",
+        instance_rva: None,
+        instance_note: "embedded in CBaseUserCmdPB.viewangles, CSGOInputHistoryEntryPB.view_angles",
+        fields: &[
+            EField { name: "x", offset: HDR, ty: "float", note: "has-bit 0 — pitch" },
+            EField { name: "y", offset: HDR + 4, ty: "float", note: "has-bit 1 — yaw" },
+            EField { name: "z", offset: HDR + 8, ty: "float", note: "has-bit 2 — roll" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CMsgQuaternion",
+        module: "protobuf",
+        desc: "Quaternion protobuf message (x, y, z, w). Used in CMsgTransform.",
+        instance_rva: None,
+        instance_note: "embedded in CMsgTransform.orientation",
+        fields: &[
+            EField { name: "x", offset: HDR, ty: "float", note: "has-bit 0" },
+            EField { name: "y", offset: HDR + 4, ty: "float", note: "has-bit 1" },
+            EField { name: "z", offset: HDR + 8, ty: "float", note: "has-bit 2" },
+            EField { name: "w", offset: HDR + 12, ty: "float", note: "has-bit 3" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CMsgTransform",
+        module: "protobuf",
+        desc: "Position + orientation + scale transform protobuf message.",
+        instance_rva: None,
+        instance_note: "embedded in spawn group load messages",
+        fields: &[
+            EField { name: "position",    offset: HDR,      ty: "CMsgVector*",     note: "has-bit 0" },
+            EField { name: "orientation", offset: HDR + 8,  ty: "CMsgQuaternion*", note: "has-bit 1" },
+            EField { name: "scale",       offset: HDR + 16, ty: "float",           note: "has-bit 2" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CMsgRGBA",
+        module: "protobuf",
+        desc: "RGBA color protobuf message (4× int32). Used in CNETMsg_DebugOverlay.",
+        instance_rva: None,
+        instance_note: "embedded in CNETMsg_DebugOverlay.colors",
+        fields: &[
+            EField { name: "r", offset: HDR,      ty: "int32", note: "has-bit 0" },
+            EField { name: "g", offset: HDR + 4,  ty: "int32", note: "has-bit 1" },
+            EField { name: "b", offset: HDR + 8,  ty: "int32", note: "has-bit 2" },
+            EField { name: "a", offset: HDR + 12, ty: "int32", note: "has-bit 3" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CMsgPlayerInfo",
+        module: "protobuf",
+        desc: "Player identity protobuf message. Carries name, xuid, steamid, userid, fakeplayer, ishltv.",
+        instance_rva: None,
+        instance_note: "embedded in CSVCMsg_CmdKeyValues / game event lists",
+        fields: &[
+            EField { name: "name",       offset: HDR,      ty: "string_t*", note: "has-bit 0 — string" },
+            EField { name: "xuid",       offset: HDR + 8,  ty: "uint64",    note: "has-bit 1 — fixed64" },
+            EField { name: "steamid",    offset: HDR + 16, ty: "uint64",    note: "has-bit 2 — fixed64" },
+            EField { name: "userid",     offset: HDR + 24, ty: "int32",     note: "has-bit 3 — int32" },
+            EField { name: "fakeplayer", offset: HDR + 28, ty: "bool",      note: "has-bit 4 — bool" },
+            EField { name: "ishltv",     offset: HDR + 29, ty: "bool",      note: "has-bit 5 — bool" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CEntityMsg",
+        module: "protobuf",
+        desc: "Base entity message — carries a target_entity handle.",
+        instance_rva: None,
+        instance_note: "base of entity-targeted protobuf messages",
+        fields: &[
+            EField { name: "target_entity", offset: HDR, ty: "uint32", note: "has-bit 0 — uint32" },
+        ],
+        functions: &[],
+    },
+
+    // ─────────────────────────────────────────────────────────────
+    //  B. CMsg_CVars + CMsg_CVars.CVar (SetConVar payload)
+    // ─────────────────────────────────────────────────────────────
+    EStruct {
+        name: "CMsg_CVars",
+        module: "protobuf",
+        desc: "Container of console-variable key/value pairs. Carried by CNETMsg_SetConVar.",
+        instance_rva: None,
+        instance_note: "CNETMsg_SetConVar.convars → +0x18",
+        fields: &[
+            EField { name: "cvars", offset: HDR, ty: "RepeatedPtrField<CMsg_CVars.CVar>", note: "has-bit 0" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CMsg_CVars_CVar",
+        module: "protobuf",
+        desc: "Single console variable name/value pair inside CMsg_CVars.cvars. No has-bits (proto3 sub-message).",
+        instance_rva: None,
+        instance_note: "element of CMsg_CVars.cvars",
+        fields: &[
+            EField { name: "name", offset: 0x10, ty: "string_t*", note: "string — no has-bit" },
+        ],
+        functions: &[],
+    },
+
+    // ═══════════════════════════════════════════════════════════════
+    //  C. CNETMsg_* — Network-layer messages (client → server, server → client)
+    // ═══════════════════════════════════════════════════════════════
+    EStruct {
+        name: "CNETMsg_NOP",
+        module: "protobuf",
+        desc: "No-operation network message. Empty — just the 0x18 common header.",
+        instance_rva: None,
+        instance_note: "no fields",
+        fields: &[],
+        functions: &[],
+    },
+    EStruct {
+        name: "CNETMsg_SplitScreenUser",
+        module: "protobuf",
+        desc: "Split-screen user notification. Tells which local slot a subsequent message applies to.",
+        instance_rva: None,
+        instance_note: "sent when splitscreen context changes",
+        fields: &[
+            EField { name: "slot", offset: HDR, ty: "int32", note: "has-bit 0 — slot index" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CNETMsg_Tick",
+        module: "protobuf",
+        desc: "Server tick synchronization message. The most frequent network message — carries tick number, host timing stats, and HLTV replay state.",
+        instance_rva: None,
+        instance_note: "received every server tick",
+        fields: &[
+            EField { name: "tick",                                offset: HDR,      ty: "uint32", note: "has-bit 1 — server tick" },
+            EField { name: "host_computationtime",                offset: HDR + 8,  ty: "uint32", note: "has-bit 2" },
+            EField { name: "host_computationtime_std_deviation",  offset: HDR + 12, ty: "uint32", note: "has-bit 3" },
+            EField { name: "legacy_host_loss",                    offset: HDR + 16, ty: "uint32", note: "has-bit 4" },
+            EField { name: "host_unfiltered_frametime",           offset: HDR + 20, ty: "uint32", note: "has-bit 5" },
+            EField { name: "hltv_replay_flags",                   offset: HDR + 24, ty: "uint32", note: "has-bit 6" },
+            EField { name: "expected_long_tick",                  offset: HDR + 28, ty: "uint32", note: "has-bit 7" },
+            EField { name: "expected_long_tick_reason",           offset: HDR,      ty: "string_t*", note: "has-bit 0 — string" },
+            EField { name: "host_frame_dropped_pct_x10",         offset: HDR + 32, ty: "uint32", note: "has-bit 8" },
+            EField { name: "host_frame_irregular_arrival_pct_x10", offset: HDR + 36, ty: "uint32", note: "has-bit 9" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CNETMsg_StringCmd",
+        module: "protobuf",
+        desc: "Raw console command string sent from client to server. Carries the command text and an optional prediction sync value.",
+        instance_rva: None,
+        instance_note: "client sends when executing +forward, say, etc.",
+        fields: &[
+            EField { name: "command",         offset: HDR,      ty: "string_t*", note: "has-bit 0 — string" },
+            EField { name: "prediction_sync", offset: HDR + 8,  ty: "uint32",    note: "has-bit 1" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CNETMsg_SetConVar",
+        module: "protobuf",
+        desc: "Console-variable replication message. Wraps a CMsg_CVars carrying all convar changes.",
+        instance_rva: None,
+        instance_note: "carries CMsg_CVars",
+        fields: &[
+            EField { name: "convars", offset: HDR, ty: "CMsg_CVars*", note: "has-bit 0 — message" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CNETMsg_SignonState",
+        module: "protobuf",
+        desc: "Signon/connection state notification from server. Tracks which of the 7 SignonState_t phases the client is in, plus map name, player count, and addons.",
+        instance_rva: None,
+        instance_note: "server sends on connection state changes",
+        fields: &[
+            EField { name: "players_networkids", offset: HDR,      ty: "RepeatedPtrField<string_t>", note: "repeated string — no has-bit" },
+            EField { name: "map_name",           offset: HDR + 24, ty: "string_t*", note: "has-bit 0 — string" },
+            EField { name: "addons",             offset: HDR + 32, ty: "string_t*", note: "has-bit 1 — string" },
+            EField { name: "signon_state",       offset: HDR + 40, ty: "int32",     note: "has-bit 2 — enum SignonState_t (0=NONE..6=FULL)" },
+            EField { name: "spawn_count",        offset: HDR + 44, ty: "uint32",    note: "has-bit 3" },
+            EField { name: "num_server_players", offset: HDR + 48, ty: "uint32",    note: "has-bit 4" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CNETMsg_SpawnGroup_Load",
+        module: "protobuf",
+        desc: "Spawn-group load message from server. Carries world name, entity filter, manifest, and world offset transform for loading a map or map segment.",
+        instance_rva: None,
+        instance_note: "server sends during map load",
+        fields: &[
+            EField { name: "worldname",              offset: HDR,       ty: "string_t*",  note: "has-bit 0 — string" },
+            EField { name: "entitylumpname",         offset: HDR + 8,   ty: "string_t*",  note: "has-bit 1 — string" },
+            EField { name: "entityfiltername",       offset: HDR + 16,  ty: "string_t*",  note: "has-bit 2 — string" },
+            EField { name: "spawngroupmanifest",     offset: HDR + 24,  ty: "string_t*",  note: "has-bit 3 — bytes" },
+            EField { name: "localnamefixup",         offset: HDR + 32,  ty: "string_t*",  note: "has-bit 4 — string" },
+            EField { name: "parentnamefixup",        offset: HDR + 40,  ty: "string_t*",  note: "has-bit 5 — string" },
+            EField { name: "savegamefilename",       offset: HDR + 48,  ty: "string_t*",  note: "has-bit 6 — string" },
+            EField { name: "worldgroupname",         offset: HDR + 56,  ty: "string_t*",  note: "has-bit 7 — string" },
+            EField { name: "world_offset_pos",       offset: HDR + 64,  ty: "CMsgVector*", note: "has-bit 8 — message" },
+            EField { name: "world_offset_angle",     offset: HDR + 72,  ty: "CMsgQAngle*", note: "has-bit 9 — message" },
+            EField { name: "spawngrouphandle",       offset: HDR + 80,  ty: "uint32",     note: "has-bit 10" },
+            EField { name: "spawngroupownerhandle",  offset: HDR + 84,  ty: "uint32",     note: "has-bit 11" },
+            EField { name: "flags",                  offset: HDR + 88,  ty: "uint32",     note: "has-bit 12 — SpawnGroupFlags_t" },
+            EField { name: "tickcount",              offset: HDR + 92,  ty: "int32",      note: "has-bit 13" },
+            EField { name: "manifestloadpriority",   offset: HDR + 96,  ty: "int32",      note: "has-bit 14" },
+            EField { name: "worldgroupid",           offset: HDR + 100, ty: "uint32",     note: "has-bit 15" },
+            EField { name: "manifestincomplete",     offset: HDR + 104, ty: "bool",       note: "has-bit 16" },
+            EField { name: "leveltransition",        offset: HDR + 105, ty: "bool",       note: "has-bit 17" },
+            EField { name: "creationsequence",       offset: HDR + 108, ty: "uint32",     note: "has-bit 18" },
+            EField { name: "spawngroupparenthandle", offset: HDR + 112, ty: "uint32",     note: "has-bit 19" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CNETMsg_SpawnGroup_ManifestUpdate",
+        module: "protobuf",
+        desc: "Spawn-group manifest update. Sends incremental manifest bytes and handle.",
+        instance_rva: None,
+        instance_note: "server sends during streaming",
+        fields: &[
+            EField { name: "spawngroupmanifest", offset: HDR,      ty: "string_t*", note: "has-bit 0 — bytes" },
+            EField { name: "spawngrouphandle",   offset: HDR + 8,  ty: "uint32",    note: "has-bit 1" },
+            EField { name: "manifestincomplete", offset: HDR + 12, ty: "bool",      note: "has-bit 2" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CNETMsg_SpawnGroup_SetCreationTick",
+        module: "protobuf",
+        desc: "Spawn-group creation tick assignment.",
+        instance_rva: None,
+        instance_note: "server sends after load",
+        fields: &[
+            EField { name: "spawngrouphandle",  offset: HDR,      ty: "uint32", note: "has-bit 0" },
+            EField { name: "tickcount",         offset: HDR + 4,  ty: "int32",  note: "has-bit 1" },
+            EField { name: "creationsequence",  offset: HDR + 8,  ty: "uint32", note: "has-bit 2" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CNETMsg_SpawnGroup_Unload",
+        module: "protobuf",
+        desc: "Spawn-group unload notification.",
+        instance_rva: None,
+        instance_note: "server sends on group unload",
+        fields: &[
+            EField { name: "spawngrouphandle", offset: HDR,      ty: "uint32", note: "has-bit 0" },
+            EField { name: "flags",            offset: HDR + 4,  ty: "uint32", note: "has-bit 1" },
+            EField { name: "tickcount",        offset: HDR + 8,  ty: "int32",  note: "has-bit 2" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CNETMsg_SpawnGroup_LoadCompleted",
+        module: "protobuf",
+        desc: "Spawn-group load completion acknowledgment.",
+        instance_rva: None,
+        instance_note: "server sends when load finishes",
+        fields: &[
+            EField { name: "spawngrouphandle", offset: HDR, ty: "uint32", note: "has-bit 0" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CNETMsg_DebugOverlay",
+        module: "protobuf",
+        desc: "Debug overlay message carrying vectors, colors, dimensions, times, bools, uint64s, and strings for server-side debug drawing.",
+        instance_rva: None,
+        instance_note: "server sends for debug rendering",
+        fields: &[
+            EField { name: "vectors",    offset: HDR,       ty: "RepeatedPtrField<CMsgVector>", note: "repeated message — no has-bit" },
+            EField { name: "colors",     offset: HDR + 24,  ty: "RepeatedPtrField<CMsgRGBA>",   note: "repeated message — no has-bit" },
+            EField { name: "dimensions", offset: HDR + 48,  ty: "RepeatedField<float>",         note: "repeated float — no has-bit" },
+            EField { name: "times",      offset: HDR + 72,  ty: "RepeatedField<float>",         note: "repeated float — no has-bit" },
+            EField { name: "bools",      offset: HDR + 96,  ty: "RepeatedField<bool>",          note: "repeated bool — no has-bit" },
+            EField { name: "uint64s",    offset: HDR + 120, ty: "RepeatedField<uint64>",        note: "repeated uint64 — no has-bit" },
+            EField { name: "strings",    offset: HDR + 144, ty: "RepeatedPtrField<string_t>",   note: "repeated string — no has-bit" },
+            EField { name: "etype",      offset: HDR + 168, ty: "int32",                        note: "has-bit 0" },
+        ],
+        functions: &[],
+    },
+
+    // ═══════════════════════════════════════════════════════════════
+    //  D. CSVCMsg_* — Server-to-client game messages
+    // ═══════════════════════════════════════════════════════════════
+    EStruct {
+        name: "CSVCMsg_GameEvent",
+        module: "protobuf",
+        desc: "Single game event from server. Carries eventid, event_name, and a repeated list of key/value pairs.",
+        instance_rva: None,
+        instance_note: "server sends for game events (player_death, round_start, ...)",
+        fields: &[
+            EField { name: "eventid",    offset: HDR,      ty: "int32",  note: "has-bit 0" },
+            EField { name: "event_name", offset: HDR + 8,  ty: "string_t*", note: "has-bit 1 — string" },
+            EField { name: "keys",       offset: HDR + 16, ty: "RepeatedPtrField<CSVCMsg_GameEvent_key_t>", note: "has-bit 2 — repeated message" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CSVCMsg_GameEvent_key_t",
+        module: "protobuf",
+        desc: "Key/value pair inside CSVCMsg_GameEvent.keys. Tagged union: type field selects which val_* is active.",
+        instance_rva: None,
+        instance_note: "element of CSVCMsg_GameEvent.keys",
+        fields: &[
+            EField { name: "type",       offset: HDR + 32, ty: "int32",      note: "has-bit 0 — value type tag" },
+            EField { name: "val_string", offset: HDR + 40, ty: "string_t*", note: "has-bit 1 — string" },
+            EField { name: "val_float",  offset: 0x18,     ty: "float",     note: "no has-bit — float value" },
+            EField { name: "val_long",   offset: 0x00,     ty: "int32",     note: "has-bit 16 — int32 value (union start)" },
+            EField { name: "val_short",  offset: 0x01,     ty: "int32",     note: "has-bit 8 — short value" },
+            EField { name: "val_bool",   offset: 0x10,     ty: "bool",      note: "no has-bit" },
+            EField { name: "val_uint64", offset: 0x08,     ty: "uint64",    note: "no has-bit" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CSVCMsgList_GameEvents",
+        module: "protobuf",
+        desc: "Batch of game events with per-event tick stamps.",
+        instance_rva: None,
+        instance_note: "used in snapshot batching",
+        fields: &[
+            EField { name: "events", offset: HDR + 8, ty: "RepeatedPtrField<CSVCMsgList_GameEvents.event_t>", note: "has-bit 1 — repeated message" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CSVCMsg_GameSessionConfiguration",
+        module: "protobuf",
+        desc: "Game session configuration from server. Carries hostname, map name, gamemode, tick interval, player limits, and flags (multiplayer, headless, background, transition).",
+        instance_rva: None,
+        instance_note: "server sends during connection setup",
+        fields: &[
+            EField { name: "hostname",          offset: HDR,       ty: "string_t*", note: "has-bit 0 — string" },
+            EField { name: "savegamename",      offset: HDR + 8,   ty: "string_t*", note: "has-bit 1 — string" },
+            EField { name: "s1_mapname",        offset: HDR + 16,  ty: "string_t*", note: "has-bit 2 — string" },
+            EField { name: "gamemode",          offset: HDR + 24,  ty: "string_t*", note: "has-bit 3 — string" },
+            EField { name: "server_ip_address", offset: HDR + 32,  ty: "string_t*", note: "has-bit 4 — string" },
+            EField { name: "data",              offset: HDR + 40,  ty: "string_t*", note: "has-bit 5 — bytes" },
+            EField { name: "landmarkname",      offset: HDR + 48,  ty: "string_t*", note: "has-bit 6 — string" },
+            EField { name: "no_steam_server",   offset: HDR + 56,  ty: "bool",      note: "has-bit 7" },
+            EField { name: "is_multiplayer",    offset: HDR + 64,  ty: "bool",      note: "has-bit 8" },
+            EField { name: "is_loadsavegame",   offset: HDR + 65,  ty: "bool",      note: "has-bit 9" },
+            EField { name: "is_background_map", offset: HDR + 66,  ty: "bool",      note: "has-bit 10" },
+            EField { name: "is_headless",       offset: HDR + 67,  ty: "bool",      note: "has-bit 11" },
+            EField { name: "min_client_limit",  offset: HDR + 68,  ty: "uint32",    note: "has-bit 12" },
+            EField { name: "max_client_limit",  offset: HDR + 72,  ty: "uint32",    note: "has-bit 13" },
+            EField { name: "max_clients",       offset: HDR + 76,  ty: "uint32",    note: "has-bit 14" },
+            EField { name: "tick_interval",     offset: HDR + 80,  ty: "uint32",    note: "has-bit 15 — fixed32" },
+            EField { name: "is_localonly",      offset: HDR + 84,  ty: "bool",      note: "has-bit 16" },
+            EField { name: "is_transition",     offset: HDR + 85,  ty: "bool",      note: "has-bit 17" },
+            EField { name: "previouslevel",     offset: HDR + 86,  ty: "string_t*", note: "has-bit 18 — string" },
+        ],
+        functions: &[],
+    },
+
+    // ═══════════════════════════════════════════════════════════════
+    //  E. User-command protobuf chain (the core input pipeline)
+    // ═══════════════════════════════════════════════════════════════
+
+    EStruct {
+        name: "CInButtonStatePB",
+        module: "protobuf",
+        desc: "Protobuf mirror of the native button state inside CBaseUserCmdPB. Three 64-bit masks: buttonstate1 (down), buttonstate2 (queued-down), buttonstate3 (queued-change). Kept in sync by the subtick recorder.",
+        instance_rva: None,
+        instance_note: "CBaseUserCmdPB.buttons_pb (+0x78) — embedded inline (not a pointer)",
+        fields: &[
+            EField { name: "buttonstate1", offset: HDR,      ty: "uint64", note: "has-bit 0 — currently down mask" },
+            EField { name: "buttonstate2", offset: HDR + 8,  ty: "uint64", note: "has-bit 1 — queued-down mask" },
+            EField { name: "buttonstate3", offset: HDR + 16, ty: "uint64", note: "has-bit 2 — queued-change mask" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CSubtickMoveStep",
+        module: "protobuf",
+        desc: "One subtick move step in CBaseUserCmdPB.subtick_moves (arena-backed RepeatedPtrField). Records a single button-edge + fractional server time + optional analog/view deltas so the server can re-simulate precisely.",
+        instance_rva: None,
+        instance_note: "element of CBaseUserCmdPB.subtick_moves (+0x18) — sizeof 0x38",
+        fields: &[
+            EField { name: "button",              offset: HDR,      ty: "uint64", note: "has-bit 0 — button whose edge" },
+            EField { name: "pressed",             offset: HDR + 8,  ty: "bool",   note: "has-bit 1 — true=press, false=release" },
+            EField { name: "when",                offset: HDR + 12, ty: "float",  note: "has-bit 2 — fractional server time" },
+            EField { name: "analog_forward_delta", offset: HDR + 16, ty: "float",  note: "has-bit 3 — analog forward delta" },
+            EField { name: "analog_left_delta",   offset: HDR + 20, ty: "float",  note: "has-bit 4 — analog left delta" },
+            EField { name: "pitch_delta",         offset: HDR + 24, ty: "float",  note: "has-bit 5" },
+            EField { name: "yaw_delta",           offset: HDR + 28, ty: "float",  note: "has-bit 6" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CBaseUserCmdExecutionNotes",
+        module: "protobuf",
+        desc: "Execution notes attached to CBaseUserCmdPB when the command is ignored or filtered.",
+        instance_rva: None,
+        instance_note: "CBaseUserCmdPB.execution_notes (+0x48)",
+        fields: &[
+            EField { name: "ignored_reason", offset: HDR, ty: "string_t*", note: "has-bit 0 — string" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CBaseUserCmdPB",
+        module: "protobuf",
+        desc: "Base protobuf user command — carries the subtick move-step list, buttons protobuf, viewangles, and all input scalars (forwardmove, leftmove, upmove, impulse, weaponselect, mousedx/dy). The central struct in CS2's input pipeline. sizeof = 0x88.",
+        instance_rva: None,
+        instance_note: "CUserCmdBasePB.base (+0x18), CSGOUserCmdPB.base (+0x30)",
+        fields: &[
+            EField { name: "subtick_moves",                  offset: HDR,      ty: "RepeatedPtrField<CSubtickMoveStep>", note: "no has-bit — repeated message" },
+            EField { name: "move_crc",                       offset: HDR + 24, ty: "string_t*",                       note: "has-bit 0 — bytes" },
+            EField { name: "viewangles",                     offset: HDR + 32, ty: "CMsgQAngle*",                     note: "has-bit 1 — message" },
+            EField { name: "forwardmove",                    offset: HDR + 40, ty: "float",                           note: "has-bit 2" },
+            EField { name: "execution_notes",               offset: HDR + 48, ty: "CBaseUserCmdExecutionNotes*",     note: "has-bit 3 — message" },
+            EField { name: "legacy_command_number",         offset: HDR + 56, ty: "int32",                           note: "has-bit 4" },
+            EField { name: "client_tick",                    offset: HDR + 60, ty: "int32",                           note: "has-bit 5" },
+            EField { name: "leftmove",                      offset: HDR + 64, ty: "float",                           note: "has-bit 6" },
+            EField { name: "upmove",                        offset: HDR + 68, ty: "float",                           note: "has-bit 7" },
+            EField { name: "impulse",                       offset: HDR + 72, ty: "int32",                           note: "has-bit 8" },
+            EField { name: "weaponselect",                  offset: HDR + 76, ty: "int32",                           note: "has-bit 9" },
+            EField { name: "random_seed",                   offset: HDR + 80, ty: "int32",                           note: "has-bit 10" },
+            EField { name: "mousedx",                       offset: HDR + 84, ty: "int32",                           note: "has-bit 11" },
+            EField { name: "mousedy",                       offset: HDR + 88, ty: "int32",                           note: "has-bit 12" },
+            EField { name: "pawn_entity_handle",            offset: HDR + 92, ty: "uint32",                          note: "has-bit 13" },
+            EField { name: "buttons_pb",                    offset: HDR + 96, ty: "CInButtonStatePB",                note: "has-bit 14 — inline embedded (0x4 byte base, actual 0x30 struct)" },
+            EField { name: "consumed_server_angle_changes", offset: HDR + 100, ty: "uint32",                         note: "has-bit 15" },
+            EField { name: "cmd_flags",                     offset: HDR + 104, ty: "int32",                          note: "has-bit 16" },
+            EField { name: "prediction_offset_ticks_x256",  offset: HDR + 108, ty: "uint32",                         note: "has-bit 17" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CUserCmdBasePB",
+        module: "protobuf",
+        desc: "Wrapper that holds a pointer to CBaseUserCmdPB. The outermost user-command envelope before CSGOUserCmdPB adds CS2-specific fields.",
+        instance_rva: None,
+        instance_note: "protobuf envelope — sizeof 0x20",
+        fields: &[
+            EField { name: "base", offset: HDR, ty: "CBaseUserCmdPB*", note: "has-bit 0 — message pointer" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CSGOInterpolationInfoPB",
+        module: "protobuf",
+        desc: "Server-side interpolation info. Carries source/destination ticks and interpolation fraction.",
+        instance_rva: None,
+        instance_note: "embedded in CSGOInputHistoryEntryPB.sv_interp0/1, player_interp",
+        fields: &[
+            EField { name: "frac",     offset: HDR,      ty: "float", note: "has-bit 0" },
+            EField { name: "src_tick", offset: HDR + 4,  ty: "int32", note: "has-bit 1" },
+            EField { name: "dst_tick", offset: HDR + 8,  ty: "int32", note: "has-bit 2" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CSGOInterpolationInfoPB_CL",
+        module: "protobuf",
+        desc: "Client-side interpolation info. Carries only the interpolation fraction (no tick pair — client derives ticks from render state).",
+        instance_rva: None,
+        instance_note: "embedded in CSGOInputHistoryEntryPB.cl_interp",
+        fields: &[
+            EField { name: "frac", offset: HDR, ty: "float", note: "has-bit 0" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CSGOInputHistoryEntryPB",
+        module: "protobuf",
+        desc: "One input history entry in CSGOUserCmdPB.input_history. Records the view angle, shoot position, target positions for aimbot validation, render/player tick timing, and interpolation state. sizeof = 0x78.",
+        instance_rva: None,
+        instance_note: "element of CSGOUserCmdPB.input_history — arena-backed RepeatedPtrField",
+        fields: &[
+            EField { name: "view_angles",         offset: HDR,       ty: "CMsgQAngle*",              note: "has-bit 0 — message" },
+            EField { name: "cl_interp",           offset: HDR + 8,   ty: "CSGOInterpolationInfoPB_CL*", note: "has-bit 1 — message" },
+            EField { name: "sv_interp0",          offset: HDR + 16,  ty: "CSGOInterpolationInfoPB*",  note: "has-bit 2 — message" },
+            EField { name: "sv_interp1",          offset: HDR + 24,  ty: "CSGOInterpolationInfoPB*",  note: "has-bit 3 — message" },
+            EField { name: "player_interp",       offset: HDR + 32,  ty: "CSGOInterpolationInfoPB*",  note: "has-bit 4 — message" },
+            EField { name: "shoot_position",      offset: HDR + 40,  ty: "CMsgVector*",              note: "has-bit 5 — message (origin for aimbot)" },
+            EField { name: "target_head_pos_check", offset: HDR + 48, ty: "CMsgVector*",              note: "has-bit 6 — message (head pos check)" },
+            EField { name: "target_abs_pos_check", offset: HDR + 56, ty: "CMsgVector*",              note: "has-bit 7 — message (abs pos check)" },
+            EField { name: "target_abs_ang_check", offset: HDR + 64, ty: "CMsgQAngle*",              note: "has-bit 8 — message (abs ang check)" },
+            EField { name: "render_tick_count",    offset: HDR + 72, ty: "int32",                    note: "has-bit 9" },
+            EField { name: "render_tick_fraction", offset: HDR + 76, ty: "float",                    note: "has-bit 10" },
+            EField { name: "player_tick_count",    offset: HDR + 80, ty: "int32",                    note: "has-bit 11" },
+            EField { name: "player_tick_fraction", offset: HDR + 84, ty: "float",                    note: "has-bit 12" },
+            EField { name: "frame_number",         offset: HDR + 88, ty: "int32",                    note: "has-bit 13" },
+            EField { name: "target_ent_index",     offset: HDR + 92, ty: "int32",                    note: "has-bit 14" },
+        ],
+        functions: &[],
+    },
+    EStruct {
+        name: "CSGOUserCmdPB",
+        module: "protobuf",
+        desc: "The top-level CS2 protobuf user command. Contains an input_history repeated field (CSGOInputHistoryEntryPB), a pointer to CBaseUserCmdPB (base), left_hand_desired, attack history indices, and prediction flags. sizeof = 0x48. This is the canonical protobuf user command in CS2's vectorized subtick pipeline.",
+        instance_rva: None,
+        instance_note: "embedded in CUserCmd at +0x70 via the protobuf path",
+        fields: &[
+            EField { name: "input_history",                offset: HDR,      ty: "RepeatedPtrField<CSGOInputHistoryEntryPB>", note: "no has-bit — repeated message" },
+            EField { name: "base",                         offset: HDR + 24, ty: "CBaseUserCmdPB*", note: "has-bit 0 — message pointer" },
+            EField { name: "left_hand_desired",            offset: HDR + 32, ty: "bool",   note: "has-bit 1" },
+            EField { name: "is_predicting_body_shot_fx",   offset: HDR + 33, ty: "bool",   note: "has-bit 2" },
+            EField { name: "is_predicting_head_shot_fx",   offset: HDR + 34, ty: "bool",   note: "has-bit 3" },
+            EField { name: "is_predicting_kill_ragdolls",  offset: HDR + 35, ty: "bool",   note: "has-bit 4" },
+            EField { name: "attack1_start_history_index",  offset: HDR + 36, ty: "int32",  note: "has-bit 5" },
+            EField { name: "attack2_start_history_index",  offset: HDR + 40, ty: "int32",  note: "has-bit 6" },
+        ],
+        functions: &[],
+    },
+
+    // ═══════════════════════════════════════════════════════════════
+    //  F. Non-protobuf engine structs (hand-reversed, offsets drift)
+    // ═══════════════════════════════════════════════════════════════
+
     EStruct {
         name: "CCSGOInput",
         module: "client.dll",
@@ -77,60 +638,6 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
             EField { name: "m_pSubtickData",         offset: 0x030, ty: "void*",  note: "subtick move-step data" },
             EField { name: "m_flMouseDX",            offset: 0x430, ty: "float",  note: "raw mouse-delta X (accumulated)" },
             EField { name: "m_flMouseDY",            offset: 0x434, ty: "float",  note: "raw mouse-delta Y" },
-        ],
-        functions: &[],
-    },
-    EStruct {
-        name: "CCSGOUserCmdPB",
-        module: "client.dll",
-        desc: "The legacy protobuf-based user command (`CCSGOUserCmdPB`) still present in the input path — carries movecmds + base command. Superseded by `CSGOUserCmdPB` in the vectorized subtick pipeline but kept for older overlap.",
-        instance_rva: None,
-        instance_note: "embedded in CUserCmd (newer wrapper) at +0x70 via c_user_cmd::pb",
-        fields: &[
-            EField { name: "_has_bits", offset: 0x000, ty: "uint32", note: "proto2 has-bits for optional fields" },
-            EField { name: "movecmds",  offset: 0x008, ty: "RepeatedPtrField<CMsgMove>", note: "deferred move commands broadcast this tick" },
-            EField { name: "base",      offset: 0x018, ty: "CBaseUserCmdPB", note: "base command (buttons pb + subtick steps)" },
-        ],
-        functions: &[],
-    },
-    EStruct {
-        name: "CBaseUserCmdPB",
-        module: "client.dll",
-        desc: "Base of the protobuf user command — holds the `buttons` + `viewangles` protobuf messages and the subtick-move-step repeated field (`+0x18`). APIs read/write the step list via `RepeatedPtrField<CSubtickMoveStep>`.",
-        instance_rva: None,
-        instance_note: "c_user_cmd.pb.mutable_base() → +0x18 from CUserCmd",
-        fields: &[
-            EField { name: "_has_bits",        offset: 0x000, ty: "uint32", note: "proto2 has-bits (buttons 0x1, viewangles 0x2, ...)" },
-            EField { name: "subtick_moves",    offset: 0x018, ty: "RepeatedPtrField<CSubtickMoveStep>", note: "k_off_subtick_moves — add/read subtick steps; pRep+tElements backed by an arena (pArena)" },
-            EField { name: "buttons",          offset: 0x028, ty: "CInButtonStatePB", note: "mutable_buttons_pb() — 3x uint64 buttonstate1/2/3" },
-            EField { name: "viewangles",       offset: 0x058, ty: "CMsgQAngle", note: "protobuf view angles" },
-        ],
-        functions: &[],
-    },
-    EStruct {
-        name: "CInButtonStatePB",
-        module: "client.dll",
-        desc: "Protobuf mirror of the native button state inside CBaseUserCmdPB. Kept in sync by the subtick recorder so server replication matches the native mask.",
-        instance_rva: None,
-        instance_note: "CBaseUserCmdPB.mutable_buttons_pb()",
-        fields: &[
-            EField { name: "_has_bits",    offset: 0x000, ty: "uint32", note: "has-bits" },
-            EField { name: "buttonstate1", offset: 0x008, ty: "uint64", note: "down mask" },
-            EField { name: "buttonstate2", offset: 0x010, ty: "uint64", note: "queued-down mask" },
-            EField { name: "buttonstate3", offset: 0x018, ty: "uint64", note: "queued-change mask" },
-        ],
-        functions: &[],
-    },
-    EStruct {
-        name: "CSubtickMoveStep",
-        module: "client.dll",
-        desc: "One subtick move step placed in `CBaseUserCmdPB.subtick_moves` (arena-backed RepeatedPtrField). Each records a single button-edge + the fractional server time it occurred so the server can re-simulate precisely.",
-        instance_rva: None,
-        instance_note: "element of CBaseUserCmdPB.subtick_moves (+0x18) — tElements owns instances created via maintsys CreateSubtickMoveStep/schema",
-        fields: &[
-            EField { name: "m_button",  offset: 0x000, ty: "uint64", note: "button whose edge this step records" },
-            EField { name: "m_pressed", offset: 0x008, ty: "bool",   note: "true = press, false = release" },
-            EField { name: "m_when",    offset: 0x010, ty: "float",  note: "fractional server time of the edge" },
         ],
         functions: &[],
     },
@@ -216,7 +723,7 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         ],
         functions: &[],
     },
-EStruct {
+    EStruct {
         name: "CInButtonState",
         module: "client.dll",
         desc: "Triple-mask button state used by CUserCmd (m_button_state). Three 64-bit masks encode down / queued-down / queued-change so subtick macros know press vs hold vs release.",
@@ -319,7 +826,7 @@ pub fn render_json(build: Option<u32>) -> String {
 
     serde_json::to_string_pretty(&json!({
         "build_number": build,
-        "note": "Non-schema client struct layouts, reverse-engineered from client.dll. Offsets drift between builds.",
+        "note": "Non-schema client struct layouts + protobuf message definitions, reverse-engineered from client.dll. Offsets drift between builds.",
         "struct_count": ENGINE_STRUCTS.len(),
         "structs": structs,
     }))

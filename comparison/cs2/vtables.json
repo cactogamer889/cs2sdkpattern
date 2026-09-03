@@ -2450,169 +2450,9 @@
     "raw": ""
   },
   {
-    "name": "BenchmarkService001::method_24",
-    "normalized": "benchmark service001 method 24",
-    "value": "24",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_25",
-    "normalized": "benchmark service001 method 25",
-    "value": "25",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_26",
-    "normalized": "benchmark service001 method 26",
-    "value": "26",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_27",
-    "normalized": "benchmark service001 method 27",
-    "value": "27",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_28",
-    "normalized": "benchmark service001 method 28",
-    "value": "28",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_29",
-    "normalized": "benchmark service001 method 29",
-    "value": "29",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "BenchmarkService001::method_3",
     "normalized": "benchmark service001 method 3",
     "value": "3",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_30",
-    "normalized": "benchmark service001 method 30",
-    "value": "30",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_31",
-    "normalized": "benchmark service001 method 31",
-    "value": "31",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_32",
-    "normalized": "benchmark service001 method 32",
-    "value": "32",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_33",
-    "normalized": "benchmark service001 method 33",
-    "value": "33",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_34",
-    "normalized": "benchmark service001 method 34",
-    "value": "34",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_35",
-    "normalized": "benchmark service001 method 35",
-    "value": "35",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_36",
-    "normalized": "benchmark service001 method 36",
-    "value": "36",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_37",
-    "normalized": "benchmark service001 method 37",
-    "value": "37",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_38",
-    "normalized": "benchmark service001 method 38",
-    "value": "38",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_39",
-    "normalized": "benchmark service001 method 39",
-    "value": "39",
     "module": "engine2.dll",
     "context": "BenchmarkService001",
     "source": "interfaces/vtables.json",
@@ -2630,209 +2470,9 @@
     "raw": ""
   },
   {
-    "name": "BenchmarkService001::method_40",
-    "normalized": "benchmark service001 method 40",
-    "value": "40",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_41",
-    "normalized": "benchmark service001 method 41",
-    "value": "41",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_42",
-    "normalized": "benchmark service001 method 42",
-    "value": "42",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_43",
-    "normalized": "benchmark service001 method 43",
-    "value": "43",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_44",
-    "normalized": "benchmark service001 method 44",
-    "value": "44",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_45",
-    "normalized": "benchmark service001 method 45",
-    "value": "45",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_46",
-    "normalized": "benchmark service001 method 46",
-    "value": "46",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_47",
-    "normalized": "benchmark service001 method 47",
-    "value": "47",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_48",
-    "normalized": "benchmark service001 method 48",
-    "value": "48",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_49",
-    "normalized": "benchmark service001 method 49",
-    "value": "49",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "BenchmarkService001::method_5",
     "normalized": "benchmark service001 method 5",
     "value": "5",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_50",
-    "normalized": "benchmark service001 method 50",
-    "value": "50",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_51",
-    "normalized": "benchmark service001 method 51",
-    "value": "51",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_52",
-    "normalized": "benchmark service001 method 52",
-    "value": "52",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_53",
-    "normalized": "benchmark service001 method 53",
-    "value": "53",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_54",
-    "normalized": "benchmark service001 method 54",
-    "value": "54",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_55",
-    "normalized": "benchmark service001 method 55",
-    "value": "55",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_56",
-    "normalized": "benchmark service001 method 56",
-    "value": "56",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_57",
-    "normalized": "benchmark service001 method 57",
-    "value": "57",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_58",
-    "normalized": "benchmark service001 method 58",
-    "value": "58",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_59",
-    "normalized": "benchmark service001 method 59",
-    "value": "59",
     "module": "engine2.dll",
     "context": "BenchmarkService001",
     "source": "interfaces/vtables.json",
@@ -2850,139 +2490,9 @@
     "raw": ""
   },
   {
-    "name": "BenchmarkService001::method_60",
-    "normalized": "benchmark service001 method 60",
-    "value": "60",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_61",
-    "normalized": "benchmark service001 method 61",
-    "value": "61",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_62",
-    "normalized": "benchmark service001 method 62",
-    "value": "62",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_63",
-    "normalized": "benchmark service001 method 63",
-    "value": "63",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_64",
-    "normalized": "benchmark service001 method 64",
-    "value": "64",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_65",
-    "normalized": "benchmark service001 method 65",
-    "value": "65",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_66",
-    "normalized": "benchmark service001 method 66",
-    "value": "66",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_67",
-    "normalized": "benchmark service001 method 67",
-    "value": "67",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_68",
-    "normalized": "benchmark service001 method 68",
-    "value": "68",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_69",
-    "normalized": "benchmark service001 method 69",
-    "value": "69",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "BenchmarkService001::method_7",
     "normalized": "benchmark service001 method 7",
     "value": "7",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_70",
-    "normalized": "benchmark service001 method 70",
-    "value": "70",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_71",
-    "normalized": "benchmark service001 method 71",
-    "value": "71",
-    "module": "engine2.dll",
-    "context": "BenchmarkService001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BenchmarkService001::method_72",
-    "normalized": "benchmark service001 method 72",
-    "value": "72",
     "module": "engine2.dll",
     "context": "BenchmarkService001",
     "source": "interfaces/vtables.json",
@@ -3550,9 +3060,69 @@
     "raw": ""
   },
   {
+    "name": "BugBugService001::method_58",
+    "normalized": "bug bug service001 method 58",
+    "value": "58",
+    "module": "engine2.dll",
+    "context": "BugBugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugBugService001::method_59",
+    "normalized": "bug bug service001 method 59",
+    "value": "59",
+    "module": "engine2.dll",
+    "context": "BugBugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "BugBugService001::method_6",
     "normalized": "bug bug service001 method 6",
     "value": "6",
+    "module": "engine2.dll",
+    "context": "BugBugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugBugService001::method_60",
+    "normalized": "bug bug service001 method 60",
+    "value": "60",
+    "module": "engine2.dll",
+    "context": "BugBugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugBugService001::method_61",
+    "normalized": "bug bug service001 method 61",
+    "value": "61",
+    "module": "engine2.dll",
+    "context": "BugBugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugBugService001::method_62",
+    "normalized": "bug bug service001 method 62",
+    "value": "62",
+    "module": "engine2.dll",
+    "context": "BugBugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugBugService001::method_63",
+    "normalized": "bug bug service001 method 63",
+    "value": "63",
     "module": "engine2.dll",
     "context": "BugBugService001",
     "source": "interfaces/vtables.json",
@@ -3750,9 +3320,159 @@
     "raw": ""
   },
   {
+    "name": "BugService001::method_23",
+    "normalized": "bug service001 method 23",
+    "value": "23",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_24",
+    "normalized": "bug service001 method 24",
+    "value": "24",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_25",
+    "normalized": "bug service001 method 25",
+    "value": "25",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_26",
+    "normalized": "bug service001 method 26",
+    "value": "26",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_27",
+    "normalized": "bug service001 method 27",
+    "value": "27",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_28",
+    "normalized": "bug service001 method 28",
+    "value": "28",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_29",
+    "normalized": "bug service001 method 29",
+    "value": "29",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "BugService001::method_3",
     "normalized": "bug service001 method 3",
     "value": "3",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_30",
+    "normalized": "bug service001 method 30",
+    "value": "30",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_31",
+    "normalized": "bug service001 method 31",
+    "value": "31",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_32",
+    "normalized": "bug service001 method 32",
+    "value": "32",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_33",
+    "normalized": "bug service001 method 33",
+    "value": "33",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_34",
+    "normalized": "bug service001 method 34",
+    "value": "34",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_35",
+    "normalized": "bug service001 method 35",
+    "value": "35",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_36",
+    "normalized": "bug service001 method 36",
+    "value": "36",
+    "module": "engine2.dll",
+    "context": "BugService001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "BugService001::method_37",
+    "normalized": "bug service001 method 37",
+    "value": "37",
     "module": "engine2.dll",
     "context": "BugService001",
     "source": "interfaces/vtables.json",
@@ -4640,6 +4360,26 @@
     "raw": ""
   },
   {
+    "name": "CreateMaterial",
+    "normalized": "create material",
+    "value": "30",
+    "module": "materialsystem2.dll",
+    "context": "VMaterialSystem2_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CreateParticleCollection",
+    "normalized": "create particle collection",
+    "value": "18",
+    "module": "particles.dll",
+    "context": "ParticleSystemMgr003",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CreateStringTable",
     "normalized": "create string table",
     "value": "12",
@@ -5410,16 +5150,6 @@
     "raw": ""
   },
   {
-    "name": "engine_client_cmd",
-    "normalized": "engine client cmd",
-    "value": "51",
-    "module": "engine2.dll",
-    "context": "Source2EngineToClient001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "EngineGameUI001::method_0",
     "normalized": "engine game ui001 method 0",
     "value": "0",
@@ -5573,6 +5303,16 @@
     "name": "Engine_IsConnected",
     "normalized": "engine is connected",
     "value": "40",
+    "module": "engine2.dll",
+    "context": "Source2EngineToClient001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Engine_RunCommand",
+    "normalized": "engine run command",
+    "value": "51",
     "module": "engine2.dll",
     "context": "Source2EngineToClient001",
     "source": "interfaces/vtables.json",
@@ -6160,189 +5900,9 @@
     "raw": ""
   },
   {
-    "name": "EngineServiceMgr001::method_61",
-    "normalized": "engine service mgr001 method 61",
-    "value": "61",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_62",
-    "normalized": "engine service mgr001 method 62",
-    "value": "62",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_63",
-    "normalized": "engine service mgr001 method 63",
-    "value": "63",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_64",
-    "normalized": "engine service mgr001 method 64",
-    "value": "64",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_65",
-    "normalized": "engine service mgr001 method 65",
-    "value": "65",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_66",
-    "normalized": "engine service mgr001 method 66",
-    "value": "66",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_67",
-    "normalized": "engine service mgr001 method 67",
-    "value": "67",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_68",
-    "normalized": "engine service mgr001 method 68",
-    "value": "68",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_69",
-    "normalized": "engine service mgr001 method 69",
-    "value": "69",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "EngineServiceMgr001::method_7",
     "normalized": "engine service mgr001 method 7",
     "value": "7",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_70",
-    "normalized": "engine service mgr001 method 70",
-    "value": "70",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_71",
-    "normalized": "engine service mgr001 method 71",
-    "value": "71",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_72",
-    "normalized": "engine service mgr001 method 72",
-    "value": "72",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_73",
-    "normalized": "engine service mgr001 method 73",
-    "value": "73",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_74",
-    "normalized": "engine service mgr001 method 74",
-    "value": "74",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_75",
-    "normalized": "engine service mgr001 method 75",
-    "value": "75",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_76",
-    "normalized": "engine service mgr001 method 76",
-    "value": "76",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_77",
-    "normalized": "engine service mgr001 method 77",
-    "value": "77",
-    "module": "engine2.dll",
-    "context": "EngineServiceMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EngineServiceMgr001::method_78",
-    "normalized": "engine service mgr001 method 78",
-    "value": "78",
     "module": "engine2.dll",
     "context": "EngineServiceMgr001",
     "source": "interfaces/vtables.json",
@@ -8360,139 +7920,9 @@
     "raw": ""
   },
   {
-    "name": "GameEventSystemClientV001::method_47",
-    "normalized": "game event system client v001 method 47",
-    "value": "47",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_48",
-    "normalized": "game event system client v001 method 48",
-    "value": "48",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_49",
-    "normalized": "game event system client v001 method 49",
-    "value": "49",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GameEventSystemClientV001::method_5",
     "normalized": "game event system client v001 method 5",
     "value": "5",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_50",
-    "normalized": "game event system client v001 method 50",
-    "value": "50",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_51",
-    "normalized": "game event system client v001 method 51",
-    "value": "51",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_52",
-    "normalized": "game event system client v001 method 52",
-    "value": "52",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_53",
-    "normalized": "game event system client v001 method 53",
-    "value": "53",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_54",
-    "normalized": "game event system client v001 method 54",
-    "value": "54",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_55",
-    "normalized": "game event system client v001 method 55",
-    "value": "55",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_56",
-    "normalized": "game event system client v001 method 56",
-    "value": "56",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_57",
-    "normalized": "game event system client v001 method 57",
-    "value": "57",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_58",
-    "normalized": "game event system client v001 method 58",
-    "value": "58",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_59",
-    "normalized": "game event system client v001 method 59",
-    "value": "59",
     "module": "engine2.dll",
     "context": "GameEventSystemClientV001",
     "source": "interfaces/vtables.json",
@@ -8510,106 +7940,6 @@
     "raw": ""
   },
   {
-    "name": "GameEventSystemClientV001::method_60",
-    "normalized": "game event system client v001 method 60",
-    "value": "60",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_61",
-    "normalized": "game event system client v001 method 61",
-    "value": "61",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_62",
-    "normalized": "game event system client v001 method 62",
-    "value": "62",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_63",
-    "normalized": "game event system client v001 method 63",
-    "value": "63",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_64",
-    "normalized": "game event system client v001 method 64",
-    "value": "64",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_65",
-    "normalized": "game event system client v001 method 65",
-    "value": "65",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_66",
-    "normalized": "game event system client v001 method 66",
-    "value": "66",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_67",
-    "normalized": "game event system client v001 method 67",
-    "value": "67",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_68",
-    "normalized": "game event system client v001 method 68",
-    "value": "68",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_69",
-    "normalized": "game event system client v001 method 69",
-    "value": "69",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GameEventSystemClientV001::method_7",
     "normalized": "game event system client v001 method 7",
     "value": "7",
@@ -8620,199 +7950,9 @@
     "raw": ""
   },
   {
-    "name": "GameEventSystemClientV001::method_70",
-    "normalized": "game event system client v001 method 70",
-    "value": "70",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_71",
-    "normalized": "game event system client v001 method 71",
-    "value": "71",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_72",
-    "normalized": "game event system client v001 method 72",
-    "value": "72",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_73",
-    "normalized": "game event system client v001 method 73",
-    "value": "73",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_74",
-    "normalized": "game event system client v001 method 74",
-    "value": "74",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_75",
-    "normalized": "game event system client v001 method 75",
-    "value": "75",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_76",
-    "normalized": "game event system client v001 method 76",
-    "value": "76",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_77",
-    "normalized": "game event system client v001 method 77",
-    "value": "77",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_78",
-    "normalized": "game event system client v001 method 78",
-    "value": "78",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_79",
-    "normalized": "game event system client v001 method 79",
-    "value": "79",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GameEventSystemClientV001::method_8",
     "normalized": "game event system client v001 method 8",
     "value": "8",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_80",
-    "normalized": "game event system client v001 method 80",
-    "value": "80",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_81",
-    "normalized": "game event system client v001 method 81",
-    "value": "81",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_82",
-    "normalized": "game event system client v001 method 82",
-    "value": "82",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_83",
-    "normalized": "game event system client v001 method 83",
-    "value": "83",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_84",
-    "normalized": "game event system client v001 method 84",
-    "value": "84",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_85",
-    "normalized": "game event system client v001 method 85",
-    "value": "85",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_86",
-    "normalized": "game event system client v001 method 86",
-    "value": "86",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_87",
-    "normalized": "game event system client v001 method 87",
-    "value": "87",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemClientV001::method_88",
-    "normalized": "game event system client v001 method 88",
-    "value": "88",
     "module": "engine2.dll",
     "context": "GameEventSystemClientV001",
     "source": "interfaces/vtables.json",
@@ -9240,139 +8380,9 @@
     "raw": ""
   },
   {
-    "name": "GameEventSystemServerV001::method_47",
-    "normalized": "game event system server v001 method 47",
-    "value": "47",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_48",
-    "normalized": "game event system server v001 method 48",
-    "value": "48",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_49",
-    "normalized": "game event system server v001 method 49",
-    "value": "49",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GameEventSystemServerV001::method_5",
     "normalized": "game event system server v001 method 5",
     "value": "5",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_50",
-    "normalized": "game event system server v001 method 50",
-    "value": "50",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_51",
-    "normalized": "game event system server v001 method 51",
-    "value": "51",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_52",
-    "normalized": "game event system server v001 method 52",
-    "value": "52",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_53",
-    "normalized": "game event system server v001 method 53",
-    "value": "53",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_54",
-    "normalized": "game event system server v001 method 54",
-    "value": "54",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_55",
-    "normalized": "game event system server v001 method 55",
-    "value": "55",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_56",
-    "normalized": "game event system server v001 method 56",
-    "value": "56",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_57",
-    "normalized": "game event system server v001 method 57",
-    "value": "57",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_58",
-    "normalized": "game event system server v001 method 58",
-    "value": "58",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_59",
-    "normalized": "game event system server v001 method 59",
-    "value": "59",
     "module": "engine2.dll",
     "context": "GameEventSystemServerV001",
     "source": "interfaces/vtables.json",
@@ -9390,106 +8400,6 @@
     "raw": ""
   },
   {
-    "name": "GameEventSystemServerV001::method_60",
-    "normalized": "game event system server v001 method 60",
-    "value": "60",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_61",
-    "normalized": "game event system server v001 method 61",
-    "value": "61",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_62",
-    "normalized": "game event system server v001 method 62",
-    "value": "62",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_63",
-    "normalized": "game event system server v001 method 63",
-    "value": "63",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_64",
-    "normalized": "game event system server v001 method 64",
-    "value": "64",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_65",
-    "normalized": "game event system server v001 method 65",
-    "value": "65",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_66",
-    "normalized": "game event system server v001 method 66",
-    "value": "66",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_67",
-    "normalized": "game event system server v001 method 67",
-    "value": "67",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_68",
-    "normalized": "game event system server v001 method 68",
-    "value": "68",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_69",
-    "normalized": "game event system server v001 method 69",
-    "value": "69",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GameEventSystemServerV001::method_7",
     "normalized": "game event system server v001 method 7",
     "value": "7",
@@ -9500,199 +8410,9 @@
     "raw": ""
   },
   {
-    "name": "GameEventSystemServerV001::method_70",
-    "normalized": "game event system server v001 method 70",
-    "value": "70",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_71",
-    "normalized": "game event system server v001 method 71",
-    "value": "71",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_72",
-    "normalized": "game event system server v001 method 72",
-    "value": "72",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_73",
-    "normalized": "game event system server v001 method 73",
-    "value": "73",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_74",
-    "normalized": "game event system server v001 method 74",
-    "value": "74",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_75",
-    "normalized": "game event system server v001 method 75",
-    "value": "75",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_76",
-    "normalized": "game event system server v001 method 76",
-    "value": "76",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_77",
-    "normalized": "game event system server v001 method 77",
-    "value": "77",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_78",
-    "normalized": "game event system server v001 method 78",
-    "value": "78",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_79",
-    "normalized": "game event system server v001 method 79",
-    "value": "79",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GameEventSystemServerV001::method_8",
     "normalized": "game event system server v001 method 8",
     "value": "8",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_80",
-    "normalized": "game event system server v001 method 80",
-    "value": "80",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_81",
-    "normalized": "game event system server v001 method 81",
-    "value": "81",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_82",
-    "normalized": "game event system server v001 method 82",
-    "value": "82",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_83",
-    "normalized": "game event system server v001 method 83",
-    "value": "83",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_84",
-    "normalized": "game event system server v001 method 84",
-    "value": "84",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_85",
-    "normalized": "game event system server v001 method 85",
-    "value": "85",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_86",
-    "normalized": "game event system server v001 method 86",
-    "value": "86",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_87",
-    "normalized": "game event system server v001 method 87",
-    "value": "87",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GameEventSystemServerV001::method_88",
-    "normalized": "game event system server v001 method 88",
-    "value": "88",
     "module": "engine2.dll",
     "context": "GameEventSystemServerV001",
     "source": "interfaces/vtables.json",
@@ -10450,9 +9170,169 @@
     "raw": ""
   },
   {
+    "name": "GameResourceServiceClientV001::method_44",
+    "normalized": "game resource service client v001 method 44",
+    "value": "44",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_45",
+    "normalized": "game resource service client v001 method 45",
+    "value": "45",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_46",
+    "normalized": "game resource service client v001 method 46",
+    "value": "46",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_47",
+    "normalized": "game resource service client v001 method 47",
+    "value": "47",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_48",
+    "normalized": "game resource service client v001 method 48",
+    "value": "48",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_49",
+    "normalized": "game resource service client v001 method 49",
+    "value": "49",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GameResourceServiceClientV001::method_5",
     "normalized": "game resource service client v001 method 5",
     "value": "5",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_50",
+    "normalized": "game resource service client v001 method 50",
+    "value": "50",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_51",
+    "normalized": "game resource service client v001 method 51",
+    "value": "51",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_52",
+    "normalized": "game resource service client v001 method 52",
+    "value": "52",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_53",
+    "normalized": "game resource service client v001 method 53",
+    "value": "53",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_54",
+    "normalized": "game resource service client v001 method 54",
+    "value": "54",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_55",
+    "normalized": "game resource service client v001 method 55",
+    "value": "55",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_56",
+    "normalized": "game resource service client v001 method 56",
+    "value": "56",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_57",
+    "normalized": "game resource service client v001 method 57",
+    "value": "57",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_58",
+    "normalized": "game resource service client v001 method 58",
+    "value": "58",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_59",
+    "normalized": "game resource service client v001 method 59",
+    "value": "59",
     "module": "engine2.dll",
     "context": "GameResourceServiceClientV001",
     "source": "interfaces/vtables.json",
@@ -10470,9 +9350,209 @@
     "raw": ""
   },
   {
+    "name": "GameResourceServiceClientV001::method_60",
+    "normalized": "game resource service client v001 method 60",
+    "value": "60",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_61",
+    "normalized": "game resource service client v001 method 61",
+    "value": "61",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_62",
+    "normalized": "game resource service client v001 method 62",
+    "value": "62",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_63",
+    "normalized": "game resource service client v001 method 63",
+    "value": "63",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_64",
+    "normalized": "game resource service client v001 method 64",
+    "value": "64",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_65",
+    "normalized": "game resource service client v001 method 65",
+    "value": "65",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_66",
+    "normalized": "game resource service client v001 method 66",
+    "value": "66",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_67",
+    "normalized": "game resource service client v001 method 67",
+    "value": "67",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_68",
+    "normalized": "game resource service client v001 method 68",
+    "value": "68",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_69",
+    "normalized": "game resource service client v001 method 69",
+    "value": "69",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GameResourceServiceClientV001::method_7",
     "normalized": "game resource service client v001 method 7",
     "value": "7",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_70",
+    "normalized": "game resource service client v001 method 70",
+    "value": "70",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_71",
+    "normalized": "game resource service client v001 method 71",
+    "value": "71",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_72",
+    "normalized": "game resource service client v001 method 72",
+    "value": "72",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_73",
+    "normalized": "game resource service client v001 method 73",
+    "value": "73",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_74",
+    "normalized": "game resource service client v001 method 74",
+    "value": "74",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_75",
+    "normalized": "game resource service client v001 method 75",
+    "value": "75",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_76",
+    "normalized": "game resource service client v001 method 76",
+    "value": "76",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_77",
+    "normalized": "game resource service client v001 method 77",
+    "value": "77",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_78",
+    "normalized": "game resource service client v001 method 78",
+    "value": "78",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceClientV001::method_79",
+    "normalized": "game resource service client v001 method 79",
+    "value": "79",
     "module": "engine2.dll",
     "context": "GameResourceServiceClientV001",
     "source": "interfaces/vtables.json",
@@ -10890,9 +9970,169 @@
     "raw": ""
   },
   {
+    "name": "GameResourceServiceServerV001::method_44",
+    "normalized": "game resource service server v001 method 44",
+    "value": "44",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_45",
+    "normalized": "game resource service server v001 method 45",
+    "value": "45",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_46",
+    "normalized": "game resource service server v001 method 46",
+    "value": "46",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_47",
+    "normalized": "game resource service server v001 method 47",
+    "value": "47",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_48",
+    "normalized": "game resource service server v001 method 48",
+    "value": "48",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_49",
+    "normalized": "game resource service server v001 method 49",
+    "value": "49",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GameResourceServiceServerV001::method_5",
     "normalized": "game resource service server v001 method 5",
     "value": "5",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_50",
+    "normalized": "game resource service server v001 method 50",
+    "value": "50",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_51",
+    "normalized": "game resource service server v001 method 51",
+    "value": "51",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_52",
+    "normalized": "game resource service server v001 method 52",
+    "value": "52",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_53",
+    "normalized": "game resource service server v001 method 53",
+    "value": "53",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_54",
+    "normalized": "game resource service server v001 method 54",
+    "value": "54",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_55",
+    "normalized": "game resource service server v001 method 55",
+    "value": "55",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_56",
+    "normalized": "game resource service server v001 method 56",
+    "value": "56",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_57",
+    "normalized": "game resource service server v001 method 57",
+    "value": "57",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_58",
+    "normalized": "game resource service server v001 method 58",
+    "value": "58",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_59",
+    "normalized": "game resource service server v001 method 59",
+    "value": "59",
     "module": "engine2.dll",
     "context": "GameResourceServiceServerV001",
     "source": "interfaces/vtables.json",
@@ -10910,9 +10150,209 @@
     "raw": ""
   },
   {
+    "name": "GameResourceServiceServerV001::method_60",
+    "normalized": "game resource service server v001 method 60",
+    "value": "60",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_61",
+    "normalized": "game resource service server v001 method 61",
+    "value": "61",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_62",
+    "normalized": "game resource service server v001 method 62",
+    "value": "62",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_63",
+    "normalized": "game resource service server v001 method 63",
+    "value": "63",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_64",
+    "normalized": "game resource service server v001 method 64",
+    "value": "64",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_65",
+    "normalized": "game resource service server v001 method 65",
+    "value": "65",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_66",
+    "normalized": "game resource service server v001 method 66",
+    "value": "66",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_67",
+    "normalized": "game resource service server v001 method 67",
+    "value": "67",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_68",
+    "normalized": "game resource service server v001 method 68",
+    "value": "68",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_69",
+    "normalized": "game resource service server v001 method 69",
+    "value": "69",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GameResourceServiceServerV001::method_7",
     "normalized": "game resource service server v001 method 7",
     "value": "7",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_70",
+    "normalized": "game resource service server v001 method 70",
+    "value": "70",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_71",
+    "normalized": "game resource service server v001 method 71",
+    "value": "71",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_72",
+    "normalized": "game resource service server v001 method 72",
+    "value": "72",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_73",
+    "normalized": "game resource service server v001 method 73",
+    "value": "73",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_74",
+    "normalized": "game resource service server v001 method 74",
+    "value": "74",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_75",
+    "normalized": "game resource service server v001 method 75",
+    "value": "75",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_76",
+    "normalized": "game resource service server v001 method 76",
+    "value": "76",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_77",
+    "normalized": "game resource service server v001 method 77",
+    "value": "77",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_78",
+    "normalized": "game resource service server v001 method 78",
+    "value": "78",
+    "module": "engine2.dll",
+    "context": "GameResourceServiceServerV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameResourceServiceServerV001::method_79",
+    "normalized": "game resource service server v001 method 79",
+    "value": "79",
     "module": "engine2.dll",
     "context": "GameResourceServiceServerV001",
     "source": "interfaces/vtables.json",
@@ -12080,9 +11520,49 @@
     "raw": ""
   },
   {
+    "name": "GameUIService_001::method_117",
+    "normalized": "game uiservice 001 method 117",
+    "value": "117",
+    "module": "engine2.dll",
+    "context": "GameUIService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameUIService_001::method_118",
+    "normalized": "game uiservice 001 method 118",
+    "value": "118",
+    "module": "engine2.dll",
+    "context": "GameUIService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameUIService_001::method_119",
+    "normalized": "game uiservice 001 method 119",
+    "value": "119",
+    "module": "engine2.dll",
+    "context": "GameUIService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GameUIService_001::method_12",
     "normalized": "game uiservice 001 method 12",
     "value": "12",
+    "module": "engine2.dll",
+    "context": "GameUIService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GameUIService_001::method_120",
+    "normalized": "game uiservice 001 method 120",
+    "value": "120",
     "module": "engine2.dll",
     "context": "GameUIService_001",
     "source": "interfaces/vtables.json",
@@ -13263,26 +12743,6 @@
     "name": "HostStateMgr001::method_24",
     "normalized": "host state mgr001 method 24",
     "value": "24",
-    "module": "engine2.dll",
-    "context": "HostStateMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "HostStateMgr001::method_25",
-    "normalized": "host state mgr001 method 25",
-    "value": "25",
-    "module": "engine2.dll",
-    "context": "HostStateMgr001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "HostStateMgr001::method_26",
-    "normalized": "host state mgr001 method 26",
-    "value": "26",
     "module": "engine2.dll",
     "context": "HostStateMgr001",
     "source": "interfaces/vtables.json",
@@ -14673,26 +14133,6 @@
     "name": "InputService_001::method_63",
     "normalized": "input service 001 method 63",
     "value": "63",
-    "module": "engine2.dll",
-    "context": "InputService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "InputService_001::method_64",
-    "normalized": "input service 001 method 64",
-    "value": "64",
-    "module": "engine2.dll",
-    "context": "InputService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "InputService_001::method_65",
-    "normalized": "input service 001 method 65",
-    "value": "65",
     "module": "engine2.dll",
     "context": "InputService_001",
     "source": "interfaces/vtables.json",
@@ -16865,6 +16305,16 @@
     "value": "39",
     "module": "engine2.dll",
     "context": "Source2EngineToClient001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "IsValidNavMesh",
+    "normalized": "is valid nav mesh",
+    "value": "32",
+    "module": "server.dll",
+    "context": "Source2Server001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -20950,16 +20400,6 @@
     "raw": ""
   },
   {
-    "name": "memory_48895C24",
-    "normalized": "memory 48895c24",
-    "value": "30",
-    "module": "materialsystem2.dll",
-    "context": "VMaterialSystem2_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "MeshSystem001::method_0",
     "normalized": "mesh system001 method 0",
     "value": "0",
@@ -22273,6 +21713,26 @@
     "name": "NetworkClientService_001::method_63",
     "normalized": "network client service 001 method 63",
     "value": "63",
+    "module": "engine2.dll",
+    "context": "NetworkClientService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkClientService_001::method_64",
+    "normalized": "network client service 001 method 64",
+    "value": "64",
+    "module": "engine2.dll",
+    "context": "NetworkClientService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkClientService_001::method_65",
+    "normalized": "network client service 001 method 65",
+    "value": "65",
     "module": "engine2.dll",
     "context": "NetworkClientService_001",
     "source": "interfaces/vtables.json",
@@ -23990,9 +23450,189 @@
     "raw": ""
   },
   {
+    "name": "NetworkServerService_001::method_52",
+    "normalized": "network server service 001 method 52",
+    "value": "52",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_53",
+    "normalized": "network server service 001 method 53",
+    "value": "53",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_54",
+    "normalized": "network server service 001 method 54",
+    "value": "54",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_55",
+    "normalized": "network server service 001 method 55",
+    "value": "55",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_56",
+    "normalized": "network server service 001 method 56",
+    "value": "56",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_57",
+    "normalized": "network server service 001 method 57",
+    "value": "57",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_58",
+    "normalized": "network server service 001 method 58",
+    "value": "58",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_59",
+    "normalized": "network server service 001 method 59",
+    "value": "59",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "NetworkServerService_001::method_6",
     "normalized": "network server service 001 method 6",
     "value": "6",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_60",
+    "normalized": "network server service 001 method 60",
+    "value": "60",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_61",
+    "normalized": "network server service 001 method 61",
+    "value": "61",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_62",
+    "normalized": "network server service 001 method 62",
+    "value": "62",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_63",
+    "normalized": "network server service 001 method 63",
+    "value": "63",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_64",
+    "normalized": "network server service 001 method 64",
+    "value": "64",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_65",
+    "normalized": "network server service 001 method 65",
+    "value": "65",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_66",
+    "normalized": "network server service 001 method 66",
+    "value": "66",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_67",
+    "normalized": "network server service 001 method 67",
+    "value": "67",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_68",
+    "normalized": "network server service 001 method 68",
+    "value": "68",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_69",
+    "normalized": "network server service 001 method 69",
+    "value": "69",
     "module": "engine2.dll",
     "context": "NetworkServerService_001",
     "source": "interfaces/vtables.json",
@@ -24010,9 +23650,139 @@
     "raw": ""
   },
   {
+    "name": "NetworkServerService_001::method_70",
+    "normalized": "network server service 001 method 70",
+    "value": "70",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_71",
+    "normalized": "network server service 001 method 71",
+    "value": "71",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_72",
+    "normalized": "network server service 001 method 72",
+    "value": "72",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_73",
+    "normalized": "network server service 001 method 73",
+    "value": "73",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_74",
+    "normalized": "network server service 001 method 74",
+    "value": "74",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_75",
+    "normalized": "network server service 001 method 75",
+    "value": "75",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_76",
+    "normalized": "network server service 001 method 76",
+    "value": "76",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_77",
+    "normalized": "network server service 001 method 77",
+    "value": "77",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_78",
+    "normalized": "network server service 001 method 78",
+    "value": "78",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_79",
+    "normalized": "network server service 001 method 79",
+    "value": "79",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "NetworkServerService_001::method_8",
     "normalized": "network server service 001 method 8",
     "value": "8",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_80",
+    "normalized": "network server service 001 method 80",
+    "value": "80",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_81",
+    "normalized": "network server service 001 method 81",
+    "value": "81",
+    "module": "engine2.dll",
+    "context": "NetworkServerService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetworkServerService_001::method_82",
+    "normalized": "network server service 001 method 82",
+    "value": "82",
     "module": "engine2.dll",
     "context": "NetworkServerService_001",
     "source": "interfaces/vtables.json",
@@ -35973,6 +35743,26 @@
     "name": "SimpleEngineLoopService_001::method_26",
     "normalized": "simple engine loop service 001 method 26",
     "value": "26",
+    "module": "engine2.dll",
+    "context": "SimpleEngineLoopService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SimpleEngineLoopService_001::method_27",
+    "normalized": "simple engine loop service 001 method 27",
+    "value": "27",
+    "module": "engine2.dll",
+    "context": "SimpleEngineLoopService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SimpleEngineLoopService_001::method_28",
+    "normalized": "simple engine loop service 001 method 28",
+    "value": "28",
     "module": "engine2.dll",
     "context": "SimpleEngineLoopService_001",
     "source": "interfaces/vtables.json",
@@ -53210,16 +53000,6 @@
     "raw": ""
   },
   {
-    "name": "Source2Server001::method_32",
-    "normalized": "source2server001 method 32",
-    "value": "32",
-    "module": "server.dll",
-    "context": "Source2Server001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "Source2Server001::method_33",
     "normalized": "source2server001 method 33",
     "value": "33",
@@ -54540,179 +54320,9 @@
     "raw": ""
   },
   {
-    "name": "SplitScreenService_001::method_43",
-    "normalized": "split screen service 001 method 43",
-    "value": "43",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_44",
-    "normalized": "split screen service 001 method 44",
-    "value": "44",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_45",
-    "normalized": "split screen service 001 method 45",
-    "value": "45",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_46",
-    "normalized": "split screen service 001 method 46",
-    "value": "46",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_47",
-    "normalized": "split screen service 001 method 47",
-    "value": "47",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_48",
-    "normalized": "split screen service 001 method 48",
-    "value": "48",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_49",
-    "normalized": "split screen service 001 method 49",
-    "value": "49",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "SplitScreenService_001::method_5",
     "normalized": "split screen service 001 method 5",
     "value": "5",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_50",
-    "normalized": "split screen service 001 method 50",
-    "value": "50",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_51",
-    "normalized": "split screen service 001 method 51",
-    "value": "51",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_52",
-    "normalized": "split screen service 001 method 52",
-    "value": "52",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_53",
-    "normalized": "split screen service 001 method 53",
-    "value": "53",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_54",
-    "normalized": "split screen service 001 method 54",
-    "value": "54",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_55",
-    "normalized": "split screen service 001 method 55",
-    "value": "55",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_56",
-    "normalized": "split screen service 001 method 56",
-    "value": "56",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_57",
-    "normalized": "split screen service 001 method 57",
-    "value": "57",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_58",
-    "normalized": "split screen service 001 method 58",
-    "value": "58",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_59",
-    "normalized": "split screen service 001 method 59",
-    "value": "59",
     "module": "engine2.dll",
     "context": "SplitScreenService_001",
     "source": "interfaces/vtables.json",
@@ -54730,169 +54340,9 @@
     "raw": ""
   },
   {
-    "name": "SplitScreenService_001::method_60",
-    "normalized": "split screen service 001 method 60",
-    "value": "60",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_61",
-    "normalized": "split screen service 001 method 61",
-    "value": "61",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_62",
-    "normalized": "split screen service 001 method 62",
-    "value": "62",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_63",
-    "normalized": "split screen service 001 method 63",
-    "value": "63",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_64",
-    "normalized": "split screen service 001 method 64",
-    "value": "64",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_65",
-    "normalized": "split screen service 001 method 65",
-    "value": "65",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_66",
-    "normalized": "split screen service 001 method 66",
-    "value": "66",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_67",
-    "normalized": "split screen service 001 method 67",
-    "value": "67",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_68",
-    "normalized": "split screen service 001 method 68",
-    "value": "68",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_69",
-    "normalized": "split screen service 001 method 69",
-    "value": "69",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "SplitScreenService_001::method_7",
     "normalized": "split screen service 001 method 7",
     "value": "7",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_70",
-    "normalized": "split screen service 001 method 70",
-    "value": "70",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_71",
-    "normalized": "split screen service 001 method 71",
-    "value": "71",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_72",
-    "normalized": "split screen service 001 method 72",
-    "value": "72",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_73",
-    "normalized": "split screen service 001 method 73",
-    "value": "73",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_74",
-    "normalized": "split screen service 001 method 74",
-    "value": "74",
-    "module": "engine2.dll",
-    "context": "SplitScreenService_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SplitScreenService_001::method_75",
-    "normalized": "split screen service 001 method 75",
-    "value": "75",
     "module": "engine2.dll",
     "context": "SplitScreenService_001",
     "source": "interfaces/vtables.json",
@@ -56173,6 +55623,76 @@
     "name": "StatsService_001::method_210",
     "normalized": "stats service 001 method 210",
     "value": "210",
+    "module": "engine2.dll",
+    "context": "StatsService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "StatsService_001::method_211",
+    "normalized": "stats service 001 method 211",
+    "value": "211",
+    "module": "engine2.dll",
+    "context": "StatsService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "StatsService_001::method_212",
+    "normalized": "stats service 001 method 212",
+    "value": "212",
+    "module": "engine2.dll",
+    "context": "StatsService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "StatsService_001::method_213",
+    "normalized": "stats service 001 method 213",
+    "value": "213",
+    "module": "engine2.dll",
+    "context": "StatsService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "StatsService_001::method_214",
+    "normalized": "stats service 001 method 214",
+    "value": "214",
+    "module": "engine2.dll",
+    "context": "StatsService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "StatsService_001::method_215",
+    "normalized": "stats service 001 method 215",
+    "value": "215",
+    "module": "engine2.dll",
+    "context": "StatsService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "StatsService_001::method_216",
+    "normalized": "stats service 001 method 216",
+    "value": "216",
+    "module": "engine2.dll",
+    "context": "StatsService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "StatsService_001::method_217",
+    "normalized": "stats service 001 method 217",
+    "value": "217",
     "module": "engine2.dll",
     "context": "StatsService_001",
     "source": "interfaces/vtables.json",
@@ -61660,16 +61180,6 @@
     "raw": ""
   },
   {
-    "name": "visuals_4C8BDC49",
-    "normalized": "visuals 4c8bdc49",
-    "value": "18",
-    "module": "particles.dll",
-    "context": "ParticleSystemMgr003",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "VMaterialSystem2_001::method_0",
     "normalized": "vmaterial system2 001 method 0",
     "value": "0",
@@ -64720,9 +64230,69 @@
     "raw": ""
   },
   {
+    "name": "VProfService_001::method_25",
+    "normalized": "vprof service 001 method 25",
+    "value": "25",
+    "module": "engine2.dll",
+    "context": "VProfService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VProfService_001::method_26",
+    "normalized": "vprof service 001 method 26",
+    "value": "26",
+    "module": "engine2.dll",
+    "context": "VProfService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VProfService_001::method_27",
+    "normalized": "vprof service 001 method 27",
+    "value": "27",
+    "module": "engine2.dll",
+    "context": "VProfService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VProfService_001::method_28",
+    "normalized": "vprof service 001 method 28",
+    "value": "28",
+    "module": "engine2.dll",
+    "context": "VProfService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VProfService_001::method_29",
+    "normalized": "vprof service 001 method 29",
+    "value": "29",
+    "module": "engine2.dll",
+    "context": "VProfService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "VProfService_001::method_3",
     "normalized": "vprof service 001 method 3",
     "value": "3",
+    "module": "engine2.dll",
+    "context": "VProfService_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "VProfService_001::method_30",
+    "normalized": "vprof service 001 method 30",
+    "value": "30",
     "module": "engine2.dll",
     "context": "VProfService_001",
     "source": "interfaces/vtables.json",
