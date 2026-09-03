@@ -140,6 +140,12 @@ fn main() -> Result<()> {
     #[cfg(target_os = "windows")]
     let _webview = WebViewBuilder::new()
         .with_url(&url)
+        .with_new_window_req_handler(|url| {
+            let _ = std::process::Command::new("cmd")
+                .args(["/c", "start", "", &url])
+                .spawn();
+            true
+        })
         .build(&window)
         .with_context(|| format!("failed to load {}", url))?;
 
@@ -152,6 +158,12 @@ fn main() -> Result<()> {
             .ok_or_else(|| anyhow::anyhow!("no vbox available"))?;
         WebViewBuilder::new()
             .with_url(&url)
+            .with_new_window_req_handler(|url| {
+                let _ = std::process::Command::new("xdg-open")
+                    .arg(&url)
+                    .spawn();
+                true
+            })
             .build_gtk(vbox)
             .with_context(|| format!("failed to load {}", url))?
     };
