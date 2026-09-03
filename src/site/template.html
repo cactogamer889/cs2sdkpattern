@@ -8,29 +8,29 @@
 <title>CS2 Universal SDK — Viewer</title>
 <style>
   :root {
-    --bg: #0c0a1a;
-    --panel: #12102a;
-    --panel2: #1a1740;
-    --panel3: #221f52;
-    --line: #1e1b4a;
-    --line2: #2d2960;
-    --ink: #e8e6f0;
-    --ink-dim: #9b95bd;
-    --ink-faint: #5e587a;
-    --accent: #7c5cfc;
-    --accent-line: rgba(124,92,252,.5);
-    --accent-soft: rgba(124,92,252,.12);
-    --accent2: #38bdf8;
-    --green: #4ade80;
-    --green-bg: rgba(74,222,128,.12);
-    --red: #f87171;
-    --red-bg: rgba(248,113,113,.12);
-    --yellow: #fbbf24;
-    --yellow-bg: rgba(251,191,36,.10);
-    --purple: #c4b5fd;
-    --purple-bg: rgba(124,92,252,.16);
-    --cyan: #67e8f9;
-    --cyan-bg: rgba(103,232,249,.10);
+    --bg: #0a0e17;
+    --panel: #111827;
+    --panel2: #1a2236;
+    --panel3: #243049;
+    --line: #1e293b;
+    --line2: #334155;
+    --ink: #f1f5f9;
+    --ink-dim: #94a3b8;
+    --ink-faint: #64748b;
+    --accent: #06b6d4;
+    --accent-line: rgba(6,182,212,.5);
+    --accent-soft: rgba(6,182,212,.12);
+    --accent2: #8b5cf6;
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,.12);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,.12);
+    --yellow: #eab308;
+    --yellow-bg: rgba(234,179,8,.10);
+    --purple: #a78bfa;
+    --purple-bg: rgba(139,92,246,.16);
+    --cyan: #22d3ee;
+    --cyan-bg: rgba(34,211,238,.10);
     --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
     --sans: -apple-system, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
     --radius: 8px;
@@ -57,7 +57,7 @@
   @keyframes fadeInScale { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
   @keyframes slideInLeft { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
   @keyframes slideInRight { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
-  @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(124,92,252,0); } 50% { box-shadow: 0 0 12px 2px rgba(124,92,252,.25); } }
+  @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(6,182,212,0); } 50% { box-shadow: 0 0 12px 2px rgba(6,182,212,.25); } }
   @keyframes countUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes barGrow { from { width: 0%; } }
   @keyframes ringDraw { from { stroke-dashoffset: 213.6; } }
@@ -81,7 +81,7 @@
     width: 32px; height: 32px; border-radius: var(--radius-sm); display: grid; place-items: center;
     object-fit: contain; padding: 5px;
     background: linear-gradient(135deg, var(--accent), var(--accent2));
-    box-shadow: 0 2px 12px rgba(124,92,252,.4);
+    box-shadow: 0 2px 12px rgba(6,182,212,.4);
   }
   .sidebar-brand b { font-size: 15px; letter-spacing: .3px; }
   .sidebar-brand .dot { color: var(--accent2); }
@@ -126,6 +126,7 @@
   .side-tab.active::before {
     content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px;
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-line);
   }
   .side-tab .cnt {
     margin-left: auto; font-size: 10px; color: var(--ink-faint);
@@ -271,13 +272,12 @@
   .ov-hero-title .dim { color: var(--ink-faint); font-weight: 400; }
   .ov-hero-meta { font-size: 12px; color: var(--ink-faint); margin-top: 4px; }
   .ov-hero-right { text-align: center; flex-shrink: 0; }
-  .ov-coverage-ring { position: relative; display: inline-block; }
-  .ov-coverage-ring svg { display: block; }
+  .ov-coverage-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; }
+  .ov-coverage-ring svg { display: block; position: absolute; top: 0; left: 0; width: 80px; height: 80px; }
   .ov-coverage-ring circle:last-child { animation: ringDraw 1s ease both; }
   .ov-coverage-num {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    position: relative; z-index: 1;
     font-size: 16px; font-weight: 700; color: var(--ink); font-family: var(--mono);
-    animation: fadeIn .5s ease .3s both;
   }
   .ov-coverage-label { font-size: 11px; color: var(--ink-faint); margin-top: 6px; }
 
@@ -963,14 +963,14 @@ function renderOverview() {
           <div class="qs-desc">${Object.keys(O || {}).length > 0 ? Object.values(O).reduce((n, v) => n + Object.keys(v || {}).length, 0) : 0} verified live offsets</div>
         </div>
         <div class="qs-card" onclick="document.querySelector('.side-tab[data-tab=\\'classes\\']')?.click()" style="cursor:pointer">
-          <div class="qs-icon" style="color:#a78bfa">
+          <div class="qs-icon" style="color:var(--purple)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18 22 12 16 6"/><path d="M8 6 2 12 8 18"/></svg>
           </div>
           <div class="qs-title">Classes</div>
           <div class="qs-desc">${countClasses()} schema classes from client.dll</div>
         </div>
         <div class="qs-card" onclick="document.querySelector('.side-tab[data-tab=\\'engine\\']')?.click()" style="cursor:pointer">
-          <div class="qs-icon" style="color:var(--cyan)">
+          <div class="qs-icon" style="color:var(--green)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16A9 9 0 1 0 5 7a9 9 0 0 0 0 9Z"/><path d="M5 16V7"/><path d="M8 16V11"/><path d="M12 16V9"/><path d="M16 16v-3"/><path d="M20 16V5"/></svg>
           </div>
           <div class="qs-title">Engine</div>
