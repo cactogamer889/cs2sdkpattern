@@ -52,6 +52,19 @@
   ::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
   button { font-family: var(--sans); }
 
+  /* ---------- animations ---------- */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInScale { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+  @keyframes slideInLeft { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes slideInRight { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(124,92,252,0); } 50% { box-shadow: 0 0 12px 2px rgba(124,92,252,.25); } }
+  @keyframes countUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes barGrow { from { width: 0%; } }
+  @keyframes ringDraw { from { stroke-dashoffset: 213.6; } }
+  .animate-in { animation: fadeIn .3s ease both; }
+  .animate-in-scale { animation: fadeInScale .3s ease both; }
+  .animate-slide-left { animation: slideInLeft .3s ease both; }
+
   /* ---------- shell ---------- */
   .shell { display: flex; height: 100vh; }
 
@@ -79,7 +92,7 @@
     background: var(--panel2); border: 1px solid var(--line); color: var(--ink-dim);
     text-decoration: none; transition: all .15s;
   }
-  .brand-icon:hover { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
+  .brand-icon:hover { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); transform: scale(1.1); }
   .brand-icon svg { width: 14px; height: 14px; }
 
   .sidebar-search { padding: 12px 12px 6px; position: relative; }
@@ -104,9 +117,9 @@
     display: flex; align-items: center; gap: 10px; width: 100%;
     padding: 7px 10px; border: none; border-radius: var(--radius-sm); background: none; cursor: pointer;
     color: var(--ink-dim); font-size: 13px; text-align: left; font-family: var(--sans);
-    transition: background .12s, color .12s; position: relative;
+    transition: background .15s, color .15s, transform .12s; position: relative;
   }
-  .side-tab:hover { color: var(--ink); background: rgba(255,255,255,.04); }
+  .side-tab:hover { color: var(--ink); background: rgba(255,255,255,.04); transform: translateX(2px); }
   .side-tab.active {
     color: var(--accent); background: var(--accent-soft); font-weight: 600;
   }
@@ -129,9 +142,9 @@
     display: flex; align-items: center; gap: 8px; width: 100%;
     padding: 5px 10px; border: none; border-radius: var(--radius-sm); background: none; cursor: pointer;
     color: var(--ink-dim); font-size: 12px; text-align: left; font-family: var(--mono);
-    transition: background .12s, color .12s;
+    transition: background .12s, color .12s, transform .1s;
   }
-  .side-item:hover { color: var(--ink); background: rgba(255,255,255,.04); }
+  .side-item:hover { color: var(--ink); background: rgba(255,255,255,.04); transform: translateX(2px); }
   .side-item.active { color: var(--accent); background: var(--accent-soft); }
   .side-item .trunc { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .side-item .meta { font-size: 10px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
@@ -224,9 +237,20 @@
   .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
   .stat {
     background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 14px 16px;
-    transition: transform .15s, border-color .15s, box-shadow .15s; border-left: 3px solid var(--stat-accent, var(--line));
+    transition: transform .2s ease, border-color .15s, box-shadow .2s ease; border-left: 3px solid var(--stat-accent, var(--line));
+    animation: fadeIn .35s ease both; cursor: pointer;
   }
-  .stat:hover { transform: translateY(-1px); border-color: var(--line2); box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+  .stat:nth-child(1) { animation-delay: .05s; }
+  .stat:nth-child(2) { animation-delay: .1s; }
+  .stat:nth-child(3) { animation-delay: .15s; }
+  .stat:nth-child(4) { animation-delay: .2s; }
+  .stat:nth-child(5) { animation-delay: .25s; }
+  .stat:nth-child(6) { animation-delay: .3s; }
+  .stat:nth-child(7) { animation-delay: .35s; }
+  .stat:nth-child(8) { animation-delay: .4s; }
+  .stat:nth-child(9) { animation-delay: .45s; }
+  .stat:nth-child(10) { animation-delay: .5s; }
+  .stat:hover { transform: translateY(-3px); border-color: var(--line2); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
   .stat .num { font-size: 25px; font-weight: 800; font-family: var(--mono); }
   .stat .num small { font-size: 14px; color: var(--ink-faint); font-weight: 600; }
   .stat .lbl { color: var(--ink-dim); font-size: 11.5px; margin-top: 2px; text-transform: uppercase; letter-spacing: .06em; }
@@ -241,6 +265,7 @@
     padding: 24px 28px; margin-bottom: 20px;
     background: linear-gradient(135deg, var(--panel2) 0%, var(--panel3) 100%);
     border: 1px solid var(--line); border-radius: var(--radius-lg);
+    animation: fadeInScale .4s ease both;
   }
   .ov-hero-title { font-size: 20px; font-weight: 700; color: var(--ink); }
   .ov-hero-title .dim { color: var(--ink-faint); font-weight: 400; }
@@ -248,22 +273,40 @@
   .ov-hero-right { text-align: center; flex-shrink: 0; }
   .ov-coverage-ring { position: relative; display: inline-block; }
   .ov-coverage-ring svg { display: block; }
+  .ov-coverage-ring circle:last-child { animation: ringDraw 1s ease both; }
   .ov-coverage-num {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
     font-size: 16px; font-weight: 700; color: var(--ink); font-family: var(--mono);
+    animation: fadeIn .5s ease .3s both;
   }
   .ov-coverage-label { font-size: 11px; color: var(--ink-faint); margin-top: 6px; }
 
   .section-title { font-size: 15px; font-weight: 700; margin: 24px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
   .section-title .dim { font-size: 12px; color: var(--ink-faint); font-weight: 500; }
 
+  /* quickstart grid */
+  .quickstart-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .qs-card {
+    padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    transition: all .2s ease; animation: fadeIn .35s ease both; cursor: pointer;
+  }
+  .qs-card:nth-child(1) { animation-delay: .05s; }
+  .qs-card:nth-child(2) { animation-delay: .1s; }
+  .qs-card:nth-child(3) { animation-delay: .15s; }
+  .qs-card:nth-child(4) { animation-delay: .2s; }
+  .qs-card:hover { transform: translateY(-3px); border-color: var(--accent-line); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+  .qs-icon { width: 36px; height: 36px; margin-bottom: 10px; }
+  .qs-icon svg { width: 100%; height: 100%; }
+  .qs-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .qs-desc { font-size: 11.5px; color: var(--ink-dim); line-height: 1.4; }
+
   .cov { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
-  .cov-row { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--line); transition: background .08s; }
-  .cov-row:hover { background: rgba(255,255,255,.02); }
+  .cov-row { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--line); transition: background .15s, transform .1s; animation: fadeIn .3s ease both; }
+  .cov-row:hover { background: rgba(255,255,255,.02); transform: translateX(3px); }
   .cov-row:last-child { border-bottom: none; }
   .cov-mod { width: 200px; font-family: var(--mono); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cov-barwrap { flex: 1; height: 6px; background: var(--panel3); border-radius: var(--radius-sm); overflow: hidden; }
-  .cov-bar { height: 100%; background: var(--green); }
+  .cov-bar { height: 100%; background: var(--green); animation: barGrow .6s ease both; }
   .cov-bar.partial { background: var(--yellow); }
   .cov-bar.fail { background: var(--red); }
   .cov-num { width: 100px; text-align: right; font-family: var(--mono); font-size: 11px; color: var(--ink-dim); }
@@ -902,6 +945,39 @@ function renderOverview() {
           <div class="ov-coverage-label">${foundPatterns} / ${totalPatterns} patterns</div>
         </div>
       </div>
+
+      <div class="section-title">Quick Start <span class="dim">· navigate with the sidebar</span></div>
+      <div class="quickstart-grid">
+        <div class="qs-card" onclick="document.querySelector('.side-tab[data-tab=\\'signatures\\']')?.click()" style="cursor:pointer">
+          <div class="qs-icon" style="color:var(--accent)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+          </div>
+          <div class="qs-title">Patterns</div>
+          <div class="qs-desc">${P.found} patterns scanned across ${mods.length} modules</div>
+        </div>
+        <div class="qs-card" onclick="document.querySelector('.side-tab[data-tab=\\'offsets\\']')?.click()" style="cursor:pointer">
+          <div class="qs-icon" style="color:var(--accent2)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m6.08 9.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/><path d="m6.08 14.5-3.5 1.6a1 1 0 0 0 0 1.81l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83l-3.5-1.59"/></svg>
+          </div>
+          <div class="qs-title">Offsets</div>
+          <div class="qs-desc">${Object.keys(O || {}).length > 0 ? Object.values(O).reduce((n, v) => n + Object.keys(v || {}).length, 0) : 0} verified live offsets</div>
+        </div>
+        <div class="qs-card" onclick="document.querySelector('.side-tab[data-tab=\\'classes\\']')?.click()" style="cursor:pointer">
+          <div class="qs-icon" style="color:#a78bfa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18 22 12 16 6"/><path d="M8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="qs-title">Classes</div>
+          <div class="qs-desc">${countClasses()} schema classes from client.dll</div>
+        </div>
+        <div class="qs-card" onclick="document.querySelector('.side-tab[data-tab=\\'engine\\']')?.click()" style="cursor:pointer">
+          <div class="qs-icon" style="color:var(--cyan)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16A9 9 0 1 0 5 7a9 9 0 0 0 0 9Z"/><path d="M5 16V7"/><path d="M8 16V11"/><path d="M12 16V9"/><path d="M16 16v-3"/><path d="M20 16V5"/></svg>
+          </div>
+          <div class="qs-title">Engine</div>
+          <div class="qs-desc">15 struct layouts + protobuf messages</div>
+        </div>
+      </div>
+
       <div class="stats">${STATS.map(s => `<div class="stat ${s.ok ? 'ok' : 'fail'}" style="--stat-accent:${s.color}"><div class="num">${s.num}<small>${s.small ?? ''}</small></div><div class="lbl">${s.label}</div>${s.sub ? `<div style="font-size:10.5px;color:var(--ink-faint)">${s.sub}</div>` : ''}</div>`).join('')}</div>
       <div class="section-title">Coverage by module <span class="dim">· per-module resolved patterns</span></div>
       <div class="cov">${covRows}</div>
@@ -909,9 +985,9 @@ function renderOverview() {
       <div class="cov">${missRows}</div>
       <div class="section-title">Dump log <span class="dim">· ${errLines} errors · ${warnLines} warnings</span></div>
       <div class="log-filters" style="display:flex;gap:6px;margin-bottom:8px">
-        <button class="pill ${!state.logFilter || state.logFilter==='all' ? 'on' : ''}" data-log-filter="all">all</button>
-        <button class="pill ${state.logFilter==='outdated' ? 'on' : ''}" data-log-filter="outdated">outdated (${missing.length})</button>
-        <button class="pill ${state.logFilter==='warn' ? 'on' : ''}" data-log-filter="warn">warnings (${warnLines})</button>
+        <button class="pill ${!state.logFilter || state.logFilter==='all' ? 'on' : ''}" data-log-filter="all" style="cursor:pointer">all</button>
+        <button class="pill ${state.logFilter==='outdated' ? 'on' : ''}" data-log-filter="outdated" style="cursor:pointer">outdated (${missing.length})</button>
+        <button class="pill ${state.logFilter==='warn' ? 'on' : ''}" data-log-filter="warn" style="cursor:pointer">warnings (${warnLines})</button>
       </div>
       <div class="cov" style="background:var(--panel3);border-radius:var(--radius-lg)"><div id="logview-preview" style="font-family:var(--mono);font-size:11px;line-height:1.6;padding:12px 16px;white-space:pre-wrap;color:var(--ink-dim);max-height:400px;overflow:auto">${esc(filterLog(LG))}</div></div>
     </div>`;
