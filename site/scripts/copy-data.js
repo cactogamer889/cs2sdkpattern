@@ -10,6 +10,12 @@ const ROOT = path.resolve(__dirname, '..');
 const SRC = path.resolve(ROOT, '..', 'target', 'release', 'include');
 const DST = path.join(ROOT, 'public', 'data');
 
+// If dump source doesn't exist (e.g. Vercel build), skip — data already in public/data/
+if (!fs.existsSync(SRC)) {
+  console.log('[copy-data] target/release/include/ not found, using existing public/data/');
+  process.exit(0);
+}
+
 function copyDir(src, dst) {
   if (!fs.existsSync(src)) return;
   fs.mkdirSync(dst, { recursive: true });
