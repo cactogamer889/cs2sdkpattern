@@ -1,4 +1,4 @@
-﻿//! PE/section-aware IDA-style Pattern scanner for CS2 modules.
+//! PE/section-aware IDA-style Pattern scanner for CS2 modules.
 //!
 //! This module is the Rust port + evolution of the C++ `EnhancedScanner`
 //! from the standalone Pattern-dumper.  It supports:
@@ -93,6 +93,9 @@ pub struct PatternHit {
     pub error: Option<String>,
 }
 
+/// Patterns expected to have multiple matches (overloaded functions).
+const ALLOW_MULTI: &[&str] = &["SetDynamicAttributeValue_raw"];
+
 #[derive(Default, Debug, serde::Serialize)]
 pub struct PatternReport {
     pub total: usize,
@@ -137,7 +140,7 @@ where
         };
 
         if hit.found {
-            if hit.matches > 1 {
+            if hit.matches > 1 && !ALLOW_MULTI.contains(&hit.name.as_str()) {
                 ambiguous += 1;
                 ui::ambiguous(&hit.name, hit.matches, &hit.module);
             }

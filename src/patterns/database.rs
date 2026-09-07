@@ -380,7 +380,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern { name: "HandleTeamIntro",                        module: "client.dll", needle: "48 83 EC ? ? ? ? ? 44 38 89", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "RemoveLegs",                             module: "client.dll", needle: "40 55 53 56 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? F2 0F 10 42", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "SendChatMessage",                        module: "client.dll", needle: "E8 ? ? ? ? 49 8B 4E 20 BA ? ? ? ?", resolve: REL32_1, extra_off: 0, prototype: "" },
-    Pattern { name: "SetDynamicAttributeValue_raw",           module: "client.dll", needle: "48 89 6C 24 20 57 41 56 41 57 48 81 EC A0 00 00 00 48 8B FA C7 44 24 20 00 00 00 00 4D 8B F8 4C 8D 0D ? ? ? ? 48 8B E9 4C 8B F0", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "SetDynamicAttributeValue_raw",           module: "client.dll", needle: "48 89 6C 24 ? 57 41 56 41 57 48 81 EC ? ? ? ? 48 8B FA C7 44 24", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "SetMeshGroupMask",                       module: "client.dll", needle: "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8D 99 ? ? ? ? 48 8B 71", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "TraceShape",                             module: "client.dll", needle: "48 89 54 24 ? 48 89 4C 24 ? 55 53 56 57 41 56 41 57 48 8D AC 24 ? ? ? ? B8", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "ProtobufAddToRepeatedPtrElement",        module: "client.dll", needle: "48 89 5C 24 ? 57 48 83 EC ? 48 8B D9 48 8B FA 48 8B 49 ? 48 85 C9 74 ? 8B 01", resolve: NONE, extra_off: 0, prototype: "" },
