@@ -352,6 +352,11 @@
   .status.similar { color:var(--yellow); background:var(--yellow-bg); }
   .status.missing { color:var(--red); background:var(--red-bg); }
   .comparison-detail { margin:12px 20px 20px; border:1px solid var(--line2); border-radius:var(--radius-lg); overflow:hidden; background:var(--panel); }
+  .cmp-split { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border-radius:var(--radius-lg); overflow:hidden; margin-bottom:16px; }
+  .cmp-panel { background:var(--panel); padding:16px; overflow:auto; max-height:70vh; }
+  .cmp-panel-head { font-size:13px; font-weight:700; margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px; }
+  .cmp-panel-head .dot { width:8px; height:8px; border-radius:50%; }
+  .cmp-divider { background:var(--accent); width:1px; }
   .feature-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:14px; padding:6px 20px 20px; }
   .feature-card { border:1px solid var(--line2); border-radius:var(--radius-lg); background:var(--panel); padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
   .feature-head { display:flex; align-items:center; gap:8px; }
@@ -546,7 +551,6 @@ const ICONS = {
   entities: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
   engine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16A9 9 0 1 0 5 7a9 9 0 0 0 0 9Z"/><path d="M5 16V7"/><path d="M8 16V11"/><path d="M12 16V9"/><path d="M16 16v-3"/><path d="M20 16V5"/></svg>',
   comparison: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>',
-  features: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
 };
 const TABS = [
   { id: 'overview', label: 'Overview' },
@@ -562,10 +566,9 @@ const TABS = [
   { id: 'entities', label: 'Entities' },
   { id: 'engine', label: 'Engine' },
   { id: 'comparison', label: 'Comparison' },
-  { id: 'features', label: 'Feature Comparison' },
 ];
 
-let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'patterns', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all' };
+let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'patterns', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all', comparisonMode: 'dumper' };
 const PAGE_SIZE = 100;
 
 function paged(list) {
@@ -617,8 +620,7 @@ function tabCount(id) {
     case 'gameevents': return GE.events?.length || 0;
     case 'entities': return EN.entities?.length || 0;
     case 'engine': return EG.structs?.length || 0;
-    case 'comparison': return Object.values(CMP.categories || {}).reduce((n, category) => n + (category.csgo_count || 0), 0);
-    case 'features': return (CMP.feature_pairs || []).length || (CMP.features || []).length;
+    case 'comparison': return Object.values(CMP.categories || {}).reduce((n, category) => n + (category.csgo_count || 0), 0) + ((CMP.feature_pairs || []).length || (CMP.features || []).length);
     default: return null;
   }
 }
@@ -708,7 +710,6 @@ function renderMain() {
     weapons: renderWeapons, gameevents: renderGameEvents, entities: renderEntities,
     engine: renderEngine,
     comparison: renderComparison,
-    features: renderFeatures,
   };
   (fns[state.tab] || renderOverview)();
 }
@@ -897,6 +898,8 @@ return;
 }
 const lf = e.target.closest('[data-log-filter]');
 if (lf) { state.logFilter = lf.dataset.logFilter || 'all'; renderMain(); }
+const cmpMode = e.target.closest('[data-cmp-mode]');
+if (cmpMode) { state.comparisonMode = cmpMode.dataset.cmpMode; renderMain(); }
 });
 
 /* ---------- overview ---------- */
@@ -1183,16 +1186,105 @@ const COMPARISON_TABS = [
 ];
 
 function renderComparison() {
+  const mode = state.comparisonMode || 'dumper';
+  setTitle('Comparison', mode === 'dumper' ? 'fatality (CSGO) ↔ velocity (CS2)' : 'fatality ↔ velocity features');
+
+  const modeToggle = `<div style="display:flex;gap:6px;margin-bottom:16px">
+    <button class="pill ${mode === 'dumper' ? 'on' : ''}" data-cmp-mode="dumper">Dumper</button>
+    <button class="pill ${mode === 'features' ? 'on' : ''}" data-cmp-mode="features">Features</button>
+  </div>`;
+
+  if (mode === 'features') {
+    // --- Feature comparison mode ---
+    const pairs = CMP.feature_pairs || [];
+    const all = pairs.length ? pairs : (CMP.features || []).map(f => ({ relation: f.group === 'velocity' ? 'velocity_only' : 'fatality_only', confidence: 0, fatality: f.group !== 'velocity' ? f : null, velocity: f.group === 'velocity' ? f : null }));
+    const q = state.q.toLowerCase();
+    let list = all.filter(p => {
+      const hay = `${p.fatality?.name||''} ${p.velocity?.name||''} ${p.fatality?.summary||''} ${p.velocity?.summary||''} ${(p.fatality?.signatures||[]).join(' ')} ${(p.velocity?.signatures||[]).join('')} ${(p.fatality?.interfaces||[]).join(' ')} ${(p.velocity?.interfaces||[]).join('')}`.toLowerCase();
+      return !q || hay.includes(q);
+    });
+    const rel = state.subtab && ['matched', 'fatality_only', 'velocity_only'].includes(state.subtab) ? state.subtab : null;
+    if (rel) list = list.filter(p => p.relation === rel);
+    const cats = [...new Set(all.flatMap(p => [p.fatality?.category, p.velocity?.category]).filter(Boolean))].sort();
+    const activeCat = state.item && cats.includes(state.item) ? state.item : null;
+    if (activeCat) list = list.filter(p => p.fatality?.category === activeCat || p.velocity?.category === activeCat);
+    const matched = all.filter(p => p.relation === 'matched').length;
+    const fOnly = all.filter(p => p.relation === 'fatality_only').length;
+    const vOnly = all.filter(p => p.relation === 'velocity_only').length;
+    $body.innerHTML = `
+      ${modeToggle}
+      <div class="cmp-stats">
+        <div class="stat ok"><div class="num">${all.length}</div><div class="lbl">pairs</div></div>
+        <div class="stat ok"><div class="num">${matched}</div><div class="lbl">matched</div></div>
+        <div class="stat fail"><div class="num">${fOnly}</div><div class="lbl">fatality only</div></div>
+        <div class="stat fail"><div class="num">${vOnly}</div><div class="lbl">velocity only</div></div>
+      </div>
+      <div class="filters" style="flex-wrap:wrap;padding:4px 20px 8px">
+        <span class="f-lbl">relation</span>
+        <button class="pill ${!rel ? 'on' : ''}" data-feat-rel="">all</button>
+        ${[['matched','matched'],['fatality_only','fatality only'],['velocity_only','velocity only']].map(([v,l]) => `<button class="pill ${rel === v ? 'on' : ''}" data-feat-rel="${v}">${l}</button>`).join('')}
+        <span class="f-lbl" style="margin-left:12px">category</span>
+        <button class="pill ${!activeCat ? 'on' : ''}" data-feat-cat="">all</button>
+        ${cats.map(c => `<button class="pill ${activeCat === c ? 'on' : ''}" data-feat-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+      </div>
+      <div class="cmp-split">
+        <div class="cmp-panel">
+          <div class="cmp-panel-head"><span class="dot" style="background:#f472b6"></span>Velocity · CS2 <span style="font-weight:400;color:var(--ink-dim);font-size:11px">(${all.filter(p => p.velocity).length} features)</span></div>
+          ${list.filter(p => p.velocity).map((p, i) => `
+            <div class="pair-card" style="margin-bottom:10px" data-pair="${i}">
+              <div class="pair-head">
+                <b>${esc(p.velocity?.name || '?')}</b>
+                <span class="status ${p.relation === 'matched' ? 'exact' : 'missing'}">${RELATION_LABELS[p.relation] || p.relation}</span>
+                ${p.confidence ? `<span style="display:inline-flex;align-items:center"><span class="conf-bar"><i style="width:${p.confidence}%"></i></span><span style="font-size:11px;color:var(--ink-dim)">${p.confidence}%</span></span>` : ''}
+              </div>
+              <div class="pair-body" style="flex-direction:column">
+                ${featSideHTML(p.velocity, 'velocity')}
+              </div>
+            </div>`).join('') || '<div class="empty" style="padding:24px">no velocity features</div>'}
+        </div>
+        <div class="cmp-panel">
+          <div class="cmp-panel-head"><span class="dot" style="background:#38bdf8"></span>Fatality · CSGO <span style="font-weight:400;color:var(--ink-dim);font-size:11px">(${all.filter(p => p.fatality).length} features)</span></div>
+          ${list.filter(p => p.fatality).map((p, i) => `
+            <div class="pair-card" style="margin-bottom:10px" data-pair="${i}">
+              <div class="pair-head">
+                <b>${esc(p.fatality?.name || '?')}</b>
+                <span class="status ${p.relation === 'matched' ? 'exact' : 'missing'}">${RELATION_LABELS[p.relation] || p.relation}</span>
+                ${p.confidence ? `<span style="display:inline-flex;align-items:center"><span class="conf-bar"><i style="width:${p.confidence}%"></i></span><span style="font-size:11px;color:var(--ink-dim)">${p.confidence}%</span></span>` : ''}
+              </div>
+              <div class="pair-body" style="flex-direction:column">
+                ${featSideHTML(p.fatality, 'fatality')}
+              </div>
+            </div>`).join('') || '<div class="empty" style="padding:24px">no fatality features</div>'}
+        </div>
+      </div>`;
+    // event bindings
+    $body.querySelector('.filters').onclick = e => {
+      const r = e.target.closest('[data-feat-rel]');
+      const c = e.target.closest('[data-feat-cat]');
+      if (r) { state.subtab = r.dataset.featRel || null; state.page = 1; renderMain(); }
+      else if (c) { state.item = c.dataset.featCat || null; state.page = 1; renderMain(); }
+    };
+    $body.querySelectorAll('.pair-grid [data-pat], .cmp-panel [data-pat]').forEach(el => el.addEventListener('click', e => {
+      const pat = e.target.closest('[data-pat]');
+      if (!pat) return;
+      const exact = findPattern(pat.dataset.pat);
+      if (exact) { state.tab = 'signatures'; state.patternDetail = pat.dataset.pat; renderSideTabs(); renderMain(); window.scrollTo(0, 0); return; }
+      state.tab = 'signatures'; state.item = null; state.q = pat.dataset.pat; state.page = 1;
+      document.getElementById('gsearch').value = pat.dataset.pat;
+      renderSideTabs(); renderMain();
+    }));
+    return;
+  }
+
+  // --- Dumper mode (original comparison) ---
   const key = state.comparisonCategory;
   const category = CMP.categories?.[key] || { rows: [], csgo_count: 0, cs2_count: 0, exact: 0, similar: 0, missing: 0 };
   const q = state.q.toLowerCase();
   let rows = (category.rows || []).filter(row => state.comparisonStatus === 'all' || row.status === state.comparisonStatus);
   if (state.comparisonConfidence !== 'all') rows = rows.filter(row => (row.candidates?.[0]?.confidence || 0) >= Number(state.comparisonConfidence));
   if (q) rows = rows.filter(row => row.csgo.name.toLowerCase().includes(q) || (row.candidates || []).some(candidate => candidate.name.toLowerCase().includes(q)));
-  setTitle('Comparison', `fatality (CSGO) ↔ velocity (CS2)`);
   const p = paged(rows);
   const selected = state.comparisonSelected == null ? null : category.rows?.[state.comparisonSelected];
-  // dashboard cards: one per category with stacked exact/similar/missing bar
   const dashCards = COMPARISON_TABS.map(([id, label]) => {
     const c = CMP.categories?.[id];
     if (!c) return '';
@@ -1210,7 +1302,24 @@ function renderComparison() {
       </div>
     </div>`;
   }).join('');
+  // Split view: left = our CS2 dump, right = fatality CSGO
+  const leftRows = rows.map(row => {
+    const candidate = row.candidates?.[0];
+    return `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12.5px">
+      <span class="mono" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(row.csgo.name)}">${esc(row.csgo.name)}</span>
+      <span class="rva" style="width:100px;text-align:right">${esc(row.csgo.value || '—')}</span>
+    </div>`;
+  }).join('') || '<div class="empty" style="padding:24px">No entries</div>';
+  const rightRows = rows.map(row => {
+    const candidate = row.candidates?.[0];
+    return `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12.5px">
+      <span class="mono" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(candidate?.name || '—')}">${esc(candidate?.name || '—')}</span>
+      <span class="rva" style="width:100px;text-align:right">${esc(candidate?.value || '—')}</span>
+      <span class="status ${row.status}" style="width:60px;text-align:center">${row.status}</span>
+    </div>`;
+  }).join('') || '<div class="empty" style="padding:24px">No entries</div>';
   $body.innerHTML = `
+    ${modeToggle}
     <div class="cmp-roots">${CMP.csgo_root ? `<span>fatality: ${esc(CMP.csgo_root)}</span>` : ''}${CMP.cs2_root ? `<span>velocity: ${esc(CMP.cs2_root)}</span>` : ''}</div>
     <div class="cmp-dash">${dashCards}</div>
     <div class="comparison-tabs">${COMPARISON_TABS.map(([id, label]) => `<button class="pill ${id === key ? 'on' : ''}" data-comparison-tab="${id}">${label}</button>`).join('')}</div>
@@ -1222,6 +1331,16 @@ function renderComparison() {
     </div>
     ${(CMP.errors || []).map(error => `<div style="padding:8px 20px;color:var(--red);background:var(--red-bg)">${esc(error)}</div>`).join('')}
     ${selected ? comparisonDetail(selected) : ''}
+    <div class="cmp-split">
+      <div class="cmp-panel">
+        <div class="cmp-panel-head"><span class="dot" style="background:#38bdf8"></span>Our CS2 Dump <span style="font-weight:400;color:var(--ink-dim);font-size:11px">(${rows.length} entries)</span></div>
+        ${leftRows}
+      </div>
+      <div class="cmp-panel">
+        <div class="cmp-panel-head"><span class="dot" style="background:#f472b6"></span>Fatality CSGO <span style="font-weight:400;color:var(--ink-dim);font-size:11px">(${rows.length} entries)</span></div>
+        ${rightRows}
+      </div>
+    </div>
     <table class="list"><thead><tr><th>CSGO name</th><th style="width:130px">Number / value</th><th>CS2 suggestion</th><th style="width:130px">Number / value</th><th style="width:140px">Confidence</th><th style="width:90px">Status</th></tr></thead><tbody>
       ${p.rows.map(row => { const candidate = row.candidates?.[0]; const originalIndex = category.rows.indexOf(row); return `<tr class="comparison-row ${state.comparisonSelected === originalIndex ? 'selected' : ''}" data-comparison-row="${originalIndex}">
         <td class="name">${esc(row.csgo.name)}<div class="dim" style="font-size:10px">${esc(row.csgo.context || row.csgo.module)}</div></td><td class="rva">${esc(row.csgo.value || '—')}</td>
@@ -1323,74 +1442,6 @@ function featSideHTML(f, which) {
     ${chipRow('interfaces / vtables', f.interfaces)}
     ${chipRow('hooks', f.hooks)}
   </div>`;
-}
-
-function renderFeatures() {
-  const pairs = CMP.feature_pairs || [];
-  const all = pairs.length ? pairs : (CMP.features || []).map(f => ({ relation: f.group === 'velocity' ? 'velocity_only' : 'fatality_only', confidence: 0, fatality: f.group !== 'velocity' ? f : null, velocity: f.group === 'velocity' ? f : null }));
-  const q = state.q.toLowerCase();
-  let list = all.filter(p => {
-    const hay = `${p.fatality?.name||''} ${p.velocity?.name||''} ${p.fatality?.summary||''} ${p.velocity?.summary||''} ${(p.fatality?.signatures||[]).join(' ')} ${(p.velocity?.signatures||[]).join('')} ${(p.fatality?.interfaces||[]).join(' ')} ${(p.velocity?.interfaces||[]).join('')}`.toLowerCase();
-    return !q || hay.includes(q);
-  });
-  // relation filter
-  const rel = state.subtab && ['matched', 'fatality_only', 'velocity_only'].includes(state.subtab) ? state.subtab : null;
-  if (rel) list = list.filter(p => p.relation === rel);
-  // category filter via sidebar item selection
-  const cats = [...new Set(all.flatMap(p => [p.fatality?.category, p.velocity?.category]).filter(Boolean))].sort();
-  const activeCat = state.item && cats.includes(state.item) ? state.item : null;
-  if (activeCat) list = list.filter(p => p.fatality?.category === activeCat || p.velocity?.category === activeCat);
-  document.getElementById('page-title').textContent = 'Feature Comparison';
-  const matched = all.filter(p => p.relation === 'matched').length;
-  const fOnly = all.filter(p => p.relation === 'fatality_only').length;
-  const vOnly = all.filter(p => p.relation === 'velocity_only').length;
-  document.getElementById('page-sub').textContent = `${list.length} / ${all.length} pairs · fatality (CSGO) ↔ velocity (CS2)`;
-  $body.innerHTML = `
-    <div class="cmp-stats">
-      <div class="stat ok"><div class="num">${all.length}</div><div class="lbl">pairs</div></div>
-      <div class="stat ok"><div class="num">${matched}</div><div class="lbl">matched</div></div>
-      <div class="stat fail"><div class="num">${fOnly}</div><div class="lbl">fatality only</div></div>
-      <div class="stat fail"><div class="num">${vOnly}</div><div class="lbl">velocity only</div></div>
-    </div>
-    <div class="filters" style="flex-wrap:wrap;padding:4px 20px 8px">
-      <span class="f-lbl">relation</span>
-      <button class="pill ${!rel ? 'on' : ''}" data-feat-rel="">all</button>
-      ${[['matched','matched'],['fatality_only','fatality only'],['velocity_only','velocity only']].map(([v,l]) => `<button class="pill ${rel === v ? 'on' : ''}" data-feat-rel="${v}">${l}</button>`).join('')}
-      <span class="f-lbl" style="margin-left:12px">category</span>
-      <button class="pill ${!activeCat ? 'on' : ''}" data-feat-cat="">all</button>
-      ${cats.map(c => `<button class="pill ${activeCat === c ? 'on' : ''}" data-feat-cat="${esc(c)}">${esc(c)}</button>`).join('')}
-    </div>
-    <div class="pair-grid">
-      ${list.map((p, i) => `
-        <div class="pair-card" data-pair="${i}">
-          <div class="pair-head">
-            <b>${esc(p.fatality?.name || p.velocity?.name || '?')}</b>
-            <span class="status ${p.relation === 'matched' ? 'exact' : 'missing'}">${RELATION_LABELS[p.relation] || p.relation}</span>
-            ${p.confidence ? `<span style="display:inline-flex;align-items:center"><span class="conf-bar"><i style="width:${p.confidence}%"></i></span><span style="font-size:11px;color:var(--ink-dim)">${p.confidence}%</span></span>` : ''}
-          </div>
-          <div class="pair-body">
-            ${featSideHTML(p.fatality, 'fatality')}
-            <div class="pair-mid">${p.relation === 'matched' ? '⇄' : '→'}</div>
-            ${featSideHTML(p.velocity, 'velocity')}
-          </div>
-          ${(p.alternatives || []).length ? `<div class="pair-alts"><span class="f-lbl">near matches (${p.alternatives[0].side})</span>${p.alternatives.map(a => `<span class="chip chip-sdk" data-pat="${esc(a.name)}">${esc(a.name)}</span><span style="font-size:10px;color:var(--ink-faint)">${a.score}%</span>`).join('')}</div>` : ''}
-        </div>`).join('') || '<div class="empty" style="grid-column:1/-1">no matching feature pairs.</div>'}
-    </div>`;
-  $body.querySelector('.filters').onclick = e => {
-    const r = e.target.closest('[data-feat-rel]');
-    const c = e.target.closest('[data-feat-cat]');
-    if (r) { state.subtab = r.dataset.featRel || null; state.page = 1; renderMain(); }
-    else if (c) { state.item = c.dataset.featCat || null; state.page = 1; renderMain(); }
-  };
-  $body.querySelector('.pair-grid')?.addEventListener('click', e => {
-    const p = e.target.closest('[data-pat]');
-    if (!p) return;
-    const exact = findPattern(p.dataset.pat);
-    if (exact) { state.tab = 'signatures'; state.patternDetail = p.dataset.pat; renderSideTabs(); renderMain(); window.scrollTo(0, 0); return; }
-    state.tab = 'signatures'; state.item = null; state.q = p.dataset.pat; state.page = 1;
-    document.getElementById('gsearch').value = p.dataset.pat;
-    renderSideTabs(); renderMain();
-  });
 }
 
 /* ---------- search ---------- */

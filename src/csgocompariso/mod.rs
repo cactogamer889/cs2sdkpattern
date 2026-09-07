@@ -313,7 +313,7 @@ pub fn refresh(project_root: &Path, cs2_root: &Path) -> Result<PathBuf> {
         .parent()
         .context("cs2 project has no RAGE parent")?;
     let csgo_root = rage_root.join("sources/CSGO/fatality-source-fixed");
-    let comparison_root = project_root.join("comparison");
+    let comparison_root = project_root.join("src").join("comparison");
     let csgo_output = comparison_root.join("csgo");
     let cs2_output = comparison_root.join("cs2");
     fs::create_dir_all(&csgo_output)?;

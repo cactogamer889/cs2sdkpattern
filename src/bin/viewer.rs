@@ -97,12 +97,12 @@ fn main() -> Result<()> {
                         let _ = csgocompariso::refresh(&project_root, &comparison_input);
                     });
                 }
-                project_root.join("comparison/comparison.json")
+                project_root.join("src/comparison/comparison.json")
             }
             None => root
                 .parent()
-                .map(|p| p.join("comparison/comparison.json"))
-                .unwrap_or_else(|| root.join("../comparison/comparison.json")),
+                .map(|p| p.join("src/comparison/comparison.json"))
+                .unwrap_or_else(|| root.join("../src/comparison/comparison.json")),
         },
     };
 

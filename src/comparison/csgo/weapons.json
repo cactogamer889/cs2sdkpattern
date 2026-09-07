@@ -1,0 +1,82 @@
+[
+  {
+    "name": "weapon_",
+    "normalized": "weapon",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\console_log.cpp",
+    "line": 26,
+    "raw": "_( weapon_, \"weapon_\" );"
+  },
+  {
+    "name": "weapon_c4",
+    "normalized": "weapon c4",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\animations.cpp",
+    "line": 1362,
+    "raw": "_( c4, \"weapon_c4\" );"
+  },
+  {
+    "name": "weapon_fire",
+    "normalized": "weapon fire",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\resolver.cpp",
+    "line": 562,
+    "raw": "if ( !strcmp( game_event->GetName(), \"weapon_fire\" ) )"
+  },
+  {
+    "name": "weapon_melee_prefab",
+    "normalized": "weapon melee prefab",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\skinchanger.cpp",
+    "line": 418,
+    "raw": "&& prefabHash != FNV1A( \"weapon_melee_prefab\" )"
+  },
+  {
+    "name": "weapon_price",
+    "normalized": "weapon price",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "lua_new\\lua\\api\\utils.cpp",
+    "line": 187,
+    "raw": "s.set_field( XOR( \"weapon_price\" ), weapon_data->iweaponprice );"
+  },
+  {
+    "name": "weapon_shield",
+    "normalized": "weapon shield",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\animations.cpp",
+    "line": 1364,
+    "raw": "_( shield, \"weapon_shield\" );"
+  },
+  {
+    "name": "weapon_taser",
+    "normalized": "weapon taser",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\animations.cpp",
+    "line": 1363,
+    "raw": "_( taser, \"weapon_taser\" );"
+  },
+  {
+    "name": "weapon_type",
+    "normalized": "weapon type",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "lua_new\\lua\\api\\utils.cpp",
+    "line": 186,
+    "raw": "s.set_field( XOR( \"weapon_type\" ), weapon_data->weapontype );"
+  }
+]

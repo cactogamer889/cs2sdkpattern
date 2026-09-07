@@ -1,0 +1,162 @@
+[
+  {
+    "name": "attack",
+    "normalized": "attack",
+    "value": "34289904",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "attack2",
+    "normalized": "attack2",
+    "value": "34290048",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "back",
+    "normalized": "back",
+    "value": "34290624",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "duck",
+    "normalized": "duck",
+    "value": "34291344",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "forward",
+    "normalized": "forward",
+    "value": "34290480",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "jump",
+    "normalized": "jump",
+    "value": "34291200",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "left",
+    "normalized": "left",
+    "value": "34290768",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "lookatweapon",
+    "normalized": "lookatweapon",
+    "value": "37600144",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "reload",
+    "normalized": "reload",
+    "value": "34289760",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "right",
+    "normalized": "right",
+    "value": "34290912",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "showscores",
+    "normalized": "showscores",
+    "value": "37599856",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sprint",
+    "normalized": "sprint",
+    "value": "34289616",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "turnleft",
+    "normalized": "turnleft",
+    "value": "34290192",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "turnright",
+    "normalized": "turnright",
+    "value": "34290336",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "use",
+    "normalized": "use",
+    "value": "34291056",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "zoom",
+    "normalized": "zoom",
+    "value": "37600000",
+    "module": "client.dll",
+    "context": "",
+    "source": "buttons.json",
+    "line": 0,
+    "raw": ""
+  }
+]

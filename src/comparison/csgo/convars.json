@@ -1,0 +1,552 @@
+[
+  {
+    "name": "cam_collision",
+    "normalized": "cam collision",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\thirdperson.cpp",
+    "line": 43,
+    "raw": "var( cam_collision );"
+  },
+  {
+    "name": "cam_idealdist",
+    "normalized": "cam idealdist",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\thirdperson.cpp",
+    "line": 42,
+    "raw": "var( cam_idealdist );"
+  },
+  {
+    "name": "cam_snapto",
+    "normalized": "cam snapto",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\thirdperson.cpp",
+    "line": 44,
+    "raw": "var( cam_snapto );"
+  },
+  {
+    "name": "cl_clock_correction",
+    "normalized": "cl clock correction",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\create_move.cpp",
+    "line": 70,
+    "raw": "var( cl_clock_correction );"
+  },
+  {
+    "name": "cl_foot_contact_shadows",
+    "normalized": "cl foot contact shadows",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\create_move.cpp",
+    "line": 58,
+    "raw": "var( cl_foot_contact_shadows );"
+  },
+  {
+    "name": "cl_interp",
+    "normalized": "cl interp",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\lag_compensation.cpp",
+    "line": 198,
+    "raw": "var( cl_interp );"
+  },
+  {
+    "name": "cl_interp_ratio",
+    "normalized": "cl interp ratio",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\lag_compensation.cpp",
+    "line": 199,
+    "raw": "var( cl_interp_ratio );"
+  },
+  {
+    "name": "cl_lagcompensation",
+    "normalized": "cl lagcompensation",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\aimbot_helpers.cpp",
+    "line": 771,
+    "raw": "var( cl_lagcompensation );"
+  },
+  {
+    "name": "cl_pred_doresetlatch",
+    "normalized": "cl pred doresetlatch",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\level_init_post_entity.cpp",
+    "line": 61,
+    "raw": "var( cl_pred_doresetlatch );"
+  },
+  {
+    "name": "cl_predict",
+    "normalized": "cl predict",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\aimbot_helpers.cpp",
+    "line": 772,
+    "raw": "//var( cl_predict );"
+  },
+  {
+    "name": "cl_updaterate",
+    "normalized": "cl updaterate",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\lag_compensation.cpp",
+    "line": 197,
+    "raw": "var( cl_updaterate );"
+  },
+  {
+    "name": "developer",
+    "normalized": "developer",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\hooks.cpp",
+    "line": 22,
+    "raw": "var( developer );"
+  },
+  {
+    "name": "dsp_enhance_stereo",
+    "normalized": "dsp enhance stereo",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\level_init_post_entity.cpp",
+    "line": 72,
+    "raw": "var( dsp_enhance_stereo );"
+  },
+  {
+    "name": "dsp_slow_cpu",
+    "normalized": "dsp slow cpu",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\level_init_post_entity.cpp",
+    "line": 68,
+    "raw": "var( dsp_slow_cpu );"
+  },
+  {
+    "name": "engine_no_focus_sleep",
+    "normalized": "engine no focus sleep",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\level_init_post_entity.cpp",
+    "line": 55,
+    "raw": "var( engine_no_focus_sleep );"
+  },
+  {
+    "name": "ff_damage_reduction_bullets",
+    "normalized": "ff damage reduction bullets",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\wall_penetration.cpp",
+    "line": 277,
+    "raw": "var( ff_damage_reduction_bullets );"
+  },
+  {
+    "name": "fog_enable",
+    "normalized": "fog enable",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\create_move.cpp",
+    "line": 61,
+    "raw": "var( fog_enable );"
+  },
+  {
+    "name": "fog_enableskybox",
+    "normalized": "fog enableskybox",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\create_move.cpp",
+    "line": 64,
+    "raw": "var( fog_enableskybox );"
+  },
+  {
+    "name": "fog_override",
+    "normalized": "fog override",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\create_move.cpp",
+    "line": 67,
+    "raw": "var( fog_override );"
+  },
+  {
+    "name": "game_mode",
+    "normalized": "game mode",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\globals.cpp",
+    "line": 17,
+    "raw": "var( game_mode );"
+  },
+  {
+    "name": "game_type",
+    "normalized": "game type",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\globals.cpp",
+    "line": 18,
+    "raw": "var( game_type );"
+  },
+  {
+    "name": "m_pitch",
+    "normalized": "m pitch",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\legit.cpp",
+    "line": 415,
+    "raw": "var( m_pitch );"
+  },
+  {
+    "name": "m_yaw",
+    "normalized": "m yaw",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\legit.cpp",
+    "line": 414,
+    "raw": "var( m_yaw );"
+  },
+  {
+    "name": "mat_force_tonemap_scale",
+    "normalized": "mat force tonemap scale",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\hooks.cpp",
+    "line": 10,
+    "raw": "var( mat_force_tonemap_scale );"
+  },
+  {
+    "name": "mat_software_aa_strength",
+    "normalized": "mat software aa strength",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\render_view.cpp",
+    "line": 18,
+    "raw": "var( mat_software_aa_strength );"
+  },
+  {
+    "name": "molotov_throw_detonate_time",
+    "normalized": "molotov throw detonate time",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\grenade_pred.h",
+    "line": 257,
+    "raw": "var( molotov_throw_detonate_time );"
+  },
+  {
+    "name": "mp_damage_headshot_only",
+    "normalized": "mp damage headshot only",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\config.h",
+    "line": 414,
+    "raw": "var( mp_damage_headshot_only );"
+  },
+  {
+    "name": "mp_friendlyfire",
+    "normalized": "mp friendlyfire",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\visuals.cpp",
+    "line": 659,
+    "raw": "var(mp_friendlyfire);"
+  },
+  {
+    "name": "mp_solid_teammates",
+    "normalized": "mp solid teammates",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "sdk\\trace_ray.cpp",
+    "line": 157,
+    "raw": "var( mp_solid_teammates );"
+  },
+  {
+    "name": "mp_teammates_are_enemies",
+    "normalized": "mp teammates are enemies",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.cpp",
+    "line": 133,
+    "raw": "var( mp_teammates_are_enemies );"
+  },
+  {
+    "name": "name",
+    "normalized": "name",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "lua_new\\lua\\api\\mat.cpp",
+    "line": 204,
+    "raw": "s.error( XOR_STR( \"usage: material:find_var(name)\" ) );"
+  },
+  {
+    "name": "net_earliertempents",
+    "normalized": "net earliertempents",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\level_init_post_entity.cpp",
+    "line": 58,
+    "raw": "var( net_earliertempents );"
+  },
+  {
+    "name": "r_3dsky",
+    "normalized": "r 3dsky",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\chams.cpp",
+    "line": 786,
+    "raw": "var( r_3dsky );"
+  },
+  {
+    "name": "r_aspectratio",
+    "normalized": "r aspectratio",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\render_view.cpp",
+    "line": 9,
+    "raw": "var( r_aspectratio );"
+  },
+  {
+    "name": "r_jiggle_bones",
+    "normalized": "r jiggle bones",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\create_move.cpp",
+    "line": 55,
+    "raw": "var( r_jiggle_bones );"
+  },
+  {
+    "name": "r_modelAmbientMin",
+    "normalized": "r model ambient min",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\misc.cpp",
+    "line": 519,
+    "raw": "var( r_modelAmbientMin );"
+  },
+  {
+    "name": "r_player_visibility_mode",
+    "normalized": "r player visibility mode",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\level_init_post_entity.cpp",
+    "line": 64,
+    "raw": "var( r_player_visibility_mode );"
+  },
+  {
+    "name": "rate",
+    "normalized": "rate",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\level_init_post_entity.cpp",
+    "line": 76,
+    "raw": "var( rate );"
+  },
+  {
+    "name": "sv_accelerate",
+    "normalized": "sv accelerate",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.cpp",
+    "line": 738,
+    "raw": "var( sv_accelerate );"
+  },
+  {
+    "name": "sv_accelerate_use_weapon_speed",
+    "normalized": "sv accelerate use weapon speed",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.cpp",
+    "line": 777,
+    "raw": "var( sv_accelerate_use_weapon_speed );"
+  },
+  {
+    "name": "sv_airaccelerate",
+    "normalized": "sv airaccelerate",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.cpp",
+    "line": 674,
+    "raw": "var( sv_airaccelerate );"
+  },
+  {
+    "name": "sv_autobunnyhopping",
+    "normalized": "sv autobunnyhopping",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\misc.cpp",
+    "line": 6,
+    "raw": "var( sv_autobunnyhopping );"
+  },
+  {
+    "name": "sv_cheats",
+    "normalized": "sv cheats",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\hooks.cpp",
+    "line": 16,
+    "raw": "var( sv_cheats );"
+  },
+  {
+    "name": "sv_clockcorrection_msecs",
+    "normalized": "sv clockcorrection msecs",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\setup_bones_calls.cpp",
+    "line": 167,
+    "raw": "var( sv_clockcorrection_msecs );"
+  },
+  {
+    "name": "sv_friction",
+    "normalized": "sv friction",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.cpp",
+    "line": 831,
+    "raw": "var( sv_friction );"
+  },
+  {
+    "name": "sv_gravity",
+    "normalized": "sv gravity",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\grenade_pred.h",
+    "line": 27,
+    "raw": "var( sv_gravity );"
+  },
+  {
+    "name": "sv_jump_impulse",
+    "normalized": "sv jump impulse",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\lag_compensation.cpp",
+    "line": 219,
+    "raw": "var( sv_jump_impulse );"
+  },
+  {
+    "name": "sv_maxunlag",
+    "normalized": "sv maxunlag",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\chams.cpp",
+    "line": 344,
+    "raw": "var( sv_maxunlag );"
+  },
+  {
+    "name": "sv_party_mode",
+    "normalized": "sv party mode",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\hooks.cpp",
+    "line": 34,
+    "raw": "var( sv_party_mode );"
+  },
+  {
+    "name": "sv_skyname",
+    "normalized": "sv skyname",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\chams.cpp",
+    "line": 788,
+    "raw": "var( sv_skyname );"
+  },
+  {
+    "name": "sv_stopspeed",
+    "normalized": "sv stopspeed",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "sdk\\entity_classes.cpp",
+    "line": 836,
+    "raw": "var( sv_stopspeed );"
+  },
+  {
+    "name": "weapon_accuracy_nospread",
+    "normalized": "weapon accuracy nospread",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\aimbot_helpers.cpp",
+    "line": 735,
+    "raw": "var( weapon_accuracy_nospread );"
+  },
+  {
+    "name": "weapon_debug_spread_show",
+    "normalized": "weapon debug spread show",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "misc\\hooks.cpp",
+    "line": 28,
+    "raw": "var( weapon_debug_spread_show );"
+  },
+  {
+    "name": "weapon_molotov_maxdetonateslope",
+    "normalized": "weapon molotov maxdetonateslope",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\grenade_pred.h",
+    "line": 91,
+    "raw": "var( weapon_molotov_maxdetonateslope );"
+  },
+  {
+    "name": "weapon_recoil_scale",
+    "normalized": "weapon recoil scale",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\aimbot.cpp",
+    "line": 645,
+    "raw": "var( weapon_recoil_scale );"
+  }
+]

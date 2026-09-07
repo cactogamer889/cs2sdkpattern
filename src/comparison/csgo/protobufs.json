@@ -1,0 +1,62 @@
+[
+  {
+    "name": "CCLCMsg_CmdKeyValues",
+    "normalized": "cclcmsg cmd key values",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\packet_start.cpp",
+    "line": 8,
+    "raw": "if ( msg.GetType() == 18 && fnv1a_rt( msg.GetName() ) == FNV1A( \"CCLCMsg_CmdKeyValues\" ) )"
+  },
+  {
+    "name": "CCLCMsg_Move",
+    "normalized": "cclcmsg move",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\tickbase.h",
+    "line": 3,
+    "raw": "class CCLCMsg_Move"
+  },
+  {
+    "name": "CCLCMsg_VoiceData",
+    "normalized": "cclcmsg voice data",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\shared_data.cpp",
+    "line": 5,
+    "raw": "CCLCMsg_VoiceData msg;"
+  },
+  {
+    "name": "CCLCMsg_VoiceData_vtable",
+    "normalized": "cclcmsg voice data vtable",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "sdk\\interfaces\\IClientState.h",
+    "line": 139,
+    "raw": "uint32_t CCLCMsg_VoiceData_vtable; //0x0008"
+  },
+  {
+    "name": "CSVCMsg_VoiceData",
+    "normalized": "csvcmsg voice data",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "features\\shared_data.cpp",
+    "line": 26,
+    "raw": "bool shared_data::on_voice_data( const CSVCMsg_VoiceData* msg )"
+  },
+  {
+    "name": "SVCMsg_VoiceData",
+    "normalized": "svcmsg voice data",
+    "value": "",
+    "module": "",
+    "context": "",
+    "source": "hooks\\hooks.h",
+    "line": 109,
+    "raw": "bool __fastcall SVCMsg_VoiceData( void* ecx, void* edx, CSVCMsg_VoiceData* msg );"
+  }
+]
