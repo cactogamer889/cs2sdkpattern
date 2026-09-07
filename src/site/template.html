@@ -409,21 +409,29 @@
   .detail-panel .val { font-family:var(--mono); font-size:15px; }
 
   /* ---------- comparison summary dashboard ---------- */
-  .cmp-dash { padding:14px 20px 4px; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
-  .cmp-card { position:relative; border:1px solid var(--line2); border-radius:var(--radius-lg); background:var(--panel); padding:12px 14px; cursor:pointer; transition:border-color .12s, transform .12s; overflow:hidden; }
-  .cmp-card:hover { border-color:var(--accent-line); transform:translateY(-1px); }
-  .cmp-card.on { border-color:var(--accent); background:linear-gradient(160deg,var(--accent-soft),transparent 70%); }
-  .cmp-card-name { font-weight:700; font-size:13px; margin-bottom:2px; }
-  .cmp-card-sub { font-size:10.5px; color:var(--ink-faint); margin-bottom:8px; }
-  .cmp-bar { display:flex; height:7px; border-radius:var(--radius-sm); overflow:hidden; background:var(--panel2); }
-  .cmp-bar i { display:block; height:100%; }
-  .cmp-bar .b-exact { background:var(--green); }
-  .cmp-bar .b-similar { background:#f59e0b; }
-  .cmp-bar .b-missing { background:var(--red); }
-  .cmp-legend { display:flex; gap:12px; padding:8px 22px 2px; font-size:10.5px; color:var(--ink-faint); }
-  .cmp-legend span { display:inline-flex; align-items:center; gap:5px; }
-  .cmp-legend i { width:9px; height:9px; border-radius:var(--radius-sm); display:inline-block; }
-  .cmp-roots { display:flex; gap:16px; padding:10px 22px 0; font-size:11px; color:var(--ink-faint); font-family:var(--mono); flex-wrap:wrap; }
+  .cmp-dash { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .cmp-pill {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:5px 12px; border-radius:var(--radius-sm); border:1px solid var(--line);
+    background:none; color:var(--ink-dim); font-size:11.5px; cursor:pointer;
+    font-family:var(--sans); transition:all .15s;
+  }
+  .cmp-pill:hover { color:var(--ink); border-color:var(--line2); background:rgba(255,255,255,.02); }
+  .cmp-pill.on { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); font-weight:600; }
+  .cmp-pill .badge {
+    font-size:10px; font-weight:600; padding:1px 5px; border-radius:8px;
+    background:var(--panel3); color:var(--ink-faint); font-variant-numeric:tabular-nums;
+  }
+  .cmp-pill.on .badge { background:rgba(6,182,212,.15); color:var(--accent); }
+  .cmp-pill .bar-mini { display:inline-block; width:32px; height:3px; border-radius:2px; background:var(--panel3); overflow:hidden; margin-left:2px; vertical-align:middle; }
+  .cmp-pill .bar-mini i { display:block; height:100%; border-radius:2px; }
+  .cmp-pill .bar-mini i.ex { background:var(--green); }
+  .cmp-pill .bar-mini i.sim { background:var(--yellow); }
+  .cmp-pill .bar-mini i.mis { background:var(--red); }
+  .cmp-legend { display:flex; gap:12px; margin-bottom:10px; font-size:10.5px; color:var(--ink-faint); }
+  .cmp-legend span { display:inline-flex; align-items:center; gap:4px; }
+  .cmp-legend i { width:8px; height:8px; border-radius:2px; display:inline-block; }
+  .cmp-roots { display:flex; gap:14px; margin-bottom:14px; font-size:11px; color:var(--ink-faint); font-family:var(--mono); flex-wrap:wrap; }
   .conf-bar { display:inline-block; vertical-align:middle; width:52px; height:5px; border-radius:var(--radius-sm); background:var(--panel2); margin-right:7px; overflow:hidden; }
   .conf-bar i { display:block; height:100%; background:var(--accent); }
 
@@ -1285,32 +1293,17 @@ function renderComparison() {
   if (q) rows = rows.filter(row => row.csgo.name.toLowerCase().includes(q) || (row.candidates || []).some(candidate => candidate.name.toLowerCase().includes(q)));
   const p = paged(rows);
   const selected = state.comparisonSelected == null ? null : category.rows?.[state.comparisonSelected];
-  const dashCards = COMPARISON_TABS.map(([id, label]) => {
+  const dashPills = COMPARISON_TABS.map(([id, label]) => {
     const c = CMP.categories?.[id];
     if (!c) return '';
     const total = Math.max(1, c.exact + c.similar + c.missing);
-    const pct = n => Math.round(n / total * 100);
-    const score = c.csgo_count ? Math.round((c.exact + c.similar * .5) / c.csgo_count * 100) : 0;
-    return `<div class="cmp-card ${id === key ? 'on' : ''}" data-comparison-tab="${id}">
-      <div class="cmp-card-name">${label}</div>
-      <div class="cmp-card-sub">${c.csgo_count} CSGO · ${score}% mapped</div>
-      <div class="cmp-bar"><i class="b-exact" style="width:${pct(c.exact)}%"></i><i class="b-similar" style="width:${pct(c.similar)}%"></i><i class="b-missing" style="width:${pct(c.missing)}%"></i></div>
-      <div style="display:flex;gap:10px;margin-top:7px;font-size:10.5px">
-        <span style="color:var(--green)">${c.exact} exact</span>
-        <span style="color:#f59e0b">${c.similar} similar</span>
-        <span style="color:var(--red)">${c.missing} missing</span>
-      </div>
-    </div>`;
+    const ep = Math.round(c.exact / total * 100);
+    const sp = Math.round(c.similar / total * 100);
+    const mp = 100 - ep - sp;
+    return `<button class="cmp-pill ${id === key ? 'on' : ''}" data-comparison-tab="${id}">${label} <span class="badge">${c.csgo_count}</span><span class="bar-mini"><i class="ex" style="width:${ep}%"></i><i class="sim" style="width:${sp}%"></i><i class="mis" style="width:${mp}%"></i></span></button>`;
   }).join('');
-  // Split view: left = our CS2 dump, right = fatality CSGO
+  // Split view: left = Our CS2 Dump (show CS2 candidates), right = Fatality CSGO (show CSGO names)
   const leftRows = rows.map(row => {
-    const candidate = row.candidates?.[0];
-    return `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12.5px">
-      <span class="mono" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(row.csgo.name)}">${esc(row.csgo.name)}</span>
-      <span class="rva" style="width:100px;text-align:right">${esc(row.csgo.value || '—')}</span>
-    </div>`;
-  }).join('') || '<div class="empty" style="padding:24px">No entries</div>';
-  const rightRows = rows.map(row => {
     const candidate = row.candidates?.[0];
     return `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12.5px">
       <span class="mono" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(candidate?.name || '—')}">${esc(candidate?.name || '—')}</span>
@@ -1318,11 +1311,16 @@ function renderComparison() {
       <span class="status ${row.status}" style="width:60px;text-align:center">${row.status}</span>
     </div>`;
   }).join('') || '<div class="empty" style="padding:24px">No entries</div>';
+  const rightRows = rows.map(row => {
+    return `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12.5px">
+      <span class="mono" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(row.csgo.name)}">${esc(row.csgo.name)}</span>
+      <span class="rva" style="width:100px;text-align:right">${esc(row.csgo.value || '—')}</span>
+    </div>`;
+  }).join('') || '<div class="empty" style="padding:24px">No entries</div>';
   $body.innerHTML = `
     ${modeToggle}
     <div class="cmp-roots">${CMP.csgo_root ? `<span>fatality: ${esc(CMP.csgo_root)}</span>` : ''}${CMP.cs2_root ? `<span>velocity: ${esc(CMP.cs2_root)}</span>` : ''}</div>
-    <div class="cmp-dash">${dashCards}</div>
-    <div class="comparison-tabs">${COMPARISON_TABS.map(([id, label]) => `<button class="pill ${id === key ? 'on' : ''}" data-comparison-tab="${id}">${label}</button>`).join('')}</div>
+    <div class="cmp-dash">${dashPills}</div>
     <div class="toolbar">
       <div class="count"><b>${rows.length.toLocaleString()}</b> shown · ${category.exact} exact · ${category.similar} similar · ${category.missing} missing</div>
       <div class="filters"><span class="f-lbl">confidence</span>${[['all', 'all'], ['50', '50%+'], ['75', '75%+']].map(([value, label]) => `<button class="pill ${state.comparisonConfidence === value ? 'on' : ''}" data-comparison-confidence="${value}">${label}</button>`).join('')}<span class="f-lbl">status</span>${['all', 'exact', 'similar', 'missing'].map(status => `<button class="pill ${state.comparisonStatus === status ? 'on' : ''}" data-comparison-status="${status}">${status}</button>`).join('')}
@@ -1347,9 +1345,6 @@ function renderComparison() {
         <td class="name">${esc(candidate?.name || '—')}<div class="dim" style="font-size:10px">${esc(candidate?.context || candidate?.module || '')}</div></td><td class="rva">${esc(candidate?.value || '—')}</td>
         <td>${candidate ? `<span class="conf-bar"><i style="width:${candidate.confidence}%"></i></span>${candidate.confidence}%` : '—'}</td><td><span class="status ${row.status}">${row.status}</span></td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">No comparison records.</td></tr>'}
     </tbody></table>${pagerHTML(p)}`;
-  $body.querySelectorAll('[data-comparison-tab]').forEach(el => el.onclick = e => { if (e.target.closest('[data-copy]')) return; state.comparisonCategory = el.dataset.comparisonTab; state.comparisonSelected = null; state.page = 1; renderMain(); });
-  $body.querySelector('.toolbar').onclick = e => { const confidence = e.target.closest('[data-comparison-confidence]'); if (confidence) { state.comparisonConfidence = confidence.dataset.comparisonConfidence; state.comparisonSelected = null; state.page = 1; renderMain(); return; } const button = e.target.closest('[data-comparison-status]'); if (!button) return; state.comparisonStatus = button.dataset.comparisonStatus; state.comparisonSelected = null; state.page = 1; renderMain(); };
-  $body.querySelector('tbody').onclick = e => { const row = e.target.closest('[data-comparison-row]'); if (!row) return; state.comparisonSelected = Number(row.dataset.comparisonRow); renderMain(); };
   bindPager($body);
 }
 
@@ -1514,6 +1509,18 @@ function toggleShortcutsModal() {
   // Item search
   document.getElementById('items-search').addEventListener('input', e => {
     state.itemQ = e.target.value; state.page = 1; renderItems();
+  });
+  // Comparison delegation (on mainbody so it survives re-renders)
+  document.getElementById('mainbody').addEventListener('click', e => {
+    e.stopPropagation();
+    const tab = e.target.closest('[data-comparison-tab]');
+    if (tab) { state.comparisonCategory = tab.dataset.comparisonTab; state.comparisonSelected = null; state.page = 1; renderMain(); return; }
+    const conf = e.target.closest('[data-comparison-confidence]');
+    if (conf) { state.comparisonConfidence = conf.dataset.comparisonConfidence; state.comparisonSelected = null; state.page = 1; renderMain(); return; }
+    const status = e.target.closest('[data-comparison-status]');
+    if (status) { state.comparisonStatus = status.dataset.comparisonStatus; state.comparisonSelected = null; state.page = 1; renderMain(); return; }
+    const row = e.target.closest('[data-comparison-row]');
+    if (row) { state.comparisonSelected = Number(row.dataset.comparisonRow); renderMain(); }
   });
 
   // live refresh in server mode
