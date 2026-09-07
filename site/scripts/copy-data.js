@@ -1,0 +1,70 @@
+#!/usr/bin/env node
+/**
+ * copy-data.js — Copies dump output from target/release/include/ into site/public/data/
+ * Run before `next build` so Vercel serves fresh data.
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const SRC = path.resolve(ROOT, '..', 'target', 'release', 'include');
+const DST = path.join(ROOT, 'public', 'data');
+
+function copyDir(src, dst) {
+  if (!fs.existsSync(src)) return;
+  fs.mkdirSync(dst, { recursive: true });
+  for (const item of fs.readdirSync(src)) {
+    const srcPath = path.join(src, item);
+    const dstPath = path.join(dst, item);
+    if (fs.statSync(srcPath).isDirectory()) {
+      copyDir(srcPath, dstPath);
+    } else {
+      fs.copyFileSync(srcPath, dstPath);
+    }
+  }
+}
+
+// Clean old data
+if (fs.existsSync(DST)) fs.rmSync(DST, { recursive: true });
+
+// Copy all JSON files from root
+const jsonFiles = fs.readdirSync(SRC).filter(f => f.endsWith('.json'));
+for (const f of jsonFiles) {
+  fs.copyFileSync(path.join(SRC, f), path.join(DST, f));
+}
+
+// Copy subdirectories
+const dirs = fs.readdirSync(SRC).filter(f => fs.statSync(path.join(SRC, f)).isDirectory());
+for (const d of dirs) {
+  copyDir(path.join(SRC, d), path.join(DST, d));
+}
+
+console.log(`[copy-data] ${jsonFiles.length} JSON files + ${dirs.length} dirs copied to public/data/`);
+
+// Also copy the viewer HTML
+const viewerSrc = path.resolve(ROOT, '..', 'src', 'site', 'template.html');
+const viewerDst = path.join(ROOT, 'public', 'viewer.html');
+if (fs.existsSync(viewerSrc)) {
+  fs.copyFileSync(viewerSrc, viewerDst);
+  console.log('[copy-data] viewer.html copied to public/');
+}
+
+// Copy comparison data
+const cmpSrc = path.resolve(ROOT, '..', 'src', 'comparison', 'comparison.json');
+if (fs.existsSync(cmpSrc)) {
+  fs.copyFileSync(cmpSrc, path.join(DST, 'comparison.json'));
+  console.log('[copy-data] comparison.json copied');
+}
+
+// Build info
+const manifestSrc = path.join(SRC, 'manifest.json');
+if (fs.existsSync(manifestSrc)) {
+  const manifest = JSON.parse(fs.readFileSync(manifestSrc, 'utf8'));
+  const buildInfo = {
+    build_number: manifest.build_number,
+    generated_at: manifest.generated_at,
+    copied_at: new Date().toISOString(),
+  };
+  fs.writeFileSync(path.join(DST, '_build.json'), JSON.stringify(buildInfo, null, 2));
+  console.log(`[copy-data] build info: #${manifest.build_number}`);
+}

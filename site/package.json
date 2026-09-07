@@ -1,0 +1,16 @@
+{
+  "name": "cs2-sdk-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/copy-data.js && next build",
+    "start": "next start",
+    "copy-data": "node scripts/copy-data.js"
+  },
+  "dependencies": {
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

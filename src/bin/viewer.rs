@@ -251,7 +251,7 @@ fn handle_connection(
             let body = std::fs::read(&log).unwrap_or_default();
             ("200 OK", body, "text/plain; charset=utf-8")
         }
-        "/comparison.json" => {
+        "/comparison.json" | "/data/comparison.json" => {
             let body = std::fs::read(comparison).unwrap_or_default();
             ("200 OK", body, "application/json")
         }
