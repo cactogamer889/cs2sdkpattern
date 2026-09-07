@@ -2,14 +2,18 @@ import fs from 'fs';
 import path from 'path';
 
 function getViewerHTML() {
-  const viewerPath = path.join(process.cwd(), 'public', 'viewer.html');
-  if (fs.existsSync(viewerPath)) return fs.readFileSync(viewerPath, 'utf8');
-  return '<div style="color:#fff;padding:40px">viewer.html not found — run copy-data first</div>';
+  try {
+    const viewerPath = path.join(process.cwd(), 'public', 'viewer.html');
+    if (fs.existsSync(viewerPath)) return fs.readFileSync(viewerPath, 'utf8');
+  } catch {}
+  return '<div style="color:#fff;padding:40px;text-align:center;font-family:sans-serif">Viewer not found</div>';
 }
 
 function getBuildInfo() {
-  const buildPath = path.join(process.cwd(), 'public', 'data', '_build.json');
-  if (fs.existsSync(buildPath)) return JSON.parse(fs.readFileSync(buildPath, 'utf8'));
+  try {
+    const buildPath = path.join(process.cwd(), 'public', 'data', '_build.json');
+    if (fs.existsSync(buildPath)) return JSON.parse(fs.readFileSync(buildPath, 'utf8'));
+  } catch {}
   return null;
 }
 

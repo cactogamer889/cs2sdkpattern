@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
-  distDir: 'dist',
+  // Use default .next output for Vercel (static export breaks routes-manifest)
   images: { unoptimized: true },
 };
 
