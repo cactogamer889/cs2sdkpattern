@@ -94,7 +94,7 @@ pub struct PatternHit {
 }
 
 /// Patterns expected to have multiple matches (overloaded functions).
-const ALLOW_MULTI: &[&str] = &["SetDynamicAttributeValue_raw"];
+const ALLOW_MULTI: &[&str] = &[];
 
 #[derive(Default, Debug, serde::Serialize)]
 pub struct PatternReport {
