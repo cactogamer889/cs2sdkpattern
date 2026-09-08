@@ -30,8 +30,9 @@ function copyDir(src, dst) {
   }
 }
 
-// Clean old data
+// Clean old data, recreate dir (avoids crash on missing DST)
 if (fs.existsSync(DST)) fs.rmSync(DST, { recursive: true });
+fs.mkdirSync(DST, { recursive: true });
 
 // Copy all JSON files from root
 const jsonFiles = fs.readdirSync(SRC).filter(f => f.endsWith('.json'));

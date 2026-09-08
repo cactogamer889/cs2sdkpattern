@@ -1,0 +1,2063 @@
+{
+  "build_number": 14180,
+  "note": "Non-schema client struct layouts + protobuf message definitions, reverse-engineered from client.dll. Offsets drift between builds.",
+  "struct_count": 46,
+  "structs": [
+    {
+      "desc": "Generic 3D vector protobuf message. Base type used by shoot positions, world offsets, and many CS2 network messages. has-bit i: *(uint32_t*)((char*)msg + 0x10) & (1u << i)",
+      "fields": [
+        {
+          "name": "x",
+          "note": "has-bit 0",
+          "offset": "0x18",
+          "type": "float"
+        },
+        {
+          "name": "y",
+          "note": "has-bit 1",
+          "offset": "0x1C",
+          "type": "float"
+        },
+        {
+          "name": "z",
+          "note": "has-bit 2",
+          "offset": "0x20",
+          "type": "float"
+        },
+        {
+          "name": "w",
+          "note": "has-bit 3",
+          "offset": "0x24",
+          "type": "float"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in many network messages",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CMsgVector"
+    },
+    {
+      "desc": "2D vector protobuf message. Has x/y fields.",
+      "fields": [
+        {
+          "name": "x",
+          "note": "has-bit 0",
+          "offset": "0x18",
+          "type": "float"
+        },
+        {
+          "name": "y",
+          "note": "has-bit 1",
+          "offset": "0x1C",
+          "type": "float"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in protobuf messages",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CMsgVector2D"
+    },
+    {
+      "desc": "Quaternion angle (pitch/yaw/roll) protobuf message. Primary view-angle transport in CBaseUserCmdPB and CSGOInputHistoryEntryPB.",
+      "fields": [
+        {
+          "name": "x",
+          "note": "has-bit 0 — pitch",
+          "offset": "0x18",
+          "type": "float"
+        },
+        {
+          "name": "y",
+          "note": "has-bit 1 — yaw",
+          "offset": "0x1C",
+          "type": "float"
+        },
+        {
+          "name": "z",
+          "note": "has-bit 2 — roll",
+          "offset": "0x20",
+          "type": "float"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in CBaseUserCmdPB.viewangles, CSGOInputHistoryEntryPB.view_angles",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CMsgQAngle"
+    },
+    {
+      "desc": "Quaternion protobuf message (x, y, z, w). Used in CMsgTransform.",
+      "fields": [
+        {
+          "name": "x",
+          "note": "has-bit 0",
+          "offset": "0x18",
+          "type": "float"
+        },
+        {
+          "name": "y",
+          "note": "has-bit 1",
+          "offset": "0x1C",
+          "type": "float"
+        },
+        {
+          "name": "z",
+          "note": "has-bit 2",
+          "offset": "0x20",
+          "type": "float"
+        },
+        {
+          "name": "w",
+          "note": "has-bit 3",
+          "offset": "0x24",
+          "type": "float"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in CMsgTransform.orientation",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CMsgQuaternion"
+    },
+    {
+      "desc": "Position + orientation + scale transform protobuf message.",
+      "fields": [
+        {
+          "name": "position",
+          "note": "has-bit 0",
+          "offset": "0x18",
+          "type": "CMsgVector*"
+        },
+        {
+          "name": "orientation",
+          "note": "has-bit 1",
+          "offset": "0x20",
+          "type": "CMsgQuaternion*"
+        },
+        {
+          "name": "scale",
+          "note": "has-bit 2",
+          "offset": "0x28",
+          "type": "float"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in spawn group load messages",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CMsgTransform"
+    },
+    {
+      "desc": "RGBA color protobuf message (4× int32). Used in CNETMsg_DebugOverlay.",
+      "fields": [
+        {
+          "name": "r",
+          "note": "has-bit 0",
+          "offset": "0x18",
+          "type": "int32"
+        },
+        {
+          "name": "g",
+          "note": "has-bit 1",
+          "offset": "0x1C",
+          "type": "int32"
+        },
+        {
+          "name": "b",
+          "note": "has-bit 2",
+          "offset": "0x20",
+          "type": "int32"
+        },
+        {
+          "name": "a",
+          "note": "has-bit 3",
+          "offset": "0x24",
+          "type": "int32"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in CNETMsg_DebugOverlay.colors",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CMsgRGBA"
+    },
+    {
+      "desc": "Player identity protobuf message. Carries name, xuid, steamid, userid, fakeplayer, ishltv.",
+      "fields": [
+        {
+          "name": "name",
+          "note": "has-bit 0 — string",
+          "offset": "0x18",
+          "type": "string_t*"
+        },
+        {
+          "name": "xuid",
+          "note": "has-bit 1 — fixed64",
+          "offset": "0x20",
+          "type": "uint64"
+        },
+        {
+          "name": "steamid",
+          "note": "has-bit 2 — fixed64",
+          "offset": "0x28",
+          "type": "uint64"
+        },
+        {
+          "name": "userid",
+          "note": "has-bit 3 — int32",
+          "offset": "0x30",
+          "type": "int32"
+        },
+        {
+          "name": "fakeplayer",
+          "note": "has-bit 4 — bool",
+          "offset": "0x34",
+          "type": "bool"
+        },
+        {
+          "name": "ishltv",
+          "note": "has-bit 5 — bool",
+          "offset": "0x35",
+          "type": "bool"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in CSVCMsg_CmdKeyValues / game event lists",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CMsgPlayerInfo"
+    },
+    {
+      "desc": "Base entity message — carries a target_entity handle.",
+      "fields": [
+        {
+          "name": "target_entity",
+          "note": "has-bit 0 — uint32",
+          "offset": "0x18",
+          "type": "uint32"
+        }
+      ],
+      "functions": [],
+      "instance": "base of entity-targeted protobuf messages",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CEntityMsg"
+    },
+    {
+      "desc": "Container of console-variable key/value pairs. Carried by CNETMsg_SetConVar.",
+      "fields": [
+        {
+          "name": "cvars",
+          "note": "has-bit 0",
+          "offset": "0x18",
+          "type": "RepeatedPtrField<CMsg_CVars.CVar>"
+        }
+      ],
+      "functions": [],
+      "instance": "CNETMsg_SetConVar.convars → +0x18",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CMsg_CVars"
+    },
+    {
+      "desc": "Single console variable name/value pair inside CMsg_CVars.cvars. No has-bits (proto3 sub-message).",
+      "fields": [
+        {
+          "name": "name",
+          "note": "string — no has-bit",
+          "offset": "0x10",
+          "type": "string_t*"
+        }
+      ],
+      "functions": [],
+      "instance": "element of CMsg_CVars.cvars",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CMsg_CVars_CVar"
+    },
+    {
+      "desc": "No-operation network message. Empty — just the 0x18 common header.",
+      "fields": [],
+      "functions": [],
+      "instance": "no fields",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CNETMsg_NOP"
+    },
+    {
+      "desc": "Split-screen user notification. Tells which local slot a subsequent message applies to.",
+      "fields": [
+        {
+          "name": "slot",
+          "note": "has-bit 0 — slot index",
+          "offset": "0x18",
+          "type": "int32"
+        }
+      ],
+      "functions": [],
+      "instance": "sent when splitscreen context changes",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CNETMsg_SplitScreenUser"
+    },
+    {
+      "desc": "Server tick synchronization message. The most frequent network message — carries tick number, host timing stats, and HLTV replay state.",
+      "fields": [
+        {
+          "name": "tick",
+          "note": "has-bit 1 — server tick",
+          "offset": "0x18",
+          "type": "uint32"
+        },
+        {
+          "name": "host_computationtime",
+          "note": "has-bit 2",
+          "offset": "0x20",
+          "type": "uint32"
+        },
+        {
+          "name": "host_computationtime_std_deviation",
+          "note": "has-bit 3",
+          "offset": "0x24",
+          "type": "uint32"
+        },
+        {
+          "name": "legacy_host_loss",
+          "note": "has-bit 4",
+          "offset": "0x28",
+          "type": "uint32"
+        },
+        {
+          "name": "host_unfiltered_frametime",
+          "note": "has-bit 5",
+          "offset": "0x2C",
+          "type": "uint32"
+        },
+        {
+          "name": "hltv_replay_flags",
+          "note": "has-bit 6",
+          "offset": "0x30",
+          "type": "uint32"
+        },
+        {
+          "name": "expected_long_tick",
+          "note": "has-bit 7",
+          "offset": "0x34",
+          "type": "uint32"
+        },
+        {
+          "name": "expected_long_tick_reason",
+          "note": "has-bit 0 — string",
+          "offset": "0x18",
+          "type": "string_t*"
+        },
+        {
+          "name": "host_frame_dropped_pct_x10",
+          "note": "has-bit 8",
+          "offset": "0x38",
+          "type": "uint32"
+        },
+        {
+          "name": "host_frame_irregular_arrival_pct_x10",
+          "note": "has-bit 9",
+          "offset": "0x3C",
+          "type": "uint32"
+        }
+      ],
+      "functions": [],
+      "instance": "received every server tick",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CNETMsg_Tick"
+    },
+    {
+      "desc": "Raw console command string sent from client to server. Carries the command text and an optional prediction sync value.",
+      "fields": [
+        {
+          "name": "command",
+          "note": "has-bit 0 — string",
+          "offset": "0x18",
+          "type": "string_t*"
+        },
+        {
+          "name": "prediction_sync",
+          "note": "has-bit 1",
+          "offset": "0x20",
+          "type": "uint32"
+        }
+      ],
+      "functions": [],
+      "instance": "client sends when executing +forward, say, etc.",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CNETMsg_StringCmd"
+    },
+    {
+      "desc": "Console-variable replication message. Wraps a CMsg_CVars carrying all convar changes.",
+      "fields": [
+        {
+          "name": "convars",
+          "note": "has-bit 0 — message",
+          "offset": "0x18",
+          "type": "CMsg_CVars*"
+        }
+      ],
+      "functions": [],
+      "instance": "carries CMsg_CVars",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CNETMsg_SetConVar"
+    },
+    {
+      "desc": "Signon/connection state notification from server. Tracks which of the 7 SignonState_t phases the client is in, plus map name, player count, and addons.",
+      "fields": [
+        {
+          "name": "players_networkids",
+          "note": "repeated string — no has-bit",
+          "offset": "0x18",
+          "type": "RepeatedPtrField<string_t>"
+        },
+        {
+          "name": "map_name",
+          "note": "has-bit 0 — string",
+          "offset": "0x30",
+          "type": "string_t*"
+        },
+        {
+          "name": "addons",
+          "note": "has-bit 1 — string",
+          "offset": "0x38",
+          "type": "string_t*"
+        },
+        {
+          "name": "signon_state",
+          "note": "has-bit 2 — enum SignonState_t (0=NONE..6=FULL)",
+          "offset": "0x40",
+          "type": "int32"
+        },
+        {
+          "name": "spawn_count",
+          "note": "has-bit 3",
+          "offset": "0x44",
+          "type": "uint32"
+        },
+        {
+          "name": "num_server_players",
+          "note": "has-bit 4",
+          "offset": "0x48",
+          "type": "uint32"
+        }
+      ],
+      "functions": [],
+      "instance": "server sends on connection state changes",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CNETMsg_SignonState"
+    },
+    {
+      "desc": "Spawn-group load message from server. Carries world name, entity filter, manifest, and world offset transform for loading a map or map segment.",
+      "fields": [
+        {
+          "name": "worldname",
+          "note": "has-bit 0 — string",
+          "offset": "0x18",
+          "type": "string_t*"
+        },
+        {
+          "name": "entitylumpname",
+          "note": "has-bit 1 — string",
+          "offset": "0x20",
+          "type": "string_t*"
+        },
+        {
+          "name": "entityfiltername",
+          "note": "has-bit 2 — string",
+          "offset": "0x28",
+          "type": "string_t*"
+        },
+        {
+          "name": "spawngroupmanifest",
+          "note": "has-bit 3 — bytes",
+          "offset": "0x30",
+          "type": "string_t*"
+        },
+        {
+          "name": "localnamefixup",
+          "note": "has-bit 4 — string",
+          "offset": "0x38",
+          "type": "string_t*"
+        },
+        {
+          "name": "parentnamefixup",
+          "note": "has-bit 5 — string",
+          "offset": "0x40",
+          "type": "string_t*"
+        },
+        {
+          "name": "savegamefilename",
+          "note": "has-bit 6 — string",
+          "offset": "0x48",
+          "type": "string_t*"
+        },
+        {
+          "name": "worldgroupname",
+          "note": "has-bit 7 — string",
+          "offset": "0x50",
+          "type": "string_t*"
+        },
+        {
+          "name": "world_offset_pos",
+          "note": "has-bit 8 — message",
+          "offset": "0x58",
+          "type": "CMsgVector*"
+        },
+        {
+          "name": "world_offset_angle",
+          "note": "has-bit 9 — message",
+          "offset": "0x60",
+          "type": "CMsgQAngle*"
+        },
+        {
+          "name": "spawngrouphandle",
+          "note": "has-bit 10",
+          "offset": "0x68",
+          "type": "uint32"
+        },
+        {
+          "name": "spawngroupownerhandle",
+          "note": "has-bit 11",
+          "offset": "0x6C",
+          "type": "uint32"
+        },
+        {
+          "name": "flags",
+          "note": "has-bit 12 — SpawnGroupFlags_t",
+          "offset": "0x70",
+          "type": "uint32"
+        },
+        {
+          "name": "tickcount",
+          "note": "has-bit 13",
+          "offset": "0x74",
+          "type": "int32"
+        },
+        {
+          "name": "manifestloadpriority",
+          "note": "has-bit 14",
+          "offset": "0x78",
+          "type": "int32"
+        },
+        {
+          "name": "worldgroupid",
+          "note": "has-bit 15",
+          "offset": "0x7C",
+          "type": "uint32"
+        },
+        {
+          "name": "manifestincomplete",
+          "note": "has-bit 16",
+          "offset": "0x80",
+          "type": "bool"
+        },
+        {
+          "name": "leveltransition",
+          "note": "has-bit 17",
+          "offset": "0x81",
+          "type": "bool"
+        },
+        {
+          "name": "creationsequence",
+          "note": "has-bit 18",
+          "offset": "0x84",
+          "type": "uint32"
+        },
+        {
+          "name": "spawngroupparenthandle",
+          "note": "has-bit 19",
+          "offset": "0x88",
+          "type": "uint32"
+        }
+      ],
+      "functions": [],
+      "instance": "server sends during map load",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CNETMsg_SpawnGroup_Load"
+    },
+    {
+      "desc": "Spawn-group manifest update. Sends incremental manifest bytes and handle.",
+      "fields": [
+        {
+          "name": "spawngroupmanifest",
+          "note": "has-bit 0 — bytes",
+          "offset": "0x18",
+          "type": "string_t*"
+        },
+        {
+          "name": "spawngrouphandle",
+          "note": "has-bit 1",
+          "offset": "0x20",
+          "type": "uint32"
+        },
+        {
+          "name": "manifestincomplete",
+          "note": "has-bit 2",
+          "offset": "0x24",
+          "type": "bool"
+        }
+      ],
+      "functions": [],
+      "instance": "server sends during streaming",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CNETMsg_SpawnGroup_ManifestUpdate"
+    },
+    {
+      "desc": "Spawn-group creation tick assignment.",
+      "fields": [
+        {
+          "name": "spawngrouphandle",
+          "note": "has-bit 0",
+          "offset": "0x18",
+          "type": "uint32"
+        },
+        {
+          "name": "tickcount",
+          "note": "has-bit 1",
+          "offset": "0x1C",
+          "type": "int32"
+        },
+        {
+          "name": "creationsequence",
+          "note": "has-bit 2",
+          "offset": "0x20",
+          "type": "uint32"
+        }
+      ],
+      "functions": [],
+      "instance": "server sends after load",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CNETMsg_SpawnGroup_SetCreationTick"
+    },
+    {
+      "desc": "Spawn-group unload notification.",
+      "fields": [
+        {
+          "name": "spawngrouphandle",
+          "note": "has-bit 0",
+          "offset": "0x18",
+          "type": "uint32"
+        },
+        {
+          "name": "flags",
+          "note": "has-bit 1",
+          "offset": "0x1C",
+          "type": "uint32"
+        },
+        {
+          "name": "tickcount",
+          "note": "has-bit 2",
+          "offset": "0x20",
+          "type": "int32"
+        }
+      ],
+      "functions": [],
+      "instance": "server sends on group unload",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CNETMsg_SpawnGroup_Unload"
+    },
+    {
+      "desc": "Spawn-group load completion acknowledgment.",
+      "fields": [
+        {
+          "name": "spawngrouphandle",
+          "note": "has-bit 0",
+          "offset": "0x18",
+          "type": "uint32"
+        }
+      ],
+      "functions": [],
+      "instance": "server sends when load finishes",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CNETMsg_SpawnGroup_LoadCompleted"
+    },
+    {
+      "desc": "Debug overlay message carrying vectors, colors, dimensions, times, bools, uint64s, and strings for server-side debug drawing.",
+      "fields": [
+        {
+          "name": "vectors",
+          "note": "repeated message — no has-bit",
+          "offset": "0x18",
+          "type": "RepeatedPtrField<CMsgVector>"
+        },
+        {
+          "name": "colors",
+          "note": "repeated message — no has-bit",
+          "offset": "0x30",
+          "type": "RepeatedPtrField<CMsgRGBA>"
+        },
+        {
+          "name": "dimensions",
+          "note": "repeated float — no has-bit",
+          "offset": "0x48",
+          "type": "RepeatedField<float>"
+        },
+        {
+          "name": "times",
+          "note": "repeated float — no has-bit",
+          "offset": "0x60",
+          "type": "RepeatedField<float>"
+        },
+        {
+          "name": "bools",
+          "note": "repeated bool — no has-bit",
+          "offset": "0x78",
+          "type": "RepeatedField<bool>"
+        },
+        {
+          "name": "uint64s",
+          "note": "repeated uint64 — no has-bit",
+          "offset": "0x90",
+          "type": "RepeatedField<uint64>"
+        },
+        {
+          "name": "strings",
+          "note": "repeated string — no has-bit",
+          "offset": "0xA8",
+          "type": "RepeatedPtrField<string_t>"
+        },
+        {
+          "name": "etype",
+          "note": "has-bit 0",
+          "offset": "0xC0",
+          "type": "int32"
+        }
+      ],
+      "functions": [],
+      "instance": "server sends for debug rendering",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CNETMsg_DebugOverlay"
+    },
+    {
+      "desc": "Single game event from server. Carries eventid, event_name, and a repeated list of key/value pairs.",
+      "fields": [
+        {
+          "name": "eventid",
+          "note": "has-bit 0",
+          "offset": "0x18",
+          "type": "int32"
+        },
+        {
+          "name": "event_name",
+          "note": "has-bit 1 — string",
+          "offset": "0x20",
+          "type": "string_t*"
+        },
+        {
+          "name": "keys",
+          "note": "has-bit 2 — repeated message",
+          "offset": "0x28",
+          "type": "RepeatedPtrField<CSVCMsg_GameEvent_key_t>"
+        }
+      ],
+      "functions": [],
+      "instance": "server sends for game events (player_death, round_start, ...)",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CSVCMsg_GameEvent"
+    },
+    {
+      "desc": "Key/value pair inside CSVCMsg_GameEvent.keys. Tagged union: type field selects which val_* is active.",
+      "fields": [
+        {
+          "name": "type",
+          "note": "has-bit 0 — value type tag",
+          "offset": "0x38",
+          "type": "int32"
+        },
+        {
+          "name": "val_string",
+          "note": "has-bit 1 — string",
+          "offset": "0x40",
+          "type": "string_t*"
+        },
+        {
+          "name": "val_float",
+          "note": "no has-bit — float value",
+          "offset": "0x18",
+          "type": "float"
+        },
+        {
+          "name": "val_long",
+          "note": "has-bit 16 — int32 value (union start)",
+          "offset": "0x0",
+          "type": "int32"
+        },
+        {
+          "name": "val_short",
+          "note": "has-bit 8 — short value",
+          "offset": "0x1",
+          "type": "int32"
+        },
+        {
+          "name": "val_bool",
+          "note": "no has-bit",
+          "offset": "0x10",
+          "type": "bool"
+        },
+        {
+          "name": "val_uint64",
+          "note": "no has-bit",
+          "offset": "0x8",
+          "type": "uint64"
+        }
+      ],
+      "functions": [],
+      "instance": "element of CSVCMsg_GameEvent.keys",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CSVCMsg_GameEvent_key_t"
+    },
+    {
+      "desc": "Batch of game events with per-event tick stamps.",
+      "fields": [
+        {
+          "name": "events",
+          "note": "has-bit 1 — repeated message",
+          "offset": "0x20",
+          "type": "RepeatedPtrField<CSVCMsgList_GameEvents.event_t>"
+        }
+      ],
+      "functions": [],
+      "instance": "used in snapshot batching",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CSVCMsgList_GameEvents"
+    },
+    {
+      "desc": "Game session configuration from server. Carries hostname, map name, gamemode, tick interval, player limits, and flags (multiplayer, headless, background, transition).",
+      "fields": [
+        {
+          "name": "hostname",
+          "note": "has-bit 0 — string",
+          "offset": "0x18",
+          "type": "string_t*"
+        },
+        {
+          "name": "savegamename",
+          "note": "has-bit 1 — string",
+          "offset": "0x20",
+          "type": "string_t*"
+        },
+        {
+          "name": "s1_mapname",
+          "note": "has-bit 2 — string",
+          "offset": "0x28",
+          "type": "string_t*"
+        },
+        {
+          "name": "gamemode",
+          "note": "has-bit 3 — string",
+          "offset": "0x30",
+          "type": "string_t*"
+        },
+        {
+          "name": "server_ip_address",
+          "note": "has-bit 4 — string",
+          "offset": "0x38",
+          "type": "string_t*"
+        },
+        {
+          "name": "data",
+          "note": "has-bit 5 — bytes",
+          "offset": "0x40",
+          "type": "string_t*"
+        },
+        {
+          "name": "landmarkname",
+          "note": "has-bit 6 — string",
+          "offset": "0x48",
+          "type": "string_t*"
+        },
+        {
+          "name": "no_steam_server",
+          "note": "has-bit 7",
+          "offset": "0x50",
+          "type": "bool"
+        },
+        {
+          "name": "is_multiplayer",
+          "note": "has-bit 8",
+          "offset": "0x58",
+          "type": "bool"
+        },
+        {
+          "name": "is_loadsavegame",
+          "note": "has-bit 9",
+          "offset": "0x59",
+          "type": "bool"
+        },
+        {
+          "name": "is_background_map",
+          "note": "has-bit 10",
+          "offset": "0x5A",
+          "type": "bool"
+        },
+        {
+          "name": "is_headless",
+          "note": "has-bit 11",
+          "offset": "0x5B",
+          "type": "bool"
+        },
+        {
+          "name": "min_client_limit",
+          "note": "has-bit 12",
+          "offset": "0x5C",
+          "type": "uint32"
+        },
+        {
+          "name": "max_client_limit",
+          "note": "has-bit 13",
+          "offset": "0x60",
+          "type": "uint32"
+        },
+        {
+          "name": "max_clients",
+          "note": "has-bit 14",
+          "offset": "0x64",
+          "type": "uint32"
+        },
+        {
+          "name": "tick_interval",
+          "note": "has-bit 15 — fixed32",
+          "offset": "0x68",
+          "type": "uint32"
+        },
+        {
+          "name": "is_localonly",
+          "note": "has-bit 16",
+          "offset": "0x6C",
+          "type": "bool"
+        },
+        {
+          "name": "is_transition",
+          "note": "has-bit 17",
+          "offset": "0x6D",
+          "type": "bool"
+        },
+        {
+          "name": "previouslevel",
+          "note": "has-bit 18 — string",
+          "offset": "0x6E",
+          "type": "string_t*"
+        }
+      ],
+      "functions": [],
+      "instance": "server sends during connection setup",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CSVCMsg_GameSessionConfiguration"
+    },
+    {
+      "desc": "Protobuf mirror of the native button state inside CBaseUserCmdPB. Three 64-bit masks: buttonstate1 (down), buttonstate2 (queued-down), buttonstate3 (queued-change). Kept in sync by the subtick recorder.",
+      "fields": [
+        {
+          "name": "buttonstate1",
+          "note": "has-bit 0 — currently down mask",
+          "offset": "0x18",
+          "type": "uint64"
+        },
+        {
+          "name": "buttonstate2",
+          "note": "has-bit 1 — queued-down mask",
+          "offset": "0x20",
+          "type": "uint64"
+        },
+        {
+          "name": "buttonstate3",
+          "note": "has-bit 2 — queued-change mask",
+          "offset": "0x28",
+          "type": "uint64"
+        }
+      ],
+      "functions": [],
+      "instance": "CBaseUserCmdPB.buttons_pb (+0x78) — embedded inline (not a pointer)",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CInButtonStatePB"
+    },
+    {
+      "desc": "One subtick move step in CBaseUserCmdPB.subtick_moves (arena-backed RepeatedPtrField). Records a single button-edge + fractional server time + optional analog/view deltas so the server can re-simulate precisely.",
+      "fields": [
+        {
+          "name": "button",
+          "note": "has-bit 0 — button whose edge",
+          "offset": "0x18",
+          "type": "uint64"
+        },
+        {
+          "name": "pressed",
+          "note": "has-bit 1 — true=press, false=release",
+          "offset": "0x20",
+          "type": "bool"
+        },
+        {
+          "name": "when",
+          "note": "has-bit 2 — fractional server time",
+          "offset": "0x24",
+          "type": "float"
+        },
+        {
+          "name": "analog_forward_delta",
+          "note": "has-bit 3 — analog forward delta",
+          "offset": "0x28",
+          "type": "float"
+        },
+        {
+          "name": "analog_left_delta",
+          "note": "has-bit 4 — analog left delta",
+          "offset": "0x2C",
+          "type": "float"
+        },
+        {
+          "name": "pitch_delta",
+          "note": "has-bit 5",
+          "offset": "0x30",
+          "type": "float"
+        },
+        {
+          "name": "yaw_delta",
+          "note": "has-bit 6",
+          "offset": "0x34",
+          "type": "float"
+        }
+      ],
+      "functions": [],
+      "instance": "element of CBaseUserCmdPB.subtick_moves (+0x18) — sizeof 0x38",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CSubtickMoveStep"
+    },
+    {
+      "desc": "Execution notes attached to CBaseUserCmdPB when the command is ignored or filtered.",
+      "fields": [
+        {
+          "name": "ignored_reason",
+          "note": "has-bit 0 — string",
+          "offset": "0x18",
+          "type": "string_t*"
+        }
+      ],
+      "functions": [],
+      "instance": "CBaseUserCmdPB.execution_notes (+0x48)",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CBaseUserCmdExecutionNotes"
+    },
+    {
+      "desc": "Base protobuf user command — carries the subtick move-step list, buttons protobuf, viewangles, and all input scalars (forwardmove, leftmove, upmove, impulse, weaponselect, mousedx/dy). The central struct in CS2's input pipeline. sizeof = 0x88.",
+      "fields": [
+        {
+          "name": "subtick_moves",
+          "note": "no has-bit — repeated message",
+          "offset": "0x18",
+          "type": "RepeatedPtrField<CSubtickMoveStep>"
+        },
+        {
+          "name": "move_crc",
+          "note": "has-bit 0 — bytes",
+          "offset": "0x30",
+          "type": "string_t*"
+        },
+        {
+          "name": "viewangles",
+          "note": "has-bit 1 — message",
+          "offset": "0x38",
+          "type": "CMsgQAngle*"
+        },
+        {
+          "name": "forwardmove",
+          "note": "has-bit 2",
+          "offset": "0x40",
+          "type": "float"
+        },
+        {
+          "name": "execution_notes",
+          "note": "has-bit 3 — message",
+          "offset": "0x48",
+          "type": "CBaseUserCmdExecutionNotes*"
+        },
+        {
+          "name": "legacy_command_number",
+          "note": "has-bit 4",
+          "offset": "0x50",
+          "type": "int32"
+        },
+        {
+          "name": "client_tick",
+          "note": "has-bit 5",
+          "offset": "0x54",
+          "type": "int32"
+        },
+        {
+          "name": "leftmove",
+          "note": "has-bit 6",
+          "offset": "0x58",
+          "type": "float"
+        },
+        {
+          "name": "upmove",
+          "note": "has-bit 7",
+          "offset": "0x5C",
+          "type": "float"
+        },
+        {
+          "name": "impulse",
+          "note": "has-bit 8",
+          "offset": "0x60",
+          "type": "int32"
+        },
+        {
+          "name": "weaponselect",
+          "note": "has-bit 9",
+          "offset": "0x64",
+          "type": "int32"
+        },
+        {
+          "name": "random_seed",
+          "note": "has-bit 10",
+          "offset": "0x68",
+          "type": "int32"
+        },
+        {
+          "name": "mousedx",
+          "note": "has-bit 11",
+          "offset": "0x6C",
+          "type": "int32"
+        },
+        {
+          "name": "mousedy",
+          "note": "has-bit 12",
+          "offset": "0x70",
+          "type": "int32"
+        },
+        {
+          "name": "pawn_entity_handle",
+          "note": "has-bit 13",
+          "offset": "0x74",
+          "type": "uint32"
+        },
+        {
+          "name": "buttons_pb",
+          "note": "has-bit 14 — inline embedded (0x4 byte base, actual 0x30 struct)",
+          "offset": "0x78",
+          "type": "CInButtonStatePB"
+        },
+        {
+          "name": "consumed_server_angle_changes",
+          "note": "has-bit 15",
+          "offset": "0x7C",
+          "type": "uint32"
+        },
+        {
+          "name": "cmd_flags",
+          "note": "has-bit 16",
+          "offset": "0x80",
+          "type": "int32"
+        },
+        {
+          "name": "prediction_offset_ticks_x256",
+          "note": "has-bit 17",
+          "offset": "0x84",
+          "type": "uint32"
+        }
+      ],
+      "functions": [],
+      "instance": "CUserCmdBasePB.base (+0x18), CSGOUserCmdPB.base (+0x30)",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CBaseUserCmdPB"
+    },
+    {
+      "desc": "Wrapper that holds a pointer to CBaseUserCmdPB. The outermost user-command envelope before CSGOUserCmdPB adds CS2-specific fields.",
+      "fields": [
+        {
+          "name": "base",
+          "note": "has-bit 0 — message pointer",
+          "offset": "0x18",
+          "type": "CBaseUserCmdPB*"
+        }
+      ],
+      "functions": [],
+      "instance": "protobuf envelope — sizeof 0x20",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CUserCmdBasePB"
+    },
+    {
+      "desc": "Server-side interpolation info. Carries source/destination ticks and interpolation fraction.",
+      "fields": [
+        {
+          "name": "frac",
+          "note": "has-bit 0",
+          "offset": "0x18",
+          "type": "float"
+        },
+        {
+          "name": "src_tick",
+          "note": "has-bit 1",
+          "offset": "0x1C",
+          "type": "int32"
+        },
+        {
+          "name": "dst_tick",
+          "note": "has-bit 2",
+          "offset": "0x20",
+          "type": "int32"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in CSGOInputHistoryEntryPB.sv_interp0/1, player_interp",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CSGOInterpolationInfoPB"
+    },
+    {
+      "desc": "Client-side interpolation info. Carries only the interpolation fraction (no tick pair — client derives ticks from render state).",
+      "fields": [
+        {
+          "name": "frac",
+          "note": "has-bit 0",
+          "offset": "0x18",
+          "type": "float"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in CSGOInputHistoryEntryPB.cl_interp",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CSGOInterpolationInfoPB_CL"
+    },
+    {
+      "desc": "One input history entry in CSGOUserCmdPB.input_history. Records the view angle, shoot position, target positions for aimbot validation, render/player tick timing, and interpolation state. sizeof = 0x78.",
+      "fields": [
+        {
+          "name": "view_angles",
+          "note": "has-bit 0 — message",
+          "offset": "0x18",
+          "type": "CMsgQAngle*"
+        },
+        {
+          "name": "cl_interp",
+          "note": "has-bit 1 — message",
+          "offset": "0x20",
+          "type": "CSGOInterpolationInfoPB_CL*"
+        },
+        {
+          "name": "sv_interp0",
+          "note": "has-bit 2 — message",
+          "offset": "0x28",
+          "type": "CSGOInterpolationInfoPB*"
+        },
+        {
+          "name": "sv_interp1",
+          "note": "has-bit 3 — message",
+          "offset": "0x30",
+          "type": "CSGOInterpolationInfoPB*"
+        },
+        {
+          "name": "player_interp",
+          "note": "has-bit 4 — message",
+          "offset": "0x38",
+          "type": "CSGOInterpolationInfoPB*"
+        },
+        {
+          "name": "shoot_position",
+          "note": "has-bit 5 — message (origin for aimbot)",
+          "offset": "0x40",
+          "type": "CMsgVector*"
+        },
+        {
+          "name": "target_head_pos_check",
+          "note": "has-bit 6 — message (head pos check)",
+          "offset": "0x48",
+          "type": "CMsgVector*"
+        },
+        {
+          "name": "target_abs_pos_check",
+          "note": "has-bit 7 — message (abs pos check)",
+          "offset": "0x50",
+          "type": "CMsgVector*"
+        },
+        {
+          "name": "target_abs_ang_check",
+          "note": "has-bit 8 — message (abs ang check)",
+          "offset": "0x58",
+          "type": "CMsgQAngle*"
+        },
+        {
+          "name": "render_tick_count",
+          "note": "has-bit 9",
+          "offset": "0x60",
+          "type": "int32"
+        },
+        {
+          "name": "render_tick_fraction",
+          "note": "has-bit 10",
+          "offset": "0x64",
+          "type": "float"
+        },
+        {
+          "name": "player_tick_count",
+          "note": "has-bit 11",
+          "offset": "0x68",
+          "type": "int32"
+        },
+        {
+          "name": "player_tick_fraction",
+          "note": "has-bit 12",
+          "offset": "0x6C",
+          "type": "float"
+        },
+        {
+          "name": "frame_number",
+          "note": "has-bit 13",
+          "offset": "0x70",
+          "type": "int32"
+        },
+        {
+          "name": "target_ent_index",
+          "note": "has-bit 14",
+          "offset": "0x74",
+          "type": "int32"
+        }
+      ],
+      "functions": [],
+      "instance": "element of CSGOUserCmdPB.input_history — arena-backed RepeatedPtrField",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CSGOInputHistoryEntryPB"
+    },
+    {
+      "desc": "The top-level CS2 protobuf user command. Contains an input_history repeated field (CSGOInputHistoryEntryPB), a pointer to CBaseUserCmdPB (base), left_hand_desired, attack history indices, and prediction flags. sizeof = 0x48. This is the canonical protobuf user command in CS2's vectorized subtick pipeline.",
+      "fields": [
+        {
+          "name": "input_history",
+          "note": "no has-bit — repeated message",
+          "offset": "0x18",
+          "type": "RepeatedPtrField<CSGOInputHistoryEntryPB>"
+        },
+        {
+          "name": "base",
+          "note": "has-bit 0 — message pointer",
+          "offset": "0x30",
+          "type": "CBaseUserCmdPB*"
+        },
+        {
+          "name": "left_hand_desired",
+          "note": "has-bit 1",
+          "offset": "0x38",
+          "type": "bool"
+        },
+        {
+          "name": "is_predicting_body_shot_fx",
+          "note": "has-bit 2",
+          "offset": "0x39",
+          "type": "bool"
+        },
+        {
+          "name": "is_predicting_head_shot_fx",
+          "note": "has-bit 3",
+          "offset": "0x3A",
+          "type": "bool"
+        },
+        {
+          "name": "is_predicting_kill_ragdolls",
+          "note": "has-bit 4",
+          "offset": "0x3B",
+          "type": "bool"
+        },
+        {
+          "name": "attack1_start_history_index",
+          "note": "has-bit 5",
+          "offset": "0x3C",
+          "type": "int32"
+        },
+        {
+          "name": "attack2_start_history_index",
+          "note": "has-bit 6",
+          "offset": "0x40",
+          "type": "int32"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in CUserCmd at +0x70 via the protobuf path",
+      "instance_rva": null,
+      "module": "protobuf",
+      "name": "CSGOUserCmdPB"
+    },
+    {
+      "desc": "Client input singleton — turns raw mouse/keyboard state into the per-tick CUserCmd sent to the server. Not a schema (networked) class.",
+      "fields": [
+        {
+          "name": "vtable",
+          "note": "CCSGOInput vftable",
+          "offset": "0x0",
+          "type": "void**"
+        },
+        {
+          "name": "m_pButtons",
+          "note": "registered in_* commands (in_forward, in_jump, ...)",
+          "offset": "0x20",
+          "type": "kbutton*[]"
+        },
+        {
+          "name": "m_flForwardMove",
+          "note": "forward move for current cmd",
+          "offset": "0x260",
+          "type": "float"
+        },
+        {
+          "name": "m_flLeftMove",
+          "note": "left move for current cmd",
+          "offset": "0x264",
+          "type": "float"
+        },
+        {
+          "name": "m_flMouseDX",
+          "note": "accumulated raw mouse delta X",
+          "offset": "0x26C",
+          "type": "int32"
+        },
+        {
+          "name": "m_angSubtickMoveAngle",
+          "note": "per-subtick move-direction source",
+          "offset": "0x270",
+          "type": "QAngle"
+        },
+        {
+          "name": "m_angViewHistory",
+          "note": "previous / interpolated view-angle history",
+          "offset": "0x288",
+          "type": "QAngle"
+        },
+        {
+          "name": "m_angViewAngles",
+          "note": "current command view angles — pitch 0x688 / yaw 0x68C / roll 0x690; mouse delta is added into yaw here each frame",
+          "offset": "0x688",
+          "type": "QAngle"
+        },
+        {
+          "name": "m_mouseAccumHistory",
+          "note": "input-delta smoothing sub-object {int count; void* samples; ...}",
+          "offset": "0x6F8",
+          "type": "struct"
+        },
+        {
+          "name": "m_nTargetEntityIndex",
+          "note": "target entity index for this input frame",
+          "offset": "0x5D8",
+          "type": "int32"
+        },
+        {
+          "name": "m_nCommandNumber",
+          "note": "command / sequence number (add 0x18*slot for splitscreen)",
+          "offset": "0xB50",
+          "type": "int"
+        },
+        {
+          "name": "m_pUserCmds",
+          "note": "ring buffer base, 1088-byte entries (add 0x18*slot for splitscreen)",
+          "offset": "0xB58",
+          "type": "CUserCmd*"
+        }
+      ],
+      "functions": [
+        {
+          "name": "CreateMove",
+          "rva": "0xB1FB80"
+        },
+        {
+          "name": "CreateMove_vtable5",
+          "rva": "0xB09570"
+        },
+        {
+          "name": "MouseInputEnabled_vtable23",
+          "rva": "0xB18B60"
+        },
+        {
+          "name": "EnableCursor_vtable76",
+          "rva": "0x2277D0"
+        },
+        {
+          "name": "GetViewAngles",
+          "rva": "0xAD5CA0"
+        },
+        {
+          "name": "SetViewAngles",
+          "rva": "0xB24580"
+        },
+        {
+          "name": "GetUserCmd",
+          "rva": "0x0"
+        }
+      ],
+      "instance": "(CCSGOInput*)(client.dll + 0x23BA790) — static object embedded at this RVA; the init routine (sub_1800EA030) constructs it in place and its vtable is written to qword_1823BA790",
+      "instance_rva": "0x23BA790",
+      "module": "client.dll",
+      "name": "CCSGOInput"
+    },
+    {
+      "desc": "One entry in CCSGOInput's per-command ring buffer (1088 bytes / 0x440 each) — the resolved view angle + button masks CreateMove writes each tick. This is the client working buffer, not the networked protobuf.",
+      "fields": [
+        {
+          "name": "m_nButtons",
+          "note": "pressed (down) button mask",
+          "offset": "0x0",
+          "type": "uint64"
+        },
+        {
+          "name": "m_nButtonsQueuedDown",
+          "note": "bits forced DOWN this cmd (subtick)",
+          "offset": "0x8",
+          "type": "uint64"
+        },
+        {
+          "name": "m_nButtonsQueuedChange",
+          "note": "bits that CHANGED this cmd (subtick gate)",
+          "offset": "0x10",
+          "type": "uint64"
+        },
+        {
+          "name": "m_angViewAngles",
+          "note": "clamped view angle for this cmd — pitch 0x18 / yaw 0x1C / roll 0x20",
+          "offset": "0x18",
+          "type": "QAngle"
+        },
+        {
+          "name": "m_nSubtickCount",
+          "note": "subtick move-step count",
+          "offset": "0x2C",
+          "type": "int"
+        },
+        {
+          "name": "m_pSubtickData",
+          "note": "subtick move-step data",
+          "offset": "0x30",
+          "type": "void*"
+        },
+        {
+          "name": "m_flMouseDX",
+          "note": "raw mouse-delta X (accumulated)",
+          "offset": "0x430",
+          "type": "float"
+        },
+        {
+          "name": "m_flMouseDY",
+          "note": "raw mouse-delta Y",
+          "offset": "0x434",
+          "type": "float"
+        }
+      ],
+      "functions": [],
+      "instance": "CCSGOInput.m_pUserCmds[i]  (base at CCSGOInput+0xB58, stride 1088)",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CUserCmd"
+    },
+    {
+      "desc": "The camera/view description filled each frame (fov, world origin, view angles). Written by OverrideView; read by the renderer. Not a schema class.",
+      "fields": [
+        {
+          "name": "m_flFov",
+          "note": "field of view",
+          "offset": "0x498",
+          "type": "float"
+        },
+        {
+          "name": "m_vecOrigin",
+          "note": "world eye origin — x 0x4A0 / y 0x4A4 / z 0x4A8",
+          "offset": "0x4A0",
+          "type": "Vector"
+        },
+        {
+          "name": "m_angViewAngles",
+          "note": "view angles — pitch 0x4B8 / yaw 0x4BC / roll 0x4C0",
+          "offset": "0x4B8",
+          "type": "QAngle"
+        }
+      ],
+      "functions": [
+        {
+          "name": "OverrideView",
+          "rva": "0xC987F0"
+        }
+      ],
+      "instance": "received by OverrideView (client.dll + 0xC987F0) in rdx",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CViewSetup"
+    },
+    {
+      "desc": "Client-side network state singleton (engine2) — connection signon state, tick bookkeeping, local player slot, background-map flag. Not a schema class.",
+      "fields": [
+        {
+          "name": "m_pLocalPlayer",
+          "note": "local player slot index",
+          "offset": "0xF8",
+          "type": "CPlayerSlot"
+        },
+        {
+          "name": "m_bIsBackgroundMap",
+          "note": "true while in a background (community) map",
+          "offset": "0x171",
+          "type": "bool"
+        },
+        {
+          "name": "m_nSignOnState",
+          "note": "CSignOnState — 0 none, 1 challenge, 2 connected, 3 new, 4 prespawn, 5 spawn, 6 full",
+          "offset": "0x230",
+          "type": "int"
+        },
+        {
+          "name": "m_nMaxClients",
+          "note": "server max player count",
+          "offset": "0x240",
+          "type": "int"
+        },
+        {
+          "name": "m_nServerTickCount",
+          "note": "server-side current tick (same as deltaTick field base)",
+          "offset": "0x24C",
+          "type": "int"
+        },
+        {
+          "name": "m_nDeltaTick",
+          "note": "delta/base tick for incoming snapshots",
+          "offset": "0x24C",
+          "type": "int"
+        },
+        {
+          "name": "m_nClientTickCount",
+          "note": "client-side predicted tick",
+          "offset": "0x378",
+          "type": "int"
+        }
+      ],
+      "functions": [
+        {
+          "name": "ClientSidePredict",
+          "rva": "0x65C50"
+        },
+        {
+          "name": "ProcessTick",
+          "rva": "0x6A2D0"
+        },
+        {
+          "name": "SetSignonState",
+          "rva": "0x60740"
+        },
+        {
+          "name": "SendMoveInternal",
+          "rva": "0x65130"
+        }
+      ],
+      "instance": "(CNetworkGameClient*)(engine2.dll + 0x90D490) — resolved by the dwNetworkGameClient signature; also reachable via NetworkSystemService",
+      "instance_rva": "0x90D490",
+      "module": "engine2.dll",
+      "name": "CNetworkGameClient"
+    },
+    {
+      "desc": "A registered console variable (tier0). Header of the CUtlTSHash<CConVar> registry; value union at +0x58 holds the current typed value (float / int / bool / string pointer).",
+      "fields": [
+        {
+          "name": "szName",
+          "note": "convar name",
+          "offset": "0x0",
+          "type": "const char*"
+        },
+        {
+          "name": "m_pDefaultValue",
+          "note": "default value pointer",
+          "offset": "0x8",
+          "type": "CVValue_t*"
+        },
+        {
+          "name": "szDescription",
+          "note": "description string",
+          "offset": "0x20",
+          "type": "const char*"
+        },
+        {
+          "name": "nType",
+          "note": "EConVarType enum (short)",
+          "offset": "0x28",
+          "type": "EConVarType"
+        },
+        {
+          "name": "nRegistered",
+          "note": "registration sequence",
+          "offset": "0x2C",
+          "type": "uint32"
+        },
+        {
+          "name": "nFlags",
+          "note": "FCVAR_* flags (FCVAR_HIDDEN bit 4, FCVAR_CHEAT bit 14)",
+          "offset": "0x30",
+          "type": "uint32"
+        },
+        {
+          "name": "value",
+          "note": "current value union — read float at 0x58 for numeric convars",
+          "offset": "0x58",
+          "type": "CVValue_t"
+        }
+      ],
+      "functions": [
+        {
+          "name": "Find",
+          "rva": "0x0"
+        }
+      ],
+      "instance": "(ICvar*)(tier0.dll + 0x3A44F0) — the VEngineCvar007 interface object; Find() walks registry entries",
+      "instance_rva": "0x3A44F0",
+      "module": "tier0.dll",
+      "name": "CConVar"
+    },
+    {
+      "desc": "Per-player movement services (CCSPlayer_MovementServices). Holds input button state, duck, ladder, jump/stamina and ground/move vectors. Not a schema singleton — read via CBasePlayerPawn + m_pMovementServices.",
+      "fields": [
+        {
+          "name": "m_pOuter",
+          "note": "owning pawn",
+          "offset": "0x38",
+          "type": "CBasePlayerPawn*"
+        },
+        {
+          "name": "m_nImpulse",
+          "note": "impulse command",
+          "offset": "0x48",
+          "type": "uint32"
+        },
+        {
+          "name": "m_nButtons",
+          "note": "down/pressed/released button masks",
+          "offset": "0x50",
+          "type": "CInButtonState"
+        },
+        {
+          "name": "m_nQueuedButtonDownMask",
+          "note": "queued subtick button-down mask",
+          "offset": "0x70",
+          "type": "uint64"
+        },
+        {
+          "name": "m_nQueuedButtonChangeMask",
+          "note": "queued subtick button-change mask",
+          "offset": "0x78",
+          "type": "uint64"
+        },
+        {
+          "name": "m_nButtonDoublePressed",
+          "note": "double-press mask",
+          "offset": "0x80",
+          "type": "uint64"
+        },
+        {
+          "name": "m_nLastCommandNumberProcessed",
+          "note": "last processed command number",
+          "offset": "0x190",
+          "type": "uint32"
+        },
+        {
+          "name": "m_flCmdForwardMove",
+          "note": "forward move for current cmd",
+          "offset": "0x1B0",
+          "type": "float"
+        },
+        {
+          "name": "m_flCmdLeftMove",
+          "note": "left move for current cmd",
+          "offset": "0x1B4",
+          "type": "float"
+        },
+        {
+          "name": "m_vecLastMovementImpulses",
+          "note": "last movement impulse",
+          "offset": "0x1E0",
+          "type": "Vector"
+        },
+        {
+          "name": "m_AnimationState",
+          "note": "animation state pointer",
+          "offset": "0x310",
+          "type": "CCSPlayerAnimationState*"
+        },
+        {
+          "name": "m_bDucked",
+          "note": "ducking",
+          "offset": "0x408",
+          "type": "bool"
+        },
+        {
+          "name": "m_flDuckAmount",
+          "note": "duck progress",
+          "offset": "0x40C",
+          "type": "float"
+        },
+        {
+          "name": "m_flDuckSpeed",
+          "note": "duck speed",
+          "offset": "0x410",
+          "type": "float"
+        },
+        {
+          "name": "m_flStamina",
+          "note": "stamina",
+          "offset": "0x69C",
+          "type": "float"
+        },
+        {
+          "name": "m_nLastJumpTick",
+          "note": "last jump tick",
+          "offset": "0x708",
+          "type": "uint32"
+        },
+        {
+          "name": "m_flLastJumpFrac",
+          "note": "last jump fraction",
+          "offset": "0x70C",
+          "type": "float"
+        },
+        {
+          "name": "m_vecForward",
+          "note": "forward vector",
+          "offset": "0x65C",
+          "type": "Vector"
+        },
+        {
+          "name": "m_vecLeft",
+          "note": "left vector",
+          "offset": "0x668",
+          "type": "Vector"
+        },
+        {
+          "name": "m_vecUp",
+          "note": "up vector",
+          "offset": "0x674",
+          "type": "Vector"
+        }
+      ],
+      "functions": [],
+      "instance": "CBasePlayerPawn.m_pMovementServices (schema CPlayerPawnComponent + 0x38 m_pOuter)",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CCSPlayer_MovementServices"
+    },
+    {
+      "desc": "Triple-mask button state used by CUserCmd (m_button_state). Three 64-bit masks encode down / queued-down / queued-change so subtick macros know press vs hold vs release.",
+      "fields": [
+        {
+          "name": "vtable",
+          "note": "CInButtonState vftable",
+          "offset": "0x0",
+          "type": "void**"
+        },
+        {
+          "name": "m_button_state",
+          "note": "currently down mask (IN_ATTACK=1, IN_JUMP=2, IN_DUCK=4, ...)",
+          "offset": "0x8",
+          "type": "uint64"
+        },
+        {
+          "name": "m_button_state2",
+          "note": "queued-down mask (pressed this command)",
+          "offset": "0x10",
+          "type": "uint64"
+        },
+        {
+          "name": "m_button_state3",
+          "note": "queued-change mask (edge transitions, subtick gate)",
+          "offset": "0x18",
+          "type": "uint64"
+        }
+      ],
+      "functions": [],
+      "instance": "embedded in CUserCmd at +0x70 (after the CSGOUserCmdPB) and in CCSPlayer_MovementServices.m_nButtons",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CInButtonState"
+    },
+    {
+      "desc": "Economy item system singleton. Reached from CCSource2Client the same way skinchangers do; obscures the global item definition & paint-kit schemas.",
+      "fields": [
+        {
+          "name": "m_ptrItemSchema",
+          "note": "GetEconItemSchema(): reads the schema pointer at +0x8",
+          "offset": "0x8",
+          "type": "CEconItemSchema*"
+        }
+      ],
+      "functions": [
+        {
+          "name": "GetEconItemSchema",
+          "rva": "0x0"
+        }
+      ],
+      "instance": "CCSource2Client::GetEconItemSystem() — vtable slot 128 in the blegacyatt SDK",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CEconItemSystem"
+    },
+    {
+      "desc": "Static definition of all economy items: the sorted item-definition map (every weapon/knife/glove/agent) and the paint-kit map used to enumerate finishes without a live entity. Offsets from the blegacyatt SDK.",
+      "fields": [
+        {
+          "name": "m_sortItemDefMap",
+          "note": "get_sorted_item_definition_map() — all item definitions",
+          "offset": "0xF8",
+          "type": "CUtlMap<defidx,CEconItemDefinition*>"
+        },
+        {
+          "name": "m_paintKits",
+          "note": "get_paint_kits() — every paint kit / finish",
+          "offset": "0x2F0",
+          "type": "CUtlMap<int,CPaintKit*>"
+        },
+        {
+          "name": "m_musicKits",
+          "note": "get_music_kits()",
+          "offset": "0x4D0",
+          "type": "CUtlMap<int,CMusicKit*>"
+        }
+      ],
+      "functions": [],
+      "instance": "CEconItemSystem::GetEconItemSchema() return; maps are CUtlMap red-black trees",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CEconItemSchema"
+    },
+    {
+      "desc": "One item definition from CEconItemSchema's sorted map. `item_type` is a localized hashable string (#CSGO_Type_Knife / #Type_Hands / #Type_CustomPlayer) that drives knife/glove/agent classification; get_model_name() feeds the item-schema walker.",
+      "fields": [
+        {
+          "name": "m_pKvItem",
+          "note": "keyvalues item block",
+          "offset": "0x8",
+          "type": "void*"
+        },
+        {
+          "name": "m_iDefinitionIndex",
+          "note": "definition index — >=500 knife range (CSGO_Type_Knife), 5028/5029 default gloves",
+          "offset": "0x10",
+          "type": "uint16"
+        },
+        {
+          "name": "m_iItemRarity",
+          "note": "item rarity (0=default, 5=gold ...)",
+          "offset": "0x37",
+          "type": "uint8"
+        },
+        {
+          "name": "m_szItemBaseName",
+          "note": "localized base-name token",
+          "offset": "0xA0",
+          "type": "char*"
+        },
+        {
+          "name": "m_szItemType",
+          "note": "item type token (#CSGO_Type_Knife, #Type_Hands, #Type_CustomPlayer, weapon classes)",
+          "offset": "0xB0",
+          "type": "char*"
+        },
+        {
+          "name": "m_szItemDesc",
+          "note": "item description",
+          "offset": "0xC0",
+          "type": "char*"
+        },
+        {
+          "name": "m_pModelName",
+          "note": "get_model_name() — model path used for T/CT agent + knife/glove classification",
+          "offset": "0x148",
+          "type": "const char*"
+        },
+        {
+          "name": "m_pSimpleWeaponName",
+          "note": "get_simple_weapon_name() — e.g. weapon_ak47",
+          "offset": "0x230",
+          "type": "const char*"
+        },
+        {
+          "name": "m_pWeaponName",
+          "note": "get_weapon_name()",
+          "offset": "0x248",
+          "type": "const char*"
+        },
+        {
+          "name": "m_pItemName",
+          "note": "get_item_name() — stem used to match paint kits via default_generated/<stem>_<kit>_light_png.vtex_c",
+          "offset": "0x260",
+          "type": "const char*"
+        },
+        {
+          "name": "m_pViewModel",
+          "note": "get_view_model()",
+          "offset": "0x348",
+          "type": "const char*"
+        }
+      ],
+      "functions": [],
+      "instance": "node value in CEconItemSchema.m_sortItemDefMap",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CEconItemDefinition"
+    },
+    {
+      "desc": "A paint kit / finish inside CEconItemSchema.m_paintKits. m_name is the finish stem (e.g. fade_ak47) matched against default_generated item textures to pair finishes with items.",
+      "fields": [
+        {
+          "name": "m_id",
+          "note": "paint kit id",
+          "offset": "0x0",
+          "type": "int"
+        },
+        {
+          "name": "m_name",
+          "note": "finish name token",
+          "offset": "0x8",
+          "type": "const char*"
+        },
+        {
+          "name": "m_descriptionString",
+          "note": "legacy description string",
+          "offset": "0x10",
+          "type": "const char*"
+        },
+        {
+          "name": "m_descriptionTag",
+          "note": "description localization tag (used for display name)",
+          "offset": "0x18",
+          "type": "const char*"
+        },
+        {
+          "name": "m_rarity",
+          "note": "rarity for phase suffix / sort (emerald/ruby/etc.)",
+          "offset": "0x48",
+          "type": "int"
+        }
+      ],
+      "functions": [],
+      "instance": "node value in CEconItemSchema.m_paintKits",
+      "instance_rva": null,
+      "module": "client.dll",
+      "name": "CPaintKit"
+    }
+  ]
+}
