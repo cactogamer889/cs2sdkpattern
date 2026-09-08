@@ -1,5 +1,5 @@
 {
-  "generated_at": 1788806419,
+  "generated_at": 1788820579,
   "csgo_root": "\\\\?\\D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\sources\\CSGO\\fatality-source-fixed",
   "cs2_root": "\\\\?\\D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\cs2-universal-offsets\\target\\release\\include",
   "errors": [],
@@ -555,7 +555,7 @@
           "candidates": [
             {
               "name": "cam_idealdist",
-              "value": "150",
+              "value": "298",
               "module": "",
               "context": "convars",
               "confidence": 100,
@@ -597,7 +597,7 @@
           "candidates": [
             {
               "name": "cam_snapto",
-              "value": "false",
+              "value": "true",
               "module": "",
               "context": "convars",
               "confidence": 100,
@@ -681,7 +681,7 @@
           "candidates": [
             {
               "name": "r_particle_shadows",
-              "value": "true",
+              "value": "false",
               "module": "",
               "context": "convars",
               "confidence": 35,
@@ -957,7 +957,7 @@
           "candidates": [
             {
               "name": "developer",
-              "value": "0",
+              "value": "1",
               "module": "",
               "context": "convars",
               "confidence": 100,
@@ -1673,7 +1673,7 @@
           "candidates": [
             {
               "name": "name",
-              "value": "podrwsar",
+              "value": "togilighost",
               "module": "",
               "context": "convars",
               "confidence": 100,
@@ -2113,7 +2113,7 @@
           "candidates": [
             {
               "name": "sv_cheats",
-              "value": "false",
+              "value": "true",
               "module": "",
               "context": "convars",
               "confidence": 100,
@@ -4377,7 +4377,7 @@
     },
     "patterns": {
       "csgo_count": 261,
-      "cs2_count": 693,
+      "cs2_count": 717,
       "exact": 4,
       "similar": 116,
       "missing": 141,
@@ -4627,7 +4627,7 @@
           "candidates": [
             {
               "name": "HostStateRequest",
-              "value": "2207504",
+              "value": "2207488",
               "module": "engine2.dll",
               "context": "",
               "confidence": 36,
@@ -4651,7 +4651,7 @@
           "candidates": [
             {
               "name": "HostStateRequest",
-              "value": "2207504",
+              "value": "2207488",
               "module": "engine2.dll",
               "context": "",
               "confidence": 36,
@@ -4741,7 +4741,7 @@
           "candidates": [
             {
               "name": "DisablePvsAccessor",
-              "value": "2348562",
+              "value": "2348546",
               "module": "engine2.dll",
               "context": "__int64 __fastcall DisablePvsAccessor(_DWORD *a1, __int64 a2, int a3, char a4)",
               "confidence": 38,
@@ -4779,7 +4779,7 @@
           "candidates": [
             {
               "name": "OnVoteResult",
-              "value": "15073152",
+              "value": "15073168",
               "module": "client.dll",
               "context": "void __fastcall OnVoteResult(__int64 a1, int a2, const char *a3, int a4, __int64 a5)",
               "confidence": 37,
@@ -4836,7 +4836,7 @@
           "candidates": [
             {
               "name": "hud_death_notice_clear",
-              "value": "1223322706",
+              "value": "1223322722",
               "module": "client.dll",
               "context": "",
               "confidence": 94,
@@ -4845,7 +4845,7 @@
             },
             {
               "name": "ClearHUDWeaponIcon",
-              "value": "14913424",
+              "value": "14913440",
               "module": "client.dll",
               "context": "__int64 __fastcall ClearHUDWeaponIcon(__int64 a1, int a2, __int64 a3)",
               "confidence": 42,
@@ -4869,7 +4869,7 @@
           "candidates": [
             {
               "name": "ClearHUDWeaponIcon",
-              "value": "14913424",
+              "value": "14913440",
               "module": "client.dll",
               "context": "__int64 __fastcall ClearHUDWeaponIcon(__int64 a1, int a2, __int64 a3)",
               "confidence": 98,
@@ -4935,7 +4935,7 @@
           "candidates": [
             {
               "name": "GetEconItemSystem",
-              "value": "17927360",
+              "value": "17927376",
               "module": "client.dll",
               "context": "__int64 GetEconItemSystem()",
               "confidence": 47,
@@ -4944,7 +4944,7 @@
             },
             {
               "name": "CreateEconItem",
-              "value": "17133584",
+              "value": "17133600",
               "module": "client.dll",
               "context": "",
               "confidence": 46,
@@ -5014,6 +5014,15 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "GetCommandContext",
+              "value": "11654965",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 67,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "RunCommand_Context",
               "value": "10685776",
               "module": "client.dll",
@@ -5038,8 +5047,17 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "ConstructInput",
+              "value": "9524448",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 55,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "ConstructInputData",
-              "value": "13914672",
+              "value": "13914688",
               "module": "client.dll",
               "context": "",
               "confidence": 45,
@@ -5048,19 +5066,10 @@
             },
             {
               "name": "ConstructPaintKit",
-              "value": "17867264",
+              "value": "17867280",
               "module": "client.dll",
               "context": "char __fastcall ConstructPaintKit(__int64 a1)",
               "confidence": 43,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "Constructor",
-              "value": "15121216",
-              "module": "client.dll",
-              "context": "",
-              "confidence": 39,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -5081,10 +5090,19 @@
           "candidates": [
             {
               "name": "CreateEconItem",
-              "value": "17133584",
+              "value": "17133600",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
+              "name": "CreateSOSubclassEconItem",
+              "value": "17133600",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 57,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -5093,15 +5111,6 @@
               "value": "13290416",
               "module": "client.dll",
               "context": "bool __fastcall CreateMove(void* pthis, int nSlot, float flInputSampleTime, bool bActive)",
-              "confidence": 42,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "create_move",
-              "value": "94107206",
-              "module": "client.dll",
-              "context": "",
               "confidence": 42,
               "source": "patterns/patterns.json",
               "line": 0
@@ -5217,7 +5226,7 @@
           "candidates": [
             {
               "name": "hud_death_notice_clear",
-              "value": "1223322706",
+              "value": "1223322722",
               "module": "client.dll",
               "context": "",
               "confidence": 82,
@@ -5255,7 +5264,7 @@
           "candidates": [
             {
               "name": "UpdatePostProcessing",
-              "value": "16215392",
+              "value": "16215408",
               "module": "client.dll",
               "context": "void __fastcall UpdatePostProcessing(__int64 a1, _BYTE *a2)",
               "confidence": 95,
@@ -5264,7 +5273,7 @@
             },
             {
               "name": "DisablePvsAccessor",
-              "value": "2348562",
+              "value": "2348546",
               "module": "engine2.dll",
               "context": "__int64 __fastcall DisablePvsAccessor(_DWORD *a1, __int64 a2, int a3, char a4)",
               "confidence": 47,
@@ -5302,7 +5311,7 @@
           "candidates": [
             {
               "name": "EconItemViewSetAttribute",
-              "value": "17949152",
+              "value": "17949168",
               "module": "client.dll",
               "context": "__int64 __fastcall EconItemViewSetAttribute(__int64 a1)",
               "confidence": 40,
@@ -5311,7 +5320,7 @@
             },
             {
               "name": "econ_item_view_set_attribute",
-              "value": "17949152",
+              "value": "17949168",
               "module": "client.dll",
               "context": "",
               "confidence": 40,
@@ -5320,7 +5329,7 @@
             },
             {
               "name": "EconItemViewRemoveAttribute",
-              "value": "17941616",
+              "value": "17941632",
               "module": "client.dll",
               "context": "void __fastcall EconItemViewRemoveAttribute(__int64 a1, int a2)",
               "confidence": 37,
@@ -5344,7 +5353,7 @@
           "candidates": [
             {
               "name": "GetEconItemSystem",
-              "value": "17927360",
+              "value": "17927376",
               "module": "client.dll",
               "context": "__int64 GetEconItemSystem()",
               "confidence": 96,
@@ -5507,7 +5516,7 @@
             },
             {
               "name": "SetupMove",
-              "value": "14063520",
+              "value": "14063536",
               "module": "client.dll",
               "context": "__int64 __fastcall SetupMove(__int64 a1, int *a2)",
               "confidence": 35,
@@ -5545,7 +5554,7 @@
           "candidates": [
             {
               "name": "FindHudElement",
-              "value": "14733785",
+              "value": "14733801",
               "module": "client.dll",
               "context": "_QWORD **__fastcall FindHudElement(__int64 a1, unsigned __int8 a2)",
               "confidence": 92,
@@ -5554,7 +5563,7 @@
             },
             {
               "name": "find_hud_element",
-              "value": "14741888",
+              "value": "14741904",
               "module": "client.dll",
               "context": "",
               "confidence": 92,
@@ -5587,7 +5596,7 @@
           "candidates": [
             {
               "name": "FindHudElement",
-              "value": "14733785",
+              "value": "14733801",
               "module": "client.dll",
               "context": "_QWORD **__fastcall FindHudElement(__int64 a1, unsigned __int8 a2)",
               "confidence": 92,
@@ -5596,7 +5605,7 @@
             },
             {
               "name": "find_hud_element",
-              "value": "14741888",
+              "value": "14741904",
               "module": "client.dll",
               "context": "",
               "confidence": 92,
@@ -5638,7 +5647,7 @@
             },
             {
               "name": "FindSOCache",
-              "value": "25710896",
+              "value": "25710912",
               "module": "client.dll",
               "context": "__int64 __fastcall FindSOCache(__int64 a1, int *a2, __int64 a3, __int64 a4)",
               "confidence": 35,
@@ -5671,7 +5680,7 @@
             },
             {
               "name": "FindSOCache",
-              "value": "25710896",
+              "value": "25710912",
               "module": "client.dll",
               "context": "__int64 __fastcall FindSOCache(__int64 a1, int *a2, __int64 a3, __int64 a4)",
               "confidence": 35,
@@ -5695,7 +5704,7 @@
           "candidates": [
             {
               "name": "FlashOverlay",
-              "value": "14643888",
+              "value": "14643904",
               "module": "client.dll",
               "context": "void __fastcall FlashOverlay(__int64 a1, int a2)",
               "confidence": 43,
@@ -5733,7 +5742,7 @@
           "candidates": [
             {
               "name": "GetSessionSettings",
-              "value": "15969760",
+              "value": "15969776",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
@@ -5742,7 +5751,7 @@
             },
             {
               "name": "UpdateSessionSettings",
-              "value": "16243056",
+              "value": "16243072",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
@@ -5775,7 +5784,7 @@
           "candidates": [
             {
               "name": "GetClientSystem",
-              "value": "17373680",
+              "value": "17373696",
               "module": "client.dll",
               "context": "__int64 *GetClientSystem()",
               "confidence": 69,
@@ -5907,7 +5916,7 @@
           "candidates": [
             {
               "name": "C_EconItemView_GetStaticData",
-              "value": "17880432",
+              "value": "17880448",
               "module": "client.dll",
               "context": "__int64 __fastcall C_EconItemView_GetStaticData(__int64 a1)",
               "confidence": 82,
@@ -5916,7 +5925,7 @@
             },
             {
               "name": "GetEconItemSystem",
-              "value": "17927360",
+              "value": "17927376",
               "module": "client.dll",
               "context": "__int64 GetEconItemSystem()",
               "confidence": 63,
@@ -5949,7 +5958,7 @@
           "candidates": [
             {
               "name": "C_EconItemView_GetStaticData",
-              "value": "17880432",
+              "value": "17880448",
               "module": "client.dll",
               "context": "__int64 __fastcall C_EconItemView_GetStaticData(__int64 a1)",
               "confidence": 82,
@@ -5958,7 +5967,7 @@
             },
             {
               "name": "GetEconItemSystem",
-              "value": "17927360",
+              "value": "17927376",
               "module": "client.dll",
               "context": "__int64 GetEconItemSystem()",
               "confidence": 63,
@@ -6117,7 +6126,7 @@
           "candidates": [
             {
               "name": "GetEconItemSystem",
-              "value": "17927360",
+              "value": "17927376",
               "module": "client.dll",
               "context": "__int64 GetEconItemSystem()",
               "confidence": 45,
@@ -6135,7 +6144,7 @@
             },
             {
               "name": "GetItemViewByID",
-              "value": "17483584",
+              "value": "17483600",
               "module": "client.dll",
               "context": "uintptr_t __fastcall GetItemViewByID(uintptr_t, uint64_t)",
               "confidence": 39,
@@ -6187,7 +6196,7 @@
           "candidates": [
             {
               "name": "GetPlayerModel",
-              "value": "15937232",
+              "value": "15937248",
               "module": "client.dll",
               "context": "char *__fastcall GetPlayerModel(__int64 a1, __int64 a2)",
               "confidence": 82,
@@ -6211,7 +6220,7 @@
           "candidates": [
             {
               "name": "GetGameModeName",
-              "value": "15866720",
+              "value": "15866736",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
@@ -6244,7 +6253,7 @@
           "candidates": [
             {
               "name": "GetGameModeName",
-              "value": "15866720",
+              "value": "15866736",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
@@ -6319,7 +6328,7 @@
           "candidates": [
             {
               "name": "GetServerName",
-              "value": "15969024",
+              "value": "15969040",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
@@ -6370,7 +6379,7 @@
             },
             {
               "name": "GetServerName",
-              "value": "15969024",
+              "value": "15969040",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
@@ -6379,7 +6388,7 @@
             },
             {
               "name": "GetSessionSettings",
-              "value": "15969760",
+              "value": "15969776",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
@@ -6619,7 +6628,7 @@
           "candidates": [
             {
               "name": "InitTraceInfo",
-              "value": "23438048",
+              "value": "23438064",
               "module": "client.dll",
               "context": "",
               "confidence": 41,
@@ -6835,7 +6844,7 @@
           "candidates": [
             {
               "name": "GetEconItemSystem",
-              "value": "17927360",
+              "value": "17927376",
               "module": "client.dll",
               "context": "__int64 GetEconItemSystem()",
               "confidence": 48,
@@ -6956,7 +6965,7 @@
             },
             {
               "name": "SetSettingString",
-              "value": "16200416",
+              "value": "16200432",
               "module": "client.dll",
               "context": "__int64 __fastcall SetSettingString(__int64 a1, const char *key, const char *value)",
               "confidence": 52,
@@ -7096,7 +7105,7 @@
             },
             {
               "name": "LoadKeyValues",
-              "value": "1203472",
+              "value": "1202384",
               "module": "tier0.dll",
               "context": "",
               "confidence": 39,
@@ -7266,7 +7275,7 @@
           "candidates": [
             {
               "name": "get_bone_index",
-              "value": "23411968",
+              "value": "23411984",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
@@ -7842,7 +7851,7 @@
           "candidates": [
             {
               "name": "RenderDecals",
-              "value": "18153616",
+              "value": "18153632",
               "module": "client.dll",
               "context": "_BYTE *__fastcall RenderDecals(__int64 a1, __int64 **a2, char a3, char a4)",
               "confidence": 47,
@@ -7851,7 +7860,7 @@
             },
             {
               "name": "render_decals",
-              "value": "18446744073048980085",
+              "value": "18446744073048980101",
               "module": "client.dll",
               "context": "",
               "confidence": 47,
@@ -8006,7 +8015,7 @@
             },
             {
               "name": "render_crosshair",
-              "value": "18446744071715735763",
+              "value": "18446744071715735779",
               "module": "client.dll",
               "context": "",
               "confidence": 45,
@@ -8100,7 +8109,7 @@
             },
             {
               "name": "QueuePostDataUpdates",
-              "value": "22081456",
+              "value": "22081472",
               "module": "client.dll",
               "context": "",
               "confidence": 52,
@@ -8522,7 +8531,7 @@
             },
             {
               "name": "set_postprocess_vec",
-              "value": "2379568",
+              "value": "2379552",
               "module": "engine2.dll",
               "context": "",
               "confidence": 35,
@@ -8564,7 +8573,7 @@
             },
             {
               "name": "GetMapName",
-              "value": "15910512",
+              "value": "15910528",
               "module": "client.dll",
               "context": "__int64 GetMapName()",
               "confidence": 39,
@@ -8588,10 +8597,19 @@
           "candidates": [
             {
               "name": "SetDynamicAttributeValue",
-              "value": "17166736",
+              "value": "17166752",
               "module": "client.dll",
               "context": "__int64 __fastcall SetDynamicAttributeValue(__int64 a1, __int64 a2, _DWORD *a3)",
               "confidence": 100,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
+              "name": "SetDynamicAttributeValue_raw",
+              "value": "17166752",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 76,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -8601,15 +8619,6 @@
               "module": "server.dll",
               "context": "",
               "confidence": 47,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "SetAttribute",
-              "value": "1511232",
-              "module": "client.dll",
-              "context": "unsigned __int64 __fastcall SetAttribute(__m128i *a1, unsigned int a2, __int64 a3)",
-              "confidence": 43,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -8714,7 +8723,7 @@
           "candidates": [
             {
               "name": "SetupMovementMoves",
-              "value": "18703711",
+              "value": "18703727",
               "module": "client.dll",
               "context": "__int64 __fastcall SetupMovementMoves(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
               "confidence": 36,
@@ -8738,7 +8747,7 @@
           "candidates": [
             {
               "name": "SetupMovementMoves",
-              "value": "18703711",
+              "value": "18703727",
               "module": "client.dll",
               "context": "__int64 __fastcall SetupMovementMoves(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
               "confidence": 36,
@@ -8908,7 +8917,7 @@
           "candidates": [
             {
               "name": "Plat_GetTime",
-              "value": "1324496",
+              "value": "1323408",
               "module": "tier0.dll",
               "context": "unsigned __int64 __fastcall Plat_GetTime()",
               "confidence": 36,
@@ -9068,6 +9077,15 @@
               "line": 0
             },
             {
+              "name": "GetCommandContext",
+              "value": "11654965",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 37,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "Engine_GetLevelNameShort",
               "value": "482224",
               "module": "engine2.dll",
@@ -9097,6 +9115,15 @@
               "module": "engine2.dll",
               "context": "",
               "confidence": 43,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
+              "name": "GetCommandContext",
+              "value": "11654965",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0
             },
@@ -9174,7 +9201,7 @@
           "candidates": [
             {
               "name": "UpdateOnRemove",
-              "value": "22192304",
+              "value": "22192320",
               "module": "client.dll",
               "context": "",
               "confidence": 42,
@@ -9192,7 +9219,7 @@
             },
             {
               "name": "UpdateSessionSettings",
-              "value": "16243056",
+              "value": "16243072",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
@@ -9216,7 +9243,7 @@
           "candidates": [
             {
               "name": "UpdateOnRemove",
-              "value": "22192304",
+              "value": "22192320",
               "module": "client.dll",
               "context": "",
               "confidence": 42,
@@ -9234,7 +9261,7 @@
             },
             {
               "name": "UpdateSessionSettings",
-              "value": "16243056",
+              "value": "16243072",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
@@ -9267,7 +9294,7 @@
             },
             {
               "name": "UpdateOnRemove",
-              "value": "22192304",
+              "value": "22192320",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
@@ -9309,7 +9336,7 @@
             },
             {
               "name": "UpdateOnRemove",
-              "value": "22192304",
+              "value": "22192320",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
@@ -9412,7 +9439,7 @@
             },
             {
               "name": "InitTraceInfo",
-              "value": "23438048",
+              "value": "23438064",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
@@ -9994,7 +10021,7 @@
           "candidates": [
             {
               "name": "SetItemItemIdFunction",
-              "value": "14601856",
+              "value": "14601872",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
@@ -10018,7 +10045,7 @@
           "candidates": [
             {
               "name": "SetItemItemIdFunction",
-              "value": "14601856",
+              "value": "14601872",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
