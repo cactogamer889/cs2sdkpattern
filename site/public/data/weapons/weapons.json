@@ -1,10 +1,10 @@
 {
-  "build_number": 14177,
+  "build_number": 14181,
   "note": "Values read live from CCSWeaponBaseVData of weapons present in the dumped session.",
   "weapon_count": 3,
   "weapons": [
     {
-      "address": "0x3B9F9771800",
+      "address": "0x3F3E70B8E00",
       "armor_ratio": 1.8639999628067017,
       "cycle_time": 0.5,
       "damage": 86,
@@ -30,7 +30,7 @@
       "weight": 7
     },
     {
-      "address": "0x3B9F9755600",
+      "address": "0x3F3E709CC00",
       "armor_ratio": 1.7000000476837158,
       "cycle_time": 0.15000000596046448,
       "damage": 50,
@@ -56,7 +56,7 @@
       "weight": 0
     },
     {
-      "address": "0x3B9F9754C00",
+      "address": "0x3F3E709C200",
       "armor_ratio": 1.7000000476837158,
       "cycle_time": 1.25,
       "damage": 88,

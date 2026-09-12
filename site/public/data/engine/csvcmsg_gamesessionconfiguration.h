@@ -1,4 +1,4 @@
-// csvcmsg_gamesessionconfiguration.h  ·  CS2 build 14180  ·  cs2-sdk.com
+// csvcmsg_gamesessionconfiguration.h  ·  CS2 build 14181  ·  cs2-sdk.com
 // Game session configuration from server. Carries hostname, map name, gamemode, tick interval, player limits, and flags (multiplayer, headless, background, transition).
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

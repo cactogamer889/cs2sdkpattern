@@ -1,4 +1,4 @@
-// cmsg_cvars_cvar.h  ·  CS2 build 14180  ·  cs2-sdk.com
+// cmsg_cvars_cvar.h  ·  CS2 build 14181  ·  cs2-sdk.com
 // Single console variable name/value pair inside CMsg_CVars.cvars. No has-bits (proto3 sub-message).
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

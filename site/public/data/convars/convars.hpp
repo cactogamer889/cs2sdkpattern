@@ -1,6 +1,6 @@
 // convars.hpp — CS2 ConVar / ConCommand catalogue (auto-generated)
-// build: 14180
-// 4019 convars, 1179 commands. Read-only snapshot of the tier0 CCvar registry.
+// build: 14181
+// 4023 convars, 1179 commands. Read-only snapshot of the tier0 CCvar registry.
 #pragma once
 
 // === ConVars ===
@@ -212,11 +212,11 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // c_thirdpersonshoulderdist                                 float32  40                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // c_thirdpersonshoulderheight                               float32  5                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // c_thirdpersonshoulderoffset                               float32  20                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE
-// cachedvalue_count_partybrowser                            int32    1788809490            FCVAR_CLIENTDLL|FCVAR_ARCHIVE
-// cachedvalue_count_teammates                               int32    1788809491            FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// cachedvalue_count_partybrowser                            int32    1788721672            FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// cachedvalue_count_teammates                               int32    1789165568            FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // cam_collision                                             int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // When in thirdperson and cam_collision is set to 1, an attempt is made to keep the camera from passing though walls.
 // cam_idealdelta                                            float32  4                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Controls the speed when matching offset to ideal angles in thirdperson view
-// cam_idealdist                                             float32  298                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// cam_idealdist                                             float32  150                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // cam_ideallag                                              float32  4                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Amount of lag used when matching offset to ideal angles in thirdperson view
 // cam_idealpitch                                            float32  0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // cam_idealyaw                                              float32  0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE
@@ -326,27 +326,27 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_connectionretrytime_p2p                                float32  20                    FCVAR_RELEASE  // Number of seconds over which to spread retry attempts for P2P.
 // cl_cq_min_queue                                           int32    0                     FCVAR_USERINFO  // Used by the client to inform the server of their desired queue length.  Derived from cl_tickpacket_recvmargin_desired and cl_tickpacket_desired_queuelength
 // cl_crosshair_drawoutline                                  bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Draws a black outline around the crosshair for better visibility
-// cl_crosshair_dynamic_maxdist_splitratio                   float32  1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // If using cl_crosshairstyle 2, this is the ratio used to determine how long the inner and outer xhair pips will be. [inner = cl_crosshairsize*(1-cl_crosshair_dynamic_maxdist_splitratio), outer = cl_crosshairsize*cl_crosshair_dynamic_maxdist_splitratio]  [0 
-// cl_crosshair_dynamic_splitalpha_innermod                  float32  0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // If using cl_crosshairstyle 2, this is the alpha modification that will be used for the INNER crosshair pips once they've split. [0 - 1]
-// cl_crosshair_dynamic_splitalpha_outermod                  float32  1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // If using cl_crosshairstyle 2, this is the alpha modification that will be used for the OUTER crosshair pips once they've split. [0.3 - 1]
-// cl_crosshair_dynamic_splitdist                            int32    3                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // If using cl_crosshairstyle 2, this is the distance that the crosshair pips will split into 2. (default is 7)
+// cl_crosshair_dynamic_maxdist_splitratio                   float32  0.35                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // If using cl_crosshairstyle 2, this is the ratio used to determine how long the inner and outer xhair pips will be. [inner = cl_crosshairsize*(1-cl_crosshair_dynamic_maxdist_splitratio), outer = cl_crosshairsize*cl_crosshair_dynamic_maxdist_splitratio]  [0 
+// cl_crosshair_dynamic_splitalpha_innermod                  float32  1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // If using cl_crosshairstyle 2, this is the alpha modification that will be used for the INNER crosshair pips once they've split. [0 - 1]
+// cl_crosshair_dynamic_splitalpha_outermod                  float32  0.5                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // If using cl_crosshairstyle 2, this is the alpha modification that will be used for the OUTER crosshair pips once they've split. [0.3 - 1]
+// cl_crosshair_dynamic_splitdist                            int32    7                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // If using cl_crosshairstyle 2, this is the distance that the crosshair pips will split into 2. (default is 7)
 // cl_crosshair_friendly_warning                             int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // 0: off, 1: on
-// cl_crosshair_outlinethickness                             float32  0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Set how thick you want your crosshair outline to draw (0-3)
-// cl_crosshair_recoil                                       bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
+// cl_crosshair_outlinethickness                             float32  1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Set how thick you want your crosshair outline to draw (0-3)
+// cl_crosshair_recoil                                       bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
 // cl_crosshair_show_desynced_seeds_marker                   bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_crosshair_sniper_width                                 int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // If >1 sniper scope cross lines gain extra width (1 for single-pixel hairline)
 // cl_crosshair_t                                            bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // T style crosshair
 // cl_crosshairalpha                                         int32    200                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
-// cl_crosshaircolor                                         int32    5                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Set crosshair color as defined in game_options.consoles.txt
-// cl_crosshaircolor_b                                       int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
-// cl_crosshaircolor_g                                       int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
-// cl_crosshaircolor_r                                       int32    255                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
+// cl_crosshaircolor                                         int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Set crosshair color as defined in game_options.consoles.txt
+// cl_crosshaircolor_b                                       int32    50                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
+// cl_crosshaircolor_g                                       int32    250                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
+// cl_crosshaircolor_r                                       int32    50                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
 // cl_crosshairdot                                           bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
-// cl_crosshairgap                                           float32  -3.2                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
+// cl_crosshairgap                                           float32  1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
 // cl_crosshairgap_useweaponvalue                            bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // If set to 1, the gap will update dynamically based on which weapon is currently equipped
-// cl_crosshairsize                                          float32  1.1                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
-// cl_crosshairstyle                                         int32    4                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // 0 = DEFAULT (DISABLED), 1 = DEFAULT STATIC (DISABLED), 2 = DEFAULT (accurate recoil/spread feedback with a fixed inner part), 3 = ACCURATE DYNAMIC (DISABLED) (accurate recoil/spread feedback), 4 = DEFAULT STATIC, 5 = LEGACY (fake recoil - inaccurate feedba
-// cl_crosshairthickness                                     float32  1.2                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
+// cl_crosshairsize                                          float32  5                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
+// cl_crosshairstyle                                         int32    2                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // 0 = DEFAULT (DISABLED), 1 = DEFAULT STATIC (DISABLED), 2 = DEFAULT (accurate recoil/spread feedback with a fixed inner part), 3 = ACCURATE DYNAMIC (DISABLED) (accurate recoil/spread feedback), 4 = DEFAULT STATIC, 5 = LEGACY (fake recoil - inaccurate feedba
+// cl_crosshairthickness                                     float32  0.5                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
 // cl_crosshairusealpha                                      bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
 // cl_csgo_shoot_debugvis_rdp_text_l                         int32    10                    FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_csgo_shoot_debugvis_rdp_text_x                         int32    45                    FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
@@ -369,6 +369,8 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 
 // cl_debug_round_stat_submission                            bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_debugviewangle                                         bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Plots view angles yaw at various stages of the frame/tick in Tracy.
+// cl_decryptdata_key                                        string                         FCVAR_RELEASE  // Key to decrypt encrypted GOTV messages
+// cl_decryptdata_key_pub                                    string                         FCVAR_RELEASE  // Key to decrypt public encrypted GOTV messages
 // cl_demo_predict                                           int32    1                     FCVAR_CLIENTDLL|FCVAR_RELEASE  // Enable 'TrueView' when watching a demo, which attempts to recreate the client's experience more accurately.  0=disable, 1=only if demo version match, 2=always
 // cl_demo_steadycam_blendframes                             int32    5                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // blend over this many frames
 // cl_demo_steadycam_deflection                              float32  5                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // if camera orientation changes this much update orientation
@@ -544,7 +546,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_new_user_phase                                         int32    -1                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // 0: Not Started, 1: Needs Training, 2: Training Complete, -1: Disabled
 // cl_obs_interp_enable                                      bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Enables interpolation between observer targets
 // cl_obs_interp_speed                                       float32  1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Spectator camera interpolation speed
-// cl_observed_bot_crosshair                                 int32    2                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // Control the crosshair shown when observing a bot. 0: Show player crosshair. 1: Show player crosshair only when bot can be taken over, otherwise show default.. 2: Always show default crosshair for bots.
+// cl_observed_bot_crosshair                                 int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // Control the crosshair shown when observing a bot. 0: Show player crosshair. 1: Show player crosshair only when bot can be taken over, otherwise show default.. 2: Always show default crosshair for bots.
 // cl_paintkit_override                                      string                         FCVAR_CLIENTDLL|FCVAR_CHEAT|FCVAR_RELEASE
 // cl_panel_freeze_time_after_press                          float32  0.5                   FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // time to freeze mouse/pointer motion after a mouse button press
 // cl_parallel_readpacketentities                            bool     true                  FCVAR_DEVELOPMENTONLY  // Set to 1 to use threading snapshot reading (if game supports and server is sending bitcounts).
@@ -552,7 +554,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_particle_batch_mode                                    int32    1                     FCVAR_DEVELOPMENTONLY
 // cl_particle_create_duplicate_work_for_profiling           int32    0                     FCVAR_DEVELOPMENTONLY  // Create and destroy N particle systems for every one created normally
 // cl_particle_fallback_base                                 int32    0                     FCVAR_DEVELOPMENTONLY  // Base for falling back to cheaper effects under load.
-// cl_particle_fallback_multiplier                           float32  0.5                   FCVAR_DEVELOPMENTONLY  // Multiplier for falling back to cheaper effects under load.
+// cl_particle_fallback_multiplier                           float32  0.2                   FCVAR_DEVELOPMENTONLY  // Multiplier for falling back to cheaper effects under load.
 // cl_particle_log_creates                                   bool     false                 FCVAR_DEVELOPMENTONLY  // Print debug message every time a particle collection is created
 // cl_particle_max_count                                     int32    0                     FCVAR_DEVELOPMENTONLY
 // cl_particle_newinit                                       bool     true                  FCVAR_DEVELOPMENTONLY  // turn on optimized particle init
@@ -692,7 +694,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_show_equipped_character_for_player_avatars             bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // cl_show_head_trajectory                                   float32  0                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_show_matchmaking_stat_spew                             bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
-// cl_show_observer_crosshair                                int32    2                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // Show the crosshair of the player being observed. 0: off 1: friends and party 2: everyone 
+// cl_show_observer_crosshair                                int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // Show the crosshair of the player being observed. 0: off 1: friends and party 2: everyone 
 // cl_show_playernames_max_chars_console                     bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Shows all player names (including bots) as 16 W's.
 // cl_show_quest_info                                        bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_show_splashes                                          bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
@@ -700,7 +702,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_showerror                                              int32    0                     FCVAR_CLIENTDLL|FCVAR_RELEASE  // Show prediction errors, 2 for above plus detailed field deltas, 3 to filter out serverside known prediction errors, -entindex for specific entity.
 // cl_showfps                                                int32    0                     FCVAR_CLIENTDLL|FCVAR_RELEASE  // Draw fps meter at top of screen (1 = fps, 2 = smooth fps, 3 = server MS, 4 = Show FPS and Log to file )
 // cl_showframenumber                                        bool     false                 FCVAR_CLIENTDLL|FCVAR_RELEASE  // Show current framenumber
-// cl_showloadout                                            bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Toggles display of current loadout.
+// cl_showloadout                                            bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Toggles display of current loadout.
 // cl_showmem                                                int32    0                     FCVAR_CLIENTDLL|FCVAR_RELEASE  // Draw approximate memory use at top of screen
 // cl_showpos                                                int32    0                     FCVAR_CLIENTDLL|FCVAR_CHEAT|FCVAR_RELEASE  // Draw current position at top of screen
 // cl_showtextmsg                                            bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Enable/disable text messages printing on the screen.
@@ -751,7 +753,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_teamid_overhead_fade_near_crosshair                    float32  0.5                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // The amount to fade teamid when near the crosshair. Range is 0.0-1.0. 0: off
 // cl_teamid_overhead_maxdist                                int32    6000                  FCVAR_CLIENTDLL|FCVAR_CHEAT|FCVAR_PER_USER  // max distance at which the overhead team id icons will show
 // cl_teamid_overhead_maxdist_spec                           int32    4000                  FCVAR_CLIENTDLL|FCVAR_CHEAT|FCVAR_PER_USER  // max distance at which the overhead team id icons will show when a spectator
-// cl_teamid_overhead_mode                                   int32    3                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // Always show team id over teammates. 0 = off, 1 = pips; 2 = +name, 3 = +equipment
+// cl_teamid_overhead_mode                                   int32    2                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // Always show team id over teammates. 0 = off, 1 = pips; 2 = +name, 3 = +equipment
 // cl_teammate_color_1                                       color    136 206 245 255       FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_teammate_color_2                                       color    0 158 128 255         FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_teammate_color_3                                       color    241 228 65 255        FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
@@ -780,7 +782,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_use_entity_as_targetid                                 bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_use_last_selected_weapon_slot_position                 bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // Use the last selected weapon slot position when switching back to a weapon slot.
 // cl_use_old_wearable_shoulddraw                            bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
-// cl_use_opens_buy_menu                                     bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Pressing the +use key will open the buy menu if in a buy zone (just as if you pressed the 'buy' key).
+// cl_use_opens_buy_menu                                     bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Pressing the +use key will open the buy menu if in a buy zone (just as if you pressed the 'buy' key).
 // cl_usercmd_dbg                                            int32    0                     FCVAR_DEVELOPMENTONLY  // show usercmd payload sizing info for packets with more than this many usercmds
 // cl_usercmd_max_per_movemsg                                int32    4                     FCVAR_RELEASE  // max number of CUserCmds to send in one client move message
 // cl_usercmd_showsize                                       bool     false                 FCVAR_DEVELOPMENTONLY
@@ -885,7 +887,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // csgo_disable_preview_maps                                 bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // csgo_fatdemo_enable                                       bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
 // csgo_fatdemo_output                                       string   test.fatdem           FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
-// csgo_map_preview_scale                                    float32  2.8400002             FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// csgo_map_preview_scale                                    float32  5.467982              FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // csgo_nav_jump_link_detour_threshold                       float32  1500                  FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_REPLICATED  // don't traverse a jump link if there's a detour that costs less than this amount
 // csgo_use_fullsort_for_opaque                              bool     true                  FCVAR_CLIENTDLL|FCVAR_CHEAT  // fullsort the opaque pass when there wasn't a depth prepass
 // csm_bias_override_0                                       float32  1                     FCVAR_CLIENTDLL|FCVAR_CHEAT
@@ -1207,7 +1209,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // hostage_is_silent                                         bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_CHEAT  // When set, the hostage won't play any code driven response rules lines
 // hostfile                                                  string   host.txt              FCVAR_GAMEDLL|FCVAR_RELEASE  // The HOST file to load.
 // hostip                                                    int32    0                     FCVAR_RELEASE  // Host game server ip
-// hostname                                                  string   togilighost           FCVAR_RELEASE  // Hostname for server.
+// hostname                                                  string   cactogamer889         FCVAR_RELEASE  // Hostname for server.
 // hostname_in_client_status                                 bool     false                 FCVAR_RELEASE  // Show server hostname in client status.
 // hostport                                                  int32    27015                 FCVAR_RELEASE  // Host game server port
 // hud_fastswitch                                            int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE
@@ -1367,10 +1369,10 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // labelled_debug_helper_skeleton_show_bone_names            bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_CHEAT
 // lb_allow_shadow_rotation                                  bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CHEAT|FCVAR_MENUBAR_ITEM  // SceneSystem/LightBinner/Shadow Rotation
 // lb_barnlight_shadow_use_precomputed_vis                   bool     true                  FCVAR_DEVELOPMENTONLY
-// lb_barnlight_shadowmap_scale                              float32  0.75                  FCVAR_RELEASE  // Scale for computed barnlight shadowmap size
+// lb_barnlight_shadowmap_scale                              float32  1                     FCVAR_RELEASE  // Scale for computed barnlight shadowmap size
 // lb_bin_slices                                             int32    8192                  FCVAR_DEVELOPMENTONLY
 // lb_convert_to_barn_lights_falloff_match_point             float32  0.15                  FCVAR_DEVELOPMENTONLY
-// lb_csm_cascade_size_override                              int32    1280                  FCVAR_DEVELOPMENTONLY  // Override width/height of individual cascades in the CSM
+// lb_csm_cascade_size_override                              int32    2048                  FCVAR_DEVELOPMENTONLY  // Override width/height of individual cascades in the CSM
 // lb_csm_cross_fade_override                                float32  0.1                   FCVAR_DEVELOPMENTONLY  // Override CSM cross fade amount
 // lb_csm_distance_fade_override                             float32  0.05                  FCVAR_DEVELOPMENTONLY  // Override CSM distance fade
 // lb_csm_draw_alpha_tested                                  bool     true                  FCVAR_DEVELOPMENTONLY
@@ -1396,7 +1398,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // lb_debug_visualize_shadowed_lights                        int32    0                     FCVAR_DEVELOPMENTONLY|FCVAR_CHEAT|FCVAR_MENUBAR_ITEM  // SceneSystem/LightBinner/Debug Visualize Shadowed Lights
 // lb_dynamic_shadow_penumbra                                bool     true                  FCVAR_DEVELOPMENTONLY  // Adjust shadow penumbra based on light size
 // lb_dynamic_shadow_resolution                              bool     true                  FCVAR_DEVELOPMENTONLY  // Dynamically adjust shadow resolution
-// lb_dynamic_shadow_resolution_base                         float32  1536                  FCVAR_DEVELOPMENTONLY  // Base resolution for dynamic shadowmap sizing.  Shadowmap size of a screen sized light
+// lb_dynamic_shadow_resolution_base                         float32  2048                  FCVAR_DEVELOPMENTONLY  // Base resolution for dynamic shadowmap sizing.  Shadowmap size of a screen sized light
 // lb_dynamic_shadow_resolution_base_cmp_shadowmapsize       bool     false                 FCVAR_DEVELOPMENTONLY  // take min of lb_dynamic_shadow_resolution and barnlight shadowmapsize as base shadowmapsize
 // lb_dynamic_shadow_resolution_delay                        float32  0.85                  FCVAR_DEVELOPMENTONLY  // Update delay for shadow size
 // lb_dynamic_shadow_resolution_hysteresis                   float32  0.33                  FCVAR_DEVELOPMENTONLY  // Update hysteresis for shadow size
@@ -1421,8 +1423,8 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // lb_precomputed_shadowmap_enable                           bool     true                  FCVAR_DEVELOPMENTONLY
 // lb_shadow_map_cull_empty_mixed                            bool     false                 FCVAR_CHEAT  // Don't render shadows for mixed shadowmaps with no dynamics objects in view
 // lb_shadow_map_culling                                     bool     true                  FCVAR_CHEAT
-// lb_shadow_texture_height_override                         int32    5248                  FCVAR_DEVELOPMENTONLY  // Override height of shadow atlas texture
-// lb_shadow_texture_width_override                          int32    4352                  FCVAR_DEVELOPMENTONLY  // Override width of shadow atlas texture
+// lb_shadow_texture_height_override                         int32    5760                  FCVAR_DEVELOPMENTONLY  // Override height of shadow atlas texture
+// lb_shadow_texture_width_override                          int32    5760                  FCVAR_DEVELOPMENTONLY  // Override width of shadow atlas texture
 // lb_ssss_importance_sample                                 bool     false                 FCVAR_DEVELOPMENTONLY
 // lb_ssss_samples                                           int32    11                    FCVAR_DEVELOPMENTONLY  // Subsurface sample count
 // lb_sun_csm_size_cull_threshold_texels                     float32  10                    FCVAR_DEVELOPMENTONLY  // Size, in texels, where we will cull an object in the shadowmap
@@ -1795,7 +1797,7 @@ If the server is behind NAT, y
 // multigpu_skip_semaphores                                  bool     false                 FCVAR_DEVELOPMENTONLY
 // multigpu_skip_transfers                                   bool     false                 FCVAR_DEVELOPMENTONLY
 // muzzle_flash_debug                                        bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
-// name                                                      string   togilighost           FCVAR_ARCHIVE|FCVAR_PER_USER
+// name                                                      string   cactogamer889         FCVAR_ARCHIVE|FCVAR_PER_USER
 // nav_approach_points_area_size_threshold                   float32  200                   FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL  // Ignore nav areas with at least one side smaller than this amount during approach point calculation.
 // nav_attribute_obstacle_draw                               bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL
 // nav_attribute_obstacle_draw_attribute                     string                         FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL
@@ -2120,8 +2122,8 @@ If the server is behind NAT, y
 // npcsolve_separation_draw                                  bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL
 // npcsolve_separation_jitter                                float32  0                     FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL
 // npcsolve_separation_r2                                    bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL
-// option_duck_method                                        bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Input toggle control
-// option_speed_method                                       bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Input toggle control
+// option_duck_method                                        bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Input toggle control
+// option_speed_method                                       bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Input toggle control
 // opus_decode_test_signal                                   bool     false                 FCVAR_DEVELOPMENTONLY
 // opus_encode_test_signal                                   bool     false                 FCVAR_DEVELOPMENTONLY
 // opus_unittest_test_signal                                 bool     false                 FCVAR_DEVELOPMENTONLY
@@ -2142,7 +2144,7 @@ If the server is behind NAT, y
 // panorama_console_max_autocomplete                         int32    100                   FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // panorama_console_max_history                              int32    100                   FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // panorama_console_max_lines                                int32    2000                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
-// panorama_console_position_and_size                        string   20.00|20.00|1000.00…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// panorama_console_position_and_size                        string   33.00|22.00|1000.00…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // panorama_content_size_fixes                               bool     true                  FCVAR_DEVELOPMENTONLY  // Fix content size issues
 // panorama_daisy_wheel                                      string   ABXY                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Daisy wheel input mode: RS | ABXY
 // panorama_dash_gap_ratio                                   float32  0.5                   FCVAR_DEVELOPMENTONLY
@@ -2243,7 +2245,7 @@ If the server is behind NAT, y
 // particle_test_file                                        string                         FCVAR_GAMEDLL|FCVAR_CHEAT  // Name of the particle system to dynamically spawn
 // partybrowser_throttle_data                                float32  0.15                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // partybrowser_timeout                                      float32  15                    FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
-// password                                                  string   PwySmT                FCVAR_ARCHIVE|FCVAR_DONTRECORD|FCVAR_SERVER_CANNOT_QUERY  // Current server access password
+// password                                                  string                         FCVAR_ARCHIVE|FCVAR_DONTRECORD|FCVAR_SERVER_CANNOT_QUERY  // Current server access password
 // path_closest_point_debug                                  bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED
 // path_node_evaluation_debug                                float32  0                     FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED
 // pawn_mimic_all                                            bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED
@@ -2289,14 +2291,14 @@ If the server is behind NAT, y
 // pickup_check_period                                       float32  0.25                  FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL
 // player0_using_joystick                                    bool     false                 FCVAR_ARCHIVE
 // player_botdifflast_s                                      string   2                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
-// player_competitive_maplist_2v2_10_0_D684D4E1              string   mg_de_inferno,mg_de…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE
-// player_competitive_maplist_8_10_0_A062AC6A                string   mg_de_dust2,mg_de_t…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// player_competitive_maplist_2v2_10_0_D684D4E1              string   mg_de_debris,mg_de_…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// player_competitive_maplist_8_10_0_A062AC6A                string   mg_de_cache,mg_de_a…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // player_debug_off_nav                                      bool     false                 FCVAR_GAMEDLL|FCVAR_CHEAT
 // player_debug_print_damage                                 bool     false                 FCVAR_GAMEDLL|FCVAR_CHEAT  // When true, print amount and type of all damage received by player to console.
 // player_nevershow_communityservermessage                   string   0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
 // player_ping_token_cooldown                                float32  20                    FCVAR_GAMEDLL|FCVAR_CHEAT|FCVAR_RELEASE  // Cooldown for how long it takes for a player's ping token to refresh allowing them to ping again (they get 5 tokens).
 // player_survival_list_10_0_303                             string   mg_dz_blacksite,mg_…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE
-// player_teamplayedlast                                     int32    2                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
+// player_teamplayedlast                                     int32    3                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
 // player_use_radius                                         float32  80                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_CHEAT
 // player_wargames_list2_10_0_0                              string                         FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // population_distribution_debug                             float32  0                     FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_REPLICATED
@@ -2351,7 +2353,7 @@ If the server is behind NAT, y
 // r_aoproxy_default_light_position_2                        vector3  0 1 1.5               FCVAR_DEVELOPMENTONLY
 // r_aoproxy_default_light_position_3                        vector3  0 -1 1.5              FCVAR_DEVELOPMENTONLY
 // r_aoproxy_enable                                          bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
-// r_aoproxy_min_dist                                        float32  3                     FCVAR_DEVELOPMENTONLY
+// r_aoproxy_min_dist                                        float32  8                     FCVAR_DEVELOPMENTONLY
 // r_aoproxy_min_dist_box                                    float32  1                     FCVAR_DEVELOPMENTONLY
 // r_aoproxy_show                                            bool     false                 FCVAR_CLIENTDLL|FCVAR_CHEAT
 // r_aspectratio                                             float32  0                     FCVAR_DEVELOPMENTONLY
@@ -2666,7 +2668,7 @@ If the server is behind NAT, y
 // r_particle_gpu_implicit_debug_stats                       bool     false                 FCVAR_DEVELOPMENTONLY
 // r_particle_gpu_implicit_debug_wireframe                   bool     false                 FCVAR_DEVELOPMENTONLY
 // r_particle_gpu_implicit_lds_cache                         bool     false                 FCVAR_DEVELOPMENTONLY
-// r_particle_max_detail_level                               int32    2                     FCVAR_DEVELOPMENTONLY  // The maximum detail level of particle to create
+// r_particle_max_detail_level                               int32    3                     FCVAR_DEVELOPMENTONLY  // The maximum detail level of particle to create
 // r_particle_max_draw_distance                              float32  1000000               FCVAR_CHEAT  // The maximum distance that particles will render
 // r_particle_max_size_cull                                  float32  1200                  FCVAR_DEVELOPMENTONLY  // Particle systems larger than this in every dimension skip culling to save CPU.  They will be drawn anyway.
 // r_particle_max_texture_layers                             int32    -1                    FCVAR_DEVELOPMENTONLY
@@ -2681,7 +2683,7 @@ If the server is behind NAT, y
 // r_particle_render_sprites_issue_vizquery                  bool     true                  FCVAR_DEVELOPMENTONLY
 // r_particle_render_test                                    bool     false                 FCVAR_DEVELOPMENTONLY  // render particles 100 times and show perf
 // r_particle_shadow_map_texture_size                        int32    1536                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
-// r_particle_shadows                                        bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
+// r_particle_shadows                                        bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // r_particle_shadows_cast_on_particles                      bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // r_particle_shadows_cast_on_particles_scale                bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // r_particle_shadows_cast_on_world                          bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
@@ -2758,7 +2760,7 @@ If the server is behind NAT, y
 // r_texture_stream_throttle_count_over_budget               int32    1                     FCVAR_DEVELOPMENTONLY
 // r_texture_streaming_timesliced                            bool     true                  FCVAR_DEVELOPMENTONLY
 // r_texture_streamout_unthrottle_ms                         float32  0.2                   FCVAR_DEVELOPMENTONLY  // After hitting throttling limits for streamout, allow it to continue up to this number of milliseconds.
-// r_texturefilteringquality                                 int32    3                     FCVAR_DEVELOPMENTONLY  // 0: Bilinear, 1: Trilinear, 2: Aniso 2x, 3: Aniso 4x, 4: Aniso 8x, 5: Aniso 16x
+// r_texturefilteringquality                                 int32    5                     FCVAR_DEVELOPMENTONLY  // 0: Bilinear, 1: Trilinear, 2: Aniso 2x, 3: Aniso 4x, 4: Aniso 8x, 5: Aniso 16x
 // r_threaded_particle_creation                              bool     true                  FCVAR_DEVELOPMENTONLY
 // r_threaded_particles                                      bool     true                  FCVAR_DEVELOPMENTONLY
 // r_threaded_scene_object_update                            bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
@@ -2963,7 +2965,7 @@ If the server is behind NAT, y
 // screenshot_width                                          int32    -1                    FCVAR_DEVELOPMENTONLY  // Screenshot width. -1 for screen width.
 // script_attach_debugger_at_startup                         bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL
 // script_break_in_native_debugger_on_error                  bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL
-// sensitivity                                               float32  1.25                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Mouse sensitivity.
+// sensitivity                                               float32  2.5                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Mouse sensitivity.
 // sensitivity_y_scale                                       float32  1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Multiplies the mouse Y axis for finer pitch vs yaw aim
 // servercfgfile                                             string   server.cfg            FCVAR_GAMEDLL|FCVAR_RELEASE
 // shake_show                                                bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Displays a list of the active screen shakes.
@@ -3822,6 +3824,8 @@ If the server is behind NAT, y
 // tv_enable1                                                bool     false                 FCVAR_NOTIFY|FCVAR_RELEASE  // Activates SourceTV[1] on server.
 // tv_enable_delta_frames                                    bool     true                  FCVAR_RELEASE  // Indicates whether or not the tv should use delta frames for storage of intermediate frames. This takes more CPU but significantly less memory.
 // tv_enable_dynamic                                         bool     false                 FCVAR_NOTIFY|FCVAR_RELEASE  // When enabled, changes in tv_enable convars cause immediate startup or shutdown of hltv server
+// tv_encryptdata_key                                        string                         FCVAR_RELEASE  // When set to a valid key communication messages will be encrypted for GOTV
+// tv_encryptdata_key_pub                                    string                         FCVAR_RELEASE  // When set to a valid key public communication messages will be encrypted for GOTV
 // tv_extended_logging                                       bool     false                 FCVAR_DEVELOPMENTONLY
 // tv_grouprelaydatareliable                                 bool     false                 FCVAR_DEVELOPMENTONLY  // When enabled, this will collect all information for relay sending into a single datagram to ensure that the data stays together through a potentially large number of relays
 // tv_grouprelaydataunreliable                               bool     false                 FCVAR_DEVELOPMENTONLY  // When enabled, this will collect all information for relay sending into a single datagram to ensure that the data stays together through a potentially large number of relays
@@ -3861,10 +3865,10 @@ If the server is behind NAT, y
 // tv_relay_secret_code                                      bool     false                 FCVAR_DEVELOPMENTONLY  // When enabled, this will use a uniquely generated server code to authenticate relay to relay connections. This code is coordinated via the GC or some external means rather than by clients directly
 // tv_relaypassword                                          string                         FCVAR_PROTECTED|FCVAR_NOTIFY|FCVAR_DONTRECORD|FCVAR_RELEASE  // SourceTV password for relay proxies
 // tv_relayradio                                             bool     false                 FCVAR_GAMEDLL|FCVAR_RELEASE  // Relay team radio commands to TV: 0=off, 1=on
+// tv_relaytextchat                                          int32    1                     FCVAR_GAMEDLL|FCVAR_RELEASE  // Relay text chat data to GOTV: 0=off, 1=say, 2=say+say_team
 // tv_relayvoice                                             bool     true                  FCVAR_RELEASE  // Relay voice data: 0=off, 1=on
 // tv_secret_code                                            bool     false                 FCVAR_DEVELOPMENTONLY  // When enabled, this will use a uniquely generated server code to authenticate relay connections. This code is coordinated via the GC or some external means rather than by clients directly
 // tv_secure_bypass                                          bool     false                 FCVAR_RELEASE  // Bypass secure challenge on TV port
-// tv_show_allchat                                           bool     true                  FCVAR_GAMEDLL|FCVAR_RELEASE
 // tv_spectator_port_offset                                  int32    0                     FCVAR_CLIENTDLL|FCVAR_RELEASE
 // tv_threaded_merge_entity_deltas                           bool     true                  FCVAR_DEVELOPMENTONLY  // Enable SourceTV threading of delta merging
 // tv_timeout                                                float32  20                    FCVAR_RELEASE  // SourceTV connection timeout in seconds.
@@ -3887,7 +3891,7 @@ If the server is behind NAT, y
 // ui_news_last_read_link2                                   string                         FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_notification_tb_snooze                                 string                         FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_party_msg_sound_enabled                                bool     true                  FCVAR_CLIENTDLL|FCVAR_RELEASE  // When enabled, lobby messages will play a short sound
-// ui_playsettings_custom_preset                             string                         FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
+// ui_playsettings_custom_preset                             string   mg_casualalpha        FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_directchallengekey                        string                         FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_flags_listen_casual                       string   0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_flags_listen_competitive                  string   16                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
@@ -3909,7 +3913,7 @@ If the server is behind NAT, y
 // ui_playsettings_listen_grenades                           string   0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_listen_infammo                            string   0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_listen_infwarmup                          string   0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
-// ui_playsettings_maps_listen_casual                        string   mg_de_inferno         FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
+// ui_playsettings_maps_listen_casual                        string   mg_de_mirage          FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_maps_listen_competitive                   string   mg_de_dust2           FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_maps_listen_deathmatch                    string   mg_de_dust2           FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_maps_listen_gungameprogressive            string   mg_ar_baggage         FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
@@ -3919,7 +3923,7 @@ If the server is behind NAT, y
 // ui_playsettings_maps_official_deathmatch                  string   mg_casualalpha        FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_maps_official_gungameprogressive          string   mg_armsrace           FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_maps_official_retakes                     string   mg_casualalpha        FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
-// ui_playsettings_maps_workshop                             string                         FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
+// ui_playsettings_maps_workshop                             string   @workshop/322229146…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_mode_listen                               string   casual                FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_mode_official_v20                         string   casual                FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_survival_solo                             string   0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
@@ -3932,11 +3936,11 @@ If the server is behind NAT, y
 // ui_setting_advertiseforhire_auto                          int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // Whether users will automatically advertise for invites (0: off; 1: last; 2: auto)
 // ui_setting_advertiseforhire_auto_last                     string   /competitive          FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // Which game mode users last used to advertise for invites
 // ui_show_subscription_alert                                string   0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
-// ui_show_unlock_competitive_alert                          string                         FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
-// ui_steam_overlay_notification_position                    string   bottomleft            FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Steam overlay notification position
+// ui_show_unlock_competitive_alert                          string   1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
+// ui_steam_overlay_notification_position                    string   topright              FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Steam overlay notification position
 // ui_steam_overlay_notification_position_horz               int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Steam overlay notification position horizontal offset
 // ui_steam_overlay_notification_position_vert               int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Steam overlay notification position vertical offset
-// ui_vanitysetting_loadoutslot_ct                           string   rifle2                FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
+// ui_vanitysetting_loadoutslot_ct                           string   rifle4                FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_vanitysetting_loadoutslot_t                            string   smg2                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_vanitysetting_team                                     string   t                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // update_all_keyframed_in_spatial_partition_update          bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED
@@ -3946,11 +3950,11 @@ If the server is behind NAT, y
 // v8_stack_size                                             int32    384                   FCVAR_DEVELOPMENTONLY  // Default size of stack region v8 is allowed to use (in kBytes)
 // vconsole_rcon_server_details                              string                         FCVAR_DONTRECORD|FCVAR_RELEASE|FCVAR_SERVER_CANNOT_QUERY  // when non-empty allows for easy vconsole connection to the dedicated server.
 // vehicle_debug_impact_damage                               bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL
-// videocfg_ao_detail                                        int32    2                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
+// videocfg_ao_detail                                        int32    3                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // videocfg_fsr_detail                                       int32    0                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // videocfg_hdr_detail                                       int32    -1                    FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
-// videocfg_particle_detail                                  int32    2                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
-// videocfg_shadow_quality                                   int32    2                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
+// videocfg_particle_detail                                  int32    3                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
+// videocfg_shadow_quality                                   int32    3                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // videocfg_texture_detail                                   int32    2                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // view_punch_decay                                          float32  18                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_CHEAT|FCVAR_RELEASE  // Decay factor exponent for view punch
 // viewmodel_fov                                             float32  60                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Viewmodel FOV
@@ -3994,7 +3998,7 @@ If the server is behind NAT, y
 // voice_threshold_ramp_min_db                               float32  -60                   FCVAR_DEVELOPMENTONLY  // A dB floor of when to stop transmitting packets, the volume between this and voice_threshold will still transmit packets to allow for volume ramping.
 // voice_vox                                                 int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Voice chat uses a vox-style always on
 // voice_vox_current_peak                                    float32  0                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Current peak value (out of 64k) of the incoming voice stream
-// volume                                                    float32  0.269608              FCVAR_ARCHIVE  // Sound volume
+// volume                                                    float32  1                     FCVAR_ARCHIVE  // Sound volume
 // volume_fog_debug_volumes                                  bool     false                 FCVAR_CHEAT
 // volume_fog_density_scale                                  float32  1                     FCVAR_DEVELOPMENTONLY|FCVAR_CHEAT  // Scale global volume fog density
 // volume_fog_depth                                          int32    128                   FCVAR_DEVELOPMENTONLY  // Depth of volume fog texture

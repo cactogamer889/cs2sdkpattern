@@ -1792,7 +1792,8 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     Pattern { name: "ServerMovementUnlock", module: "server.dll", needle: "0F 86 AF ? ? ? 0F 57 C0 0F 2E C2", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "CheckJumpButtonWater", module: "server.dll", needle: "C8 42 EB ? 4C 8B 77 ? 4D 39 66", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "CNavMesh_GetNearestNavArea", module: "server.dll", needle: "48 89 5C 24 ? 44 89 4C 24 ? 48 89 54 24 ? 48 89 4C 24 ? 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "CS_Script_SetModel", module: "server.dll", needle: "40 55 56 41 56 48 83 EC 60 48 8B F1 BA 01 00 00 00 8B 0D FD 2A BC 01 FF", resolve: NONE, extra_off: 0, prototype: "" },
+    // CS_Script_SetModel removed: function fully stripped in build 14181, string "ScriptSetModel" has
+    // zero code xrefs (VScript registration table). Cannot discover without PDB/Hex-Rays.
     Pattern { name: "BotNavIgnore", module: "server.dll", needle: "0F 84 ? ? ? ? 80 B8 ? ? ? ? 00 0F 84 ? ? ? ? 80 3D ? ? ? ? 00 74 15", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "TraceFunc", module: "server.dll", needle: "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 54 41 56 41 57 48 81 EC ? ? ? ? 45 33 E4", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "CBasePlayerPawn_GetEyePosition", module: "server.dll", needle: "48 89 5C 24 ? 57 48 83 EC ? 48 8B F9 48 8B DA 48 8B 89 ? ? ? ? 48 85 C9 74 ? 48 8B 01", resolve: NONE, extra_off: 0, prototype: "" },

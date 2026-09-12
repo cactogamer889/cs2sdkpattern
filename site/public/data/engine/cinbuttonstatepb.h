@@ -1,4 +1,4 @@
-// cinbuttonstatepb.h  ·  CS2 build 14180  ·  cs2-sdk.com
+// cinbuttonstatepb.h  ·  CS2 build 14181  ·  cs2-sdk.com
 // Protobuf mirror of the native button state inside CBaseUserCmdPB. Three 64-bit masks: buttonstate1 (down), buttonstate2 (queued-down), buttonstate3 (queued-change). Kept in sync by the subtick recorder.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
