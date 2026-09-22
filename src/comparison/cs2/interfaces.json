@@ -22,7 +22,7 @@
   {
     "name": "BenchmarkService001",
     "normalized": "benchmark service001",
-    "value": "24",
+    "value": "73",
     "module": "engine2.dll",
     "context": "CBenchmarkService",
     "source": "interfaces/vtables.json",
@@ -32,7 +32,7 @@
   {
     "name": "BugBugService001",
     "normalized": "bug bug service001",
-    "value": "64",
+    "value": "58",
     "module": "engine2.dll",
     "context": "CBugBugService",
     "source": "interfaces/vtables.json",
@@ -42,7 +42,7 @@
   {
     "name": "BugService001",
     "normalized": "bug service001",
-    "value": "38",
+    "value": "23",
     "module": "engine2.dll",
     "context": "CBugService",
     "source": "interfaces/vtables.json",
@@ -62,7 +62,7 @@
   {
     "name": "ClientServerEngineLoopService_001",
     "normalized": "client server engine loop service 001",
-    "value": "32",
+    "value": "34",
     "module": "engine2.dll",
     "context": "CLoopTypeClientServerService",
     "source": "interfaces/vtables.json",
@@ -92,7 +92,7 @@
   {
     "name": "dwCSGOInput",
     "normalized": "csgoinput",
-    "value": "0x23DBC70",
+    "value": "0x2570A80",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 interface)",
     "source": "offsets/offsets.json",
@@ -142,7 +142,7 @@
   {
     "name": "EngineGameUI001",
     "normalized": "engine game ui001",
-    "value": "15",
+    "value": "31",
     "module": "engine2.dll",
     "context": "CEngineGameUI",
     "source": "interfaces/vtables.json",
@@ -152,7 +152,7 @@
   {
     "name": "EngineServiceMgr001",
     "normalized": "engine service mgr001",
-    "value": "61",
+    "value": "249",
     "module": "engine2.dll",
     "context": "CEngineServiceMgr",
     "source": "interfaces/vtables.json",
@@ -162,7 +162,7 @@
   {
     "name": "dwEntityList",
     "normalized": "entity list",
-    "value": "0x2571220",
+    "value": "0x2710038",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 interface)",
     "source": "offsets/offsets.json",
@@ -182,7 +182,7 @@
   {
     "name": "FlattenedSerializersVersion001",
     "normalized": "flattened serializers version001",
-    "value": "78",
+    "value": "92",
     "module": "networksystem.dll",
     "context": "CFlattenedSerializers",
     "source": "interfaces/vtables.json",
@@ -212,7 +212,7 @@
   {
     "name": "GameEventSystemClientV001",
     "normalized": "game event system client v001",
-    "value": "47",
+    "value": "101",
     "module": "engine2.dll",
     "context": "CGameEventSystem",
     "source": "interfaces/vtables.json",
@@ -222,7 +222,7 @@
   {
     "name": "GameEventSystemServerV001",
     "normalized": "game event system server v001",
-    "value": "47",
+    "value": "101",
     "module": "engine2.dll",
     "context": "CGameEventSystem",
     "source": "interfaces/vtables.json",
@@ -242,7 +242,7 @@
   {
     "name": "GameResourceServiceClientV001",
     "normalized": "game resource service client v001",
-    "value": "80",
+    "value": "89",
     "module": "engine2.dll",
     "context": "CGameResourceService",
     "source": "interfaces/vtables.json",
@@ -252,7 +252,7 @@
   {
     "name": "GameResourceServiceServerV001",
     "normalized": "game resource service server v001",
-    "value": "80",
+    "value": "89",
     "module": "engine2.dll",
     "context": "CGameResourceService",
     "source": "interfaces/vtables.json",
@@ -262,7 +262,7 @@
   {
     "name": "dwGameRules",
     "normalized": "game rules",
-    "value": "0x1A71FB8",
+    "value": "0x1BACA90",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 interface)",
     "source": "offsets/offsets.json",
@@ -292,7 +292,7 @@
   {
     "name": "GameUIService_001",
     "normalized": "game uiservice 001",
-    "value": "121",
+    "value": "53",
     "module": "engine2.dll",
     "context": "CGameUIService",
     "source": "interfaces/vtables.json",
@@ -302,7 +302,7 @@
   {
     "name": "dwGlobalVars",
     "normalized": "global vars",
-    "value": "0x20AF5F0",
+    "value": "0x2226F08",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 interface)",
     "source": "offsets/offsets.json",
@@ -312,7 +312,7 @@
   {
     "name": "dwGlowManager",
     "normalized": "glow manager",
-    "value": "0x23C2A58",
+    "value": "0x25577A0",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 interface)",
     "source": "offsets/offsets.json",
@@ -322,7 +322,7 @@
   {
     "name": "HostStateMgr001",
     "normalized": "host state mgr001",
-    "value": "25",
+    "value": "27",
     "module": "engine2.dll",
     "context": "CHostStateMgr",
     "source": "interfaces/vtables.json",
@@ -362,7 +362,7 @@
   {
     "name": "InputService_001",
     "normalized": "input service 001",
-    "value": "64",
+    "value": "66",
     "module": "engine2.dll",
     "context": "CInputService",
     "source": "interfaces/vtables.json",
@@ -382,7 +382,7 @@
   {
     "name": "InputSystemVersion001",
     "normalized": "input system version001",
-    "value": "107",
+    "value": "106",
     "module": "inputsystem.dll",
     "context": "CInputSystem",
     "source": "interfaces/vtables.json",
@@ -432,7 +432,7 @@
   {
     "name": "MapListService_001",
     "normalized": "map list service 001",
-    "value": "129",
+    "value": "28",
     "module": "engine2.dll",
     "context": "CMapListService",
     "source": "interfaces/vtables.json",
@@ -462,7 +462,7 @@
   {
     "name": "MeshSystem001",
     "normalized": "mesh system001",
-    "value": "46",
+    "value": "47",
     "module": "meshsystem.dll",
     "context": "CMeshSystem",
     "source": "interfaces/vtables.json",
@@ -502,7 +502,7 @@
   {
     "name": "NetworkMessagesVersion001",
     "normalized": "network messages version001",
-    "value": "87",
+    "value": "89",
     "module": "networksystem.dll",
     "context": "CNetworkMessages",
     "source": "interfaces/vtables.json",
@@ -522,7 +522,7 @@
   {
     "name": "NetworkServerService_001",
     "normalized": "network server service 001",
-    "value": "83",
+    "value": "88",
     "module": "engine2.dll",
     "context": "CNetworkServerService",
     "source": "interfaces/vtables.json",
@@ -532,7 +532,7 @@
   {
     "name": "NetworkService_001",
     "normalized": "network service 001",
-    "value": "24",
+    "value": "127",
     "module": "engine2.dll",
     "context": "CNetworkService",
     "source": "interfaces/vtables.json",
@@ -542,7 +542,7 @@
   {
     "name": "NetworkSystemVersion001",
     "normalized": "network system version001",
-    "value": "62",
+    "value": "64",
     "module": "networksystem.dll",
     "context": "CNetworkSystem",
     "source": "interfaces/vtables.json",
@@ -552,7 +552,7 @@
   {
     "name": "pHudPanel",
     "normalized": "p hud panel",
-    "value": "37971728",
+    "value": "39630808",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 HUD interface)",
     "source": "patterns/patterns.json",
@@ -562,7 +562,7 @@
   {
     "name": "PanoramaTextServices001",
     "normalized": "panorama text services001",
-    "value": "47",
+    "value": "49",
     "module": "panorama_text_pango.dll",
     "context": "panorama::CUITextServicesPango",
     "source": "interfaces/vtables.json",
@@ -612,7 +612,7 @@
   {
     "name": "dwPrediction",
     "normalized": "prediction",
-    "value": "0x23C6170",
+    "value": "0x255B4A0",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 interface)",
     "source": "offsets/offsets.json",
@@ -632,7 +632,7 @@
   {
     "name": "RenderDeviceMgr001",
     "normalized": "render device mgr001",
-    "value": "41",
+    "value": "58",
     "module": "rendersystemdx11.dll",
     "context": "CRenderDeviceMgrDx11",
     "source": "interfaces/vtables.json",
@@ -642,7 +642,7 @@
   {
     "name": "RenderService_001",
     "normalized": "render service 001",
-    "value": "42",
+    "value": "39",
     "module": "engine2.dll",
     "context": "CRenderService",
     "source": "interfaces/vtables.json",
@@ -712,7 +712,7 @@
   {
     "name": "SceneSystem_002",
     "normalized": "scene system 002",
-    "value": "205",
+    "value": "207",
     "module": "scenesystem.dll",
     "context": "CSceneSystem",
     "source": "interfaces/vtables.json",
@@ -742,7 +742,7 @@
   {
     "name": "ScreenshotService001",
     "normalized": "screenshot service001",
-    "value": "32",
+    "value": "119",
     "module": "engine2.dll",
     "context": "CScreenshotService",
     "source": "interfaces/vtables.json",
@@ -812,7 +812,7 @@
   {
     "name": "SoundOpSystem001",
     "normalized": "sound op system001",
-    "value": "125",
+    "value": "218",
     "module": "soundsystem.dll",
     "context": "CSoundOpSystem",
     "source": "interfaces/vtables.json",
@@ -842,7 +842,7 @@
   {
     "name": "Source2ClientConfig001",
     "normalized": "source2client config001",
-    "value": "64",
+    "value": "34",
     "module": "client.dll",
     "context": "CCSGameConfiguration",
     "source": "interfaces/vtables.json",
@@ -872,7 +872,7 @@
   {
     "name": "Source2Client002",
     "normalized": "source2client002",
-    "value": "233",
+    "value": "240",
     "module": "client.dll",
     "context": "CSource2Client",
     "source": "interfaces/vtables.json",
@@ -912,7 +912,7 @@
   {
     "name": "Source2EngineToServer001",
     "normalized": "source2engine to server001",
-    "value": "163",
+    "value": "148",
     "module": "engine2.dll",
     "context": "CEngineServer",
     "source": "interfaces/vtables.json",
@@ -972,7 +972,7 @@
   {
     "name": "Source2Server001",
     "normalized": "source2server001",
-    "value": "114",
+    "value": "103",
     "module": "server.dll",
     "context": "CSource2Server",
     "source": "interfaces/vtables.json",
@@ -992,7 +992,7 @@
   {
     "name": "SplitScreenService_001",
     "normalized": "split screen service 001",
-    "value": "43",
+    "value": "69",
     "module": "engine2.dll",
     "context": "CSplitScreenService",
     "source": "interfaces/vtables.json",
@@ -1002,7 +1002,7 @@
   {
     "name": "StatsService_001",
     "normalized": "stats service 001",
-    "value": "218",
+    "value": "211",
     "module": "engine2.dll",
     "context": "CStatsService",
     "source": "interfaces/vtables.json",
@@ -1012,7 +1012,7 @@
   {
     "name": "SteamAudio001",
     "normalized": "steam audio001",
-    "value": "100",
+    "value": "101",
     "module": "steamaudio.dll",
     "context": "CSteamAudio",
     "source": "interfaces/vtables.json",
@@ -1072,7 +1072,7 @@
   {
     "name": "VENGINE_GAMEUIFUNCS_VERSION005",
     "normalized": "vengine gameuifuncs version005",
-    "value": "17",
+    "value": "23",
     "module": "engine2.dll",
     "context": "CGameUIFuncs",
     "source": "interfaces/vtables.json",
@@ -1082,7 +1082,7 @@
   {
     "name": "VFileSystem017",
     "normalized": "vfile system017",
-    "value": "143",
+    "value": "140",
     "module": "filesystem_stdio.dll",
     "context": "CFileSystem_Stdio",
     "source": "interfaces/vtables.json",
@@ -1092,7 +1092,7 @@
   {
     "name": "dwViewRender",
     "normalized": "view render",
-    "value": "0x23CB898",
+    "value": "0x25611A0",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 interface)",
     "source": "offsets/offsets.json",
@@ -1112,7 +1112,7 @@
   {
     "name": "VPhysics2_Interface_001",
     "normalized": "vphysics2 interface 001",
-    "value": "174",
+    "value": "178",
     "module": "vphysics2.dll",
     "context": "CVPhysics2Interface",
     "source": "interfaces/vtables.json",
@@ -1132,7 +1132,7 @@
   {
     "name": "VProfService_001",
     "normalized": "vprof service 001",
-    "value": "31",
+    "value": "28",
     "module": "engine2.dll",
     "context": "CVProfService",
     "source": "interfaces/vtables.json",
@@ -1142,7 +1142,7 @@
   {
     "name": "VRenderDeviceMgrBackdoor001",
     "normalized": "vrender device mgr backdoor001",
-    "value": "44",
+    "value": "61",
     "module": "rendersystemdx11.dll",
     "context": "CRenderDeviceMgrDx11",
     "source": "interfaces/vtables.json",

@@ -1490,16 +1490,6 @@
     "raw": ""
   },
   {
-    "name": "battery_saver",
-    "normalized": "battery saver",
-    "value": "false",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "benchframe",
     "normalized": "benchframe",
     "value": "",
@@ -2070,6 +2060,16 @@
     "raw": ""
   },
   {
+    "name": "bot_path_require_reachable_goal",
+    "normalized": "bot path require reachable goal",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "bot_pistols_only",
     "normalized": "bot pistols only",
     "value": "",
@@ -2562,7 +2562,7 @@
   {
     "name": "cachedvalue_count_partybrowser",
     "normalized": "cachedvalue count partybrowser",
-    "value": "1788809490",
+    "value": "1789918977",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2572,7 +2572,7 @@
   {
     "name": "cachedvalue_count_teammates",
     "normalized": "cachedvalue count teammates",
-    "value": "1788809491",
+    "value": "1789793284",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2622,7 +2622,7 @@
   {
     "name": "cam_idealdist",
     "normalized": "cam idealdist",
-    "value": "298",
+    "value": "150",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -3880,16 +3880,6 @@
     "raw": ""
   },
   {
-    "name": "cl_clanid",
-    "normalized": "cl clanid",
-    "value": "0",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "cl_clock_buffer_ticks",
     "normalized": "cl clock buffer ticks",
     "value": "0",
@@ -4062,7 +4052,7 @@
   {
     "name": "cl_crosshair_dynamic_maxdist_splitratio",
     "normalized": "cl crosshair dynamic maxdist splitratio",
-    "value": "1",
+    "value": "0.35",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4072,7 +4062,7 @@
   {
     "name": "cl_crosshair_dynamic_splitalpha_innermod",
     "normalized": "cl crosshair dynamic splitalpha innermod",
-    "value": "0",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4082,7 +4072,7 @@
   {
     "name": "cl_crosshair_dynamic_splitalpha_outermod",
     "normalized": "cl crosshair dynamic splitalpha outermod",
-    "value": "1",
+    "value": "0.5",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4092,7 +4082,17 @@
   {
     "name": "cl_crosshair_dynamic_splitdist",
     "normalized": "cl crosshair dynamic splitdist",
-    "value": "3",
+    "value": "7",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cl_crosshair_dynamic_spread_limit",
+    "normalized": "cl crosshair dynamic spread limit",
+    "value": "255",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4110,9 +4110,19 @@
     "raw": ""
   },
   {
-    "name": "cl_crosshair_outlinethickness",
-    "normalized": "cl crosshair outlinethickness",
-    "value": "0",
+    "name": "cl_crosshair_gap",
+    "normalized": "cl crosshair gap",
+    "value": "4",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cl_crosshair_length",
+    "normalized": "cl crosshair length",
+    "value": "8",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4122,7 +4132,7 @@
   {
     "name": "cl_crosshair_recoil",
     "normalized": "cl crosshair recoil",
-    "value": "true",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4130,9 +4140,9 @@
     "raw": ""
   },
   {
-    "name": "cl_crosshair_show_desynced_seeds_marker",
-    "normalized": "cl crosshair show desynced seeds marker",
-    "value": "true",
+    "name": "cl_crosshair_screen_height",
+    "normalized": "cl crosshair screen height",
+    "value": "1080",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4160,6 +4170,16 @@
     "raw": ""
   },
   {
+    "name": "cl_crosshair_thickness",
+    "normalized": "cl crosshair thickness",
+    "value": "2",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "cl_crosshairalpha",
     "normalized": "cl crosshairalpha",
     "value": "200",
@@ -4170,9 +4190,9 @@
     "raw": ""
   },
   {
-    "name": "cl_crosshaircolor",
-    "normalized": "cl crosshaircolor",
-    "value": "5",
+    "name": "cl_crosshaircolor_a",
+    "normalized": "cl crosshaircolor a",
+    "value": "255",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4182,7 +4202,7 @@
   {
     "name": "cl_crosshaircolor_b",
     "normalized": "cl crosshaircolor b",
-    "value": "0",
+    "value": "50",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4192,7 +4212,7 @@
   {
     "name": "cl_crosshaircolor_g",
     "normalized": "cl crosshaircolor g",
-    "value": "0",
+    "value": "250",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4202,7 +4222,7 @@
   {
     "name": "cl_crosshaircolor_r",
     "normalized": "cl crosshaircolor r",
-    "value": "255",
+    "value": "50",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4220,29 +4240,9 @@
     "raw": ""
   },
   {
-    "name": "cl_crosshairgap",
-    "normalized": "cl crosshairgap",
-    "value": "-3.2",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "cl_crosshairgap_useweaponvalue",
-    "normalized": "cl crosshairgap useweaponvalue",
-    "value": "false",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "cl_crosshairsize",
     "normalized": "cl crosshairsize",
-    "value": "1.1",
+    "value": "5",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4252,7 +4252,7 @@
   {
     "name": "cl_crosshairstyle",
     "normalized": "cl crosshairstyle",
-    "value": "4",
+    "value": "2",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4262,17 +4262,7 @@
   {
     "name": "cl_crosshairthickness",
     "normalized": "cl crosshairthickness",
-    "value": "1.2",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "cl_crosshairusealpha",
-    "normalized": "cl crosshairusealpha",
-    "value": "true",
+    "value": "0.5",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4533,6 +4523,26 @@
     "name": "cl_debugviewangle",
     "normalized": "cl debugviewangle",
     "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cl_decryptdata_key",
+    "normalized": "cl decryptdata key",
+    "value": "",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cl_decryptdata_key_pub",
+    "normalized": "cl decryptdata key pub",
+    "value": "",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -5603,16 +5613,6 @@
     "name": "cl_firstperson_legs_aoproxy",
     "normalized": "cl firstperson legs aoproxy",
     "value": "true",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "cl_fixedcrosshairgap",
-    "normalized": "cl fixedcrosshairgap",
-    "value": "3",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -6902,7 +6902,7 @@
   {
     "name": "cl_observed_bot_crosshair",
     "normalized": "cl observed bot crosshair",
-    "value": "2",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -6982,7 +6982,7 @@
   {
     "name": "cl_particle_fallback_multiplier",
     "normalized": "cl particle fallback multiplier",
-    "value": "0.5",
+    "value": "0.2",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -7722,7 +7722,7 @@
   {
     "name": "cl_promoted_settings_acknowledged",
     "normalized": "cl promoted settings acknowledged",
-    "value": "0:0",
+    "value": "1:1790120619479",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -8922,7 +8922,7 @@
   {
     "name": "cl_show_observer_crosshair",
     "normalized": "cl show observer crosshair",
-    "value": "2",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -9022,7 +9022,7 @@
   {
     "name": "cl_showloadout",
     "normalized": "cl showloadout",
-    "value": "false",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -9450,6 +9450,16 @@
     "raw": ""
   },
   {
+    "name": "cl_spectator_predict",
+    "normalized": "cl spectator predict",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "cl_spewserializers",
     "normalized": "cl spewserializers",
     "value": "",
@@ -9612,7 +9622,7 @@
   {
     "name": "cl_teamid_overhead_mode",
     "normalized": "cl teamid overhead mode",
-    "value": "3",
+    "value": "2",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -9932,7 +9942,17 @@
   {
     "name": "cl_use_opens_buy_menu",
     "normalized": "cl use opens buy menu",
-    "value": "false",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "cl_use_prompt_smoke_density",
+    "normalized": "cl use prompt smoke density",
+    "value": "0.03",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -11110,6 +11130,16 @@
     "raw": ""
   },
   {
+    "name": "create_explosion_damage",
+    "normalized": "create explosion damage",
+    "value": "",
+    "module": "",
+    "context": "commands",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "create_radius_damage",
     "normalized": "create radius damage",
     "value": "",
@@ -11362,7 +11392,7 @@
   {
     "name": "csgo_map_preview_scale",
     "normalized": "csgo map preview scale",
-    "value": "2.828",
+    "value": "6",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -11610,9 +11640,19 @@
     "raw": ""
   },
   {
+    "name": "csm_sst_shadow_focus_region_caster_headroom",
+    "normalized": "csm sst shadow focus region caster headroom",
+    "value": "256",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "csm_sst_shadow_focus_region_maxz",
     "normalized": "csm sst shadow focus region maxz",
-    "value": "5500",
+    "value": "2000",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -11622,7 +11662,7 @@
   {
     "name": "csm_sst_shadow_focus_region_minz",
     "normalized": "csm sst shadow focus region minz",
-    "value": "-1500",
+    "value": "-2000",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -11630,9 +11670,9 @@
     "raw": ""
   },
   {
-    "name": "csm_sst_shadow_focus_region_thin_compensation",
-    "normalized": "csm sst shadow focus region thin compensation",
-    "value": "1500",
+    "name": "csm_sst_vertical_depth_shear_enable",
+    "normalized": "csm sst vertical depth shear enable",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -13830,8 +13870,28 @@
     "raw": ""
   },
   {
+    "name": "ent_fire_delay",
+    "normalized": "ent fire delay",
+    "value": "",
+    "module": "",
+    "context": "commands",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "ent_fire_output",
     "normalized": "ent fire output",
+    "value": "",
+    "module": "",
+    "context": "commands",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ent_fire_output_delay",
+    "normalized": "ent fire output delay",
     "value": "",
     "module": "",
     "context": "commands",
@@ -14260,16 +14320,6 @@
     "raw": ""
   },
   {
-    "name": "ent_skeleton_snapshot",
-    "normalized": "ent skeleton snapshot",
-    "value": "false",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "ent_spew_derived_classes",
     "normalized": "ent spew derived classes",
     "value": "",
@@ -14565,6 +14615,16 @@
     "value": "",
     "module": "",
     "context": "commands",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "env_shake_debug",
+    "normalized": "env shake debug",
+    "value": "false",
+    "module": "",
+    "context": "convars",
     "source": "convars/convars.json",
     "line": 0,
     "raw": ""
@@ -15180,16 +15240,6 @@
     "raw": ""
   },
   {
-    "name": "force_hibernate",
-    "normalized": "force hibernate",
-    "value": "",
-    "module": "",
-    "context": "commands",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "force_spectator_only_tools",
     "normalized": "force spectator only tools",
     "value": "false",
@@ -15590,6 +15640,16 @@
     "raw": ""
   },
   {
+    "name": "func_mover_disable_movement",
+    "normalized": "func mover disable movement",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "func_mover_enable_debug_all",
     "normalized": "func mover enable debug all",
     "value": "",
@@ -15635,6 +15695,16 @@
     "value": "true",
     "module": "",
     "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "func_mover_step_movement",
+    "normalized": "func mover step movement",
+    "value": "",
+    "module": "",
+    "context": "commands",
     "source": "convars/convars.json",
     "line": 0,
     "raw": ""
@@ -16045,16 +16115,6 @@
     "value": "",
     "module": "",
     "context": "commands",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "gc_secret_key",
-    "normalized": "gc secret key",
-    "value": "",
-    "module": "",
-    "context": "convars",
     "source": "convars/convars.json",
     "line": 0,
     "raw": ""
@@ -16602,7 +16662,7 @@
   {
     "name": "hostname",
     "normalized": "hostname",
-    "value": "togilighost",
+    "value": "cactogamer889",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -18702,7 +18762,7 @@
   {
     "name": "lb_barnlight_shadowmap_scale",
     "normalized": "lb barnlight shadowmap scale",
-    "value": "0.75",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -18732,7 +18792,7 @@
   {
     "name": "lb_csm_cascade_size_override",
     "normalized": "lb csm cascade size override",
-    "value": "1280",
+    "value": "2048",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -18992,7 +19052,7 @@
   {
     "name": "lb_dynamic_shadow_resolution_base",
     "normalized": "lb dynamic shadow resolution base",
-    "value": "1536",
+    "value": "2048",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -19242,7 +19302,7 @@
   {
     "name": "lb_shadow_texture_height_override",
     "normalized": "lb shadow texture height override",
-    "value": "5248",
+    "value": "5760",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -19252,7 +19312,7 @@
   {
     "name": "lb_shadow_texture_width_override",
     "normalized": "lb shadow texture width override",
-    "value": "4352",
+    "value": "5760",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -19360,6 +19420,16 @@
     "raw": ""
   },
   {
+    "name": "lb_use_illumination_volume",
+    "normalized": "lb use illumination volume",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "leaderboards_cache_duration",
     "normalized": "leaderboards cache duration",
     "value": "600",
@@ -19405,26 +19475,6 @@
     "value": "",
     "module": "",
     "context": "commands",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "lightquery_debug_direct_lighting",
-    "normalized": "lightquery debug direct lighting",
-    "value": "true",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "lightquery_debug_indirect_lighting",
-    "normalized": "lightquery debug indirect lighting",
-    "value": "true",
-    "module": "",
-    "context": "convars",
     "source": "convars/convars.json",
     "line": 0,
     "raw": ""
@@ -20780,6 +20830,16 @@
     "raw": ""
   },
   {
+    "name": "mesh_trace_data_memory_report",
+    "normalized": "mesh trace data memory report",
+    "value": "",
+    "module": "",
+    "context": "commands",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "mic_listen_while_nonfocused",
     "normalized": "mic listen while nonfocused",
     "value": "false",
@@ -21193,46 +21253,6 @@
     "name": "mm_use_p2p_for_listen_server",
     "normalized": "mm use p2p for listen server",
     "value": "true",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "mobile_fps_increase_during_charging",
-    "normalized": "mobile fps increase during charging",
-    "value": "false",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "mobile_fps_increase_during_hfr_animations",
-    "normalized": "mobile fps increase during hfr animations",
-    "value": "true",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "mobile_fps_increase_during_touch",
-    "normalized": "mobile fps increase during touch",
-    "value": "true",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "mobile_fps_limit",
-    "normalized": "mobile fps limit",
-    "value": "30",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23230,6 +23250,16 @@
     "raw": ""
   },
   {
+    "name": "mp_team_intro_type",
+    "normalized": "mp team intro type",
+    "value": "auto",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "mp_team_timeout_max",
     "normalized": "mp team timeout max",
     "value": "1",
@@ -23862,7 +23892,7 @@
   {
     "name": "name",
     "normalized": "name",
-    "value": "togilighost",
+    "value": "cactogamer889",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -24183,6 +24213,16 @@
     "name": "nav_drag_selection_volume_zmin_offset",
     "normalized": "nav drag selection volume zmin offset",
     "value": "32",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "nav_draw_area_color_by_game_attribute",
+    "normalized": "nav draw area color by game attribute",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -25730,6 +25770,46 @@
     "raw": ""
   },
   {
+    "name": "nav_smooth_arrival_enable",
+    "normalized": "nav smooth arrival enable",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "nav_smooth_arrival_handle_scale",
+    "normalized": "nav smooth arrival handle scale",
+    "value": "3",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "nav_smooth_arrival_spline",
+    "normalized": "nav smooth arrival spline",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "nav_smooth_arrival_spring",
+    "normalized": "nav smooth arrival spring",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "nav_smooth_constrain_spline",
     "normalized": "nav smooth constrain spline",
     "value": "true",
@@ -25763,6 +25843,16 @@
     "name": "nav_smooth_constrain_spring_relax",
     "normalized": "nav smooth constrain spring relax",
     "value": "0.01",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "nav_smooth_draw_arrival_calc",
+    "normalized": "nav smooth draw arrival calc",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -26260,16 +26350,6 @@
     "raw": ""
   },
   {
-    "name": "nav_test_detour",
-    "normalized": "nav test detour",
-    "value": "false",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "nav_test_find_nearest",
     "normalized": "nav test find nearest",
     "value": "false",
@@ -26503,6 +26583,26 @@
     "name": "nav_test_path_move",
     "normalized": "nav test path move",
     "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "nav_test_path_npc",
+    "normalized": "nav test path npc",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "nav_test_path_npc_success_radius_when_blocked",
+    "normalized": "nav test path npc success radius when blocked",
+    "value": "-1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -26862,6 +26962,16 @@
   {
     "name": "navspace_create_water_smooth_connections",
     "normalized": "navspace create water smooth connections",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "navspace_create_water_surface_connections",
+    "normalized": "navspace create water surface connections",
     "value": "true",
     "module": "",
     "context": "convars",
@@ -27570,6 +27680,16 @@
     "raw": ""
   },
   {
+    "name": "npc_record_skeleton_snapshot",
+    "normalized": "npc record skeleton snapshot",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "npc_record_snapshot_data",
     "normalized": "npc record snapshot data",
     "value": "false",
@@ -27802,7 +27922,7 @@
   {
     "name": "option_duck_method",
     "normalized": "option duck method",
-    "value": "true",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -27812,7 +27932,7 @@
   {
     "name": "option_speed_method",
     "normalized": "option speed method",
-    "value": "true",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -28042,7 +28162,7 @@
   {
     "name": "panorama_console_position_and_size",
     "normalized": "panorama console position and size",
-    "value": "20.00|20.00|1000.00|800.00",
+    "value": "33.00|22.00|1000.00|800.00",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -28403,6 +28523,16 @@
     "name": "panorama_force_active_controller_type",
     "normalized": "panorama force active controller type",
     "value": "-1",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "panorama_force_atlas_clear",
+    "normalized": "panorama force atlas clear",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -28850,26 +28980,6 @@
     "raw": ""
   },
   {
-    "name": "panorama_transform_parents_no_layer_for_perspective",
-    "normalized": "panorama transform parents no layer for perspective",
-    "value": "false",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "panorama_transforms_no_comp_layer",
-    "normalized": "panorama transforms no comp layer",
-    "value": "false",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "panorama_transition_time_factor",
     "normalized": "panorama transition time factor",
     "value": "1",
@@ -28963,6 +29073,16 @@
     "name": "parallel_update_surrounding_bounds_in_spatial_partition_update",
     "normalized": "parallel update surrounding bounds in spatial partition update",
     "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "particle_cluster_bounds_debug",
+    "normalized": "particle cluster bounds debug",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -29212,7 +29332,7 @@
   {
     "name": "password",
     "normalized": "password",
-    "value": "PwySmT",
+    "value": "",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -29232,6 +29352,26 @@
   {
     "name": "path_closest_point_debug",
     "normalized": "path closest point debug",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "path_mover_enable_high_resolution_debug_rendering",
+    "normalized": "path mover enable high resolution debug rendering",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "path_mover_entity_spawner_debug",
+    "normalized": "path mover entity spawner debug",
     "value": "false",
     "module": "",
     "context": "convars",
@@ -29303,6 +29443,16 @@
     "name": "phonemesnap",
     "normalized": "phonemesnap",
     "value": "2",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "phys_agg_world_compounds",
+    "normalized": "phys agg world compounds",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -29750,16 +29900,6 @@
     "raw": ""
   },
   {
-    "name": "phys_wind_force_scale",
-    "normalized": "phys wind force scale",
-    "value": "1",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "physics_add_test",
     "normalized": "physics add test",
     "value": "",
@@ -29882,7 +30022,7 @@
   {
     "name": "player_competitive_maplist_2v2_10_0_D684D4E1",
     "normalized": "player competitive maplist 2v2 10 0 d684d4e1",
-    "value": "mg_de_inferno,mg_de_nuke,mg_de_vertigo,mg_de_debris,mg_de_poseidon,mg_de_eldorado,mg_de_overpass",
+    "value": "mg_de_debris,mg_de_eldorado,mg_de_poseidon,mg_de_overpass,mg_de_vertigo,mg_de_nuke,mg_de_inferno",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -29892,7 +30032,7 @@
   {
     "name": "player_competitive_maplist_8_10_0_A062AC6A",
     "normalized": "player competitive maplist 8 10 0 a062ac6a",
-    "value": "mg_de_dust2,mg_de_train,mg_de_ancient,mg_de_inferno,mg_de_nuke,mg_de_vertigo,mg_de_mirage,mg_cs_office,mg_cs_italy,mg_de_cache,mg_de_boulder,mg_de_anubis,mg_lobby_mapveto,mg_de_fachwerk,mg_cs_shelter,mg_de_overpass",
+    "value": "mg_de_cache,mg_de_anubis,mg_de_inferno,mg_de_mirage,mg_de_dust2,mg_de_nuke,mg_de_ancient,mg_de_train,mg_de_vertigo,mg_de_overpass,mg_de_boulder,mg_de_fachwerk,mg_cs_shelter,mg_cs_office,mg_cs_italy",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -29962,7 +30102,7 @@
   {
     "name": "player_teamplayedlast",
     "normalized": "player teamplayedlast",
-    "value": "2",
+    "value": "3",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -30380,6 +30520,16 @@
     "raw": ""
   },
   {
+    "name": "pulse_cursor_infinite_loop_detection_threshold",
+    "normalized": "pulse cursor infinite loop detection threshold",
+    "value": "20000",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "pulse_debug_entity",
     "normalized": "pulse debug entity",
     "value": "",
@@ -30620,6 +30770,26 @@
     "raw": ""
   },
   {
+    "name": "r_animatable_mesh_shaders",
+    "normalized": "r animatable mesh shaders",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "r_animatable_mesh_shaders_visualize_bounds",
+    "normalized": "r animatable mesh shaders visualize bounds",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "r_aoproxy_cull_dist",
     "normalized": "r aoproxy cull dist",
     "value": "12",
@@ -30722,7 +30892,7 @@
   {
     "name": "r_aoproxy_min_dist",
     "normalized": "r aoproxy min dist",
-    "value": "3",
+    "value": "8",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -32110,6 +32280,16 @@
     "raw": ""
   },
   {
+    "name": "r_csgo_world_receives_skybox_csm",
+    "normalized": "r csgo world receives skybox csm",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "r_cubemap_debug_colors",
     "normalized": "r cubemap debug colors",
     "value": "0",
@@ -32132,16 +32312,6 @@
   {
     "name": "r_debug_depth_holes",
     "normalized": "r debug depth holes",
-    "value": "false",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "r_debug_draw_safe_area_insets",
-    "normalized": "r debug draw safe area insets",
     "value": "false",
     "module": "",
     "context": "convars",
@@ -32220,8 +32390,38 @@
     "raw": ""
   },
   {
-    "name": "r_decals_max_on_deformables",
-    "normalized": "r decals max on deformables",
+    "name": "r_decals_distance_scale",
+    "normalized": "r decals distance scale",
+    "value": "1.35",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "r_decals_distance_scale_end",
+    "normalized": "r decals distance scale end",
+    "value": "1536",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "r_decals_distance_scale_start",
+    "normalized": "r decals distance scale start",
+    "value": "256",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "r_decals_max_triangle_anchored",
+    "normalized": "r decals max triangle anchored",
     "value": "512",
     "module": "",
     "context": "convars",
@@ -32243,6 +32443,16 @@
     "name": "r_decals_overlap_threshold",
     "normalized": "r decals overlap threshold",
     "value": "6",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "r_decals_triangle_max_stretch",
+    "normalized": "r decals triangle max stretch",
+    "value": "1.25",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -32392,16 +32602,6 @@
   {
     "name": "r_draw_instances",
     "normalized": "r draw instances",
-    "value": "true",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "r_draw_overlays",
-    "normalized": "r draw overlays",
     "value": "true",
     "module": "",
     "context": "convars",
@@ -33952,7 +34152,7 @@
   {
     "name": "r_particle_max_detail_level",
     "normalized": "r particle max detail level",
-    "value": "2",
+    "value": "3",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -34102,7 +34302,7 @@
   {
     "name": "r_particle_shadows",
     "normalized": "r particle shadows",
-    "value": "false",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -34420,16 +34620,6 @@
     "raw": ""
   },
   {
-    "name": "r_render_world_node_bounds",
-    "normalized": "r render world node bounds",
-    "value": "false",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "r_renderdoc_auto_shader_pdbs",
     "normalized": "r renderdoc auto shader pdbs",
     "value": "true",
@@ -34462,6 +34652,16 @@
   {
     "name": "r_renderdoc_open_captures",
     "normalized": "r renderdoc open captures",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "r_renderdoc_show_overlay",
+    "normalized": "r renderdoc show overlay",
     "value": "true",
     "module": "",
     "context": "convars",
@@ -34952,7 +35152,7 @@
   {
     "name": "r_texturefilteringquality",
     "normalized": "r texturefilteringquality",
-    "value": "3",
+    "value": "5",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -36180,6 +36380,16 @@
     "raw": ""
   },
   {
+    "name": "rr_dumpresponses",
+    "normalized": "rr dumpresponses",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "rr_followup_maxdist",
     "normalized": "rr followup maxdist",
     "value": "1800",
@@ -36332,7 +36542,7 @@
   {
     "name": "save_debug_snapshots",
     "normalized": "save debug snapshots",
-    "value": "false",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -36533,6 +36743,16 @@
     "name": "sc_aggregate_debug_visualizer",
     "normalized": "sc aggregate debug visualizer",
     "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sc_aggregate_fragment_culling_boxes",
+    "normalized": "sc aggregate fragment culling boxes",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -36960,6 +37180,16 @@
     "raw": ""
   },
   {
+    "name": "sc_fog_cull",
+    "normalized": "sc fog cull",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "sc_force_lod_level",
     "normalized": "sc force lod level",
     "value": "-1",
@@ -37090,6 +37320,16 @@
     "raw": ""
   },
   {
+    "name": "sc_instanced_mesh_gpu_culling_boxes",
+    "normalized": "sc instanced mesh gpu culling boxes",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "sc_instanced_mesh_gpu_density_culling",
     "normalized": "sc instanced mesh gpu density culling",
     "value": "true",
@@ -37153,6 +37393,16 @@
     "name": "sc_instanced_mesh_opaque_fade",
     "normalized": "sc instanced mesh opaque fade",
     "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sc_instanced_mesh_shadows_batch_across_materials",
+    "normalized": "sc instanced mesh shadows batch across materials",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -37250,6 +37500,16 @@
     "raw": ""
   },
   {
+    "name": "sc_mesh_allow_batch_across_primitives",
+    "normalized": "sc mesh allow batch across primitives",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "sc_mesh_backface_culling",
     "normalized": "sc mesh backface culling",
     "value": "true",
@@ -37293,16 +37553,6 @@
     "name": "sc_mesh_shadows_batch_across_materials",
     "normalized": "sc mesh shadows batch across materials",
     "value": "true",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "sc_mesh_use_pmb",
-    "normalized": "sc mesh use pmb",
-    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -37523,6 +37773,16 @@
     "name": "sc_spew_cmt_usage",
     "normalized": "sc spew cmt usage",
     "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sc_stats_sections",
+    "normalized": "sc stats sections",
+    "value": "SCENE_STATS_FRAME|SCENE_STATS_GEOMETRY|SCENE_STATS_CULLING|SCENE_STATS_MATERIALS|SCENE_STATS_LIGHTING|SCENE_STATS_RAYTRACING|SCENE_STATS_INTERNALS",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -38052,7 +38312,7 @@
   {
     "name": "sensitivity",
     "normalized": "sensitivity",
-    "value": "1.25",
+    "value": "2.5",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -38122,6 +38382,16 @@
   {
     "name": "servervoice_dump",
     "normalized": "servervoice dump",
+    "value": "",
+    "module": "",
+    "context": "commands",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "set_server_cvar",
+    "normalized": "set server cvar",
     "value": "",
     "module": "",
     "context": "commands",
@@ -38543,6 +38813,16 @@
     "name": "skill",
     "normalized": "skill",
     "value": "1",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sky_camera_volume_debug",
+    "normalized": "sky camera volume debug",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -39040,6 +39320,16 @@
     "raw": ""
   },
   {
+    "name": "snd_chicken_obscured_fade_time",
+    "normalized": "snd chicken obscured fade time",
+    "value": "0.25",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "snd_compare_KV_convert",
     "normalized": "snd compare kv convert",
     "value": "false",
@@ -39073,6 +39363,46 @@
     "name": "snd_deathcamera_volume",
     "normalized": "snd deathcamera volume",
     "value": "0.16",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_deathcamera_volume_armsrace",
+    "normalized": "snd deathcamera volume armsrace",
+    "value": "0.16000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_deathcamera_volume_casual",
+    "normalized": "snd deathcamera volume casual",
+    "value": "0.16000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_deathcamera_volume_deathmatch",
+    "normalized": "snd deathcamera volume deathmatch",
+    "value": "0.16000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_deathcamera_volume_rush",
+    "normalized": "snd deathcamera volume rush",
+    "value": "0.16000001",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -39450,6 +39780,16 @@
     "raw": ""
   },
   {
+    "name": "snd_granulator_imgui",
+    "normalized": "snd granulator imgui",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "snd_group_cluster_debug",
     "normalized": "snd group cluster debug",
     "value": "false",
@@ -39620,6 +39960,46 @@
     "raw": ""
   },
   {
+    "name": "snd_mapobjective_volume_armsrace",
+    "normalized": "snd mapobjective volume armsrace",
+    "value": "0.010000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_mapobjective_volume_casual",
+    "normalized": "snd mapobjective volume casual",
+    "value": "0.010000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_mapobjective_volume_deathmatch",
+    "normalized": "snd mapobjective volume deathmatch",
+    "value": "0.010000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_mapobjective_volume_rush",
+    "normalized": "snd mapobjective volume rush",
+    "value": "0.010000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "snd_max_pitch_shift_inaccuracy",
     "normalized": "snd max pitch shift inaccuracy",
     "value": "0.08",
@@ -39643,6 +40023,46 @@
     "name": "snd_menumusic_volume",
     "normalized": "snd menumusic volume",
     "value": "0.04",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_menumusic_volume_armsrace",
+    "normalized": "snd menumusic volume armsrace",
+    "value": "0.040000003",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_menumusic_volume_casual",
+    "normalized": "snd menumusic volume casual",
+    "value": "0.040000003",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_menumusic_volume_deathmatch",
+    "normalized": "snd menumusic volume deathmatch",
+    "value": "0.040000003",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_menumusic_volume_rush",
+    "normalized": "snd menumusic volume rush",
+    "value": "0.040000003",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -39710,6 +40130,26 @@
     "raw": ""
   },
   {
+    "name": "snd_music_mode",
+    "normalized": "snd music mode",
+    "value": "1",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_music_settings_mode",
+    "normalized": "snd music settings mode",
+    "value": "0",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "snd_musicvolume",
     "normalized": "snd musicvolume",
     "value": "1",
@@ -39743,6 +40183,46 @@
     "name": "snd_mvp_volume",
     "normalized": "snd mvp volume",
     "value": "0.16",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_mvp_volume_armsrace",
+    "normalized": "snd mvp volume armsrace",
+    "value": "0.16000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_mvp_volume_casual",
+    "normalized": "snd mvp volume casual",
+    "value": "0.16000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_mvp_volume_deathmatch",
+    "normalized": "snd mvp volume deathmatch",
+    "value": "0.16000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_mvp_volume_rush",
+    "normalized": "snd mvp volume rush",
+    "value": "0.16000001",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -39873,6 +40353,46 @@
     "name": "snd_op_test_convar",
     "normalized": "snd op test convar",
     "value": "720",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_opvar_set_dome_catchup_distance",
+    "normalized": "snd opvar set dome catchup distance",
+    "value": "64",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_opvar_set_dome_catchup_rate",
+    "normalized": "snd opvar set dome catchup rate",
+    "value": "1",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_opvar_set_dome_churn_fraction",
+    "normalized": "snd opvar set dome churn fraction",
+    "value": "0.25",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_opvar_set_dome_cluster_steps_per_think",
+    "normalized": "snd opvar set dome cluster steps per think",
+    "value": "32",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40090,6 +40610,46 @@
     "raw": ""
   },
   {
+    "name": "snd_roundaction_volume_armsrace",
+    "normalized": "snd roundaction volume armsrace",
+    "value": "0",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_roundaction_volume_casual",
+    "normalized": "snd roundaction volume casual",
+    "value": "0",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_roundaction_volume_deathmatch",
+    "normalized": "snd roundaction volume deathmatch",
+    "value": "0",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_roundaction_volume_rush",
+    "normalized": "snd roundaction volume rush",
+    "value": "0.0064",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "snd_roundend_volume",
     "normalized": "snd roundend volume",
     "value": "0.16",
@@ -40100,9 +40660,89 @@
     "raw": ""
   },
   {
+    "name": "snd_roundend_volume_armsrace",
+    "normalized": "snd roundend volume armsrace",
+    "value": "0.16000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_roundend_volume_casual",
+    "normalized": "snd roundend volume casual",
+    "value": "0.16000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_roundend_volume_deathmatch",
+    "normalized": "snd roundend volume deathmatch",
+    "value": "0.16000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_roundend_volume_rush",
+    "normalized": "snd roundend volume rush",
+    "value": "0.16000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "snd_roundstart_volume",
     "normalized": "snd roundstart volume",
     "value": "0",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_roundstart_volume_armsrace",
+    "normalized": "snd roundstart volume armsrace",
+    "value": "0.0225",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_roundstart_volume_casual",
+    "normalized": "snd roundstart volume casual",
+    "value": "0.0225",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_roundstart_volume_deathmatch",
+    "normalized": "snd roundstart volume deathmatch",
+    "value": "0.0225",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_roundstart_volume_rush",
+    "normalized": "snd roundstart volume rush",
+    "value": "0.0225",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -41220,9 +41860,39 @@
     "raw": ""
   },
   {
+    "name": "snd_steamaudio_baked_dimensions_probelookup_usealternate",
+    "normalized": "snd steamaudio baked dimensions probelookup usealternate",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_baked_occlusion_air_absorption_coefficient",
+    "normalized": "snd steamaudio baked occlusion air absorption coefficient",
+    "value": "0.006",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "snd_steamaudio_baked_occlusion_mode",
     "normalized": "snd steamaudio baked occlusion mode",
-    "value": "4",
+    "value": "6",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_baked_occlusion_pathing_deviation_slope",
+    "normalized": "snd steamaudio baked occlusion pathing deviation slope",
+    "value": "0.1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -41240,9 +41910,99 @@
     "raw": ""
   },
   {
+    "name": "snd_steamaudio_baked_occlusion_probelookup_usealternate",
+    "normalized": "snd steamaudio baked occlusion probelookup usealternate",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "snd_steamaudio_baked_occlusion_reflection_factor",
     "normalized": "snd steamaudio baked occlusion reflection factor",
+    "value": "10",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_baked_occlusion_reflection_regularization",
+    "normalized": "snd steamaudio baked occlusion reflection regularization",
+    "value": "0.0001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_baked_occlusion_spatialfilter_mode",
+    "normalized": "snd steamaudio baked occlusion spatialfilter mode",
     "value": "1",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_baked_occlusion_spatialfilter_radius_factor",
+    "normalized": "snd steamaudio baked occlusion spatialfilter radius factor",
+    "value": "2",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_custombake_dimensions_outsidefield_bake_enabled",
+    "normalized": "snd steamaudio custombake dimensions outsidefield bake enabled",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_custombake_dimensions_size_and_inout_bake_enabled",
+    "normalized": "snd steamaudio custombake dimensions size and inout bake enabled",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_custombake_dimensions_smallsizefield_bake_enabled",
+    "normalized": "snd steamaudio custombake dimensions smallsizefield bake enabled",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_custombake_occlusion_bidirectional",
+    "normalized": "snd steamaudio custombake occlusion bidirectional",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_custombake_occlusion_numsimulations",
+    "normalized": "snd steamaudio custombake occlusion numsimulations",
+    "value": "2",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -41252,6 +42012,46 @@
   {
     "name": "snd_steamaudio_default_hrtf_volume_gain",
     "normalized": "snd steamaudio default hrtf volume gain",
+    "value": "0",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_diagnostic_baked_occlusion_single_probe",
+    "normalized": "snd steamaudio diagnostic baked occlusion single probe",
+    "value": "-1",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_dimensions_grid_height_max",
+    "normalized": "snd steamaudio dimensions grid height max",
+    "value": "100",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_dimensions_grid_height_spacing",
+    "normalized": "snd steamaudio dimensions grid height spacing",
+    "value": "0",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_steamaudio_dimensions_max_ray_length",
+    "normalized": "snd steamaudio dimensions max ray length",
     "value": "0",
     "module": "",
     "context": "convars",
@@ -41810,16 +42610,6 @@
     "raw": ""
   },
   {
-    "name": "snd_steamaudio_use_soundblocking_shapes_only",
-    "normalized": "snd steamaudio use soundblocking shapes only",
-    "value": "false",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "snd_stereo_speaker_pan_exponent",
     "normalized": "snd stereo speaker pan exponent",
     "value": "",
@@ -41893,6 +42683,46 @@
     "name": "snd_tensecondwarning_volume",
     "normalized": "snd tensecondwarning volume",
     "value": "0.04",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_tensecondwarning_volume_armsrace",
+    "normalized": "snd tensecondwarning volume armsrace",
+    "value": "0.010000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_tensecondwarning_volume_casual",
+    "normalized": "snd tensecondwarning volume casual",
+    "value": "0.010000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_tensecondwarning_volume_deathmatch",
+    "normalized": "snd tensecondwarning volume deathmatch",
+    "value": "0.010000001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "snd_tensecondwarning_volume_rush",
+    "normalized": "snd tensecondwarning volume rush",
+    "value": "0.010000001",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -42465,6 +43295,16 @@
     "value": "0",
     "module": "",
     "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "spawnBrokenGlass",
+    "normalized": "spawn broken glass",
+    "value": "",
+    "module": "",
+    "context": "commands",
     "source": "convars/convars.json",
     "line": 0,
     "raw": ""
@@ -43380,26 +44220,6 @@
     "raw": ""
   },
   {
-    "name": "surf_speed_fast",
-    "normalized": "surf speed fast",
-    "value": "3000",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "surf_speed_med",
-    "normalized": "surf speed med",
-    "value": "2000",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "surf_speed_slow",
     "normalized": "surf speed slow",
     "value": "50",
@@ -43523,6 +44343,16 @@
     "name": "sv_allow_annotations_access_level",
     "normalized": "sv allow annotations access level",
     "value": "1",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sv_allow_approximate_spawns",
+    "normalized": "sv allow approximate spawns",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -43933,6 +44763,26 @@
     "name": "sv_cheats",
     "normalized": "sv cheats",
     "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sv_clanid",
+    "normalized": "sv clanid",
+    "value": "0",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sv_clanserver_gms",
+    "normalized": "sv clanserver gms",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -44740,6 +45590,26 @@
     "raw": ""
   },
   {
+    "name": "sv_frame_snapshot_async_delete",
+    "normalized": "sv frame snapshot async delete",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sv_frame_snapshot_sort_entities",
+    "normalized": "sv frame snapshot sort entities",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "sv_freeze_camera_angles",
     "normalized": "sv freeze camera angles",
     "value": "0 0 0",
@@ -45482,17 +46352,7 @@
   {
     "name": "sv_mapvetopickvote_phase_duration",
     "normalized": "sv mapvetopickvote phase duration",
-    "value": "[1:5][2:15][3:20][4:10][5:10][6:5]",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "sv_mapvetopickvote_rnd",
-    "normalized": "sv mapvetopickvote rnd",
-    "value": "false",
+    "value": "[1:5][2:15][3:15][4:10][5:5][6:5][7:5]",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -45770,6 +46630,16 @@
     "raw": ""
   },
   {
+    "name": "sv_molotov_broken_glass_trap",
+    "normalized": "sv molotov broken glass trap",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "sv_mover_maxslope",
     "normalized": "sv mover maxslope",
     "value": "0.7",
@@ -45803,6 +46673,36 @@
     "name": "sv_mute_players_with_social_penalties",
     "normalized": "sv mute players with social penalties",
     "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sv_net_client_message_process_time_ms_drop",
+    "normalized": "sv net client message process time ms drop",
+    "value": "200",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sv_net_client_message_process_time_ms_warn",
+    "normalized": "sv net client message process time ms warn",
+    "value": "50",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sv_netprof_delta_sharing_temp",
+    "normalized": "sv netprof delta sharing temp",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -47000,6 +47900,16 @@
     "raw": ""
   },
   {
+    "name": "sv_spawn_random_nudge_offset",
+    "normalized": "sv spawn random nudge offset",
+    "value": "0",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "sv_spec_hear",
     "normalized": "sv spec hear",
     "value": "3",
@@ -47443,16 +48353,6 @@
     "name": "sv_tick_parallel_with_client",
     "normalized": "sv tick parallel with client",
     "value": "false",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "sv_tick_snapshot_sort_entities",
-    "normalized": "sv tick snapshot sort entities",
-    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -48610,6 +49510,16 @@
     "raw": ""
   },
   {
+    "name": "trigger_physics_debug",
+    "normalized": "trigger physics debug",
+    "value": "false",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "trusted_launch",
     "normalized": "trusted launch",
     "value": "0",
@@ -49010,6 +49920,26 @@
     "raw": ""
   },
   {
+    "name": "tv_encryptdata_key",
+    "normalized": "tv encryptdata key",
+    "value": "",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "tv_encryptdata_key_pub",
+    "normalized": "tv encryptdata key pub",
+    "value": "",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "tv_extended_logging",
     "normalized": "tv extended logging",
     "value": "false",
@@ -49310,6 +50240,16 @@
     "raw": ""
   },
   {
+    "name": "tv_playcast_slow_playback_fragment_count",
+    "normalized": "tv playcast slow playback fragment count",
+    "value": "3",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "tv_playcast_slow_playback_when_fragment_requests_fail",
     "normalized": "tv playcast slow playback when fragment requests fail",
     "value": "true",
@@ -49440,6 +50380,16 @@
     "raw": ""
   },
   {
+    "name": "tv_relaytextchat",
+    "normalized": "tv relaytextchat",
+    "value": "1",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "tv_relayvoice",
     "normalized": "tv relayvoice",
     "value": "true",
@@ -49473,16 +50423,6 @@
     "name": "tv_secure_bypass",
     "normalized": "tv secure bypass",
     "value": "false",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "tv_show_allchat",
-    "normalized": "tv show allchat",
-    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -49702,7 +50642,7 @@
   {
     "name": "ui_news_last_read_link",
     "normalized": "ui news last read link",
-    "value": "676253085555756223",
+    "value": "711161056325533826",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -49810,6 +50750,16 @@
     "raw": ""
   },
   {
+    "name": "ui_playsettings_flags_listen_rush",
+    "normalized": "ui playsettings flags listen rush",
+    "value": "0",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "ui_playsettings_flags_listen_scrimcomp2v2",
     "normalized": "ui playsettings flags listen scrimcomp2v2",
     "value": "0",
@@ -49890,6 +50840,16 @@
     "raw": ""
   },
   {
+    "name": "ui_playsettings_flags_official_rush",
+    "normalized": "ui playsettings flags official rush",
+    "value": "0",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "ui_playsettings_flags_official_scrimcomp2v2",
     "normalized": "ui playsettings flags official scrimcomp2v2",
     "value": "0",
@@ -49962,7 +50922,7 @@
   {
     "name": "ui_playsettings_maps_listen_casual",
     "normalized": "ui playsettings maps listen casual",
-    "value": "mg_de_inferno",
+    "value": "mg_de_mirage",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -50003,6 +50963,16 @@
     "name": "ui_playsettings_maps_listen_retakes",
     "normalized": "ui playsettings maps listen retakes",
     "value": "mg_de_dust2",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ui_playsettings_maps_listen_rush",
+    "normalized": "ui playsettings maps listen rush",
+    "value": "mg_rush_001",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -50060,9 +51030,19 @@
     "raw": ""
   },
   {
+    "name": "ui_playsettings_maps_official_rush",
+    "normalized": "ui playsettings maps official rush",
+    "value": "mg_rush_001",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "ui_playsettings_maps_workshop",
     "normalized": "ui playsettings maps workshop",
-    "value": "",
+    "value": "@workshop/3222291463/aim_map_classic",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -50192,7 +51172,7 @@
   {
     "name": "ui_show_unlock_competitive_alert",
     "normalized": "ui show unlock competitive alert",
-    "value": "",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -50202,7 +51182,7 @@
   {
     "name": "ui_steam_overlay_notification_position",
     "normalized": "ui steam overlay notification position",
-    "value": "bottomleft",
+    "value": "topright",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -50232,7 +51212,7 @@
   {
     "name": "ui_vanitysetting_loadoutslot_ct",
     "normalized": "ui vanitysetting loadoutslot ct",
-    "value": "rifle2",
+    "value": "rifle4",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -50402,7 +51382,7 @@
   {
     "name": "videocfg_ao_detail",
     "normalized": "videocfg ao detail",
-    "value": "2",
+    "value": "3",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -50432,7 +51412,7 @@
   {
     "name": "videocfg_particle_detail",
     "normalized": "videocfg particle detail",
-    "value": "2",
+    "value": "3",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -50442,7 +51422,7 @@
   {
     "name": "videocfg_shadow_quality",
     "normalized": "videocfg shadow quality",
-    "value": "2",
+    "value": "3",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51072,7 +52052,7 @@
   {
     "name": "volume",
     "normalized": "volume",
-    "value": "0.269608",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51203,6 +52183,16 @@
     "name": "volume_fog_width",
     "normalized": "volume fog width",
     "value": "240",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "vprof_all_threads",
+    "normalized": "vprof all threads",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51520,19 +52510,9 @@
     "raw": ""
   },
   {
-    "name": "weapon_debug_spread_gap",
-    "normalized": "weapon debug spread gap",
-    "value": "0.67",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "weapon_debug_spread_show",
     "normalized": "weapon debug spread show",
-    "value": "0",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51663,16 +52643,6 @@
     "name": "webapi_values_max_pool_size_mb",
     "normalized": "webapi values max pool size mb",
     "value": "400",
-    "module": "",
-    "context": "convars",
-    "source": "convars/convars.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "wind_system_debug_volumes",
-    "normalized": "wind system debug volumes",
-    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
