@@ -111,7 +111,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "CalcSpread",
         module: "client.dll",
-        needle: "48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 41 54 41 55 41 56 41 57 48 81 EC ? ? ? ? 4C 63 EA",
+        needle: "48 89 5C 24 08 57 48 83 EC 40 F2 0F 10 05 ? ? ? ? 48 8B DA 8B 05",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -356,7 +356,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "CreateMove",
         module: "client.dll",
-        needle: "48 8B C4 4C 89 40 18 48 89 48 08 55 53 41 54 41 55",
+        needle: "40 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC",
         resolve: NONE,
         extra_off: 0,
         prototype: "double __fastcall sub_180C5E7F0(__int64 a1, unsigned int a2, __int64 a3)",
@@ -378,7 +378,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern { name: "GetAttributeDefByName",                  module: "client.dll", needle: "48 89 5C 24 10 48 89 6C 24 18 57 41 56 41 57 48 83 EC 60 48 8D 05", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GetEntityByIndex",                       module: "client.dll", needle: "4C 8D 49 ? 81 FA", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "HandleTeamIntro",                        module: "client.dll", needle: "48 83 EC ? ? ? ? ? 44 38 89", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "RemoveLegs",                             module: "client.dll", needle: "40 55 53 56 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? F2 0F 10 42", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "RemoveLegs",                             module: "client.dll", needle: "40 55 53 56 41 56 41 57 48 8D AC 24 00 FC FF FF 48 81 EC 00 05 00 00 49 8B D9", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "SendChatMessage",                        module: "client.dll", needle: "E8 ? ? ? ? 49 8B 4E 20 BA ? ? ? ?", resolve: REL32_1, extra_off: 0, prototype: "" },
     Pattern { name: "SetDynamicAttributeValue_raw",           module: "client.dll", needle: "48 89 6C 24 ? 57 41 56 41 57 48 81 EC ? ? ? ? 48 8B FA C7 44 24 20 00 00 00 00 4D 8B F8", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "SetMeshGroupMask",                       module: "client.dll", needle: "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8D 99 ? ? ? ? 48 8B 71", resolve: NONE, extra_off: 0, prototype: "" },
@@ -504,7 +504,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     },
     Pattern { name: "DrawOverHead",                         module: "client.dll", needle: "40 53 48 83 EC ? 48 8B D9 83 FA ? 75 ? 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 8B 10", resolve: NONE, extra_off: 0, prototype: "unsigned __int8 __fastcall sub_180A66CF0(__int64 a1, unsigned int a2)" },
     Pattern { name: "DrawScopeOverlay",                     module: "client.dll", needle: "48 8B C4 53 57 48 83 EC ? 48 8B FA", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall sub_18085D530(__int64 a1, __int64 a2)" },
-    Pattern { name: "DrawSmokeArray",                     module: "client.dll", needle: "48 89 54 24 10 55 41 54 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B E2 48 8D 0D ? ? ? ? BA FF FF FF FF", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall sub_180CB4190(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, unsigned int *a6)" },
+    Pattern { name: "DrawSmokeArray",                     module: "client.dll", needle: "48 89 54 24 10 55 41 54 48 8D AC 24", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall sub_180CB4190(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, unsigned int *a6)" },
     Pattern {
         name: "DrawSmokeVertex",
         module: "client.dll",
@@ -533,7 +533,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     },
     Pattern { name: "FindHudElement",                       module: "client.dll", needle: "48 8D 15 ? ? ? ? 45 33 C0 B9 ? ? ? ? FF 15 ? ? ? ? EB ? 48 8B 15", resolve: NONE, extra_off: 0, prototype: "_QWORD **__fastcall sub_180DC1D50(__int64 a1, unsigned __int8 a2)" },
     Pattern { name: "FindSOCache",                          module: "client.dll", needle: "48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B D9 8B 0A", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall sub_18181F080(__int64 a1, int *a2, __int64 a3, __int64 a4)" },
-    Pattern { name: "FlashOverlay",                         module: "client.dll", needle: "85 D2 0F 88 ?? ?? ?? ?? 48 89 4C 24 08 55 53 41 55", resolve: NONE, extra_off: 0, prototype: "void __fastcall sub_180DAB2C0(__int64 a1, int a2)" }, // Tightened: 2→1
+    Pattern { name: "FlashOverlay",                         module: "client.dll", needle: "40 55 41 55 41 57 48 8D 6C 24 ? 48 81 EC", resolve: NONE, extra_off: 0, prototype: "void __fastcall sub_180DAB2C0(__int64 a1, int a2)" }, // Tightened: 2→1
     Pattern { name: "ForceButtonsDown",                     module: "client.dll", needle: "40 57 41 56 48 83 EC 58 83 BA 38 04 00 00 03", resolve: NONE, extra_off: 0, prototype: "void __fastcall sub_1809D0130(_QWORD *a1, __int64 a2)" },
     Pattern { name: "FrameStageNotify",        module: "client.dll",  needle: "48 89 5C 24 ? 48 89 6C 24 ? 57 48 83 EC ? 48 8B F9 33 ED", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern {
@@ -966,7 +966,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     },
 
     // --- cspatterns.dev additions (verified 07/06/2026) -----------------------
-    Pattern { name: "OverrideView",                                  module: "client.dll", needle: "40 57 48 83 EC ? 48 8B FA E8 ? ? ? ? BA", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "OverrideView",                                  module: "client.dll", needle: "40 57 48 83 EC 40 48 8B FA E8 ? ? ? ? 4C 8B D0 48 85 C0 0F 84", resolve: NONE, extra_off: 0, prototype: "" },
     // PopupEventHandle removed: alias of PanoramaEvent (same address, identical needle).
     Pattern { name: "InitTraceInfo",                                 module: "client.dll", needle: "40 55 41 55 41 57 48 83 EC", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GetTraceInfo_v2",                               module: "client.dll", needle: "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall sub_180844F90(__int64 a1, __int64 a2, float a3, unsigned __int64 *a4)" },
