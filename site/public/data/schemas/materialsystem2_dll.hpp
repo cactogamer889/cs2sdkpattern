@@ -3,7 +3,7 @@
 // module:        materialsystem2.dll
 // classes:       15
 // enums:         5
-// generated_at:  2026-09-23T18:33:40.043527600+00:00
+// generated_at:  2026-09-23T18:40:26.890040500+00:00
 //
 // Use:
 //   auto* pawn = reinterpret_cast<C_CSPlayerPawn*>(addr);
@@ -85,6 +85,57 @@ namespace materialsystem2 {
         SCHEMA_FIELD(PostProcessingLocalExposureParameters_t, m_localExposureParams                           , 0x148) // PostProcessingLocalExposureParameters_t
     };
 
+    // PostProcessingBloomParameters_t
+    //   fields: 16
+    //   size: 0x88
+    //   @MGetKV3ClassDefaults
+    class PostProcessingBloomParameters_t {
+    public:
+        SCHEMA_FIELD(BloomBlendMode_t                , m_blendMode                                     , 0x0) // BloomBlendMode_t
+        SCHEMA_FIELD(float                           , m_flBloomStrength                               , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_flScreenBloomStrength                         , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_flBlurBloomStrength                           , 0xC) // float32
+        SCHEMA_FIELD(float                           , m_flBloomThreshold                              , 0x10) // float32
+        SCHEMA_FIELD(float                           , m_flBloomThresholdWidth                         , 0x14) // float32
+        SCHEMA_FIELD(float                           , m_flSkyboxBloomStrength                         , 0x18) // float32
+        SCHEMA_FIELD(float                           , m_flBloomStartValue                             , 0x1C) // float32
+        SCHEMA_FIELD(float                           , m_flComputeBloomStrength                        , 0x20) // float32
+        SCHEMA_FIELD(float                           , m_flComputeBloomThreshold                       , 0x24) // float32
+        SCHEMA_FIELD(float                           , m_flComputeBloomRadius                          , 0x28) // float32
+        SCHEMA_FIELD(float                           , m_flComputeBloomEffectsScale                    , 0x2C) // float32
+        SCHEMA_FIELD(float                           , m_flComputeBloomLensDirtStrength                , 0x30) // float32
+        SCHEMA_FIELD(float                           , m_flComputeBloomLensDirtBlackLevel              , 0x34) // float32
+        SCHEMA_FIELD(float                           , m_flBlurWeight                                  , 0x38) // float32[5]
+        SCHEMA_FIELD(::Vector                        , m_vBlurTint                                     , 0x4C) // Vector[5]
+    };
+
+    // MaterialParamFloat_t
+    //   fields: 1
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class MaterialParamFloat_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flValue                                       , 0x8) // float32
+    };
+
+    // MaterialParamString_t
+    //   fields: 1
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class MaterialParamString_t {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_value                                         , 0x8) // CUtlString
+    };
+
+    // MaterialParamVector_t
+    //   fields: 1
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class MaterialParamVector_t {
+    public:
+        SCHEMA_FIELD(::Vector4D                      , m_value                                         , 0x8) // Vector4D
+    };
+
     // MaterialParam_t
     //   fields: 1
     //   size: 0x8
@@ -92,6 +143,38 @@ namespace materialsystem2 {
     class MaterialParam_t {
     public:
         SCHEMA_FIELD(::CUtlString                    , m_name                                          , 0x0) // CUtlString
+    };
+
+    // MaterialParamInt_t
+    //   fields: 1
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class MaterialParamInt_t {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nValue                                        , 0x8) // int32
+    };
+
+    // MaterialParamTexture_t
+    //   fields: 1
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class MaterialParamTexture_t {
+    public:
+        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCTextureBase>, m_pValue                                        , 0x8) // CStrongHandle<InfoForResourceTypeCTextureBase>
+    };
+
+    // PostProcessingVignetteParameters_t
+    //   fields: 6
+    //   size: 0x24
+    //   @MGetKV3ClassDefaults
+    class PostProcessingVignetteParameters_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flVignetteStrength                            , 0x0) // float32
+        SCHEMA_FIELD(::Vector2D                      , m_vCenter                                       , 0x4) // Vector2D
+        SCHEMA_FIELD(float                           , m_flRadius                                      , 0xC) // float32
+        SCHEMA_FIELD(float                           , m_flRoundness                                   , 0x10) // float32
+        SCHEMA_FIELD(float                           , m_flFeather                                     , 0x14) // float32
+        SCHEMA_FIELD(::Vector                        , m_vColorTint                                    , 0x18) // Vector
     };
 
     // PostProcessingTonemapParameters_t
@@ -117,24 +200,6 @@ namespace materialsystem2 {
         SCHEMA_FIELD(float                           , m_flMaxHighlightLum                             , 0x38) // float32
     };
 
-    // MaterialParamBuffer_t
-    //   fields: 1
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class MaterialParamBuffer_t {
-    public:
-        SCHEMA_FIELD(::CUtlBinaryBlock               , m_value                                         , 0x8) // CUtlBinaryBlock
-    };
-
-    // MaterialParamString_t
-    //   fields: 1
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class MaterialParamString_t {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_value                                         , 0x8) // CUtlString
-    };
-
     // PostProcessingFogScatteringParameters_t
     //   fields: 8
     //   size: 0x20
@@ -151,79 +216,6 @@ namespace materialsystem2 {
         SCHEMA_FIELD(float                           , m_fWaterDepthBlurRadius                         , 0x1C) // float32
     };
 
-    // PostProcessingBloomParameters_t
-    //   fields: 16
-    //   size: 0x88
-    //   @MGetKV3ClassDefaults
-    class PostProcessingBloomParameters_t {
-    public:
-        SCHEMA_FIELD(BloomBlendMode_t                , m_blendMode                                     , 0x0) // BloomBlendMode_t
-        SCHEMA_FIELD(float                           , m_flBloomStrength                               , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_flScreenBloomStrength                         , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_flBlurBloomStrength                           , 0xC) // float32
-        SCHEMA_FIELD(float                           , m_flBloomThreshold                              , 0x10) // float32
-        SCHEMA_FIELD(float                           , m_flBloomThresholdWidth                         , 0x14) // float32
-        SCHEMA_FIELD(float                           , m_flSkyboxBloomStrength                         , 0x18) // float32
-        SCHEMA_FIELD(float                           , m_flBloomStartValue                             , 0x1C) // float32
-        SCHEMA_FIELD(float                           , m_flComputeBloomStrength                        , 0x20) // float32
-        SCHEMA_FIELD(float                           , m_flComputeBloomThreshold                       , 0x24) // float32
-        SCHEMA_FIELD(float                           , m_flComputeBloomRadius                          , 0x28) // float32
-        SCHEMA_FIELD(float                           , m_flComputeBloomEffectsScale                    , 0x2C) // float32
-        SCHEMA_FIELD(float                           , m_flComputeBloomLensDirtStrength                , 0x30) // float32
-        SCHEMA_FIELD(float                           , m_flComputeBloomLensDirtBlackLevel              , 0x34) // float32
-        SCHEMA_FIELD(float                           , m_flBlurWeight                                  , 0x38) // float32[5]
-        SCHEMA_FIELD(::Vector                        , m_vBlurTint                                     , 0x4C) // Vector[5]
-    };
-
-    // MaterialParamTexture_t
-    //   fields: 1
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class MaterialParamTexture_t {
-    public:
-        SCHEMA_FIELD(CStrongHandle<InfoForResourceTypeCTextureBase>, m_pValue                                        , 0x8) // CStrongHandle<InfoForResourceTypeCTextureBase>
-    };
-
-    // MaterialParamVector_t
-    //   fields: 1
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class MaterialParamVector_t {
-    public:
-        SCHEMA_FIELD(::Vector4D                      , m_value                                         , 0x8) // Vector4D
-    };
-
-    // MaterialParamInt_t
-    //   fields: 1
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class MaterialParamInt_t {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nValue                                        , 0x8) // int32
-    };
-
-    // PostProcessingLocalContrastParameters_t
-    //   fields: 5
-    //   size: 0x14
-    //   @MGetKV3ClassDefaults
-    class PostProcessingLocalContrastParameters_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flLocalContrastStrength                       , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_flLocalContrastEdgeStrength                   , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_flLocalContrastVignetteStart                  , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_flLocalContrastVignetteEnd                    , 0xC) // float32
-        SCHEMA_FIELD(float                           , m_flLocalContrastVignetteBlur                   , 0x10) // float32
-    };
-
-    // MaterialParamFloat_t
-    //   fields: 1
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class MaterialParamFloat_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flValue                                       , 0x8) // float32
-    };
-
     // PostProcessingLocalExposureParameters_t
     //   fields: 4
     //   size: 0x10
@@ -234,20 +226,6 @@ namespace materialsystem2 {
         SCHEMA_FIELD(float                           , m_fHighlightOffsetEV                            , 0x4) // float32
         SCHEMA_FIELD(float                           , m_fSigma                                        , 0x8) // float32
         SCHEMA_FIELD(float                           , m_fBoostLocalContrast                           , 0xC) // float32
-    };
-
-    // PostProcessingVignetteParameters_t
-    //   fields: 6
-    //   size: 0x24
-    //   @MGetKV3ClassDefaults
-    class PostProcessingVignetteParameters_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flVignetteStrength                            , 0x0) // float32
-        SCHEMA_FIELD(::Vector2D                      , m_vCenter                                       , 0x4) // Vector2D
-        SCHEMA_FIELD(float                           , m_flRadius                                      , 0xC) // float32
-        SCHEMA_FIELD(float                           , m_flRoundness                                   , 0x10) // float32
-        SCHEMA_FIELD(float                           , m_flFeather                                     , 0x14) // float32
-        SCHEMA_FIELD(::Vector                        , m_vColorTint                                    , 0x18) // Vector
     };
 
     // MaterialResourceData_t
@@ -270,6 +248,28 @@ namespace materialsystem2 {
         SCHEMA_FIELD(CUtlVector<MaterialParamTexture_t>, m_textureAttributes                             , 0xE8) // CUtlVector<MaterialParamTexture_t>
         SCHEMA_FIELD(CUtlVector<MaterialParamString_t>, m_stringAttributes                              , 0x100) // CUtlVector<MaterialParamString_t>
         SCHEMA_FIELD(CUtlVector<CUtlString>          , m_renderAttributesUsed                          , 0x118) // CUtlVector<CUtlString>
+    };
+
+    // PostProcessingLocalContrastParameters_t
+    //   fields: 5
+    //   size: 0x14
+    //   @MGetKV3ClassDefaults
+    class PostProcessingLocalContrastParameters_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flLocalContrastStrength                       , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_flLocalContrastEdgeStrength                   , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_flLocalContrastVignetteStart                  , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_flLocalContrastVignetteEnd                    , 0xC) // float32
+        SCHEMA_FIELD(float                           , m_flLocalContrastVignetteBlur                   , 0x10) // float32
+    };
+
+    // MaterialParamBuffer_t
+    //   fields: 1
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class MaterialParamBuffer_t {
+    public:
+        SCHEMA_FIELD(::CUtlBinaryBlock               , m_value                                         , 0x8) // CUtlBinaryBlock
     };
 
     // KV3 ID type - used for material system KV3 loading

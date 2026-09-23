@@ -48,6 +48,9 @@ pub fn render_json(map: &VTableMap) -> Result<String> {
                             "vtable_rva": info.vtable_rva,
                             "vtable_module": info.vtable_module,
                             "rtti_class": info.rtti_class,
+                            // true = RTTI-swept class table (not a registered
+                            // interface); the site splits Interfaces vs VTables on it.
+                            "synthetic": info.synthetic,
                             "methods": methods,
                         }),
                     )

@@ -1,0 +1,62 @@
+    [SetSignonState] fn 0x5f6e0 rva 0x602e0 prev=0xcc
+      L=40 n=1
+  lit b'CNetworkGameClient::SetSignonState: start %i' xrefs-in-fn ['0x5f74e', '0x5f74f']
+  lit b'CNetworkGameClient::SetSignonState: end %i' xrefs-in-fn ['0x5f96a', '0x5f96b', '0x5fc10', '0x5fc11']
+    [ProcessServerInfo] fn 0x69650 rva 0x6a250 prev=0xcc
+      L=40 n=1
+    [TB-server/x0x21412c] fn 0x2140f0 rva 0x214cf0 prev=0x38
+      L=40 n=9
+      L=48 n=5
+      L=32 n=10
+      L=56 n=4
+      L=64 n=4
+      L=24 n=18
+      L=72 n=4
+      L=80 n=4
+      L=96 n=1
+  CJB lit b'jump_recently_pressed' xrefs ['0xaec63', '0xaec64']
+    [CJB] fn 0xaec00 rva 0xaf800 prev=0xcc
+      L=40 n=1
+  H trampoline n=1 offs=['0x115135c']
+  jmp target 0x10d9a30 first=0x48 prev=0xcc
+    [SDAV] fn 0x10d9a30 rva 0x10da630 prev=0xcc
+      L=40 n=2
+      L=48 n=2
+      L=32 n=2
+      L=56 n=2
+      L=64 n=2
+      L=24 n=2
+      L=72 n=2
+      L=80 n=2
+      L=96 n=2
+      L=120 n=2
+      L=160 n=1
+  SC lit 0x1804743a0 b'%d channels, %d bits per sample, %d Hz\n' xrefs ['0x333840', '0x333841']
+    [SoundChannel] fn 0x333590 rva 0x334190 prev=0xcc
+      L=40 n=1
+  IAT 0x181768448
+  exact "round_start" lit 0x18178e768 xrefs ['0x1b6922', '0x1b6923', '0x1dca65', '0x1dca66', '0x1eceb8', '0x1eceb9', '0x28e75c', '0x28e75d', '0x298c4f', '0x298c50', '0x3345e2', '0x3345e3', '0x95ae46', '0x95ae47', '0xd1d03f', '0xd1d040', '0xd31dae', '0xd31daf', '0xd32c5e', '0xd32c5f', '0xdd995d', '0xdd995e', '0x108a569', '0x108a56a', '0x108e2e9', '0x108e2ea']
+  exact "round_end" lit 0x18178dba0 xrefs ['0x1b6904', '0x1b6905', '0x1ca9ee', '0x1ca9ef', '0x1cf181', '0x1cf182', '0x1dc3f9', '0x1dc3fa', '0x1eced0', '0x1eced1', '0x2aef61', '0x2aef62', '0x2c3440', '0x2c3441', '0x2f58c6', '0x2f58c7', '0x2f7885', '0x2f7886', '0x334623', '0x334624', '0x9495fd', '0x9495fe', '0xdd9938', '0xdd9939']
+  cand9 0x108e1f0: rs=2 re=0 iat=0
+  cand9 0x108a550: rs=2 re=0 iat=0
+  cand9 0xdd96f0: rs=2 re=2 iat=0
+  cand9 0xd32bf0: rs=2 re=0 iat=0
+  cand9 0xd31d40: rs=4 re=0 iat=0
+  cand9 0xd1d030: rs=2 re=0 iat=0
+  cand9 0x95ade0: rs=2 re=0 iat=0
+  cand9 0x9495e0: rs=0 re=2 iat=0
+  cand9 0x3345b0: rs=2 re=2 iat=0
+  cand9 0x2f7860: rs=0 re=2 iat=0
+  cand9 0x2f5680: rs=0 re=4 iat=0
+  cand9 0x2c3430: rs=0 re=2 iat=0
+  cand9 0x2aecb0: rs=0 re=2 iat=0
+  cand9 0x298bf0: rs=2 re=0 iat=1
+  cand9 0x28e690: rs=2 re=0 iat=2
+  cand9 0x1ecea0: rs=2 re=2 iat=0
+  cand9 0x1dc3a0: rs=2 re=2 iat=0
+  cand9 0x1cf0b0: rs=0 re=2 iat=0
+  cand9 0x1ca9c0: rs=0 re=2 iat=0
+  cand9 0x1b68d0: rs=2 re=2 iat=0
+  DB_K start 0x1ca9c0: rs=0 re=2 iat=0 n=1
+    [SteamBan/DB] fn 0x1ca9c0 rva 0x1cb5c0 prev=0xcc
+      L=40 n=1

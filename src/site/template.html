@@ -748,7 +748,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const hex = v => v == null || v === '' ? '' : '0x' + Number(v).toString(16).toUpperCase();
 
 let DATA = null, P, O, PB, BT, M, LG, CV, GE, VT, SC, EN, FE, WP, EG, CMP, MISSING, patternsList;
-let VT_SLOTS_UNUSED = null, XG = null;
+let XG = null;
 
 const ENDPOINTS = {
   patterns: '/data/patterns/patterns.json', offsets: '/data/offsets/offsets.json',
@@ -925,6 +925,33 @@ function bindPager(container) {
   });
 }
 
+/* ---------- smooth max-height expand (cards + table detail rows) ---------- */
+function setExpanded(box, open) {
+  const inner = box.querySelector('.card-body') || box.querySelector('.vt-xin') || box.firstElementChild || box;
+  if (open) {
+    box.classList.add('open');
+    inner.style.maxHeight = inner.scrollHeight + 'px';
+    const end = e => {
+      if (e.target === inner && box.classList.contains('open')) { inner.style.maxHeight = 'none'; inner.removeEventListener('transitionend', end); }
+    };
+    inner.addEventListener('transitionend', end);
+  } else {
+    if (inner.style.maxHeight === 'none' || !inner.style.maxHeight) inner.style.maxHeight = inner.scrollHeight + 'px';
+    void inner.offsetHeight;
+    box.classList.remove('open');
+    inner.style.maxHeight = '0px';
+  }
+}
+function toggleCard(card) { setExpanded(card, !card.classList.contains('open')); }
+function bindCards(root) {
+  (root || document).querySelectorAll('[data-card]').forEach(card => {
+    const head = card.querySelector('.card-head');
+    if (!head || head.dataset.bound) return;
+    head.dataset.bound = '1';
+    head.addEventListener('click', () => toggleCard(card));
+  });
+}
+
 /* ---------- fuzzy search helpers (instant, case-insensitive, cross-section) ---------- */
 function fuzzyMatch(q, hay) {
   q = String(q ?? '').toLowerCase().trim();
@@ -947,11 +974,8 @@ function searchGroups() {
   (patternsList || []).forEach(p => add('signatures', `${p.name} ${p.module} ${p.pattern}`));
   for (const [m, v] of Object.entries(O || {})) for (const n of Object.keys(v || {})) add('offsets', `${n} ${m}`);
   for (const [m, v] of Object.entries(BT || {})) for (const n of Object.keys(v || {})) add('buttons', `${n} ${m}`);
-  for (const [m, ifs] of Object.entries(VT?.modules || {})) for (const [n, i] of Object.entries(ifs || {})) {
-    add('vtsec', `${n} ${i?.rtti_class || ''} ${m}`);
-    const ms = Array.isArray(i?.methods) ? i.methods : Object.values(i?.methods || {});
-    ms.forEach(x => { if (x?.name) add('vtsec', `${x.name} ${n} ${m}`); });
-  }
+  // vtables: index class/module names only — indexing all 412k method names would bloat the search index.
+  for (const it of (VT_INDEX || [])) add('vtsec', it.hay);
   g.vtables = g.vtsec || [];
   for (const [m, d] of Object.entries(SC || {})) for (const c of (d.classes || [])) add('classes', `${c.name} ${m}`);
   [...(CV.convars || []), ...(CV.commands || [])].forEach(c => add('convars', `${c.name} ${c.value ?? ''} ${c.description ?? ''}`));
@@ -998,23 +1022,12 @@ function tabCount(id) {
     default: return null;
   }
 }
-function countInterfaces() { let n = 0; for (const m of Object.values(VT.modules || {})) n += Object.keys(m || {}).length; return n; }
+function countInterfaces() { return VT_STATS ? VT_STATS.vtables : 0; }
 
-function vtInterfaces() {
-  const out = [];
-  for (const [mod, ifaces] of Object.entries(VT.modules || {})) {
-    for (const [name, info] of Object.entries(ifaces || {})) {
-      const ms = Array.isArray(info?.methods) ? info.methods : Object.values(info?.methods || {});
-      out.push({ mod, name, info: info || {}, rtti: info?.rtti_class || '', ms });
-    }
-  }
-  out.sort((a, b) => b.ms.length - a.ms.length || a.name.localeCompare(b.name));
-  return out;
-}
-function countVtSlots() {
-  if (VT_SLOTS == null) { VT_SLOTS = 0; for (const it of vtInterfaces()) VT_SLOTS += it.ms.length; }
-  return VT_SLOTS;
-}
+/* flat index of every vtable: [{ mod, cls, info, ms, slots, named, hx, rtti, vmod, hay }] — built once, never re-parsed */
+function vtInterfaces() { return VT_INDEX || []; }
+function countVtSlots() { return VT_STATS ? VT_STATS.slots : 0; }
+function countVtNamed() { return VT_STATS ? VT_STATS.named : 0; }
 function countClasses() { let n = 0; for (const m of Object.values(SC)) n += (m.classes || []).length; return n; }
 function countNetMessages() { let n = 0; for (const m of Object.values(PB)) n += Object.keys(m || {}).length; return n; }
 
@@ -1059,8 +1072,8 @@ function itemsForTab(tab) {
     }
     case 'vtsec': {
       const per = new Map();
-      for (const it of vtInterfaces()) { const e = per.get(it.mod) || { c: 0, s: 0 }; e.c++; e.s += it.ms.length; per.set(it.mod, e); }
-      return [...per.entries()].map(([m, e]) => ({ id: m, label: m, meta: `${e.c} cls · ${e.s}` })).sort((a, b) => b.meta.localeCompare(a.meta));
+      for (const it of (VT_INDEX || [])) { const e = per.get(it.mod) || { c: 0, s: 0 }; e.c++; e.s += it.slots; per.set(it.mod, e); }
+      return [...per.entries()].map(([m, e]) => ({ id: m, label: m, meta: `${e.c.toLocaleString()} cls · ${e.s.toLocaleString()}` })).sort((a, b) => b.label.length - a.label.length || b.label.localeCompare(a.label));
     }
     default: return null;
   }
@@ -1068,9 +1081,11 @@ function itemsForTab(tab) {
 
 function setTab(tab) {
   state.tab = tab; state.item = null; state.resolve = 'all'; state.q = ''; state.itemQ = ''; state.page = 1; state.patternDetail = null;
+  state.subtab = null; state.vtFilter = '';
   document.getElementById('items-search').value = '';
   document.getElementById('gsearch').value = '';
   renderSideTabs(); renderItems(); renderMain();
+  if (tab === 'vtsec' || tab === 'vtables') ensureVTables();
 }
 
 function renderItems() {
@@ -1080,12 +1095,16 @@ function renderItems() {
   if (!items) { label.textContent = ''; box.innerHTML = ''; return; }
   label.textContent = ['signatures', 'offsets', 'buttons', 'netmessages', 'vtsec'].includes(state.tab) ? 'Modules' : state.tab === 'vtables' ? 'Interfaces' : state.tab === 'classes' ? 'Classes' : 'Items';
   const filt = items.filter(i => fuzzyMatch(state.itemQ, i.label));
+  const MAX_SIDE = 500;
+  const hidden = Math.max(0, filt.length - MAX_SIDE);
+  const shown = hidden ? filt.slice(0, MAX_SIDE) : filt;
   let html = `<button class="side-item all ${state.item === null ? 'active' : ''}" data-item="">All</button>`;
-  if (!filt.length) html += `<div class="side-empty">No matches.</div>`;
-  html += filt.map(i =>
+  if (!shown.length) html += `<div class="side-empty">No matches.</div>`;
+  html += shown.map(i =>
     `<button class="side-item ${state.item === i.id ? 'active' : ''}" data-item="${esc(i.id)}">
        <span class="trunc">${esc(i.label)}</span><span class="meta">${i.meta ?? ''}</span>
      </button>`).join('');
+  if (hidden) html += `<div class="side-empty">+${hidden.toLocaleString()} more — type to filter</div>`;
   box.innerHTML = html;
 }
 
@@ -1437,6 +1456,7 @@ function renderOverview() {
 
 /* ---------- interfaces (vtables) ---------- */
 function renderVtables() {
+  if (!VT_INDEX) { setTitle('Interfaces', 'loading…'); $body.innerHTML = vtLoadingHTML('Interfaces'); return; }
   const q = state.q.toLowerCase();
   if (state.item) {
     // Show methods of a specific interface
@@ -1450,25 +1470,22 @@ function renderVtables() {
       <div class="back-row"><button class="btn-back" data-vt-back>‹ back to interfaces</button></div>
       <div class="toolbar"><div class="count"><b>${rows.length}</b> slots</div><div class="dim">RTTI: ${esc(info.rtti_class || 'unknown')}</div></div>
       <table class="list"><thead><tr><th style="width:70px">Slot</th><th>Method Name</th><th>Module</th></tr></thead><tbody>
-      ${rows.map(m => `<tr><td class="addr">[${m.index}]</td><td class="name mono">${esc(m.name || 'method_' + m.index)}</td><td class="mod"><span class="modtag">${esc(mod)}</span></td></tr>`).join('') || '<tr><td colspan="3" class="empty">no methods</td></tr>'}
+      ${rows.map(m => `<tr><td class="addr">[${m.index}]</td><td class="name mono">${esc(m.name || 'method_' + m.index)}</td><td class="mod"><span class="modtag">${esc(m.module || mod)}</span></td></tr>`).join('') || '<tr><td colspan="3" class="empty">no methods</td></tr>'}
       </tbody></table>`;
     $body.querySelector('[data-vt-back]').onclick = () => { state.item = null; state.page = 1; renderMain(); };
     return;
   }
   // List all interfaces grouped by module
   setTitle('Interfaces', 'all modules');
-  let allIfaces = [];
-  for (const [mod, ifaces] of Object.entries(VT.modules || {})) {
-    for (const [name, info] of Object.entries(ifaces || {})) {
-      const ms = Array.isArray(info.methods) ? info.methods : Object.values(info.methods || {});
-      if (!mq(name, mod, info.rtti_class || '')) continue;
-      allIfaces.push({ mod, name, rtti: info.rtti_class || '', count: ms.length, named: ms.filter(m => m.name && !m.name.startsWith('method_')).length });
-    }
+  const allIfaces = [];
+  for (const it of VT_INDEX) {
+    if (!mq(it.cls, it.mod, it.rtti)) continue;
+    allIfaces.push({ mod: it.mod, name: it.cls, rtti: it.rtti, count: it.slots, named: it.named });
   }
   allIfaces.sort((a, b) => b.named - a.named || b.count - a.count || a.name.localeCompare(b.name));
   const p = paged(allIfaces);
   $body.innerHTML = `
-    <div class="toolbar"><div class="count"><b>${allIfaces.length}</b> interfaces</div></div>
+    <div class="toolbar"><div class="count"><b>${allIfaces.length.toLocaleString()}</b> interfaces</div></div>
     <table class="list"><thead><tr><th>Interface</th><th style="width:160px">Module</th><th style="width:100px">RTTI Class</th><th style="width:70px">Slots</th><th style="width:70px">Named</th></tr></thead><tbody>
     ${p.rows.map(r => `<tr class="pat-row" data-vt-row="${esc(r.mod)}::${esc(r.name)}" style="cursor:pointer"><td class="name mono">${esc(r.name)}</td><td class="mod"><span class="modtag">${esc(r.mod)}</span></td><td class="dim">${esc(r.rtti)}</td><td class="addr">${r.count}</td><td>${r.named ? `<span style="color:var(--green)">${r.named}</span>` : '<span class="dim">0</span>'}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">no interfaces</td></tr>'}
     </tbody></table>${pagerHTML(p)}`;
@@ -1481,57 +1498,94 @@ function renderVtables() {
     bindPager($body);
 }
 
-/* ---------- VTables section (data: /data/interfaces/vtables.json) ---------- */
+/* ---------- VTables section — IDA-style browser (/data/interfaces/vtables.json, 31.8 MB) ---------- */
+function vtDetailHTML(idx) {
+  const it = VT_INDEX[idx];
+  if (!it) return '';
+  const ms = it.ms || [];
+  return `<div class="vt-meta mono">RTTI: ${esc(it.rtti || 'unknown')} · ${esc(it.vmod)}${hex(it.info.vtable_rva ?? 0)} · ${ms.length.toLocaleString()} slots</div>
+    <table class="fields"><thead><tr><th style="width:56px">#</th><th style="width:340px">Module-prefixed RVA</th><th>Method</th></tr></thead><tbody>
+    ${ms.map(m => `<tr><td class="f-num">[${m.index}]</td>
+      <td class="addr vt-addr"><span class="vt-pfx">${esc(m.module || it.mod)}+</span>${hex(m.rva ?? 0)}</td>
+      <td class="mono" style="font-size:11.5px">${esc(m.name || 'vfunc_' + m.index)}</td></tr>`).join('') || '<tr><td colspan="3" class="empty">no slots</td></tr>'}
+    </tbody></table>`;
+}
+
 function renderVTablesSection() {
-  const all = vtInterfaces();
+  if (!VT_INDEX) { setTitle('VTables', 'loading…'); $body.innerHTML = vtLoadingHTML('VTables'); return; }
+  const all = VT_INDEX, S = VT_STATS;
+
+  // module pill stats
   const modStats = new Map();
-  all.forEach(it => { const e = modStats.get(it.mod) || { c: 0, s: 0 }; e.c++; e.s += it.ms.length; modStats.set(it.mod, e); });
-  const mods = [...modStats.entries()].sort((a, b) => b[1].s - a[1].s);
-  let list = state.item ? all.filter(it => it.mod === state.item) : all;
-  list = list.filter(it => mq(it.name, it.mod, it.rtti) || it.ms.some(m => m.name && fuzzyMatch(state.q, m.name)));
-  const namedTotal = all.reduce((n, it) => n + it.ms.filter(m => m.name && !String(m.name).startsWith('method_')).length, 0);
-  const slotTotal = list.reduce((n, it) => n + it.ms.length, 0);
+  for (const it of all) { const e = modStats.get(it.mod) || { c: 0, s: 0 }; e.c++; e.s += it.slots; modStats.set(it.mod, e); }
+  const mods = [...modStats.entries()].sort((a, b) => b[1].c - a[1].c);
+
+  // filter: class-name substring (ci) AND/OR hex address (0x-prefixed or bare, partial) matched against vtable_rva
+  const vf = String(state.vtFilter || '').trim().toLowerCase();
+  const hexq = vf.startsWith('0x') ? vf.slice(2) : vf;
+  const qhex = hexq && /^[0-9a-f]+$/.test(hexq) ? hexq : '';
+  const filtered = [];
+  for (let i = 0; i < all.length; i++) {
+    const it = all[i];
+    if (state.item && it.mod !== state.item) continue;
+    if (vf && !(it.cls.toLowerCase().includes(vf) || (qhex && it.hx.includes(qhex)))) continue;
+    if (state.q && !fuzzyMatch(state.q, it.hay)) continue;
+    filtered.push(i);
+  }
   setTitle('VTables', state.item ? `module: ${state.item}` : 'all modules');
-  document.getElementById('page-sub').textContent += ` · ${list.length} of ${all.length} interfaces`;
-  const p = paged(list);
-  const note = VT.note || '';
+  const p = paged(filtered);
   $body.innerHTML = `
     <div class="ov-wrap" style="padding-bottom:0">
-      <div class="stats" style="margin-bottom:14px">
-        <div class="stat ok" style="--stat-accent:var(--accent)"><div class="num">${countVtSlots().toLocaleString()}</div><div class="lbl">VTable slots</div></div>
-        <div class="stat ok" style="--stat-accent:var(--accent2)"><div class="num">${all.length.toLocaleString()}</div><div class="lbl">Interfaces</div></div>
-        <div class="stat ok" style="--stat-accent:var(--purple)"><div class="num">${mods.length}</div><div class="lbl">Modules</div></div>
-        <div class="stat ok" style="--stat-accent:var(--green)"><div class="num">${namedTotal}</div><div class="lbl">Named methods</div></div>
+      <div class="sec-hero"><div class="sec-eyebrow">/data/interfaces/vtables.json · RTTI sweep</div><div class="sec-h1">VTables <span class="dim" style="font-size:12.5px;font-weight:600">IDA-style browser</span></div></div>
+      <div class="stats">
+        <div class="stat ok" style="--stat-accent:var(--accent)"><div class="num">${S.vtables.toLocaleString()}</div><div class="lbl">vtables</div></div>
+        <div class="stat ok" style="--stat-accent:var(--accent2)"><div class="num">${S.slots.toLocaleString()}</div><div class="lbl">total slots</div></div>
+        <div class="stat ok" style="--stat-accent:var(--green)"><div class="num">${S.named.toLocaleString()}</div><div class="lbl">named methods</div></div>
+        <div class="stat ok" style="--stat-accent:var(--purple)"><div class="num">${S.modules.toLocaleString()}</div><div class="lbl">modules</div></div>
       </div>
-      ${note ? `<div class="dim" style="font-size:11.5px;line-height:1.5;margin-bottom:14px">ⓘ ${esc(note)}</div>` : ''}
+      ${VT.note ? `<div class="vt-note" title="RTTI sweep note">${esc(VT.note)}</div>` : ''}
     </div>
     <div class="toolbar">
-      <div class="count"><b>${list.length.toLocaleString()}</b> interfaces · ${slotTotal.toLocaleString()} slots</div>
+      <input class="search" data-vt-filter value="${escAttr(state.vtFilter)}" placeholder="Filter (class name hex addr)" spellcheck="false" style="flex:1 1 320px;min-width:220px">
       <div class="filters" style="flex-wrap:nowrap;overflow-x:auto">
         <span class="f-lbl">module</span>
         <button class="pill ${!state.item ? 'on' : ''}" data-vt-mod="">all</button>
-        ${mods.map(([m, e]) => `<button class="pill ${state.item === m ? 'on' : ''}" data-vt-mod="${esc(m)}">${esc(m)} <span class="dim">${e.c}</span></button>`).join('')}
+        ${mods.map(([m, e]) => `<button class="pill ${state.item === m ? 'on' : ''}" data-vt-mod="${escAttr(m)}">${esc(m)} <span class="dim">${e.c.toLocaleString()}</span></button>`).join('')}
       </div>
     </div>
-    <div class="grid2">${p.rows.map(it => {
-      const direct = !state.q || fuzzyMatch(state.q, `${it.name} ${it.mod} ${it.rtti}`);
-      const shown = direct ? it.ms : it.ms.filter(m => fuzzyMatch(state.q, `${m.name || ''} ${m.index}`));
-      const named = it.ms.filter(m => m.name && !String(m.name).startsWith('method_')).length;
-      return `
-    <div class="card" data-card>
-      <div class="card-head">${esc(it.name)}<span class="meta">${it.ms.length} slots${named ? ` · ${named} named` : ''} · ${esc(it.mod)}</span></div>
-      <div class="card-body">
-        <div class="mono" style="padding:6px 12px;font-size:11px;color:var(--ink-faint)">RTTI: ${esc(it.rtti || 'unknown')}${it.info.vtable_rva != null ? ` · vtable rva ${hex(it.info.vtable_rva)}` : ''}</div>
-        <table class="fields"><thead><tr><th style="width:64px">Slot</th><th>Virtual function</th><th style="width:110px">RVA</th></tr></thead><tbody>
-        ${shown.map(m => `<tr><td class="f-off">[${m.index}]</td><td class="mono" style="font-size:11.5px">${esc(m.name || 'method_' + m.index)}</td><td class="addr">${hex(m.rva ?? 0)}</td></tr>`).join('') || '<tr><td class="empty">no matching methods</td></tr>'}
-        </tbody></table>
-      </div>
-    </div>`; }).join('') || '<div class="empty">no interfaces</div>'}</div>${pagerHTML(p)}`;
-  $body.querySelectorAll('[data-card]').forEach(card => card.querySelector('.card-head').addEventListener('click', () => card.classList.toggle('open')));
-  $body.querySelector('.toolbar')?.addEventListener('click', e => {
-    const b = e.target.closest('[data-vt-mod]');
-    if (!b) return;
-    state.item = b.dataset.vtMod || null; state.page = 1; renderItems(); renderMain();
+    <div class="toolbar"><div class="count"><b>${filtered.length.toLocaleString()}</b> of ${all.length.toLocaleString()} vtables · click a row to expand slots</div></div>
+    <table class="list vt-table"><thead><tr><th>VTable / Class</th><th style="width:96px">Slots</th><th style="width:160px">VTable RVA</th><th style="width:180px">Module</th></tr></thead><tbody>
+    ${p.rows.map(i => { const it = all[i]; return `
+      <tr class="vt-row" data-vt-idx="${i}">
+        <td class="name mono"><span class="caret">›</span>${esc(it.cls)}</td>
+        <td class="addr">[${it.slots.toLocaleString()}]</td>
+        <td class="addr">${hex(it.info.vtable_rva ?? 0)}</td>
+        <td><span class="modtag">${esc(it.mod)}</span></td>
+      </tr>
+      <tr class="vt-x"><td colspan="4"><div class="vt-xin"></div></td></tr>`; }).join('') ||
+      `<tr><td colspan="4" class="empty">no vtables match ${vf ? '“' + esc(vf) + '”' : 'the current filter'} — try a class name or hex RVA (e.g. <span class="mono">181d5d858</span>)</td></tr>`}
+    </tbody></table>
+    ${pagerHTML(p)}`;
+
+  const fin = $body.querySelector('[data-vt-filter]');
+  fin?.addEventListener('input', e => {
+    state.vtFilter = e.target.value; state.page = 1;
+    renderMain();
+    const n = $body.querySelector('[data-vt-filter]');
+    if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+  });
+  $body.querySelectorAll('[data-vt-mod]').forEach(btn => btn.addEventListener('click', () => {
+    state.item = btn.dataset.vtMod || null; state.page = 1;
+    renderItems(); renderMain();
+  }));
+  $body.querySelector('.vt-table tbody')?.addEventListener('click', e => {
+    const row = e.target.closest('.vt-row');
+    if (!row) return;
+    const x = row.nextElementSibling;
+    if (!x || !x.classList.contains('vt-x')) return;
+    const inner = x.querySelector('.vt-xin');
+    if (!inner.innerHTML) inner.innerHTML = vtDetailHTML(Number(row.dataset.vtIdx));
+    setExpanded(x, !x.classList.contains('open'));
   });
   bindPager($body);
 }
@@ -1592,32 +1646,82 @@ function renderConVars() {
   bindPager($body);
 }
 
-/* ---------- net messages ---------- */
+/* ---------- net messages (+ offsets segment from /data/offsets/offsets.json) ---------- */
 function renderNetMessages() {
+  const seg = state.subtab === 'offsets' ? 'offsets' : 'messages';
   setTitle('Net Messages', state.item ? `module: ${state.item}` : 'all');
-  const mods = state.item ? { [state.item]: PB[state.item] || {} } : PB;
-  const q = state.q.toLowerCase();
-  let cards = [];
-  for (const [mod, msgs] of Object.entries(mods)) for (const [name, info] of Object.entries(msgs || {})) {
-    if (!mq(name, mod)) continue;
-    cards.push({ mod, name, info });
-  }
-  // fields may be { name: "@{offset=N; number=M; ...}" } strings
+
+  // header stats (consistent .stat chips)
+  let msgCount = 0, fieldCount = 0;
+  for (const msgs of Object.values(PB)) for (const [, info] of Object.entries(msgs || {})) { msgCount++; fieldCount += Object.keys(info?.fields || {}).length; }
+  const offRows = [];
+  for (const [mod, ks] of Object.entries(O)) for (const [name, val] of Object.entries(ks || {})) offRows.push({ mod, name, val });
+
+  // fields are either { offset, number, has_bit, type, label } objects or legacy "@{offset=N; number=M}" strings
   const parseField = v => {
+    if (v && typeof v === 'object') {
+      return { offset: v.offset != null ? '0x' + Number(v.offset).toString(16) : '', number: v.number ?? '', type: v.type ?? '', has: v.has_bit };
+    }
     const s = String(v || '');
     const off = (s.match(/offset=(\d+)/) || [])[1];
     const num = (s.match(/number=(\d+)/) || [])[1];
-    return { offset: off != null ? '0x' + Number(off).toString(16) : '', number: num ?? '' };
+    return { offset: off != null ? '0x' + Number(off).toString(16) : '', number: num ?? '', type: '', has: undefined };
   };
-  const p = paged(cards);
-  $body.innerHTML = `<div class="grid2">${p.rows.map(({ mod, name, info }) => `
-    <div class="card" data-card>
-      <div class="card-head">${esc(name)}<span class="meta">${esc(mod)}</span></div>
-      <div class="card-body"><table class="fields"><thead><tr><th>Field</th><th>Offset</th><th>#</th></tr></thead><tbody>
-      ${Object.entries(info?.fields || {}).map(([f, v]) => { const pf = parseField(v); return `<tr><td>${esc(f)}</td><td class="f-off">${pf.offset}</td><td class="f-num">${pf.number}</td></tr>`; }).join('') || '<tr><td class="empty">no fields</td></tr>'}
-      </tbody></table></div>
-    </div>`).join('') || '<div class="empty">no messages</div>'}</div>${pagerHTML(p)}`;
-  document.querySelectorAll('[data-card]').forEach(card => card.querySelector('.card-head').addEventListener('click', () => card.classList.toggle('open')));
+
+  let shownCount = 0, bodyHTML = '';
+  if (seg === 'offsets') {
+    const useMod = state.item && O[state.item] ? state.item : null;
+    const rows = offRows.filter(r => (!useMod || r.mod === useMod) && mq(r.name, r.mod));
+    shownCount = rows.length;
+    const p = paged(rows);
+    bodyHTML = `
+      <div class="toolbar"><div class="count"><b>${rows.length.toLocaleString()}</b> offsets — /data/offsets/offsets.json</div><div class="dim">segment: Offsets · source: offsets.json</div></div>
+      <table class="list"><thead><tr><th>Offset</th><th style="width:180px">Module</th><th style="width:170px">Value</th></tr></thead><tbody>
+      ${p.rows.map(r => `<tr><td class="name mono">${esc(r.name)}</td><td><span class="modtag">${esc(r.mod)}</span></td><td class="addr">${esc(String(r.val))}</td></tr>`).join('') || '<tr><td colspan="3" class="empty">no offsets for this module — sidebar modules come from protobufs.json, pick “All”</td></tr>'}
+      </tbody></table>${pagerHTML(p)}`;
+  } else {
+    const mods = state.item ? { [state.item]: PB[state.item] || {} } : PB;
+    const cards = [];
+    for (const [mod, msgs] of Object.entries(mods)) for (const [name, info] of Object.entries(msgs || {})) {
+      if (!mq(name, mod)) continue;
+      cards.push({ mod, name, info });
+    }
+    shownCount = cards.length;
+    const p = paged(cards);
+    bodyHTML = `
+      <div class="toolbar"><div class="count"><b>${cards.length.toLocaleString()}</b> messages · ${fieldCount.toLocaleString()} fields</div><div class="dim">segment: Messages · source: protobufs.json</div></div>
+      <div class="grid2">${p.rows.map(({ mod, name, info }) => { const nf = Object.keys(info?.fields || {}).length; return `
+      <div class="card" data-card>
+        <div class="card-head">${esc(name)}<span class="meta">${esc(mod)} · ${nf} fields${info?.size != null ? ` · size ${info.size}` : ''}</span></div>
+        <div class="card-body"><table class="fields"><thead><tr><th>Field</th><th style="width:90px">Offset</th><th style="width:50px">#</th><th style="width:70px">Type</th></tr></thead><tbody>
+        ${Object.entries(info?.fields || {}).map(([f, v]) => { const pf = parseField(v); return `<tr><td>${esc(f)}</td><td class="f-off">${pf.offset}</td><td class="f-num">${pf.number}</td><td class="dim">${pf.type !== '' ? pf.type : '—'}</td></tr>`; }).join('') || '<tr><td class="empty">no fields</td></tr>'}
+        </tbody></table></div>
+      </div>`; }).join('') || '<div class="empty">no messages</div>'}</div>${pagerHTML(p)}`;
+  }
+
+  $body.innerHTML = `
+    <div class="ov-wrap" style="padding-bottom:0">
+      <div class="sec-hero"><div class="sec-eyebrow">/data/protobufs/protobufs.json · /data/offsets/offsets.json</div><div class="sec-h1">Net Messages</div></div>
+      <div class="stats">
+        <div class="stat ok" style="--stat-accent:var(--accent)"><div class="num">${msgCount.toLocaleString()}</div><div class="lbl">messages</div></div>
+        <div class="stat ok" style="--stat-accent:var(--accent2)"><div class="num">${Object.keys(PB).length}</div><div class="lbl">modules</div></div>
+        <div class="stat ok" style="--stat-accent:var(--green)"><div class="num">${fieldCount.toLocaleString()}</div><div class="lbl">fields</div></div>
+        <div class="stat ok" style="--stat-accent:var(--purple)"><div class="num">${offRows.length.toLocaleString()}</div><div class="lbl">offsets</div></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="count"><b>${shownCount.toLocaleString()}</b> shown</div>
+      <div class="filters">
+        <span class="f-lbl">segment</span>
+        <button class="pill ${seg === 'messages' ? 'on' : ''}" data-nm-seg="messages">Messages</button>
+        <button class="pill ${seg === 'offsets' ? 'on' : ''}" data-nm-seg="offsets">Offsets</button>
+      </div>
+    </div>
+    ${bodyHTML}`;
+  $body.querySelectorAll('[data-nm-seg]').forEach(b => b.addEventListener('click', () => {
+    state.subtab = b.dataset.nmSeg === 'offsets' ? 'offsets' : null; state.page = 1; renderMain();
+  }));
+  bindCards($body);
   bindPager($body);
 }
 

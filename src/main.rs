@@ -395,7 +395,14 @@ fn main() -> Result<()> {
                 .vtables
                 .iter()
                 .flat_map(|(module, ifaces)| {
-                    ifaces.iter().map(move |(iface, info)| {
+                    // interfaces.hpp = REGISTERED interfaces only. The RTTI
+                    // sweep adds thousands of synthetic class tables to
+                    // result.vtables; letting those through ballooned this
+                    // header from ~110 classes to 13k / 40MB.
+                    ifaces
+                        .iter()
+                        .filter(|(_, info)| !info.synthetic)
+                        .map(move |(iface, info)| {
                         let methods = info.methods.iter().enumerate()
                             .map(|(idx, m)| output::interface_classes::Method { index: idx, name: m.name.clone() })
                             .collect();

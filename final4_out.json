@@ -1,0 +1,1 @@
+{"name": "TraceBullet", "module": "server.dll", "note": "anchor strings exist only in server.dll; function xrefs Instance.TraceBullet bad-arg messages", "new_needle": "49 8D 46 F4 49 3B C7 0F 85 ? ? ? ? 4C 8B AC 24 80 01 00 00 45 33 F6 48 8B 55 98 8B 45 A4 0F 28 B4 24 70 01 00 00 4C 8B A4 24 88 01 00 00", "matches": 1, "status": "ok"}

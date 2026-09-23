@@ -1,0 +1,5 @@
+lit b'Instance.TraceBullet invoked with bad start value.\n' xrefs ['0x2616bf', '0x2616c0']
+lit b'Instance.TraceBullet invoked with bad end value.\n' xrefs ['0x2616a1', '0x2616a2']
+lit b'Instance.TraceBullet invoked with bad shooter value.\n' xrefs ['0x261683', '0x261684']
+  [TB/x0x261683] fn 0x2615e0 rva 0x2621e0 prev=0x20
+    L=40 n=1

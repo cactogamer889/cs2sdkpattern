@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-09-23T15:33:37.865453600-03:00",
+  "generated_at": "2026-09-23T15:40:24.841969800-03:00",
   "build": 14182,
   "symbols": [
     {
@@ -1900764,13 +1900764,13 @@
       "path": "interfaces/interfaces.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 42478575
+      "bytes": 465683
     },
     {
       "path": "interfaces/vtables.json",
       "status": "passed",
       "build": 14182,
-      "bytes": 33385118
+      "bytes": 33607928
     },
     {
       "path": "macros.hpp",
