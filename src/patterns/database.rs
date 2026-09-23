@@ -1225,7 +1225,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     // materialsystem2.dll
     // ============================================================================
     Pattern { name: "CMaterial2_GetMode",                   module: "materialsystem2.dll", needle: "48 89 5C 24 18 57 48 83 EC 30 8B 02 48 8B D9 39 05 ? ? ? ? 48 8B 0D ? ? ? ? 48 89 74 24", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall sub_18000BD40(__int64 a1, unsigned int *a2)" },
-    Pattern { name: "CMaterial2_GetVertexShaderInputSignature", module: "materialsystem2.dll", needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 30 f6 41 0b 01 4C 8B F1", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "CMaterial2_GetVertexShaderInputSignature", module: "materialsystem2.dll", needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 ?? 30 4C 8B 1D ?? ?? ?? ?? 4C 8B F1 41 F6 83 30", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern {
         name: "CMaterial2_LoadShadersAndSetupModes",
         module: "materialsystem2.dll",
