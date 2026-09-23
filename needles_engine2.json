@@ -1,0 +1,48 @@
+{
+ "module": "engine2.dll",
+ "SendMovePacket": {
+  "status": "ok",
+  "matches": 1,
+  "new_needle": "40 55 53 41 56 48 8D 6C 24 ?? 48 81 EC 10 01 00 00 4C 8B F1 C7 44 24 ?? ?? ?? ?? FF",
+  "func": "0x1800642a0",
+  "anchors": [
+   "18053cbf0 refs=1 code=1"
+  ]
+ },
+ "_fn": {},
+ "_exp": {},
+ "_str": {
+  "sendmove": [
+   [
+    "0x18053cbf0",
+    "CL: SendMovePacket sending %3d commands (%d...%d) at tick %5d %8.3f [%"
+   ],
+   [
+    "0x18053cc70",
+    "SendMovePacket overflowed trying to send %d commands, will try using %"
+   ],
+   [
+    "0x18053ccc0",
+    "ClientSendMove"
+   ],
+   [
+    "0x18053ccd0",
+    "CNetworkGameClient::SendMoveInternal: Send delayed due to !CanPacket, "
+   ],
+   [
+    "0x18053cd20",
+    "CL:  CNetworkGameClient::SendMove Transmit Suppressed waiting for leve"
+   ],
+   [
+    "0x18053cd70",
+    "CL:  SendMove(connecting)"
+   ]
+  ],
+  "aspectratio": [
+   [
+    "0x1805406e0",
+    "r_aspectratio"
+   ]
+  ]
+ }
+}

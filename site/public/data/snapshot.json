@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-09-23T11:08:09.758283200-03:00",
+  "generated_at": "2026-09-23T12:04:43.369190500-03:00",
   "build": 14182,
   "symbols": [
     {
@@ -827533,12 +827533,15 @@
       "name": "PooGetEntityList",
       "normalized_name": "poogetentitylist",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 22709840
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 83 EC 28 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 05 ?? ?? ?? ?? 48 C7 05 ?? ?? ?? ?? 00 00 00 00 48 8D 0D",
+        "found": true,
+        "matches": 1,
+        "pattern": "88 54 24 10 53 56 57 41 56 48 83 EC 48 0F B6 F2 48 8B F9 84 D2 74 08 8B 89 68 02 00 00 EB 06 8B 89 6C 02 00 00",
+        "pattern_synth": "88 54 24 10 53 56 57 41 56 48 83 EC 48 0F B6 F2",
         "resolve": "raw"
       },
       "sources": [
@@ -827548,14 +827551,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -837548,12 +837543,15 @@
       "name": "FireEventClientSide",
       "normalized_name": "fireeventclientside",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 10360560
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "40 53 41 54 41 56 48 83 EC ? 4C 8B F2",
+        "found": true,
+        "matches": 1,
+        "pattern": "40 53 57 41 54 41 55 48 83 EC 38 48 8B 05 ?? ?? ?? ?? 45 0F B6 E8 48 8B FA 4C 8B E1 80 78 58 00",
+        "pattern_synth": "40 53 57 41 54 41 55 48 83 EC 38 48 8B 05 36 F1",
         "resolve": "raw"
       },
       "sources": [
@@ -837563,14 +837561,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -845707,12 +845697,14 @@
       "name": "dynamic_light_manager",
       "normalized_name": "dynamic_light_manager",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 362403855
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 08 48 8B D7 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? BA FF FF FF FF",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 83 EC 28 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 E9 81 28 00 48 8D 05 ?? ?? ?? ?? 48 89 05 ?? ?? ?? ??",
         "resolve": "riprel"
       },
       "sources": [
@@ -845722,14 +845714,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -847412,12 +847396,14 @@
       "name": "prediction_finish_move",
       "normalized_name": "prediction_finish_move",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 18446744072861464421
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "E8 ?? ?? ?? ?? 48 8B 83 98 01 00 00",
+        "found": true,
+        "matches": 1,
+        "pattern": "C2 00 00 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 8B C4 48 89 50 10 48 89 48 08 53 56 57 48 81 EC B0 00 00 00",
         "resolve": "rel32"
       },
       "sources": [
@@ -847428,14 +847414,6 @@
           "path": "src/patterns/database.rs",
           "build": 14182
         }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
-        }
       ]
     },
     {
@@ -847445,12 +847423,14 @@
       "name": "prediction_player",
       "normalized_name": "prediction_player",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 1439131300
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 8B 43 38 48 89 05 ?? ?? ?? ?? 41 83 FC 03",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 8B C4 89 50 10 48 89 48 08 55 53 56 57 41 56 48 8D A8 18 FF FF FF 48 81 EC C0 01 00 00 4C 89 60 D0",
         "resolve": "riprel"
       },
       "sources": [
@@ -847461,14 +847441,6 @@
           "path": "src/patterns/database.rs",
           "build": 14182
         }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
-        }
       ]
     },
     {
@@ -847478,12 +847450,14 @@
       "name": "prediction_process_movement",
       "normalized_name": "prediction_process_movement",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 18446744071626460536
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "8B C5 49 8B D5 48 8B CB E8 ?? ?? ?? ?? 48 8B 03 4C 8B C5",
+        "found": true,
+        "matches": 1,
+        "pattern": "40 53 56 48 83 EC 58 48 89 6C 24 50 49 8B F0 48 89 7C 24 48 48 8B EA 48 8B F9 E8 91 FD 18 00 48 83 7F 38 00",
         "resolve": "rel32"
       },
       "sources": [
@@ -847493,14 +847467,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -847622,12 +847588,14 @@
       "name": "prediction_setup_move",
       "normalized_name": "prediction_setup_move",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 415994206
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "D5 48 8B CD 45 8B 40 44 E8 ?? ?? ?? ?? 48 8B 03 4C 8B C5",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 70 48 8D 05 ?? ?? ?? ?? 48 C7 44 24 38 B4 02 00 00",
         "resolve": "rel32"
       },
       "sources": [
@@ -847637,14 +847605,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -847765,12 +847725,14 @@
       "name": "remove_entity",
       "normalized_name": "remove_entity",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 18446744072806133263
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 8D 05 ? ? ? ? 48 89 07 33 D2 40 88 B7 98 20 00 00",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 83 EC 28 48 85 C9 0F 84 A7 00 00 00 48 8B 51 10 8B 42 30 0F BA E0 0B 73 07 C1 E8 06 24 01 EB 26",
         "resolve": "riprel"
       },
       "sources": [
@@ -847780,14 +847742,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -848253,12 +848207,14 @@
       "name": "simulation_player",
       "normalized_name": "simulation_player",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 150014304
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "4C 39 05 ?? ?? ?? ?? 41 0F 94 C6",
+        "found": true,
+        "matches": 1,
+        "pattern": "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 60 49 C7 43 C0 69 01 00 00 48 8D 05 ?? ?? ?? ??",
         "resolve": "riprel"
       },
       "sources": [
@@ -848268,14 +848224,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -1367452,7 +1367400,7 @@
       "name": "patterns",
       "status": "passed",
       "counts": {
-        "found": 702,
+        "found": 711,
         "total": 786
       }
     },
@@ -1367469,13 +1367417,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 87365
+      "bytes": 88810
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14182,
-      "bytes": 727957
+      "bytes": 736967
     },
     {
       "path": "Patterns/patterns_dedup.json",
@@ -1367853,7 +1367801,7 @@
       "path": "offsets/offsets.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 14865
+      "bytes": 15132
     },
     {
       "path": "offsets/offsets.json",
