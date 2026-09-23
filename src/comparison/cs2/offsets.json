@@ -582,7 +582,7 @@
   {
     "name": "dwCSGOInput",
     "normalized": "csgoinput",
-    "value": "0x2570A80",
+    "value": "0x2571A90",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -912,7 +912,7 @@
   {
     "name": "dwEntityList",
     "normalized": "entity list",
-    "value": "0x2710038",
+    "value": "0x2711048",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -2192,7 +2192,7 @@
   {
     "name": "dwGameEntitySystem",
     "normalized": "game entity system",
-    "value": "0x2710038",
+    "value": "0x2711048",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -2212,7 +2212,7 @@
   {
     "name": "dwGameRules",
     "normalized": "game rules",
-    "value": "0x1BACA90",
+    "value": "0x1BADA70",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -2232,7 +2232,7 @@
   {
     "name": "dwGlobalVars",
     "normalized": "global vars",
-    "value": "0x2226F08",
+    "value": "0x2227F08",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -2252,7 +2252,7 @@
   {
     "name": "dwGlowManager",
     "normalized": "glow manager",
-    "value": "0x25577A0",
+    "value": "0x25587B0",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -2722,7 +2722,7 @@
   {
     "name": "dwLocalPlayerController",
     "normalized": "local player controller",
-    "value": "0x25324D8",
+    "value": "0x25334D8",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -2732,7 +2732,7 @@
   {
     "name": "dwLocalPlayerPawn",
     "normalized": "local player pawn",
-    "value": "0x255B598",
+    "value": "0x255C5A8",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -157642,7 +157642,7 @@
   {
     "name": "dwPlantedC4",
     "normalized": "planted c4",
-    "value": "0x24C3D28",
+    "value": "0x24C4E20",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -157702,7 +157702,7 @@
   {
     "name": "dwPrediction",
     "normalized": "prediction",
-    "value": "0x255B4A0",
+    "value": "0x255C4B0",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -158060,6 +158060,26 @@
     "raw": ""
   },
   {
+    "name": "dwSensitivity",
+    "normalized": "sensitivity",
+    "value": "0x25592E8",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwSensitivity_sensitivity",
+    "normalized": "sensitivity sensitivity",
+    "value": "0x58",
+    "module": "client.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "seqPoint",
     "normalized": "seq point",
     "value": "8",
@@ -158113,6 +158133,16 @@
     "name": "dwSoundSystem",
     "normalized": "sound system",
     "value": "0x535340",
+    "module": "soundsystem.dll",
+    "context": "",
+    "source": "offsets/offsets.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dwSoundSystem_engineViewData",
+    "normalized": "sound system engine view data",
+    "value": "0x7C",
     "module": "soundsystem.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -158942,7 +158972,7 @@
   {
     "name": "dwViewAngles",
     "normalized": "view angles",
-    "value": "0x2571108",
+    "value": "0x2572118",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -158952,7 +158982,7 @@
   {
     "name": "dwViewMatrix",
     "normalized": "view matrix",
-    "value": "0x25608E0",
+    "value": "0x25618F0",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -158962,7 +158992,7 @@
   {
     "name": "dwViewRender",
     "normalized": "view render",
-    "value": "0x25611A0",
+    "value": "0x25621B0",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -159082,7 +159112,7 @@
   {
     "name": "dwWeaponC4",
     "normalized": "weapon c4",
-    "value": "0x24BF400",
+    "value": "0x24C0530",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",

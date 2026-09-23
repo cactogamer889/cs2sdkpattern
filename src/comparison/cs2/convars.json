@@ -4042,7 +4042,7 @@
   {
     "name": "cl_crosshair_drawoutline",
     "normalized": "cl crosshair drawoutline",
-    "value": "true",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -7722,7 +7722,7 @@
   {
     "name": "cl_promoted_settings_acknowledged",
     "normalized": "cl promoted settings acknowledged",
-    "value": "1:1790122163553",
+    "value": "1:1790205349863",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -39372,7 +39372,7 @@
   {
     "name": "snd_deathcamera_volume_armsrace",
     "normalized": "snd deathcamera volume armsrace",
-    "value": "0.16000001",
+    "value": "0.16",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -39382,7 +39382,7 @@
   {
     "name": "snd_deathcamera_volume_casual",
     "normalized": "snd deathcamera volume casual",
-    "value": "0.16000001",
+    "value": "0.16",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -39392,7 +39392,7 @@
   {
     "name": "snd_deathcamera_volume_deathmatch",
     "normalized": "snd deathcamera volume deathmatch",
-    "value": "0.16000001",
+    "value": "0.16",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -39402,7 +39402,7 @@
   {
     "name": "snd_deathcamera_volume_rush",
     "normalized": "snd deathcamera volume rush",
-    "value": "0.16000001",
+    "value": "0.16",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -39962,7 +39962,7 @@
   {
     "name": "snd_mapobjective_volume_armsrace",
     "normalized": "snd mapobjective volume armsrace",
-    "value": "0.010000001",
+    "value": "0.01",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -39972,7 +39972,7 @@
   {
     "name": "snd_mapobjective_volume_casual",
     "normalized": "snd mapobjective volume casual",
-    "value": "0.010000001",
+    "value": "0.01",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -39982,7 +39982,7 @@
   {
     "name": "snd_mapobjective_volume_deathmatch",
     "normalized": "snd mapobjective volume deathmatch",
-    "value": "0.010000001",
+    "value": "0.01",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -39992,7 +39992,7 @@
   {
     "name": "snd_mapobjective_volume_rush",
     "normalized": "snd mapobjective volume rush",
-    "value": "0.010000001",
+    "value": "0.01",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40032,7 +40032,7 @@
   {
     "name": "snd_menumusic_volume_armsrace",
     "normalized": "snd menumusic volume armsrace",
-    "value": "0.040000003",
+    "value": "0.04",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40042,7 +40042,7 @@
   {
     "name": "snd_menumusic_volume_casual",
     "normalized": "snd menumusic volume casual",
-    "value": "0.040000003",
+    "value": "0.04",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40052,7 +40052,7 @@
   {
     "name": "snd_menumusic_volume_deathmatch",
     "normalized": "snd menumusic volume deathmatch",
-    "value": "0.040000003",
+    "value": "0.04",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40062,7 +40062,7 @@
   {
     "name": "snd_menumusic_volume_rush",
     "normalized": "snd menumusic volume rush",
-    "value": "0.040000003",
+    "value": "0.04",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40192,7 +40192,7 @@
   {
     "name": "snd_mvp_volume_armsrace",
     "normalized": "snd mvp volume armsrace",
-    "value": "0.16000001",
+    "value": "0.16",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40202,7 +40202,7 @@
   {
     "name": "snd_mvp_volume_casual",
     "normalized": "snd mvp volume casual",
-    "value": "0.16000001",
+    "value": "0.16",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40212,7 +40212,7 @@
   {
     "name": "snd_mvp_volume_deathmatch",
     "normalized": "snd mvp volume deathmatch",
-    "value": "0.16000001",
+    "value": "0.16",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40222,7 +40222,7 @@
   {
     "name": "snd_mvp_volume_rush",
     "normalized": "snd mvp volume rush",
-    "value": "0.16000001",
+    "value": "0.16",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40662,7 +40662,7 @@
   {
     "name": "snd_roundend_volume_armsrace",
     "normalized": "snd roundend volume armsrace",
-    "value": "0.16000001",
+    "value": "0.16",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40672,7 +40672,7 @@
   {
     "name": "snd_roundend_volume_casual",
     "normalized": "snd roundend volume casual",
-    "value": "0.16000001",
+    "value": "0.16",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40682,7 +40682,7 @@
   {
     "name": "snd_roundend_volume_deathmatch",
     "normalized": "snd roundend volume deathmatch",
-    "value": "0.16000001",
+    "value": "0.16",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40692,7 +40692,7 @@
   {
     "name": "snd_roundend_volume_rush",
     "normalized": "snd roundend volume rush",
-    "value": "0.16000001",
+    "value": "0.16",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -42692,7 +42692,7 @@
   {
     "name": "snd_tensecondwarning_volume_armsrace",
     "normalized": "snd tensecondwarning volume armsrace",
-    "value": "0.010000001",
+    "value": "0.01",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -42702,7 +42702,7 @@
   {
     "name": "snd_tensecondwarning_volume_casual",
     "normalized": "snd tensecondwarning volume casual",
-    "value": "0.010000001",
+    "value": "0.01",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -42712,7 +42712,7 @@
   {
     "name": "snd_tensecondwarning_volume_deathmatch",
     "normalized": "snd tensecondwarning volume deathmatch",
-    "value": "0.010000001",
+    "value": "0.01",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -42722,7 +42722,7 @@
   {
     "name": "snd_tensecondwarning_volume_rush",
     "normalized": "snd tensecondwarning volume rush",
-    "value": "0.010000001",
+    "value": "0.01",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -50682,7 +50682,7 @@
   {
     "name": "ui_playsettings_custom_preset",
     "normalized": "ui playsettings custom preset",
-    "value": "",
+    "value": "mg_casualalpha",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",

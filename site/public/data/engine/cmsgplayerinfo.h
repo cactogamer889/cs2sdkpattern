@@ -1,4 +1,4 @@
-// cmsgplayerinfo.h  ·  CS2 build 14182  ·  cs2-sdk.com
+// cmsgplayerinfo.h  ·  CS2 build 14183  ·  cs2-sdk.com
 // Player identity protobuf message. Carries name, xuid, steamid, userid, fakeplayer, ishltv.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

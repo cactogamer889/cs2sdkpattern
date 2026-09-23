@@ -1277,7 +1277,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "CVfxProgramData_FindOrCreateStaticComboData_CacheGate",
         module: "materialsystem2.dll",
-        needle: "44 89 4C 24 20 4C 89 44 24 18 53 55 56 57 41 55 41 57 48 83 EC 28 4C 8B BC 24 88 00 00 00",
+        needle: "4C 89 44 24 18 48 89 54 24 10 48 89 4C 24 08 55 41 55 41 57 48 83 EC 60 48 8B E9",
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall sub_1800AE950(__int64 a1, unsigned __int64 a2, __int64 a3, int a4, __int64 a5, int a6, char a7)",

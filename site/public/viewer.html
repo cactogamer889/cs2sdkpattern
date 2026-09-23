@@ -736,6 +736,34 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
+/* ---------- polish: scroll reveal / buttons / scrollbar / back-to-top ---------- */
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #2a2a30; border-radius: 8px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+.pill { transition: transform .14s cubic-bezier(.2,.9,.3,1.4), box-shadow .14s, background .14s, color .14s, border-color .14s; }
+.pill:hover { transform: translateY(-1px); box-shadow: 0 3px 12px rgba(239,68,68,.14); }
+.pill:active { transform: translateY(0) scale(.97); }
+.pill.on { box-shadow: 0 2px 10px rgba(239,68,68,.22); }
+.cmp-pill { transition: transform .14s, box-shadow .14s, background .14s, color .14s, border-color .14s; }
+.cmp-pill:hover { transform: translateY(-1px); box-shadow: 0 3px 12px rgba(0,0,0,.35); }
+.cmp-pill .bar-mini i { transition: width .5s ease; }
+.btn-back:hover { transform: translateY(-1px); box-shadow: 0 3px 12px rgba(239,68,68,.14); }
+.pagebtn { transition: transform .12s, background .12s, color .12s, border-color .12s; }
+.pagebtn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--accent-line); color: var(--accent); }
+.list tbody tr { transition: background .12s; }
+.list tbody tr:hover { background: var(--row-hover); }
+/* reveal-on-scroll (elements get .rv then .rv-in when visible) */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.3,1); }
+.rv.rv-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+/* floating back-to-top */
+.to-top { position: fixed; right: 18px; bottom: 18px; z-index: 900; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--accent-line); background: var(--panel); color: var(--accent); font-size: 17px; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .25s, transform .25s, background .15s, box-shadow .15s; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+.to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+.to-top:hover { background: var(--accent-soft); box-shadow: 0 8px 24px rgba(239,68,68,.25); }
+/* vtables toolbar helpers */
+.vt-tools { display: flex; gap: 6px; flex-wrap: wrap; }
 </style>
 </head>
 <body>
@@ -878,7 +906,7 @@ function ensureVTables() {
         buildVtIndex();
         XG = null;
         renderSideTabs(); renderItems();
-        if (state.tab === 'vtsec' || state.tab === 'vtables' || state.tab === 'overview') renderMain();
+        if (state.tab === 'vtsec' || state.tab === 'vtables' || state.tab === 'overview' || state.tab === 'comparison') renderMain();
         return VT_RAW;
       } catch {
         VT_ERR = true; VT_P = null; return null;
@@ -888,6 +916,20 @@ function ensureVTables() {
   return VT_P;
 }
 
+let VT_MMAP = null;
+function vtMethodMap() {
+  if (VT_MMAP) return VT_MMAP;
+  const map = new Map();
+  for (const it of VT_INDEX || []) for (const m of (it.ms || [])) {
+    if (!m || !m.name || /::vfunc_\d+$/.test(m.name)) continue;
+    const k = m.name.split('::').pop().toLowerCase();
+    let a = map.get(k);
+    if (!a) { a = []; map.set(k, a); }
+    if (a.length < 6) a.push({ cls: it.cls, mod: it.mod, slot: m.index, rva: m.rva });
+  }
+  VT_MMAP = map;
+  return map;
+}
 function vtLoadingHTML(label) {
   if (VT_ERR) return `<div class="empty">Could not load <span class="mono">/data/interfaces/vtables.json</span> — check the data folder.</div>`;
   ensureVTables();
@@ -1172,6 +1214,7 @@ function renderMain() {
     download: renderDownload,
   };
   (fns[state.tab] || renderOverview)();
+  observeReveals();
 }
 
 /* ---------- offsets / buttons ---------- */
@@ -1598,6 +1641,11 @@ function renderVTablesSection() {
         <button class="pill ${!state.item ? 'on' : ''}" data-vt-mod="">all</button>
         ${mods.map(([m, e]) => `<button class="pill ${state.item === m ? 'on' : ''}" data-vt-mod="${escAttr(m)}">${esc(m)} <span class="dim">${e.c.toLocaleString()}</span></button>`).join('')}
       </div>
+      <div class="vt-tools">
+        <button class="pill" data-vt-expand>expand page</button>
+        <button class="pill" data-vt-collapse>collapse all</button>
+        ${vf ? `<button class="pill" data-vt-clear>clear filter \u2715</button>` : ''}
+      </div>
     </div>
     <div class="toolbar"><div class="count"><b>${filtered.length.toLocaleString()}</b> of ${all.length.toLocaleString()} vtables · click a row to expand slots</div></div>
     <table class="list vt-table"><thead><tr><th>VTable / Class</th><th style="width:96px">Slots</th><th style="width:160px">VTable RVA</th><th style="width:180px">Module</th></tr></thead><tbody>
@@ -1615,10 +1663,12 @@ function renderVTablesSection() {
 
   const fin = $body.querySelector('[data-vt-filter]');
   fin?.addEventListener('input', e => {
+    let pos = e.target.selectionStart;
+    if (pos == null) pos = e.target.value.length;
     state.vtFilter = e.target.value; state.page = 1;
     renderMain();
     const n = $body.querySelector('[data-vt-filter]');
-    if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+    if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (_) {} }
   });
   $body.querySelectorAll('[data-vt-mod]').forEach(btn => btn.addEventListener('click', () => {
     state.item = btn.dataset.vtMod || null; state.page = 1;
@@ -1633,6 +1683,20 @@ function renderVTablesSection() {
     if (!inner.innerHTML) inner.innerHTML = vtDetailHTML(Number(row.dataset.vtIdx));
     setExpanded(x, !x.classList.contains('open'));
   });
+  $body.querySelector('[data-vt-expand]')?.addEventListener('click', () => {
+    $body.querySelectorAll('.vt-row').forEach(r => {
+      const x = r.nextElementSibling;
+      if (x && x.classList.contains('vt-x') && !x.classList.contains('open')) {
+        const inn = x.querySelector('.vt-xin');
+        if (inn && !inn.innerHTML) inn.innerHTML = vtDetailHTML(Number(r.dataset.vtIdx));
+        setExpanded(x, true);
+      }
+    });
+  });
+  $body.querySelector('[data-vt-collapse]')?.addEventListener('click', () => {
+    $body.querySelectorAll('.vt-x.open').forEach(x => setExpanded(x, false));
+  });
+  $body.querySelector('[data-vt-clear]')?.addEventListener('click', () => { state.vtFilter = ''; state.page = 1; renderMain(); });
   bindPager($body);
 }
 
@@ -1871,35 +1935,21 @@ function renderComparison() {
         <button class="pill ${!activeCat ? 'on' : ''}" data-feat-cat="">all</button>
         ${cats.map(c => `<button class="pill ${activeCat === c ? 'on' : ''}" data-feat-cat="${esc(c)}">${esc(c)}</button>`).join('')}
       </div>
-      <div class="cmp-split">
-        <div class="cmp-panel">
-          <div class="cmp-panel-head"><span class="dot" style="background:#f472b6"></span>Velocity · CS2 <span style="font-weight:400;color:var(--ink-dim);font-size:11px">(${all.filter(p => p.velocity).length} features)</span></div>
-          ${list.filter(p => p.velocity).map((p, i) => `
-            <div class="pair-card" style="margin-bottom:10px" data-pair="${i}">
-              <div class="pair-head">
-                <b>${esc(p.velocity?.name || '?')}</b>
-                <span class="status ${p.relation === 'matched' ? 'exact' : 'missing'}">${RELATION_LABELS[p.relation] || p.relation}</span>
-                ${p.confidence ? `<span style="display:inline-flex;align-items:center"><span class="conf-bar"><i style="width:${p.confidence}%"></i></span><span style="font-size:11px;color:var(--ink-dim)">${p.confidence}%</span></span>` : ''}
-              </div>
-              <div class="pair-body" style="flex-direction:column">
-                ${featSideHTML(p.velocity, 'velocity')}
-              </div>
-            </div>`).join('') || '<div class="empty" style="padding:24px">no velocity features</div>'}
-        </div>
-        <div class="cmp-panel">
-          <div class="cmp-panel-head"><span class="dot" style="background:var(--accent2)"></span>Fatality · CSGO <span style="font-weight:400;color:var(--ink-dim);font-size:11px">(${all.filter(p => p.fatality).length} features)</span></div>
-          ${list.filter(p => p.fatality).map((p, i) => `
-            <div class="pair-card" style="margin-bottom:10px" data-pair="${i}">
-              <div class="pair-head">
-                <b>${esc(p.fatality?.name || '?')}</b>
-                <span class="status ${p.relation === 'matched' ? 'exact' : 'missing'}">${RELATION_LABELS[p.relation] || p.relation}</span>
-                ${p.confidence ? `<span style="display:inline-flex;align-items:center"><span class="conf-bar"><i style="width:${p.confidence}%"></i></span><span style="font-size:11px;color:var(--ink-dim)">${p.confidence}%</span></span>` : ''}
-              </div>
-              <div class="pair-body" style="flex-direction:column">
-                ${featSideHTML(p.fatality, 'fatality')}
-              </div>
-            </div>`).join('') || '<div class="empty" style="padding:24px">no fatality features</div>'}
-        </div>
+      <div class="pair-grid" style="grid-template-columns:1fr;gap:12px">
+        ${list.map((p, i) => `
+        <div class="pair-card" data-pair="${i}">
+          <div class="pair-head" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)">
+            <b>${esc(p.velocity?.name || p.fatality?.name || '?')}</b>
+            ${(p.fatality && p.velocity && p.fatality.name !== p.velocity.name) ? `<span class="dim">&#8596;</span><b>${esc(p.fatality.name)}</b>` : ''}
+            <span class="chip">${esc(p.fatality?.category || p.velocity?.category || '')}</span>
+            <span class="status ${p.relation === 'matched' ? 'exact' : 'missing'}" style="margin-left:auto">${RELATION_LABELS[p.relation] || p.relation}</span>
+            ${p.confidence > 0 && p.confidence < 100 ? `<span class="dim" style="font-size:11px">${p.confidence}%</span>` : ''}
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;padding:10px">
+            ${featSideHTML(p.fatality, 'fatality')}
+            ${featSideHTML(p.velocity, 'velocity')}
+          </div>
+        </div>`).join('') || '<div class="empty" style="padding:24px">no fatality features</div>'}
       </div>`;
     // event bindings
     $body.querySelector('.filters').onclick = e => {
@@ -1920,66 +1970,99 @@ function renderComparison() {
     return;
   }
 
-  // --- Dumper mode (original comparison) ---
+  // --- Dumper mode (fatality CSGO ↔ our CS2 dump) ---
   const key = state.comparisonCategory;
   const category = CMP.categories?.[key] || { rows: [], csgo_count: 0, cs2_count: 0, exact: 0, similar: 0, missing: 0 };
   const q = state.q.toLowerCase();
-  let rows = (category.rows || []).filter(row => state.comparisonStatus === 'all' || row.status === state.comparisonStatus);
-  if (state.comparisonConfidence !== 'all') rows = rows.filter(row => (row.candidates?.[0]?.confidence || 0) >= Number(state.comparisonConfidence));
-  if (q) rows = rows.filter(row => fuzzyMatch(q, `${row.csgo.name} ${(row.candidates || []).map(candidate => candidate.name).join(' ')}`));
+
+  // vtables category: live-join fatality methods against our RTTI sweep (vtables.json)
+  let vj = null;
+  if (key === 'vtables') {
+    if (!VT_INDEX) {
+      ensureVTables();
+    } else {
+      const mm = vtMethodMap();
+      const jr = [];
+      let ex = 0, si = 0, ms = 0;
+      for (const r of (category.rows || [])) {
+        const c = r.csgo || {};
+        const hits = mm.get(String(c.name || '').toLowerCase()) || [];
+        const ctx = String(c.context || '').toLowerCase().replace(/^[icv]+/, '');
+        let best = null, exact = false;
+        for (const h of hits) {
+          const cls = h.cls.toLowerCase();
+          if (ctx && cls.includes(ctx)) { best = h; exact = true; break; }
+          if (!best) best = h;
+        }
+        const st = exact ? 'exact' : (best ? 'similar' : 'missing');
+        if (exact) ex++; else if (best) si++; else ms++;
+        jr.push({ csgo: c, candidates: r.candidates || [], status: st, _hits: hits, _best: best, _exact: exact });
+      }
+      vj = { rows: jr, exact: ex, similar: si, missing: ms };
+    }
+  }
+  const baseRows = vj ? vj.rows : (category.rows || []);
+  const stats = vj
+    ? { csgo_count: baseRows.length, cs2_count: category.cs2_count, exact: vj.exact, similar: vj.similar, missing: vj.missing }
+    : category;
+
+  let rows = baseRows.filter(row => state.comparisonStatus === 'all' || row.status === state.comparisonStatus);
+  const minConf = state.comparisonConfidence === 'all' ? 0 : Number(state.comparisonConfidence);
+  if (minConf) rows = rows.filter(row => vj ? (row._exact ? 100 : row._best ? 60 : 0) >= minConf : (row.candidates?.[0]?.confidence || 0) >= minConf);
+  if (q) rows = rows.filter(row => fuzzyMatch(q, `${row.csgo?.name || ''} ${row.csgo?.context || ''} ${(row.candidates || []).map(c2 => c2.name).join(' ')} ${(row._hits || []).map(h2 => h2.cls).join(' ')}`));
   const p = paged(rows);
-  const selected = state.comparisonSelected == null ? null : category.rows?.[state.comparisonSelected];
+  const selected = state.comparisonSelected == null ? null : baseRows[state.comparisonSelected];
   const dashPills = COMPARISON_TABS.map(([id, label]) => {
-    const c = CMP.categories?.[id];
-    if (!c) return '';
+    const c0 = CMP.categories?.[id];
+    if (!c0) return '';
+    const c = (id === key && vj) ? { ...c0, csgo_count: stats.csgo_count, exact: stats.exact, similar: stats.similar, missing: stats.missing } : c0;
     const total = Math.max(1, c.exact + c.similar + c.missing);
     const ep = Math.round(c.exact / total * 100);
     const sp = Math.round(c.similar / total * 100);
     const mp = 100 - ep - sp;
     return `<button class="cmp-pill ${id === key ? 'on' : ''}" data-comparison-tab="${id}">${label} <span class="badge">${c.csgo_count}</span><span class="bar-mini"><i class="ex" style="width:${ep}%"></i><i class="sim" style="width:${sp}%"></i><i class="mis" style="width:${mp}%"></i></span></button>`;
   }).join('');
-  // Split view: left = Our CS2 Dump (show CS2 candidates), right = Fatality CSGO (show CSGO names)
-  const leftRows = rows.map(row => {
-    const candidate = row.candidates?.[0];
-    return `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12.5px">
-      <span class="mono" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(candidate?.name || '—')}">${esc(candidate?.name || '—')}</span>
-      <span class="rva" style="width:100px;text-align:right">${esc(candidate?.value || '—')}</span>
-      <span class="status ${row.status}" style="width:60px;text-align:center">${row.status}</span>
-    </div>`;
-  }).join('') || '<div class="empty" style="padding:24px">No entries</div>';
-  const rightRows = rows.map(row => {
-    return `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:12.5px">
-      <span class="mono" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(row.csgo.name)}">${esc(row.csgo.name)}</span>
-      <span class="rva" style="width:100px;text-align:right">${esc(row.csgo.value || '—')}</span>
-    </div>`;
-  }).join('') || '<div class="empty" style="padding:24px">No entries</div>';
+  setTitle(`Comparison · ${key}`, `${mode === 'dumper' ? 'fatality CSGO ↔ velocity CS2 dump' : 'features'} · ${rows.length} entries`);
   $body.innerHTML = `
     ${modeToggle}
     <div class="cmp-roots">${CMP.csgo_root ? `<span>fatality: ${esc(CMP.csgo_root)}</span>` : ''}${CMP.cs2_root ? `<span>velocity: ${esc(CMP.cs2_root)}</span>` : ''}</div>
     <div class="cmp-dash">${dashPills}</div>
+    <div class="stats">
+      <div class="stat ok"><div class="num">${esc(String(stats.csgo_count))}</div><div class="lbl">fatality entries</div></div>
+      <div class="stat ok"><div class="num">${esc(String(stats.exact))}</div><div class="lbl">exact</div></div>
+      <div class="stat" style="--stat-accent:var(--yellow)"><div class="num">${esc(String(stats.similar))}</div><div class="lbl">similar</div></div>
+      <div class="stat fail"><div class="num">${esc(String(stats.missing))}</div><div class="lbl">missing</div></div>
+      <div class="stat ok" style="--stat-accent:var(--accent2)"><div class="num">${esc(String(stats.cs2_count ?? 0))}</div><div class="lbl">our CS2 dump</div></div>
+    </div>
     <div class="toolbar">
-      <div class="count"><b>${rows.length.toLocaleString()}</b> shown · ${category.exact} exact · ${category.similar} similar · ${category.missing} missing</div>
+      <div class="count"><b>${rows.length.toLocaleString()}</b> shown · ${esc(key)}</div>
       <div class="filters"><span class="f-lbl">confidence</span>${[['all', 'all'], ['50', '50%+'], ['75', '75%+']].map(([value, label]) => `<button class="pill ${state.comparisonConfidence === value ? 'on' : ''}" data-comparison-confidence="${value}">${label}</button>`).join('')}<span class="f-lbl">status</span>${['all', 'exact', 'similar', 'missing'].map(status => `<button class="pill ${state.comparisonStatus === status ? 'on' : ''}" data-comparison-status="${status}">${status}</button>`).join('')}
-      ${(rows.length && category.rows?.length) ? copyBtn(JSON.stringify(rows.slice(0, 200).map(r => ({ csgo: r.csgo.name, cs2: r.candidates?.[0]?.name || null, status: r.status, confidence: r.candidates?.[0]?.confidence || null })), null, 2), 'export json') : ''}
+      ${rows.length ? copyBtn(JSON.stringify(rows.slice(0, 200).map(r => ({ csgo: r.csgo.name, cs2: r.candidates?.[0]?.name || r._best?.cls || null, status: r.status, confidence: r.candidates?.[0]?.confidence || (r._exact ? 100 : r._best ? 60 : null) })), null, 2), 'export json') : ''}
       </div>
     </div>
     ${(CMP.errors || []).map(error => `<div style="padding:8px 20px;color:var(--red);background:var(--red-bg)">${esc(error)}</div>`).join('')}
     ${selected ? comparisonDetail(selected) : ''}
-    <div class="cmp-split">
-      <div class="cmp-panel">
-        <div class="cmp-panel-head"><span class="dot" style="background:var(--accent2)"></span>Our CS2 Dump <span style="font-weight:400;color:var(--ink-dim);font-size:11px">(${rows.length} entries)</span></div>
-        ${leftRows}
-      </div>
-      <div class="cmp-panel">
-        <div class="cmp-panel-head"><span class="dot" style="background:#f472b6"></span>Fatality CSGO <span style="font-weight:400;color:var(--ink-dim);font-size:11px">(${rows.length} entries)</span></div>
-        ${rightRows}
-      </div>
-    </div>
-    <table class="list"><thead><tr><th>CSGO name</th><th style="width:130px">Number / value</th><th>CS2 suggestion</th><th style="width:130px">Number / value</th><th style="width:140px">Confidence</th><th style="width:90px">Status</th></tr></thead><tbody>
-      ${p.rows.map(row => { const candidate = row.candidates?.[0]; const originalIndex = category.rows.indexOf(row); return `<tr class="comparison-row ${state.comparisonSelected === originalIndex ? 'selected' : ''}" data-comparison-row="${originalIndex}">
-        <td class="name">${esc(row.csgo.name)}<div class="dim" style="font-size:10px">${esc(row.csgo.context || row.csgo.module)}</div></td><td class="rva">${esc(row.csgo.value || '—')}</td>
-        <td class="name">${esc(candidate?.name || '—')}<div class="dim" style="font-size:10px">${esc(candidate?.context || candidate?.module || '')}</div></td><td class="rva">${esc(candidate?.value || '—')}</td>
-        <td>${candidate ? `<span class="conf-bar"><i style="width:${candidate.confidence}%"></i></span>${candidate.confidence}%` : '—'}</td><td><span class="status ${row.status}">${row.status}</span></td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">No comparison records.</td></tr>'}
+    ${key === 'vtables' && !vj ? vtLoadingHTML('fatality ↔ our vtables') : ''}
+    <table class="list"><thead><tr>
+      ${key === 'vtables'
+        ? `<th>Fatality class</th><th>Method</th><th style="width:64px">idx</th><th>Our class</th><th style="width:64px">slot</th><th style="width:140px">our rva</th><th style="width:150px">module</th><th style="width:90px">Status</th>`
+        : `<th>CSGO name</th><th style="width:130px">Number / value</th><th>CS2 suggestion</th><th style="width:130px">Number / value</th><th style="width:140px">Confidence</th><th style="width:90px">Status</th>`}
+    </tr></thead><tbody>
+      ${(key === 'vtables'
+        ? p.rows.map(row => { const b = row._best; return `<tr>
+            <td class="dim" style="font-size:11.5px">${esc(row.csgo.context || '—')}</td>
+            <td class="name">${esc(row.csgo.name)}<div class="dim" style="font-size:10px">${esc(row.csgo.source || '')}:${esc(String(row.csgo.line || ''))}</div></td>
+            <td class="rva">[${esc(String(row.csgo.value ?? '—'))}]</td>
+            <td class="name">${b ? esc(b.cls) + (row._hits.length > 1 ? ` <span class="dim">+${row._hits.length - 1}</span>` : '') : '<span class="dim">—</span>'}</td>
+            <td class="rva">${b ? `[${esc(String(b.slot))}]` : ''}</td>
+            <td class="addr">${b ? copyBtn('0x' + Number(b.rva || 0).toString(16).toUpperCase(), 'copy rva') : ''}</td>
+            <td>${b ? `<span class="modtag">${esc(b.mod)}</span>` : ''}</td>
+            <td><span class="status ${row.status}">${row.status}</span></td></tr>`; }).join('')
+        : p.rows.map(row => { const candidate = row.candidates?.[0]; const originalIndex = baseRows.indexOf(row); return `<tr class="comparison-row ${state.comparisonSelected === originalIndex ? 'selected' : ''}" data-comparison-row="${originalIndex}">
+          <td class="name">${esc(row.csgo.name)}<div class="dim" style="font-size:10px">${esc(row.csgo.context || row.csgo.module)}</div></td><td class="rva">${esc(row.csgo.value || '—')}</td>
+          <td class="name">${esc(candidate?.name || '—')}<div class="dim" style="font-size:10px">${esc(candidate?.context || candidate?.module || '')}</div></td><td class="rva">${esc(candidate?.value || '—')}</td>
+          <td>${candidate ? `<span class="conf-bar"><i style="width:${candidate.confidence}%"></i></span>${candidate.confidence}%` : '—'}</td><td><span class="status ${row.status}">${row.status}</span></td></tr>`; }).join(''))}
+      ${p.rows.length ? '' : '<tr><td colspan="8" class="empty">No comparison records.</td></tr>'}
     </tbody></table>${pagerHTML(p)}`;
   bindPager($body);
 }
@@ -2135,6 +2218,35 @@ function countOffsetEntries() {
   let n = 0; for (const m of Object.values(O || {})) n += Object.keys(m || {}).length; return n;
 }
 
+/* ---------- polish: reveal-on-scroll + back-to-top ---------- */
+let RV_OBS = null;
+function observeReveals() {
+  if (RV_OBS) { RV_OBS.disconnect(); RV_OBS = null; }
+  if (!('IntersectionObserver' in window)) return;
+  RV_OBS = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('rv-in'); RV_OBS.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -30px 0px' });
+  let i = 0;
+  $body.querySelectorAll('.card, .stat, .cmp-pill, .pair-card, .sec-hero, .vt-note, .tablewrap').forEach(el => {
+    if (el.classList.contains('rv-in')) return;
+    el.classList.add('rv');
+    el.style.transitionDelay = (Math.min(i++, 14) * 28) + 'ms';
+    RV_OBS.observe(el);
+  });
+}
+(function () {
+  const b = document.createElement('button');
+  b.className = 'to-top';
+  b.title = 'back to top (Home)';
+  b.textContent = '\u2191';
+  b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(b);
+  window.addEventListener('scroll', () => b.classList.toggle('show', window.scrollY > 420), { passive: true });
+  document.addEventListener('keydown', e => {
+    const t = document.activeElement && document.activeElement.tagName;
+    if (e.key === 'Home' && t !== 'INPUT' && t !== 'TEXTAREA') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+})();
 /* ---------- search ---------- */
 document.getElementById('gsearch').addEventListener('input', e => {
   state.q = e.target.value; state.page = 1;

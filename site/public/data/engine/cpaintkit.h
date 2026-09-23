@@ -1,4 +1,4 @@
-// cpaintkit.h  ·  CS2 build 14182  ·  cs2-sdk.com
+// cpaintkit.h  ·  CS2 build 14183  ·  cs2-sdk.com
 // A paint kit / finish inside CEconItemSchema.m_paintKits. m_name is the finish stem (e.g. fade_ak47) matched against default_generated item textures to pair finishes with items.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
