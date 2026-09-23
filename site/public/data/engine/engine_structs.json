@@ -1,5 +1,5 @@
 {
-  "build_number": 14181,
+  "build_number": 14182,
   "note": "Non-schema client struct layouts + protobuf message definitions, reverse-engineered from client.dll. Offsets drift between builds.",
   "struct_count": 46,
   "structs": [

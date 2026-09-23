@@ -1,4 +1,4 @@
-// cmsgvector.h  ·  CS2 build 14181  ·  cs2-sdk.com
+// cmsgvector.h  ·  CS2 build 14182  ·  cs2-sdk.com
 // Generic 3D vector protobuf message. Base type used by shoot positions, world offsets, and many CS2 network messages. has-bit i: *(uint32_t*)((char*)msg + 0x10) & (1u << i)
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

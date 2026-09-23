@@ -1,5 +1,5 @@
 {
-  "build_number": 14181,
+  "build_number": 14182,
   "by_class": [
     {
       "classname": "vote_controller",
@@ -117,10 +117,10 @@
       "team": 0
     },
     {
-      "classname": "c_cs_observer_for_precache",
-      "health": 0,
+      "classname": "c_cs_player_for_precache",
+      "health": 100,
       "index": 11,
-      "max_health": 0,
+      "max_health": 100,
       "origin": [
         0.0,
         0.0,
@@ -129,10 +129,10 @@
       "team": 0
     },
     {
-      "classname": "c_cs_player_for_precache",
-      "health": 100,
+      "classname": "c_cs_observer_for_precache",
+      "health": 0,
       "index": 12,
-      "max_health": 100,
+      "max_health": 0,
       "origin": [
         0.0,
         0.0,

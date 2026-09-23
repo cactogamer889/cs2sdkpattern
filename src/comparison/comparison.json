@@ -1,5 +1,5 @@
 {
-  "generated_at": 1790124577,
+  "generated_at": 1790131677,
   "csgo_root": "\\\\?\\D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\sources\\CSGO\\fatality-source-fixed",
   "cs2_root": "\\\\?\\D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\cs2-universal-offsets\\target\\release\\include",
   "errors": [],
@@ -4377,10 +4377,10 @@
     },
     "patterns": {
       "csgo_count": 261,
-      "cs2_count": 617,
+      "cs2_count": 633,
       "exact": 4,
-      "similar": 107,
-      "missing": 150,
+      "similar": 109,
+      "missing": 148,
       "rows": [
         {
           "csgo": {
@@ -4987,7 +4987,7 @@
           "candidates": [
             {
               "name": "GetCommandContext",
-              "value": "11946517",
+              "value": "9524560",
               "module": "client.dll",
               "context": "",
               "confidence": 67,
@@ -5079,10 +5079,10 @@
               "line": 0
             },
             {
-              "name": "create_move",
-              "value": "94121798",
+              "name": "CreateMove",
+              "value": "13602528",
               "module": "client.dll",
-              "context": "",
+              "context": "bool __fastcall CreateMove(void* pthis, int nSlot, float flInputSampleTime, bool bActive)",
               "confidence": 42,
               "source": "patterns/patterns.json",
               "line": 0
@@ -5672,8 +5672,18 @@
             "line": 106,
             "raw": "constexpr uint64_t sig_flash_map = 0x3fd82477752d9151; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "FlashOverlay",
+              "value": "10448000",
+              "module": "client.dll",
+              "context": "void __fastcall FlashOverlay(__int64 a1, int a2)",
+              "confidence": 43,
+              "source": "patterns/patterns.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -5703,17 +5713,8 @@
           "status": "similar",
           "candidates": [
             {
-              "name": "GetSessionSettings",
-              "value": "16451008",
-              "module": "client.dll",
-              "context": "",
-              "confidence": 39,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
               "name": "UpdateSessionSettings",
-              "value": "16743568",
+              "value": "16559648",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
@@ -5726,6 +5727,15 @@
               "module": "client.dll",
               "context": "",
               "confidence": 38,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
+              "name": "GameTraceLine",
+              "value": "10589808",
+              "module": "client.dll",
+              "context": "__int64 __fastcall GameTraceLine(int a1, int a2, int a3, int a4, __int64 a5, __int64 a6, __int64 a7)",
+              "confidence": 36,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -5745,6 +5755,15 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "pSceneSystem",
+              "value": "6206128",
+              "module": "scenesystem.dll",
+              "context": "",
+              "confidence": 45,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "game_entity_system",
               "value": "40960056",
               "module": "client.dll",
@@ -5757,15 +5776,6 @@
               "name": "pClientMode",
               "value": "39249888",
               "module": "client.dll",
-              "context": "",
-              "confidence": 41,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "pInputSystem",
-              "value": "289728",
-              "module": "inputsystem.dll",
               "context": "",
               "confidence": 41,
               "source": "patterns/patterns.json",
@@ -6322,10 +6332,10 @@
               "line": 0
             },
             {
-              "name": "GetSessionSettings",
-              "value": "16451008",
+              "name": "GetSurfaceData",
+              "value": "10363760",
               "module": "client.dll",
-              "context": "",
+              "context": "__int64 __fastcall GetSurfaceData(__int64 a1)",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0
@@ -6355,20 +6365,20 @@
               "line": 0
             },
             {
+              "name": "SetParticleData",
+              "value": "10554400",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 47,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "SetTraceData",
               "value": "8701696",
               "module": "client.dll",
               "context": "__int64 __fastcall SetTraceData(int *a1, _OWORD *a2)",
               "confidence": 44,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "CreateStaticShape",
-              "value": "780400",
-              "module": "scenesystem.dll",
-              "context": "",
-              "confidence": 42,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -6870,20 +6880,20 @@
               "line": 0
             },
             {
-              "name": "SetSettingString",
-              "value": "16695712",
-              "module": "client.dll",
-              "context": "__int64 __fastcall SetSettingString(__int64 a1, const char *key, const char *value)",
-              "confidence": 52,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
               "name": "GetString",
               "value": "10388320",
               "module": "client.dll",
               "context": "__int64 __fastcall GetString(__int64 a1, __int64 a2, __int64 a3)",
               "confidence": 51,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
+              "name": "GetSettingString",
+              "value": "16561680",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 44,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -7723,8 +7733,8 @@
               "line": 0
             },
             {
-              "name": "render_scope",
-              "value": "9307424",
+              "name": "render_smoke",
+              "value": "13757456",
               "module": "client.dll",
               "context": "",
               "confidence": 51,
@@ -7732,11 +7742,11 @@
               "line": 0
             },
             {
-              "name": "render_smoke",
-              "value": "18446744071731549201",
+              "name": "render_view",
+              "value": "3985824",
               "module": "client.dll",
               "context": "",
-              "confidence": 51,
+              "confidence": 49,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -7756,7 +7766,7 @@
           "status": "similar",
           "candidates": [
             {
-              "name": "render_decals",
+              "name": "RenderDecals",
               "value": "3712096",
               "module": "client.dll",
               "context": "",
@@ -7774,8 +7784,8 @@
               "line": 0
             },
             {
-              "name": "render_scope",
-              "value": "9307424",
+              "name": "render_smoke",
+              "value": "13757456",
               "module": "client.dll",
               "context": "",
               "confidence": 43,
@@ -7914,7 +7924,7 @@
               "name": "DrawCrosshair",
               "value": "8556816",
               "module": "client.dll",
-              "context": "bool __fastcall DrawCrosshair(_QWORD *a1)",
+              "context": "",
               "confidence": 94,
               "source": "patterns/patterns.json",
               "line": 0
@@ -8017,8 +8027,18 @@
             "line": 93,
             "raw": "constexpr uint64_t sig_ret_to_post_network_data_received = 0x2d63be60ef1d8558; //t.me/anonteam1337"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "post_network_data_received",
+              "value": "11571024",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 98,
+              "source": "patterns/patterns.json",
+              "line": 0
+            }
+          ]
         },
         {
           "csgo": {
@@ -8035,19 +8055,10 @@
           "candidates": [
             {
               "name": "DrawScopeOverlay",
-              "value": "9307424",
-              "module": "client.dll",
-              "context": "__int64 __fastcall DrawScopeOverlay(__int64 a1, __int64 a2)",
-              "confidence": 90,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "render_scope",
-              "value": "9307424",
+              "value": "18832992",
               "module": "client.dll",
               "context": "",
-              "confidence": 37,
+              "confidence": 90,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -8068,19 +8079,10 @@
           "candidates": [
             {
               "name": "DrawScopeOverlay",
-              "value": "9307424",
-              "module": "client.dll",
-              "context": "__int64 __fastcall DrawScopeOverlay(__int64 a1, __int64 a2)",
-              "confidence": 90,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "render_scope",
-              "value": "9307424",
+              "value": "18832992",
               "module": "client.dll",
               "context": "",
-              "confidence": 35,
+              "confidence": 90,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -8936,7 +8938,7 @@
             },
             {
               "name": "GetCommandContext",
-              "value": "11946517",
+              "value": "9524560",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
@@ -8969,7 +8971,7 @@
             },
             {
               "name": "GetCommandContext",
-              "value": "11946517",
+              "value": "9524560",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
@@ -9059,7 +9061,7 @@
             },
             {
               "name": "UpdateSessionSettings",
-              "value": "16743568",
+              "value": "16559648",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
@@ -9101,7 +9103,7 @@
             },
             {
               "name": "UpdateSessionSettings",
-              "value": "16743568",
+              "value": "16559648",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
@@ -9387,7 +9389,7 @@
           "candidates": [
             {
               "name": "TraceToExit",
-              "value": "8921232",
+              "value": "8921252",
               "module": "client.dll",
               "context": "char __fastcall TraceToExit(__int64 a1, __int64 a2, int a3, __int64 a4, int a5, char a6)",
               "confidence": 35,
@@ -9411,7 +9413,7 @@
           "candidates": [
             {
               "name": "TraceToExit",
-              "value": "8921232",
+              "value": "8921252",
               "module": "client.dll",
               "context": "char __fastcall TraceToExit(__int64 a1, __int64 a2, int a3, __int64 a4, int a5, char a6)",
               "confidence": 35,

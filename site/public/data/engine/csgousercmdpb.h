@@ -1,4 +1,4 @@
-// csgousercmdpb.h  ·  CS2 build 14181  ·  cs2-sdk.com
+// csgousercmdpb.h  ·  CS2 build 14182  ·  cs2-sdk.com
 // The top-level CS2 protobuf user command. Contains an input_history repeated field (CSGOInputHistoryEntryPB), a pointer to CBaseUserCmdPB (base), left_hand_desired, attack history indices, and prediction flags. sizeof = 0x48. This is the canonical protobuf user command in CS2's vectorized subtick pipeline.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

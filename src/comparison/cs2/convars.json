@@ -50682,7 +50682,7 @@
   {
     "name": "ui_playsettings_custom_preset",
     "normalized": "ui playsettings custom preset",
-    "value": "mg_casualalpha",
+    "value": "",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",

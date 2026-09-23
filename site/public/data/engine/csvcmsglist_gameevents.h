@@ -1,4 +1,4 @@
-// csvcmsglist_gameevents.h  ·  CS2 build 14181  ·  cs2-sdk.com
+// csvcmsglist_gameevents.h  ·  CS2 build 14182  ·  cs2-sdk.com
 // Batch of game events with per-event tick stamps.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
