@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-09-23T12:56:10.204288700-03:00",
+  "generated_at": "2026-09-23T13:06:07.362638800-03:00",
   "build": 14182,
   "symbols": [
     {
@@ -657926,14 +657926,14 @@
       ]
     },
     {
-      "id": "cs2:vtable_method:client_dll:method_11:6",
+      "id": "cs2:vtable_method:client_dll:prediction_player",
       "kind": "v_table_method",
       "engine": "cs2",
-      "name": "method_11",
-      "normalized_name": "method_11",
+      "name": "prediction_player",
+      "normalized_name": "prediction_player",
       "namespace": "Source2ClientPrediction001",
       "module": "client.dll",
-      "status": "unresolved",
+      "status": "derived",
       "address": {
         "rva": 12525072
       },
@@ -658801,7 +658801,7 @@
       ]
     },
     {
-      "id": "cs2:vtable_method:client_dll:method_11:7",
+      "id": "cs2:vtable_method:client_dll:method_11:6",
       "kind": "v_table_method",
       "engine": "cs2",
       "name": "method_11",
@@ -747001,14 +747001,14 @@
       ]
     },
     {
-      "id": "cs2:vtable_method:materialsystem2_dll:creatematerial",
+      "id": "cs2:vtable_method:materialsystem2_dll:method_29:3",
       "kind": "v_table_method",
       "engine": "cs2",
-      "name": "CreateMaterial",
-      "normalized_name": "creatematerial",
+      "name": "method_29",
+      "normalized_name": "method_29",
       "namespace": "VMaterialSystem2_001",
       "module": "materialsystem2.dll",
-      "status": "derived",
+      "status": "unresolved",
       "address": {
         "rva": 241120
       },
@@ -747026,7 +747026,7 @@
       ]
     },
     {
-      "id": "cs2:vtable_method:materialsystem2_dll:creatematerial:2",
+      "id": "cs2:vtable_method:materialsystem2_dll:creatematerial",
       "kind": "v_table_method",
       "engine": "cs2",
       "name": "CreateMaterial",
@@ -827201,12 +827201,15 @@
       "name": "Update",
       "normalized_name": "update",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 10743008
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 8B C4 89 50 ? 48 89 48 ? 55 53 57",
+        "found": true,
+        "matches": 3,
+        "pattern": "48 8B C4 89 50 ? 48 89 48 ? 55 53 56 57",
+        "pattern_synth": "48 8B C4 89 50 10 48 89 48 08 55 53 56 57 41 56 41 57 48 8D",
         "prototype": "__int64 __fastcall Update(__int64 thisptr, int reason)",
         "resolve": "raw"
       },
@@ -827218,13 +827221,26 @@
           "path": "src/patterns/database.rs",
           "build": 14182
         }
-      ],
-      "evidence": [
+      ]
+    },
+    {
+      "id": "cs2:function:client_dll:update",
+      "kind": "function",
+      "engine": "cs2",
+      "name": "Update",
+      "normalized_name": "update",
+      "module": "client.dll",
+      "status": "derived",
+      "address": {
+        "rva": 10743008
+      },
+      "sources": [
         {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14182
         }
       ]
     },
@@ -840163,7 +840179,6 @@
         "matches": 1,
         "pattern": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 81 EC 10 01 00 00 48 8B 05 ? ? ? ? 4C 8B F2",
         "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 81 EC 10 01 00 00 48 8B 05 ? ? ? ? 4C 8B F2 BA",
-        "prototype": "void* __fastcall CreateMaterial(void* a1, void** a2, const char* a3, void* a4, void* a5, char a6)",
         "resolve": "raw"
       },
       "sources": [
@@ -840172,27 +840187,6 @@
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "id": "cs2:function:materialsystem2_dll:creatematerial",
-      "kind": "function",
-      "engine": "cs2",
-      "name": "CreateMaterial",
-      "normalized_name": "creatematerial",
-      "module": "materialsystem2.dll",
-      "status": "derived",
-      "address": {
-        "rva": 240624
-      },
-      "sources": [
-        {
-          "id": "live:cs2:materialsystem2_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "materialsystem2.dll",
           "build": 14182
         }
       ]
@@ -840370,56 +840364,6 @@
       "status": "derived",
       "address": {
         "rva": 71600
-      },
-      "sources": [
-        {
-          "id": "live:cs2:materialsystem2_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "materialsystem2.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "id": "cs2:pattern:materialsystem2_dll:preparescenematerial",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "PrepareSceneMaterial",
-      "normalized_name": "preparescenematerial",
-      "module": "materialsystem2.dll",
-      "status": "verified",
-      "address": {
-        "rva": 71008
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B 59 ? 48 8B F2 48 63 79 ? 48 C1 E7 06",
-        "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B 59 20 48",
-        "prototype": "float __fastcall PrepareSceneMaterial(__int64 a1, __int64 a2, float a3)",
-        "resolve": "raw"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:materialsystem2.dll:preparescenematerial",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "id": "cs2:function:materialsystem2_dll:preparescenematerial",
-      "kind": "function",
-      "engine": "cs2",
-      "name": "PrepareSceneMaterial",
-      "normalized_name": "preparescenematerial",
-      "module": "materialsystem2.dll",
-      "status": "derived",
-      "address": {
-        "rva": 71008
       },
       "sources": [
         {
@@ -847212,34 +847156,6 @@
       ]
     },
     {
-      "id": "cs2:pattern:materialsystem2_dll:material_create",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "material_create",
-      "normalized_name": "material_create",
-      "module": "materialsystem2.dll",
-      "status": "verified",
-      "address": {
-        "rva": 241120
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 41 56 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8B F2",
-        "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 81 EC 10 01 00 00 48 8B 05 ? ? ? ? 48 8B F2 BA",
-        "resolve": "raw"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:materialsystem2.dll:material_create",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14182
-        }
-      ]
-    },
-    {
       "id": "cs2:pattern:client_dll:material_manager",
       "kind": "pattern",
       "engine": "cs2",
@@ -847497,13 +847413,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 18446744072861464421
+        "rva": 10958688
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "C2 00 00 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 8B C4 48 89 50 10 48 89 48 08 53 56 57 48 81 EC B0 00 00 00",
-        "resolve": "rel32"
+        "pattern_synth": "C2 00 00 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 8B C4 48 89 50 10 48",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -847524,13 +847441,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 1439131300
+        "rva": 12525072
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 8B C4 89 50 10 48 89 48 08 55 53 56 57 41 56 48 8D A8 18 FF FF FF 48 81 EC C0 01 00 00 4C 89 60 D0",
-        "resolve": "riprel"
+        "pattern_synth": "48 8B C4 89 50 10 48 89 48 08 55 53 56 57 41 56 48 8D A8 18",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -847551,13 +847469,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 18446744071626460536
+        "rva": 9320224
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "40 53 56 48 83 EC 58 48 89 6C 24 50 49 8B F0 48 89 7C 24 48 48 8B EA 48 8B F9 E8 91 FD 18 00 48 83 7F 38 00",
-        "resolve": "rel32"
+        "pattern_synth": "40 53 56 48 83 EC 58 48 89 6C 24 50 49 8B F0 48",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -847689,13 +847608,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 415994206
+        "rva": 10958032
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 70 48 8D 05 ?? ?? ?? ?? 48 C7 44 24 38 B4 02 00 00",
-        "resolve": "rel32"
+        "pattern_synth": "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 70 48 8D 05 E5",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -847748,7 +847668,7 @@
       "attributes": {
         "found": true,
         "matches": 1,
-        "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B 59 20",
+        "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B 59 ? 48 8B F2 48 63 79 ? 48 C1 E7 06",
         "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B 59 20 48",
         "resolve": "raw"
       },
@@ -852390,34 +852310,6 @@
       "sources": [
         {
           "id": "pattern-db:client.dll:getmapsincurrentmapgroup",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "id": "cs2:pattern:materialsystem2_dll:creatematerial:2",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "CreateMaterial",
-      "normalized_name": "creatematerial",
-      "module": "materialsystem2.dll",
-      "status": "verified",
-      "address": {
-        "rva": 241120
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 81 EC ? ? ? ? 48 8B 05 ? ? ? ? 48 8B F2",
-        "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 81 EC 10 01 00 00 48 8B 05 ? ? ? ? 48 8B F2 BA",
-        "resolve": "raw"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:materialsystem2.dll:creatematerial",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1251888,7 +1251780,7 @@
     },
     {
       "from": "cs2:vtable:client_dll:source2clientprediction001",
-      "to": "cs2:vtable_method:client_dll:method_11:6",
+      "to": "cs2:vtable_method:client_dll:prediction_player",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1252413,7 +1252305,7 @@
     },
     {
       "from": "cs2:vtable:client_dll:source2clientui001",
-      "to": "cs2:vtable_method:client_dll:method_11:7",
+      "to": "cs2:vtable_method:client_dll:method_11:6",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1305333,7 +1305225,7 @@
     },
     {
       "from": "cs2:vtable:materialsystem2_dll:vmaterialsystem2_001",
-      "to": "cs2:vtable_method:materialsystem2_dll:creatematerial",
+      "to": "cs2:vtable_method:materialsystem2_dll:method_29:3",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1305348,7 +1305240,7 @@
     },
     {
       "from": "cs2:vtable:materialsystem2_dll:vmaterialsystem2_001",
-      "to": "cs2:vtable_method:materialsystem2_dll:creatematerial:2",
+      "to": "cs2:vtable_method:materialsystem2_dll:creatematerial",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1353437,6 +1353329,21 @@
       ]
     },
     {
+      "from": "cs2:function:client_dll:update",
+      "to": "cs2:pattern:client_dll:update",
+      "kind": "resolved_by_pattern",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
       "from": "cs2:module:client_dll:client_dll",
       "to": "cs2:pattern:client_dll:createbasetypecache",
       "kind": "contains",
@@ -1360862,21 +1360769,6 @@
       ]
     },
     {
-      "from": "cs2:function:materialsystem2_dll:creatematerial",
-      "to": "cs2:pattern:materialsystem2_dll:creatematerial",
-      "kind": "resolved_by_pattern",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:materialsystem2_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "materialsystem2.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
       "from": "cs2:module:materialsystem2_dll:materialsystem2_dll",
       "to": "cs2:pattern:materialsystem2_dll:dynamicshadercompile_reloadandsync",
       "kind": "contains",
@@ -1360969,36 +1360861,6 @@
     {
       "from": "cs2:function:materialsystem2_dll:findparameter",
       "to": "cs2:pattern:materialsystem2_dll:findparameter",
-      "kind": "resolved_by_pattern",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:materialsystem2_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "materialsystem2.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "from": "cs2:module:materialsystem2_dll:materialsystem2_dll",
-      "to": "cs2:pattern:materialsystem2_dll:preparescenematerial",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:materialsystem2_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "materialsystem2.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "from": "cs2:function:materialsystem2_dll:preparescenematerial",
-      "to": "cs2:pattern:materialsystem2_dll:preparescenematerial",
       "kind": "resolved_by_pattern",
       "status": "derived",
       "sources": [
@@ -1364792,21 +1364654,6 @@
       ]
     },
     {
-      "from": "cs2:module:materialsystem2_dll:materialsystem2_dll",
-      "to": "cs2:pattern:materialsystem2_dll:material_create",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:materialsystem2_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "materialsystem2.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
       "from": "cs2:module:client_dll:client_dll",
       "to": "cs2:pattern:client_dll:material_manager",
       "kind": "contains",
@@ -1367582,21 +1367429,6 @@
       ]
     },
     {
-      "from": "cs2:module:materialsystem2_dll:materialsystem2_dll",
-      "to": "cs2:pattern:materialsystem2_dll:creatematerial:2",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:materialsystem2_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "materialsystem2.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
       "from": "cs2:module:scenesystem_dll:scenesystem_dll",
       "to": "cs2:pattern:scenesystem_dll:drawaggregatesceneobject",
       "kind": "contains",
@@ -1367647,16 +1367479,16 @@
       "name": "analysis",
       "status": "passed",
       "counts": {
-        "relations": 34342,
-        "symbols": 33898
+        "relations": 34338,
+        "symbols": 33894
       }
     },
     {
       "name": "patterns",
       "status": "passed",
       "counts": {
-        "found": 741,
-        "total": 787
+        "found": 739,
+        "total": 784
       }
     },
     {
@@ -1367672,13 +1367504,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 93133
+      "bytes": 92763
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14182,
-      "bytes": 766932
+      "bytes": 764827
     },
     {
       "path": "Patterns/patterns_dedup.json",
@@ -1368038,13 +1367870,13 @@
       "path": "interfaces/interfaces.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 465689
+      "bytes": 465692
     },
     {
       "path": "interfaces/vtables.json",
       "status": "passed",
       "build": 14182,
-      "bytes": 1037163
+      "bytes": 1037166
     },
     {
       "path": "macros.hpp",
@@ -1368056,7 +1367888,7 @@
       "path": "offsets/offsets.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 15194
+      "bytes": 15129
     },
     {
       "path": "offsets/offsets.json",
@@ -1368080,73 +1367912,73 @@
       "path": "schemas/animationsystem_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 547206
+      "bytes": 547209
     },
     {
       "path": "schemas/client_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 502918
+      "bytes": 502921
     },
     {
       "path": "schemas/engine2_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 21344
+      "bytes": 21347
     },
     {
       "path": "schemas/host_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 880
+      "bytes": 883
     },
     {
       "path": "schemas/materialsystem2_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 16096
+      "bytes": 16099
     },
     {
       "path": "schemas/networksystem_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 675
+      "bytes": 678
     },
     {
       "path": "schemas/panorama_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 1322
+      "bytes": 1325
     },
     {
       "path": "schemas/particles_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 591123
+      "bytes": 591126
     },
     {
       "path": "schemas/pulse_system_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 16175
+      "bytes": 16178
     },
     {
       "path": "schemas/rendersystemdx11_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 9136
+      "bytes": 9139
     },
     {
       "path": "schemas/resourcesystem_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 22542
+      "bytes": 22545
     },
     {
       "path": "schemas/scenesystem_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 8517
+      "bytes": 8520
     },
     {
       "path": "schemas/schemas.json",
@@ -1368158,37 +1367990,37 @@
       "path": "schemas/schemasystem_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 5681
+      "bytes": 5684
     },
     {
       "path": "schemas/server_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 853328
+      "bytes": 853331
     },
     {
       "path": "schemas/soundsystem_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 137377
+      "bytes": 137380
     },
     {
       "path": "schemas/steamaudio_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 13936
+      "bytes": 13939
     },
     {
       "path": "schemas/vphysics2_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 97379
+      "bytes": 97382
     },
     {
       "path": "schemas/worldrenderer_dll.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 29805
+      "bytes": 29808
     },
     {
       "path": "verified_features.json",

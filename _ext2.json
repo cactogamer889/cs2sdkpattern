@@ -1,0 +1,136 @@
+{
+ "CalcViewmodel": {
+  "anchor_off": 0,
+  "len": 42,
+  "tail4": "04 33 39 05",
+  "ext16": "01 68 02 02 0f 8f 43 07 00 00 48 83 3d bb 67 02",
+  "m1_64": "55 53 41 56 48 8b ec 48 83 ec 70 65 48 8b 04 25 58 00 00 00 8b 0d 05 12 36 02 41 be 68 00 00 00 48 8b 1c c8 42 8b 04 33 39 05 01 68 02 02 0f 8f 43 07 00 00 48 83 3d bb 67 02 02 00 0f 85 e6 06",
+  "m2_64": [
+   "55 53 41 56 48 8b ec 48 83 ec 70 65 48 8b 04 25 58 00 00 00 8b 0d 05 e3 b3 01 41 be 68 00 00 00 48 8b 1c c8 42 8b 04 33 39 05 d1 2c 91 01 0f 8f 51 09 00 00 48 83 3d 8b 2c 91 01 00 0f 85 f4 08"
+  ]
+ },
+ "GetClientSystem": {
+  "anchor_off": 0,
+  "len": 20,
+  "tail4": "8b 4f 14 48",
+  "ext16": "8b 74 24 38 48 89 47 08 f7 c1 00 00 00 c0 74 09",
+  "m1_64": "4c 63 c3 0f 94 c2 49 c1 e0 02 ff 15 5c ea 89 01 8b 4f 14 48 8b 74 24 38 48 89 47 08 f7 c1 00 00 00 c0 74 09 81 e1 ff ff ff 3f 89 4f 14 89 5f 10 48 8b 5c 24 30 ff 07 8b c5 48 8b 57 08 41 8b 0e"
+ },
+ "SetAttribute": {
+  "ERR": "nomatch"
+ },
+ "draw_overhead": {
+  "anchor_off": 0,
+  "len": 48,
+  "tail4": "00 ba ff ff",
+  "ext16": "ff ff 0f 11 4c 24 47 0f 11 44 24 57 49 89 43 b0",
+  "m1_64": "4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 0d f5 06 32 02 89 44 24 30 0f 57 c0 66 89 44 24 35 0f 57 c9 0f 11 44 24 37 41 b8 03 00 00 00 ba ff ff ff ff 0f 11 4c 24 47 0f 11 44 24 57 49 89 43 b0",
+  "m2_64": [
+   "4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 0d 45 fe 31 02 89 44 24 30 0f 57 c0 66 89 44 24 35 0f 57 c9 0f 11 44 24 37 41 b8 03 00 00 00 ba ff ff ff ff 0f 11 4c 24 47 0f 11 44 24 57 49 89 43 b0"
+  ]
+ },
+ "trace_bullet_data_init": {
+  "anchor_off": 0,
+  "len": 28,
+  "tail4": "f2 0f 10 02",
+  "ext16": "4d 8d 71 08 f2 0f 11 81 f8 1c 00 00 49 8b f1 8b",
+  "m1_64": "48 89 5c 24 08 48 89 6c 24 10 48 89 74 24 18 57 41 56 41 57 48 83 ec 40 f2 0f 10 02 4d 8d 71 08 f2 0f 11 81 f8 1c 00 00 49 8b f1 8b 42 08 4c 8b fa 89 81 00 1d 00 00 48 8b f9 41 0f b6 69 37 41",
+  "m2_64": [
+   "48 89 5c 24 08 48 89 6c 24 10 48 89 74 24 18 57 41 56 41 57 48 83 ec 20 f2 0f 10 02 4c 8d 72 30 f2 0f 11 01 48 8b f9 8b 42 08 48 8d 5f 30 89 41 08 45 33 ff f2 0f 10 42 0c 48 8b f2 f2 0f 11 41"
+  ]
+ },
+ "weapon_get_entity_index": {
+  "anchor_off": 0,
+  "len": 30,
+  "tail4": "50 00 00 00",
+  "ext16": "48 89 6c 24 58 4c 89 64 24 38 4c 89 6c 24 30 4c",
+  "m1_64": "48 83 ec 48 48 8b 05 75 4b 07 02 48 85 c0 0f 85 46 23 00 00 48 89 5c 24 50 b9 50 00 00 00 48 89 6c 24 58 4c 89 64 24 38 4c 89 6c 24 30 4c 89 74 24 28 4c 89 7c 24 20 e8 94 45 90 00 45 33 f6 48",
+  "m2_64": [
+   "48 83 ec 48 48 8b 05 3d ae 13 01 48 85 c0 0f 85 53 1c 00 00 48 89 5c 24 50 b9 50 00 00 00 48 89 7c 24 40 4c 89 64 24 38 4c 89 6c 24 30 4c 89 74 24 28 4c 89 7c 24 20 e8 44 b2 65 ff 33 ff 48 8b"
+  ]
+ },
+ "GetSettingString": {
+  "anchor_off": 0,
+  "len": 32,
+  "tail4": "50 9b f7 ff",
+  "ext16": "4c 8d 05 51 ca ae 00 48 8d 15 a2 92 fd ff 48 8d",
+  "m1_64": "40 53 48 83 ec 30 4c 8d 05 6b ca ae 00 48 8d 15 2c 66 fb ff 48 8d 0d b5 e6 d1 00 e8 50 9b f7 ff 4c 8d 05 51 ca ae 00 48 8d 15 a2 92 fd ff 48 8d 0d ab e6 d1 00 e8 76 8d f7 ff 4c 8d 05 37 ca ae",
+  "m2_64": [
+   "40 53 48 83 ec 30 4c 8d 05 bb 9c ae 00 48 8d 15 9c 38 fe ff 48 8d 0d 25 df d1 00 e8 e0 6f f8 ff 4c 8d 05 a1 9c ae 00 48 8d 15 52 0f ff ff 48 8d 0d 5b 05 d2 00 e8 b6 64 f8 ff 4c 8d 05 87 9c ae",
+   "40 53 48 83 ec 30 4c 8d 05 0b ff c6 00 48 8d 15 4c 39 01 00 48 8d 0d 35 ff c6 00 e8 70 29 fb ff 4c 8d 05 41 ff c6 00 48 8d 15 f2 bf 01 00 48 8d 0d 63 ff c6 00 e8 d6 2e fb ff 4c 8d 05 6f ff c6"
+  ]
+ },
+ "LaunchWarmupMap": {
+  "anchor_off": 0,
+  "len": 16,
+  "tail4": "cc cc cc cc",
+  "ext16": "cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc",
+  "m1_64": "e9 2c ff ff ff cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc",
+  "disp32": "2c ff ff ff"
+ },
+ "GetLocalController": {
+  "anchor_off": 0,
+  "len": 51,
+  "tail4": "83 c4 28 c3",
+  "ext16": "cc cc cc cc cc cc cc cc cc cc cc cc cc 48 83 ec",
+  "m1_64": "48 83 ec 28 83 f9 ff 75 17 48 8b 0d 68 c4 be 01 48 8d 54 24 30 48 8b 01 ff 90 10 03 00 00 8b 08 48 63 c1 48 8d 0d 1e 8c bc 01 48 8b 04 c1 48 83 c4 28 c3 cc cc cc cc cc cc cc cc cc cc cc cc cc",
+  "m2_64": [
+   "48 83 ec 28 83 f9 ff 75 17 48 8b 0d 58 a1 86 01 48 8d 54 24 30 48 8b 01 ff 90 10 03 00 00 8b 08 48 63 c1 48 8d 0d ce 5e 88 01 48 8b 04 c1 48 83 c4 28 c3 cc cc cc cc cc cc cc cc cc cc cc cc cc"
+  ]
+ },
+ "GetTournamentTeamNameById": {
+  "anchor_off": 0,
+  "len": 35,
+  "tail4": "00 48 8b 05",
+  "ext16": "51 cd 5b 01 48 8d 0d d2 6a 24 01 48 85 c0 48 0f",
+  "m1_64": "48 89 5c 24 08 57 48 83 ec 20 8b 05 f0 cc 5b 01 33 db c1 e8 05 41 8b f8 a8 01 0f 84 81 00 00 00 48 8b 05 51 cd 5b 01 48 8d 0d d2 6a 24 01 48 85 c0 48 0f 45 c8 8b 41 10 d1 e8 a8 01 74 63 48 8b",
+  "m2_64": [
+   "48 89 5c 24 08 57 48 83 ec 20 8b 05 70 cb 5b 01 33 db c1 e8 05 41 8b f8 a8 01 0f 84 82 00 00 00 48 8b 05 d1 cb 5b 01 48 8d 0d 52 69 24 01 48 85 c0 48 0f 45 c8 8b 41 10 d1 e8 a8 01 74 64 48 8b"
+  ]
+ },
+ "IsSessionActive": {
+  "anchor_off": 0,
+  "len": 28,
+  "tail4": "83 c4 28 c3",
+  "ext16": "cc cc cc cc 48 89 5c 24 18 48 89 74 24 20 41 56",
+  "m1_64": "48 83 ec 28 48 8b 0d c5 83 7c 01 48 8b 01 ff 50 78 48 85 c0 0f 95 c0 48 83 c4 28 c3 cc cc cc cc 48 89 5c 24 18 48 89 74 24 20 41 56 48 83 ec 20 49 8b f0 48 85 d2 0f 84 c8 00 00 00 80 3a 00 0f",
+  "m2_64": [
+   "48 83 ec 28 48 8b 0d e5 94 70 01 48 8b 01 ff 50 78 48 85 c0 0f 95 c0 48 83 c4 28 c3 cc cc cc cc 48 83 ec 28 48 8b ca c7 44 24 40 00 00 00 00 48 8d 54 24 40 e8 37 63 72 ff 8b 4c 24 40 83 e9 08"
+  ]
+ },
+ "ChangeTeammateColor": {
+  "anchor_off": 0,
+  "len": 33,
+  "tail4": "04 02 39 05",
+  "ext16": "93 67 31 02 7f 21 48 8d 05 d2 71 16 02 48 89 05",
+  "m1_64": "48 83 ec 28 8b 0d 06 50 74 02 65 48 8b 04 25 58 00 00 00 ba 68 00 00 00 48 8b 04 c8 8b 04 02 39 05 93 67 31 02 7f 21 48 8d 05 d2 71 16 02 48 89 05 b3 71 16 02 48 8d 05 9c 71 16 02 48 89 05 95"
+ },
+ "IsFakePlayer": {
+  "anchor_off": 0,
+  "len": 31,
+  "tail4": "da ff 83 f8",
+  "ext16": "03 0f 84 90 00 00 00 48 83 3d a2 f8 57 01 00 0f",
+  "m1_64": "48 89 5c 24 18 55 48 83 ec 20 48 8b da 48 8b e9 e8 9b 95 da ff 48 8b c8 e8 d3 96 da ff 83 f8 03 0f 84 90 00 00 00 48 83 3d a2 f8 57 01 00 0f 84 82 00 00 00 48 89 74 24 30 48 8b cb 48 89 7c 24",
+  "m2_64": [
+   "48 89 5c 24 18 55 48 83 ec 20 48 8b da 48 8b e9 e8 ab 97 d8 ff 48 8b c8 e8 e3 98 d8 ff 83 f8 03 0f 84 fd 00 00 00 48 83 3d b2 fa 55 01 00 0f 84 ef 00 00 00 48 89 74 24 30 48 8b cb 48 89 7c 24"
+  ]
+ },
+ "GetPlayerMoney": {
+  "anchor_off": 0,
+  "len": 34,
+  "tail4": "f8 03 0f 84",
+  "ext16": "90 00 00 00 48 83 3d a2 f8 57 01 00 0f 84 82 00",
+  "m1_64": "48 89 5c 24 18 55 48 83 ec 20 48 8b da 48 8b e9 e8 9b 95 da ff 48 8b c8 e8 d3 96 da ff 83 f8 03 0f 84 90 00 00 00 48 83 3d a2 f8 57 01 00 0f 84 82 00 00 00 48 89 74 24 30 48 8b cb 48 89 7c 24",
+  "m2_64": [
+   "48 89 5c 24 18 55 48 83 ec 20 48 8b da 48 8b e9 e8 ab 97 d8 ff 48 8b c8 e8 e3 98 d8 ff 83 f8 03 0f 84 fd 00 00 00 48 83 3d b2 fa 55 01 00 0f 84 ef 00 00 00 48 89 74 24 30 48 8b cb 48 89 7c 24"
+  ]
+ },
+ "sens_obj": "ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff",
+ "sens_obj_xrefs": [
+  "0x1800d828a",
+  "0x180b2141f",
+  "0x180ba5aba",
+  "0x181a85824",
+  "0x181a85830"
+ ]
+}

@@ -87,7 +87,6 @@ namespace offsets {
         constexpr std::ptrdiff_t pWorldToProjectionMatrix = 0x25608E0;
         constexpr std::ptrdiff_t particle_manager = 0x221E388;
         constexpr std::ptrdiff_t planted_c4 = 0x24C3D28;
-        constexpr std::ptrdiff_t prediction_player = 0x55C766A4;
         constexpr std::ptrdiff_t prediction_seed = 0x21B9D50;
         constexpr std::ptrdiff_t prediction_state = 0x2541340;
         constexpr std::ptrdiff_t process_input_event = 0x1C59B90;

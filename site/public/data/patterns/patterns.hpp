@@ -365,6 +365,7 @@ namespace pattern {
         inline constexpr std::string_view UnknownParticleFunction = "40 56 48 83 EC 20 41 8B F0 49 8B C1 45 33 C0 4C";
         inline constexpr std::string_view UnlockInventory = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 48 8B E9 48";
         inline constexpr std::string_view UntrustedFlagSetter = "74 26 C6 05 DA 36 21 02 01 33 C0 83 F8 01 74 18";
+        inline constexpr std::string_view Update = "48 8B C4 89 50 10 48 89 48 08 55 53 56 57 41 56 41 57 48 8D";
         inline constexpr std::string_view UpdateGlobalVars = "48 8B 0D ? ? ? ? 4C 8D 05 ? ? ? ? 48 85 D2 48 8D 05";
         inline constexpr std::string_view UpdateOnRemove = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05";
         inline constexpr std::string_view UpdatePostProcessing = "48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 08 57 48 83 EC 30 80";
@@ -478,14 +479,14 @@ namespace pattern {
         inline constexpr std::string_view particle_set_transform = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 48 8B F9 49";
         inline constexpr std::string_view planted_c4 = "48 8B 1D ?? ?? ?? ?? 48 8B D3 4C 8B 81";
         inline constexpr std::string_view post_network_data_received = "48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 40 48 83 B9";
-        inline constexpr std::string_view prediction_finish_move = "C2 00 00 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 8B C4 48 89 50 10 48 89 48 08 53 56 57 48 81 EC B0 00 00 00";
-        inline constexpr std::string_view prediction_player = "48 8B C4 89 50 10 48 89 48 08 55 53 56 57 41 56 48 8D A8 18 FF FF FF 48 81 EC C0 01 00 00 4C 89 60 D0";
-        inline constexpr std::string_view prediction_process_movement = "40 53 56 48 83 EC 58 48 89 6C 24 50 49 8B F0 48 89 7C 24 48 48 8B EA 48 8B F9 E8 91 FD 18 00 48 83 7F 38 00";
+        inline constexpr std::string_view prediction_finish_move = "C2 00 00 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 8B C4 48 89 50 10 48";
+        inline constexpr std::string_view prediction_player = "48 8B C4 89 50 10 48 89 48 08 55 53 56 57 41 56 48 8D A8 18";
+        inline constexpr std::string_view prediction_process_movement = "40 53 56 48 83 EC 58 48 89 6C 24 50 49 8B F0 48";
         inline constexpr std::string_view prediction_reset_pawn = "48 8B 11 48 85 D2 74 13 80 6A 01 01 75 0D 48 8B";
         inline constexpr std::string_view prediction_seed = "8B 3D ?? ?? ?? ?? 48 8B 03 48 8B CB";
         inline constexpr std::string_view prediction_set_pawn = "48 89 5C 24 08 57 48 83 EC 20 48 C7 01 00 00 00 00 48 8B FA 48 8B D9 48 85 D2 74 79";
         inline constexpr std::string_view prediction_set_state = "8B 81 54 0C 00 00 84 D2 74 09 FF C0 89 81 54 0C";
-        inline constexpr std::string_view prediction_setup_move = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 70 48 8D 05 ?? ?? ?? ?? 48 C7 44 24 38 B4 02 00 00";
+        inline constexpr std::string_view prediction_setup_move = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 70 48 8D 05 E5";
         inline constexpr std::string_view prediction_state = "48 8B 0D ?? ?? ?? ?? 33 D2 8B 5B 38";
         inline constexpr std::string_view process_input_event = "48 89 5C 24 08 57 48 83 EC 20 C6 41 08 00 48 8D 05 ?? ?? ?? ?? 48 89 01 48 8B D9";
         inline constexpr std::string_view ragebot_40554155 = "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D 7F 74 FB";
@@ -599,9 +600,7 @@ namespace pattern {
         inline constexpr std::string_view FindParameter = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 59 20 48";
         inline constexpr std::string_view FrameUpdate = "4C 8B DC 53 41 55 48 83 EC 78 49 89 6B 10 48 8D";
         inline constexpr std::string_view GetMode = "48 89 5C 24 18 57 48 83 EC 30 8B 02 48 8B D9 39";
-        inline constexpr std::string_view PrepareSceneMaterial = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B 59 20 48";
         inline constexpr std::string_view UpdateParameter = "48 89 7C 24 20 41 56 48 83 EC 20 8B 81 14 04 00";
-        inline constexpr std::string_view material_create = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 81 EC 10 01 00 00 48 8B 05 ? ? ? ? 48 8B F2 BA";
         inline constexpr std::string_view prepare_scene_material = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B 59 20 48";
     }
     namespace networksystem {

@@ -509,7 +509,7 @@ namespace ifc {
             static constexpr std::size_t kMethod8Slot = 8;
             static constexpr std::size_t kMethod9Slot = 9;
             static constexpr std::size_t kMethod10Slot = 10;
-            static constexpr std::size_t kMethod11Slot = 11;
+            static constexpr std::size_t kprediction_playerSlot = 11;
             static constexpr std::size_t kMethod12Slot = 12;
             static constexpr std::size_t kMethod13Slot = 13;
             static constexpr std::size_t kMethod14Slot = 14;
@@ -4436,7 +4436,7 @@ namespace ifc {
             static constexpr std::size_t kMethod26Slot = 26;
             static constexpr std::size_t kMethod27Slot = 27;
             static constexpr std::size_t kMethod28Slot = 28;
-            static constexpr std::size_t kCreateMaterialSlot = 29;
+            static constexpr std::size_t kMethod29Slot = 29;
             static constexpr std::size_t kCreateMaterialSlot = 30;
             static constexpr std::size_t kMethod31Slot = 31;
             static constexpr std::size_t kMethod32Slot = 32;

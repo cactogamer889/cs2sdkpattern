@@ -3,7 +3,7 @@
 // module:        rendersystemdx11.dll
 // classes:       8
 // enums:         8
-// generated_at:  2026-09-23T15:56:12.153372+00:00
+// generated_at:  2026-09-23T16:06:08.905065500+00:00
 //
 // Use:
 //   auto* pawn = reinterpret_cast<C_CSPlayerPawn*>(addr);
@@ -112,24 +112,6 @@ namespace rendersystemdx11 {
         SCHEMA_FIELD(std::int32_t                    , m_nD3DSemanticIndex                             , 0xC0) // int32
     };
 
-    // RsStencilStateDesc_t
-    //   fields: 11
-    //   size: 0x6
-    class RsStencilStateDesc_t {
-    public:
-        // SKIPPED: m_frontStencilFunc (bitfield type not supported)
-        // SKIPPED: m_backStencilFunc (bitfield type not supported)
-        // SKIPPED: m_bStencilEnable (bitfield type not supported)
-        // SKIPPED: m_frontStencilFailOp (bitfield type not supported)
-        // SKIPPED: m_frontStencilDepthFailOp (bitfield type not supported)
-        // SKIPPED: m_frontStencilPassOp (bitfield type not supported)
-        // SKIPPED: m_backStencilFailOp (bitfield type not supported)
-        // SKIPPED: m_backStencilDepthFailOp (bitfield type not supported)
-        // SKIPPED: m_backStencilPassOp (bitfield type not supported)
-        SCHEMA_FIELD(std::uint8_t                    , m_nStencilReadMask                              , 0x4) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , m_nStencilWriteMask                             , 0x5) // uint8
-    };
-
     // RsBlendStateDesc_t
     //   fields: 11
     //   size: 0x20
@@ -148,6 +130,35 @@ namespace rendersystemdx11 {
         SCHEMA_FIELD(std::uint8_t                    , m_srgbWriteEnableBits                           , 0x1D) // uint8
     };
 
+    // RsStencilStateDesc_t
+    //   fields: 11
+    //   size: 0x6
+    class RsStencilStateDesc_t {
+    public:
+        // SKIPPED: m_frontStencilFunc (bitfield type not supported)
+        // SKIPPED: m_backStencilFunc (bitfield type not supported)
+        // SKIPPED: m_bStencilEnable (bitfield type not supported)
+        // SKIPPED: m_frontStencilFailOp (bitfield type not supported)
+        // SKIPPED: m_frontStencilDepthFailOp (bitfield type not supported)
+        // SKIPPED: m_frontStencilPassOp (bitfield type not supported)
+        // SKIPPED: m_backStencilFailOp (bitfield type not supported)
+        // SKIPPED: m_backStencilDepthFailOp (bitfield type not supported)
+        // SKIPPED: m_backStencilPassOp (bitfield type not supported)
+        SCHEMA_FIELD(std::uint8_t                    , m_nStencilReadMask                              , 0x4) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , m_nStencilWriteMask                             , 0x5) // uint8
+    };
+
+    // RsDepthStencilStateDesc_t
+    //   fields: 4
+    //   size: 0x8
+    class RsDepthStencilStateDesc_t {
+    public:
+        // SKIPPED: m_bDepthTestEnable (bitfield type not supported)
+        // SKIPPED: m_bDepthWriteEnable (bitfield type not supported)
+        // SKIPPED: m_depthFunc (bitfield type not supported)
+        SCHEMA_FIELD(RsStencilStateDesc_t            , m_stencilState                                  , 0x2) // RsStencilStateDesc_t
+    };
+
     // RenderInputLayoutField_t
     //   fields: 6
     //   size: 0x4C
@@ -161,15 +172,13 @@ namespace rendersystemdx11 {
         SCHEMA_FIELD(char                            , m_szShaderSemantic                              , 0x2C) // char[32]
     };
 
-    // RsDepthStencilStateDesc_t
-    //   fields: 4
-    //   size: 0x8
-    class RsDepthStencilStateDesc_t {
+    // VsInputSignature_t
+    //   fields: 2
+    //   size: 0x30
+    class VsInputSignature_t {
     public:
-        // SKIPPED: m_bDepthTestEnable (bitfield type not supported)
-        // SKIPPED: m_bDepthWriteEnable (bitfield type not supported)
-        // SKIPPED: m_depthFunc (bitfield type not supported)
-        SCHEMA_FIELD(RsStencilStateDesc_t            , m_stencilState                                  , 0x2) // RsStencilStateDesc_t
+        SCHEMA_FIELD(CUtlVector<VsInputSignatureElement_t>, m_elems                                         , 0x0) // CUtlVector<VsInputSignatureElement_t>
+        SCHEMA_FIELD(CUtlVector<VsInputSignatureElement_t>, m_depth_elems                                   , 0x18) // CUtlVector<VsInputSignatureElement_t>
     };
 
     // SheetSequenceIntegerId_t
@@ -192,15 +201,6 @@ namespace rendersystemdx11 {
         SCHEMA_FIELD(std::int32_t                    , m_nDepthBias                                    , 0x4) // int32
         SCHEMA_FIELD(float                           , m_flDepthBiasClamp                              , 0x8) // float32
         SCHEMA_FIELD(float                           , m_flSlopeScaledDepthBias                        , 0xC) // float32
-    };
-
-    // VsInputSignature_t
-    //   fields: 2
-    //   size: 0x30
-    class VsInputSignature_t {
-    public:
-        SCHEMA_FIELD(CUtlVector<VsInputSignatureElement_t>, m_elems                                         , 0x0) // CUtlVector<VsInputSignatureElement_t>
-        SCHEMA_FIELD(CUtlVector<VsInputSignatureElement_t>, m_depth_elems                                   , 0x18) // CUtlVector<VsInputSignatureElement_t>
     };
 
 } // namespace rendersystemdx11

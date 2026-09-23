@@ -3821,7 +3821,7 @@
           {
             "index": 11,
             "module": "client.dll",
-            "name": null,
+            "name": "prediction_player",
             "rva": 12525072
           },
           {
@@ -25271,7 +25271,7 @@
           {
             "index": 29,
             "module": "materialsystem2.dll",
-            "name": "CreateMaterial",
+            "name": null,
             "rva": 241120
           },
           {
