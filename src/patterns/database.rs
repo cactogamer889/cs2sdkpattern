@@ -356,7 +356,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "CreateMove",
         module: "client.dll",
-        needle: "48 89 5C 24 18 55 57 41 56 48 8D 6C 24 C9 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10",
+        needle: "48 89 5C 24 18 55 57 41 56 48 8D 6C 24 ?? 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10",
         resolve: NONE,
         extra_off: 0,
         prototype: "double __fastcall sub_180C5E7F0(__int64 a1, unsigned int a2, __int64 a3)",
@@ -493,11 +493,11 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         prototype: "__int64 __fastcall sub_1814D5B10(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)",
     },
     Pattern { name: "DispatchUpdateOnRemove",               module: "client.dll", needle: "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 56 41 57 48 8B EC 48 83 EC 60 48 8D B9 80 00 00 00 45 33 FF 4D 8B F0", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "DrawCrosshair",                        module: "client.dll", needle: "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 80 78 58 00 74 ? B0 01", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "DrawCrosshair",                        module: "client.dll", needle: "48 8B C4 4C 89 40 18 48 89 50 10 48 89 48 08 55 53 56 57 41 56 48 8D A8 ?? ?? FF FF 48 81 EC F0 08 00 00 4C 89 60 D0 48 8D 35 ?? B6 06 01", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern {
         name: "DrawLegs",
         module: "client.dll",
-        needle: "4C 8B DC 55 53 56 57 41 57 49 8D AB 78 FB FF FF 48 81 EC 60 05 00 00 8B 42 24 4D 8B F9 F2 0F 10 42 1C 49 8B F8 89 44 24",
+        needle: "4c 8b dc 55 53 56 57 41 57 49 8d ab ?? ?? ff ff 48 81 ec ?? ?? 00 00 8b 42 24 4d 8b f9 f2 0f 10 42 1c 49 8b f8",
         resolve: NONE,
         extra_off: 0,
         prototype: "void __fastcall sub_1810F0410(__int64 *a1, __int64 *a2, __int64 a3, __int64 a4, __int64 a5)",
@@ -1809,4 +1809,8 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     Pattern { name: "SetupMapTone",                          module: "scenesystem.dll", needle: "48 8B 05 ? ? ? ? 0F 57 C0 F3 0F 10 1D ? ? ? ? 83 78 58 00 74 ? C7 81 88 00 00 00 00 00 00 00 C7 81 8C 00 00 00 00 00 C8 42", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GeneratePrimitives_Static",             module: "scenesystem.dll", needle: "48 8B C4 48 89 58 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 44 0F 29 40", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GeneratePrimitives_Animated",           module: "scenesystem.dll", needle: "48 8B C4 48 89 58 08 48 89 50 10 55 56 57 41 54 41 55 41 56 41 57 48 81 EC ? ? ? ? 44 0F 29 40 ? 33 F6", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "OverrideView",                          module: "client.dll", needle: "40 53 57 48 83 EC ? 48 8B FA E8 ? ? ? ? 48 8B 05 ? ? ? ? 80 78 58 00 0F 84", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "cubemap_fog_render_data",               module: "client.dll", needle: "40 55 56 57 41 56 48 8D 6C 24 ?? 48 81 EC ?? 00 00 00 48 8B F1 49 8B F8 ?? ?? ?? ?? ?? ?? ?? 4C 8B F2", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "cubemap_fog_sky_material_access",       module: "client.dll", needle: "48 89 5C 24 08 48 89 7C 24 10 55 48 8D AC 24 ?? ?? FF FF 48 81 EC ?? ?? 00 00 33 FF C6 44 24 20 00 48 8D 05 ?? ?? ?? ?? 48 89 7C 24 28 0F 57 C0 48 89 05 ?? ?? ?? ?? BA F7 C0 60 74", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "thirdperson_update",                    module: "client.dll", needle: "0F 57 C0 48 8D 05 ?? ?? ?? ?? 48 89 44 24 30 48 8D 44 24 40 0F 11 44 24 40 48 89 44 24 28 0F 28 44 24 30 48 C7 44 24 20 00 40 00 20 66 0F 7F 44 24 30", resolve: NONE, extra_off: 0, prototype: "" },
 ];
