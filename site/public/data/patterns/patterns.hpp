@@ -444,12 +444,14 @@ namespace pattern {
         inline constexpr std::string_view get_inaccuracy = "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ? ? ? ? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 0F 11 44 24 37 BA FF FF FF FF 45 33 C0 0F";
         inline constexpr std::string_view get_interp_amount = "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08";
         inline constexpr std::string_view get_interpolated_shoot_position = "40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 6D";
+        inline constexpr std::string_view get_player_interp = "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08";
         inline constexpr std::string_view get_spread = "48 63 91 00 1A 00 00 48 8B 81 88 03 00 00 85 D2 78 10 48 83 FA 02 73 0A F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC";
         inline constexpr std::string_view get_tick_view_angles = "48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10";
         inline constexpr std::string_view get_transforms_for_hitbox_list = "48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC D0";
         inline constexpr std::string_view get_usercmd = "40 53 48 83 EC 20 8B DA E8 ? ? ? ? 4C 8B C0";
         inline constexpr std::string_view get_usercmd_base = "48 83 EC 28 E8 ?? ?? ?? ?? 8B 80 10 59 00 00";
         inline constexpr std::string_view get_view_angles = "8B 0D ?? ?? ?? ?? 8B D3 E8 ?? ?? ?? ?? F2 0F 10 00";
+        inline constexpr std::string_view get_viewmodel_offsets = "40 55 53 56 41 56 41 57 48 8B EC 48 83 EC 20 4D";
         inline constexpr std::string_view get_world_group_handle = "40 55 48 8B EC 48 83 EC 60 85 D2 75 16 48 8B 0D";
         inline constexpr std::string_view global_vars = "48 8B 05 ?? ?? ?? ?? 44 8B 40 44";
         inline constexpr std::string_view handle_view_angles = "FF FF FF FF 48 8D 05 ?? ?? ?? ?? 48 89 0D ?? ?? ?? ??";
@@ -460,9 +462,11 @@ namespace pattern {
         inline constexpr std::string_view hud_death_notice_clear = "85 C0 75 09 48 8D 4E E0 E8 ?? ?? ?? ?? 48 8B 5C 24 40";
         inline constexpr std::string_view hud_weapon_selection_update = "49 8B E3 5F C3 48 8B CB E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ??";
         inline constexpr std::string_view init_particle_path_buffer = "48 89 5C 24 10 57 48 83 EC 30 8B 41 04 48 8D 79";
+        inline constexpr std::string_view init_particle_path_buffer_alt = "48 89 5C 24 10 57 48 83 EC 30 8B 41 04 48 8D 79";
         inline constexpr std::string_view inventory_4C8BDC55 = "4C 8B DC 55 57 48 83 EC 48 48 63 41 68 48 8B F9";
         inline constexpr std::string_view inventory_85D20F88 = "85 D2 0F 88 ? ? ? ? 48 89 5C 24 40 48 89 7C";
         inline constexpr std::string_view is_glowing = "48 8B EA 48 8B F9 E8 ?? ?? ?? ?? 45 33 F6 84 C0";
+        inline constexpr std::string_view item_system = "48 83 EC 28 48 8B 05 ? ? ? ? 48 85 C0 0F 85 ? ? ? ? 48 89 5C 24 30 B9 10 00 00 00 48 89 7C 24 20 E8 ? ? ? ? 33 FF 48 8B D8 48 85 C0";
         inline constexpr std::string_view knife_swing_or_stab = "48 83 EC 28 BA 01 00 00 00 E8 ? ? ? ? 33 C0";
         inline constexpr std::string_view level_initialization = "48 8D 05 ?? ?? ?? ?? C6 41 10 00";
         inline constexpr std::string_view level_shutdown = "40 53 48 83 EC 30 80 B9 0E 13 00 00 00 48 8B D9";
@@ -528,7 +532,10 @@ namespace pattern {
         inline constexpr std::string_view set_voice_data = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55 41 54 41 55 41 56 41 57 48 8D AC 24 A0 CF FF FF";
         inline constexpr std::string_view setup_fog = "48 89 5C 24 08 48 89 7C 24 10 55 48 8D AC 24 60 FD FF FF 48 81 EC A0 03 00 00 33 FF";
         inline constexpr std::string_view simulation_player = "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 60 49 C7 43 C0 69 01 00 00 48 8D 05 ?? ?? ?? ??";
+        inline constexpr std::string_view spread_seed_gen = "48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10";
         inline constexpr std::string_view string_copy = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 41 56 48 83 EC 20 48 BE FF";
+        inline constexpr std::string_view thirdperson_off_handler = "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 83 7C 24 30 00 75 69";
+        inline constexpr std::string_view thirdperson_on_handler = "48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 40";
         inline constexpr std::string_view thirdperson_update = "0F 57 C0 48 8D 05 ? ? ? ? 48 89 44 24 30 48 8D 44 24 40 0F 11 44 24 40 48 89 44 24 28 0F 28 44 24 30 48 C7 44 24 20 00 40 00 20 66 0F 7F 44";
         inline constexpr std::string_view trace_bullet = "40 53 57 41 56 48 83 EC 50 8B 84 24 90 00 00 00";
         inline constexpr std::string_view trace_bullet_data_init = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 F2 0F 10 02";
@@ -536,6 +543,7 @@ namespace pattern {
         inline constexpr std::string_view trace_filter_set_collision = "C2 C3 CC CC CC CC CC CC CC CC CC CC 84 D2 74 0A BA 10 00 00 00 E9 12 58";
         inline constexpr std::string_view trace_hull = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC D0 00 00 00 0F 29 70 D8 0F";
         inline constexpr std::string_view trace_ray = "48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 F0 DB FF FF";
+        inline constexpr std::string_view trace_to_exit = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 F2 0F 10 02";
         inline constexpr std::string_view update_fov_sensitivity = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55 41 56 41 57 48 8D AC 24 60 ED FF FF";
         inline constexpr std::string_view update_glow_scene = "48 89 5C 24 10 48 89 6C 24 18 48 89 7C 24 20 41 56 48 81 EC";
         inline constexpr std::string_view utl_vector_push = "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 48 8B FA 48 8B 49 10";

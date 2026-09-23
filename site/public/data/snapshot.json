@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-09-23T15:48:10.357528200-03:00",
+  "generated_at": "2026-09-23T17:33:00.749255400-03:00",
   "build": 14182,
   "symbols": [
     {
@@ -1190292,6 +1190292,230 @@
           "build": 14182
         }
       ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:get_player_interp",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "get_player_interp",
+      "normalized_name": "get_player_interp",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9692656
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08",
+        "pattern_synth": "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:get_player_interp",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:spread_seed_gen",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "spread_seed_gen",
+      "normalized_name": "spread_seed_gen",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 13770320
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10",
+        "pattern_synth": "48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:spread_seed_gen",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:trace_to_exit",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "trace_to_exit",
+      "normalized_name": "trace_to_exit",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 8921264
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 F2 0F 10 02",
+        "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 F2 0F 10 02",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:trace_to_exit",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:get_viewmodel_offsets",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "get_viewmodel_offsets",
+      "normalized_name": "get_viewmodel_offsets",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9231296
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "40 55 53 56 41 56 41 57 48 8B EC 48 83 EC 20 4D",
+        "pattern_synth": "40 55 53 56 41 56 41 57 48 8B EC 48 83 EC 20 4D",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:get_viewmodel_offsets",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:init_particle_path_buffer_alt",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "init_particle_path_buffer_alt",
+      "normalized_name": "init_particle_path_buffer_alt",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 26693552
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 ? 57 48 83 EC ? 8B 41 ? 48 8D 79",
+        "pattern_synth": "48 89 5C 24 10 57 48 83 EC 30 8B 41 04 48 8D 79",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:init_particle_path_buffer_alt",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:item_system",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "item_system",
+      "normalized_name": "item_system",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 18438064
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 83 EC 28 48 8B 05 ? ? ? ? 48 85 C0 0F 85 81",
+        "pattern_synth": "48 83 EC 28 48 8B 05 ? ? ? ? 48 85 C0 0F 85 ? ? ? ? 48 89 5C 24 30 B9 10 00 00 00 48 89 7C 24 20 E8 ? ? ? ? 33 FF 48 8B D8 48 85 C0",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:item_system",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:thirdperson_off_handler",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "thirdperson_off_handler",
+      "normalized_name": "thirdperson_off_handler",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 11939024
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 83 7C 24 ? 00 75 ? 48 8B 05 ? ? ? ? C6 80 29 02 00 00 00 C7 80 A8 06 00 00 00 00 00 00",
+        "pattern_synth": "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 83 7C 24 30 00 75 69",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:thirdperson_off_handler",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:thirdperson_on_handler",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "thirdperson_on_handler",
+      "normalized_name": "thirdperson_on_handler",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 11939248
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 83 7C 24 ? 00 0F 85 ? ? ? ? 4C 8B 05 ? ? ? ? 41 8B 80 50 0B 00 00",
+        "pattern_synth": "48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 40",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:thirdperson_on_handler",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14182
+        }
+      ]
     }
   ],
   "relations": [
@@ -1900454,6 +1900678,126 @@
           "build": 14182
         }
       ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:get_player_interp",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:spread_seed_gen",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:trace_to_exit",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:get_viewmodel_offsets",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:init_particle_path_buffer_alt",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:item_system",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:thirdperson_off_handler",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:thirdperson_on_handler",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14182
+        }
+      ]
     }
   ],
   "stages": [
@@ -1900461,16 +1900805,16 @@
       "name": "analysis",
       "status": "passed",
       "counts": {
-        "relations": 47344,
-        "symbols": 46901
+        "relations": 47352,
+        "symbols": 46909
       }
     },
     {
       "name": "patterns",
       "status": "passed",
       "counts": {
-        "found": 780,
-        "total": 785
+        "found": 788,
+        "total": 793
       }
     },
     {
@@ -1900486,13 +1900830,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 98198
+      "bytes": 99285
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14182,
-      "bytes": 811161
+      "bytes": 819473
     },
     {
       "path": "Patterns/patterns_dedup.json",
