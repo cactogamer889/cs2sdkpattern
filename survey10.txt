@@ -1,0 +1,46 @@
+targets: 3 full-string VAs
+### needle-string 'voting_done' : 1 hits
+### needle-string 'votes_to_succeed' : 1 hits
+### needle-string 'voting_options' : 1 hits
+=== 'votes_to_succeed' hit@0x1CB2C50 va=0x181CB3A50 code_xrefs=1
+    modrm@0xDA818E instr@0xda818c fn@0xda7fe0 [sub rsp,0x90] : 48 8b c4 41 55 48 81 ec 90 00 00 00 48 83 3d 94 1e 7b 01 00 4c 8b e9 0f 84 8a 04 00 00 4c 89 70
+      0xDA817B: mulss xmm0, dword ptr [rip + 0xf0c011]
+      0xDA8183: call 0x1a00884
+      0xDA8188: mov rcx, qword ptr [r13 + 0x20]
+      0xDA818C: lea rdx, [rip + 0xf0acbd]
+      0xDA8193: cvttss2si r8d, xmm0
+      0xDA8198: call qword ptr [rip + 0xcfba7a]
+      0xDA819E: mov rbx, qword ptr [r13 + 0x20]
+      0xDA81A2: mov rcx, r14
+      0xDA81A5: call 0x8c7c80
+      0xDA81AA: movzx r8d, al
+      0xDA81AE: lea rdx, [rip + 0xf0acb3]
+      0xDA81B5: mov rcx, rbx
+=== 'voting_done' hit@0x1CB2C68 va=0x181CB3A68 code_xrefs=1
+    modrm@0xDA81B0 instr@0xda81ae fn@0xda7fe0 [sub rsp,0x90] : 48 8b c4 41 55 48 81 ec 90 00 00 00 48 83 3d 94 1e 7b 01 00 4c 8b e9 0f 84 8a 04 00 00 4c 89 70
+      0xDA81A2: mov rcx, r14
+      0xDA81A5: call 0x8c7c80
+      0xDA81AA: movzx r8d, al
+      0xDA81AE: lea rdx, [rip + 0xf0acb3]
+      0xDA81B5: mov rcx, rbx
+      0xDA81B8: call qword ptr [rip + 0xcfba5a]
+      0xDA81BE: mov rax, qword ptr [rip + 0x17b1cc3]
+      0xDA81C5: lea rdx, [rip + 0xf0acac]
+      0xDA81CC: mov rcx, qword ptr [r13 + 0x20]
+      0xDA81D0: mov r8d, dword ptr [rax + 0xcb0]
+      0xDA81D7: call qword ptr [rip + 0xcfba3b]
+      0xDA81DD: mov ecx, 0x1c
+=== 'voting_options' hit@0x1CB2C88 va=0x181CB3A88 code_xrefs=1
+    modrm@0xDA81F2 instr@0xda81f0 fn@0xda7fe0 [sub rsp,0x90] : 48 8b c4 41 55 48 81 ec 90 00 00 00 48 83 3d 94 1e 7b 01 00 4c 8b e9 0f 84 8a 04 00 00 4c 89 70
+      0xDA81E8: test rax, rax
+      0xDA81EB: je 0xda8208
+      0xDA81ED: xor r9d, r9d
+      0xDA81F0: lea rdx, [rip + 0xf0ac91]
+      0xDA81F7: xor r8d, r8d
+      0xDA81FA: mov rcx, rax
+      0xDA81FD: call qword ptr [rip + 0xcfc97d]
+      0xDA8203: mov r12, rax
+      0xDA8206: jmp 0xda820b
+      0xDA8208: mov r12, r15
+      0xDA820B: mov rbx, qword ptr [rip + 0x17b1c76]
+      0xDA8212: xor r14d, r14d

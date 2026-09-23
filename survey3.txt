@@ -1,0 +1,309 @@
+targets: 80 full-string VAs
+### needle-string 'cs_observer_observerservices.cpp' : 1 hits
+### needle-string 'entityspawner.h' : 1 hits
+### needle-string 'animgraph_gamesystem.cpp' : 2 hits
+### needle-string 'GetCSWeaponDataFromItem' : 1 hits
+### needle-string 'HudElement' : 3 hits
+### needle-string 'Rebuild' : 8 hits
+### needle-string 'template_material' : 2 hits
+### needle-string 'PerTick' : 1 hits
+### needle-string 'spec_next' : 1 hits
+### needle-string 'lastinv' : 3 hits
+### needle-string 'CEntitySpawner<class C_BaseEntity>::Spawn' : 1 hits
+### needle-string 'AttributeValue' : 8 hits
+### needle-string 'CAM_' : 0 hits
+### needle-string 'JumpButton' : 0 hits
+### needle-string 'fov_sensitivity' : 0 hits
+### needle-string 'Think' : 49 hits
+=== 'Think' hit@0x1ABC5CB va=0x181ABD3A0 code_xrefs=2 fullstr@0x1ABC5A0 "C_PortraitWorldCallbackHandlerSimulateWorldThink"
+    modrm@0x15E5AE instr@0x15e5ad fn@0x15e5a0 [] : 48 8d 05 b9 c0 00 00 48 3b c8 75 08 48 8d 05 ed e1 95 01 c3 e9 17 62 2e 00 cc cc cc cc cc cc cc
+    modrm@0x15E5EE instr@0x15e5ed fn@0x15e5e0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d ad e1 95 01 e8 a8 21 8a 01 85 c0 75 0d 48 8d 05 5d
+=== 'entityspawner.h' hit@0x1ABCFA4 va=0x181ABDD70 code_xrefs=37 fullstr@0x1ABCF70 "C:\buildworker\csgo_rel_win64\build\src\game\shared\entityspawner.h"
+    modrm@0x169DF9 instr@0x169df8 fn@0x169c30 [sub rsp,0x150] : 40 55 56 41 56 48 8d 6c 24 b0 48 81 ec 50 01 00 00 8b 91 c8 00 00 00 33 f6 4c 8b f1 83 fa ff 74
+    modrm@0x181B74 instr@0x181b73 fn@0x181a30 [] : ff 90 60 08 00 00 48 8b 5d 80 48 8d 54 24 40 48 8b f8 48 c7 44 24 40 6f 2f 62 a4 48 8d 05 8e 9d
+    modrm@0x22C70F instr@0x22c70e fn@0x22c6d0 [sub rsp,0xA0] : 40 55 41 54 41 56 48 8d 6c 24 b9 48 81 ec a0 00 00 00 48 83 79 10 00 4c 8b e2 4c 8b f1 75 16 c7
+    modrm@0x3E14AF instr@0x3e14ae fn@0x3e13a0 [sub rsp,0x158] : 48 8b c4 55 41 56 48 8d 68 98 48 81 ec 58 01 00 00 48 89 58 08 45 33 f6 48 89 70 10 48 8b f1 48
+    modrm@0x3E86EF instr@0x3e86ee fn@0x3e86b0 [sub rsp,0xA0] : 40 55 41 54 41 56 48 8d 6c 24 b9 48 81 ec a0 00 00 00 48 83 79 10 00 4c 8b e2 4c 8b f1 75 16 c7
+    modrm@0x7989BF instr@0x7989be fn@0x798980 [sub rsp,0xA0] : 40 55 41 54 41 56 48 8d 6c 24 b9 48 81 ec a0 00 00 00 48 83 79 10 00 4c 8b e2 4c 8b f1 75 16 c7
+    modrm@0x798C6F instr@0x798c6e fn@0x798c30 [sub rsp,0xA0] : 40 55 41 54 41 56 48 8d 6c 24 b9 48 81 ec a0 00 00 00 48 83 79 10 00 4c 8b e2 4c 8b f1 75 16 c7
+    modrm@0x79B26E instr@0x79b26d fn@0x79adbc [] : e8 ff 71 e2 00 48 8b 0d 70 46 f7 01 4c 8d 45 98 48 8b d3 c6 45 e1 00 e8 38 35 e1 00 48 8b 4d 80
+    modrm@0x7A6E60 instr@0x7a6e5f fn@0x7a6a16 [] : 45 0f 28 f4 45 0f c6 ec 39 f3 41 0f 5c c5 45 0f c6 f4 4e f3 41 0f 5c de f3 0f 59 c9 f3 0f 59 c0
+    modrm@0x7ADC45 instr@0x7adc44 fn@0x7ada30 [sub rsp,0x150] : 40 55 56 41 55 48 8d 6c 24 b0 48 81 ec 50 01 00 00 8b f2 4c 8b e9 48 85 c9 75 0e 33 c0 48 81 c4
+    modrm@0x7FCFD9 instr@0x7fcfd8 fn@0x7fcd40 [sub rsp,0x1B0] : 48 8b c4 88 50 10 55 48 8d a8 48 ff ff ff 48 81 ec b0 01 00 00 48 89 58 18 48 89 70 f0 48 89 78
+    modrm@0x7FFC7C instr@0x7ffc7b fn@0x7ffc3c [] : 1c db e8 6d 14 dc 00 48 8b d8 48 85 c0 74 24 33 ff c6 44 24 30 00 89 7c 24 28 45 33 c9 41 b0 0d
+    modrm@0x80141D instr@0x80141c fn@0x8013df [] : 1c db e8 ca fc db 00 48 8b d8 48 85 c0 74 23 44 88 7c 24 30 45 33 c9 44 89 7c 24 28 41 b0 0d b2
+    modrm@0x82444F instr@0x82444e fn@0x824410 [sub rsp,0xA0] : 40 55 41 54 41 56 48 8d 6c 24 b9 48 81 ec a0 00 00 00 48 83 79 10 00 4c 8b e2 4c 8b f1 75 16 c7
+    modrm@0x84E71C instr@0x84e71b fn@0x84e460 [sub rsp,0x238] : 48 8b c4 55 41 56 48 8d a8 b8 fe ff ff 48 81 ec 38 02 00 00 48 89 58 10 45 33 f6 48 89 70 18 48
+    modrm@0x935507 instr@0x935506 fn@0x9353e1 [] : 28 03 00 48 3b d0 75 07 e8 82 29 03 00 eb 02 ff d2 48 8b 5d 80 48 8d 05 a7 54 18 01 48 8b cb 48
+    modrm@0xB3611E instr@0xb3611d fn@0xb36010 [sub rsp,0x168] : 48 8b c4 48 89 50 10 48 89 48 08 55 53 48 8d 68 88 48 81 ec 68 01 00 00 48 8b 0d 09 94 bd 01 48
+    modrm@0xBCF668 instr@0xbcf667 fn@0xbcf4b0 [sub rsp,0x180] : 48 8b c4 48 89 50 10 55 48 8d 6c 24 80 48 81 ec 80 01 00 00 48 89 58 18 48 89 70 f0 be ff ff ff
+    modrm@0xBD3098 instr@0xbd3097 fn@0xbd2fbd [] : 9d 00 48 8b 0d 72 c4 b3 01 89 45 a4 e8 d2 d4 9d 00 48 8b 0d 7b e8 bb 01 0f 28 00 0f 29 45 b0 0f
+    modrm@0xBD6624 instr@0xbd6623 fn@0xbd6541 [] : a2 01 00 48 3b d0 75 07 e8 42 a4 01 00 eb 02 ff d2 49 8b cd e8 c6 20 64 ff 48 8d 0d d7 61 ee 00
+    modrm@0xC2C5F3 instr@0xc2c5f2 fn@0xc2c570 [] : 55 ff 48 8b 4d 80 48 8d 05 3b 5c e9 00 48 8d 54 24 48 48 89 44 24 50 48 c7 44 24 48 cf da 98 ba
+    modrm@0xC2E1CC instr@0xc2e1cb fn@0xc2e0c0 [sub rsp,0x160] : 40 55 48 8d 6c 24 a0 48 81 ec 60 01 00 00 b8 f4 01 00 00 66 39 41 1e 72 0b 33 c0 48 81 c4 60 01
+    modrm@0xC9407F instr@0xc9407e fn@0xc94040 [sub rsp,0xA0] : 40 55 41 54 41 56 48 8d 6c 24 b9 48 81 ec a0 00 00 00 48 83 79 10 00 4c 8b e2 4c 8b f1 75 16 c7
+    modrm@0xC9432F instr@0xc9432e fn@0xc942f0 [sub rsp,0xA0] : 40 55 41 54 41 56 48 8d 6c 24 b9 48 81 ec a0 00 00 00 48 83 79 10 00 4c 8b e2 4c 8b f1 75 16 c7
+    modrm@0xC95043 instr@0xc95042 fn@0xc94ade [] : 00 00 00 f3 0f 58 c7 f3 0f 11 44 24 7c f3 0f 58 5e 7c f3 0f 58 a6 80 00 00 00 f3 0f 58 ae 84 00
+    modrm@0xCAF09B instr@0xcaf09a fn@0xcaf05d [] : b4 40 48 8d 4d 90 c7 44 24 7c ae 47 a1 3f c7 45 80 71 3d ca bf c7 44 24 68 66 66 23 42 c7 44 24
+    modrm@0xCB9FB1 instr@0xcb9fb0 fn@0xcb9cc0 [lea rbp,[rsp-288] | sub rsp,0x220] : 40 55 53 57 48 8d ac 24 e0 fe ff ff 48 81 ec 20 02 00 00 8b f9 4c 8d 05 4c c9 fc 00 48 8b 0d 5d
+    modrm@0xD4D5B2 instr@0xd4d5b1 fn@0xd4d453 [] : 8b c1 48 c1 e8 09 4d 8b 0c c0 4d 85 c9 74 19 8b c1 25 ff 01 00 00 48 6b c8 70 49 03 c9 74 09 39
+    modrm@0xE3EB71 instr@0xe3eb70 fn@0xe3eb34 [] : 1c db e8 75 25 78 00 48 8b d8 48 85 c0 74 22 40 88 74 24 30 45 33 c9 89 74 24 28 41 b0 0d b2 02
+    modrm@0xE5B739 instr@0xe5b738 fn@0xe5b300 [lea rbp,[rsp-248] | sub rsp,0x1F8] : 40 55 41 54 48 8d ac 24 08 ff ff ff 48 81 ec f8 01 00 00 4c 8b e1 ff 15 6c 88 c4 00 84 c0 0f 85
+    modrm@0xE5C51F instr@0xe5c51e fn@0xe5c4e0 [sub rsp,0xA0] : 40 55 41 54 41 56 48 8d 6c 24 b9 48 81 ec a0 00 00 00 48 83 79 10 00 4c 8b e2 4c 8b f1 75 16 c7
+    modrm@0xE5C8DA instr@0xe5c8d9 fn@0xe5c790 [sub rsp,0x170] : 48 8b c4 55 48 8d 68 88 48 81 ec 70 01 00 00 8b 0d 8b 2c 76 01 48 89 58 08 48 89 78 e8 4c 89 68
+    modrm@0xE61FE2 instr@0xe61fe1 fn@0xe61f38 [] : 48 8d 15 99 69 e6 00 44 8b c7 48 8d 8d 20 01 00 00 e8 a2 51 2e ff 8b 48 04 0f ba e1 1e 73 06 48
+    modrm@0x10BE5BF instr@0x10be5be fn@0x10be440 [sub rsp,0x178] : 48 8b c4 48 89 50 10 55 41 56 48 8d 6c 24 88 48 81 ec 78 01 00 00 48 89 58 08 45 33 f6 48 89 78
+    modrm@0x10C28E2 instr@0x10c28e1 fn@0x10c27ba [] : 1c db e8 ef e8 4f 00 48 8b f8 48 85 c0 74 22 40 88 74 24 30 45 33 c9 89 74 24 28 41 b0 0d b2 02
+    modrm@0x10C3098 instr@0x10c3097 fn@0x10c2f70 [] : 1c db e8 39 e1 4f 00 48 8b f8 48 85 c0 74 22 40 88 74 24 30 45 33 c9 89 74 24 28 41 b0 0d b2 02
+    modrm@0x10C70ED instr@0x10c70ec fn@0x10c701d [] : 1c db e8 8c a0 4f 00 48 8b d8 48 85 c0 74 22 40 88 74 24 30 45 33 c9 89 74 24 28 41 b0 0d b2 02
+=== 'Think' hit@0x1ABE28F va=0x181ABF078 code_xrefs=0 fullstr@0x1ABE278 "m_bMoveViewToPlayerNextThink"
+=== 'Think' hit@0x1ACC2B7 va=0x181ACD0A8 code_xrefs=1 fullstr@0x1ACC2A8 "__DefaultScriptThinkContext"
+    modrm@0x229B97 instr@0x229b96 fn@0x229b70 [sub rsp,0x40] : 48 89 74 24 20 57 48 83 ec 40 0f 29 74 24 30 0f 28 f3 49 8b f8 48 8b c2 48 8b f1 48 85 d2 74 05
+=== 'Think' hit@0x1AE0D3C va=0x181AE1B28 code_xrefs=2 fullstr@0x1AE0D28 "CPointOrientReorientThink"
+    modrm@0x29CC8E instr@0x29cc8d fn@0x29cc80 [] : 48 8d 05 69 84 00 00 48 3b c8 75 08 48 8d 05 95 42 84 01 c3 e9 37 7b 1a 00 cc cc cc cc cc cc cc
+    modrm@0x29CDAE instr@0x29cdad fn@0x29cda0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 75 41 84 01 e8 e8 39 76 01 85 c0 75 0d 48 8d 05 2d
+=== 'Think' hit@0x1AE941F va=0x181AEA200 code_xrefs=18 fullstr@0x1AE9400 "C_SoundEventEntitySoundFinishedThink"
+    modrm@0x2C214E instr@0x2c214d fn@0x2c2140 [] : 48 8d 05 d9 f4 00 00 48 3b c8 75 08 48 8d 05 ad 74 82 01 c3 e9 77 26 18 00 cc cc cc cc cc cc cc
+    modrm@0x2C216E instr@0x2c216d fn@0x2c2160 [] : 48 8d 05 b9 f4 00 00 48 3b c8 75 08 48 8d 05 8d 74 82 01 c3 e9 57 26 18 00 cc cc cc cc cc cc cc
+    modrm@0x2C219E instr@0x2c219d fn@0x2c2190 [] : 48 8d 05 89 f4 00 00 48 3b c8 75 08 48 8d 05 5d 74 82 01 c3 e9 27 26 18 00 cc cc cc cc cc cc cc
+    modrm@0x2C21BE instr@0x2c21bd fn@0x2c21b0 [] : 48 8d 05 69 f4 00 00 48 3b c8 75 08 48 8d 05 3d 74 82 01 c3 e9 07 26 18 00 cc cc cc cc cc cc cc
+    modrm@0x2C21DE instr@0x2c21dd fn@0x2c21d0 [] : 48 8d 05 49 f4 00 00 48 3b c8 75 08 48 8d 05 1d 74 82 01 c3 e9 e7 25 18 00 cc cc cc cc cc cc cc
+    modrm@0x2C21FE instr@0x2c21fd fn@0x2c21f0 [] : 48 8d 05 29 f4 00 00 48 3b c8 75 08 48 8d 05 fd 73 82 01 c3 e9 c7 25 18 00 cc cc cc cc cc cc cc
+    modrm@0x2C221E instr@0x2c221d fn@0x2c2210 [] : 48 8d 05 09 f4 00 00 48 3b c8 75 08 48 8d 05 dd 73 82 01 c3 e9 a7 25 18 00 cc cc cc cc cc cc cc
+    modrm@0x2C223E instr@0x2c223d fn@0x2c2230 [] : 48 8d 05 e9 f3 00 00 48 3b c8 75 08 48 8d 05 bd 73 82 01 c3 e9 87 25 18 00 cc cc cc cc cc cc cc
+    modrm@0x2C225E instr@0x2c225d fn@0x2c2250 [] : 48 8d 05 c9 f3 00 00 48 3b c8 75 08 48 8d 05 9d 73 82 01 c3 e9 67 25 18 00 cc cc cc cc cc cc cc
+    modrm@0x2C22FE instr@0x2c22fd fn@0x2c22f0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d fd 72 82 01 e8 98 e4 73 01 85 c0 75 0d 48 8d 05 0d
+    modrm@0x2C233E instr@0x2c233d fn@0x2c2330 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d bd 72 82 01 e8 58 e4 73 01 85 c0 75 0d 48 8d 05 cd
+    modrm@0x2C238E instr@0x2c238d fn@0x2c2380 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 6d 72 82 01 e8 08 e4 73 01 85 c0 75 0d 48 8d 05 7d
+    modrm@0x2C23CE instr@0x2c23cd fn@0x2c23c0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 2d 72 82 01 e8 c8 e3 73 01 85 c0 75 0d 48 8d 05 3d
+    modrm@0x2C240E instr@0x2c240d fn@0x2c2400 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d ed 71 82 01 e8 88 e3 73 01 85 c0 75 0d 48 8d 05 fd
+    modrm@0x2C244E instr@0x2c244d fn@0x2c2440 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d ad 71 82 01 e8 48 e3 73 01 85 c0 75 0d 48 8d 05 bd
+    modrm@0x2C248E instr@0x2c248d fn@0x2c2480 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 6d 71 82 01 e8 08 e3 73 01 85 c0 75 0d 48 8d 05 7d
+    modrm@0x2C24CE instr@0x2c24cd fn@0x2c24c0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 2d 71 82 01 e8 c8 e2 73 01 85 c0 75 0d 48 8d 05 3d
+    modrm@0x2C250E instr@0x2c250d fn@0x2c2500 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d ed 70 82 01 e8 88 e2 73 01 85 c0 75 0d 48 8d 05 fd
+=== 'Think' hit@0x1AEFB8F va=0x181AF0988 code_xrefs=12 fullstr@0x1AEFB88 "m_nNextThinkTick"
+    modrm@0x33CCB7 instr@0x33ccb6 fn@0x33cac0 [sub rsp,0x60] : 48 89 5c 24 18 55 56 57 48 8b ec 48 83 ec 60 48 83 ba 40 01 00 00 00 48 8b fa 4c 89 b4 24 80 00
+    modrm@0x432334 instr@0x432333 fn@0x432190 [sub rsp,0x70] : 40 55 53 41 56 48 8b ec 48 83 ec 70 65 48 8b 04 25 58 00 00 00 8b 0d 05 12 36 02 41 be 68 00 00
+    modrm@0x437B12 instr@0x437b11 fn@0x437800 [sub rsp,0x30] : 48 89 5c 24 10 48 89 74 24 18 55 57 41 54 41 56 41 57 48 8b ec 48 83 ec 30 48 8d 05 38 6b 6d 01
+    modrm@0x4525BB instr@0x4525ba fn@0x4525a9 [] : 5d 00 02 89 45 18 e8 bc 40 fb ff ba 36 59 41 31 48 8d 0d c8 d7 69 01 e8 fb 4b d3 ff 8b d0 48 8d
+    modrm@0x4525FD instr@0x4525fc fn@0x4525a9 [] : 5d 00 02 89 45 18 e8 bc 40 fb ff ba 36 59 41 31 48 8d 0d c8 d7 69 01 e8 fb 4b d3 ff 8b d0 48 8d
+    modrm@0x453A81 instr@0x453a80 fn@0x453271 [] : b8 fb ff ba 32 59 41 31 48 8d 0d b0 b5 6b 01 e8 3b 3f d3 ff 8b d0 48 8d 0d aa b5 6b 01 e8 2d 3f
+    modrm@0x45869D instr@0x45869c fn@0x4567d0 [sub rsp,0x40] : 40 55 53 41 54 48 8b ec 48 83 ec 40 8b 15 ce cb 33 02 4c 8d 25 d7 d2 68 01 65 48 8b 04 25 58 00
+    modrm@0x7F7F95 instr@0x7f7f94 fn@0x7f7f85 [] : 01 b9 05 00 00 00 89 0d 6f c4 cc 01 8b c1 4c 8d 05 ee 7d 2f 01 c6 44 24 20 00 4c 89 44 24 28 bd
+    modrm@0x9228CE instr@0x9228cd fn@0x9227f0 [sub rsp,0x78] : 48 83 ec 78 8b 0d b6 0b e7 01 65 48 8b 04 25 58 00 00 00 ba 68 00 00 00 48 8b 04 c8 8b 04 02 39
+    modrm@0x922F7E instr@0x922f7d fn@0x922ea0 [sub rsp,0x78] : 48 83 ec 78 8b 0d 06 05 e7 01 65 48 8b 04 25 58 00 00 00 ba 68 00 00 00 48 8b 04 c8 8b 04 02 39
+    modrm@0x946DF9 instr@0x946df8 fn@0x945a20 [sub rsp,0x40] : 40 55 53 41 54 48 8b ec 48 83 ec 40 8b 15 7e d9 e4 01 4c 8d 25 9f e0 19 01 65 48 8b 04 25 58 00
+    modrm@0x948902 instr@0x948901 fn@0x947ea7 [] : 78 2c 01 8d 42 bf 3c 19 77 03 80 c2 20 4c 8b 05 bc 78 2c 01 41 8d 40 bf 3c 19 77 04 41 80 c0 20
+=== 'Think' hit@0x1AEFBA7 va=0x181AF09A0 code_xrefs=1 fullstr@0x1AEFBA0 "m_nLastThinkTick"
+    modrm@0x33CCFD instr@0x33ccfc fn@0x33ccb9 [] : 30 7b 01 48 c7 45 f0 ee ba 2e a9 4c 8d 46 14 48 89 45 f8 48 8d 55 f0 48 8b cf e8 a8 41 ff ff 48
+=== 'Think' hit@0x1AF5A5F va=0x181AF6850 code_xrefs=4 fullstr@0x1AF5A50 "C_SpriteAnimateThink"
+    modrm@0x333AAE instr@0x333aad fn@0x333aa0 [] : 48 8d 05 b9 02 8d 00 48 3b c8 75 08 48 8d 05 9d 21 7c 01 c3 48 8d 05 d5 4f 8d 00 48 3b c8 75 08
+    modrm@0x333B8E instr@0x333b8d fn@0x333b80 [] : 48 8d 05 d9 01 8d 00 48 3b c8 75 08 48 8d 05 bd 20 7c 01 c3 48 8d 05 f5 4e 8d 00 48 3b c8 75 08
+    modrm@0x333BFE instr@0x333bfd fn@0x333bf0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 4d 20 7c 01 e8 98 cb 6c 01 85 c0 75 0d 48 8d 05 4d
+    modrm@0x333D1E instr@0x333d1d fn@0x333d10 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 2d 1f 7c 01 e8 78 ca 6c 01 85 c0 75 0d 48 8d 05 2d
+=== 'Think' hit@0x1AF5A76 va=0x181AF6868 code_xrefs=4 fullstr@0x1AF5A68 "C_SpriteExpandThink"
+    modrm@0x333AC2 instr@0x333ac1 fn@0x333aa0 [] : 48 8d 05 b9 02 8d 00 48 3b c8 75 08 48 8d 05 9d 21 7c 01 c3 48 8d 05 d5 4f 8d 00 48 3b c8 75 08
+    modrm@0x333BA2 instr@0x333ba1 fn@0x333b80 [] : 48 8d 05 d9 01 8d 00 48 3b c8 75 08 48 8d 05 bd 20 7c 01 c3 48 8d 05 f5 4e 8d 00 48 3b c8 75 08
+    modrm@0x333C1E instr@0x333c1d fn@0x333bf0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 4d 20 7c 01 e8 98 cb 6c 01 85 c0 75 0d 48 8d 05 4d
+    modrm@0x333D3E instr@0x333d3d fn@0x333d10 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 2d 1f 7c 01 e8 78 ca 6c 01 85 c0 75 0d 48 8d 05 2d
+=== 'Think' hit@0x1AF5A94 va=0x181AF6880 code_xrefs=4 fullstr@0x1AF5A80 "C_SpriteBeginFadeOutThink"
+    modrm@0x333AD6 instr@0x333ad5 fn@0x333aa0 [] : 48 8d 05 b9 02 8d 00 48 3b c8 75 08 48 8d 05 9d 21 7c 01 c3 48 8d 05 d5 4f 8d 00 48 3b c8 75 08
+    modrm@0x333BB6 instr@0x333bb5 fn@0x333b80 [] : 48 8d 05 d9 01 8d 00 48 3b c8 75 08 48 8d 05 bd 20 7c 01 c3 48 8d 05 f5 4e 8d 00 48 3b c8 75 08
+    modrm@0x333C3E instr@0x333c3d fn@0x333bf0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 4d 20 7c 01 e8 98 cb 6c 01 85 c0 75 0d 48 8d 05 4d
+    modrm@0x333D5E instr@0x333d5d fn@0x333d10 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 2d 1f 7c 01 e8 78 ca 6c 01 85 c0 75 0d 48 8d 05 2d
+=== 'animgraph_gamesystem.cpp' hit@0x1AFABE4 va=0x181AFB9B0 code_xrefs=3 fullstr@0x1AFABB0 "C:\buildworker\csgo_rel_win64\build\src\game\shared\animgraph_gamesyst"
+    modrm@0x353E9F instr@0x353e9e fn@0x353e90 [sub rsp,0x100] : 40 53 41 55 41 56 48 81 ec 00 01 00 00 48 8d 05 0c 6f 7a 01 48 c7 44 24 38 da 08 00 00 48 89 44
+    modrm@0x359A8E instr@0x359a8d fn@0x359a50 [lea rbp,[rsp-216176]] : 89 54 24 10 48 89 4c 24 08 55 57 41 54 41 55 41 57 48 8d ac 24 90 b3 fc ff b8 70 4d 03 00 e8 dd
+    modrm@0x359D7E instr@0x359d7d fn@0x359a50 [lea rbp,[rsp-216176]] : 89 54 24 10 48 89 4c 24 08 55 57 41 54 41 55 41 57 48 8d ac 24 90 b3 fc ff b8 70 4d 03 00 e8 dd
+=== 'animgraph_gamesystem.cpp' hit@0x1AFAF53 va=0x181AFBCE0 code_xrefs=1 fullstr@0x1AFAEE0 "CAnimGraphGameSystem::ProcessPostNetworkingAnimationDecodes(), C:\buil"
+    modrm@0x37DA04 instr@0x37da03 fn@0x37d7d0 [lea rbp,[rsp-976] | sub rsp,0x4D0] : 40 55 53 56 57 41 55 41 56 41 57 48 8d ac 24 30 fc ff ff 48 81 ec d0 04 00 00 48 63 91 a8 01 01
+=== 'Think' hit@0x1AFDBF8 va=0x181AFE9F8 code_xrefs=1
+    modrm@0x3F3BC3 instr@0x3f3bc2 fn@0x3f3a90 [lea rbp,[rsp-16272]] : 40 55 48 8d ac 24 70 c0 ff ff b8 90 40 00 00 e8 ac dd 5f 01 48 2b e0 48 89 b4 24 a8 40 00 00 48
+=== 'Think' hit@0x1B00A94 va=0x181B01890 code_xrefs=2 fullstr@0x1B00A90 "CSimThinkManager"
+    modrm@0x6A506 instr@0x6a505 fn@0x6a4a0 [sub rsp,0x28] : 48 83 ec 28 48 8d 15 85 53 a9 01 48 8d 0d 86 7f 34 02 e8 29 61 2e 00 48 8d 05 22 53 a9 01 48 89
+    modrm@0x6A540 instr@0x6a53f fn@0x6a500 [sub rsp,0x28] : 48 83 ec 28 48 8d 15 85 67 a9 01 48 8d 0d 56 7f 34 02 e8 c9 60 2e 00 48 8d 05 22 67 a9 01 48 c7
+=== 'CEntitySpawner<class C_BaseEntity>::Spawn' hit@0x1B0BAA0 va=0x181B0C8A0 code_xrefs=3
+    modrm@0x3E14EE instr@0x3e14ed fn@0x3e13a0 [sub rsp,0x158] : 48 8b c4 55 41 56 48 8d 68 98 48 81 ec 58 01 00 00 48 89 58 08 45 33 f6 48 89 70 10 48 8b f1 48
+    modrm@0x3E8721 instr@0x3e8720 fn@0x3e86b0 [sub rsp,0xA0] : 40 55 41 54 41 56 48 8d 6c 24 b9 48 81 ec a0 00 00 00 48 83 79 10 00 4c 8b e2 4c 8b f1 75 16 c7
+    modrm@0xE62017 instr@0xe62016 fn@0xe61f38 [] : 48 8d 15 99 69 e6 00 44 8b c7 48 8d 8d 20 01 00 00 e8 a2 51 2e ff 8b 48 04 0f ba e1 1e 73 06 48
+=== 'Think' hit@0x1B0CA10 va=0x181B0D80F code_xrefs=0 fullstr@0x1B0CA0F "hThinkFunc"
+=== 'Think' hit@0x1B0E3A2 va=0x181B0F198 code_xrefs=0 fullstr@0x1B0E398 "m_iCurrentThinkContext"
+=== 'Think' hit@0x1B0E3B3 va=0x181B0F1B0 code_xrefs=0 fullstr@0x1B0E3B0 "m_aThinkFunctions"
+=== 'Think' hit@0x1B0E3DA va=0x181B0F1C8 code_xrefs=0 fullstr@0x1B0E3C8 "m_bDisabledContextThinks"
+=== 'Think' hit@0x1B0E67B va=0x181B0F478 code_xrefs=0 fullstr@0x1B0E678 "m_hThink"
+=== 'Think' hit@0x1B1196C va=0x181B12750 code_xrefs=14 fullstr@0x1B11950 "CBaseAnimGraphChoreoServicesThink"
+    modrm@0x4446DE instr@0x4446dd fn@0x4446d0 [] : 48 8d 05 f9 df 4e 00 48 3b c8 75 08 48 8d 05 6d d4 6c 01 c3 45 33 c0 48 8d 15 a2 3a 51 00 48 3b
+    modrm@0x44470E instr@0x44470d fn@0x444700 [] : 48 8d 05 c9 df 4e 00 48 3b c8 75 08 48 8d 05 3d d4 6c 01 c3 45 33 c0 48 8d 15 72 3a 51 00 48 3b
+    modrm@0x44478E instr@0x44478d fn@0x444780 [] : 48 8d 05 49 df 4e 00 48 3b c8 75 08 48 8d 05 bd d3 6c 01 c3 45 33 c0 48 8d 15 f2 39 51 00 48 3b
+    modrm@0x44480E instr@0x44480d fn@0x444800 [] : 48 8d 05 c9 de 4e 00 48 3b c8 75 08 48 8d 05 3d d3 6c 01 c3 45 33 c0 48 8d 15 72 39 51 00 48 3b
+    modrm@0x444886 instr@0x444885 fn@0x444850 [] : 48 8d 05 59 20 54 00 48 3b c8 75 08 48 8d 05 35 db 6c 01 c3 48 8d 05 a5 1f 56 00 48 3b c8 75 08
+    modrm@0x4448BE instr@0x4448bd fn@0x4448b0 [] : 48 8d 05 19 de 4e 00 48 3b c8 75 08 48 8d 05 8d d2 6c 01 c3 45 33 c0 48 8d 15 c2 38 51 00 48 3b
+    modrm@0x44492E instr@0x44492d fn@0x444920 [] : 48 8d 05 a9 dd 4e 00 48 3b c8 75 08 48 8d 05 1d d2 6c 01 c3 45 33 c0 48 8d 15 52 38 51 00 48 3b
+    modrm@0x4449AE instr@0x4449ad fn@0x4449a0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 9d d1 6c 01 e8 e8 bd 5b 01 85 c0 75 0d 48 8d 05 0d
+    modrm@0x4449FE instr@0x4449fd fn@0x4449a0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 9d d1 6c 01 e8 e8 bd 5b 01 85 c0 75 0d 48 8d 05 0d
+    modrm@0x444ABE instr@0x444abd fn@0x444ab0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 8d d0 6c 01 e8 d8 bc 5b 01 85 c0 75 0d 48 8d 05 fd
+    modrm@0x444B7E instr@0x444b7d fn@0x444b70 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d cd cf 6c 01 e8 18 bc 5b 01 85 c0 75 0d 48 8d 05 3d
+    modrm@0x444C3E instr@0x444c3d fn@0x444bf0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 95 d7 6c 01 e8 98 bb 5b 01 85 c0 75 0d 48 8d 05 9d
+    modrm@0x444C9E instr@0x444c9d fn@0x444c90 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d ad ce 6c 01 e8 f8 ba 5b 01 85 c0 75 0d 48 8d 05 1d
+    modrm@0x444D3E instr@0x444d3d fn@0x444d30 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 0d ce 6c 01 e8 58 ba 5b 01 85 c0 75 0d 48 8d 05 7d
+=== 'Think' hit@0x1B11EBB va=0x181B12C98 code_xrefs=30 fullstr@0x1B11E98 "C_BaseModelEntityProcessSceneEventsThink"
+    modrm@0x4446F3 instr@0x4446f2 fn@0x4446d0 [] : 48 8d 05 f9 df 4e 00 48 3b c8 75 08 48 8d 05 6d d4 6c 01 c3 45 33 c0 48 8d 15 a2 3a 51 00 48 3b
+    modrm@0x444723 instr@0x444722 fn@0x444700 [] : 48 8d 05 c9 df 4e 00 48 3b c8 75 08 48 8d 05 3d d4 6c 01 c3 45 33 c0 48 8d 15 72 3a 51 00 48 3b
+    modrm@0x44474F instr@0x44474e fn@0x444740 [] : 45 33 c0 48 8d 15 46 3a 51 00 48 3b ca 48 8d 05 44 d9 6c 01 49 0f 45 c0 c3 cc cc cc cc cc cc cc
+    modrm@0x44476F instr@0x44476e fn@0x444760 [] : 45 33 c0 48 8d 15 26 3a 51 00 48 3b ca 48 8d 05 24 d9 6c 01 49 0f 45 c0 c3 cc cc cc cc cc cc cc
+    modrm@0x4447A3 instr@0x4447a2 fn@0x444780 [] : 48 8d 05 49 df 4e 00 48 3b c8 75 08 48 8d 05 bd d3 6c 01 c3 45 33 c0 48 8d 15 f2 39 51 00 48 3b
+    modrm@0x4447BF instr@0x4447be fn@0x4447b0 [] : 45 33 c0 48 8d 15 d6 39 51 00 48 3b ca 48 8d 05 d4 d8 6c 01 49 0f 45 c0 c3 cc cc cc cc cc cc cc
+    modrm@0x4447EE instr@0x4447ed fn@0x4447e0 [] : 33 c0 48 8d 15 a7 39 51 00 48 3b ca 4c 8d 05 a5 d8 6c 01 49 0f 44 c0 c3 cc cc cc cc cc cc cc cc
+    modrm@0x444823 instr@0x444822 fn@0x444800 [] : 48 8d 05 c9 de 4e 00 48 3b c8 75 08 48 8d 05 3d d3 6c 01 c3 45 33 c0 48 8d 15 72 39 51 00 48 3b
+    modrm@0x44483F instr@0x44483e fn@0x444830 [] : 45 33 c0 48 8d 15 56 39 51 00 48 3b ca 48 8d 05 54 d8 6c 01 49 0f 45 c0 c3 cc cc cc cc cc cc cc
+    modrm@0x44489B instr@0x44489a fn@0x444850 [] : 48 8d 05 59 20 54 00 48 3b c8 75 08 48 8d 05 35 db 6c 01 c3 48 8d 05 a5 1f 56 00 48 3b c8 75 08
+    modrm@0x4448D3 instr@0x4448d2 fn@0x4448b0 [] : 48 8d 05 19 de 4e 00 48 3b c8 75 08 48 8d 05 8d d2 6c 01 c3 45 33 c0 48 8d 15 c2 38 51 00 48 3b
+    modrm@0x4448FF instr@0x4448fe fn@0x4448f0 [] : 45 33 c0 48 8d 15 96 38 51 00 48 3b ca 48 8d 05 94 d7 6c 01 49 0f 45 c0 c3 cc cc cc cc cc cc cc
+    modrm@0x444943 instr@0x444942 fn@0x444920 [] : 48 8d 05 a9 dd 4e 00 48 3b c8 75 08 48 8d 05 1d d2 6c 01 c3 45 33 c0 48 8d 15 52 38 51 00 48 3b
+    modrm@0x44495F instr@0x44495e fn@0x444950 [] : 45 33 c0 48 8d 15 36 38 51 00 48 3b ca 48 8d 05 34 d7 6c 01 49 0f 45 c0 c3 cc cc cc cc cc cc cc
+    modrm@0x44498F instr@0x44498e fn@0x444980 [] : 45 33 c0 48 8d 15 06 38 51 00 48 3b ca 48 8d 05 04 d7 6c 01 49 0f 45 c0 c3 cc cc cc cc cc cc cc
+    modrm@0x4449CE instr@0x4449cd fn@0x4449a0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 9d d1 6c 01 e8 e8 bd 5b 01 85 c0 75 0d 48 8d 05 0d
+    modrm@0x444A1E instr@0x444a1d fn@0x4449a0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 9d d1 6c 01 e8 e8 bd 5b 01 85 c0 75 0d 48 8d 05 0d
+    modrm@0x444A59 instr@0x444a58 fn@0x444a50 [sub rsp,0x28] : 48 83 ec 28 48 8b d1 48 8d 0d 3a d6 6c 01 e8 3d bd 5b 01 33 d2 48 8d 0d 24 37 51 00 85 c0 48 0f
+    modrm@0x444A89 instr@0x444a88 fn@0x444a80 [sub rsp,0x28] : 48 83 ec 28 48 8b d1 48 8d 0d 0a d6 6c 01 e8 0d bd 5b 01 33 d2 48 8d 0d f4 36 51 00 85 c0 48 0f
+    modrm@0x444ADE instr@0x444add fn@0x444ab0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 8d d0 6c 01 e8 d8 bc 5b 01 85 c0 75 0d 48 8d 05 fd
+    modrm@0x444B09 instr@0x444b08 fn@0x444ab0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 8d d0 6c 01 e8 d8 bc 5b 01 85 c0 75 0d 48 8d 05 fd
+    modrm@0x444B49 instr@0x444b48 fn@0x444b40 [sub rsp,0x28] : 48 83 ec 28 48 8b d1 48 8d 0d 4a d5 6c 01 e8 4d bc 5b 01 33 c9 48 8d 15 34 36 51 00 85 c0 48 0f
+    modrm@0x444B9E instr@0x444b9d fn@0x444b70 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d cd cf 6c 01 e8 18 bc 5b 01 85 c0 75 0d 48 8d 05 3d
+    modrm@0x444BC9 instr@0x444bc8 fn@0x444b70 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d cd cf 6c 01 e8 18 bc 5b 01 85 c0 75 0d 48 8d 05 3d
+    modrm@0x444C61 instr@0x444c60 fn@0x444bf0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 95 d7 6c 01 e8 98 bb 5b 01 85 c0 75 0d 48 8d 05 9d
+    modrm@0x444CBE instr@0x444cbd fn@0x444c90 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d ad ce 6c 01 e8 f8 ba 5b 01 85 c0 75 0d 48 8d 05 1d
+    modrm@0x444CF9 instr@0x444cf8 fn@0x444cf0 [sub rsp,0x28] : 48 83 ec 28 48 8b d1 48 8d 0d 9a d3 6c 01 e8 9d ba 5b 01 33 d2 48 8d 0d 84 34 51 00 85 c0 48 0f
+    modrm@0x444D5E instr@0x444d5d fn@0x444d30 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 0d ce 6c 01 e8 58 ba 5b 01 85 c0 75 0d 48 8d 05 7d
+    modrm@0x444D89 instr@0x444d88 fn@0x444d30 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 0d ce 6c 01 e8 58 ba 5b 01 85 c0 75 0d 48 8d 05 7d
+    modrm@0x444DC9 instr@0x444dc8 fn@0x444dc0 [sub rsp,0x28] : 48 83 ec 28 48 8b d1 48 8d 0d ca d2 6c 01 e8 cd b9 5b 01 33 d2 48 8d 0d b4 33 51 00 85 c0 48 0f
+=== 'Think' hit@0x1B121AC va=0x181B12F98 code_xrefs=2 fullstr@0x1B12198 "C_BreakablePropBreakThink"
+    modrm@0x44485E instr@0x44485d fn@0x444850 [] : 48 8d 05 59 20 54 00 48 3b c8 75 08 48 8d 05 35 db 6c 01 c3 48 8d 05 a5 1f 56 00 48 3b c8 75 08
+    modrm@0x444BFE instr@0x444bfd fn@0x444bf0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 95 d7 6c 01 e8 98 bb 5b 01 85 c0 75 0d 48 8d 05 9d
+=== 'Think' hit@0x1B12D4A va=0x181B13B40 code_xrefs=1 fullstr@0x1B12D40 "SetContextThink"
+    modrm@0x42A46D instr@0x42a46c fn@0x429be0 [sub rsp,0x28] : 48 83 ec 28 48 8b 05 25 f4 01 02 48 85 c0 0f 85 37 01 00 00 48 89 5c 24 30 b9 50 00 00 00 48 89
+=== 'Think' hit@0x1B12D61 va=0x181B13B50 code_xrefs=1 fullstr@0x1B12D50 "Script_SetContextThink"
+    modrm@0x42A47B instr@0x42a47a fn@0x429be0 [sub rsp,0x28] : 48 83 ec 28 48 8b 05 25 f4 01 02 48 85 c0 0f 85 37 01 00 00 48 89 5c 24 30 b9 50 00 00 00 48 89
+=== 'Think' hit@0x1B1E609 va=0x181B1F3F8 code_xrefs=12 fullstr@0x1B1E5F8 "C_DynamicPropAnimThink"
+    modrm@0x48FB0E instr@0x48fb0d fn@0x48fb00 [] : 48 8d 05 19 50 4f 00 48 3b c8 75 08 48 8d 05 e5 ec 68 01 c3 e9 37 4d fb ff cc cc cc cc cc cc cc
+    modrm@0x48FB3E instr@0x48fb3d fn@0x48fb30 [] : 48 8d 05 e9 4f 4f 00 48 3b c8 75 08 48 8d 05 b5 ec 68 01 c3 e9 07 4d fb ff cc cc cc cc cc cc cc
+    modrm@0x48FB5E instr@0x48fb5d fn@0x48fb50 [] : 48 8d 05 c9 4f 4f 00 48 3b c8 75 08 48 8d 05 95 ec 68 01 c3 e9 e7 4c fb ff cc cc cc cc cc cc cc
+    modrm@0x48FB7E instr@0x48fb7d fn@0x48fb70 [] : 48 8d 05 a9 4f 4f 00 48 3b c8 75 08 48 8d 05 75 ec 68 01 c3 e9 c7 4c fb ff cc cc cc cc cc cc cc
+    modrm@0x48FB9E instr@0x48fb9d fn@0x48fb90 [] : 48 8d 05 89 4f 4f 00 48 3b c8 75 08 48 8d 05 55 ec 68 01 c3 e9 a7 4c fb ff cc cc cc cc cc cc cc
+    modrm@0x48FC1E instr@0x48fc1d fn@0x48fc10 [] : 48 8d 05 09 4f 4f 00 48 3b c8 75 08 48 8d 05 d5 eb 68 01 c3 e9 27 4c fb ff cc cc cc cc cc cc cc
+    modrm@0x48FCAE instr@0x48fcad fn@0x48fca0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 45 eb 68 01 e8 e8 0a 57 01 85 c0 75 0d 48 8d 05 5d
+    modrm@0x48FCFE instr@0x48fcfd fn@0x48fcf0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d f5 ea 68 01 e8 98 0a 57 01 85 c0 75 0d 48 8d 05 0d
+    modrm@0x48FD3E instr@0x48fd3d fn@0x48fd30 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d b5 ea 68 01 e8 58 0a 57 01 85 c0 75 0d 48 8d 05 cd
+    modrm@0x48FD7E instr@0x48fd7d fn@0x48fd70 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 75 ea 68 01 e8 18 0a 57 01 85 c0 75 0d 48 8d 05 8d
+    modrm@0x48FDBE instr@0x48fdbd fn@0x48fdb0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 35 ea 68 01 e8 d8 09 57 01 85 c0 75 0d 48 8d 05 4d
+    modrm@0x48FE5E instr@0x48fe5d fn@0x48fe50 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 95 e9 68 01 e8 38 09 57 01 85 c0 75 0d 48 8d 05 ad
+=== 'Think' hit@0x1B23685 va=0x181B24470 code_xrefs=2 fullstr@0x1B23670 "CPathNodeParentedMoveThink"
+    modrm@0x4DB03E instr@0x4db03d fn@0x4db030 [] : 48 8d 05 69 35 57 00 48 3b c8 75 08 48 8d 05 2d 88 64 01 c3 e9 f7 bb d3 ff cc cc cc cc cc cc cc
+    modrm@0x4DB11E instr@0x4db11d fn@0x4db110 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 4d 87 64 01 e8 78 56 52 01 85 c0 75 0d 48 8d 05 6d
+=== 'Think' hit@0x1B9D7A0 va=0x181B9E588 code_xrefs=2 fullstr@0x1B9D788 "C_BaseGrenadeDangerSoundThink"
+    modrm@0x72404E instr@0x72404d fn@0x723ff0 [] : 48 8d 05 f9 d3 00 00 48 3b c8 75 08 48 8d 05 15 99 47 01 c3 48 8d 05 3d c8 ff ff 48 3b c8 75 08
+    modrm@0x72419E instr@0x72419d fn@0x724110 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d f5 97 47 01 e8 78 c6 2d 01 85 c0 75 0d 48 8d 05 bd
+=== 'Think' hit@0x1B9D813 va=0x181B9E600 code_xrefs=2 fullstr@0x1B9D800 "C_BaseGrenadeTumbleThink"
+    modrm@0x72409E instr@0x72409d fn@0x723ff0 [] : 48 8d 05 f9 d3 00 00 48 3b c8 75 08 48 8d 05 15 99 47 01 c3 48 8d 05 3d c8 ff ff 48 3b c8 75 08
+    modrm@0x72421E instr@0x72421d fn@0x724110 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d f5 97 47 01 e8 78 c6 2d 01 85 c0 75 0d 48 8d 05 bd
+=== 'template_material' hit@0x1BD430F va=0x181BD5100 code_xrefs=1 fullstr@0x1BD4300 "compmatdata/kc_template_material.vcompmat"
+    modrm@0x7FF065 instr@0x7ff064 fn@0x7ff030 [sub rsp,0x210] : 48 85 c9 0f 84 97 03 00 00 48 8b c4 55 53 56 48 8d a8 d8 fe ff ff 48 81 ec 10 02 00 00 f7 02 ff
+=== 'cs_observer_observerservices.cpp' hit@0x1C01A1E va=0x181C027E0 code_xrefs=3 fullstr@0x1C019E0 "C:\buildworker\csgo_rel_win64\build\src\game\shared\cstrike15\cs_obser"
+    modrm@0x8529D0 instr@0x8529cf fn@0x85296b [] : 01 83 f8 10 0f 8f e0 08 00 00 48 8b 07 44 8b c6 48 8b d3 48 8b cf ff 90 b8 01 00 00 85 c0 0f 84
+    modrm@0x852A89 instr@0x852a88 fn@0x85296b [] : 01 83 f8 10 0f 8f e0 08 00 00 48 8b 07 44 8b c6 48 8b d3 48 8b cf ff 90 b8 01 00 00 85 c0 0f 84
+    modrm@0x85F76A instr@0x85f769 fn@0x85f690 [] : 01 48 8b f9 80 78 58 00 0f 84 17 01 00 00 48 8b 05 5b 18 c5 01 80 78 58 00 0f 85 06 01 00 00 48
+=== 'lastinv' hit@0x1C01A58 va=0x181C02858 code_xrefs=3
+    modrm@0xDD6AA instr@0xdd6a9 fn@0xdd670 [sub rsp,0x58] : 48 83 ec 58 80 64 24 38 f8 48 8d 05 00 f7 b3 00 48 89 44 24 30 4c 8d 0d fc 9d 9d 01 0f 57 c0 48
+    modrm@0x852A4A instr@0x852a49 fn@0x85296b [] : 01 83 f8 10 0f 8f e0 08 00 00 48 8b 07 44 8b c6 48 8b d3 48 8b cf ff 90 b8 01 00 00 85 c0 0f 84
+    modrm@0xCEE105 instr@0xcee104 fn@0xcee060 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b 05 6b fb 87 01 48 8d 1d 14 94 dc 00 48 8d 15 fd 3b f1 00 48 8b 48 58 48
+=== 'spec_next' hit@0x1C01A68 va=0x181C02868 code_xrefs=5
+    modrm@0xC107A instr@0xc1079 fn@0xc1040 [sub rsp,0x58] : 48 83 ec 58 80 64 24 38 f8 48 8d 05 70 53 9b 00 48 89 44 24 30 4c 8d 0d 2c 11 b7 01 0f 57 c0 48
+    modrm@0x852B2B instr@0x852b2a fn@0x85296b [] : 01 83 f8 10 0f 8f e0 08 00 00 48 8b 07 44 8b c6 48 8b d3 48 8b cf ff 90 b8 01 00 00 85 c0 0f 84
+    modrm@0x852E84 instr@0x852e83 fn@0x852ccd [] : 01 44 38 70 58 74 05 83 c6 fe eb 1f 48 c7 c1 ff ff ff ff 48 ff c1 44 38 34 0b 75 f7 48 ff c9 48
+    modrm@0xA66EE4 instr@0xa66ee3 fn@0xa66de0 [sub rsp,0x40] : 48 89 5c 24 08 48 89 6c 24 18 56 57 41 56 48 83 ec 40 83 ba 38 04 00 00 00 4c 8d b2 40 04 00 00
+    modrm@0xA67200 instr@0xa671ff fn@0xa67170 [sub rsp,0x30] : 48 89 5c 24 08 57 48 83 ec 30 48 8b 05 ef ed af 01 48 8b fa 48 8b d9 83 78 58 00 74 11 48 8b 05
+=== 'Think' hit@0x1C1692B va=0x181C17728 code_xrefs=1 fullstr@0x1C16928 "RunThinks"
+    modrm@0x95F114 instr@0x95f113 fn@0x95f0c4 [] : 2c bd 01 00 e8 b3 f9 a3 ff ff c6 49 83 c6 20 3b b7 98 07 00 00 75 85 48 8b b4 24 e8 06 00 00 4c
+=== 'Think' hit@0x1C169A6 va=0x181C17790 code_xrefs=1 fullstr@0x1C16990 "controller->PhysicsRunThink()"
+    modrm@0x95F12D instr@0x95f12c fn@0x95f0c4 [] : 2c bd 01 00 e8 b3 f9 a3 ff ff c6 49 83 c6 20 3b b7 98 07 00 00 75 85 48 8b b4 24 e8 06 00 00 4c
+=== 'Think' hit@0x1C2F476 va=0x181C30270 code_xrefs=2 fullstr@0x1C2F470 "ClientThink"
+    modrm@0xA3932E instr@0xa3932d fn@0xa38ea0 [lea rbp,[rsp-152] | sub rsp,0x198] : 40 55 56 48 8d ac 24 68 ff ff ff 48 81 ec 98 01 00 00 80 b9 98 12 00 00 00 48 8b f1 0f 84 0f 05
+    modrm@0xD3EDCC instr@0xd3edcb fn@0xd3eda0 [sub rsp,0xB0] : 40 53 55 57 48 81 ec b0 00 00 00 48 8d 05 1e 67 f6 00 48 c7 44 24 38 d8 00 00 00 48 89 44 24 30
+=== 'Think' hit@0x1C2F4DF va=0x181C302C8 code_xrefs=1 fullstr@0x1C2F4C8 "CParticleSystem::ClientThink SkipToTime"
+    modrm@0xA39345 instr@0xa39344 fn@0xa38ea0 [lea rbp,[rsp-152] | sub rsp,0x198] : 40 55 56 48 8d ac 24 68 ff ff ff 48 81 ec 98 01 00 00 80 b9 98 12 00 00 00 48 8b f1 0f 84 0f 05
+=== 'Think' hit@0x1C2FEBB va=0x181C30C98 code_xrefs=4 fullstr@0x1C2FE98 "C_ParticleSystemStartParticleSystemThink"
+    modrm@0xA3CE2E instr@0xa3ce2d fn@0xa3ce20 [] : 48 8d 05 19 6e 01 00 48 3b c8 75 08 48 8d 05 65 32 1f 01 c3 e9 a7 79 a0 ff cc cc cc cc cc cc cc
+    modrm@0xA3CE4E instr@0xa3ce4d fn@0xa3ce40 [] : 48 8d 05 f9 6d 01 00 48 3b c8 75 08 48 8d 05 45 32 1f 01 c3 e9 87 79 a0 ff cc cc cc cc cc cc cc
+    modrm@0xA3CE6E instr@0xa3ce6d fn@0xa3ce60 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d 25 32 1f 01 e8 28 39 fc 00 85 c0 75 0d 48 8d 05 bd
+    modrm@0xA3CEAE instr@0xa3cead fn@0xa3cea0 [sub rsp,0x20] : 40 53 48 83 ec 20 48 8b d9 48 8b d1 48 8d 0d e5 31 1f 01 e8 e8 38 fc 00 85 c0 75 0d 48 8d 05 7d
+=== 'Think' hit@0x1C56A7E va=0x181C57878 code_xrefs=2 fullstr@0x1C56A78 "ClientThinkList"
+    modrm@0xD0BF6 instr@0xd0bf5 fn@0xd0b90 [sub rsp,0x28] : 48 83 ec 28 48 8d 15 85 64 b8 01 48 8d 0d a6 33 48 02 e8 39 fa 27 00 48 8d 05 e2 63 b8 01 48 c7
+    modrm@0xD0C33 instr@0xd0c32 fn@0xd0bf0 [sub rsp,0x28] : 48 83 ec 28 48 8d 15 7d 60 b8 01 48 8d 0d c6 3a 48 02 e8 d9 f9 27 00 48 8d 05 1a 60 b8 01 48 89
+=== 'Think' hit@0x1C5D497 va=0x181C5E288 code_xrefs=0 fullstr@0x1C5D488 "ClientSimulate_Think"
+=== 'Think' hit@0x1C5D4A7 va=0x181C5E2A0 code_xrefs=1 fullstr@0x1C5D4A0 "PerformThinkFunctions"
+    modrm@0xB79260 instr@0xb7925f fn@0xb79230 [sub rsp,0x138] : 40 55 53 56 57 41 54 41 55 41 56 41 57 48 81 ec 38 01 00 00 48 8d 6c 24 30 0f 29 b5 f0 00 00 00
+=== 'Think' hit@0x1C5D517 va=0x181C5E310 code_xrefs=1 fullstr@0x1C5D510 "Client Thinks"
+    modrm@0xB79295 instr@0xb79294 fn@0xb79230 [sub rsp,0x138] : 40 55 53 56 57 41 54 41 55 41 56 41 57 48 81 ec 38 01 00 00 48 8d 6c 24 30 0f 29 b5 f0 00 00 00
+=== 'Think' hit@0x1C5DF2C va=0x181C5ECF0 code_xrefs=2 fullstr@0x1C5DEF0 "CUtlLeanVectorBase<struct UtlLinkedListElem_t<struct CClientThinkList:"
+=== 'Think' hit@0x1C5DF37 va=0x181C5ECF0 code_xrefs=2 fullstr@0x1C5DEF0 "CUtlLeanVectorBase<struct UtlLinkedListElem_t<struct CClientThinkList:"
+    modrm@0xB66656 instr@0xb66655 fn@0xb665f0 [sub rsp,0x20] : 48 89 5c 24 18 55 57 41 56 48 83 ec 20 0f b7 fa bd ff 7f 00 00 0f b7 51 02 4c 8b f1 0f b7 da 41
+    modrm@0xB6666D instr@0xb6666c fn@0xb665f0 [sub rsp,0x20] : 48 89 5c 24 18 55 57 41 56 48 83 ec 20 0f b7 fa bd ff 7f 00 00 0f b7 51 02 4c 8b f1 0f b7 da 41
+=== 'Think' hit@0x1C66619 va=0x181C67410 code_xrefs=1 fullstr@0x1C66610 "Entities/Thinks"
+    modrm@0xBABA86 instr@0xbaba85 fn@0xbab83a [] : f3 0f 5c c3 f3 0f 5c d5 f3 0f 59 c9 f3 0f 59 c0 f3 0f 59 d2 f3 0f 58 c8 f3 0f 10 05 3e 1c f1 00
+=== 'Think' hit@0x1C7CF97 va=0x181C7DD90 code_xrefs=0 fullstr@0x1C7CF90 "m_fNextThinkPushAway"
+=== 'Think' hit@0x1C7D75E va=0x181C7E550 code_xrefs=0 fullstr@0x1C7D750 "m_fNewestAlphaThinkTime"
+=== 'lastinv' hit@0x1C99AE2 va=0x181C9A8D0 code_xrefs=2 fullstr@0x1C99AD0 "cl_quickinventory_lastinv"
+    modrm@0x10033E instr@0x10033d fn@0x1002c0 [sub rsp,0xB8] : 4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 0d 8d e2 4b 02 89 44 24 30 0f 57 c0 66 89 44 24 35 0f
+    modrm@0xCD6312 instr@0xcd6311 fn@0xcd61d0 [lea rbp,[rsp-4768]] : 48 89 5c 24 08 48 89 74 24 10 48 89 7c 24 18 55 41 56 41 57 48 8d ac 24 60 ed ff ff b8 a0 13 00
+=== 'GetCSWeaponDataFromItem' hit@0x1CA1580 va=0x181CA2370 code_xrefs=1 fullstr@0x1CA1570 "FX_FireBullets: GetCSWeaponDataFromItem failed for weapon %s
+"
+    modrm@0xD2161C instr@0xd2161b fn@0xd21511 [] : 98 ba ff 4c 8b c0 48 8d 55 80 48 8b cb e8 1d 87 b2 ff 48 8d 0d ae 01 f8 00 ff 15 e0 34 d8 00 f3
+=== 'Think' hit@0x1CA31A9 va=0x181CA3F98 code_xrefs=0 fullstr@0x1CA3198 "m_flLastGrassBurnThink"
+=== 'Think' hit@0x1CA5361 va=0x181CA6150 code_xrefs=1 fullstr@0x1CA5350 "C_Inferno::ClientThink"
+    modrm@0xD3EDE8 instr@0xd3ede7 fn@0xd3eda0 [sub rsp,0xB0] : 40 53 55 57 48 81 ec b0 00 00 00 48 8d 05 1e 67 f6 00 48 c7 44 24 38 d8 00 00 00 48 89 44 24 30
+=== 'lastinv' hit@0x1CBA111 va=0x181CBAF08 code_xrefs=1 fullstr@0x1CBA108 "savedwep_lastinv"
+    modrm@0xDDA42C instr@0xdda42b fn@0xdda400 [sub rsp,0x30] : 40 53 48 83 ec 30 48 8b 0d fb ac 77 01 48 8d 54 24 40 c6 05 ef 43 7e 01 00 48 8b 19 ff 93 10 03
+=== 'Think' hit@0x1CC1775 va=0x181CC2568 code_xrefs=1 fullstr@0x1CC1768 "GamePreEntityThink"
+    modrm@0x106747 instr@0x106746 fn@0x106730 [sub rsp,0x68] : 4c 8b dc 48 83 ec 68 48 8d 05 4a 0d 9b 01 45 33 c9 49 89 43 e8 48 8d 15 1c b2 bb 01 49 89 43 e0
+=== 'PerTick' hit@0x1CCD5A0 va=0x181CCE398 code_xrefs=1 fullstr@0x1CCD598 "nSecondsPerTick"
+    modrm@0xE7BFFC instr@0xe7bffb fn@0xe7bf6c [] : e8 ab 83 b5 00 48 8b 4d cf 48 8d 55 7f 4c 8b cb 4c 89 7c 24 20 4c 8b 00 e8 a5 83 b5 00 48 8b 0d
+=== 'HudElement' hit@0x1CD19B4 va=0x181CD27A0 code_xrefs=1 fullstr@0x1CD19A0 "CUtlDict<class CCSGOHudElement *,class CDefFastCaselessStringLess>::In"
+    modrm@0xE74918 instr@0xe74917 fn@0xe74890 [sub rsp,0x60] : 48 89 5c 24 10 57 48 83 ec 60 48 8b 1d 37 63 75 01 48 8b f9 48 85 db 0f 84 10 01 00 00 48 8b 41
+=== 'Rebuild' hit@0x1CDCD68 va=0x181CDDB68 code_xrefs=1
+    modrm@0xEDF791 instr@0xedf790 fn@0xedf750 [sub rsp,0x28] : 48 83 ec 28 e8 37 cb 91 00 45 33 c0 48 8d 15 31 88 ff ff 48 8d 0d ce d8 df 00 e8 61 42 ff ff 45
+=== 'Rebuild' hit@0x1CE493E va=0x181CE5720 code_xrefs=1 fullstr@0x1CE4920 "PanoramaComponent_FriendsList_RebuildFriendsList"
+    modrm@0x10F8F7 instr@0x10f8f6 fn@0x10f8e0 [sub rsp,0x68] : 4c 8b dc 48 83 ec 68 48 8d 05 9a 7b 9a 01 45 33 c9 49 89 43 e8 48 8d 15 24 52 bd 01 49 89 43 e0
+=== 'Rebuild' hit@0x1CE94AE va=0x181CEA2A0 code_xrefs=1 fullstr@0x1CE94A0 "[OnTickPetBookRebuild: %s] Failed to read file '%s', aborting cloud fi"
+    modrm@0xFD7F1C instr@0xfd7f1b fn@0xfd7f03 [] : 00 44 89 7c 24 20 41 ff d2 84 c0 48 8b 85 c0 00 00 00 75 31 48 85 c0 48 8d 0d 7f 17 d1 00 4c 8b
+=== 'Rebuild' hit@0x1CE952E va=0x181CEA320 code_xrefs=1 fullstr@0x1CE9520 "[OnTickPetBookRebuild: %s] Failed to upload %d bytes to cloud file: %s"
+    modrm@0xFD8151 instr@0xfd8150 fn@0xfd8046 [] : ac 00 49 8b 56 58 48 8b 08 48 8b 01 ff 50 18 4d 89 7e 58 45 89 7e 54 e9 48 01 00 00 48 8d 0d cf
+=== 'HudElement' hit@0x1CE9FCA va=0x181CEADC0 code_xrefs=1 fullstr@0x1CE9FC0 "ShouldShowHudElements"
+    modrm@0xFCB789 instr@0xfcb788 fn@0xfcb2b9 [] : c1 ae 00 0f 28 45 f0 48 8d 55 f0 48 8d 0d b5 ea d1 00 66 0f 7f 45 f0 e8 bb ab f7 ff 89 5d f8 48
+=== 'AttributeValue' hit@0x1CEBB1F va=0x181CEC918 code_xrefs=1 fullstr@0x1CEBB18 "GetItemAttributeValue"
+    modrm@0xFCCA24 instr@0xfcca23 fn@0xfcc796 [] : fc ff 48 8d 0d f9 f2 d1 00 e8 2c 22 f8 ff 4c 8d 05 dd ac ae 00 48 8d 15 2e fa fc ff 48 8d 0d ef
+=== 'AttributeValue' hit@0x1CEBB37 va=0x181CEC930 code_xrefs=1 fullstr@0x1CEBB30 "SetItemAttributeValueAsync"
+    modrm@0xFCCA3E instr@0xfcca3d fn@0xfcc796 [] : fc ff 48 8d 0d f9 f2 d1 00 e8 2c 22 f8 ff 4c 8d 05 dd ac ae 00 48 8d 15 2e fa fc ff 48 8d 0d ef
+=== 'Rebuild' hit@0x1CF4010 va=0x181CF4E10 code_xrefs=1
+    modrm@0x112469 instr@0x112468 fn@0x112460 [sub rsp,0x68] : 4c 8b dc 48 83 ec 68 48 8d 05 a2 1d be 01 41 b1 01 49 89 43 e8 48 8d 15 6c 1d be 01 48 8d 05 05
+=== 'Rebuild' hit@0x1CF533C va=0x181CF6120 code_xrefs=1 fullstr@0x1CF5320 "PanoramaComponent_PartyList_RebuildPartyList"
+    modrm@0x1130A7 instr@0x1130a6 fn@0x113090 [sub rsp,0x68] : 4c 8b dc 48 83 ec 68 48 8d 05 ea 43 9a 01 45 33 c9 49 89 43 e8 48 8d 15 74 24 be 01 49 89 43 e0
+=== 'Rebuild' hit@0x1D41DD5 va=0x181D42BC8 code_xrefs=1 fullstr@0x1D41DC8 "MPropertyAutoRebuildOnChange"
+    modrm@0x18CDC0E instr@0x18cdc0d fn@0x18cdb21 [] : af 0a 00 48 85 c0 74 2d 4c 8b 00 4d 85 c0 74 25 48 c7 44 24 40 ab 3c c0 a0 48 8d 05 97 bd 2c 00
+=== 'template_material' hit@0x1D6CD10 va=0x181D6DB10 code_xrefs=2
+    modrm@0x14C4DAC instr@0x14c4dab fn@0x14c4651 [] : 87 8a 00 ff 15 be 02 5e 00 48 85 c0 0f 84 61 06 00 00 45 33 c9 48 8d 15 1b 2e 5f 00 45 33 c0 48
+    modrm@0x14C7D2C instr@0x14c7d2b fn@0x14c7d00 [sub rsp,0x268] : 48 8b c4 55 53 48 8d a8 88 fe ff ff 48 81 ec 68 02 00 00 48 89 70 08 48 8b d9 4c 89 60 e0 48 8b
+=== 'Rebuild' hit@0x1E2EB10 va=0x181E2F910 code_xrefs=1
+    modrm@0x143837 instr@0x143836 fn@0x143820 [sub rsp,0x68] : 4c 8b dc 48 83 ec 68 48 8d 05 5a 3c 97 01 45 33 c9 49 89 43 e8 48 8d 15 d4 b4 ce 01 49 89 43 e0
+=== 'Think' hit@0x22CA8C6 va=0x1822CB690 code_xrefs=0 fullstr@0x22CA890 ".?AV?$CNetworkVarBase@VGameTick_t@@VNetworkVar_m_nNextThinkTick@C_Base"
+=== 'HudElement' hit@0x22EB5B1 va=0x1822EC3A8 code_xrefs=0 fullstr@0x22EB5A8 ".?AVCCSGOHudElement@@"
+=== 'Think' hit@0x23022B4 va=0x182303090 code_xrefs=0 fullstr@0x2302290 ".?AV?$CGameSystemStaticFactory@VCSimThinkManager@@V1@@@"
+=== 'Think' hit@0x2302E47 va=0x182303C38 code_xrefs=0 fullstr@0x2302E38 ".?AVISimulationThinkManager@@"
+=== 'Think' hit@0x2302F58 va=0x182303D50 code_xrefs=0 fullstr@0x2302F50 ".?AVCSimThinkManager@@"
+=== 'AttributeValue' hit@0x2307BB1 va=0x182308990 code_xrefs=0 fullstr@0x2307B90 ".?AV?$CAttributeIterator_GetTypedAttributeValue@II@@"
+=== 'AttributeValue' hit@0x2308D91 va=0x182309B70 code_xrefs=0 fullstr@0x2308D70 ".?AV?$CAttributeIterator_GetTypedAttributeValue@IM@@"
+=== 'AttributeValue' hit@0x2309901 va=0x18230A6E0 code_xrefs=0 fullstr@0x23098E0 ".?AV?$CAttributeIterator_GetTypedAttributeValue@VCAttribute_String@@PE"
+=== 'AttributeValue' hit@0x2309BC1 va=0x18230A9A0 code_xrefs=0 fullstr@0x2309BA0 ".?AV?$CAttributeIterator_GetTypedAttributeValue@MM@@"
+=== 'Think' hit@0x2317197 va=0x182317F70 code_xrefs=0 fullstr@0x2317170 ".?AV?$CGameSystemStaticFactory@VCClientThinkList@@V1@@@"
+=== 'Think' hit@0x2317453 va=0x182318248 code_xrefs=0 fullstr@0x2317448 ".?AVCClientThinkList@@"
+=== 'AttributeValue' hit@0x23321A1 va=0x182332F80 code_xrefs=0 fullstr@0x2332180 ".?AV?$CAttributeIterator_GetTypedAttributeValue@VCAttribute_String@@V1"
+=== 'AttributeValue' hit@0x2332201 va=0x182332FE0 code_xrefs=0 fullstr@0x23321E0 ".?AV?$CAttributeIterator_GetTypedAttributeValue@V?$Vec3D@M@@V1@@@"

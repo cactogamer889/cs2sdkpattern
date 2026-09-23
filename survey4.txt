@@ -1,0 +1,311 @@
+targets: 18 full-string VAs
+### needle-string 'm_flSpread' : 1 hits
+### needle-string 'winner' : 8 hits
+### needle-string 'player_count' : 3 hits
+### needle-string 'CEntitySpawnerSystem' : 0 hits
+### needle-string 'CAnimGraphControllerManager::CreateAndBindController' : 1 hits
+### needle-string 'AnimGraphUpdate' : 5 hits
+=== 'CAnimGraphControllerManager::CreateAndBindController' hit@0x1AC7E88 va=0x181AC8C88 code_xrefs=8
+    modrm@0x1B3916 instr@0x1b3915 fn@0x1b3770 [sub rsp,0x50] : 48 89 5c 24 18 48 89 74 24 20 57 48 83 ec 50 41 8b d8 c6 44 24 20 00 45 8b c8 48 8b f2 4c 8b c2
+      0x1B3915: lea eax, [rip + 0x191476d]
+      0x1B391B: mov dword ptr [rsp + 0x4c], 0x16
+      0x1B3923: mov qword ptr [rsp + 0x38], rax
+      0x1B3928: lea rax, [rip + 0x1914791]
+      0x1B392F: mov qword ptr [rsp + 0x40], rax
+      0x1B3934: call qword ptr [rip + 0x18f1136]
+      0x1B393A: int3 
+      0x1B393B: int3 
+      0x1B393C: int3 
+    modrm@0x429839 instr@0x429838 fn@0x429610 [sub rsp,0x50] : 40 53 56 41 57 48 83 ec 50 41 8b d8 c6 44 24 20 00 45 8b c8 4c 8b fa 4c 8b c2 48 8b f1 ba 41 82
+      0x429838: lea eax, [rip + 0x169e84a]
+      0x42983E: mov dword ptr [rsp + 0x4c], 0x16
+      0x429846: mov qword ptr [rsp + 0x38], rax
+      0x42984B: lea rax, [rip + 0x169e86e]
+      0x429852: mov qword ptr [rsp + 0x40], rax
+      0x429857: call qword ptr [rip + 0x167b213]
+      0x42985D: int3 
+      0x42985E: int3 
+      0x42985F: int3 
+    modrm@0x483631 instr@0x483630 fn@0x4834c0 [sub rsp,0x50] : 40 53 55 41 57 48 83 ec 50 41 8b d8 c6 44 24 20 00 45 8b c8 48 8b ea 4c 8b c2 4c 8b f9 ba 0d e3
+      0x483630: lea eax, [rip + 0x1644a52]
+      0x483636: mov dword ptr [rsp + 0x4c], 0x16
+      0x48363E: mov qword ptr [rsp + 0x38], rax
+      0x483643: lea rax, [rip + 0x1644a76]
+      0x48364A: mov qword ptr [rsp + 0x40], rax
+      0x48364F: call qword ptr [rip + 0x162141b]
+      0x483655: int3 
+      0x483656: int3 
+      0x483657: int3 
+    modrm@0x483746 instr@0x483745 fn@0x483660 [sub rsp,0x50] : 48 89 5c 24 10 48 89 6c 24 18 56 48 83 ec 50 41 8b d8 c6 44 24 20 00 45 8b c8 48 8b f2 4c 8b c2
+      0x483745: lea eax, [rip + 0x164493d]
+      0x48374B: mov dword ptr [rsp + 0x4c], 0x16
+      0x483753: mov qword ptr [rsp + 0x38], rax
+      0x483758: lea rax, [rip + 0x1644961]
+      0x48375F: mov qword ptr [rsp + 0x40], rax
+      0x483764: call qword ptr [rip + 0x1621306]
+      0x48376A: int3 
+      0x48376B: int3 
+      0x48376C: int3 
+    modrm@0x846CFC instr@0x846cfb fn@0x846b50 [sub rsp,0x50] : 48 89 5c 24 18 48 89 74 24 20 57 48 83 ec 50 41 8b d8 c6 44 24 20 00 45 8b c8 48 8b f2 4c 8b c2
+      0x846CFB: lea eax, [rip + 0x1281387]
+      0x846D01: mov dword ptr [rsp + 0x4c], 0x16
+      0x846D09: mov qword ptr [rsp + 0x38], rax
+      0x846D0E: lea rax, [rip + 0x12813ab]
+      0x846D15: mov qword ptr [rsp + 0x40], rax
+      0x846D1A: call qword ptr [rip + 0x125dd50]
+      0x846D20: int3 
+      0x846D21: int3 
+      0x846D22: int3 
+    modrm@0x8B8BFA instr@0x8b8bf9 fn@0x8b8b00 [sub rsp,0x50] : 48 89 5c 24 10 48 89 6c 24 18 56 48 83 ec 50 41 8b d8 c6 44 24 20 00 45 8b c8 48 8b f2 4c 8b c2
+      0x8B8BF9: lea eax, [rip + 0x120f489]
+      0x8B8BFF: mov dword ptr [rsp + 0x4c], 0x16
+      0x8B8C07: mov qword ptr [rsp + 0x38], rax
+      0x8B8C0C: lea rax, [rip + 0x120f4ad]
+      0x8B8C13: mov qword ptr [rsp + 0x40], rax
+      0x8B8C18: call qword ptr [rip + 0x11ebe52]
+      0x8B8C1E: int3 
+      0x8B8C1F: int3 
+      0x8B8C20: push rbp
+    modrm@0x8F9171 instr@0x8f9170 fn@0x8f8fe0 [sub rsp,0x50] : 48 89 5c 24 18 48 89 74 24 20 57 48 83 ec 50 41 8b d8 c6 44 24 20 00 45 8b c8 48 8b f2 4c 8b c2
+      0x8F9170: lea eax, [rip + 0x11cef12]
+      0x8F9176: mov dword ptr [rsp + 0x4c], 0x16
+      0x8F917E: mov qword ptr [rsp + 0x38], rax
+      0x8F9183: lea rax, [rip + 0x11cef36]
+      0x8F918A: mov qword ptr [rsp + 0x40], rax
+      0x8F918F: call qword ptr [rip + 0x11ab8db]
+      0x8F9195: int3 
+      0x8F9196: int3 
+      0x8F9197: int3 
+    modrm@0xCA801C instr@0xca801b fn@0xca7f9f [] : df 00 48 89 47 20 8b 47 2c a9 00 00 00 c0 74 08 25 ff ff ff 3f 89 47 2c 89 5f 28 ff 47 18 49 8b
+      0xCA801B: lea eax, [rip + 0xe20067]
+      0xCA8021: mov dword ptr [rsp + 0x4c], 0x16
+      0xCA8029: mov qword ptr [rsp + 0x38], rax
+      0xCA802E: lea rax, [rip + 0xe2008b]
+      0xCA8035: mov qword ptr [rsp + 0x40], rax
+      0xCA803A: call qword ptr [rip + 0xdfca30]
+      0xCA8040: int3 
+      0xCA8041: int3 
+      0xCA8042: int3 
+=== 'AnimGraphUpdate' hit@0x1AF67A8 va=0x181AF75A8 code_xrefs=1
+    modrm@0xA50215 instr@0xa50214 fn@0xa4fee0 [sub rsp,0x80] : 48 89 5c 24 10 48 89 6c 24 18 56 57 41 54 41 56 41 57 48 81 ec 80 00 00 00 33 ff 48 8d 35 be 09
+      0xA50214: lea ecx, [rip + 0x10a678e]
+      0xA5021A: call 0x355790
+      0xA5021F: lea rcx, [rip + 0x10ae23a]
+      0xA50226: call 0x355790
+      0xA5022B: lea rcx, [rip + 0x10a7b76]
+      0xA50232: call 0x355790
+      0xA50237: call 0xc18de0
+      0xA5023C: mov rcx, rax
+      0xA5023F: call 0x355630
+=== 'AnimGraphUpdate' hit@0x1B0E02B va=0x181B0EE28 code_xrefs=3 fullstr@0x1B0E028 "m_bAnimGraphUpdateEnabled"
+    modrm@0x4371E7 instr@0x4371e6 fn@0x437190 [sub rsp,0x30] : 48 89 5c 24 10 48 89 7c 24 18 55 48 8b ec 48 83 ec 30 48 8d 05 ff 6f 6d 01 48 8d 99 58 01 00 00
+      0x4371E6: lea eax, [rip + 0x16d703c]
+      0x4371EC: mov qword ptr [rbp - 8], rdi
+      0x4371F0: mov ecx, 0x10
+      0x4371F5: mov qword ptr [rbp - 0x10], rax
+      0x4371F9: call 0xc2f9d0
+      0x4371FE: test rax, rax
+      0x437201: je 0x43720a
+      0x437203: movups xmm0, xmmword ptr [rbp - 0x10]
+      0x437207: movups xmmword ptr [rax], xmm0
+    modrm@0x44B130 instr@0x44b12e fn@0x44ac00 [sub rsp,0x30] : 48 89 5c 24 08 55 48 8b ec 48 83 ec 30 8b 15 9d 87 34 02 48 8b d9 65 48 8b 04 25 58 00 00 00 b9
+      0x44B11F: lea rcx, [rip + 0x2002422]
+      0x44B126: mov dword ptr [rbp + 0x18], eax
+      0x44B129: call 0x41cd70
+      0x44B12E: movsx ecx, byte ptr [rip + 0x16c30f3]
+      0x44B135: lea eax, [rcx - 0x41]
+      0x44B138: lea r8d, [rcx + 0x20]
+      0x44B13C: cmp al, 0x19
+      0x44B13E: jbe 0x44b143
+      0x44B140: mov r8d, ecx
+      0x44B143: movsx ecx, byte ptr [rip + 0x16c30df]
+      0x44B14A: lea eax, [rcx - 0x41]
+      0x44B14D: lea edx, [rcx + 0x20]
+    modrm@0x44B4AF instr@0x44b4ae fn@0x44ac00 [sub rsp,0x30] : 48 89 5c 24 08 55 48 8b ec 48 83 ec 30 8b 15 9d 87 34 02 48 8b d9 65 48 8b 04 25 58 00 00 00 b9
+      0x44B4AE: lea edx, [rip + 0x16c2d74]
+      0x44B4B4: mov dword ptr [rsp + 0x20], 1
+      0x44B4BC: mov eax, ecx
+      0x44B4BE: shr eax, 0xd
+      0x44B4C1: xor eax, ecx
+      0x44B4C3: imul ecx, eax, 0x5bd1e995
+      0x44B4C9: mov eax, ecx
+      0x44B4CB: shr eax, 0xf
+      0x44B4CE: xor eax, ecx
+=== 'winner' hit@0x1B4F894 va=0x181B50470 code_xrefs=0 fullstr@0x1B4F670 "
+
+demo.proto"�
+CDemoFileHeader
+demo_file_stamp (	
+
+patch_ver"
+=== 'AnimGraphUpdate' hit@0x1B7B94B va=0x181B7C748 code_xrefs=0 fullstr@0x1B7B948 "UM_AnimGraphUpdate"
+=== 'AnimGraphUpdate' hit@0x1B8F86E va=0x181B8F66D code_xrefs=0 fullstr@0x1B8E86D " (
+platform (>
+itemdetails	 (2).CUserMessage_UtilMsg_Re"
+=== 'winner' hit@0x1BA276A va=0x181BA3530 code_xrefs=1 fullstr@0x1BA2730 "If a match ends in a tie, use overtime rules to determine winner"
+    modrm@0x8750B instr@0x8750a fn@0x874a0 [sub rsp,0xB8] : 4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 0d 75 9e 42 02 89 44 24 30 0f 57 c0 66 89 44 24 35 0f
+      0x8750A: lea ecx, [rip + 0x1b1b420]
+      0x87510: mov qword ptr [rsp + 0x20], rax
+      0x87515: mov r8d, 0x82000
+      0x8751B: mov byte ptr [rsp + 0x37], 0
+      0x87520: lea rdx, [rip + 0x1b1b451]
+      0x87527: lea rcx, [rip + 0x2429dfa]
+      0x8752E: call 0x19a5030
+      0x87533: lea rcx, [rip + 0x19e8696]
+      0x8753A: add rsp, 0xb8
+=== 'winner' hit@0x1BA282D va=0x181BA35F0 code_xrefs=1 fullstr@0x1BA27F0 "When overtime is enabled play additional rounds to determine winner"
+    modrm@0x8771E instr@0x8771d fn@0x876b0 [sub rsp,0xB8] : 4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 0d 85 9c 42 02 89 44 24 30 0f 57 c0 66 89 44 24 35 0f
+      0x8771D: lea ecx, [rip + 0x1b1b2cd]
+      0x87723: mov qword ptr [rsp + 0x20], rax
+      0x87728: mov r8d, 0x82000
+      0x8772E: mov dword ptr [rsp + 0x37], 6
+      0x87736: lea rdx, [rip + 0x1b1b2fb]
+      0x8773D: lea rcx, [rip + 0x2429c04]
+      0x87744: call 0x19a5030
+      0x87749: lea rcx, [rip + 0x19e84e0]
+      0x87750: add rsp, 0xb8
+=== 'player_count' hit@0x1BA2E05 va=0x181BA3BF8 code_xrefs=1 fullstr@0x1BA2DF8 "mp_endwarmup_player_count"
+    modrm@0x86512 instr@0x86511 fn@0x86490 [sub rsp,0xB0] : 48 8b c4 53 48 81 ec b0 00 00 00 33 db 48 8d 0d 94 af 42 02 89 5c 24 30 0f 57 c0 66 89 5c 24 35
+      0x86509: and byte ptr [rax], cl
+      0x8650B: add byte ptr [rcx + 0x4837245c], cl
+      0x86511: lea edx, [rip + 0x1b1cae1]
+      0x86517: lea rcx, [rip + 0x242af1a]
+      0x8651E: call 0x19a5030
+      0x86523: lea rcx, [rip + 0x19e93c6]
+      0x8652A: add rsp, 0xb0
+      0x86531: pop rbx
+      0x86532: jmp 0x19f181c
+      0x86537: int3 
+      0x86538: int3 
+=== 'winner' hit@0x1BA4947 va=0x181BA56E0 code_xrefs=1 fullstr@0x1BA48E0 "If the map doesn't define an objective (bomb, hostage, etc), the value"
+    modrm@0x8573E instr@0x8573d fn@0x856d0 [sub rsp,0xB8] : 4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 0d b5 c0 42 02 89 44 24 30 0f 57 c0 66 89 44 24 35 0f
+      0x8573D: lea ecx, [rip + 0x1b1f39d]
+      0x85743: mov qword ptr [rsp + 0x20], rax
+      0x85748: mov r8d, 0x282000
+      0x8574E: mov dword ptr [rsp + 0x37], 0xffffffff
+      0x85756: lea rdx, [rip + 0x1b1f41b]
+      0x8575D: lea rcx, [rip + 0x242c034]
+      0x85764: call 0x19a5030
+      0x85769: lea rcx, [rip + 0x19e9f00]
+      0x85770: add rsp, 0xb8
+=== 'winner' hit@0x1BA4988 va=0x181BA5778 code_xrefs=1 fullstr@0x1BA4978 "mp_default_team_winner_no_objective"
+    modrm@0x85758 instr@0x85757 fn@0x856d0 [sub rsp,0xB8] : 4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 0d b5 c0 42 02 89 44 24 30 0f 57 c0 66 89 44 24 35 0f
+      0x85757: lea edx, [rip + 0x1b1f41b]
+      0x8575D: lea rcx, [rip + 0x242c034]
+      0x85764: call 0x19a5030
+      0x85769: lea rcx, [rip + 0x19e9f00]
+      0x85770: add rsp, 0xb8
+      0x85777: jmp 0x19f181c
+      0x8577C: int3 
+      0x8577D: int3 
+      0x8577E: int3 
+=== 'winner' hit@0x1BA5C4A va=0x181BA6A40 code_xrefs=1 fullstr@0x1BA5C40 "cash_team_winner_bonus_consecutive_rounds"
+    modrm@0x834CE instr@0x834cd fn@0x83450 [sub rsp,0xB0] : 48 8b c4 53 48 81 ec b0 00 00 00 33 db 48 8d 0d 04 e6 42 02 89 5c 24 30 0f 57 c0 66 89 5c 24 35
+      0x834C5: and dword ptr [rax], ecx
+      0x834C7: add byte ptr [rcx + 0x4837245c], cl
+      0x834CD: lea edx, [rip + 0x1b2296d]
+      0x834D3: lea rcx, [rip + 0x242e58e]
+      0x834DA: call 0x19a5030
+      0x834DF: lea rcx, [rip + 0x19ebc8a]
+      0x834E6: add rsp, 0xb0
+      0x834ED: pop rbx
+      0x834EE: jmp 0x19f181c
+      0x834F3: int3 
+      0x834F4: int3 
+=== 'winner' hit@0x1BAE104 va=0x181BAEF04 code_xrefs=2
+    modrm@0x76CDC4 instr@0x76cdc3 fn@0x76ca90 [sub rsp,0x48] : 40 55 56 48 8b ec 48 83 ec 48 41 0f b6 00 48 8b f1 38 81 44 0f 00 00 0f 84 0d 05 00 00 48 89 5c
+      0x76CDC3: lea eax, [rip + 0x144153b]
+      0x76CDC9: mov dword ptr [rbp - 0x24], 0xffffffff
+      0x76CDD0: mov r8d, r12d
+      0x76CDD3: mov qword ptr [rbp - 0x20], rax
+      0x76CDD7: mov rcx, rbx
+      0x76CDDA: call rdi
+      0x76CDDC: mov rax, qword ptr [rbx]
+      0x76CDDF: lea rcx, [rip + 0x13b84fa]
+      0x76CDE6: mov edx, 2
+    modrm@0xCE90E8 instr@0xce90e7 fn@0xce8f08 [] : 66 41 89 9d 48 01 00 00 e8 cb 85 1d 00 84 c0 74 22 0f 57 db 48 8d 4c 24 78 44 0f b7 c3 ba 0b 00
+      0xCE90E5: and al, 0x4c
+      0xCE90E7: lea edi, [rip + 0xec5217]
+      0xCE90ED: mov edx, 6
+      0xCE90F2: movaps xmmword ptr [rsp + 0x580], xmm7
+      0xCE90FA: mov r8d, 0x31415920
+      0xCE9100: mov rcx, r15
+      0xCE9103: mov rbx, qword ptr [rax + 0x38]
+      0xCE9107: call 0x164bf0
+      0xCE910C: xor r8d, r8d
+      0xCE910F: mov dword ptr [rsp + 0x40], eax
+=== 'player_count' hit@0x1BAE110 va=0x181BAEF10 code_xrefs=2
+    modrm@0x76CEED instr@0x76ceec fn@0x76ca90 [sub rsp,0x48] : 40 55 56 48 8b ec 48 83 ec 48 41 0f b6 00 48 8b f1 38 81 44 0f 00 00 0f 84 0d 05 00 00 48 89 5c
+      0x76CEEC: lea eax, [rip + 0x144141e]
+      0x76CEF2: mov dword ptr [rbp - 0x24], 0xffffffff
+      0x76CEF9: mov qword ptr [rbp - 0x20], rax
+      0x76CEFD: call rdi
+      0x76CEFF: cmp byte ptr [rsi + 0xf3c], 0
+      0x76CF06: je 0x76cf49
+      0x76CF08: mov rax, qword ptr [rbx]
+      0x76CF0B: lea r14, [rip + 0x144140e]
+      0x76CF12: mov edx, 7
+    modrm@0xCE843C instr@0xce843b fn@0xce80ea [] : db 00 4c 8b 7c 24 50 48 8b 5c 24 60 48 8b 74 24 68 48 83 c4 30 41 5e 5f 5d c3 48 8b 0d 25 86 85
+      0xCE843B: lea esi, [rip + 0xec5ecf]
+      0xCE8441: mov rax, qword ptr [rsi]
+      0xCE8444: mov edx, 0xc
+      0xCE8449: mov r8d, 0x3141592a
+      0xCE844F: mov rcx, r14
+      0xCE8452: mov rbx, qword ptr [rax + 0x38]
+      0xCE8456: call 0x164bf0
+      0xCE845B: xor r8d, r8d
+      0xCE845E: mov dword ptr [rbp - 0x10], eax
+=== 'm_flSpread' hit@0x1BCBF60 va=0x181BCCD60 code_xrefs=2
+    modrm@0x8185C7 instr@0x8185c6 fn@0x817760 [sub rsp,0x58] : 40 55 53 56 57 48 8b ec 48 83 ec 58 48 8d 05 ed bf a8 01 4c 89 a4 24 80 00 00 00 49 8b f0 48 8b
+      0x8185C6: lea eax, [rip + 0x13b3b94]
+      0x8185CC: mov dword ptr [rbp - 0x18], 0xf11b9c4
+      0x8185D3: lea r9, [rdi + 0x750]
+      0x8185DA: mov qword ptr [rbp - 0x10], rax
+      0x8185DE: lea r8, [rbp + 0x30]
+      0x8185E2: mov dword ptr [rbp - 0x14], 0xffffffff
+      0x8185E9: lea rdx, [rbp - 0x18]
+      0x8185ED: mov qword ptr [rsp + 0x20], rsi
+      0x8185F2: mov rcx, rbx
+    modrm@0x81A7D0 instr@0x81a7cf fn@0x81a5f8 [] : bf 4e c9 4c 8d 86 2d 07 00 00 48 89 44 24 48 48 8d 54 24 40 48 8b cf e8 dc 6e b1 ff 4c 39 a7 40
+      0x81A7CF: lea eax, [rip + 0x13b198b]
+      0x81A7D5: mov dword ptr [rsp + 0x40], 0xf11b9c4
+      0x81A7DD: lea r8, [rsi + 0x750]
+      0x81A7E4: mov qword ptr [rsp + 0x48], rax
+      0x81A7E9: lea rdx, [rsp + 0x40]
+      0x81A7EE: mov dword ptr [rsp + 0x44], 0xffffffff
+      0x81A7F6: mov rcx, rdi
+      0x81A7F9: call 0x7f7ce0
+      0x81A7FE: cmp qword ptr [rdi + 0x140], r12
+=== 'winner' hit@0x1CB2C7F va=0x181CB3A78 code_xrefs=1 fullstr@0x1CB2C78 "voting_winner"
+    modrm@0xDA81C7 instr@0xda81c6 fn@0xda7fe0 [sub rsp,0x90] : 48 8b c4 41 55 48 81 ec 90 00 00 00 48 83 3d 94 1e 7b 01 00 4c 8b e9 0f 84 8a 04 00 00 4c 89 70
+      0xDA81C6: lea edx, [rip + 0xf0acac]
+      0xDA81CC: mov rcx, qword ptr [r13 + 0x20]
+      0xDA81D0: mov r8d, dword ptr [rax + 0xcb0]
+      0xDA81D7: call qword ptr [rip + 0xcfba3b]
+      0xDA81DD: mov ecx, 0x1c
+      0xDA81E2: call qword ptr [rip + 0xcfc930]
+      0xDA81E8: test rax, rax
+      0xDA81EB: je 0xda8208
+      0xDA81ED: xor r9d, r9d
+=== 'player_count' hit@0x1CF1360 va=0x181CF2160 code_xrefs=2
+    modrm@0xF728F1 instr@0xf728f0 fn@0xf726e7 [] : 1b a6 00 48 8b d8 48 83 38 00 75 05 e8 a0 1b a6 00 48 8b 06 4c 8b 3b 48 8b 18 41 8b 45 00 39 05
+      0xF728F0: lea eax, [rip + 0xd7ec6a]
+      0xF728F6: mov rdx, rdi
+      0xF728F9: lea rcx, [rbp + 0x67]
+      0xF728FD: call 0x19d43e2
+      0xF72902: mov rdx, qword ptr [rbp + 0x67]
+      0xF72906: mov rcx, rdi
+      0xF72909: mov qword ptr [rip + 0x166e178], r13
+      0xF72910: call 0x19d43c4
+      0xF72915: lea rcx, [rip + 0x166e174]
+    modrm@0xF7369C instr@0xf7369b fn@0xf72d27 [] : 48 f7 d9 48 8d 4d df 45 1b c0 45 33 c9 44 89 44 24 20 4d 8b c4 e8 75 15 a6 00 48 8b d8 48 83 38
+      0xF7369B: lea eax, [rip + 0xd7debf]
+      0xF736A1: mov rdx, rsi
+      0xF736A4: lea rcx, [rbp - 0x39]
+      0xF736A8: call 0x19d43e2
+      0xF736AD: mov rdx, qword ptr [rbp - 0x39]
+      0xF736B1: mov rcx, rsi
+      0xF736B4: mov qword ptr [rip + 0x166d3cd], r13
+      0xF736BB: call 0x19d43c4
+      0xF736C0: lea rcx, [rip + 0x166d3c9]
+=== 'AnimGraphUpdate' hit@0x22C8587 va=0x1822C9360 code_xrefs=0 fullstr@0x22C8560 ".?AV?$CNetworkVarBase@_NVNetworkVar_m_bAnimGraphUpdateEnabled@CBaseAni"

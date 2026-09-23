@@ -1,0 +1,200 @@
+targets: 6 full-string VAs
+### needle-string 'round_end' : 6 hits
+=== 'round_end' hit@0x1BAE0F8 va=0x181BAEEF8 code_xrefs=17
+    modrm@0x76CD7D instr@0x76cd7c fn@0x76ca90 [sub rsp,0x48] : 40 55 56 48 8b ec 48 83 ec 48 41 0f b6 00 48 8b f1 38 81 44 0f 00 00 0f 84 0d 05 00 00 48 89 5c
+      0x76CD7C: lea edx, [rip + 0x1441576]
+      0x76CD82: xor r9d, r9d
+      0x76CD85: xor r8d, r8d
+      0x76CD88: mov rax, qword ptr [rcx]
+      0x76CD8B: call qword ptr [rax + 0x30]
+      0x76CD8E: mov rbx, rax
+      0x76CD91: test rax, rax
+      0x76CD94: je 0x76cfa1
+      0x76CD9A: mov rax, qword ptr [rax]
+    modrm@0xB273D4 instr@0xb273d3 fn@0xb27260 [sub rsp,0xA0] : 48 89 5c 24 20 55 57 41 54 41 56 41 57 48 8d 6c 24 c9 48 81 ec a0 00 00 00 4c 8b f1 4c 8b fa 48
+      0xB273D3: lea edx, [rip + 0x1086f1f]
+      0xB273D9: mov rcx, rdi
+      0xB273DC: call 0x1a007a0
+      0xB273E1: test eax, eax
+      0xB273E3: jne 0xb2742f
+      0xB273E5: mov rax, qword ptr [rip + 0x1a2aba4]
+      0xB273EC: cmp dword ptr [rax + 0x58], 0
+      0xB273F0: jle 0xb2741a
+      0xB273F2: lea rdx, [rip + 0x111e587]
+    modrm@0xB3C666 instr@0xb3c665 fn@0xb3c3b0 [sub rsp,0x90] : 40 53 56 57 48 81 ec 90 00 00 00 48 8b f9 48 8d 35 4b 9b 6e 01 33 db 83 fb 01 74 7d 48 8b 0d 35
+      0xB3C665: lea eax, [rip + 0x1071c8d]
+      0xB3C66B: mov rcx, qword ptr [rip + 0x1a040be]
+      0xB3C672: xor r9d, r9d
+      0xB3C675: mov rdx, rdi
+      0xB3C678: mov rax, qword ptr [rcx]
+      0xB3C67B: call qword ptr [rax + 0x18]
+      0xB3C67E: mov byte ptr [rdi + 8], 1
+      0xB3C682: lea r8, [rip + 0xfe8d1f]
+      0xB3C689: mov rcx, qword ptr [rip + 0x1a040a0]
+    modrm@0xBA8BAB instr@0xba8baa fn@0xba8a30 [sub rsp,0x40] : 40 53 48 83 ec 40 80 b9 70 01 00 00 00 48 8b d9 0f 85 9f 01 00 00 48 8d 05 63 10 00 00 48 89 7c
+      0xBA8BAA: lea eax, [rip + 0x1005748]
+      0xBA8BB0: mov rcx, qword ptr [rip + 0x1997b79]
+      0xBA8BB7: xor r9d, r9d
+      0xBA8BBA: mov rdx, rbx
+      0xBA8BBD: mov rax, qword ptr [rcx]
+      0xBA8BC0: call qword ptr [rax + 0x18]
+      0xBA8BC3: mov rax, qword ptr [rbx]
+      0xBA8BC6: mov rcx, rbx
+      0xBA8BC9: call qword ptr [rax + 0x20]
+    modrm@0xC5DF38 instr@0xc5df37 fn@0xc5ddb0 [sub rsp,0x30] : 48 89 5c 24 08 48 89 6c 24 10 48 89 74 24 18 57 41 56 41 57 48 83 ec 30 0f 29 74 24 20 48 8b d9
+      0xC5DF37: lea eax, [rip + 0xf503bb]
+      0xC5DF3D: mov rcx, qword ptr [rip + 0x18e27ec]
+      0xC5DF44: xor r9d, r9d
+      0xC5DF47: mov rdx, rsi
+      0xC5DF4A: mov rax, qword ptr [rcx]
+      0xC5DF4D: call qword ptr [rax + 0x18]
+      0xC5DF50: mov byte ptr [rsi + 8], 1
+      0xC5DF54: lea r8, [rip + 0xffdd15]
+      0xC5DF5B: mov rcx, qword ptr [rip + 0x18e27ce]
+    modrm@0xC73860 instr@0xc7385f fn@0xc73776 [] : ff 92 b8 0a 00 00 84 c0 75 03 4d 8b e6 48 8d 95 40 01 00 00 49 8b cf e8 de d0 cc ff 48 8b 06 48
+      0xC7385F: lea ecx, [rip + 0xf3aa93]
+      0xC73865: call 0x1a007a0
+      0xC7386A: test eax, eax
+      0xC7386C: jne 0xc73889
+      0xC7386E: cmp byte ptr [rdi - 3], r14b
+      0xC73872: je 0xc745f6
+      0xC73878: mov rcx, qword ptr [rdi + 0xa8]
+      0xC7387F: call 0x882380
+      0xC73884: jmp 0xc745f6
+    modrm@0xC74A22 instr@0xc74a21 fn@0xc74680 [sub rsp,0xC0] : 48 89 5c 24 20 55 56 57 41 54 41 55 41 56 41 57 48 8d 6c 24 d9 48 81 ec c0 00 00 00 48 8b 02 48
+      0xC74A21: lea ecx, [rip + 0xf398d1]
+      0xC74A27: call 0x1a007a0
+      0xC74A2C: test eax, eax
+      0xC74A2E: jne 0xc74a52
+      0xC74A30: cmp byte ptr [rbx - 3], al
+      0xC74A33: je 0xc74ea7
+      0xC74A39: xor r8d, r8d
+      0xC74A3C: lea rcx, [rip + 0x193ec95]
+      0xC74A43: mov edx, 0xffffffff
+    modrm@0xCE83E1 instr@0xce83e0 fn@0xce80ea [] : db 00 4c 8b 7c 24 50 48 8b 5c 24 60 48 8b 74 24 68 48 83 c4 30 41 5e 5f 5d c3 48 8b 0d 25 86 85
+      0xCE83E0: lea edx, [rip + 0xec5f12]
+      0xCE83E6: mov rcx, rbx
+      0xCE83E9: call 0x1a007a0
+      0xCE83EE: test eax, eax
+      0xCE83F0: jne 0xce848b
+      0xCE83F6: mov rax, qword ptr [rsi]
+      0xCE83F9: lea r14, [rip + 0xe3cedc]
+      0xCE8400: mov edx, 6
+      0xCE8405: mov r8d, 0x31415920
+    modrm@0xCE90D0 instr@0xce90cf fn@0xce8f08 [] : 66 41 89 9d 48 01 00 00 e8 cb 85 1d 00 84 c0 74 22 0f 57 db 48 8d 4c 24 78 44 0f b7 c3 ba 0b 00
+      0xCE90CF: lea ecx, [rip + 0xec5223]
+      0xCE90D5: call 0x1a007a0
+      0xCE90DA: test eax, eax
+      0xCE90DC: jne 0xce9686
+      0xCE90E2: mov rax, qword ptr [r12]
+      0xCE90E6: lea r15, [rip + 0xec5217]
+      0xCE90ED: mov edx, 6
+      0xCE90F2: movaps xmmword ptr [rsp + 0x580], xmm7
+      0xCE90FA: mov r8d, 0x31415920
+    modrm@0xCEF9CF instr@0xcef9ce fn@0xcef970 [lea rbp,[rsp-304] | sub rsp,0x230] : 48 89 5c 24 10 48 89 4c 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8d ac 24 d0 fe ff ff 48 81 ec
+      0xCEF9CE: lea eax, [rip + 0xebe924]
+      0xCEF9D4: mov rcx, qword ptr [rip + 0x1850d55]
+      0xCEF9DB: lea rdx, [rsi + 8]
+      0xCEF9DF: xor r9d, r9d
+      0xCEF9E2: mov rax, qword ptr [rcx]
+      0xCEF9E5: call qword ptr [rax + 0x18]
+      0xCEF9E8: mov byte ptr [rsi + 0x10], 1
+      0xCEF9EC: lea r8, [rip + 0xf169f5]
+      0xCEF9F3: mov rcx, qword ptr [rip + 0x1850d36]
+    modrm@0xD01F36 instr@0xd01f35 fn@0xd01ee0 [sub rsp,0x80] : 40 53 55 57 41 54 41 55 48 81 ec 80 00 00 00 48 8b e9 c6 41 18 01 48 8b 0d 33 e8 83 01 4c 8d 05
+      0xD01F35: lea eax, [rip + 0xeac3bd]
+      0xD01F3B: mov rcx, qword ptr [rip + 0x183e7ee]
+      0xD01F42: lea rdx, [rbp + 0x10]
+      0xD01F46: xor r9d, r9d
+      0xD01F49: mov rax, qword ptr [rcx]
+      0xD01F4C: call qword ptr [rax + 0x18]
+      0xD01F4F: mov byte ptr [rbp + 0x18], 1
+      0xD01F53: lea r8, [rip + 0xf96ba6]
+      0xD01F5A: mov rcx, qword ptr [rip + 0x183e7cf]
+    modrm@0xD1300C instr@0xd1300b fn@0xd12f10 [sub rsp,0x20] : 40 57 48 83 ec 20 48 8b f9 48 8d 0d 80 25 52 01 ff 15 ca 0a d9 00 48 83 38 00 0f 84 39 01 00 00
+      0xD1300B: lea eax, [rip + 0xe9b2e7]
+      0xD13011: mov dword ptr [rdi + 0x7c], eax
+      0xD13014: lea rdx, [rdi + 0x10]
+      0xD13018: mov rcx, qword ptr [rip + 0x182d711]
+      0xD1301F: xor r9d, r9d
+      0xD13022: mov rax, qword ptr [rcx]
+      0xD13025: call qword ptr [rax + 0x18]
+      0xD13028: mov dword ptr [rdi + 0x80], eax
+      0xD1302E: call 0xd516b0
+    modrm@0xE99AFB instr@0xe99afa fn@0xe99abf [] : 20 00 00 45 33 c9 c6 47 28 01 48 8b 0d 60 6c 6a 01 48 8b 01 ff 50 18 c6 47 28 01 4c 8d 05 67 d5
+      0xE99AFA: lea eax, [rip + 0xd147f8]
+      0xE99B00: mov rcx, qword ptr [rip + 0x16a6c29]
+      0xE99B07: lea rdx, [rdi + 0x20]
+      0xE99B0B: xor r9d, r9d
+      0xE99B0E: mov rax, qword ptr [rcx]
+      0xE99B11: call qword ptr [rax + 0x18]
+      0xE99B14: mov byte ptr [rdi + 0x28], 1
+      0xE99B18: lea r8, [rip + 0xdfef69]
+      0xE99B1F: mov rcx, qword ptr [rip + 0x16a6c0a]
+    modrm@0xEAB52D instr@0xeab52c fn@0xeab4b2 [] : ff 48 8d 15 ee 9e c7 00 48 8b ce e8 de 52 b5 00 85 c0 75 14 48 8d 4f e0 e8 11 b0 00 00 48 83 c4
+      0xEAB52C: lea edx, [rip + 0xd02dc6]
+      0xEAB532: mov qword ptr [rsp + 0x60], rbx
+      0xEAB537: mov rcx, rsi
+      0xEAB53A: call 0x1a007a0
+      0xEAB53F: test eax, eax
+      0xEAB541: jne 0xeab5a4
+      0xEAB543: mov rax, qword ptr [r14]
+      0xEAB546: lea rcx, [rip + 0xc79d93]
+      0xEAB54D: mov edx, 2
+    modrm@0x104D4C9 instr@0x104d4c8 fn@0x104d4b0 [sub rsp,0x20] : 48 89 5c 24 08 57 48 83 ec 20 48 8b f9 48 8d 05 54 8b ca 00 48 89 01 4c 8d 05 2a 0e b6 00 48 c7
+      0x104D4C8: lea eax, [rip + 0xb60e2a]
+      0x104D4CE: mov qword ptr [rcx + 0x18], 0
+      0x104D4D6: lea rax, [rip + 0xca8b23]
+      0x104D4DD: mov qword ptr [rcx + 8], rax
+      0x104D4E1: xor r9d, r9d
+      0x104D4E4: mov byte ptr [rcx + 0x10], 1
+      0x104D4E8: lea rdx, [rdi + 8]
+      0x104D4EC: mov rcx, qword ptr [rip + 0x14f323d]
+      0x104D4F3: mov rax, qword ptr [rcx]
+    modrm@0x1064AE6 instr@0x1064ae5 fn@0x1064630 [lea rbp,[rsp-9632]] : 48 89 7c 24 20 55 41 56 41 57 48 8d ac 24 60 da ff ff b8 a0 26 00 00 e8 04 d2 98 00 48 2b e0 48
+      0x1064AE5: lea edx, [rip + 0xb4980d]
+      0x1064AEB: call 0x1a007a0
+      0x1064AF0: test eax, eax
+      0x1064AF2: jne 0x1064ca0
+      0x1064AF8: xor ebx, ebx
+      0x1064AFA: mov qword ptr [rsp + 0x100], rsi
+      0x1064B02: cmp qword ptr [rdi + 0x10], rbx
+      0x1064B06: je 0x1064c79
+      0x1064B0C: xor r8d, r8d
+    modrm@0x106BA90 instr@0x106ba8f fn@0x106ba50 [sub rsp,0x28] : 48 83 ec 28 48 8b 05 3d fa 54 01 48 85 c0 0f 85 ae 00 00 00 b9 60 00 00 00 48 89 7c 24 20 e8 5d
+      0x106BA8F: lea eax, [rip + 0xb42863]
+      0x106BA95: mov qword ptr [rdi + 0x18], 0
+      0x106BA9D: lea rax, [rip + 0xc8a55c]
+      0x106BAA4: mov qword ptr [rdi + 8], rax
+      0x106BAA8: lea rdx, [rdi + 8]
+      0x106BAAC: mov byte ptr [rdi + 0x10], 1
+      0x106BAB0: xor r9d, r9d
+      0x106BAB3: mov rcx, qword ptr [rip + 0x14d4c76]
+      0x106BABA: mov rax, qword ptr [rcx]
+=== 'round_end' hit@0x1C92868 va=0x181C93668 code_xrefs=0
+=== 'round_end' hit@0x1C982F0 va=0x181C990D0 code_xrefs=1 fullstr@0x1C982D0 "lighting/postprocessing/effects/round_end_via_bombing.vpost"
+    modrm@0xF0359 instr@0xf0358 fn@0xf02c0 [sub rsp,0x28] : 48 83 ec 28 8b 0d e6 30 6a 02 65 48 8b 04 25 58 00 00 00 ba 68 00 00 00 48 8b 04 c8 8b 04 02 39
+      0xF034E: mov edx, 0x5894801
+      0xF0353: mov ecx, 0x48024822
+      0xF0358: lea eax, [rip + 0x1ba8172]
+      0xF035E: mov qword ptr [rip + 0x24822d3], rax
+      0xF0365: lea rax, [rip + 0x1ba81a4]
+      0xF036C: mov qword ptr [rip + 0x24822ed], rax
+      0xF0373: lea rax, [rip + 0x1ba81d6]
+      0xF037A: mov qword ptr [rip + 0x2482307], rax
+      0xF0381: lea rax, [rip + 0x1ba8210]
+      0xF0388: mov qword ptr [rip + 0x2482321], rax
+      0xF038F: lea rax, [rip + 0x1ba823a]
+=== 'round_end' hit@0x1CD21FB va=0x181CD2FF0 code_xrefs=1 fullstr@0x1CD21F0 "cl_disable_round_end_report"
+    modrm@0x10AC92 instr@0x10ac91 fn@0x10ac10 [sub rsp,0xB8] : 4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 0d 5d 12 4c 02 89 44 24 30 0f 57 c0 66 89 44 24 35 0f
+      0x10AC91: lea edx, [rip + 0x1bc7759]
+      0x10AC97: lea rcx, [rip + 0x24c11e2]
+      0x10AC9E: call 0x19a5030
+      0x10ACA3: lea rcx, [rip + 0x1985596]
+      0x10ACAA: add rsp, 0xb8
+      0x10ACB1: jmp 0x19f181c
+      0x10ACB6: int3 
+      0x10ACB7: int3 
+      0x10ACB8: int3 
+=== 'round_end' hit@0x1CD2D8F va=0x181CD3B78 code_xrefs=0 fullstr@0x1CD2D78 "#SFUI_vote_failed_cant_round_end"
+=== 'round_end' hit@0x1D05C94 va=0x181D06A90 code_xrefs=0 fullstr@0x1D05C90 "act_round_end"

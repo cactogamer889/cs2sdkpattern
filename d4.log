@@ -1,0 +1,211 @@
+
+    [38;5;117m[1mCactous Dumper[0m [2m[38;5;245mv1.23.0[0m [2m— CS2 SDK generator[0m
+
+
+  [38;5;117m╭────────────────────────────────────────────────────────────────╮[0m
+  [38;5;117m│[0m [1m[97mSession[0m                                                     [38;5;117m│[0m
+  [38;5;117m╰────────────────────────────────────────────────────────────────╯[0m
+    [38;5;245m•[0m [38;5;250mTimestamp         [0m [97m2026-09-23 14:34:52[0m
+    [38;5;245m•[0m [38;5;250mOutput            [0m [97mD:\projetos\abandonados\cheats\CHEATS\RAGE\cs2-universal-offsets\target\release\include[0m
+    [38;5;245m•[0m [38;5;250mProcess           [0m [97mcs2.exe[0m
+    [38;5;245m•[0m [38;5;250mOffsets           [0m [97menabled[0m
+    [38;5;245m•[0m [38;5;250mPatterns          [0m [97menabled[0m
+
+  [38;5;117m╭────────────────────────────────────────────────────────────────╮[0m
+  [38;5;117m│[0m [1m[97mAttach[0m                                                      [38;5;117m│[0m
+  [38;5;117m╰────────────────────────────────────────────────────────────────╯[0m
+    [38;5;114m✓[0m [97mattached to cs2.exe (pid 482416)[0m
+
+  [38;5;117m╭────────────────────────────────────────────────────────────────╮[0m
+  [38;5;117m│[0m [1m[97mOffsets, interfaces, buttons, schemas[0m                       [38;5;117m│[0m
+  [38;5;117m╰────────────────────────────────────────────────────────────────╯[0m
+    [38;5;114m✓[0m [97minterfaces: 111 across 31 modules[0m
+    [38;5;114m✓[0m [97moffsets: 32 across 5 modules[0m
+    [38;5;114m✓[0m [97mschemas: 3301 classes, 570 enums across 18 modules[0m
+    [38;5;114m✓[0m [97msdk extras emitted[0m
+    [38;5;114m✓[0m [97mvtables: 110 interfaces, 7166 method slots, 110 RTTI class names[0m
+
+  [38;5;117m╭────────────────────────────────────────────────────────────────╮[0m
+  [38;5;117m│[0m [1m[97mPatterns (PE/section aware)[0m                                 [38;5;117m│[0m
+  [38;5;117m╰────────────────────────────────────────────────────────────────╯[0m
+
+                                                                                                              
+    [38;5;203m✗[0m [97mThinkReturn                                 [0m [2m[38;5;245mpattern not found[0m
+17:34:54 [WARN] outdated pattern: ThinkReturn (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mOnVoteResult                                [0m [2m[38;5;245mpattern not found[0m
+17:34:55 [WARN] outdated pattern: OnVoteResult (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mMovementServices_CheckJumpButton            [0m [2m[38;5;245mpattern not found[0m
+17:34:55 [WARN] outdated pattern: MovementServices_CheckJumpButton (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mThirdPersonReset                            [0m [2m[38;5;245mpattern not found[0m
+17:34:55 [WARN] outdated pattern: ThirdPersonReset (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mQueuePostDataUpdates                        [0m [2m[38;5;245mpattern not found[0m
+17:34:55 [WARN] outdated pattern: QueuePostDataUpdates (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mPerformBatchedInvalidatePhysicsRecursive    [0m [2m[38;5;245mpattern not found[0m
+17:34:55 [WARN] outdated pattern: PerformBatchedInvalidatePhysicsRecursive (pattern not found)
+
+                                                                                                              
+    [38;5;222m![0m [97mUpdate                                      [0m [2m[38;5;245m3 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;203m✗[0m [97mC_CSWeaponBaseGun_GetSpread                 [0m [2m[38;5;245mpattern not found[0m
+17:34:57 [WARN] outdated pattern: C_CSWeaponBaseGun_GetSpread (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mRemoveLegs                                  [0m [2m[38;5;245mpattern not found[0m
+17:34:57 [WARN] outdated pattern: RemoveLegs (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mSetDynamicAttributeValue_raw                [0m [2m[38;5;245mpattern not found[0m
+17:34:57 [WARN] outdated pattern: SetDynamicAttributeValue_raw (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mBuildTemplateMaterialFromFile               [0m [2m[38;5;245mpattern not found[0m
+17:34:57 [WARN] outdated pattern: BuildTemplateMaterialFromFile (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mRegenerateWeaponSkin_v2                     [0m [2m[38;5;245mpattern not found[0m
+17:35:02 [WARN] outdated pattern: RegenerateWeaponSkin_v2 (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mSpectatorInput                              [0m [2m[38;5;245mpattern not found[0m
+17:35:04 [WARN] outdated pattern: SpectatorInput (pattern not found)
+
+                                                                                                              
+    [38;5;222m![0m [97mValidateDirectChallengeCode                 [0m [2m[38;5;245m529 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;203m✗[0m [97mSetSignonState                              [0m [2m[38;5;245mpattern not found[0m
+17:35:06 [WARN] outdated pattern: SetSignonState (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mProcessServerInfo                           [0m [2m[38;5;245mpattern not found[0m
+17:35:07 [WARN] outdated pattern: ProcessServerInfo (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mGetVertexShaderInputSignature               [0m [2m[38;5;245mpattern not found[0m
+17:35:07 [WARN] outdated pattern: GetVertexShaderInputSignature (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mLoadShadersAndSetupModes                    [0m [2m[38;5;245mpattern not found[0m
+17:35:07 [WARN] outdated pattern: LoadShadersAndSetupModes (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mApplyMaterialVarsForBatch                   [0m [2m[38;5;245mpattern not found[0m
+17:35:07 [WARN] outdated pattern: ApplyMaterialVarsForBatch (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mFindOrCreateStaticComboData_CacheGate       [0m [2m[38;5;245mpattern not found[0m
+17:35:07 [WARN] outdated pattern: FindOrCreateStaticComboData_CacheGate (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mProcessMessages                             [0m [2m[38;5;245mpattern not found[0m
+17:35:07 [WARN] outdated pattern: ProcessMessages (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mSendNetMessage                              [0m [2m[38;5;245mpattern not found[0m
+17:35:07 [WARN] outdated pattern: SendNetMessage (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mInitGfxObjects                              [0m [2m[38;5;245mpattern not found[0m
+17:35:07 [WARN] outdated pattern: InitGfxObjects (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mRenderViewLayer_Dispatch                    [0m [2m[38;5;245mpattern not found[0m
+17:35:07 [WARN] outdated pattern: RenderViewLayer_Dispatch (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mSceneSystem_Thread_RenderSceneDrawList      [0m [2m[38;5;245mpattern not found[0m
+17:35:07 [WARN] outdated pattern: SceneSystem_Thread_RenderSceneDrawList (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mGameSystem_Think_CheckSteamBan              [0m [2m[38;5;245mpattern not found[0m
+17:35:08 [WARN] outdated pattern: GameSystem_Think_CheckSteamBan (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mpSoundChannels                              [0m [2m[38;5;245mpattern not found[0m
+17:35:09 [WARN] outdated pattern: pSoundChannels (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mfind_hud_element                            [0m [2m[38;5;245mpattern not found[0m
+17:35:11 [WARN] outdated pattern: find_hud_element (pattern not found)
+
+                                                                                                              
+    [38;5;222m![0m [97mget_inaccuracy                              [0m [2m[38;5;245m701 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;203m✗[0m [97mtrace_bullet_update                         [0m [2m[38;5;245mpattern not found[0m
+17:35:13 [WARN] outdated pattern: trace_bullet_update (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mupdate_fov_sensitivity                      [0m [2m[38;5;245mpattern not found[0m
+17:35:13 [WARN] outdated pattern: update_fov_sensitivity (pattern not found)
+
+                                                                                                              
+    [38;5;203m✗[0m [97mGetSettingString                            [0m [2m[38;5;245mpattern not found[0m
+17:35:14 [WARN] outdated pattern: GetSettingString (pattern not found)
+
+                                                                                                              
+    [38;5;222m![0m [97mUpdateSessionSettings                       [0m [2m[38;5;245m6 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;222m![0m [97mGetLocalController                          [0m [2m[38;5;245m2 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;222m![0m [97mGetMatchmakingStatusString                  [0m [2m[38;5;245m667 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;222m![0m [97mIsPlayerConnected                           [0m [2m[38;5;245m25 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;222m![0m [97mIsPlayerAlive                               [0m [2m[38;5;245m25 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;222m![0m [97mGetPlayerPing                               [0m [2m[38;5;245m25 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;222m![0m [97mGetPlayerKills                              [0m [2m[38;5;245m25 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;222m![0m [97mGetPlayerRoundKills                         [0m [2m[38;5;245m25 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;222m![0m [97mGetPlayerAssists                            [0m [2m[38;5;245m25 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;222m![0m [97mGetPlayerDeaths                             [0m [2m[38;5;245m25 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+    [38;5;222m![0m [97mGetPlayerMVPs                               [0m [2m[38;5;245m25 matches in client.dll — consider tightening[0m
+
+                                                                                                              
+17:35:18 [WARN] 14 Pattern(s) matched more than once in their .text section — consider tightening
+    [38;5;114m✓[0m [97m756/785 patterns resolved across 16 module(s)[0m
+    [38;5;114m✓[0m [97mwrote patterns/patterns.{hpp,json}[0m
+    [38;5;114m✓[0m [97mbuttons emitted (16 entries)[0m
+    [38;5;114m✓[0m [97mconvars emitted (4110 convars, 1185 commands)[0m
+    [38;5;222m![0m [97mweapons: no weapon entities found (run the dump in a match for coverage)[0m
+    [38;5;222m![0m [97mgame events walk failed: game event manager looks unpopulated (count=0)[0m
+    [38;5;114m✓[0m [97mentity snapshot emitted (9 entities)[0m
+    [38;5;114m✓[0m [97mwrote interfaces/vtables.json (7166 methods, 36 names recovered)[0m
+    [38;5;114m✓[0m [97minterfaces emitted (118 classes)[0m
+    [38;5;114m✓[0m [97msnapshot emitted (33903 symbols, 34347 relations)[0m
+  [38;5;117m╭────────────────────────────────────────────────────────────────╮[0m
+  [38;5;117m│[0m [1m[97mSummary[0m                                                     [38;5;117m│[0m
+  [38;5;117m╰────────────────────────────────────────────────────────────────╯[0m
+    [38;5;245m•[0m [38;5;250mOutput dir        [0m [97mD:\projetos\abandonados\cheats\CHEATS\RAGE\cs2-universal-offsets\target\release\include[0m
+    [38;5;245m•[0m [38;5;250mOffsets           [0m [97mok[0m
+    [38;5;245m•[0m [38;5;250mPatterns          [0m [97m756 / 785[0m
+    [38;5;245m•[0m [38;5;250mBuild number      [0m [97m14182[0m
+  [2m[38;5;245m──────────────────────────────────────────────────────────────────[0m
+    [38;5;183m◆[0m [1m[97mAll stages completed successfully.[0m
+    [38;5;245m•[0m [38;5;250mViewer            [0m [97mrun cs2-sdk-viewer to browse the SDK[0m

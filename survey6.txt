@@ -1,0 +1,48 @@
+targets: 3 full-string VAs
+### needle-string 'GetFriendIsVacBanned' : 1 hits
+### needle-string 'IsVacBanned' : 2 hits
+### needle-string 'VAC banned' : 1 hits
+=== 'VAC banned' hit@0x1C9BA80 va=0x181C9C880 code_xrefs=1
+    modrm@0xCE6382 instr@0xce6381 fn@0xce60f0 [lea rbp,[rsp-944] | sub rsp,0x4B0] : 48 89 5c 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8d ac 24 50 fc ff ff 48 81 ec b0 04 00 00 8b
+      0xCE6381: lea esi, [rip + 0xfb58f9]
+      0xCE6387: lea rax, [rip + 0xfb56ba]
+      0xCE638E: mov dword ptr [rbp + 0x168], r14d
+      0xCE6395: mov qword ptr [rbp + 0x160], rax
+      0xCE639C: lea rax, [rip + 0xfb56cd]
+      0xCE63A3: mov qword ptr [rbp + 0x170], rax
+      0xCE63AA: lea rax, [rip + 0xfb56d7]
+      0xCE63B1: mov qword ptr [rbp + 0x178], rax
+      0xCE63B8: lea rax, [rip + 0xfb56f1]
+=== 'GetFriendIsVacBanned' hit@0x1CE8318 va=0x181CE9118 code_xrefs=2
+=== 'IsVacBanned' hit@0x1CE8321 va=0x181CE9118 code_xrefs=2 fullstr@0x1CE8318 "GetFriendIsVacBanned"
+    modrm@0xFCA40C instr@0xfca40b fn@0xfca240 [sub rsp,0x40] : 48 89 5c 24 08 55 48 8b ec 48 83 ec 40 48 8d 05 ac b0 fe ff 33 db 48 89 45 f0 4c 8d 05 27 d2 ae
+      0xFCA40B: lea ecx, [rip + 0xd1e107]
+      0xFCA411: movdqa xmmword ptr [rbp - 0x10], xmm0
+      0xFCA416: call 0xf43510
+      0xFCA41B: mov dword ptr [rbp - 8], ebx
+      0xFCA41E: lea rax, [rip - 0x36bf5]
+      0xFCA425: mov qword ptr [rbp - 0x10], rax
+      0xFCA429: lea r8, [rip + 0xaed058]
+      0xFCA430: movaps xmm0, xmmword ptr [rbp - 0x10]
+      0xFCA434: lea rdx, [rbp - 0x10]
+    modrm@0x1089D9C instr@0x1089d9b fn@0x1089d40 [sub rsp,0x40] : 48 89 5c 24 08 55 48 8b ec 48 83 ec 40 48 8d 05 1c 08 fe ff 33 db 48 89 45 f0 4c 8d 05 27 d7 a2
+      0x1089D9B: lea ecx, [rip + 0xc5e777]
+      0x1089DA1: movdqa xmmword ptr [rbp - 0x10], xmm0
+      0x1089DA6: call 0x1031a00
+      0x1089DAB: mov dword ptr [rbp - 8], ebx
+      0x1089DAE: lea rax, [rip - 0x20145]
+      0x1089DB5: mov qword ptr [rbp - 0x10], rax
+      0x1089DB9: lea r8, [rip + 0xa2d6c8]
+      0x1089DC0: movaps xmm0, xmmword ptr [rbp - 0x10]
+      0x1089DC4: lea rdx, [rbp - 0x10]
+=== 'IsVacBanned' hit@0x1CF62B0 va=0x181CF70B0 code_xrefs=1
+    modrm@0x1088DD2 instr@0x1088dd1 fn@0x1088b20 [sub rsp,0x40] : 48 89 5c 24 08 55 48 8b ec 48 83 ec 40 48 8d 05 4c 23 ff ff 33 db 48 89 45 f0 4c 8d 05 47 e9 a2
+      0x1088DD1: lea ecx, [rip + 0xc6d6d9]
+      0x1088DD7: movdqa xmmword ptr [rbp - 0x10], xmm0
+      0x1088DDC: call 0x102af90
+      0x1088DE1: mov dword ptr [rbp - 8], ebx
+      0x1088DE4: lea rax, [rip - 0x20d2b]
+      0x1088DEB: mov qword ptr [rbp - 0x10], rax
+      0x1088DEF: lea r8, [rip + 0xa2e692]
+      0x1088DF6: movaps xmm0, xmmword ptr [rbp - 0x10]
+      0x1088DFA: lea rdx, [rbp - 0x10]

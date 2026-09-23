@@ -1,0 +1,16 @@
+targets: 1 full-string VAs
+### needle-string 'weapon_accuracy_forcespread' : 1 hits
+=== 'weapon_accuracy_forcespread' hit@0x1BCD758 va=0x181BCE558 code_xrefs=1
+    modrm@0xA7B7E instr@0xa7b7c fn@0xa7b70 [sub rsp,0xB8] : 4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 15 d5 5d b2 01 89 44 24 30 48 8d 0d da 6c 41 02 66 89
+      0xA7B70: mov r11, rsp
+      0xA7B73: sub rsp, 0xb8
+      0xA7B7A: xor eax, eax
+      0xA7B7C: lea rdx, [rip + 0x1b25dd5]
+      0xA7B83: mov dword ptr [rsp + 0x30], eax
+      0xA7B87: lea rcx, [rip + 0x2416cda]
+      0xA7B8E: mov word ptr [rsp + 0x34], ax
+      0xA7B93: xorps xmm0, xmm0
+      0xA7B96: mov byte ptr [rsp + 0x36], al
+      0xA7B9A: xorps xmm1, xmm1
+      0xA7B9D: movups xmmword ptr [rsp + 0x37], xmm0
+      0xA7BA2: mov r9d, 0x82000

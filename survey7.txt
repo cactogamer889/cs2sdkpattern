@@ -1,0 +1,128 @@
+targets: 6 full-string VAs
+### needle-string 'fov_desired' : 1 hits
+### needle-string 'fov_cs_debug' : 1 hits
+### needle-string 'fov_h' : 1 hits
+### needle-string 'm_nSpreadSeed' : 1 hits
+### needle-string 'weapon_debug_spread_show' : 1 hits
+### needle-string 'CEntitySpawner<class C_PortraitWorldCallbackHandler>::Spawn' : 1 hits
+=== 'CEntitySpawner<class C_PortraitWorldCallbackHandler>::Spawn' hit@0x1ABCFB8 va=0x181ABDDB8 code_xrefs=1
+    modrm@0x169E30 instr@0x169e2e fn@0x169c30 [sub rsp,0x150] : 40 55 56 41 56 48 8d 6c 24 b0 48 81 ec 50 01 00 00 8b 91 c8 00 00 00 33 f6 4c 8b f1 83 fa ff 74
+      0x169E1C: mov qword ptr [rsp + 0x50], rax
+      0x169E21: lea rdx, [rip + 0x204b988]
+      0x169E28: movsd xmm1, qword ptr [rsp + 0x50]
+      0x169E2E: lea rcx, [rip + 0x1953383]
+      0x169E35: movsd qword ptr [rbp + 0x30], xmm1
+      0x169E3A: movaps xmmword ptr [rbp + 0x20], xmm0
+      0x169E3E: call qword ptr [rip + 0x193acb4]
+      0x169E44: mov rcx, qword ptr [rbp - 0x80]
+      0x169E48: lea r13, [rip + 0x1950a61]
+      0x169E4F: lea r8, [rbp + 0x70]
+      0x169E53: mov qword ptr [rsp + 0x60], r13
+      0x169E58: lea rdx, [rsp + 0x58]
+=== 'm_nSpreadSeed' hit@0x1BCC168 va=0x181BCCF68 code_xrefs=2
+    modrm@0x818CB2 instr@0x818cb0 fn@0x817760 [sub rsp,0x58] : 40 55 53 56 57 48 8b ec 48 83 ec 58 48 8d 05 ed bf a8 01 4c 89 a4 24 80 00 00 00 49 8b f0 48 8b
+      0x818CA7: call 0x19bfb50
+      0x818CAC: test al, al
+      0x818CAE: je 0x818ce5
+      0x818CB0: lea rax, [rip + 0x13b36b1]
+      0x818CB7: mov dword ptr [rbp - 0x18], 0x3631a19b
+      0x818CBE: lea r9, [rdi + 0x7d8]
+      0x818CC5: mov qword ptr [rbp - 0x10], rax
+      0x818CC9: lea r8, [rbp + 0x30]
+      0x818CCD: mov dword ptr [rbp - 0x14], 0xffffffff
+      0x818CD4: lea rdx, [rbp - 0x18]
+      0x818CD8: mov qword ptr [rsp + 0x20], rsi
+      0x818CDD: mov rcx, rbx
+    modrm@0x81AE8F instr@0x81ae8d fn@0x81a5f8 [] : bf 4e c9 4c 8d 86 2d 07 00 00 48 89 44 24 48 48 8d 54 24 40 48 8b cf e8 dc 6e b1 ff 4c 39 a7 40
+      0x81AE85: test dword ptr [rdx + rbx + 1], 0x3074c084
+      0x81AE8D: lea rax, [rip + 0x13b14d4]
+      0x81AE94: mov dword ptr [rsp + 0x40], 0x3631a19b
+      0x81AE9C: lea r8, [rsi + 0x7d8]
+      0x81AEA3: mov qword ptr [rsp + 0x48], rax
+      0x81AEA8: lea rdx, [rsp + 0x40]
+      0x81AEAD: mov dword ptr [rsp + 0x44], 0xffffffff
+      0x81AEB5: mov rcx, rdi
+      0x81AEB8: call 0x2bed00
+      0x81AEBD: cmp qword ptr [rdi + 0x140], 0
+=== 'fov_cs_debug' hit@0x1C02590 va=0x181C03390 code_xrefs=1
+    modrm@0xAD98E instr@0xad98c fn@0xad980 [sub rsp,0xB8] : 4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 15 fd 4d b5 01 89 44 24 30 48 8d 0d 92 50 47 02 66 89
+      0xAD980: mov r11, rsp
+      0xAD983: sub rsp, 0xb8
+      0xAD98A: xor eax, eax
+      0xAD98C: lea rdx, [rip + 0x1b54dfd]
+      0xAD993: mov dword ptr [rsp + 0x30], eax
+      0xAD997: lea rcx, [rip + 0x2475092]
+      0xAD99E: mov word ptr [rsp + 0x34], ax
+      0xAD9A3: xorps xmm0, xmm0
+      0xAD9A6: mov byte ptr [rsp + 0x36], al
+      0xAD9AA: xorps xmm1, xmm1
+      0xAD9AD: movups xmmword ptr [rsp + 0x37], xmm0
+      0xAD9B2: mov r9d, 0x4000
+=== 'fov_desired' hit@0x1C5E510 va=0x181C5F310 code_xrefs=1
+    modrm@0xD24B0 instr@0xd24ae fn@0xd2430 [sub rsp,0xB8] : 4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 4c 24 30 89 44 24 30 0f 57 c0 66 89 44 24 34 0f 57 c9
+      0xD249C: mov eax, 0xc88b4801
+      0xD24A1: call 0x76c2c0
+      0xD24A6: movss xmm2, dword ptr [rip + 0x1a39f22]
+      0xD24AE: lea rdx, [rip + 0x1b8c25b]
+      0xD24B5: mov qword ptr [rsp + 0x28], rax
+      0xD24BA: lea rcx, [rip + 0x2483d5f]
+      0xD24C1: lea rax, [rip + 0x1b8c228]
+      0xD24C8: mov r9d, 0x280
+      0xD24CE: mov qword ptr [rsp + 0x20], rax
+      0xD24D3: call 0x158de0
+      0xD24D8: lea rcx, [rip + 0x19b1431]
+      0xD24DF: add rsp, 0xb8
+=== 'weapon_debug_spread_show' hit@0x1CABCA0 va=0x181CACAA0 code_xrefs=1
+    modrm@0xFFF02 instr@0xfff00 fn@0xffe80 [sub rsp,0xB8] : 4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 0d 75 d4 4b 02 89 44 24 30 0f 57 c0 66 89 44 24 35 0f
+      0xFFEF0: mov qword ptr [rsp + 0x20], rax
+      0xFFEF5: mov r8d, 0xc008
+      0xFFEFB: mov byte ptr [rsp + 0x37], 0
+      0xFFF00: lea rdx, [rip + 0x1babf99]
+      0xFFF07: lea rcx, [rip + 0x24bd3fa]
+      0xFFF0E: call 0x19a5030
+      0xFFF13: lea rcx, [rip + 0x198e4b6]
+      0xFFF1A: add rsp, 0xb8
+      0xFFF21: jmp 0x19f181c
+      0xFFF26: int3 
+      0xFFF27: int3 
+      0xFFF28: int3 
+=== 'fov_h' hit@0x1CC22E8 va=0x181CC30E8 code_xrefs=3
+    modrm@0xE422F9 instr@0xe422f7 fn@0xe42210 [sub rsp,0x40] : 48 89 5c 24 08 48 89 74 24 18 48 89 7c 24 20 55 41 54 41 55 41 56 41 57 48 8b ec 48 83 ec 40 48
+      0xE422EC: test al, al
+      0xE422EE: je 0xe42329
+      0xE422F0: lea rsi, [rbx + 0x140]
+      0xE422F7: lea rax, [rip + 0xe801ea]
+      0xE422FE: mov dword ptr [rbp - 0x10], 0x193ee27b
+      0xE42305: lea r9, [r13 + 0xc]
+      0xE42309: mov qword ptr [rbp - 8], rax
+      0xE4230D: lea r8, [rbp + 0x38]
+      0xE42311: mov dword ptr [rbp - 0xc], 0xffffffff
+      0xE42318: lea rdx, [rbp - 0x10]
+      0xE4231C: mov qword ptr [rsp + 0x20], r12
+      0xE42321: mov rcx, rbx
+    modrm@0xE4313C instr@0xe4313a fn@0xe43070 [sub rsp,0x40] : 40 55 53 57 48 8b ec 48 83 ec 40 48 83 ba 40 01 00 00 00 48 8b da 48 89 74 24 60 48 8b f9 4c 89
+      0xE43131: call 0x19bfb80
+      0xE43136: test al, al
+      0xE43138: je 0xe43163
+      0xE4313A: lea rax, [rip + 0xe7f3a7]
+      0xE43141: mov dword ptr [rbp - 0x10], 0x193ee27b
+      0xE43148: lea r8, [rdi + 0xc]
+      0xE4314C: mov qword ptr [rbp - 8], rax
+      0xE43150: lea rdx, [rbp - 0x10]
+      0xE43154: mov dword ptr [rbp - 0xc], 0xffffffff
+      0xE4315B: mov rcx, rbx
+      0xE4315E: call 0x1b9740
+      0xE43163: cmp qword ptr [rbx + 0x140], 0
+    modrm@0xE462C3 instr@0xe462c1 fn@0xe46150 [sub rsp,0x40] : 48 89 5c 24 08 48 89 74 24 10 48 89 7c 24 18 4c 89 74 24 20 55 48 8b ec 48 83 ec 40 49 8b f1 4d
+      0xE462B1: mov rcx, rdi
+      0xE462B4: mov qword ptr [rbp - 0x10], 0xfffffffffee1fa0b
+      0xE462BC: call 0x19b2ff0
+      0xE462C1: lea rax, [rip + 0xe7c220]
+      0xE462C8: movss dword ptr [rbx + 0x30], xmm0
+      0xE462CD: xorps xmm2, xmm2
+      0xE462D0: mov qword ptr [rbp - 8], rax
+      0xE462D4: lea rdx, [rbp - 0x10]
+      0xE462D8: mov dword ptr [rbp - 0x10], 0x193ee27b
+      0xE462DF: mov rcx, rdi
+      0xE462E2: mov dword ptr [rbp - 0xc], 0xffffffff
+      0xE462E9: call 0x19b2ff0
