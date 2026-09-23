@@ -6,7 +6,7 @@
 
 namespace CInButtonStatePB {
 
-// instance:  CBaseUserCmdPB.buttons_pb (+0x78) — embedded inline (not a pointer)
+// instance:  CBaseUserCmdPB.buttons_pb (+0x38) — POINTER to heap CInButtonStatePB (alloc 0x30), NOT inline
 
 // --- fields ---
 inline constexpr std::ptrdiff_t buttonstate1 = 0x18  ; // uint64 — has-bit 0 — currently down mask

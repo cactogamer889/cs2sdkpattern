@@ -987,7 +987,7 @@
         }
       ],
       "functions": [],
-      "instance": "CBaseUserCmdPB.buttons_pb (+0x78) — embedded inline (not a pointer)",
+      "instance": "CBaseUserCmdPB.buttons_pb (+0x38) — POINTER to heap CInButtonStatePB (alloc 0x30), NOT inline",
       "instance_rva": null,
       "module": "protobuf",
       "name": "CInButtonStatePB"
@@ -1076,16 +1076,16 @@
           "type": "string_t*"
         },
         {
-          "name": "viewangles",
-          "note": "has-bit 1 — message",
+          "name": "buttons_pb",
+          "note": "has-bit 1 — POINTER (alloc 0x30, vftable 0x181B24F18) — NOT inline",
           "offset": "0x38",
-          "type": "CMsgQAngle*"
+          "type": "CInButtonStatePB*"
         },
         {
-          "name": "forwardmove",
-          "note": "has-bit 2",
+          "name": "viewangles",
+          "note": "has-bit 2 — message (copy via sub_1806796C0)",
           "offset": "0x40",
-          "type": "float"
+          "type": "CMsgQAngle*"
         },
         {
           "name": "execution_notes",
@@ -1106,58 +1106,58 @@
           "type": "int32"
         },
         {
-          "name": "leftmove",
-          "note": "has-bit 6",
+          "name": "forwardmove",
+          "note": "has-bit 6 (CreateMove sub_180B649E0: movss [rax+58h])",
           "offset": "0x58",
           "type": "float"
         },
         {
-          "name": "upmove",
-          "note": "has-bit 7",
+          "name": "leftmove",
+          "note": "has-bit 7 — side move; field is named leftmove",
           "offset": "0x5C",
           "type": "float"
         },
         {
-          "name": "impulse",
+          "name": "upmove",
           "note": "has-bit 8",
           "offset": "0x60",
-          "type": "int32"
+          "type": "float"
         },
         {
-          "name": "weaponselect",
-          "note": "has-bit 9",
+          "name": "impulse",
+          "note": "has-bit 9 (movzx byte from 0x182554A50)",
           "offset": "0x64",
           "type": "int32"
         },
         {
-          "name": "random_seed",
+          "name": "weaponselect",
           "note": "has-bit 10",
           "offset": "0x68",
           "type": "int32"
         },
         {
-          "name": "mousedx",
-          "note": "has-bit 11",
+          "name": "random_seed",
+          "note": "has-bit 11 (written after MD5_PseudoRandom)",
           "offset": "0x6C",
           "type": "int32"
         },
         {
-          "name": "mousedy",
+          "name": "mousedx",
           "note": "has-bit 12",
           "offset": "0x70",
           "type": "int32"
         },
         {
-          "name": "pawn_entity_handle",
+          "name": "mousedy",
           "note": "has-bit 13",
           "offset": "0x74",
-          "type": "uint32"
+          "type": "int32"
         },
         {
-          "name": "buttons_pb",
-          "note": "has-bit 14 — inline embedded (0x4 byte base, actual 0x30 struct)",
+          "name": "pawn_entity_handle",
+          "note": "has-bit 14",
           "offset": "0x78",
-          "type": "CInButtonStatePB"
+          "type": "uint32"
         },
         {
           "name": "consumed_server_angle_changes",
@@ -1173,7 +1173,7 @@
         },
         {
           "name": "prediction_offset_ticks_x256",
-          "note": "has-bit 17",
+          "note": "has-bit 17 (bit-packed store)",
           "offset": "0x84",
           "type": "uint32"
         }

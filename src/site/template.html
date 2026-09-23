@@ -733,7 +733,7 @@
       <span class="spacer"></span>
       <div class="global-search">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="gsearch" type="text" placeholder="Search…  ⌘K" autocomplete="off">
+        <input id="gsearch" type="text" placeholder="Search all sections…  ⌘K" autocomplete="off">
         <span class="kbd">Ctrl K</span>
       </div>
       <button class="theme-toggle" id="theme-toggle" title="Toggle dark / light theme" aria-label="Toggle theme"></button>
@@ -748,6 +748,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const hex = v => v == null || v === '' ? '' : '0x' + Number(v).toString(16).toUpperCase();
 
 let DATA = null, P, O, PB, BT, M, LG, CV, GE, VT, SC, EN, FE, WP, EG, CMP, MISSING, patternsList;
+let VT_SLOTS = null, XG = null;
 
 const ENDPOINTS = {
   patterns: '/data/patterns/patterns.json', offsets: '/data/offsets/offsets.json',
@@ -781,6 +782,7 @@ function derive() {
   (P.missing_names || []).forEach(n => { const i = n.lastIndexOf('/'); if (i > 0) MISSING.set(n.slice(0, i), n.slice(i + 1)); else MISSING.set(n, ''); });
   (LG.match(/outdated pattern:\s*(\w+)/g) || []).forEach(m => { const name = m.split(':')[1].trim(); if (!MISSING.has(name)) MISSING.set(name, ''); });
   patternsList = (P.patterns || []).map(x => ({ ...x, err: MISSING.has(x.name) }));
+  VT_SLOTS = null; XG = null;
 }
 
 /* ---------- sidebar tabs ---------- */
@@ -796,7 +798,8 @@ const ICONS = {
   weapons: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
   gameevents: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
   entities: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-  engine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16A9 9 0 1 0 5 7a9 9 0 0 0 0 9Z"/><path d="M5 16V7"/><path d="M8 16V11"/><path d="M12 16V9"/><path d="M16 16v-3"/><path d="M20 16V5"/></svg>',
+  engine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  vtsec: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>',
   comparison: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>',
   download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
 };
@@ -809,6 +812,7 @@ const TABS = [
   { id: 'classes', label: 'Classes' },
   { id: 'convars', label: 'ConVars' },
   { id: 'netmessages', label: 'Net Messages' },
+  { id: 'vtsec', label: 'VTables' },
   { id: 'weapons', label: 'Weapons' },
   { id: 'gameevents', label: 'Game Events' },
   { id: 'entities', label: 'Entities' },
@@ -856,6 +860,61 @@ function bindPager(container) {
   });
 }
 
+/* ---------- fuzzy search helpers (instant, case-insensitive, cross-section) ---------- */
+function fuzzyMatch(q, hay) {
+  q = String(q ?? '').toLowerCase().trim();
+  if (!q) return true;
+  hay = String(hay ?? '').toLowerCase();
+  if (hay.includes(q)) return true;
+  const nq = q.replace(/[^a-z0-9]/g, '');
+  if (!nq) return true;
+  const nh = hay.replace(/[^a-z0-9]/g, '');
+  let i = 0;
+  for (let j = 0; j < nh.length && i < nq.length; j++) if (nh[j] === nq[i]) i++;
+  return i === nq.length;
+}
+function mq(...parts) { return !state.q || fuzzyMatch(state.q, parts.join(' ')); }
+
+function searchGroups() {
+  if (XG) return XG;
+  const g = {};
+  const add = (tab, txt) => { (g[tab] || (g[tab] = [])).push(String(txt ?? '')); };
+  (patternsList || []).forEach(p => add('signatures', `${p.name} ${p.module} ${p.pattern}`));
+  for (const [m, v] of Object.entries(O || {})) for (const n of Object.keys(v || {})) add('offsets', `${n} ${m}`);
+  for (const [m, v] of Object.entries(BT || {})) for (const n of Object.keys(v || {})) add('buttons', `${n} ${m}`);
+  for (const [m, ifs] of Object.entries(VT?.modules || {})) for (const [n, i] of Object.entries(ifs || {})) {
+    add('vtsec', `${n} ${i?.rtti_class || ''} ${m}`);
+    const ms = Array.isArray(i?.methods) ? i.methods : Object.values(i?.methods || {});
+    ms.forEach(x => { if (x?.name) add('vtsec', `${x.name} ${n} ${m}`); });
+  }
+  g.vtables = g.vtsec || [];
+  for (const [m, d] of Object.entries(SC || {})) for (const c of (d.classes || [])) add('classes', `${c.name} ${m}`);
+  [...(CV.convars || []), ...(CV.commands || [])].forEach(c => add('convars', `${c.name} ${c.value ?? ''} ${c.description ?? ''}`));
+  for (const [m, msgs] of Object.entries(PB || {})) for (const n of Object.keys(msgs || {})) add('netmessages', `${n} ${m}`);
+  (WP?.weapons || []).forEach(w => add('weapons', w.name));
+  (GE.events || []).forEach(ev => add('gameevents', `${ev.name} ${(ev.fields || []).map(f => f.name).join(' ')}`));
+  (EN.entities || []).forEach(ent => add('entities', `${ent.classname} ${ent.index}`));
+  (EG.structs || []).forEach(s => add('engine', `${s.name} ${s.module || ''} ${s.desc || ''}`));
+  for (const rep of Object.values(CMP?.categories || {})) for (const row of (rep.rows || [])) add('comparison', `${row.csgo?.name || ''} ${(row.candidates || []).map(c => c.name).join(' ')}`);
+  XG = g;
+  return g;
+}
+
+// Auto-switch: when the query matches nothing in the current section, jump to
+// the first section (in nav order) that has a match. Keeps the query intact.
+function autoSwitch(q) {
+  const g = searchGroups();
+  const has = tab => (g[tab] || []).some(t => fuzzyMatch(q, t));
+  const current = g[state.tab];
+  if (current && has(state.tab)) return;
+  const hit = TABS.map(t => t.id).find(id => id !== state.tab && g[id] && has(id));
+  if (!hit) return;
+  state.tab = hit; state.item = null; state.itemQ = ''; state.subtab = null; state.resolve = 'all';
+  state.page = 1; state.patternDetail = null;
+  document.getElementById('items-search').value = '';
+  renderSideTabs(); renderItems();
+}
+
 function tabCount(id) {
   switch (id) {
     case 'signatures': return P.patterns?.length || 0;
@@ -865,6 +924,7 @@ function tabCount(id) {
     case 'classes': return countClasses();
     case 'convars': return (CV.convar_count || 0) + (CV.command_count || 0);
     case 'netmessages': return countNetMessages();
+    case 'vtsec': return countVtSlots();
     case 'weapons': return WP?.weapon_count || 0;
     case 'gameevents': return GE.events?.length || 0;
     case 'entities': return EN.entities?.length || 0;
@@ -874,6 +934,22 @@ function tabCount(id) {
   }
 }
 function countInterfaces() { let n = 0; for (const m of Object.values(VT.modules || {})) n += Object.keys(m || {}).length; return n; }
+
+function vtInterfaces() {
+  const out = [];
+  for (const [mod, ifaces] of Object.entries(VT.modules || {})) {
+    for (const [name, info] of Object.entries(ifaces || {})) {
+      const ms = Array.isArray(info?.methods) ? info.methods : Object.values(info?.methods || {});
+      out.push({ mod, name, info: info || {}, rtti: info?.rtti_class || '', ms });
+    }
+  }
+  out.sort((a, b) => b.ms.length - a.ms.length || a.name.localeCompare(b.name));
+  return out;
+}
+function countVtSlots() {
+  if (VT_SLOTS == null) { VT_SLOTS = 0; for (const it of vtInterfaces()) VT_SLOTS += it.ms.length; }
+  return VT_SLOTS;
+}
 function countClasses() { let n = 0; for (const m of Object.values(SC)) n += (m.classes || []).length; return n; }
 function countNetMessages() { let n = 0; for (const m of Object.values(PB)) n += Object.keys(m || {}).length; return n; }
 
@@ -916,6 +992,11 @@ function itemsForTab(tab) {
       for (const [mod, msgs] of Object.entries(PB)) out.push({ id: mod, label: mod, meta: Object.keys(msgs || {}).length });
       return out;
     }
+    case 'vtsec': {
+      const per = new Map();
+      for (const it of vtInterfaces()) { const e = per.get(it.mod) || { c: 0, s: 0 }; e.c++; e.s += it.ms.length; per.set(it.mod, e); }
+      return [...per.entries()].map(([m, e]) => ({ id: m, label: m, meta: `${e.c} cls · ${e.s}` })).sort((a, b) => b.meta.localeCompare(a.meta));
+    }
     default: return null;
   }
 }
@@ -932,9 +1013,8 @@ function renderItems() {
   const box = document.getElementById('sideitems');
   const items = itemsForTab(state.tab);
   if (!items) { label.textContent = ''; box.innerHTML = ''; return; }
-  label.textContent = ['signatures', 'offsets', 'buttons', 'netmessages'].includes(state.tab) ? 'Modules' : state.tab === 'vtables' ? 'Interfaces' : state.tab === 'classes' ? 'Classes' : 'Items';
-  const q = state.itemQ.toLowerCase();
-  const filt = q ? items.filter(i => i.label.toLowerCase().includes(q)) : items;
+  label.textContent = ['signatures', 'offsets', 'buttons', 'netmessages', 'vtsec'].includes(state.tab) ? 'Modules' : state.tab === 'vtables' ? 'Interfaces' : state.tab === 'classes' ? 'Classes' : 'Items';
+  const filt = items.filter(i => fuzzyMatch(state.itemQ, i.label));
   let html = `<button class="side-item all ${state.item === null ? 'active' : ''}" data-item="">All</button>`;
   if (!filt.length) html += `<div class="side-empty">No matches.</div>`;
   html += filt.map(i =>
@@ -956,6 +1036,7 @@ function renderMain() {
   const fns = {
     overview: renderOverview, signatures: renderSignatures, offsets: renderOffsets, buttons: renderButtons, vtables: renderVtables,
     classes: renderClasses, convars: renderConVars, netmessages: renderNetMessages,
+    vtsec: renderVTablesSection,
     weapons: renderWeapons, gameevents: renderGameEvents, entities: renderEntities,
     engine: renderEngine,
     comparison: renderComparison,
@@ -984,7 +1065,7 @@ function renderOffsets() {
   for (const [module, values] of Object.entries(O || {})) {
     if (state.item && state.item !== module) continue;
     for (const [name, value] of Object.entries(values || {})) {
-      if (!q || `${name} ${module} ${value}`.toLowerCase().includes(q)) rows.push({ name, module, value });
+      if (mq(name, module, value)) rows.push({ name, module, value });
     }
   }
   rows.sort((a, b) => a.module.localeCompare(b.module) || a.name.localeCompare(b.name));
@@ -1009,7 +1090,7 @@ function renderButtons() {
   for (const [module, values] of Object.entries(BT || {})) {
     if (state.item && state.item !== module) continue;
     for (const [name, value] of Object.entries(values || {})) {
-      if (!q || `${name} ${module} ${value}`.toLowerCase().includes(q)) rows.push({ name, module, value });
+      if (mq(name, module, value)) rows.push({ name, module, value });
     }
   }
   rows.sort((a, b) => a.name.localeCompare(b.name));
@@ -1098,7 +1179,7 @@ function renderSignatures() {
   let list = state.item ? patternsList.filter(p => p.module === state.item) : patternsList;
   if (state.resolve !== 'all') list = list.filter(p => p.resolve === state.resolve);
   const q = state.q.toLowerCase();
-  if (q) list = list.filter(p => (p.name || '').toLowerCase().includes(q) || (p.module || '').toLowerCase().includes(q) || (p.pattern || '').toLowerCase().includes(q));
+  list = list.filter(p => mq(p.name, p.module, p.pattern));
   setTitle('Patterns', state.item ? `module: ${state.item}` : 'all modules');
   document.getElementById('page-sub').textContent += ` · ${list.length} of ${patternsList.length} patterns`;
   const resolves = ['all', ...new Set(patternsList.map(p => p.resolve))];
@@ -1265,7 +1346,7 @@ function renderOverview() {
         </div>
         <div class="qs-card" onclick="document.querySelector('.side-tab[data-tab=\\'engine\\']')?.click()" style="cursor:pointer">
           <div class="qs-icon" style="color:var(--green)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16A9 9 0 1 0 5 7a9 9 0 0 0 0 9Z"/><path d="M5 16V7"/><path d="M8 16V11"/><path d="M12 16V9"/><path d="M16 16v-3"/><path d="M20 16V5"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </div>
           <div class="qs-title">Engine</div>
           <div class="qs-desc">15 struct layouts + protobuf messages</div>
@@ -1299,7 +1380,7 @@ function renderVtables() {
     const ms = Array.isArray(info.methods) ? info.methods : Object.values(info.methods || {});
     setTitle(iface, `${ms.length} slots · ${mod}${info.rtti_class ? ' · ' + info.rtti_class : ''}`);
     let rows = ms;
-    if (q) rows = rows.filter(m => (m.name || '').toLowerCase().includes(q) || String(m.index).includes(q));
+    if (q) rows = rows.filter(m => mq(m.name || 'method_' + m.index, m.index));
     $body.innerHTML = `
       <div class="back-row"><button class="btn-back" data-vt-back>‹ back to interfaces</button></div>
       <div class="toolbar"><div class="count"><b>${rows.length}</b> slots</div><div class="dim">RTTI: ${esc(info.rtti_class || 'unknown')}</div></div>
@@ -1315,7 +1396,7 @@ function renderVtables() {
   for (const [mod, ifaces] of Object.entries(VT.modules || {})) {
     for (const [name, info] of Object.entries(ifaces || {})) {
       const ms = Array.isArray(info.methods) ? info.methods : Object.values(info.methods || {});
-      if (q && !name.toLowerCase().includes(q) && !mod.toLowerCase().includes(q)) continue;
+      if (!mq(name, mod, info.rtti_class || '')) continue;
       allIfaces.push({ mod, name, rtti: info.rtti_class || '', count: ms.length, named: ms.filter(m => m.name && !m.name.startsWith('method_')).length });
     }
   }
@@ -1335,6 +1416,61 @@ function renderVtables() {
     bindPager($body);
 }
 
+/* ---------- VTables section (data: /data/interfaces/vtables.json) ---------- */
+function renderVTablesSection() {
+  const all = vtInterfaces();
+  const modStats = new Map();
+  all.forEach(it => { const e = modStats.get(it.mod) || { c: 0, s: 0 }; e.c++; e.s += it.ms.length; modStats.set(it.mod, e); });
+  const mods = [...modStats.entries()].sort((a, b) => b[1].s - a[1].s);
+  let list = state.item ? all.filter(it => it.mod === state.item) : all;
+  list = list.filter(it => mq(it.name, it.mod, it.rtti) || it.ms.some(m => m.name && fuzzyMatch(state.q, m.name)));
+  const namedTotal = all.reduce((n, it) => n + it.ms.filter(m => m.name && !String(m.name).startsWith('method_')).length, 0);
+  const slotTotal = list.reduce((n, it) => n + it.ms.length, 0);
+  setTitle('VTables', state.item ? `module: ${state.item}` : 'all modules');
+  document.getElementById('page-sub').textContent += ` · ${list.length} of ${all.length} interfaces`;
+  const p = paged(list);
+  const note = VT.note || '';
+  $body.innerHTML = `
+    <div class="ov-wrap" style="padding-bottom:0">
+      <div class="stats" style="margin-bottom:14px">
+        <div class="stat ok" style="--stat-accent:var(--accent)"><div class="num">${countVtSlots().toLocaleString()}</div><div class="lbl">VTable slots</div></div>
+        <div class="stat ok" style="--stat-accent:var(--accent2)"><div class="num">${all.length.toLocaleString()}</div><div class="lbl">Interfaces</div></div>
+        <div class="stat ok" style="--stat-accent:var(--purple)"><div class="num">${mods.length}</div><div class="lbl">Modules</div></div>
+        <div class="stat ok" style="--stat-accent:var(--green)"><div class="num">${namedTotal}</div><div class="lbl">Named methods</div></div>
+      </div>
+      ${note ? `<div class="dim" style="font-size:11.5px;line-height:1.5;margin-bottom:14px">ⓘ ${esc(note)}</div>` : ''}
+    </div>
+    <div class="toolbar">
+      <div class="count"><b>${list.length.toLocaleString()}</b> interfaces · ${slotTotal.toLocaleString()} slots</div>
+      <div class="filters" style="flex-wrap:nowrap;overflow-x:auto">
+        <span class="f-lbl">module</span>
+        <button class="pill ${!state.item ? 'on' : ''}" data-vt-mod="">all</button>
+        ${mods.map(([m, e]) => `<button class="pill ${state.item === m ? 'on' : ''}" data-vt-mod="${esc(m)}">${esc(m)} <span class="dim">${e.c}</span></button>`).join('')}
+      </div>
+    </div>
+    <div class="grid2">${p.rows.map(it => {
+      const direct = !state.q || fuzzyMatch(state.q, `${it.name} ${it.mod} ${it.rtti}`);
+      const shown = direct ? it.ms : it.ms.filter(m => fuzzyMatch(state.q, `${m.name || ''} ${m.index}`));
+      const named = it.ms.filter(m => m.name && !String(m.name).startsWith('method_')).length;
+      return `
+    <div class="card" data-card>
+      <div class="card-head">${esc(it.name)}<span class="meta">${it.ms.length} slots${named ? ` · ${named} named` : ''} · ${esc(it.mod)}</span></div>
+      <div class="card-body">
+        <div class="mono" style="padding:6px 12px;font-size:11px;color:var(--ink-faint)">RTTI: ${esc(it.rtti || 'unknown')}${it.info.vtable_rva != null ? ` · vtable rva ${hex(it.info.vtable_rva)}` : ''}</div>
+        <table class="fields"><thead><tr><th style="width:64px">Slot</th><th>Virtual function</th><th style="width:110px">RVA</th></tr></thead><tbody>
+        ${shown.map(m => `<tr><td class="f-off">[${m.index}]</td><td class="mono" style="font-size:11.5px">${esc(m.name || 'method_' + m.index)}</td><td class="addr">${hex(m.rva ?? 0)}</td></tr>`).join('') || '<tr><td class="empty">no matching methods</td></tr>'}
+        </tbody></table>
+      </div>
+    </div>`; }).join('') || '<div class="empty">no interfaces</div>'}</div>${pagerHTML(p)}`;
+  $body.querySelectorAll('[data-card]').forEach(card => card.querySelector('.card-head').addEventListener('click', () => card.classList.toggle('open')));
+  $body.querySelector('.toolbar')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-vt-mod]');
+    if (!b) return;
+    state.item = b.dataset.vtMod || null; state.page = 1; renderItems(); renderMain();
+  });
+  bindPager($body);
+}
+
 /* ---------- classes ---------- */
 function renderClasses() {
   setTitle('Classes', state.item ? `module: ${state.item}` : 'all');
@@ -1342,7 +1478,7 @@ function renderClasses() {
   const q = state.q.toLowerCase();
   let cards = [];
   for (const [mod, data] of Object.entries(mods)) for (const c of (data.classes || [])) {
-    if (q && !(c.name || '').toLowerCase().includes(q)) continue;
+    if (!mq(c.name, mod)) continue;
     cards.push({ mod, c });
   }
   const p = paged(cards);
@@ -1365,7 +1501,7 @@ function renderConVars() {
   const all = [...(CV.convars || []).map(c => ({ ...c, kind: 'convar' })), ...(CV.commands || []).map(c => ({ ...c, kind: 'command' }))];
   const kind = state.subtab === 'convar' || state.subtab === 'command' ? state.subtab : null;
   let rows = kind ? all.filter(r => r.kind === kind) : all;
-  rows = rows.filter(r => !q || (r.name || '').toLowerCase().includes(q) || (r.value || '').toString().toLowerCase().includes(q));
+  rows = rows.filter(r => mq(r.name, r.value, r.description, r.type));
   const p = paged(rows);
   $body.innerHTML = `
     <div class="toolbar">
@@ -1398,7 +1534,7 @@ function renderNetMessages() {
   const q = state.q.toLowerCase();
   let cards = [];
   for (const [mod, msgs] of Object.entries(mods)) for (const [name, info] of Object.entries(msgs || {})) {
-    if (q && !name.toLowerCase().includes(q)) continue;
+    if (!mq(name, mod)) continue;
     cards.push({ mod, name, info });
   }
   // fields may be { name: "@{offset=N; number=M; ...}" } strings
@@ -1424,7 +1560,7 @@ function renderNetMessages() {
 function renderWeapons() {
   setTitle('Weapons', `${WP?.weapon_count || 0} weapons`);
   const q = state.q.toLowerCase();
-  const rows = (WP?.weapons || []).filter(w => !q || (w.name || '').toLowerCase().includes(q));
+  const rows = (WP?.weapons || []).filter(w => mq(w.name));
   $body.innerHTML = `<div class="ov-wrap"><table class="plain"><thead><tr><th>Name</th><th>Damage</th><th>Pen</th><th>Armor</th><th>Range</th><th>RngMod</th><th>Cycle</th><th>Price</th><th>Clip</th><th>Spread</th></tr></thead><tbody>
     ${rows.map(w => `<tr><td class="mono">${esc(w.name)}</td><td>${w.damage}</td><td>${w.penetration}</td><td>${w.armor_ratio}</td><td>${w.range}</td><td>${w.range_modifier}</td><td>${w.cycle_time}</td><td>${w.price}</td><td>${w.max_clip1}</td><td>${w.spread}</td></tr>`).join('') || '<tr><td class="empty">no weapons (run dump in a match)</td></tr>'}
     </tbody></table></div>`;
@@ -1434,7 +1570,7 @@ function renderWeapons() {
 function renderGameEvents() {
   setTitle('Game Events', `${GE.events?.length || 0} events`);
   const q = state.q.toLowerCase();
-  const rows = (GE.events || []).filter(e => !q || (e.name || '').toLowerCase().includes(q));
+  const rows = (GE.events || []).filter(e => mq(e.name, (e.fields || []).map(f => f.name).join(' ')));
   $body.innerHTML = `<div class="ov-wrap"><table class="plain"><thead><tr><th>Name</th><th>ID</th><th>Fields</th></tr></thead><tbody>
     ${rows.map(e => `<tr><td class="mono">${esc(e.name)}</td><td class="addr">${e.id}</td><td class="dim">${esc((e.fields || []).map(f => f.name).join(', '))}</td></tr>`).join('') || '<tr><td class="empty">no events</td></tr>'}
     </tbody></table></div>`;
@@ -1443,7 +1579,7 @@ function renderGameEvents() {
 /* ---------- entities ---------- */
 function renderEntities() {
   setTitle('Entities', `${EN.entities?.length || 0} entities`);
-  const rows = EN.entities || [];
+  const rows = (EN.entities || []).filter(ent => mq(ent.classname, ent.index));
   $body.innerHTML = `<div class="ov-wrap"><table class="plain"><thead><tr><th>Index</th><th>Classname</th><th>Health</th><th>Team</th></tr></thead><tbody>
     ${rows.map(e => `<tr><td class="addr">${e.index}</td><td class="mono">${esc(e.classname)}</td><td>${e.health ?? '-'}</td><td>${e.team ?? '-'}</td></tr>`).join('') || '<tr><td class="empty">no entities (run dump in-game)</td></tr>'}
     </tbody></table></div>`;
@@ -1453,7 +1589,7 @@ function renderEntities() {
 function renderEngine() {
   setTitle('Engine', `${EG.structs?.length || 0} structs`);
   const q = state.q.toLowerCase();
-  const cards = (EG.structs || []).filter(s => !q || (s.name || '').toLowerCase().includes(q));
+  const cards = (EG.structs || []).filter(s => mq(s.name, s.module, s.desc));
   const p = paged(cards);
   $body.innerHTML = `<div class="grid2">${p.rows.map(s => `
     <div class="card" data-card>
@@ -1494,7 +1630,7 @@ function renderComparison() {
     const q = state.q.toLowerCase();
     let list = all.filter(p => {
       const hay = `${p.fatality?.name||''} ${p.velocity?.name||''} ${p.fatality?.summary||''} ${p.velocity?.summary||''} ${(p.fatality?.signatures||[]).join(' ')} ${(p.velocity?.signatures||[]).join('')} ${(p.fatality?.interfaces||[]).join(' ')} ${(p.velocity?.interfaces||[]).join('')}`.toLowerCase();
-      return !q || hay.includes(q);
+      return fuzzyMatch(q, hay);
     });
     const rel = state.subtab && ['matched', 'fatality_only', 'velocity_only'].includes(state.subtab) ? state.subtab : null;
     if (rel) list = list.filter(p => p.relation === rel);
@@ -1575,7 +1711,7 @@ function renderComparison() {
   const q = state.q.toLowerCase();
   let rows = (category.rows || []).filter(row => state.comparisonStatus === 'all' || row.status === state.comparisonStatus);
   if (state.comparisonConfidence !== 'all') rows = rows.filter(row => (row.candidates?.[0]?.confidence || 0) >= Number(state.comparisonConfidence));
-  if (q) rows = rows.filter(row => row.csgo.name.toLowerCase().includes(q) || (row.candidates || []).some(candidate => candidate.name.toLowerCase().includes(q)));
+  if (q) rows = rows.filter(row => fuzzyMatch(q, `${row.csgo.name} ${(row.candidates || []).map(candidate => candidate.name).join(' ')}`));
   const p = paged(rows);
   const selected = state.comparisonSelected == null ? null : category.rows?.[state.comparisonSelected];
   const dashPills = COMPARISON_TABS.map(([id, label]) => {
@@ -1785,7 +1921,11 @@ function countOffsetEntries() {
 }
 
 /* ---------- search ---------- */
-document.getElementById('gsearch').addEventListener('input', e => { state.q = e.target.value; state.page = 1; renderMain(); });
+document.getElementById('gsearch').addEventListener('input', e => {
+  state.q = e.target.value; state.page = 1;
+  if (state.q.trim().length >= 2) autoSwitch(state.q);
+  if (window.requestAnimationFrame) requestAnimationFrame(renderMain); else renderMain();
+});
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.getElementById('gsearch').focus(); }
   if (e.key === '/' && document.activeElement !== document.getElementById('gsearch') && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); document.getElementById('gsearch').focus(); }
