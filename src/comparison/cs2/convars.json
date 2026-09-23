@@ -2562,7 +2562,7 @@
   {
     "name": "cachedvalue_count_partybrowser",
     "normalized": "cachedvalue count partybrowser",
-    "value": "1789918977",
+    "value": "1789847827",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -2572,7 +2572,7 @@
   {
     "name": "cachedvalue_count_teammates",
     "normalized": "cachedvalue count teammates",
-    "value": "1789793284",
+    "value": "1789847825",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4012,7 +4012,7 @@
   {
     "name": "cl_color",
     "normalized": "cl color",
-    "value": "4",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4052,7 +4052,7 @@
   {
     "name": "cl_crosshair_dynamic_maxdist_splitratio",
     "normalized": "cl crosshair dynamic maxdist splitratio",
-    "value": "0.35",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4062,7 +4062,7 @@
   {
     "name": "cl_crosshair_dynamic_splitalpha_innermod",
     "normalized": "cl crosshair dynamic splitalpha innermod",
-    "value": "1",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4072,7 +4072,7 @@
   {
     "name": "cl_crosshair_dynamic_splitalpha_outermod",
     "normalized": "cl crosshair dynamic splitalpha outermod",
-    "value": "0.5",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4082,7 +4082,7 @@
   {
     "name": "cl_crosshair_dynamic_splitdist",
     "normalized": "cl crosshair dynamic splitdist",
-    "value": "7",
+    "value": "3",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4132,7 +4132,7 @@
   {
     "name": "cl_crosshair_recoil",
     "normalized": "cl crosshair recoil",
-    "value": "false",
+    "value": "true",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4202,7 +4202,7 @@
   {
     "name": "cl_crosshaircolor_b",
     "normalized": "cl crosshaircolor b",
-    "value": "50",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4212,7 +4212,7 @@
   {
     "name": "cl_crosshaircolor_g",
     "normalized": "cl crosshaircolor g",
-    "value": "250",
+    "value": "255",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4222,7 +4222,7 @@
   {
     "name": "cl_crosshaircolor_r",
     "normalized": "cl crosshaircolor r",
-    "value": "50",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4232,7 +4232,7 @@
   {
     "name": "cl_crosshairdot",
     "normalized": "cl crosshairdot",
-    "value": "true",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4242,7 +4242,7 @@
   {
     "name": "cl_crosshairsize",
     "normalized": "cl crosshairsize",
-    "value": "5",
+    "value": "3.9",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4262,7 +4262,7 @@
   {
     "name": "cl_crosshairthickness",
     "normalized": "cl crosshairthickness",
-    "value": "0.5",
+    "value": "0.6",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -6592,7 +6592,7 @@
   {
     "name": "cl_language",
     "normalized": "cl language",
-    "value": "portuguese",
+    "value": "brazilian",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -6902,7 +6902,7 @@
   {
     "name": "cl_observed_bot_crosshair",
     "normalized": "cl observed bot crosshair",
-    "value": "0",
+    "value": "2",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -7722,7 +7722,7 @@
   {
     "name": "cl_promoted_settings_acknowledged",
     "normalized": "cl promoted settings acknowledged",
-    "value": "1:1790120619479",
+    "value": "1:1790122163553",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -8922,7 +8922,7 @@
   {
     "name": "cl_show_observer_crosshair",
     "normalized": "cl show observer crosshair",
-    "value": "1",
+    "value": "2",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -9622,7 +9622,7 @@
   {
     "name": "cl_teamid_overhead_mode",
     "normalized": "cl teamid overhead mode",
-    "value": "2",
+    "value": "3",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -9942,7 +9942,7 @@
   {
     "name": "cl_use_opens_buy_menu",
     "normalized": "cl use opens buy menu",
-    "value": "true",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -11392,7 +11392,7 @@
   {
     "name": "csgo_map_preview_scale",
     "normalized": "csgo map preview scale",
-    "value": "6",
+    "value": "4",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -12682,7 +12682,7 @@
   {
     "name": "developer",
     "normalized": "developer",
-    "value": "1",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -16662,7 +16662,7 @@
   {
     "name": "hostname",
     "normalized": "hostname",
-    "value": "cactogamer889",
+    "value": "podrwsar",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -23892,7 +23892,7 @@
   {
     "name": "name",
     "normalized": "name",
-    "value": "cactogamer889",
+    "value": "podrwsar",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -28162,7 +28162,7 @@
   {
     "name": "panorama_console_position_and_size",
     "normalized": "panorama console position and size",
-    "value": "33.00|22.00|1000.00|800.00",
+    "value": "20.00|20.00|1000.00|800.00",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -30022,7 +30022,7 @@
   {
     "name": "player_competitive_maplist_2v2_10_0_D684D4E1",
     "normalized": "player competitive maplist 2v2 10 0 d684d4e1",
-    "value": "mg_de_debris,mg_de_eldorado,mg_de_poseidon,mg_de_overpass,mg_de_vertigo,mg_de_nuke,mg_de_inferno",
+    "value": "mg_de_inferno,mg_de_nuke,mg_de_vertigo,mg_de_debris,mg_de_poseidon,mg_de_eldorado,mg_de_overpass",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -30032,7 +30032,7 @@
   {
     "name": "player_competitive_maplist_8_10_0_A062AC6A",
     "normalized": "player competitive maplist 8 10 0 a062ac6a",
-    "value": "mg_de_cache,mg_de_anubis,mg_de_inferno,mg_de_mirage,mg_de_dust2,mg_de_nuke,mg_de_ancient,mg_de_train,mg_de_vertigo,mg_de_overpass,mg_de_boulder,mg_de_fachwerk,mg_cs_shelter,mg_cs_office,mg_cs_italy",
+    "value": "mg_de_dust2,mg_de_train,mg_de_ancient,mg_de_inferno,mg_de_nuke,mg_de_vertigo,mg_de_mirage,mg_cs_office,mg_cs_italy,mg_de_cache,mg_de_boulder,mg_de_anubis,mg_lobby_mapveto,mg_de_fachwerk,mg_cs_shelter,mg_de_overpass",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -38312,7 +38312,7 @@
   {
     "name": "sensitivity",
     "normalized": "sensitivity",
-    "value": "2.5",
+    "value": "1.25",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -44762,7 +44762,7 @@
   {
     "name": "sv_cheats",
     "normalized": "sv cheats",
-    "value": "true",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -49282,7 +49282,7 @@
   {
     "name": "think_limit",
     "normalized": "think limit",
-    "value": "10",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -50922,7 +50922,7 @@
   {
     "name": "ui_playsettings_maps_listen_casual",
     "normalized": "ui playsettings maps listen casual",
-    "value": "mg_de_mirage",
+    "value": "mg_de_nuke",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51042,7 +51042,7 @@
   {
     "name": "ui_playsettings_maps_workshop",
     "normalized": "ui playsettings maps workshop",
-    "value": "@workshop/3222291463/aim_map_classic",
+    "value": "@workshop/3073875025/surf_utopia_njv",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51062,7 +51062,7 @@
   {
     "name": "ui_playsettings_mode_official_v20",
     "normalized": "ui playsettings mode official v20",
-    "value": "casual",
+    "value": "deathmatch",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51172,7 +51172,7 @@
   {
     "name": "ui_show_unlock_competitive_alert",
     "normalized": "ui show unlock competitive alert",
-    "value": "1",
+    "value": "",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51182,7 +51182,7 @@
   {
     "name": "ui_steam_overlay_notification_position",
     "normalized": "ui steam overlay notification position",
-    "value": "topright",
+    "value": "bottomleft",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51222,7 +51222,7 @@
   {
     "name": "ui_vanitysetting_loadoutslot_t",
     "normalized": "ui vanitysetting loadoutslot t",
-    "value": "smg2",
+    "value": "rifle1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51452,7 +51452,7 @@
   {
     "name": "viewmodel_fov",
     "normalized": "viewmodel fov",
-    "value": "60",
+    "value": "68",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51462,7 +51462,7 @@
   {
     "name": "viewmodel_offset_x",
     "normalized": "viewmodel offset x",
-    "value": "1",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51472,7 +51472,7 @@
   {
     "name": "viewmodel_offset_y",
     "normalized": "viewmodel offset y",
-    "value": "1",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -51482,7 +51482,7 @@
   {
     "name": "viewmodel_offset_z",
     "normalized": "viewmodel offset z",
-    "value": "-1",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -52052,7 +52052,7 @@
   {
     "name": "volume",
     "normalized": "volume",
-    "value": "1",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",

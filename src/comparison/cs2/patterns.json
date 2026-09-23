@@ -40,6 +40,16 @@
     "raw": ""
   },
   {
+    "name": "AddEntityIOEvent",
+    "normalized": "add entity ioevent",
+    "value": "5837824",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "AddStattrakEntity",
     "normalized": "add stattrak entity",
     "value": "8395552",
@@ -465,6 +475,16 @@
     "value": "9843616",
     "module": "client.dll",
     "context": "__int64 __fastcall ChangeModel(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CheckTransmit",
+    "normalized": "check transmit",
+    "value": "14480272",
+    "module": "server.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -1530,6 +1550,26 @@
     "raw": ""
   },
   {
+    "name": "FireOutputInternal",
+    "normalized": "fire output internal",
+    "value": "20597984",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ForceButtonsDown",
+    "normalized": "force buttons down",
+    "value": "10972592",
+    "module": "client.dll",
+    "context": "void __fastcall ForceButtonsDown(_QWORD *a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "ForceDemoRecordingFullUpdateAfterNextDeltaPacket",
     "normalized": "force demo recording full update after next delta packet",
     "value": "165952",
@@ -1595,6 +1635,16 @@
     "value": "440096",
     "module": "animationsystem.dll",
     "context": "void __fastcall FrameUpdate(__int64 a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "FX_FireBullets",
+    "normalized": "fx fire bullets",
+    "value": "13770464",
+    "module": "client.dll",
+    "context": "void FX_FireBullets(unsigned int a1, __int64 a2, __int64 a3, __int64 *a4, __int64 a5, int a6, int a7, ...)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -3070,6 +3120,26 @@
     "raw": ""
   },
   {
+    "name": "InputTestActivator",
+    "normalized": "input test activator",
+    "value": "12048928",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "InputTriggerForActivatedPlayer",
+    "normalized": "input trigger for activated player",
+    "value": "14635904",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "InputTriggerForAllPlayers",
     "normalized": "input trigger for all players",
     "value": "14873712",
@@ -3213,6 +3283,16 @@
     "name": "IsValidNavMesh",
     "normalized": "is valid nav mesh",
     "value": "14504208",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ItemServices_CanAcquire",
+    "normalized": "item services can acquire",
+    "value": "2365632",
     "module": "server.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3480,6 +3560,16 @@
     "raw": ""
   },
   {
+    "name": "ModernSubtickJumpCheck",
+    "normalized": "modern subtick jump check",
+    "value": "10897184",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "ModulationUpdate",
     "normalized": "modulation update",
     "value": "10945360",
@@ -3494,6 +3584,26 @@
     "normalized": "movement services run command",
     "value": "10949792",
     "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetSystem_CNetChan_ProcessMessages",
+    "normalized": "net system cnet chan process messages",
+    "value": "783296",
+    "module": "networksystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetSystem_CNetChan_SendNetMessage",
+    "normalized": "net system cnet chan send net message",
+    "value": "797504",
+    "module": "networksystem.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -4232,9 +4342,19 @@
   {
     "name": "PostThink",
     "normalized": "post think",
-    "value": "2474384",
+    "value": "13634304",
     "module": "server.dll",
-    "context": "void __fastcall PostThink(__int64 a1)",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "PrePhysicsSimulate",
+    "normalized": "pre physics simulate",
+    "value": "11932352",
+    "module": "server.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -4460,6 +4580,16 @@
     "raw": ""
   },
   {
+    "name": "RegenerateWeaponSkin",
+    "normalized": "regenerate weapon skin",
+    "value": "323072",
+    "module": "client.dll",
+    "context": "void __fastcall RegenerateWeaponSkin(__int64 a1, char a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "RegenerateWeaponSkins",
     "normalized": "regenerate weapon skins",
     "value": "8557104",
@@ -4494,6 +4624,16 @@
     "normalized": "remove player item",
     "value": "11525584",
     "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "render_decals",
+    "normalized": "render decals",
+    "value": "3712096",
+    "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -4535,6 +4675,16 @@
     "value": "687229044",
     "module": "client.dll",
     "context": "void __fastcall RenderSmoke()",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "render_view",
+    "normalized": "render view",
+    "value": "3985824",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -4943,6 +5093,16 @@
     "name": "SetMoveType",
     "normalized": "set move type",
     "value": "4082592",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SetOrAddAttributeValueByName",
+    "normalized": "set or add attribute value by name",
+    "value": "17181056",
     "module": "server.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5550,6 +5710,16 @@
     "raw": ""
   },
   {
+    "name": "TraceShape_Client",
+    "normalized": "trace shape client",
+    "value": "10587344",
+    "module": "client.dll",
+    "context": "bool __fastcall TraceShape_Client(__int64 **a1, __int64 a2, float *a3, __int64 a4, _BYTE *a5, __int64 a6)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "TraceToExit",
     "normalized": "trace to exit",
     "value": "8921232",
@@ -5750,6 +5920,26 @@
     "raw": ""
   },
   {
+    "name": "UTIL_SayTextFilter",
+    "normalized": "util say text filter",
+    "value": "900288",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "UTIL_SayText2Filter",
+    "normalized": "util say text2filter",
+    "value": "900096",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "UtlBuffer",
     "normalized": "utl buffer",
     "value": "343392",
@@ -5813,6 +6003,16 @@
     "name": "weapon_calculate_spread",
     "normalized": "weapon calculate spread",
     "value": "299985275",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_get_entity_index",
+    "normalized": "weapon get entity index",
+    "value": "3325920",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",

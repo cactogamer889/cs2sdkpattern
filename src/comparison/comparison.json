@@ -1,5 +1,5 @@
 {
-  "generated_at": 1790120783,
+  "generated_at": 1790124577,
   "csgo_root": "\\\\?\\D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\sources\\CSGO\\fatality-source-fixed",
   "cs2_root": "\\\\?\\D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\cs2-universal-offsets\\target\\release\\include",
   "errors": [],
@@ -957,7 +957,7 @@
           "candidates": [
             {
               "name": "developer",
-              "value": "1",
+              "value": "0",
               "module": "",
               "context": "convars",
               "confidence": 100,
@@ -1673,7 +1673,7 @@
           "candidates": [
             {
               "name": "name",
-              "value": "cactogamer889",
+              "value": "podrwsar",
               "module": "",
               "context": "convars",
               "confidence": 100,
@@ -2113,7 +2113,7 @@
           "candidates": [
             {
               "name": "sv_cheats",
-              "value": "true",
+              "value": "false",
               "module": "",
               "context": "convars",
               "confidence": 100,
@@ -4377,7 +4377,7 @@
     },
     "patterns": {
       "csgo_count": 261,
-      "cs2_count": 597,
+      "cs2_count": 617,
       "exact": 4,
       "similar": 107,
       "missing": 150,
@@ -7001,11 +7001,29 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "UTIL_SayTextFilter",
+              "value": "900288",
+              "module": "server.dll",
+              "context": "",
+              "confidence": 43,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "LoadKeyValues",
               "value": "1198304",
               "module": "tier0.dll",
               "context": "",
               "confidence": 39,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
+              "name": "UTIL_SayText2Filter",
+              "value": "900096",
+              "module": "server.dll",
+              "context": "",
+              "confidence": 35,
               "source": "patterns/patterns.json",
               "line": 0
             }
@@ -7738,6 +7756,15 @@
           "status": "similar",
           "candidates": [
             {
+              "name": "render_decals",
+              "value": "3712096",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 47,
+              "source": "patterns/patterns.json",
+              "line": 0
+            },
+            {
               "name": "RenderSmoke",
               "value": "687229044",
               "module": "client.dll",
@@ -7749,15 +7776,6 @@
             {
               "name": "render_scope",
               "value": "9307424",
-              "module": "client.dll",
-              "context": "",
-              "confidence": 43,
-              "source": "patterns/patterns.json",
-              "line": 0
-            },
-            {
-              "name": "render_smoke",
-              "value": "18446744071731549201",
               "module": "client.dll",
               "context": "",
               "confidence": 43,
@@ -8474,11 +8492,11 @@
               "line": 0
             },
             {
-              "name": "SetAttribute",
-              "value": "1484336",
-              "module": "client.dll",
-              "context": "unsigned __int64 __fastcall SetAttribute(__m128i *a1, unsigned int a2, __int64 a3)",
-              "confidence": 43,
+              "name": "SetOrAddAttributeValueByName",
+              "value": "17181056",
+              "module": "server.dll",
+              "context": "",
+              "confidence": 47,
               "source": "patterns/patterns.json",
               "line": 0
             }

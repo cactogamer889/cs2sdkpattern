@@ -3820,6 +3820,16 @@
     "raw": ""
   },
   {
+    "name": "CheckTransmit",
+    "normalized": "check transmit",
+    "value": "12",
+    "module": "server.dll",
+    "context": "Source2GameEntities001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "ClientBugBugServic001_Client::method_0",
     "normalized": "client bug bug servic001 client method 0",
     "value": "0",
@@ -56763,16 +56773,6 @@
     "name": "Source2GameEntities001::method_11",
     "normalized": "source2game entities001 method 11",
     "value": "11",
-    "module": "server.dll",
-    "context": "Source2GameEntities001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "Source2GameEntities001::method_12",
-    "normalized": "source2game entities001 method 12",
-    "value": "12",
     "module": "server.dll",
     "context": "Source2GameEntities001",
     "source": "interfaces/vtables.json",
