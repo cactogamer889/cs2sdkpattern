@@ -364,7 +364,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern { name: "CreateNewSubtickMoveStep",             module: "client.dll", needle: "E8 ? ? ? ? 48 8B D0 48 8B CE E8 ? ? ? ? 48 8B C8", resolve: REL32_1, extra_off: 0, prototype: "__int64 __fastcall sub_1804B1D80(__int64 a1)" },
     Pattern { name: "AutoMakeUserCmd",                       module: "client.dll", needle: "E8 ? ? ? ? 48 89 44 24 40 48 8D 4D F0", resolve: REL32_1, extra_off: 0, prototype: "" },
     Pattern { name: "GetCommandContext",                    module: "client.dll", needle: "40 55 41 56 48 83 EC 68 4C 8B F2 83 F9 06 0F 87 16 03 00 00 48 63 C1 48 8D 15", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "ConstructInput",                       module: "client.dll", needle: "E8 ? ? ? ? 48 8B CF 4C 8B F8 44 8B B0 10 59 00 00", resolve: REL32_1, extra_off: 0, prototype: "" },
+    Pattern { name: "ConstructInput",                       module: "client.dll", needle: "48 8B C4 4C 89 40 18 48 89 48 08 55 53 57 41 55 48 8D A8 08 FF FF FF 48 81 EC D8 01 00 00 48 89 70 10 4D 8B E8 4C 89 60 D8 8B DA 4C 89 70 D0 45", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "PooGetEntityList",                     module: "client.dll", needle: "48 83 EC 28 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 05 ?? ?? ?? ?? 48 C7 05 ?? ?? ?? ?? 00 00 00 00 48 8D 0D", resolve: NONE, extra_off: 0, prototype: "" },
     // ── Patterns ported from upstream ──────────────────────────────────────────
     Pattern { name: "C_BaseEntity_ProcessInterpolatedList",    module: "client.dll", needle: "4C 8B DC 49 89 5B 10 49 89 6B 18 49 89 73 20 57 41 54 41 57 48 83 EC ? 49 C7 43 B0 ? ? ? ?", resolve: NONE, extra_off: 0, prototype: "" },
@@ -706,8 +706,8 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "__int64 __fastcall sub_1801643B0(__int64 a1)",
     },
-    Pattern { name: "OnAddEntity",       module: "client.dll", needle: "48 89 74 24 ? 57 48 83 EC ? 41 B9 ? ? ? ? 41 8B C0 41 23 C1 48 8B F2 41 83 F8 ? 48 8B F9 44 0F 45 C8 41 81 F9 ? ? ? ? 73 ? FF 81", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall sub_180968640(__int64 a1, __int64 a2, int a3)" },
-    Pattern { name: "OnRemoveEntity",    module: "client.dll", needle: "48 89 74 24 ? 57 48 83 EC ? 41 B9 ? ? ? ? 41 8B C0 41 23 C1 48 8B F2 41 83 F8 ? 48 8B F9 44 0F 45 C8 41 81 F9 ? ? ? ? 73 ? FF 89", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall sub_180968EA0(__int64 a1, _QWORD *a2, int a3)" },
+    Pattern { name: "OnAddEntity",       module: "client.dll", needle: "40 56 57 41 56 41 57 48 81 EC 98 00 00 00 4C 8B FA 48 C7 44 24 38 62 1C 1B C6 41 8B F0 48 8D 05 ?? ?? ?? ?? 48 8B F9 48 89 44 24 40 49 8B CF 48 8D 54 24 38 45 33 C0 E8 ?? ?? ?? ?? 48 85 C0 0F", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "OnRemoveEntity",    module: "client.dll", needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05 ?? ?? ?? ?? 01 48 8B 49 28 48 85 C9 74 08 48 8B D3 E8 ?? ?? ?? ?? 4C 8B 43 18 33 F6 4D 85 C0 74 61 48 8B 0D ?? ?? ?? ?? 48 8D 15 ??", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "PanoramaEvent",                         module: "client.dll", needle: "40 56 57 41 57 48 83 EC ? 48 8B 3D ? ? ? ? 4D 85 C0", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "ParticleCollection",                   module: "client.dll", needle: "48 89 5C 24 08 57 48 83 EC 20 0F 28 05 ? ? ? ? 48 8B D9 0F 11 01", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall sub_1801F4D90(__int64 a1)" },
     Pattern { name: "pClientMode",                       module: "client.dll", needle: "48 8D 0D ? ? ? ? 48 69 C0 ? ? ? ? 48 03 C1 C3 CC CC", resolve: RIPREL_3, extra_off: 0, prototype: "" },
@@ -966,7 +966,6 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     },
 
     // --- cspatterns.dev additions (verified 07/06/2026) -----------------------
-    Pattern { name: "OverrideView",                                  module: "client.dll", needle: "40 53 57 48 83 EC ? 48 8B FA E8 ? ? ? ? 48 8B 05 ? ? ? ? 80 78 58 00 0F 84", resolve: NONE, extra_off: 0, prototype: "" },
     // PopupEventHandle removed: alias of PanoramaEvent (same address, identical needle).
     Pattern { name: "InitTraceInfo",                                 module: "client.dll", needle: "40 55 41 55 41 57 48 83 EC", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GetTraceInfo_v2",                               module: "client.dll", needle: "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall sub_180844F90(__int64 a1, __int64 a2, float a3, unsigned __int64 *a4)" },
@@ -1002,7 +1001,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
 
     // --- ported from blegacyatt/src/sdk/valve/signatures/signatures.cpp ---
     Pattern { name: "GetBonePosition",                      module: "client.dll", needle: "48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 4D 8B F1 49 8B E8", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "ValidateInput",                        module: "client.dll", needle: "40 53 48 83 EC ? 48 8B D9 E8 ? ? ? ? 33 C0 C6 83 ? ? ? ? 00 48 C7 83", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "ValidateInput",                        module: "client.dll", needle: "48 89 5C 24 18 55 57 41 56 48 8D 6C 24 C9 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10 48 8B DA 89 42 60 0F BA", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GetEntityIndexFromController",         module: "client.dll", needle: "E8 ? ? ? ? 8B 8D ? ? ? ? 8D 51", resolve: REL32_1, extra_off: 0, prototype: "" },
     Pattern { name: "ConstructInputData", module: "client.dll", needle: "48 8B 81 C0 00 00 00 48 63 D2 48 8B 04 D0 C3", resolve: NONE, extra_off: 0, prototype: "" }, // Tightened: 7→1
     Pattern { name: "CCSGOInput_ProcessInput",              module: "client.dll", needle: "48 8B C4 4C 89 40 ? 48 89 48 ? 55 53 41 54", resolve: NONE, extra_off: 0, prototype: "" },
@@ -1619,7 +1618,7 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     Pattern { name: "csgo_input", module: "client.dll", needle: "84 C0 74 0C 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??", resolve: RIPREL_7, extra_off: 0, prototype: "" },
     Pattern { name: "draw_flash_effect", module: "client.dll", needle: "85 D2 0F 88 ?? ?? ?? ?? 48 89 4C 24 ?? 55 56", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "draw_legs", module: "client.dll", needle: "40 55 53 56 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? F2 0F 10 42 ??", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "draw_overhead", module: "client.dll", needle: "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ?? ?? ?? ?? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 F 11 44 24 37 41 B8 03 00 00 00 BA FF FF", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "draw_overhead", module: "client.dll", needle: "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ?? ?? ?? ?? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 0F 11 44 24 37 41 B8 03 00 00 00 BA FF FF", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "draw_scene_object_array", module: "scenesystem.dll", needle: "48 8B C4 48 89 50 ?? 48 89 48 ?? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 0F 29 70 ??", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "draw_skybox_array", module: "scenesystem.dll", needle: "45 85 C9 0F 8E ?? ?? ?? ?? 4C 8B DC", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "dynamic_light_alloc", module: "client.dll", needle: "48 8B D9 45 33 C0 48 8B 0D ?? ?? ?? ?? BA 01 00 00 00 E8 ?? ?? ?? ?? 8B 0B", resolve: REL32_1, extra_off: 0, prototype: "" },
@@ -1645,7 +1644,7 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     Pattern { name: "get_aim_punch", module: "client.dll", needle: "48 8D 54 24 20 E8 ? ? ? ? F3 0F 10 15 ? ? ? ? F3 0F 10 44 24 20 F3 0F 10 4C 24 28", resolve: ResolveKind::Rel32 { rel_off: 6 }, extra_off: 0, prototype: "" },
     Pattern { name: "get_bone_index", module: "client.dll", needle: "44 8B 42 ?? 48 8B 12 E9", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "get_glow_color", module: "client.dll", needle: "E8 ?? ?? ?? ?? F3 0F 10 BE ?? ?? ?? ?? 48 8B CF", resolve: REL32_1, extra_off: 0, prototype: "" },
-    Pattern { name: "get_inaccuracy", module: "client.dll", needle: "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ?? ?? ?? ?? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 F 11 44 24 37 BA FF FF FF FF 45 33 C0", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "get_inaccuracy", module: "client.dll", needle: "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ?? ?? ?? ?? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 0F 11 44 24 37 BA FF FF FF FF 45 33 C0", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "get_interp_amount", module: "client.dll", needle: "E8 ?? ?? ?? ?? 41 8B 96 68 03 00 00", resolve: REL32_1, extra_off: 0, prototype: "" },
     Pattern { name: "get_interpolated_shoot_position", module: "client.dll", needle: "40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 ? ? ? ? 49 8B F0 48 8B EA 4C 8B F1", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "get_net_channel", module: "engine2.dll", needle: "4C 8B 05 ?? ?? ?? ?? 4D 85 C0 74 10", resolve: NONE, extra_off: 0, prototype: "" },
@@ -1676,7 +1675,6 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     Pattern { name: "log_internal", module: "tier0.dll", needle: "E8 ?? ?? ?? ?? 44 8B 55 B3", resolve: REL32_1, extra_off: 0, prototype: "" },
     Pattern { name: "material_create", module: "materialsystem2.dll", needle: "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 48 89 7C 24 ?? 41 56 48 81 EC ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8B F2", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "material_manager", module: "client.dll", needle: "48 8B 0D ?? ?? ?? ?? 80 A5 E7 00 00 00 EF", resolve: RIPREL_3, extra_off: 0, prototype: "" },
-    Pattern { name: "override_view", module: "client.dll", needle: "48 8D 05 ?? ?? ?? ?? 4C 89 74 24 20 48 89 41 10 4C 8D B1 98 00 00 00", resolve: RIPREL_3, extra_off: 120, prototype: "" }, // Tightened: 2→1
     Pattern { name: "particle_create_effect", module: "client.dll", needle: "4C 8B DC 53 48 81 EC 90 00 00 00 F2 0F 10 05", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "particle_destroy_effect", module: "client.dll", needle: "83 FA FF 0F 84 ?? ?? ?? ?? 41 54", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "particle_manager", module: "client.dll", needle: "48 8B 35 ?? ?? ?? ?? 44 89 6C 24 ??", resolve: RIPREL_3, extra_off: 0, prototype: "" },
@@ -1701,7 +1699,7 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     Pattern { name: "render_crosshair", module: "client.dll", needle: "48 8B C8 44 88 7C 24 30 E8 ?? ?? ?? ?? 84 C0 0F 84 9B 00 00 00", resolve: REL32_1, extra_off: 0, prototype: "" },
     Pattern { name: "render_decals", module: "client.dll", needle: "40 53 55 56 41 56 41 57 48 83 EC 60 48 8D 05 ?? ?? ?? ?? 48 C7 44 24 28 83 04 00 00", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "render_game_system_storage", module: "client.dll", needle: "48 8B 0D ?? ?? ?? ?? 41 8B D6 E8 ?? ?? ?? ?? 41 8B 5F", resolve: RIPREL_3, extra_off: 0, prototype: "" },
-    Pattern { name: "render_scope", module: "client.dll", needle: "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ?? ?? ?? ?? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 F 11 44 24 37 41 B8 03 00 00 00 BA FF FF", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "render_scope", module: "client.dll", needle: "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ?? ?? ?? ?? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 0F 11 44 24 37 41 B8 03 00 00 00 BA FF FF", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "render_smoke", module: "client.dll", needle: "48 89 54 24 10 55 57 41 54 48 8D AC 24 ? ? ? ? 48 81 EC C0 07 00 00 48 8B 05 ? ? ? ? 4C", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "render_view", module: "client.dll", needle: "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 70 48 8D 05 ?? ?? ?? ?? 48 C7", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "resource_system_load", module: "resourcesystem.dll", needle: "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC ?? 48 8B 01", resolve: NONE, extra_off: 0, prototype: "" },
@@ -1765,18 +1763,18 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     Pattern { name: "GetSettingInfo", module: "client.dll", needle: "40 55 56 57 41 54 41 55 41 56 41 57 48 81 EC ? ? ? ? 48 8D 6C 24 ? 83 7A ? 00", resolve: NONE, extra_off: 0, prototype: "void __fastcall GetSettingInfo(__int64 a1, int *out)" },
     Pattern { name: "SetSettingString", module: "engine2.dll", needle: "48 89 74 24 10 57 48 81 EC 50 01 00 00 48 8D 4C 24 20", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GetSettingString", module: "client.dll", needle: "40 53 48 83 EC 30 4C 8D 05 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "CreateSession", module: "client.dll", needle: "40 55 48 8D AC 24 70 FF FF FF 48 81 EC 90 01 00 00 48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 50 78 48 85", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "StartMatchmaking", module: "client.dll", needle: "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 70 48 8B F9 49 8B D9 48 8B 0D ?? ?? ?? ?? 49", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "CreateSession", module: "client.dll", needle: "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 70 48 8B F9 49 8B D9 48 8B 0D ?? ?? ?? ?? 49 8B E8 4C 8B F2 48 8B 01", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "StartMatchmaking", module: "client.dll", needle: "40 55 48 8D AC 24 70 FF FF FF 48 81 EC 90 01 00 00 48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 50 78 48 85 C0 0F 85 D8 05 00 00", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "CloseSession", module: "client.dll", needle: "48 8B 0D ? ? ? ? ? ? ? 48 FF A0 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? C2 00 00 ? ? ? ? ? ? ? ? ? ? ? ? ? 48 63 C2", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "UpdateSessionSettings", module: "client.dll", needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 48 8D 05 ?? ?? ?? ?? 33 DB 48 89 45 F0 4C 8D 05 ?? ?? ?? ??", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "GetSessionSettings", module: "client.dll", needle: "E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 08 57 48 81 EC 40 01 00 00 48 8B 5", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "GetSessionSettings", module: "client.dll", needle: "E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 08 57 48 81 EC 40 01 00 00 48 8B 58", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "LaunchTrainingMap", module: "client.dll", needle: "48 89 5C 24 08 57 48 83 EC 40 45 33 C0 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? FF 15 ?? ?? ?? ??", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "LaunchWarmupMap", module: "client.dll", needle: "E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC CC", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GetMapWaitTimeInSeconds", module: "client.dll", needle: "48 83 EC ? 49 8B C0 4C 8B D2 48 85 D2 74 ? 48 85 C0 74 ? 48 8D 4C 24 ? 41 B0 ? 48 89 4C 24 ? 4C 8D 4C 24 ? 49 8B CA 48 8B D0 E8 ? ? ? ? 84 C0 74 ? 8B 54 24 ? 4C 8D 4C 24 ? 8B 4C 24 ? 4C 8D 44 24 ? E8 ? ? ? ? 8B 44 24 ? 48 83 C4 ? C3 33 C0 48 83 C4 ? C3 ? ? ? ? 83 3D ? ? ? ? 00", resolve: NONE, extra_off: 0, prototype: "int __fastcall GetMapWaitTimeInSeconds(__int64 a1, const char *map, const char *mode)" },
     Pattern { name: "GetPlayersInQueueForMap", module: "client.dll", needle: "48 83 EC ? 49 8B C0 4C 8B D2 48 85 D2 74 ? 48 85 C0 74 ? 48 8D 4C 24 ? 41 B0 ? 48 89 4C 24 ? 4C 8D 4C 24 ? 49 8B CA 48 8B D0 E8 ? ? ? ? 84 C0 74 ? 8B 54 24 ? 4C 8D 4C 24 ? 8B 4C 24 ? 4C 8D 44 24 ? E8 ? ? ? ? 8B 44 24 ? 48 83 C4 ? C3 33 C0 48 83 C4 ? C3 ? ? ? ? 48 89 5C 24", resolve: NONE, extra_off: 0, prototype: "int __fastcall GetPlayersInQueueForMap(__int64 a1, const char *map, const char *mode)" },
     Pattern { name: "IsPartyMember", module: "engine2.dll", needle: "48 89 5C 24 08 57 48 83 EC 20 48 85 D2 74 69", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "KickPlayer", module: "client.dll", needle: "40 53 48 83 EC 20 48 8B DA 48 8D 15 ?? ?? ?? ?? 48 8B CB FF 15 ?? ?? ?? ?? 85 C0 75 14 BA 02 00", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "StopMatchmaking", module: "client.dll", needle: "40 53 48 83 EC 20 48 8B D9 FF 15 ?? ?? ?? ?? 2B 43 1C 8B C8 48 B8", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "StopMatchmaking", module: "client.dll", needle: "40 53 48 83 EC 20 48 8B D9 FF 15 ?? ?? ?? ?? 2B 43 1C 8B C8 48 B8 77 BE 9F 1A 2F DD 24 06", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GetTimeSpentMatchmaking", module: "client.dll", needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F9 48 8B F2 B9 1C 00 00 00 FF 15 ?? ?? ?? ??", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GetHostSteamId", module: "engine2.dll", needle: "40 53 48 83 EC 20 48 8B 0D ? ? ? ? 48 8B 01 FF 50 78", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GetConfirmedMatchPlayerCount", module: "engine2.dll", needle: "48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 48 83 C1 18", resolve: NONE, extra_off: 0, prototype: "" },
@@ -1784,7 +1782,7 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     Pattern { name: "Engine_RunCommand", module: "engine2.dll", needle: "48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 41 56 41 57 48 81 EC ? ? ? ? 0F 29 70 ? 41 0F B6 E9", resolve: NONE, extra_off: 0, prototype: "void __fastcall Engine_RunCommand(__int64 a1, unsigned int channel, const char *command, char flags, __int64 a5, __int64 a6)" },
 
     // --- blegacyatt additions (valid build 14178, 1/1 per IDA) ---
-    Pattern { name: "RenderSmoke", module: "client.dll", needle: "48 89 5C 24 28 48 89 44 24 20 E8 ? ? ? ? 48 8B 5C 24 60", resolve: REL32_1, extra_off: 0, prototype: "void __fastcall RenderSmoke()" },
+    Pattern { name: "RenderSmoke", module: "client.dll", needle: "48 89 54 24 10 55 57 41 54 48 8D AC 24 40 F9 FF FF 48 81 EC C0 07 00 00 48 8B 05 ?? ?? ?? ?? 4C 8B E2 48 8B BD 08 07 00 00 80 78 58 00 74 1D 48 8D 8F F0 01 00 00", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "PhysicsRunThink_Controller", module: "client.dll", needle: "48 89 5C 24 20 57 48 81 EC D0 06 00 00 48 8B 01", resolve: NONE, extra_off: 0, prototype: "__int64 __fastcall PhysicsRunThink_Controller(__int64 a1)" },
     Pattern { name: "C_EconEntity_BuildLegacyWeaponSkinMaterial", module: "client.dll", needle: "40 55 53 41 57 48 8D AC 24 00 FE FF FF 48 81 EC 00 03 00 00 44 0F B6 FA 48 8B D9", resolve: NONE, extra_off: 0, prototype: "void __fastcall C_EconEntity_BuildLegacyWeaponSkinMaterial(__int64 a1, __int64 a2)" },
     Pattern { name: "set_voice_data", module: "client.dll", needle: "48 89 5C 24 28 48 89 44 24 20 E8 FE F9 FF FF 4C 89 6C 24 48 48 C7 44 24", resolve: NONE, extra_off: 0, prototype: "" },
