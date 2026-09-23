@@ -198,8 +198,20 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                     table_symbol.attributes.insert("rtti_class".into(), json!(rtti));
                 }
                 table_symbol.attributes.insert("method_count".into(), json!(table.methods.len()));
+                if table.synthetic {
+                    table_symbol
+                        .attributes
+                        .insert("synthetic".into(), json!(true));
+                }
                 let table_id = builder.push(table_symbol);
                 builder.relation(&module_id, &table_id, RelationKind::Contains, live_source(module, inputs.build));
+                // RTTI-swept tables are recorded at table level only: emitting
+                // 400k method symbols+relations blew snapshot.json to 480MB
+                // (over GitHub's push limit). The live-walked interfaces keep
+                // their full method detail; vtables.json still has everything.
+                if table.synthetic {
+                    continue;
+                }
                 for (slot, method) in table.methods.iter().enumerate() {
                     let method_name = method.name.clone().unwrap_or_else(|| format!("method_{slot}"));
                     let mut method_symbol = symbol(

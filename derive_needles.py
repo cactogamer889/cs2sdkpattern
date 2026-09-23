@@ -25,8 +25,8 @@ def load(path):
     d = open(path, 'rb').read()
     e = struct.unpack_from('<I', d, 0x3C)[0]
     coff = e + 4
-    nsec = struct.unpack_from('<H', d, coff + 6)[0]
-    optsz = struct.unpack_from('<H', d, coff + 20)[0]
+    nsec = struct.unpack_from('<H', d, coff + 2)[0]
+    optsz = struct.unpack_from('<H', d, coff + 16)[0]
     opt = coff + 20
     assert struct.unpack_from('<H', d, opt)[0] == 0x20B, 'not PE32+'
     base = struct.unpack_from('<Q', d, opt + 24)[0]
@@ -136,10 +136,9 @@ def build_needle(m, start, length=40):
             i += 1
         op = bs[i] if i < n else None
         op2 = bs[i + 1] if i + 1 < n else None
-        rip = 'rip]' in ins.op_str
+        rip = ('rip +' in ins.op_str) or ('rip]' in ins.op_str)
         if op in (0x80, 0x83, 0xC6, 0x6A):
-            imm = 1
-            if op in (0x80, 0x83, 0xC6): mask.update(range(n - imm, n))
+            mask.update(range(n - 1, n))
         if op in (0x81, 0xC7, 0x68):
             imm = 4; mask.update(range(n - imm, n))
         if op in (0xE8, 0xE9):

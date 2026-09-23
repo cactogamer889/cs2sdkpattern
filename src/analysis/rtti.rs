@@ -1,4 +1,4 @@
-﻿//! MSVC RTTI class-name recovery for C++ vftables.
+//! MSVC RTTI class-name recovery for C++ vftables.
 //!
 //! Every polymorphic class compiled by MSVC carries a back-pointer to a
 //! `RTTICompleteObjectLocator` (COL) at slot `-1` of its virtual
@@ -126,7 +126,7 @@ fn try_resolve<P: MemoryView>(
 /// Best-effort MSVC RTTI demangler.  Handles the common `.?AV…@@` /
 /// `.?AU…@@` / `.?AW…@@` shapes; returns the raw input for anything
 /// exotic (templates, function pointers in nested scopes, etc.).
-fn demangle(mangled: &str) -> String {
+pub(crate) fn demangle(mangled: &str) -> String {
     let Some(rest) = mangled.strip_prefix(".?A") else {
         return mangled.to_string();
     };

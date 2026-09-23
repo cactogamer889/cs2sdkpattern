@@ -1,4 +1,4 @@
-﻿//! Offset / interface / schema / button extraction pipeline.
+//! Offset / interface / schema / button extraction pipeline.
 //!
 //! Ports the pelite-based scanners from [a2x's `cs2-dumper`] and exposes a
 //! single [`analyze_all`] entry point that the binary's main loop calls.
@@ -22,6 +22,7 @@ pub mod manual_iface;
 mod offsets;
 mod protobufs;
 pub mod rtti;
+pub mod rtti_scan;
 mod schemas;
 mod vtables;
 pub mod weapons;

@@ -625,6 +625,7 @@ namespace pattern {
         inline constexpr std::string_view FindParameter = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 59 20 48";
         inline constexpr std::string_view FrameUpdate = "4C 8B DC 53 41 55 48 83 EC 78 49 89 6B 10 48 8D";
         inline constexpr std::string_view GetMode = "48 89 5C 24 18 57 48 83 EC 30 8B 02 48 8B D9 39";
+        inline constexpr std::string_view GetVertexShaderInputSignature = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 30 4C 8B";
         inline constexpr std::string_view UpdateParameter = "48 89 7C 24 20 41 56 48 83 EC 20 8B 81 14 04 00";
         inline constexpr std::string_view prepare_scene_material = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B 59 20 48";
     }

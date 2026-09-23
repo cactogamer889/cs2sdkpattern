@@ -1,0 +1,104 @@
+== 1 SetSignonState
+  CNetwork lit 0x18053be00 b'CNetworkGameClient::SetSignonState: start %i' xrefs=['0x5f74e', '0x5f74f']
+  CNetwork lit 0x18053bdd0 b'CNetworkGameClient::SetSignonState: end %i' xrefs=['0x5f96a', '0x5f96b', '0x5fc10', '0x5fc11']
+    [SetSignonState/CNetwork] cand=0x5f6f0 L=40 n=1 rva=0x602f0
+== 2 ProcessServerInfo
+  given n=0
+  ProcessServerInfo: "ProcessServerInfo" occ 0x18053ddf9 lit=0x18053dde0 xrefs=['0x6967b', '0x6967c'] ctx=b'CL:  CNetworkGameClient::ProcessServerInfo\n'
+    [ProcessServerInfo] cand=0x69650 L=40 n=1 rva=0x6a250
+== 3 ThinkReturn
+  ThinkReturn: anchor "CAM_Think" absent
+  ThinkReturn: anchor "ThinkReturn" absent
+  ThinkReturn: anchor "CAMThink" absent
+  ThinkReturn: anchor "cam_think" absent
+== 4 TraceBullet
+  TraceBullet/client: anchor "TraceBullet" absent
+  TraceBullet/client: anchor "TracePlayer" absent
+    [TraceBullet/server] cand=0x2140f0 L=40 n=1 rva=0x214cf0
+  server-fallback: ('ok', '0x2140f0')
+== 5 CheckJumpButton
+  CJB/lit: "jump_recently_pressed" occ 0x181c08740 lit=0x181c08740 xrefs=['0xaec63', '0xaec64'] ctx=b'jump_recently_pressed'
+    [CJB/lit] cand=0xaec40 L=40 n=1 rva=0xaf840
+== 6 SetDynamicAttributeValue_raw
+  SDAV: anchor "SetDynamicAttributeValue" absent
+  SDAV: "NetworkedDynamicAttributes" occ 0x181d16ab2 lit=0x181d16ab0 xrefs=['0x1183349', '0x118334a', '0x118ec12', '0x118ec13'] ctx=b'm_NetworkedDynamicAttributes'
+    [SDAV] cand=0x1183320 L=40 n=51 rva=0x15dd83
+    [SDAV] cand=0x1183320 L=48 n=1 rva=0x1183f20
+== 7 ApplyMaterialVarsForBatch
+  AMVFB: anchor "ApplyMaterialVarsForBatch" absent
+  AMVFB: anchor "MaterialVars" absent
+  AMVFB: anchor "ApplyMaterialVars" absent
+== 8 SoundChannel
+  SoundChannel: anchor "SoundChannel" absent
+  SoundChannel: "channel" occ 0x1804743a3 lit=0x1804743a0 xrefs=['0x333840', '0x333841'] ctx=b'%d channels, %d bits per sample, %d Hz\n'
+    [SoundChannel] cand=0x333800 L=40 n=1 rva=0x334400
+== 9 CheckSteamBan
+  old n=0
+  common fn starts ['0x1ecea0', '0x1b68f0', '0xa4e30']
+  IAT 0x181768448
+    cand 0x1ecea0 L=40 n=1
+[
+ {
+  "name": "SetSignonState",
+  "module": "engine2",
+  "new_needle": "56 41 57 48 8D 6C 24 D9 48 81 EC ? ? ? ? 44 8B B1 30 02 00 00 33 DB 48 89 99 84 35 2C 00 49 8B F1 48 89 99 8C 35 2C 00",
+  "matches": 1,
+  "status": "ok"
+ },
+ {
+  "name": "ProcessServerInfo",
+  "module": "engine2",
+  "new_needle": "48 89 5C 24 08 57 48 83 EC ? 48 8B FA 48 8B D9 8B 0D F2 F6 86 00 BA 02 00 00 00 FF 15 0F 17 42 00 84 C0 74 18 8B 0D DD F6 86 00",
+  "matches": 1,
+  "status": "ok"
+ },
+ {
+  "name": "ThinkReturn",
+  "module": "client",
+  "new_needle": "",
+  "matches": 0,
+  "status": "failed"
+ },
+ {
+  "name": "TraceBullet",
+  "module": "client",
+  "new_needle": "",
+  "matches": 0,
+  "status": "failed"
+ },
+ {
+  "name": "MovementServices_CheckJumpButton",
+  "module": "client",
+  "new_needle": "45 14 48 8D 05 B7 8E B5 01 48 89 45 C0 48 8D 05 C4 8E B5 01 48 89 45 B0 48 8D 05 D1 8E B5 01 48 89 45 A0 48 8D 05 D6 8E B5 01",
+  "matches": 1,
+  "status": "ok"
+ },
+ {
+  "name": "SetDynamicAttributeValue_raw",
+  "module": "client",
+  "new_needle": "48 89 45 F0 48 89 7D F8 E8 ? ? ? ? 48 85 C0 74 07 0F 10 45 F0 0F 11 00 48 8D 55 10 48 89 45 10 48 8B CB E8 ? ? ? ? 48 8D 05 60 2B B9 00",
+  "matches": 1,
+  "status": "ok"
+ },
+ {
+  "name": "ApplyMaterialVarsForBatch",
+  "module": "materialsystem2",
+  "new_needle": "",
+  "matches": 0,
+  "status": "failed"
+ },
+ {
+  "name": "SoundChannel",
+  "module": "soundsystem",
+  "new_needle": "4C 0F 47 4C 24 38 8B 0D 20 60 22 00 4C 8D 05 5D FF 13 00 48 89 74 24 28 BA 02 00 00 00 89 7C 24 20 FF 15 01 78 0C 00 8B 0D FF 5F 22 00",
+  "matches": 1,
+  "status": "ok"
+ },
+ {
+  "name": "GameSystem_Think_CheckSteamBan",
+  "module": "server",
+  "new_needle": "48 89 5C 24 08 57 48 83 EC ? 48 8B F9 C6 41 18 ? 48 8B 0D D8 B3 F9 01 4C 8D 05 A9 0C 5A 01 41 B1 01 48 8D 57 10 48 8B 01",
+  "matches": 1,
+  "status": "ok"
+ }
+]

@@ -1,0 +1,47 @@
+== 1 SetSignonState
+    [SetSignonState/CNetwork] fn 0x5f6e0 rva 0x602e0 prev=0xcc
+      L=40 n=1
+  lit check b'CNetworkGameClient::SetSignonState: start %i' xrefs in [0x5f6e0,0x5fee0]: ['0x5f74e', '0x5f74f']
+  lit check b'CNetworkGameClient::SetSignonState: end %i' xrefs in [0x5f6e0,0x5fee0]: ['0x5f96a', '0x5f96b', '0x5fc10', '0x5fc11']
+== 2 ProcessServerInfo
+    [ProcSrv/CNetwork] fn 0x69650 rva 0x6a250 prev=0xcc
+      L=40 n=1
+  CServerSide DB n=0
+== 3 ThinkReturn
+  CAM_ThinkReturn DB n=0
+== 4 TraceBullet
+== 5 CheckJumpButton
+  DB E n=0
+== 6 SetDynamicAttributeValue_raw
+  trampoline H n=1 offs=['0x115135c']
+  jmp target 0x10d9a30 first=0x48 prev=0xcc
+    [SDAV/H-target] fn 0x10d9a30 rva 0x10da630 prev=0xcc
+      L=40 n=2
+      L=48 n=2
+      L=32 n=2
+      L=56 n=2
+      L=64 n=2
+      L=24 n=2
+      L=72 n=2
+      L=80 n=2
+      L=96 n=2
+      L=120 n=2
+      L=160 n=1
+== 7 ApplyMaterialVarsForBatch
+  DB I n=0
+== 8 SoundChannel
+  pSoundChannels n=0 offs=[]
+== 9 CheckSteamBan
+  IAT SteamInternal_ContextInit 0x181768448
+  round_start lit 0x18178e768 b'round_start'
+  round_start lit 0x18178f918 b'cs_round_start_beep'
+  round_start lit 0x1817b6af8 b'round_start_threshold_seconds'
+  round_start lit 0x1818712b0 b'\n\ndemo.proto"\xfb\x02\n\x0fCDemoFileHeader\x12\x17\n\x0fdemo_file_stamp\x18\x01 \x02(\t\x12\x15\n\rpatch_version\x18\x02 \x01(\x05\x12\x13\n\x0bserver_name\x18\x03 \x01(\t\x12\x13\n\x0bclien'
+  round_start lit 0x1818bcf60 b'Round can be delayed by this much due to someone watching a replay; must be at least 3-4 seconds, otherwise th'
+  round_start lit 0x181a163d8 b'teamplay_round_start'
+  round_end lit 0x18178dba0 b'round_end'
+  round_end lit 0x1818bcf60 b'Round can be delayed by this much due to someone watching a replay; must be at least 3-4 seconds, otherwise th'
+  DB K n=1 start=0x1ca9c0; round-common starts ['0x1ecea0', '0x1b68f0', '0xa4e30']
+  cand DB_K 0x1ca9c0: round_start_xrefs=0 round_end_xrefs=2 iat_ff15=0
+    [SteamBan/DB_K] fn 0x1ca9c0 rva 0x1cb5c0 prev=0xcc
+      L=40 n=1

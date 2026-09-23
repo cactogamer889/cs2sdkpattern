@@ -23,12 +23,23 @@ pub fn render_json(map: &VTableMap) -> Result<String> {
                         .iter()
                         .enumerate()
                         .map(|(index, m)| {
-                            json!({
-                                "index": index,
-                                "module": m.module,
-                                "rva": m.rva,
-                                "name": m.name,
-                            })
+                            // `module` is omitted when it equals the map key —
+                            // with the RTTI sweep (~400k slots) repeating the
+                            // parent key per method adds ~9MB of pure noise.
+                            if m.module == *module {
+                                json!({
+                                    "index": index,
+                                    "rva": m.rva,
+                                    "name": m.name,
+                                })
+                            } else {
+                                json!({
+                                    "index": index,
+                                    "module": m.module,
+                                    "rva": m.rva,
+                                    "name": m.name,
+                                })
+                            }
                         })
                         .collect();
                     (
@@ -51,5 +62,7 @@ pub fn render_json(map: &VTableMap) -> Result<String> {
         "modules": serde_json::Value::Object(modules),
     });
 
-    Ok(serde_json::to_string_pretty(&root)?)
+    // Compact (not pretty): the RTTI sweep emits ~13k tables / ~400k
+    // methods and pretty-printing quadruples an already-large payload.
+    Ok(serde_json::to_string(&root)?)
 }

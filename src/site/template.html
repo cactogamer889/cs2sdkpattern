@@ -748,7 +748,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const hex = v => v == null || v === '' ? '' : '0x' + Number(v).toString(16).toUpperCase();
 
 let DATA = null, P, O, PB, BT, M, LG, CV, GE, VT, SC, EN, FE, WP, EG, CMP, MISSING, patternsList;
-let VT_SLOTS = null, XG = null;
+let VT_SLOTS_UNUSED = null, XG = null;
 
 const ENDPOINTS = {
   patterns: '/data/patterns/patterns.json', offsets: '/data/offsets/offsets.json',
@@ -765,6 +765,7 @@ async function loadData() {
   if (EMBEDDED && typeof EMBEDDED === 'object' && Object.keys(EMBEDDED).length) return EMBEDDED;
   const out = {};
   const entries = await Promise.all(Object.entries(ENDPOINTS).map(async ([key, url]) => {
+    if (key === 'vtables') return [key, null]; // 31.8 MB — lazy-loaded once by ensureVTables()
     try { const r = await fetch(url); if (!r.ok) return [key, null]; const t = await r.text(); return [key, key === 'log' ? t : JSON.parse(t)]; }
     catch { return [key, null]; }
   }));
@@ -775,14 +776,78 @@ async function loadData() {
 function derive() {
   P = DATA.patterns || {}; O = DATA.offsets || {}; PB = DATA.protobufs || {}; BT = DATA.buttons || {};
   M = DATA.manifest || {}; LG = DATA.log || ''; CV = DATA.convars || {}; GE = DATA.gameevents || {};
-  VT = DATA.vtables || {}; SC = DATA.schemas || {}; EN = DATA.entities || {};
+  VT = VT_RAW || DATA.vtables || { modules: {} }; SC = DATA.schemas || {}; EN = DATA.entities || {};
   WP = DATA.weapons; EG = DATA.engine || {}; CMP = DATA.comparison || { categories: {}, errors: [] };
 
   MISSING = new Map();
   (P.missing_names || []).forEach(n => { const i = n.lastIndexOf('/'); if (i > 0) MISSING.set(n.slice(0, i), n.slice(i + 1)); else MISSING.set(n, ''); });
   (LG.match(/outdated pattern:\s*(\w+)/g) || []).forEach(m => { const name = m.split(':')[1].trim(); if (!MISSING.has(name)) MISSING.set(name, ''); });
   patternsList = (P.patterns || []).map(x => ({ ...x, err: MISSING.has(x.name) }));
-  VT_SLOTS = null; XG = null;
+  XG = null;
+}
+
+/* ---------- vtables: one lazy fetch (31.8 MB) + one flat in-memory index ---------- */
+let VT_RAW = null, VT_P = null, VT_STATS = null, VT_INDEX = null, VT_ERR = false;
+
+function buildVtIndex() {
+  VT = VT_RAW && typeof VT_RAW === 'object' ? VT_RAW : { modules: {} };
+  const mods = VT.modules || {};
+  const out = [];
+  let slots = 0, named = 0;
+  const modSet = new Set();
+  for (const mod of Object.keys(mods)) {
+    modSet.add(mod);
+    const classes = mods[mod] || {};
+    for (const cls of Object.keys(classes)) {
+      const info = classes[cls] || {};
+      const ms = Array.isArray(info.methods) ? info.methods : [];
+      let nm = 0; const real = [];
+      for (const m of ms) {
+        if (m && m.name) { nm++; if (!/::vfunc_\d+$/.test(m.name) && real.length < 8) real.push(m.name); }
+      }
+      slots += ms.length; named += nm;
+      const rva = info.vtable_rva;
+      out.push({
+        mod, cls, info, ms,
+        slots: ms.length, named: nm,
+        hx: rva != null && Number.isFinite(Number(rva)) ? Number(rva).toString(16) : '',
+        rtti: info.rtti_class || '',
+        vmod: info.vtable_module || mod,
+        hay: `${cls} ${info.rtti_class || ''} ${mod} ${real.join(' ')}`,
+      });
+    }
+  }
+  VT_INDEX = out;
+  VT_STATS = { vtables: out.length, slots, named, modules: modSet.size };
+}
+
+function ensureVTables() {
+  if (VT_RAW) return Promise.resolve(VT_RAW);
+  if (VT_ERR) return Promise.resolve(null);
+  if (!VT_P) {
+    VT_P = (async () => {
+      try {
+        const r = await fetch(ENDPOINTS.vtables);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        VT_RAW = JSON.parse(await r.text());
+        buildVtIndex();
+        XG = null;
+        renderSideTabs(); renderItems();
+        if (state.tab === 'vtsec' || state.tab === 'vtables' || state.tab === 'overview') renderMain();
+        return VT_RAW;
+      } catch {
+        VT_ERR = true; VT_P = null; return null;
+      }
+    })();
+  }
+  return VT_P;
+}
+
+function vtLoadingHTML(label) {
+  if (VT_ERR) return `<div class="empty">Could not load <span class="mono">/data/interfaces/vtables.json</span> — check the data folder.</div>`;
+  ensureVTables();
+  return `<div class="ov-wrap"><div class="sec-hero"><div class="sec-eyebrow">/data/interfaces/vtables.json</div><div class="sec-h1">${esc(label || 'VTables')}</div></div>
+    <div class="loading-ind"><span class="li-dot"></span> loading <b>31.8 MB</b> vtables.json — building flat index…</div></div>`;
 }
 
 /* ---------- sidebar tabs ---------- */
@@ -821,7 +886,7 @@ const TABS = [
   { id: 'download', label: 'Download' },
 ];
 
-let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'patterns', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all', comparisonMode: 'dumper' };
+let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'patterns', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all', comparisonMode: 'dumper', vtFilter: '', vtFilterFocus: false };
 const PAGE_SIZE = 100;
 
 function paged(list) {

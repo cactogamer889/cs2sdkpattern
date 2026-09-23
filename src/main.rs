@@ -348,6 +348,19 @@ fn main() -> Result<()> {
 
     // --- stage 3: combined interfaces.hpp/vtables.json (accessors + class wrappers)
     if let Some(result) = analysis_result.as_mut() {
+        // Full static RTTI sweep (IDA-style): every polymorphic class's
+        // vftable from TypeDescriptor -> COL -> vtable[-8], merged under
+        // the live-walk entries. Runs after patterns so the section reads
+        // don't perturb memflow reads the Pattern pass depends on.
+        let rtti_added = analysis::rtti_scan::augment(&mut process, &mut result.vtables);
+        if rtti_added > 0 {
+            ui::ok(&format!(
+                "rtti vtable sweep added {} tables (total {})",
+                rtti_added,
+                result.vtables.values().map(|m| m.len()).sum::<usize>(),
+            ));
+        }
+
         if let Some(sig) = sig_report.as_ref() {
             analysis::recover_names(&mut result.vtables, &sig.hits);
         }

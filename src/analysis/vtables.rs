@@ -1,4 +1,4 @@
-﻿//! Per-interface vtable dumper.
+//! Per-interface vtable dumper.
 //!
 //! For every entry in [`InterfaceMap`] we follow the instance pointer
 //! to the C++ vftable (the first qword of any polymorphic object) and
@@ -52,6 +52,14 @@ pub struct VTableInfo {
     /// One entry per virtual method, in slot order. `module` is the DLL
     /// that hosts the method body; `rva` is its offset within that DLL.
     pub methods: Vec<VTableMethod>,
+    /// `true` when the entry was added by the static RTTI sweep
+    /// ([`super::rtti_scan`]) rather than the live interface walk. The
+    /// snapshot adapter records such tables at table level only — 13k
+    /// tables × ~300k methods as full symbols ballooned snapshot.json
+    /// past GitHub's 100MB limit. `vtables.json` still carries every
+    /// method (the site needs them); this flag is not serialized.
+    #[serde(skip)]
+    pub synthetic: bool,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -214,6 +222,7 @@ fn dump_one<P: MemoryView>(
         vtable_module: vt_mod,
         rtti_class,
         methods,
+        synthetic: false,
     }))
 }
 
