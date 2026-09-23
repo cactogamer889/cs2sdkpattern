@@ -1855,4 +1855,12 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     Pattern { name: "knife_swing_or_stab", module: "client.dll", needle: "48 83 EC 28 BA 01 00 00 00 E8 ? ? ? ? 33 C0 48 83 C4 28 C3", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "draw_scene_object", module: "scenesystem.dll", needle: "48 8D 05 ? ? ? ? 48 89 07 48 8B 7C 24 48", resolve: RIPREL_3, extra_off: 8, prototype: "" },
     Pattern { name: "TraceBullet", module: "server.dll", needle: "50 48 8B CF 48 89 5C 24 20 E8 ? ? ? ? F3 41 0F 10 56 FC 48 8D 4D D0 48 8B 7D 80 48 8B D6 0F 5A D2 E8 ? ? ? ? 41 B9 01 00 00 00", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "get_player_interp", module: "client.dll", needle: "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "spread_seed_gen", module: "client.dll", needle: "48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "trace_to_exit", module: "client.dll", needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 F2 0F 10 02", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "get_viewmodel_offsets", module: "client.dll", needle: "40 55 53 56 41 56 41 57 48 8B EC 48 83 EC 20 4D", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "init_particle_path_buffer_alt", module: "client.dll", needle: "48 89 5C 24 ? 57 48 83 EC ? 8B 41 ? 48 8D 79", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "item_system", module: "client.dll", needle: "48 83 EC 28 48 8B 05 ? ? ? ? 48 85 C0 0F 85 81", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "thirdperson_off_handler", module: "client.dll", needle: "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 83 7C 24 ? 00 75 ? 48 8B 05 ? ? ? ? C6 80 29 02 00 00 00 C7 80 A8 06 00 00 00 00 00 00", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "thirdperson_on_handler", module: "client.dll", needle: "48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 83 7C 24 ? 00 0F 85 ? ? ? ? 4C 8B 05 ? ? ? ? 41 8B 80 50 0B 00 00", resolve: NONE, extra_off: 0, prototype: "" },
 ];
