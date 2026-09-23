@@ -155,6 +155,9 @@ for name, off in ITEMS:
         continue
     best = None
     configs = []
+    if name == "RemoveLegs":
+        # twin registration fn at 0xE37D0 identical for first 90 bytes -> need long concrete window
+        configs = [(96, False, False, False), (128, False, False, False)]
     for want in (40, 48, 32):
         configs.append((want, True, True, True))
     for want in (40, 48):
@@ -168,6 +171,7 @@ for name, off in ITEMS:
         nd = make_needle(off, *cfg)
         cnt, first = count_matches(nd)
         tag = "L%d imm=%s rel=%s rip=%s" % cfg
+        print("#DBG %s %s -> n=%s first=%s" % (name, tag, cnt, hex(first) if first is not None else None), file=sys.stderr)
         if cnt == 1 and first == off:
             best = (nd, cnt, tag)
             break
