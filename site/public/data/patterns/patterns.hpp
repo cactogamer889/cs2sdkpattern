@@ -140,6 +140,7 @@ namespace pattern {
         inline constexpr std::string_view GetChatObject = "48 8B 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 8B 05 ? ? ? ? 48";
         inline constexpr std::string_view GetClientSystem = "4C 63 C3 0F 94 C2 49 C1 E0 02 FF 15 5C EA 89 01";
         inline constexpr std::string_view GetCommandContext = "40 55 41 56 48 83 EC 68 4C 8B F2 83 F9 06 0F 87 ? ? ? ? 48 63 C1 48 8D 15 92 AA";
+        inline constexpr std::string_view GetConfirmedMatchPlayerCount = "48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 48 83 C1";
         inline constexpr std::string_view GetControllerCmd = "40 53 48 83 EC 20 8B DA E8 ? ? ? ? 4C 8B C0";
         inline constexpr std::string_view GetCooldownReason = "8B 05 ? ? ? ? 48 8D 15 ? ? ? ? FF C8 83";
         inline constexpr std::string_view GetCooldownSecondsRemaining = "48 83 EC 58 8B 05 ? ? ? ? C1 E8 ? ? ? ?";
@@ -155,6 +156,7 @@ namespace pattern {
         inline constexpr std::string_view GetGameModeName = "48 83 EC 28 48 8B 0D ? ? ? ? 48 8B 01 FF 90 C8 00 00 00";
         inline constexpr std::string_view GetGraphicsDriverInfo = "48 89 5C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 40 FE FF FF 48 81 EC C0 02 00 00 4C";
         inline constexpr std::string_view GetHitGroup = "40 53 48 83 EC 20 48 83 79 10 00 48 8B D9 74 16";
+        inline constexpr std::string_view GetHostSteamId = "40 53 48 83 EC 20 48 8B 0D ? ? ? ? 48 8B 01 FF 50 78 48";
         inline constexpr std::string_view GetInaccuracy = "48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00 44";
         inline constexpr std::string_view GetInstance = "48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B FA 48 8B F1 45 84 C0";
         inline constexpr std::string_view GetInt64 = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 30 48 8B 01 41 8B F0 48 8B";
@@ -242,6 +244,7 @@ namespace pattern {
         inline constexpr std::string_view IsLatched = "0F B6 81 20 02 00 00 C3 CC CC CC CC CC CC CC CC";
         inline constexpr std::string_view IsLocalPlayerWatchingOwnDemo = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 48 8B 0D 6D";
         inline constexpr std::string_view IsOverwatch = "48 83 EC 28 E8 ? ? ? ? 0F B6 40 72 48 83 C4";
+        inline constexpr std::string_view IsPartyMember = "48 89 5C 24 08 57 48 83 EC 20 48 85 D2 74 69 48";
         inline constexpr std::string_view IsPlayerAlive = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 70 7A B1 00";
         inline constexpr std::string_view IsPlayerConnected = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 70 7A B1 00";
         inline constexpr std::string_view IsSessionActive = "48 83 EC 28 48 8B 0D ? ? ? ? 48 8B 01 FF 50 78 48 85 C0 0F 95 C0 48 83 C4 28 C3 CC CC CC CC 48 89 5C 24 18 48 89 74";
@@ -553,6 +556,7 @@ namespace pattern {
         inline constexpr std::string_view GetFreeClient = "48 89 54 24 10 53 56 57 41 56 48 83 EC 28 48 8B";
         inline constexpr std::string_view GetLevelName = "48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D 05 ? ? ? ? 48 83 C4 28 C3 48 8B 0D ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B";
         inline constexpr std::string_view GetLevelNameShort = "48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D 05 ? ? ? ? 48 83 C4 28 C3 48 8B 0D ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B";
+        inline constexpr std::string_view GetScreenAspectRatio = "48 8B C4 48 81 EC B8 00 00 00 33 C9 48 8D 15 2D";
         inline constexpr std::string_view HostStateRequest = "48 89 74 24 10 57 48 83 EC 30 33 F6 48 8B FA 48";
         inline constexpr std::string_view HostStateRequest_Start = "40 53 48 83 EC 40 8B 01 48 8B D9 C6 41 18 01 83";
         inline constexpr std::string_view Host_FilterTime = "48 89 5C 24 10 48 89 74 24 18 48 89 4C 24 08 57 48 81 EC A0";
@@ -569,8 +573,10 @@ namespace pattern {
         inline constexpr std::string_view RunPrediction = "40 55 41 56 48 83 EC 68 80 B9 00 01 00 00 00 8B";
         inline constexpr std::string_view SendMovePacket = "40 55 53 41 56 48 8D 6C 24 F0 48 81 EC 10 01 00 00 4C 8B F1";
         inline constexpr std::string_view SendSnapshot = "48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 56";
+        inline constexpr std::string_view SetSettingString = "48 89 5C 24 08 48 89 74 24 10 57 48 81 EC 50 01";
         inline constexpr std::string_view Tokenize = "48 89 6C 24 20 4C 89 44 24 18 56 57 41 54 41 56";
         inline constexpr std::string_view WriteUpdateMessageAtTick = "44 89 4C 24 20 44 89 44 24 18 48 89 4C 24 08 55 53 56 57 41 54 41 55 41 57 48 8D 6C";
+        inline constexpr std::string_view engine_client_cmd = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC D0";
         inline constexpr std::string_view frame_input_ring_base = "48 8D 05 ?? ?? ?? ?? 0F 10 04 C8";
         inline constexpr std::string_view frame_input_ring_idx = "48 63 15 ?? ?? ?? ?? 83 FA 0A 7D 61";
         inline constexpr std::string_view get_net_channel = "4C 8B 05 ? ? ? ? 4D 85 C0 74 10 48 63 CA 48";
@@ -642,9 +648,10 @@ namespace pattern {
         inline constexpr std::string_view DrawAggregateSceneObject = "48 8B C4 4C 89 40 18 48 89 50 10 55 53 41 57 48";
         inline constexpr std::string_view DrawAggregateSceneObjectArray = "48 8B C4 48 89 50 10 48 89 48 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 98 F8";
         inline constexpr std::string_view DrawLightScene = "8B 02 89 01 F2 0F 10 42 04 F2 0F 11 41 04 8B 42 0C 89 41 0C F2 0F 10 42";
+        inline constexpr std::string_view DrawObject_legacy = "48 8B C4 4C 89 48 20 4C 89 40 18 88 50 10 48 89 48 08 55 48";
         inline constexpr std::string_view DrawSkyboxArray = "45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55 41 56 49";
         inline constexpr std::string_view FrameUpdate = "48 8B C4 88 50 10 48 89 48 08 55 53 41 54 41 55";
-        inline constexpr std::string_view GeneratePrimitives = "4C 89 4C 24 20 55 56 41 55 41 56 48 81 EC 78 01";
+        inline constexpr std::string_view GeneratePrimitives = "48 8B C4 4C 89 48 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 53 48 8D 68";
         inline constexpr std::string_view GeneratePrimitives_Animated = "48 8B C4 48 89 58 08 48 89 50 10 55 56 57 41 54 41 55 41 56 41 57 48 81";
         inline constexpr std::string_view GeneratePrimitives_Static = "48 8B C4 48 89 58 20 4C 89 40 18 48 89 50 10 48";
         inline constexpr std::string_view SceneSystem_Thread_RenderSceneDrawList = "48 89 5C 24 10 4C 89 44 24 18 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D";
@@ -654,6 +661,7 @@ namespace pattern {
         inline constexpr std::string_view UpdateLightObject = "48 89 54 24 10 55 57 41 56 48 83 EC 50 48 8B 05";
         inline constexpr std::string_view draw_scene_object_array = "48 8B C4 48 89 50 10 48 89 48 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 98 F8";
         inline constexpr std::string_view draw_skybox_array = "45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55 41 56 49";
+        inline constexpr std::string_view hooks_488BC453 = "48 8B C4 4C 89 48 20 4C 89 40 18 88 50 10 48 89 48 08 55 48";
         inline constexpr std::string_view light_data_queue = "48 8B 05 ?? ?? ?? ?? 48 C1 E1 04";
         inline constexpr std::string_view light_scene_object = "48 89 54 24 10 55 57 41 56 48 83 EC 50 48 8B 05";
         inline constexpr std::string_view pSceneSystem = "53 63 65 6E 65 53 79 73 74 65 6D 5F 30 30 32 00";
@@ -670,6 +678,7 @@ namespace pattern {
         inline constexpr std::string_view AddEntityIOEvent = "48 89 5C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 20 FD FF FF";
         inline constexpr std::string_view BotNavIgnore = "0F 84 ? ? ? ? 80 B8 00 01 00 00 00 0F 84 C8";
         inline constexpr std::string_view CTakeDamageInfo = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 45 33 F6 48 C7 41 10 01 00 00 00 48 8D 05";
+        inline constexpr std::string_view CheckJumpButtonWater = "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 40 0F 29 74 24 30";
         inline constexpr std::string_view CheckTransmit = "48 8B C4 4C 89 48 20 48 89 50 10 48 89 48 08 55 48 8D A8 58";
         inline constexpr std::string_view ClientPrint = "48 85 C9 0F 84 ? ? ? ? 48 89 5C 24 20 55 56";
         inline constexpr std::string_view CreateEntityByName = "48 83 EC 48 C6 44 24 30 00 4C 8B C1 48 8B 0D 05";

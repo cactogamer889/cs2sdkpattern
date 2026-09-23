@@ -1,0 +1,11 @@
+{
+ "seg": "0x180001000-0x18048a000",
+ "perm": 5,
+ "hay_len": 4755456,
+ "site_bytes": "85 c0 75 12 83 fe ff 7f 0d bb ff ff ff ff eb 14",
+ "find_full": null,
+ "find_488d0d_first": "0x180001095",
+ "siteA_bytes": "OOB",
+ "find_488d0d0f57c9": null,
+ "find_488d0d0f57": "0x18044d6ba"
+}

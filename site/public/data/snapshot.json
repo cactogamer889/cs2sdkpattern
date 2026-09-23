@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-09-23T13:06:07.362638800-03:00",
+  "generated_at": "2026-09-23T13:22:34.390954900-03:00",
   "build": 14182,
   "symbols": [
     {
@@ -828185,7 +828185,7 @@
       "attributes": {
         "found": true,
         "matches": 1,
-        "pattern": "40 55 53 41 56 48 8D 6C 24 F0 48 81 EC 10 01 00 00 4C 8B F1 C7 44 24 20 FF FF FF FF 33 C0 45 33 C9 48 89 81 90 CF 2C 00 41 B8 00 20 00 00",
+        "pattern": "40 55 53 41 56 48 8D 6C 24 F0 48 81 EC 10 01 00 00 4C 8B F1 C7 44 24 20 FF FF FF FF 33 C0",
         "pattern_synth": "40 55 53 41 56 48 8D 6C 24 F0 48 81 EC 10 01 00 00 4C 8B F1",
         "resolve": "raw"
       },
@@ -828319,13 +828319,13 @@
       "module": "scenesystem.dll",
       "status": "verified",
       "address": {
-        "rva": 441296
+        "rva": 376480
       },
       "attributes": {
         "found": true,
         "matches": 1,
-        "pattern": "4C 89 4C 24 20 55 56 41 55 41 56 48 81 EC 78 01 00 00 48 83 BA 10 01 00 00 00 49 8B E8 49 8B 70 30 4C 8B F2 48 89 74 24",
-        "pattern_synth": "4C 89 4C 24 20 55 56 41 55 41 56 48 81 EC 78 01",
+        "pattern": "48 8B C4 4C 89 48 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 53 48 8D 68 E8 48 81 EC 08 01 00 00",
+        "pattern_synth": "48 8B C4 4C 89 48 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 53 48 8D 68",
         "resolve": "raw"
       },
       "sources": [
@@ -839440,12 +839440,15 @@
       "name": "GetScreenAspectRatio",
       "normalized_name": "getscreenaspectratio",
       "module": "engine2.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 20896
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8D 0D",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 8B C4 48 81 EC B8 00 00 00 33 C9 48 8D 15 2D B5 53 00 89 4C 24 30 0F 57 C0 66 89 4C 24 34",
+        "pattern_synth": "48 8B C4 48 81 EC B8 00 00 00 33 C9 48 8D 15 2D",
         "prototype": "float __fastcall GetScreenAspectRatio(__int64 a1, int a2, int a3)",
         "resolve": "raw"
       },
@@ -839457,13 +839460,26 @@
           "path": "src/patterns/database.rs",
           "build": 14182
         }
-      ],
-      "evidence": [
+      ]
+    },
+    {
+      "id": "cs2:function:engine2_dll:getscreenaspectratio",
+      "kind": "function",
+      "engine": "cs2",
+      "name": "GetScreenAspectRatio",
+      "normalized_name": "getscreenaspectratio",
+      "module": "engine2.dll",
+      "status": "derived",
+      "address": {
+        "rva": 20896
+      },
+      "sources": [
         {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
+          "id": "live:cs2:engine2_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "engine2.dll",
+          "build": 14182
         }
       ]
     },
@@ -841382,12 +841398,15 @@
       "name": "DrawObject_legacy",
       "normalized_name": "drawobject_legacy",
       "module": "scenesystem.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 350864
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 8B C4 53 57 41 54 48 81 EC D0 00 00 00 49 63 F9 49",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 8B C4 4C 89 48 20 4C 89 40 18 88 50 10 48 89 48 08 55 48 8D A8 18 F9 FF FF 48 81 EC E0 07 00 00",
+        "pattern_synth": "48 8B C4 4C 89 48 20 4C 89 40 18 88 50 10 48 89 48 08 55 48",
         "resolve": "raw"
       },
       "sources": [
@@ -841397,14 +841416,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -845801,12 +845812,15 @@
       "name": "engine_client_cmd",
       "normalized_name": "engine_client_cmd",
       "module": "engine2.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 3416384
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC 70 01 00 00 0F 29 70 D8 41 0F B6 E9 8D 42 FC 4D 8B F8 8B FA 4C 8B F1 83 F8 01 76 3E BA FF FF FF FF 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 85 C0 75 0B",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC D0 00 00 00 0F 29 70 D8",
+        "pattern_synth": "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC D0",
         "resolve": "raw"
       },
       "sources": [
@@ -845816,14 +845830,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -849179,12 +849185,15 @@
       "name": "hooks_488BC453",
       "normalized_name": "hooks_488bc453",
       "module": "scenesystem.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 350864
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 8B C4 53 57 41 54 48 81 EC D0 00 00 00 49 63",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 8B C4 4C 89 48 20 4C 89 40 18 88 50 10 48 89 48 08 55 48 8D A8 18 F9 FF FF 48 81 EC E0 07 00 00",
+        "pattern_synth": "48 8B C4 4C 89 48 20 4C 89 40 18 88 50 10 48 89 48 08 55 48",
         "resolve": "raw"
       },
       "sources": [
@@ -849194,14 +849203,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -849664,12 +849665,15 @@
       "name": "SetSettingString",
       "normalized_name": "setsettingstring",
       "module": "engine2.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 991824
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 89 74 24 10 57 48 81 EC 50 01 00 00 48 8D 4C 24 20 49 8B F8 48 8B F2 E8 ?? ?? ?? ?? 4C 8B 44 24 30 48 8D 44 24 38 4D",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 81 EC 50 01 00 00 48 8B DA 49 8B F8 48 8B CB 48 8D 15",
+        "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 81 EC 50 01",
         "resolve": "raw"
       },
       "sources": [
@@ -849679,14 +849683,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -850015,35 +850011,30 @@
       ]
     },
     {
-      "id": "cs2:pattern:engine2_dll:ispartymember",
+      "id": "cs2:pattern:client_dll:ispartymember",
       "kind": "pattern",
       "engine": "cs2",
       "name": "IsPartyMember",
       "normalized_name": "ispartymember",
-      "module": "engine2.dll",
-      "status": "unresolved",
-      "address": {},
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 16553424
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
+        "found": true,
+        "matches": 1,
         "pattern": "48 89 5C 24 08 57 48 83 EC 20 48 85 D2 74 69 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8B F8 48 8B 11 FF 52 78",
+        "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 48 85 D2 74 69 48",
         "resolve": "raw"
       },
       "sources": [
         {
-          "id": "pattern-db:engine2.dll:ispartymember",
+          "id": "pattern-db:client.dll:ispartymember",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -850132,68 +850123,58 @@
       ]
     },
     {
-      "id": "cs2:pattern:engine2_dll:gethoststeamid",
+      "id": "cs2:pattern:client_dll:gethoststeamid",
       "kind": "pattern",
       "engine": "cs2",
       "name": "GetHostSteamId",
       "normalized_name": "gethoststeamid",
-      "module": "engine2.dll",
-      "status": "unresolved",
-      "address": {},
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 16347904
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
+        "found": true,
+        "matches": 1,
         "pattern": "40 53 48 83 EC 20 48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 50 78 48 8B 0D ?? ?? ?? ?? 48 8B D8 48 8B 11 FF 52 78 48 85 C0 74 33",
+        "pattern_synth": "40 53 48 83 EC 20 48 8B 0D ? ? ? ? 48 8B 01 FF 50 78 48",
         "resolve": "raw"
       },
       "sources": [
         {
-          "id": "pattern-db:engine2.dll:gethoststeamid",
+          "id": "pattern-db:client.dll:gethoststeamid",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
     {
-      "id": "cs2:pattern:engine2_dll:getconfirmedmatchplayercount",
+      "id": "cs2:pattern:client_dll:getconfirmedmatchplayercount",
       "kind": "pattern",
       "engine": "cs2",
       "name": "GetConfirmedMatchPlayerCount",
       "normalized_name": "getconfirmedmatchplayercount",
-      "module": "engine2.dll",
-      "status": "unresolved",
-      "address": {},
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 16321344
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
+        "found": true,
+        "matches": 1,
         "pattern": "48 8B 05 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 85 C0 48 0F 45 C8 48 83 C1 18 E9 ?? ?? ?? ??",
+        "pattern_synth": "48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 48 83 C1",
         "resolve": "raw"
       },
       "sources": [
         {
-          "id": "pattern-db:engine2.dll:getconfirmedmatchplayercount",
+          "id": "pattern-db:client.dll:getconfirmedmatchplayercount",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -850471,12 +850452,15 @@
       "name": "CheckJumpButtonWater",
       "normalized_name": "checkjumpbuttonwater",
       "module": "server.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 16635824
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "C8 42 EB ? 4C 8B 77 ? 4D 39 66",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 40 0F 29 74 24 30 48 8B FA 48 8B D9 E8 B1 EA D2 FF 48 8D 35",
+        "pattern_synth": "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 40 0F 29 74 24 30",
         "resolve": "raw"
       },
       "sources": [
@@ -850486,14 +850470,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -851379,7 +851355,7 @@
       "attributes": {
         "found": true,
         "matches": 1,
-        "pattern": "48 89 5C 24 10 4C 89 44 24 18 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E0 48 81 EC 20 01 00 00 49 8B",
+        "pattern": "48 89 5C 24 10 4C 89 44 24 18 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E0 48 81 EC 20 01 00 00",
         "pattern_synth": "48 89 5C 24 10 4C 89 44 24 18 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D",
         "resolve": "raw"
       },
@@ -1360364,6 +1360340,21 @@
       ]
     },
     {
+      "from": "cs2:function:engine2_dll:getscreenaspectratio",
+      "to": "cs2:pattern:engine2_dll:getscreenaspectratio",
+      "kind": "resolved_by_pattern",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:engine2_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "engine2.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
       "from": "cs2:module:engine2_dll:engine2_dll",
       "to": "cs2:pattern:engine2_dll:host_filtertime",
       "kind": "contains",
@@ -1366199,16 +1366190,16 @@
       ]
     },
     {
-      "from": "cs2:module:engine2_dll:engine2_dll",
-      "to": "cs2:pattern:engine2_dll:ispartymember",
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:ispartymember",
       "kind": "contains",
       "status": "derived",
       "sources": [
         {
-          "id": "live:cs2:engine2_dll",
+          "id": "live:cs2:client_dll",
           "kind": "live_process",
           "engine": "cs2",
-          "path": "engine2.dll",
+          "path": "client.dll",
           "build": 14182
         }
       ]
@@ -1366259,31 +1366250,31 @@
       ]
     },
     {
-      "from": "cs2:module:engine2_dll:engine2_dll",
-      "to": "cs2:pattern:engine2_dll:gethoststeamid",
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:gethoststeamid",
       "kind": "contains",
       "status": "derived",
       "sources": [
         {
-          "id": "live:cs2:engine2_dll",
+          "id": "live:cs2:client_dll",
           "kind": "live_process",
           "engine": "cs2",
-          "path": "engine2.dll",
+          "path": "client.dll",
           "build": 14182
         }
       ]
     },
     {
-      "from": "cs2:module:engine2_dll:engine2_dll",
-      "to": "cs2:pattern:engine2_dll:getconfirmedmatchplayercount",
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:getconfirmedmatchplayercount",
       "kind": "contains",
       "status": "derived",
       "sources": [
         {
-          "id": "live:cs2:engine2_dll",
+          "id": "live:cs2:client_dll",
           "kind": "live_process",
           "engine": "cs2",
-          "path": "engine2.dll",
+          "path": "client.dll",
           "build": 14182
         }
       ]
@@ -1367479,15 +1367470,15 @@
       "name": "analysis",
       "status": "passed",
       "counts": {
-        "relations": 34338,
-        "symbols": 33894
+        "relations": 34339,
+        "symbols": 33895
       }
     },
     {
       "name": "patterns",
       "status": "passed",
       "counts": {
-        "found": 739,
+        "found": 748,
         "total": 784
       }
     },
@@ -1367504,13 +1367495,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 92763
+      "bytes": 93894
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14182,
-      "bytes": 764827
+      "bytes": 773805
     },
     {
       "path": "Patterns/patterns_dedup.json",
