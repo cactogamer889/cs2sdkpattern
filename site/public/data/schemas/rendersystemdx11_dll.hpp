@@ -3,7 +3,7 @@
 // module:        rendersystemdx11.dll
 // classes:       8
 // enums:         8
-// generated_at:  2026-09-23T15:44:31.845371600+00:00
+// generated_at:  2026-09-23T15:56:12.153372+00:00
 //
 // Use:
 //   auto* pawn = reinterpret_cast<C_CSPlayerPawn*>(addr);
@@ -130,20 +130,6 @@ namespace rendersystemdx11 {
         SCHEMA_FIELD(std::uint8_t                    , m_nStencilWriteMask                             , 0x5) // uint8
     };
 
-    // RsRasterizerStateDesc_t
-    //   fields: 7
-    //   size: 0x10
-    class RsRasterizerStateDesc_t {
-    public:
-        SCHEMA_FIELD(RsFillMode_t                    , m_nFillMode                                     , 0x0) // RsFillMode_t
-        SCHEMA_FIELD(RsCullMode_t                    , m_nCullMode                                     , 0x1) // RsCullMode_t
-        SCHEMA_FIELD(bool                            , m_bDepthClipEnable                              , 0x2) // bool
-        SCHEMA_FIELD(bool                            , m_bMultisampleEnable                            , 0x3) // bool
-        SCHEMA_FIELD(std::int32_t                    , m_nDepthBias                                    , 0x4) // int32
-        SCHEMA_FIELD(float                           , m_flDepthBiasClamp                              , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_flSlopeScaledDepthBias                        , 0xC) // float32
-    };
-
     // RsBlendStateDesc_t
     //   fields: 11
     //   size: 0x20
@@ -162,12 +148,17 @@ namespace rendersystemdx11 {
         SCHEMA_FIELD(std::uint8_t                    , m_srgbWriteEnableBits                           , 0x1D) // uint8
     };
 
-    // SheetSequenceIntegerId_t
-    //   fields: 1
-    //   size: 0x4
-    class SheetSequenceIntegerId_t {
+    // RenderInputLayoutField_t
+    //   fields: 6
+    //   size: 0x4C
+    class RenderInputLayoutField_t {
     public:
-        SCHEMA_FIELD(std::uint32_t                   , m_Value                                         , 0x0) // uint32
+        SCHEMA_FIELD(char                            , m_pSemanticName                                 , 0x0) // char[32]
+        SCHEMA_FIELD(std::int8_t                     , m_nSemanticIndex                                , 0x20) // int8
+        SCHEMA_FIELD(std::int16_t                    , m_nOffset                                       , 0x28) // int16
+        SCHEMA_FIELD(std::int8_t                     , m_nSlot                                         , 0x2A) // int8
+        SCHEMA_FIELD(RenderSlotType_t                , m_nSlotType                                     , 0x2B) // RenderSlotType_t
+        SCHEMA_FIELD(char                            , m_szShaderSemantic                              , 0x2C) // char[32]
     };
 
     // RsDepthStencilStateDesc_t
@@ -181,17 +172,26 @@ namespace rendersystemdx11 {
         SCHEMA_FIELD(RsStencilStateDesc_t            , m_stencilState                                  , 0x2) // RsStencilStateDesc_t
     };
 
-    // RenderInputLayoutField_t
-    //   fields: 6
-    //   size: 0x4C
-    class RenderInputLayoutField_t {
+    // SheetSequenceIntegerId_t
+    //   fields: 1
+    //   size: 0x4
+    class SheetSequenceIntegerId_t {
     public:
-        SCHEMA_FIELD(char                            , m_pSemanticName                                 , 0x0) // char[32]
-        SCHEMA_FIELD(std::int8_t                     , m_nSemanticIndex                                , 0x20) // int8
-        SCHEMA_FIELD(std::int16_t                    , m_nOffset                                       , 0x28) // int16
-        SCHEMA_FIELD(std::int8_t                     , m_nSlot                                         , 0x2A) // int8
-        SCHEMA_FIELD(RenderSlotType_t                , m_nSlotType                                     , 0x2B) // RenderSlotType_t
-        SCHEMA_FIELD(char                            , m_szShaderSemantic                              , 0x2C) // char[32]
+        SCHEMA_FIELD(std::uint32_t                   , m_Value                                         , 0x0) // uint32
+    };
+
+    // RsRasterizerStateDesc_t
+    //   fields: 7
+    //   size: 0x10
+    class RsRasterizerStateDesc_t {
+    public:
+        SCHEMA_FIELD(RsFillMode_t                    , m_nFillMode                                     , 0x0) // RsFillMode_t
+        SCHEMA_FIELD(RsCullMode_t                    , m_nCullMode                                     , 0x1) // RsCullMode_t
+        SCHEMA_FIELD(bool                            , m_bDepthClipEnable                              , 0x2) // bool
+        SCHEMA_FIELD(bool                            , m_bMultisampleEnable                            , 0x3) // bool
+        SCHEMA_FIELD(std::int32_t                    , m_nDepthBias                                    , 0x4) // int32
+        SCHEMA_FIELD(float                           , m_flDepthBiasClamp                              , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_flSlopeScaledDepthBias                        , 0xC) // float32
     };
 
     // VsInputSignature_t

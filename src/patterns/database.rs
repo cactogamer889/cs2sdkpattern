@@ -361,6 +361,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "double __fastcall sub_180C5E7F0(__int64 a1, unsigned int a2, __int64 a3)",
     },
+    Pattern { name: "CreateMovePre",                        module: "client.dll", needle: "85 D2 0F 85 ? ? ? ? 48 8B C4 44 88 40 18 89 50 10 48 89 48 08 55 53 56 41 54 48 8D A8 18 FF FF FF 48 81 EC C8 01 00 00 48 8B F1 48 89 78 D8", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "CreateNewSubtickMoveStep",             module: "client.dll", needle: "E8 ? ? ? ? 48 8B D0 48 8B CE E8 ? ? ? ? 48 8B C8", resolve: REL32_1, extra_off: 0, prototype: "__int64 __fastcall sub_1804B1D80(__int64 a1)" },
     Pattern { name: "AutoMakeUserCmd",                       module: "client.dll", needle: "E8 ? ? ? ? 48 89 44 24 40 48 8D 4D F0", resolve: REL32_1, extra_off: 0, prototype: "" },
     Pattern { name: "GetCommandContext",                    module: "client.dll", needle: "40 55 41 56 48 83 EC 68 4C 8B F2 83 F9 06 0F 87 16 03 00 00 48 63 C1 48 8D 15", resolve: NONE, extra_off: 0, prototype: "" },
