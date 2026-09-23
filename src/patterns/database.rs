@@ -385,6 +385,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern { name: "TraceShape",                             module: "client.dll", needle: "48 89 54 24 ? 48 89 4C 24 ? 55 53 56 57 41 56 41 57 48 8D AC 24 ? ? ? ? B8", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "ProtobufAddToRepeatedPtrElement",        module: "client.dll", needle: "48 89 5C 24 ? 57 48 83 EC ? 48 8B D9 48 8B FA 48 8B 49 ? 48 85 C9 74 ? 8B 01", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "Engine_HLTVClient_ExecuteStringCommand",  module: "engine2.dll", needle: "40 53 56 48 81 EC 48 07 00 00 48 8B F1 48 8B DA 48 8B 4A 48 48 83 E1 FC 48 83 79 18 0F 76 03 48", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "SendMovePacket", module: "engine2.dll", needle: "48 89 4C 24 48 4C 8D 05 ? ? ? ? 8B 0D ? ? ? ? 44 8B CE", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "Engine_RegisterConVar",                   module: "engine2.dll", needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 81 EC D0 00 00", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "pPVSManager",                            module: "engine2.dll", needle: "48 8D 0D ? ? ? ? 33 D2 FF 50", resolve: RIPREL_3, extra_off: 0, prototype: "" },
     Pattern { name: "NetSystem_CNetChan_ProcessMessages",     module: "networksystem.dll", needle: "48 8B C4 44 88 40 18 48 89 50 10 55 53 48 8D A8 18 FF FF FF 48 81 EC D8 01 00 00", resolve: NONE, extra_off: 0, prototype: "" },
@@ -1119,7 +1120,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         prototype: "__int64 *sub_1801D1510()",
     },
     Pattern { name: "Engine_GetLevelName",     module: "engine2.dll", needle: "48 83 EC ? E8 ? ? ? ? 84 C0 74 ? 48 8D 05 ? ? ? ? 48 83 C4 ? C3 48 8B 0D ? ? ? ? 48 85 C9 74 ? 83 B9 ? ? ? ? ? 7C ? 48 8B 89 ? ? ? ? 48 8D 05 ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 ? C3 48 8D 05 ? ? ? ? 48 83 C4 ? C3 ? ? ? ? ? ? ? ? ? ? ? ? 48 83 EC", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "Engine_GetLevelNameShort",module: "engine2.dll", needle: "48 83 EC ? E8 ? ? ? ? 84 C0 74 ? 48 8D 05 ? ? ? ? 48 83 C4 ? C3 48 8B 0D ? ? ? ? 48 85 C9 74 ? 83 B9 ? ? ? ? ? 7C ? 48 8B 89 ? ? ? ? 48 8D 05 ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 ? C3 48 8D 05 ? ? ? ? 48 83 C4 ? C3 ? ? ? ? ? ? ? ? ? ? ? ? B8", resolve: NONE, extra_off: 0, prototype: "" },
+    Pattern { name: "Engine_GetLevelNameShort",module: "engine2.dll", needle: "48 8D 15 ? ? ? ? 89 5F 30 48 8B CD FF 15 ? ? ? ?", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern {
         name: "Engine_HostStateMgr_QueueNewRequest",
         module: "engine2.dll",
@@ -1132,7 +1133,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "Engine_LoadGameInfo",
         module: "engine2.dll",
-        needle: "40 55 56 41 56 48 8D 6C 24 F0 48 81 EC 10 01 00 00 4C 8B F1 C7 44 24 40 00 00 00 00 48 8B CA 48",
+        needle: "4C 8B C0 48 8D 0D ? ? ? ? 48 8B D6 FF 15 ? ? ? ? CC",
         resolve: NONE,
         extra_off: 0,
         prototype: "char __fastcall sub_18018D760(__int64 a1, const char *a2)",
@@ -1148,7 +1149,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "Engine_NetTimeoutDisconnect",
         module: "engine2.dll",
-        needle: "40 53 55 56 57 41 56 48 81 EC 80 00 00 00 0F 29 74 24 70 49 8B F8",
+        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B D9 E8 ? ? ? ? 8B F8 85 C0 0F 85 ? ? ? ? 48 8B",
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall sub_180069780(__int64 a1, unsigned int a2, __int64 a3)",
