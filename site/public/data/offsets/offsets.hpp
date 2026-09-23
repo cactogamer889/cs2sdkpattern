@@ -61,7 +61,6 @@ namespace offsets {
         constexpr std::ptrdiff_t level_initialization = 0x1C61168;
         constexpr std::ptrdiff_t local_player_controller = 0x25324D8;
         constexpr std::ptrdiff_t material_manager = 0x27926B0;
-        constexpr std::ptrdiff_t override_view = 0x1C1E3F0;
         constexpr std::ptrdiff_t pCSGOInput = 0x22333C0;
         constexpr std::ptrdiff_t pClientMode = 0x256E7E0;
         constexpr std::ptrdiff_t pCvar = 0x2792458;

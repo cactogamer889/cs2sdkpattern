@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-09-23T00:26:17.321449900-03:00",
+  "generated_at": "2026-09-23T01:05:32.142347600-03:00",
   "build": 14182,
   "symbols": [
     {
@@ -827507,14 +827507,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 9713312
+        "rva": 13633728
       },
       "attributes": {
         "found": true,
         "matches": 1,
-        "pattern": "E8 ? ? ? ? 48 8B CF 4C 8B F8 44 8B B0 10 59 00 00",
-        "pattern_synth": "48 89 4C 24 08 41 56 41 57 48 83 EC 48 4C 63 FA",
-        "resolve": "rel32"
+        "pattern": "48 8B C4 4C 89 40 18 48 89 48 08 55 53 57 41 55 48 8D A8 08 FF FF FF 48 81 EC D8 01 00 00 48 89 70 10 4D 8B E8 4C 89 60 D8 8B DA 4C 89 70 D0 45",
+        "pattern_synth": "48 8B C4 4C 89 40 18 48 89 48 08 55 53 57 41 55",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -829665,16 +829665,12 @@
       "name": "ForceButtonsDown",
       "normalized_name": "forcebuttonsdown",
       "module": "client.dll",
-      "status": "verified",
-      "address": {
-        "rva": 10972592
-      },
+      "status": "unresolved",
+      "address": {},
       "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "40 57 41 56 48 83 EC 58 83 BA 38 04 00 00 03",
-        "pattern_synth": "40 57 41 56 48 83 EC 58 83 BA 38 04 00 00 03 48",
-        "prototype": "void __fastcall ForceButtonsDown(_QWORD *a1, __int64 a2)",
+        "found": false,
+        "matches": 0,
+        "pattern": "48 83 EC 58 C6 44 24 38 00 48 8D 05 20 70 9A 00 48 89 44 24 30 4C 8D 0D B4 15 B7 01 F 28 44 24 30",
         "resolve": "raw"
       },
       "sources": [
@@ -829685,26 +829681,13 @@
           "path": "src/patterns/database.rs",
           "build": 14182
         }
-      ]
-    },
-    {
-      "id": "cs2:function:client_dll:forcebuttonsdown",
-      "kind": "function",
-      "engine": "cs2",
-      "name": "ForceButtonsDown",
-      "normalized_name": "forcebuttonsdown",
-      "module": "client.dll",
-      "status": "derived",
-      "address": {
-        "rva": 10972592
-      },
-      "sources": [
+      ],
+      "evidence": [
         {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
-          "build": 14182
+          "level": "error",
+          "category": "patterns",
+          "message": "bad pattern: invalid pattern token 'F'",
+          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -830177,14 +830160,16 @@
       "name": "GetClientSystem",
       "normalized_name": "getclientsystem",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 2125220
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "E8 ? ? ? ? 48 8B C8 E8 ? ? ? ? 8B D8 85 C0 74 33",
-        "prototype": "__int64 *GetClientSystem()",
-        "resolve": "rel32"
+        "found": true,
+        "matches": 13,
+        "pattern": "4C 63 C3 0F 94 C2 49 C1 E0 02 FF 15 ?? ?? ?? ?? 8B 4F 14 48",
+        "pattern_synth": "4C 63 C3 0F 94 C2 49 C1 E0 02 FF 15 5C EA 89 01",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -830193,14 +830178,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -832255,14 +832232,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 10447328
+        "rva": 22711536
       },
       "attributes": {
         "found": true,
         "matches": 1,
-        "pattern": "48 89 74 24 ? 57 48 83 EC ? 41 B9 ? ? ? ? 41 8B C0 41 23 C1 48 8B F2 41 83 F8 ? 48 8B F9 44 0F 45 C8 41 81 F9 ? ? ? ? 73 ? FF 81",
-        "pattern_synth": "48 89 74 24 10 57 48 83 EC 20 41 B9 FF 7F 00 00 41 8B C0 41 23 C1 48 8B F2 41 83 F8 FF 48 8B F9 44 0F 45 C8 41 81 F9 00 40 00 00 73 0D FF 81 20",
-        "prototype": "__int64 __fastcall OnAddEntity(__int64 a1, __int64 a2, int a3)",
+        "pattern": "40 56 57 41 56 41 57 48 81 EC 98 00 00 00 4C 8B FA 48 C7 44 24 38 62 1C 1B C6 41 8B F0 48 8D 05 ?? ?? ?? ?? 48 8B F9 48 89 44 24 40 49 8B CF 48 8D 54 24 38 45 33 C0 E8 ?? ?? ?? ?? 48 85 C0 0F",
+        "pattern_synth": "40 56 57 41 56 41 57 48 81 EC 98 00 00 00 4C 8B",
         "resolve": "raw"
       },
       "sources": [
@@ -832276,27 +832252,6 @@
       ]
     },
     {
-      "id": "cs2:function:client_dll:onaddentity",
-      "kind": "function",
-      "engine": "cs2",
-      "name": "OnAddEntity",
-      "normalized_name": "onaddentity",
-      "module": "client.dll",
-      "status": "derived",
-      "address": {
-        "rva": 10447328
-      },
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
       "id": "cs2:pattern:client_dll:onremoveentity",
       "kind": "pattern",
       "engine": "cs2",
@@ -832305,14 +832260,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 10450016
+        "rva": 22910336
       },
       "attributes": {
         "found": true,
         "matches": 1,
-        "pattern": "48 89 74 24 ? 57 48 83 EC ? 41 B9 ? ? ? ? 41 8B C0 41 23 C1 48 8B F2 41 83 F8 ? 48 8B F9 44 0F 45 C8 41 81 F9 ? ? ? ? 73 ? FF 89",
-        "pattern_synth": "48 89 74 24 10 57 48 83 EC 20 41 B9 FF 7F 00 00 41 8B C0 41 23 C1 48 8B F2 41 83 F8 FF 48 8B F9 44 0F 45 C8 41 81 F9 00 40 00 00 73 08 FF 89 20",
-        "prototype": "__int64 __fastcall OnRemoveEntity(__int64 a1, _QWORD *a2, int a3)",
+        "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05 ?? ?? ?? ?? 01 48 8B 49 28 48 85 C9 74 08 48 8B D3 E8 ?? ?? ?? ?? 4C 8B 43 18 33 F6 4D 85 C0 74 61 48 8B 0D ?? ?? ?? ?? 48 8D 15 ??",
+        "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05",
         "resolve": "raw"
       },
       "sources": [
@@ -832321,27 +832275,6 @@
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "id": "cs2:function:client_dll:onremoveentity",
-      "kind": "function",
-      "engine": "cs2",
-      "name": "OnRemoveEntity",
-      "normalized_name": "onremoveentity",
-      "module": "client.dll",
-      "status": "derived",
-      "address": {
-        "rva": 10450016
-      },
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
           "build": 14182
         }
       ]
@@ -833064,14 +832997,16 @@
       "name": "pPlantedC4s",
       "normalized_name": "pplantedc4s",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 9453584
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "0F 85 ? ? ? ? 39 3D ? ? ? ? 7E ? 49 8B 0E 48 8B 1D ? ? ? ? 48 8B D3 4C 8B 81 48 01 00 00",
-        "prototype": "__int64 __fastcall pPlantedC4s(__int64 a1, unsigned __int8 a2)",
-        "resolve": "riprel"
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 18 48 89 74 24 20 57 48 83 EC 20 8B 51 3C",
+        "pattern_synth": "48 89 5C 24 18 48 89 74 24 20 57 48 83 EC 20 8B 51 3C 48 89",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -833080,14 +833015,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -833275,13 +833202,16 @@
       "name": "pSensitivity",
       "normalized_name": "psensitivity",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 874064
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 8D 0D ? ? ? ? 66 0F 6E CD",
-        "resolve": "riprel"
+        "found": true,
+        "matches": 1,
+        "pattern": "40 55 48 8D AC 24 60 FE FF FF 48 81 EC A0 02 00 00 33 C9",
+        "pattern_synth": "40 55 48 8D AC 24 60 FE FF FF 48 81 EC A0 02 00",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -833290,14 +833220,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -833815,13 +833737,15 @@
       "name": "SetBodyGroup_inv",
       "normalized_name": "setbodygroup_inv",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 9739776
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "85 D2 0F 88 ?? ?? ?? ?? 53 55 48 83 EC 38 48 63 DA",
-        "prototype": "void __fastcall SetBodyGroup_inv(__int64 a1, int a2, const char *a3)",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 6C 24 20 57 48 83 EC 60 0F B6 42 18 48 8B FA 48 8B E9 3C 1E 74 5C 3C 02",
+        "pattern_synth": "48 89 6C 24 20 57 48 83 EC 60 0F B6 42 18 48 8B",
         "resolve": "raw"
       },
       "sources": [
@@ -833831,14 +833755,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -833954,8 +833870,7 @@
       "attributes": {
         "found": false,
         "matches": 0,
-        "pattern": "40 55 53 41 57 48 8D AC 24 00 FE FF FF 48 81 EC 00 03 00 00 44 0F B6 FA 48 8B D9",
-        "prototype": "void __fastcall WeaponUpdateSkin(__int64 a1, char a2)",
+        "pattern": "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D 85 65 41 02 89 44 24 30 F 57 C0 66 89 44 24 35",
         "resolve": "raw"
       },
       "sources": [
@@ -833971,7 +833886,7 @@
         {
           "level": "error",
           "category": "patterns",
-          "message": "pattern not found",
+          "message": "bad pattern: invalid pattern token 'F'",
           "source": "src/patterns/database.rs"
         }
       ]
@@ -836520,34 +836435,6 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:overrideview",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "OverrideView",
-      "normalized_name": "overrideview",
-      "module": "client.dll",
-      "status": "verified",
-      "address": {
-        "rva": 13637056
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "40 53 57 48 83 EC ? 48 8B FA E8 ? ? ? ? 48 8B 05 ? ? ? ? 80 78 58 00 0F 84",
-        "pattern_synth": "40 53 57 48 83 EC 58 48 8B FA E8 ? ? ? ? 48",
-        "resolve": "raw"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:client.dll:overrideview",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14182
-        }
-      ]
-    },
-    {
       "id": "cs2:pattern:client_dll:inittraceinfo",
       "kind": "pattern",
       "engine": "cs2",
@@ -837432,12 +837319,15 @@
       "name": "ValidateDirectChallengeCode",
       "normalized_name": "validatedirectchallengecode",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 319328
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "40 53 41 56 48 83 EC ? 4D 8B F0",
+        "found": true,
+        "matches": 529,
+        "pattern": "4C 8B DC 48 83 EC 68 48 8D 05 ?? ?? ?? ?? 45 33 C9 49 89 43 E8",
+        "pattern_synth": "4C 8B DC 48 83 EC 68 48 8D 05 ? ? ? ? 45 33 C9 49 89 43 E8 ? ? ? ? B2 A6 01",
         "resolve": "raw"
       },
       "sources": [
@@ -837447,14 +837337,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -837523,13 +837405,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 13535920
+        "rva": 13602528
       },
       "attributes": {
         "found": true,
         "matches": 1,
-        "pattern": "40 53 48 83 EC ? 48 8B D9 E8 ? ? ? ? 33 C0 C6 83 ? ? ? ? 00 48 C7 83",
-        "pattern_synth": "40 53 48 83 EC 20 48 8B D9 E8 ? ? ? ? 33 C0 C6 83 BD 0B",
+        "pattern": "48 89 5C 24 18 55 57 41 56 48 8D 6C 24 C9 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10 48 8B DA 89 42 60 0F BA",
+        "pattern_synth": "48 89 5C 24 18 55 57 41 56 48 8D 6C 24 C9 48 81",
         "resolve": "raw"
       },
       "sources": [
@@ -837610,7 +837492,7 @@
       "attributes": {
         "found": false,
         "matches": 0,
-        "pattern": "48 8B C4 4C 89 40 ? 48 89 48 ? 55 53 41 54",
+        "pattern": "85 D2 0F 85 14 05 00 00 48 8B C4 55 53 41 57 48 8D 68 A1 48 81 EC D0 00 00 00 F 29 78 B8",
         "resolve": "raw"
       },
       "sources": [
@@ -837626,7 +837508,7 @@
         {
           "level": "error",
           "category": "patterns",
-          "message": "pattern not found",
+          "message": "bad pattern: invalid pattern token 'F'",
           "source": "src/patterns/database.rs"
         }
       ]
@@ -845659,12 +845541,15 @@
       "name": "draw_overhead",
       "normalized_name": "draw_overhead",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 342112
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ?? ?? ?? ?? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 F 11 44 24 37 41 B8 03 00 00 00 BA FF FF",
+        "found": true,
+        "matches": 192,
+        "pattern": "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ?? ?? ?? ?? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 0F 11 44 24 37 41 B8 03 00 00 00 BA FF FF",
+        "pattern_synth": "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ? ? ? ? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 0F 11 44 24 37 41 B8 03 00 00 00 BA FF FF",
         "resolve": "raw"
       },
       "sources": [
@@ -845674,14 +845559,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "bad pattern: invalid pattern token 'F'",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -846403,12 +846280,15 @@
       "name": "get_inaccuracy",
       "normalized_name": "get_inaccuracy",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 323072
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ?? ?? ?? ?? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 F 11 44 24 37 BA FF FF FF FF 45 33 C0",
+        "found": true,
+        "matches": 701,
+        "pattern": "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ?? ?? ?? ?? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 0F 11 44 24 37 BA FF FF FF FF 45 33 C0",
+        "pattern_synth": "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ? ? ? ? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 0F 11 44 24 37 BA FF FF FF FF 45 33 C0 0F",
         "resolve": "raw"
       },
       "sources": [
@@ -846418,14 +846298,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "bad pattern: invalid pattern token 'F'",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -847257,33 +847129,6 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:override_view",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "override_view",
-      "normalized_name": "override_view",
-      "module": "client.dll",
-      "status": "verified",
-      "address": {
-        "rva": 29484016
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "48 8D 05 ?? ?? ?? ?? 4C 89 74 24 20 48 89 41 10 4C 8D B1 98 00 00 00",
-        "resolve": "riprel"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:client.dll:override_view",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14182
-        }
-      ]
-    },
-    {
       "id": "cs2:pattern:client_dll:particle_create_effect",
       "kind": "pattern",
       "engine": "cs2",
@@ -847986,12 +847831,15 @@
       "name": "render_scope",
       "normalized_name": "render_scope",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 342112
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ?? ?? ?? ?? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 F 11 44 24 37 41 B8 03 00 00 00 BA FF FF",
+        "found": true,
+        "matches": 192,
+        "pattern": "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ?? ?? ?? ?? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 0F 11 44 24 37 41 B8 03 00 00 00 BA FF FF",
+        "pattern_synth": "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ? ? ? ? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 0F 11 44 24 37 41 B8 03 00 00 00 BA FF FF",
         "resolve": "raw"
       },
       "sources": [
@@ -848001,14 +847849,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "bad pattern: invalid pattern token 'F'",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -849154,12 +848994,15 @@
       "name": "inventory_85D20F88",
       "normalized_name": "inventory_85d20f88",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 27581781
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "85 D2 0F 88 ? ? ? ? 53 55 48 83 EC 38 48 63",
+        "found": true,
+        "matches": 1,
+        "pattern": "85 D2 0F 88 ?? ?? ?? ?? 48 89 5C 24",
+        "pattern_synth": "85 D2 0F 88 ? ? ? ? 48 89 5C 24 40 48 89 7C",
         "resolve": "raw"
       },
       "sources": [
@@ -849169,14 +849012,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -849885,13 +849720,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 16264912
+        "rva": 16711072
       },
       "attributes": {
         "found": true,
         "matches": 1,
-        "pattern": "40 55 48 8D AC 24 70 FF FF FF 48 81 EC 90 01 00 00 48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 50 78 48 85",
-        "pattern_synth": "40 55 48 8D AC 24 70 FF FF FF 48 81 EC 90 01 00",
+        "pattern": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 70 48 8B F9 49 8B D9 48 8B 0D ?? ?? ?? ?? 49 8B E8 4C 8B F2 48 8B 01",
+        "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 70 48 8B F9 49 8B D9",
         "resolve": "raw"
       },
       "sources": [
@@ -849913,13 +849748,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 16711072
+        "rva": 16264912
       },
       "attributes": {
         "found": true,
         "matches": 1,
-        "pattern": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 70 48 8B F9 49 8B D9 48 8B 0D ?? ?? ?? ?? 49",
-        "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 70 48 8B F9 49 8B D9",
+        "pattern": "40 55 48 8D AC 24 70 FF FF FF 48 81 EC 90 01 00 00 48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 50 78 48 85 C0 0F 85 D8 05 00 00",
+        "pattern_synth": "40 55 48 8D AC 24 70 FF FF FF 48 81 EC 90 01 00",
         "resolve": "raw"
       },
       "sources": [
@@ -850000,7 +849835,7 @@
       "attributes": {
         "found": false,
         "matches": 0,
-        "pattern": "E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 08 57 48 81 EC 40 01 00 00 48 8B 5",
+        "pattern": "E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 08 57 48 81 EC 40 01 00 00 48 8B 58",
         "resolve": "raw"
       },
       "sources": [
@@ -850016,7 +849851,7 @@
         {
           "level": "error",
           "category": "patterns",
-          "message": "bad pattern: invalid pattern token '5'",
+          "message": "pattern not found",
           "source": "src/patterns/database.rs"
         }
       ]
@@ -850252,7 +850087,7 @@
       "attributes": {
         "found": true,
         "matches": 1,
-        "pattern": "40 53 48 83 EC 20 48 8B D9 FF 15 ?? ?? ?? ?? 2B 43 1C 8B C8 48 B8",
+        "pattern": "40 53 48 83 EC 20 48 8B D9 FF 15 ?? ?? ?? ?? 2B 43 1C 8B C8 48 B8 77 BE 9F 1A 2F DD 24 06",
         "pattern_synth": "40 53 48 83 EC 20 48 8B D9 FF 15 F9 05 AF 00 2B",
         "resolve": "raw"
       },
@@ -850452,14 +850287,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 687229044
+        "rva": 13757456
       },
       "attributes": {
         "found": true,
         "matches": 1,
-        "pattern": "48 89 5C 24 28 48 89 44 24 20 E8 ? ? ? ? 48 8B 5C 24 60",
-        "prototype": "void __fastcall RenderSmoke()",
-        "resolve": "rel32"
+        "pattern": "48 89 54 24 10 55 57 41 54 48 8D AC 24 40 F9 FF FF 48 81 EC C0 07 00 00 48 8B 05 ?? ?? ?? ?? 4C 8B E2 48 8B BD 08 07 00 00 80 78 58 00 74 1D 48 8D 8F F0 01 00 00",
+        "pattern_synth": "48 89 54 24 10 55 57 41 54 48 8D AC 24 40 F9 FF",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -850467,27 +850302,6 @@
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "id": "cs2:function:client_dll:rendersmoke",
-      "kind": "function",
-      "engine": "cs2",
-      "name": "RenderSmoke",
-      "normalized_name": "rendersmoke",
-      "module": "client.dll",
-      "status": "derived",
-      "address": {
-        "rva": 687229044
-      },
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
           "build": 14182
         }
       ]
@@ -851091,7 +850905,7 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:overrideview:2",
+      "id": "cs2:pattern:client_dll:overrideview",
       "kind": "pattern",
       "engine": "cs2",
       "name": "OverrideView",
@@ -1353495,21 +1353309,6 @@
       ]
     },
     {
-      "from": "cs2:function:client_dll:forcebuttonsdown",
-      "to": "cs2:pattern:client_dll:forcebuttonsdown",
-      "kind": "resolved_by_pattern",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
       "from": "cs2:module:client_dll:client_dll",
       "to": "cs2:pattern:client_dll:framestagenotify",
       "kind": "contains",
@@ -1355010,39 +1354809,9 @@
       ]
     },
     {
-      "from": "cs2:function:client_dll:onaddentity",
-      "to": "cs2:pattern:client_dll:onaddentity",
-      "kind": "resolved_by_pattern",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
       "from": "cs2:module:client_dll:client_dll",
       "to": "cs2:pattern:client_dll:onremoveentity",
       "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "from": "cs2:function:client_dll:onremoveentity",
-      "to": "cs2:pattern:client_dll:onremoveentity",
-      "kind": "resolved_by_pattern",
       "status": "derived",
       "sources": [
         {
@@ -1357427,21 +1357196,6 @@
     {
       "from": "cs2:module:client_dll:client_dll",
       "to": "cs2:pattern:client_dll:writesubtickfromentry",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:overrideview",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1363381,21 +1363135,6 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:override_view",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "from": "cs2:module:client_dll:client_dll",
       "to": "cs2:pattern:client_dll:particle_create_effect",
       "kind": "contains",
       "status": "derived",
@@ -1365075,21 +1364814,6 @@
       ]
     },
     {
-      "from": "cs2:function:client_dll:rendersmoke",
-      "to": "cs2:pattern:client_dll:rendersmoke",
-      "kind": "resolved_by_pattern",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
       "from": "cs2:module:client_dll:client_dll",
       "to": "cs2:pattern:client_dll:physicsrunthink_controller",
       "kind": "contains",
@@ -1365406,7 +1365130,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:overrideview:2",
+      "to": "cs2:pattern:client_dll:overrideview",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1365470,16 +1365194,16 @@
       "name": "analysis",
       "status": "passed",
       "counts": {
-        "relations": 34284,
-        "symbols": 33840
+        "relations": 34278,
+        "symbols": 33834
       }
     },
     {
       "name": "patterns",
       "status": "passed",
       "counts": {
-        "found": 642,
-        "total": 737
+        "found": 648,
+        "total": 735
       }
     },
     {
@@ -1365495,13 +1365219,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 80975
+      "bytes": 81851
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14182,
-      "bytes": 666397
+      "bytes": 672347
     },
     {
       "path": "Patterns/patterns_dedup.json",
@@ -1365879,7 +1365603,7 @@
       "path": "offsets/offsets.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 14925
+      "bytes": 14865
     },
     {
       "path": "offsets/offsets.json",
