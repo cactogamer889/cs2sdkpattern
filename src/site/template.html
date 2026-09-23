@@ -787,6 +787,7 @@
 <script>
 const EMBEDDED = __DATA__;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const escAttr = esc;
 const hex = v => v == null || v === '' ? '' : '0x' + Number(v).toString(16).toUpperCase();
 
 let DATA = null, P, O, PB, BT, M, LG, CV, GE, VT, SC, EN, FE, WP, EG, CMP, MISSING, patternsList;
@@ -1057,7 +1058,7 @@ function tabCount(id) {
     case 'classes': return countClasses();
     case 'convars': return (CV.convar_count || 0) + (CV.command_count || 0);
     case 'netmessages': return countNetMessages();
-    case 'vtsec': return VT_STATS ? VT_STATS.vtables : 0; // sidebar badge = vtable count (13,100), not method count
+    case 'vtsec': return VT_STATS ? VT_STATS.vtables : '…'; // sidebar badge = vtable count (13,100), not method count
     case 'weapons': return WP?.weapon_count || 0;
     case 'gameevents': return GE.events?.length || 0;
     case 'entities': return EN.entities?.length || 0;
@@ -1067,7 +1068,7 @@ function tabCount(id) {
   }
 }
 // Registered interfaces only: synthetic:false entries of vtables.json (RTTI sweep entries are synthetic:true)
-function countInterfaces() { return VT_STATS ? VT_STATS.ifaces : 0; }
+function countInterfaces() { return VT_STATS ? VT_STATS.ifaces : '…'; }
 
 /* flat index of every vtable: [{ mod, cls, info, ms, slots, named, hx, rtti, vmod, hay }] — built once, never re-parsed */
 function vtInterfaces() { return VT_INDEX || []; }

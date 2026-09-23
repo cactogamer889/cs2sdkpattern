@@ -21,3 +21,18 @@ build/
 .obsidian/
 .opencode/
 site_export/
+
+# session scratch (needle derivation / IDA extracts)
+/_derive*.py
+/_derive_report*.json
+/_ida_*.json
+/_raw*.json
+/_missing_results.json
+/src/patterns/_missing_results.json
+/ms2_gate*.py
+/__pycache__/
+# root-level scratch (analysis helpers, dumps, probe output)
+/*.py
+/_*.txt
+/_*.json
+/*.log

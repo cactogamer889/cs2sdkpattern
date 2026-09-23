@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-09-23T17:33:00.749255400-03:00",
+  "generated_at": "2026-09-23T19:55:17.556167200-03:00",
   "build": 14182,
   "symbols": [
     {
@@ -793648,11 +793648,11 @@
       ]
     },
     {
-      "id": "cs2:vtable_method:client_dll:hooks_48895c24",
+      "id": "cs2:vtable_method:client_dll:client_set_signon_state",
       "kind": "v_table_method",
       "engine": "cs2",
-      "name": "hooks_48895C24",
-      "normalized_name": "hooks_48895c24",
+      "name": "client_set_signon_state",
+      "normalized_name": "client_set_signon_state",
       "namespace": "Source2Client002",
       "module": "client.dll",
       "status": "derived",
@@ -1142566,11 +1142566,11 @@
       ]
     },
     {
-      "id": "cs2:vtable_method:tier0_dll:i_cvar_48897424",
+      "id": "cs2:vtable_method:tier0_dll:cvar_find_first",
       "kind": "v_table_method",
       "engine": "cs2",
-      "name": "i_cvar_48897424",
-      "normalized_name": "i_cvar_48897424",
+      "name": "cvar_find_first",
+      "normalized_name": "cvar_find_first",
       "namespace": "VEngineCvar007",
       "module": "tier0.dll",
       "status": "derived",
@@ -1142591,11 +1142591,11 @@
       ]
     },
     {
-      "id": "cs2:vtable_method:tier0_dll:i_cvar_40535556",
+      "id": "cs2:vtable_method:tier0_dll:cvar_find_next",
       "kind": "v_table_method",
       "engine": "cs2",
-      "name": "i_cvar_40535556",
-      "normalized_name": "i_cvar_40535556",
+      "name": "cvar_find_next",
+      "normalized_name": "cvar_find_next",
       "namespace": "VEngineCvar007",
       "module": "tier0.dll",
       "status": "derived",
@@ -1163270,12 +1163270,15 @@
       "name": "ThinkReturn",
       "normalized_name": "thinkreturn",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 3421279
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "BA 04 00 00 00 FF 15 CE 35 49 01 84 C0 0F 84 C2 00 00 00 F6 47 38 01 0F 84 89 00 00 00",
+        "found": true,
+        "matches": 1,
+        "pattern": "BA 04 00 00 00 FF 15 B6 12 76 01 84 C0 0F 84 C2 00 00 00 F6 47 38 01 0F 84 89 00 00 00",
+        "pattern_synth": "BA 04 00 00 00 FF 15 B6 12 76 01 84 C0 0F 84 C2",
         "prototype": "char __fastcall ThinkReturn(__int64 a1, _DWORD *a2)",
         "resolve": "raw"
       },
@@ -1163287,13 +1163290,26 @@
           "path": "src/patterns/database.rs",
           "build": 14182
         }
-      ],
-      "evidence": [
+      ]
+    },
+    {
+      "id": "cs2:function:client_dll:thinkreturn",
+      "kind": "function",
+      "engine": "cs2",
+      "name": "ThinkReturn",
+      "normalized_name": "thinkreturn",
+      "module": "client.dll",
+      "status": "derived",
+      "address": {
+        "rva": 3421279
+      },
+      "sources": [
         {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14182
         }
       ]
     },
@@ -1176638,12 +1176654,15 @@
       "name": "ProcessServerInfo",
       "normalized_name": "processserverinfo",
       "module": "engine2.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 654640
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 89 5C 24 20 55 56 57 41 54 41 56 48 8D AC 24 10 FE FF FF 48 81 EC F0 02 00 00",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 20 55 56 57 41 54 41 56 48 8D 6C 24 C9 48 81 EC C0 00 00 00",
+        "pattern_synth": "48 89 5C 24 20 55 56 57 41 54 41 56 48 8D 6C 24",
         "prototype": "char __fastcall ProcessServerInfo(__int64 a1, __int64 a2)",
         "resolve": "raw"
       },
@@ -1176655,13 +1176674,26 @@
           "path": "src/patterns/database.rs",
           "build": 14182
         }
-      ],
-      "evidence": [
+      ]
+    },
+    {
+      "id": "cs2:function:engine2_dll:processserverinfo:2",
+      "kind": "function",
+      "engine": "cs2",
+      "name": "ProcessServerInfo",
+      "normalized_name": "processserverinfo",
+      "module": "engine2.dll",
+      "status": "derived",
+      "address": {
+        "rva": 654640
+      },
+      "sources": [
         {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
+          "id": "live:cs2:engine2_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "engine2.dll",
+          "build": 14182
         }
       ]
     },
@@ -1178008,12 +1178040,15 @@
       "name": "LoadShadersAndSetupModes",
       "normalized_name": "loadshadersandsetupmodes",
       "module": "materialsystem2.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 64768
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "44 89 44 24 18 48 89 54 24 10 53 55 56 41 55 48 81 EC 88 00 00 00 4C 8B E9 48 C7 44 24 60",
+        "found": true,
+        "matches": 1,
+        "pattern": "44 89 44 24 18 48 89 54 24 10 53 56 41 55 48 81 EC 90 00 00 00 4C 8B E9",
+        "pattern_synth": "44 89 44 24 18 48 89 54 24 10 53 56 41 55 48 81",
         "prototype": "__int64 __fastcall LoadShadersAndSetupModes(__int64 a1, __int64 a2, unsigned int a3)",
         "resolve": "raw"
       },
@@ -1178025,13 +1178060,26 @@
           "path": "src/patterns/database.rs",
           "build": 14182
         }
-      ],
-      "evidence": [
+      ]
+    },
+    {
+      "id": "cs2:function:materialsystem2_dll:loadshadersandsetupmodes",
+      "kind": "function",
+      "engine": "cs2",
+      "name": "LoadShadersAndSetupModes",
+      "normalized_name": "loadshadersandsetupmodes",
+      "module": "materialsystem2.dll",
+      "status": "derived",
+      "address": {
+        "rva": 64768
+      },
+      "sources": [
         {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
+          "id": "live:cs2:materialsystem2_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "materialsystem2.dll",
+          "build": 14182
         }
       ]
     },
@@ -1178042,12 +1178090,15 @@
       "name": "ApplyMaterialVarsForBatch",
       "normalized_name": "applymaterialvarsforbatch",
       "module": "materialsystem2.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 97040
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 53 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 78",
+        "found": true,
+        "matches": 1,
+        "pattern": "4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 53 55 56 57 41 56 48 81 EC A0 00 00 00",
+        "pattern_synth": "4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 53",
         "resolve": "raw"
       },
       "sources": [
@@ -1178057,14 +1178108,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -1186710,11 +1186753,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:ragebot_40554155",
+      "id": "cs2:pattern:client_dll:get_invalid_hitbox",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "ragebot_40554155",
-      "normalized_name": "ragebot_40554155",
+      "name": "get_invalid_hitbox",
+      "normalized_name": "get_invalid_hitbox",
       "module": "client.dll",
       "status": "verified",
       "address": {
@@ -1186729,7 +1186772,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:client.dll:ragebot_40554155",
+          "id": "pattern-db:client.dll:get_invalid_hitbox",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1186738,11 +1186781,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:inventory_85d20f88",
+      "id": "cs2:pattern:client_dll:inventory_destroy",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "inventory_85D20F88",
-      "normalized_name": "inventory_85d20f88",
+      "name": "inventory_destroy",
+      "normalized_name": "inventory_destroy",
       "module": "client.dll",
       "status": "verified",
       "address": {
@@ -1186757,7 +1186800,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:client.dll:inventory_85d20f88",
+          "id": "pattern-db:client.dll:inventory_destroy",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1186766,11 +1186809,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:inventory_4c8bdc55",
+      "id": "cs2:pattern:client_dll:inventory_update_weapon_rows",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "inventory_4C8BDC55",
-      "normalized_name": "inventory_4c8bdc55",
+      "name": "inventory_update_weapon_rows",
+      "normalized_name": "inventory_update_weapon_rows",
       "module": "client.dll",
       "status": "verified",
       "address": {
@@ -1186785,7 +1186828,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:client.dll:inventory_4c8bdc55",
+          "id": "pattern-db:client.dll:inventory_update_weapon_rows",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1186794,11 +1186837,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:tier0_dll:i_cvar_48897424",
+      "id": "cs2:pattern:tier0_dll:cvar_find_first",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "i_cvar_48897424",
-      "normalized_name": "i_cvar_48897424",
+      "name": "cvar_find_first",
+      "normalized_name": "cvar_find_first",
       "module": "tier0.dll",
       "status": "verified",
       "address": {
@@ -1186813,7 +1186856,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:tier0.dll:i_cvar_48897424",
+          "id": "pattern-db:tier0.dll:cvar_find_first",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1186822,11 +1186865,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:tier0_dll:i_cvar_40535556",
+      "id": "cs2:pattern:tier0_dll:cvar_find_next",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "i_cvar_40535556",
-      "normalized_name": "i_cvar_40535556",
+      "name": "cvar_find_next",
+      "normalized_name": "cvar_find_next",
       "module": "tier0.dll",
       "status": "verified",
       "address": {
@@ -1186841,7 +1186884,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:tier0.dll:i_cvar_40535556",
+          "id": "pattern-db:tier0.dll:cvar_find_next",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1186850,11 +1186893,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:tier0_dll:i_cvar_48895c24",
+      "id": "cs2:pattern:tier0_dll:geticvarfactory",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "i_cvar_48895C24",
-      "normalized_name": "i_cvar_48895c24",
+      "name": "GetICVarFactory",
+      "normalized_name": "geticvarfactory",
       "module": "tier0.dll",
       "status": "verified",
       "address": {
@@ -1186869,7 +1186912,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:tier0.dll:i_cvar_48895c24",
+          "id": "pattern-db:tier0.dll:geticvarfactory",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1186878,11 +1186921,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:hooks_48895c24",
+      "id": "cs2:pattern:client_dll:client_set_signon_state",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "hooks_48895C24",
-      "normalized_name": "hooks_48895c24",
+      "name": "client_set_signon_state",
+      "normalized_name": "client_set_signon_state",
       "module": "client.dll",
       "status": "verified",
       "address": {
@@ -1186897,7 +1186940,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:client.dll:hooks_48895c24",
+          "id": "pattern-db:client.dll:client_set_signon_state",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1186906,11 +1186949,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:scenesystem_dll:hooks_488bc453",
+      "id": "cs2:pattern:scenesystem_dll:animatable_scene_object_update",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "hooks_488BC453",
-      "normalized_name": "hooks_488bc453",
+      "name": "animatable_scene_object_update",
+      "normalized_name": "animatable_scene_object_update",
       "module": "scenesystem.dll",
       "status": "verified",
       "address": {
@@ -1186925,7 +1186968,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:scenesystem.dll:hooks_488bc453",
+          "id": "pattern-db:scenesystem.dll:animatable_scene_object_update",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1186934,11 +1186977,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:hooks_488915",
+      "id": "cs2:pattern:client_dll:set_glocals_handler",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "hooks_488915??",
-      "normalized_name": "hooks_488915",
+      "name": "set_glocals_handler",
+      "normalized_name": "set_glocals_handler",
       "module": "client.dll",
       "status": "verified",
       "address": {
@@ -1186953,7 +1186996,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:client.dll:hooks_488915",
+          "id": "pattern-db:client.dll:set_glocals_handler",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1186962,11 +1187005,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:engine2_dll:interfaces_488d0d",
+      "id": "cs2:pattern:engine2_dll:onloopactivate",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "interfaces_488D0D??",
-      "normalized_name": "interfaces_488d0d",
+      "name": "OnLoopActivate",
+      "normalized_name": "onloopactivate",
       "module": "engine2.dll",
       "status": "verified",
       "address": {
@@ -1186981,7 +1187024,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:engine2.dll:interfaces_488d0d",
+          "id": "pattern-db:engine2.dll:onloopactivate",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1186990,11 +1187033,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:crc_48895c24",
+      "id": "cs2:pattern:client_dll:protobuf_serialize_to_array",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "CRC_48895C24",
-      "normalized_name": "crc_48895c24",
+      "name": "protobuf_serialize_to_array",
+      "normalized_name": "protobuf_serialize_to_array",
       "module": "client.dll",
       "status": "verified",
       "address": {
@@ -1187009,7 +1187052,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:client.dll:crc_48895c24",
+          "id": "pattern-db:client.dll:protobuf_serialize_to_array",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1187018,11 +1187061,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:entity_e8____41",
+      "id": "cs2:pattern:client_dll:setup_bone_matrices",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "entity_E8????41",
-      "normalized_name": "entity_e8____41",
+      "name": "setup_bone_matrices",
+      "normalized_name": "setup_bone_matrices",
       "module": "client.dll",
       "status": "verified",
       "address": {
@@ -1187037,7 +1187080,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:client.dll:entity_e8____41",
+          "id": "pattern-db:client.dll:setup_bone_matrices",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1187046,11 +1187089,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:ccsgoinput_85d2753d",
+      "id": "cs2:pattern:client_dll:ccsgoinput_store_sample",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "ccsgoinput_85D2753D",
-      "normalized_name": "ccsgoinput_85d2753d",
+      "name": "ccsgoinput_store_sample",
+      "normalized_name": "ccsgoinput_store_sample",
       "module": "client.dll",
       "status": "verified",
       "address": {
@@ -1187065,7 +1187108,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:client.dll:ccsgoinput_85d2753d",
+          "id": "pattern-db:client.dll:ccsgoinput_store_sample",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1187074,11 +1187117,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:ccsgoinput_4c8bc185",
+      "id": "cs2:pattern:client_dll:ccsgoinput_get_sample",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "ccsgoinput_4C8BC185",
-      "normalized_name": "ccsgoinput_4c8bc185",
+      "name": "ccsgoinput_get_sample",
+      "normalized_name": "ccsgoinput_get_sample",
       "module": "client.dll",
       "status": "verified",
       "address": {
@@ -1187093,7 +1187136,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:client.dll:ccsgoinput_4c8bc185",
+          "id": "pattern-db:client.dll:ccsgoinput_get_sample",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1187102,11 +1187145,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:cgametracemanager_488bc444",
+      "id": "cs2:pattern:client_dll:trace_penetrate",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "cgametracemanager_488BC444",
-      "normalized_name": "cgametracemanager_488bc444",
+      "name": "trace_penetrate",
+      "normalized_name": "trace_penetrate",
       "module": "client.dll",
       "status": "verified",
       "address": {
@@ -1187121,7 +1187164,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:client.dll:cgametracemanager_488bc444",
+          "id": "pattern-db:client.dll:trace_penetrate",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1187130,39 +1187173,11 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:cgametracemanager_48895424",
+      "id": "cs2:pattern:particles_dll:murmur_hash2",
       "kind": "pattern",
       "engine": "cs2",
-      "name": "cgametracemanager_48895424",
-      "normalized_name": "cgametracemanager_48895424",
-      "module": "client.dll",
-      "status": "verified",
-      "address": {
-        "rva": 10587376
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 F0 DB FF FF B8 10 25 00 00 E8 ? ? ? ? 48 2B E0 48 8D 05 ? ? ? ?",
-        "pattern_synth": "48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 F0 DB FF FF",
-        "resolve": "raw"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:client.dll:cgametracemanager_48895424",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "id": "cs2:pattern:particles_dll:imaterialsystem_48895c24",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "imaterialsystem_48895C24",
-      "normalized_name": "imaterialsystem_48895c24",
+      "name": "murmur_hash2",
+      "normalized_name": "murmur_hash2",
       "module": "particles.dll",
       "status": "verified",
       "address": {
@@ -1187177,7 +1187192,7 @@
       },
       "sources": [
         {
-          "id": "pattern-db:particles.dll:imaterialsystem_48895c24",
+          "id": "pattern-db:particles.dll:murmur_hash2",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1668061,7 +1668076,7 @@
     },
     {
       "from": "cs2:vtable:client_dll:source2client002",
-      "to": "cs2:vtable_method:client_dll:hooks_48895c24",
+      "to": "cs2:vtable_method:client_dll:client_set_signon_state",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1873051,7 +1873066,7 @@
     },
     {
       "from": "cs2:vtable:tier0_dll:venginecvar007",
-      "to": "cs2:vtable_method:tier0_dll:i_cvar_48897424",
+      "to": "cs2:vtable_method:tier0_dll:cvar_find_first",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1873066,7 +1873081,7 @@
     },
     {
       "from": "cs2:vtable:tier0_dll:venginecvar007",
-      "to": "cs2:vtable_method:tier0_dll:i_cvar_40535556",
+      "to": "cs2:vtable_method:tier0_dll:cvar_find_next",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1885335,6 +1885350,21 @@
       ]
     },
     {
+      "from": "cs2:function:client_dll:thinkreturn",
+      "to": "cs2:pattern:client_dll:thinkreturn",
+      "kind": "resolved_by_pattern",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
       "from": "cs2:module:client_dll:client_dll",
       "to": "cs2:pattern:client_dll:cattributestringfill",
       "kind": "contains",
@@ -1893090,6 +1893120,21 @@
       ]
     },
     {
+      "from": "cs2:function:engine2_dll:processserverinfo:2",
+      "to": "cs2:pattern:engine2_dll:processserverinfo:2",
+      "kind": "resolved_by_pattern",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:engine2_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "engine2.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
       "from": "cs2:module:engine2_dll:engine2_dll",
       "to": "cs2:pattern:engine2_dll:cvar_registerconcommand",
       "kind": "contains",
@@ -1893873,6 +1893918,21 @@
       "from": "cs2:module:materialsystem2_dll:materialsystem2_dll",
       "to": "cs2:pattern:materialsystem2_dll:loadshadersandsetupmodes",
       "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:materialsystem2_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "materialsystem2.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "from": "cs2:function:materialsystem2_dll:loadshadersandsetupmodes",
+      "to": "cs2:pattern:materialsystem2_dll:loadshadersandsetupmodes",
+      "kind": "resolved_by_pattern",
       "status": "derived",
       "sources": [
         {
@@ -1898731,7 +1898791,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:ragebot_40554155",
+      "to": "cs2:pattern:client_dll:get_invalid_hitbox",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898746,7 +1898806,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:inventory_85d20f88",
+      "to": "cs2:pattern:client_dll:inventory_destroy",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898761,7 +1898821,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:inventory_4c8bdc55",
+      "to": "cs2:pattern:client_dll:inventory_update_weapon_rows",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898776,7 +1898836,7 @@
     },
     {
       "from": "cs2:module:tier0_dll:tier0_dll",
-      "to": "cs2:pattern:tier0_dll:i_cvar_48897424",
+      "to": "cs2:pattern:tier0_dll:cvar_find_first",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898791,7 +1898851,7 @@
     },
     {
       "from": "cs2:module:tier0_dll:tier0_dll",
-      "to": "cs2:pattern:tier0_dll:i_cvar_40535556",
+      "to": "cs2:pattern:tier0_dll:cvar_find_next",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898806,7 +1898866,7 @@
     },
     {
       "from": "cs2:module:tier0_dll:tier0_dll",
-      "to": "cs2:pattern:tier0_dll:i_cvar_48895c24",
+      "to": "cs2:pattern:tier0_dll:geticvarfactory",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898821,7 +1898881,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:hooks_48895c24",
+      "to": "cs2:pattern:client_dll:client_set_signon_state",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898836,7 +1898896,7 @@
     },
     {
       "from": "cs2:module:scenesystem_dll:scenesystem_dll",
-      "to": "cs2:pattern:scenesystem_dll:hooks_488bc453",
+      "to": "cs2:pattern:scenesystem_dll:animatable_scene_object_update",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898851,7 +1898911,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:hooks_488915",
+      "to": "cs2:pattern:client_dll:set_glocals_handler",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898866,7 +1898926,7 @@
     },
     {
       "from": "cs2:module:engine2_dll:engine2_dll",
-      "to": "cs2:pattern:engine2_dll:interfaces_488d0d",
+      "to": "cs2:pattern:engine2_dll:onloopactivate",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898881,7 +1898941,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:crc_48895c24",
+      "to": "cs2:pattern:client_dll:protobuf_serialize_to_array",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898896,7 +1898956,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:entity_e8____41",
+      "to": "cs2:pattern:client_dll:setup_bone_matrices",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898911,7 +1898971,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:ccsgoinput_85d2753d",
+      "to": "cs2:pattern:client_dll:ccsgoinput_store_sample",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898926,7 +1898986,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:ccsgoinput_4c8bc185",
+      "to": "cs2:pattern:client_dll:ccsgoinput_get_sample",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898941,22 +1899001,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:cgametracemanager_488bc444",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
-          "build": 14182
-        }
-      ]
-    },
-    {
-      "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:cgametracemanager_48895424",
+      "to": "cs2:pattern:client_dll:trace_penetrate",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1898971,7 +1899016,7 @@
     },
     {
       "from": "cs2:module:particles_dll:particles_dll",
-      "to": "cs2:pattern:particles_dll:imaterialsystem_48895c24",
+      "to": "cs2:pattern:particles_dll:murmur_hash2",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1900805,16 +1900850,16 @@
       "name": "analysis",
       "status": "passed",
       "counts": {
-        "relations": 47352,
-        "symbols": 46909
+        "relations": 47354,
+        "symbols": 46911
       }
     },
     {
       "name": "patterns",
       "status": "passed",
       "counts": {
-        "found": 788,
-        "total": 793
+        "found": 791,
+        "total": 792
       }
     },
     {
@@ -1900830,13 +1900875,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 99285
+      "bytes": 99512
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14182,
-      "bytes": 819473
+      "bytes": 822434
     },
     {
       "path": "Patterns/patterns_dedup.json",
@@ -1901196,13 +1901241,13 @@
       "path": "interfaces/interfaces.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 465683
+      "bytes": 465691
     },
     {
       "path": "interfaces/vtables.json",
       "status": "passed",
       "build": 14182,
-      "bytes": 33607928
+      "bytes": 33607944
     },
     {
       "path": "macros.hpp",

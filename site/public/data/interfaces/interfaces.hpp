@@ -575,7 +575,7 @@ namespace ifc {
             static constexpr std::size_t kMethod33Slot = 33;
             static constexpr std::size_t kMethod34Slot = 34;
             static constexpr std::size_t kMethod35Slot = 35;
-            static constexpr std::size_t khooks_48895C24Slot = 36;
+            static constexpr std::size_t kclient_set_signon_stateSlot = 36;
             static constexpr std::size_t kMethod37Slot = 37;
             static constexpr std::size_t kMethod38Slot = 38;
             static constexpr std::size_t kMethod39Slot = 39;
@@ -7370,8 +7370,8 @@ namespace ifc {
             static constexpr std::size_t kMethod9Slot = 9;
             static constexpr std::size_t kMethod10Slot = 10;
             static constexpr std::size_t kMethod11Slot = 11;
-            static constexpr std::size_t ki_cvar_48897424Slot = 12;
-            static constexpr std::size_t ki_cvar_40535556Slot = 13;
+            static constexpr std::size_t kcvar_find_firstSlot = 12;
+            static constexpr std::size_t kcvar_find_nextSlot = 13;
             static constexpr std::size_t kMethod14Slot = 14;
             static constexpr std::size_t kMethod15Slot = 15;
             static constexpr std::size_t kMethod16Slot = 16;
