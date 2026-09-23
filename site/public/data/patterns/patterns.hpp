@@ -474,10 +474,13 @@ namespace pattern {
         inline constexpr std::string_view DisablePvsAccessor = "48 8D 0D ? ? ? ? 33 D2 FF 50 30 48 8B CF C7";
         inline constexpr std::string_view Engine_Disconnect_main = "48 89 5C 24 20 55 57 41 54 48 8B EC 48 83 EC 70";
         inline constexpr std::string_view Engine_GetLevelName = "48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D 05 ? ? ? ? 48 83 C4 28 C3 48 8B 0D ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B";
+        inline constexpr std::string_view Engine_GetLevelNameShort = "48 8D 15 ? ? ? ? 89 5F 30 48 8B CD FF 15 EA";
         inline constexpr std::string_view Engine_HLTVClient_ExecuteStringCommand = "40 53 56 48 81 EC 48 07 00 00 48 8B F1 48 8B DA";
         inline constexpr std::string_view Engine_HostStateMgr_QueueNewRequest = "48 89 6C 24 18 48 89 7C 24 20 41 56 48 83 EC 30 48 8B EA 48";
         inline constexpr std::string_view Engine_IsConnected = "48 8B 05 ? ? ? ? 48 85 C0 74 0B 83 B8 30 02 00 00 02 0F";
+        inline constexpr std::string_view Engine_LoadGameInfo = "4C 8B C0 48 8D 0D ? ? ? ? 48 8B D6 FF 15 D3";
         inline constexpr std::string_view Engine_MountAddon = "48 85 D2 0F 84 ? ? ? ? 48 8B C4 44 88 40 18";
+        inline constexpr std::string_view Engine_NetTimeoutDisconnect = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B D9 E8 C9";
         inline constexpr std::string_view Engine_NetworkGameClient_Connect = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 44 89 81 3C";
         inline constexpr std::string_view Engine_RegisterConCommand = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 09";
         inline constexpr std::string_view Engine_RegisterConVar = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 81 EC D0 00 00";
@@ -499,6 +502,7 @@ namespace pattern {
         inline constexpr std::string_view ProcessTick = "48 89 5C 24 20 55 57 41 57 48 81 EC F0 00 00 00";
         inline constexpr std::string_view ReplyConnection = "48 8B C4 55 41 55 41 56 41 57 48 8D A8 F8 FE FF";
         inline constexpr std::string_view RunPrediction = "40 55 41 56 48 83 EC 68 80 B9 00 01 00 00 00 8B";
+        inline constexpr std::string_view SendMovePacket = "48 89 4C 24 48 4C 8D 05 ? ? ? ? 8B 0D 3A 6F";
         inline constexpr std::string_view SendSnapshot = "48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 56";
         inline constexpr std::string_view Tokenize = "48 89 6C 24 20 4C 89 44 24 18 56 57 41 54 41 56";
         inline constexpr std::string_view WriteUpdateMessageAtTick = "44 89 4C 24 20 44 89 44 24 18 48 89 4C 24 08 55 53 56 57 41 54 41 55 41 57 48 8D 6C";

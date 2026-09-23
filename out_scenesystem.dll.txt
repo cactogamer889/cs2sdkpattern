@@ -1,0 +1,8 @@
+INST:scenesystem.dll
+OK|pSS|0x1800076a0|4c 8d 05 09 3c 5e 00 48 8d 15 f2 b5 0d 00 48 8d 0d 8b b6 91 00 e9 66 02 4c 00 cc cc cc cc cc cc|SceneSystem_002
+OK|DrawAgg|0x1800392b0|48 8b c4 44 89 48 20 48 89 48 08 55 53 48 8d a8 d8 fe ff ff 48 81 ec 18 02 00 00 48 89 70 e8 41|CAggregateSceneObject::GatherData(700): 
+OK|UpdLight|0x1800524d0|4c 89 4c 24 20 4c 89 44 24 18 55 57 41 54 41 55 41 56 41 57 48 8d ac 24 98 fc ff ff 48 81 ec 68|UpdateAOProxySceneObject
+MISS|skybox
+MISS|scnobj
+MISS|DbgDraw
+END:scenesystem.dll

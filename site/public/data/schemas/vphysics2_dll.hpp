@@ -3,7 +3,7 @@
 // module:        vphysics2.dll
 // classes:       117
 // enums:         5
-// generated_at:  2026-09-23T04:05:35.206069300+00:00
+// generated_at:  2026-09-23T04:20:19.470469200+00:00
 //
 // Use:
 //   auto* pawn = reinterpret_cast<C_CSPlayerPawn*>(addr);
@@ -170,27 +170,190 @@ namespace vphysics2 {
         GENERIC_SHAPE_HULL = 0x4,
     };
 
-    // FeCtrlSoftOffset_t
-    //   fields: 4
-    //   size: 0x14
+    // FeMorphLayerDepr_t
+    //   fields: 8
+    //   size: 0x90
     //   @MGetKV3ClassDefaults
-    class FeCtrlSoftOffset_t {
+    class FeMorphLayerDepr_t {
     public:
-        SCHEMA_FIELD(std::uint16_t                   , nCtrlParent                                     , 0x0) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nCtrlChild                                      , 0x2) // uint16
-        SCHEMA_FIELD(::Vector                        , vOffset                                         , 0x4) // Vector
-        SCHEMA_FIELD(float                           , flAlpha                                         , 0x10) // float32
+        SCHEMA_FIELD(::CUtlString                    , m_Name                                          , 0x0) // CUtlString
+        SCHEMA_FIELD(std::uint32_t                   , m_nNameHash                                     , 0x8) // uint32
+        SCHEMA_FIELD(CUtlVector<uint16>              , m_Nodes                                         , 0x10) // CUtlVector<uint16>
+        SCHEMA_FIELD(CUtlVector<Vector>              , m_InitPos                                       , 0x28) // CUtlVector<Vector>
+        SCHEMA_FIELD(CUtlVector<float32>             , m_Gravity                                       , 0x40) // CUtlVector<float32>
+        SCHEMA_FIELD(CUtlVector<float32>             , m_GoalStrength                                  , 0x58) // CUtlVector<float32>
+        SCHEMA_FIELD(CUtlVector<float32>             , m_GoalDamping                                   , 0x70) // CUtlVector<float32>
+        SCHEMA_FIELD(std::uint32_t                   , m_nFlags                                        , 0x88) // uint32
     };
 
-    // FeBandBendLimit_t
-    //   fields: 3
-    //   size: 0x14
+    // FeAntiTunnelProbeBuild_t
+    //   fields: 7
+    //   size: 0x30
     //   @MGetKV3ClassDefaults
-    class FeBandBendLimit_t {
+    class FeAntiTunnelProbeBuild_t {
     public:
-        SCHEMA_FIELD(float                           , flDistMin                                       , 0x0) // float32
-        SCHEMA_FIELD(float                           , flDistMax                                       , 0x4) // float32
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x8) // uint16[6]
+        SCHEMA_FIELD(float                           , flWeight                                        , 0x0) // float32
+        SCHEMA_FIELD(float                           , flActivationDistance                            , 0x4) // float32
+        SCHEMA_FIELD(float                           , flBias                                          , 0x8) // float32
+        SCHEMA_FIELD(float                           , flCurvature                                     , 0xC) // float32
+        SCHEMA_FIELD(std::uint32_t                   , nFlags                                          , 0x10) // uint32
+        SCHEMA_FIELD(std::uint16_t                   , nProbeNode                                      , 0x14) // uint16
+        SCHEMA_FIELD(CUtlVector<uint16>              , targetNodes                                     , 0x18) // CUtlVector<uint16>
+    };
+
+    // RnCapsuleDesc_t
+    //   fields: 1
+    //   size: 0x38
+    //   @MGetKV3ClassDefaults
+    class RnCapsuleDesc_t {
+    public:
+        SCHEMA_FIELD(RnCapsule_t                     , m_Capsule                                       , 0x18) // RnCapsule_t
+    };
+
+    // FeWeightedNode_t
+    //   fields: 2
+    //   size: 0x4
+    //   @MGetKV3ClassDefaults
+    class FeWeightedNode_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nWeight                                         , 0x2) // uint16
+    };
+
+    // FeFitInfluence_t
+    //   fields: 3
+    //   size: 0xC
+    //   @MGetKV3ClassDefaults
+    class FeFitInfluence_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , nVertexNode                                     , 0x0) // uint32
+        SCHEMA_FIELD(float                           , flWeight                                        , 0x4) // float32
+        SCHEMA_FIELD(std::uint32_t                   , nMatrixNode                                     , 0x8) // uint32
+    };
+
+    // FeAntiTunnelProbe_t
+    //   fields: 8
+    //   size: 0x1C
+    //   @MGetKV3ClassDefaults
+    class FeAntiTunnelProbe_t {
+    public:
+        SCHEMA_FIELD(float                           , flWeight                                        , 0x0) // float32
+        SCHEMA_FIELD(std::uint32_t                   , nFlags                                          , 0x4) // uint32
+        SCHEMA_FIELD(std::uint16_t                   , nProbeNode                                      , 0x8) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nCount                                          , 0xA) // uint16
+        SCHEMA_FIELD(std::uint32_t                   , nBegin                                          , 0xC) // uint32
+        SCHEMA_FIELD(float                           , flActivationDistance                            , 0x10) // float32
+        SCHEMA_FIELD(float                           , flCurvatureRadius                               , 0x14) // float32
+        SCHEMA_FIELD(float                           , flBias                                          , 0x18) // float32
+    };
+
+    // IPhysicsMotionController
+    //   fields: 0
+    //   size: 0x8
+    class IPhysicsMotionController {
+    public:
+    };
+
+    // FeNodeWindBase_t
+    //   fields: 4
+    //   size: 0x8
+    //   @MGetKV3ClassDefaults
+    class FeNodeWindBase_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNodeX0                                         , 0x0) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nNodeX1                                         , 0x2) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nNodeY0                                         , 0x4) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nNodeY1                                         , 0x6) // uint16
+    };
+
+    // RnCapsule_t
+    //   fields: 2
+    //   size: 0x1C
+    //   @MGetKV3ClassDefaults
+    class RnCapsule_t {
+    public:
+        SCHEMA_FIELD(::Vector                        , m_vCenter                                       , 0x0) // Vector[2]
+        SCHEMA_FIELD(float                           , m_flRadius                                      , 0x18) // float32
+    };
+
+    // FeProxyVertexMap_t
+    //   fields: 2
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class FeProxyVertexMap_t {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_Name                                          , 0x0) // CUtlString
+        SCHEMA_FIELD(float                           , m_flWeight                                      , 0x8) // float32
+    };
+
+    // RnWing_t
+    //   fields: 1
+    //   size: 0xC
+    //   @MGetKV3ClassDefaults
+    class RnWing_t {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nIndex                                        , 0x0) // int32[3]
+    };
+
+    // CFeNamedJiggleBone
+    //   fields: 4
+    //   size: 0xD0
+    //   @MGetKV3ClassDefaults
+    class CFeNamedJiggleBone {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_strParentBone                                 , 0x0) // CUtlString
+        SCHEMA_FIELD(CTransform                      , m_transform                                     , 0x10) // CTransform
+        SCHEMA_FIELD(std::uint32_t                   , m_nJiggleParent                                 , 0x30) // uint32
+        SCHEMA_FIELD(CFeJiggleBone                   , m_jiggleBone                                    , 0x34) // CFeJiggleBone
+    };
+
+    // OldFeEdge_t
+    //   fields: 12
+    //   size: 0x48
+    //   @MGetKV3ClassDefaults
+    class OldFeEdge_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flK                                           , 0x0) // float32[3]
+        SCHEMA_FIELD(float                           , invA                                            , 0xC) // float32
+        SCHEMA_FIELD(float                           , t                                               , 0x10) // float32
+        SCHEMA_FIELD(float                           , flThetaRelaxed                                  , 0x14) // float32
+        SCHEMA_FIELD(float                           , flThetaFactor                                   , 0x18) // float32
+        SCHEMA_FIELD(float                           , c01                                             , 0x1C) // float32
+        SCHEMA_FIELD(float                           , c02                                             , 0x20) // float32
+        SCHEMA_FIELD(float                           , c03                                             , 0x24) // float32
+        SCHEMA_FIELD(float                           , c04                                             , 0x28) // float32
+        SCHEMA_FIELD(float                           , flAxialModelDist                                , 0x2C) // float32
+        SCHEMA_FIELD(float                           , flAxialModelWeights                             , 0x30) // float32[4]
+        SCHEMA_FIELD(std::uint16_t                   , m_nNode                                         , 0x40) // uint16[4]
+    };
+
+    // FeAnimStrayRadius_t
+    //   fields: 3
+    //   size: 0xC
+    //   @MGetKV3ClassDefaults
+    class FeAnimStrayRadius_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[2]
+        SCHEMA_FIELD(float                           , flMaxDist                                       , 0x4) // float32
+        SCHEMA_FIELD(float                           , flRelaxationFactor                              , 0x8) // float32
+    };
+
+    // vphysics_save_ragdoll_control_t
+    //   fields: 10
+    //   size: 0x38
+    //   @MGetKV3ClassDefaults
+    class vphysics_save_ragdoll_control_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flMinSpringFrequency                          , 0x0) // float32
+        SCHEMA_FIELD(float                           , m_flMaxSpringFrequency                          , 0x4) // float32
+        SCHEMA_FIELD(float                           , m_flMaxStretch                                  , 0x8) // float32
+        SCHEMA_FIELD(bool                            , m_bSolidCollisionAtZeroWeight                   , 0xC) // bool
+        SCHEMA_FIELD(bool                            , m_bRequiresDynamicBodies                        , 0xD) // bool
+        SCHEMA_FIELD(bool                            , m_bIgnoreTeleport                               , 0xE) // bool
+        SCHEMA_FIELD(::Vector                        , m_vLinearVelocityAccumulator                    , 0x10) // Vector
+        SCHEMA_FIELD(RotationVector                  , m_vAngularVelocityAccumulator                   , 0x1C) // RotationVector
+        SCHEMA_FIELD(::Vector                        , m_vForceAccumulator                             , 0x28) // Vector
+        SCHEMA_FIELD(std::int32_t                    , m_nBodyCount                                    , 0x34) // int32
     };
 
     // FeBuildSDFRigid_t
@@ -204,88 +367,14 @@ namespace vphysics2 {
         SCHEMA_FIELD(std::uint32_t                   , m_nAntitunnelGroupBits                          , 0x58) // uint32
     };
 
-    // RnSoftbodySpring_t
+    // FeSimdPrism_t
     //   fields: 2
-    //   size: 0x8
-    //   @MGetKV3ClassDefaults
-    class RnSoftbodySpring_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , m_nParticle                                     , 0x0) // uint16[2]
-        SCHEMA_FIELD(float                           , m_flLength                                      , 0x4) // float32
-    };
-
-    // FeSourceEdge_t
-    //   fields: 1
-    //   size: 0x4
-    //   @MGetKV3ClassDefaults
-    class FeSourceEdge_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[2]
-    };
-
-    // IPhysicsRagdollControl
-    //   fields: 0
-    //   size: 0x8
-    class IPhysicsRagdollControl {
-    public:
-    };
-
-    // FeNodeReverseOffset_t
-    //   fields: 3
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class FeNodeReverseOffset_t {
-    public:
-        SCHEMA_FIELD(::Vector                        , vOffset                                         , 0x0) // Vector
-        SCHEMA_FIELD(std::uint16_t                   , nBoneCtrl                                       , 0xC) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nTargetNode                                     , 0xE) // uint16
-    };
-
-    // CollisionDetailLayerInfo_t
-    //   fields: 6
     //   size: 0x40
     //   @MGetKV3ClassDefaults
-    //   @MVDataOutlinerLeafNameFn
-    class CollisionDetailLayerInfo_t {
+    class FeSimdPrism_t {
     public:
-        SCHEMA_FIELD(::CUtlString                    , m_sDescription                                  , 0x0) // CUtlString [MPropertyFriendlyName, MPropertyDescription]
-        SCHEMA_FIELD(::CUtlString                    , m_sFriendlyName                                 , 0x8) // CUtlString [MPropertyFriendlyName, MPropertyDescription]
-        SCHEMA_FIELD(bool                            , m_bIsQueryOnly                                  , 0x10) // bool [MPropertyDescription]
-        SCHEMA_FIELD(::CUtlString                    , m_sParentDetailLayer                            , 0x18) // CUtlString [MPropertyDescription]
-        SCHEMA_FIELD(CUtlVector<CollisionDetailLayerInfo_t_Name_t>, m_vecSubtreeDetailLayers                        , 0x20) // CUtlVector<CollisionDetailLayerInfo_t::Name_t> [MPropertySuppressField]
-        SCHEMA_FIELD(bool                            , m_bNotPickable                                  , 0x38) // bool [MPropertySuppressField]
-    };
-
-    // IPhysicsPlayerController
-    //   fields: 0
-    //   size: 0x8
-    class IPhysicsPlayerController {
-    public:
-    };
-
-    // FeSimdRodConstraintAnim_t
-    //   fields: 3
-    //   size: 0x30
-    //   @MGetKV3ClassDefaults
-    class FeSimdRodConstraintAnim_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4][2]
-        SCHEMA_FIELD(fltx4                           , f4Weight0                                       , 0x10) // fltx4
-        SCHEMA_FIELD(fltx4                           , f4RelaxationFactor                              , 0x20) // fltx4
-    };
-
-    // FeVertexMapBuild_t
-    //   fields: 6
-    //   size: 0x30
-    //   @MGetKV3ClassDefaults
-    class FeVertexMapBuild_t {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_VertexMapName                                 , 0x0) // CUtlString
-        SCHEMA_FIELD(std::uint32_t                   , m_nNameHash                                     , 0x8) // uint32
-        SCHEMA_FIELD(::Color                         , m_Color                                         , 0xC) // Color
-        SCHEMA_FIELD(float                           , m_flVolumetricSolveStrength                     , 0x10) // float32
-        SCHEMA_FIELD(std::int32_t                    , m_nScaleSourceNode                              , 0x14) // int32
-        SCHEMA_FIELD(CUtlVector<float32>             , m_Weights                                       , 0x18) // CUtlVector<float32>
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4][6]
+        SCHEMA_FIELD(fltx4                           , flVolume                                        , 0x30) // fltx4
     };
 
     // PhysFeModelDesc_t
@@ -409,433 +498,24 @@ namespace vphysics2 {
         SCHEMA_FIELD(std::uint16_t                   , m_nQuadVelocitySmoothIterations                 , 0x726) // uint16
     };
 
-    // FeEffectDesc_t
-    //   fields: 4
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class FeEffectDesc_t {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , sName                                           , 0x0) // CUtlString
-        SCHEMA_FIELD(std::uint32_t                   , nNameHash                                       , 0x8) // uint32
-        SCHEMA_FIELD(std::int32_t                    , nType                                           , 0xC) // int32
-        SCHEMA_FIELD(KeyValues3                      , m_Params                                        , 0x10) // KeyValues3
-    };
-
-    // FeBoxRigid_t
-    //   fields: 6
-    //   size: 0x40
-    //   @MGetKV3ClassDefaults
-    class FeBoxRigid_t {
-    public:
-        SCHEMA_FIELD(CTransform                      , tmFrame2                                        , 0x0) // CTransform
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x20) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nCollisionMask                                  , 0x22) // uint16
-        SCHEMA_FIELD(::Vector                        , vSize                                           , 0x24) // Vector
-        SCHEMA_FIELD(std::uint16_t                   , nVertexMapIndex                                 , 0x30) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nFlags                                          , 0x32) // uint16
-    };
-
-    // FeHingeLimitBuild_t
-    //   fields: 4
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class FeHingeLimitBuild_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[6]
-        SCHEMA_FIELD(std::uint32_t                   , nFlags                                          , 0xC) // uint32
-        SCHEMA_FIELD(float                           , flLimitCW                                       , 0x10) // float32
-        SCHEMA_FIELD(float                           , flLimitCCW                                      , 0x14) // float32
-    };
-
-    // FeBuildBoxRigid_t
-    //   fields: 3
-    //   size: 0x50
-    //   @MGetKV3ClassDefaults
-    class FeBuildBoxRigid_t {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nPriority                                     , 0x40) // int32
-        SCHEMA_FIELD(std::uint32_t                   , m_nVertexMapHash                                , 0x44) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nAntitunnelGroupBits                          , 0x48) // uint32
-    };
-
-    // FeVertexMapDesc_t
+    // RnMesh_t
     //   fields: 12
-    //   size: 0x38
+    //   size: 0xC0
     //   @MGetKV3ClassDefaults
-    class FeVertexMapDesc_t {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , sName                                           , 0x0) // CUtlString
-        SCHEMA_FIELD(std::uint32_t                   , nNameHash                                       , 0x8) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , nColor                                          , 0xC) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , nFlags                                          , 0x10) // uint32
-        SCHEMA_FIELD(std::uint16_t                   , nVertexBase                                     , 0x14) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nVertexCount                                    , 0x16) // uint16
-        SCHEMA_FIELD(std::uint32_t                   , nMapOffset                                      , 0x18) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , nNodeListOffset                                 , 0x1C) // uint32
-        SCHEMA_FIELD(::Vector                        , vCenterOfMass                                   , 0x20) // Vector
-        SCHEMA_FIELD(float                           , flVolumetricSolveStrength                       , 0x2C) // float32
-        SCHEMA_FIELD(std::int16_t                    , nScaleSourceNode                                , 0x30) // int16
-        SCHEMA_FIELD(std::uint16_t                   , nNodeListCount                                  , 0x32) // uint16
-    };
-
-    // FeCtrlOsOffset_t
-    //   fields: 2
-    //   size: 0x4
-    //   @MGetKV3ClassDefaults
-    class FeCtrlOsOffset_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nCtrlParent                                     , 0x0) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nCtrlChild                                      , 0x2) // uint16
-    };
-
-    // IPhysicsBody
-    //   fields: 0
-    //   size: 0x8
-    class IPhysicsBody {
-    public:
-    };
-
-    // FourCovMatrices3
-    //   fields: 4
-    //   size: 0x60
-    //   @MGetKV3ClassDefaults
-    class FourCovMatrices3 {
-    public:
-        SCHEMA_FIELD(FourVectors                     , m_vDiag                                         , 0x0) // FourVectors
-        SCHEMA_FIELD(fltx4                           , m_flXY                                          , 0x30) // fltx4
-        SCHEMA_FIELD(fltx4                           , m_flXZ                                          , 0x40) // fltx4
-        SCHEMA_FIELD(fltx4                           , m_flYZ                                          , 0x50) // fltx4
-    };
-
-    // FeTwistConstraint_t
-    //   fields: 4
-    //   size: 0xC
-    //   @MGetKV3ClassDefaults
-    class FeTwistConstraint_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNodeOrient                                     , 0x0) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nNodeEnd                                        , 0x2) // uint16
-        SCHEMA_FIELD(float                           , flTwistRelax                                    , 0x4) // float32
-        SCHEMA_FIELD(float                           , flSwingRelax                                    , 0x8) // float32
-    };
-
-    // FeSimdSpringIntegrator_t
-    //   fields: 5
-    //   size: 0x50
-    //   @MGetKV3ClassDefaults
-    class FeSimdSpringIntegrator_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4][2]
-        SCHEMA_FIELD(fltx4                           , flSpringRestLength                              , 0x10) // fltx4
-        SCHEMA_FIELD(fltx4                           , flSpringConstant                                , 0x20) // fltx4
-        SCHEMA_FIELD(fltx4                           , flSpringDamping                                 , 0x30) // fltx4
-        SCHEMA_FIELD(fltx4                           , flNodeWeight0                                   , 0x40) // fltx4
-    };
-
-    // PhysicsParticleId_t
-    //   fields: 1
-    //   size: 0x4
-    class PhysicsParticleId_t {
-    public:
-        SCHEMA_FIELD(std::uint32_t                   , m_Value                                         , 0x0) // uint32
-    };
-
-    // OldFeEdge_t
-    //   fields: 12
-    //   size: 0x48
-    //   @MGetKV3ClassDefaults
-    class OldFeEdge_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flK                                           , 0x0) // float32[3]
-        SCHEMA_FIELD(float                           , invA                                            , 0xC) // float32
-        SCHEMA_FIELD(float                           , t                                               , 0x10) // float32
-        SCHEMA_FIELD(float                           , flThetaRelaxed                                  , 0x14) // float32
-        SCHEMA_FIELD(float                           , flThetaFactor                                   , 0x18) // float32
-        SCHEMA_FIELD(float                           , c01                                             , 0x1C) // float32
-        SCHEMA_FIELD(float                           , c02                                             , 0x20) // float32
-        SCHEMA_FIELD(float                           , c03                                             , 0x24) // float32
-        SCHEMA_FIELD(float                           , c04                                             , 0x28) // float32
-        SCHEMA_FIELD(float                           , flAxialModelDist                                , 0x2C) // float32
-        SCHEMA_FIELD(float                           , flAxialModelWeights                             , 0x30) // float32[4]
-        SCHEMA_FIELD(std::uint16_t                   , m_nNode                                         , 0x40) // uint16[4]
-    };
-
-    // RnHalfEdge_t
-    //   fields: 4
-    //   size: 0x4
-    //   @MGetKV3ClassDefaults
-    class RnHalfEdge_t {
-    public:
-        SCHEMA_FIELD(std::uint8_t                    , m_nNext                                         , 0x0) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , m_nTwin                                         , 0x1) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , m_nOrigin                                       , 0x2) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , m_nFace                                         , 0x3) // uint8
-    };
-
-    // FeAnimStrayRadius_t
-    //   fields: 3
-    //   size: 0xC
-    //   @MGetKV3ClassDefaults
-    class FeAnimStrayRadius_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[2]
-        SCHEMA_FIELD(float                           , flMaxDist                                       , 0x4) // float32
-        SCHEMA_FIELD(float                           , flRelaxationFactor                              , 0x8) // float32
-    };
-
-    // IPhysicsBodyList
-    //   fields: 0
-    //   size: 0x8
-    class IPhysicsBodyList {
-    public:
-    };
-
-    // FeFitMatrix_t
-    //   fields: 5
-    //   size: 0x40
-    //   @MGetKV3ClassDefaults
-    class FeFitMatrix_t {
-    public:
-        SCHEMA_FIELD(CTransform                      , bone                                            , 0x0) // CTransform
-        SCHEMA_FIELD(::Vector                        , vCenter                                         , 0x20) // Vector
-        SCHEMA_FIELD(std::uint16_t                   , nEnd                                            , 0x2C) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x2E) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nBeginDynamic                                   , 0x30) // uint16
-    };
-
-    // IPhysicsParticleRope
-    //   fields: 0
-    //   size: 0x8
-    class IPhysicsParticleRope {
-    public:
-    };
-
-    // FeHingeLimit_t
-    //   fields: 6
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class FeHingeLimit_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[6]
-        SCHEMA_FIELD(std::uint32_t                   , nFlags                                          , 0xC) // uint32
-        SCHEMA_FIELD(float                           , flWeight4                                       , 0x10) // float32
-        SCHEMA_FIELD(float                           , flWeight5                                       , 0x14) // float32
-        SCHEMA_FIELD(float                           , flAngleCenter                                   , 0x18) // float32
-        SCHEMA_FIELD(float                           , flAngleExtents                                  , 0x1C) // float32
-    };
-
-    // CFeVertexMapBuildArray
-    //   fields: 1
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class CFeVertexMapBuildArray {
-    public:
-        SCHEMA_FIELD(CUtlVector<FeVertexMapBuild_t*> , m_Array                                         , 0x0) // CUtlVector<FeVertexMapBuild_t*>
-    };
-
-    // FePrism_t
-    //   fields: 2
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class FePrism_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[6]
-        SCHEMA_FIELD(float                           , flVolume                                        , 0xC) // float32
-    };
-
-    // FeSimdNodeBase_t
-    //   fields: 7
-    //   size: 0x70
-    //   @MGetKV3ClassDefaults
-    class FeSimdNodeBase_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4]
-        SCHEMA_FIELD(std::uint16_t                   , nNodeX0                                         , 0x8) // uint16[4]
-        SCHEMA_FIELD(std::uint16_t                   , nNodeX1                                         , 0x10) // uint16[4]
-        SCHEMA_FIELD(std::uint16_t                   , nNodeY0                                         , 0x18) // uint16[4]
-        SCHEMA_FIELD(std::uint16_t                   , nNodeY1                                         , 0x20) // uint16[4]
-        SCHEMA_FIELD(std::uint16_t                   , nDummy                                          , 0x28) // uint16[4]
-        SCHEMA_FIELD(::resourcesystem::FourQuaternions, qAdjust                                         , 0x30) // FourQuaternions
-    };
-
-    // FeSimdPrism_t
-    //   fields: 2
-    //   size: 0x40
-    //   @MGetKV3ClassDefaults
-    class FeSimdPrism_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4][6]
-        SCHEMA_FIELD(fltx4                           , flVolume                                        , 0x30) // fltx4
-    };
-
-    // FeCtrlOffset_t
-    //   fields: 3
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class FeCtrlOffset_t {
-    public:
-        SCHEMA_FIELD(::Vector                        , vOffset                                         , 0x0) // Vector
-        SCHEMA_FIELD(std::uint16_t                   , nCtrlParent                                     , 0xC) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nCtrlChild                                      , 0xE) // uint16
-    };
-
-    // CovMatrix3
-    //   fields: 4
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class CovMatrix3 {
-    public:
-        SCHEMA_FIELD(::Vector                        , m_vDiag                                         , 0x0) // Vector
-        SCHEMA_FIELD(float                           , m_flXY                                          , 0xC) // float32
-        SCHEMA_FIELD(float                           , m_flXZ                                          , 0x10) // float32
-        SCHEMA_FIELD(float                           , m_flYZ                                          , 0x14) // float32
-    };
-
-    // RnShapeDesc_t
-    //   fields: 6
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class RnShapeDesc_t {
-    public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nCollisionAttributeIndex                      , 0x0) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nSurfacePropertyIndex                         , 0x4) // uint32
-        SCHEMA_FIELD(::CUtlString                    , m_UserFriendlyName                              , 0x8) // CUtlString
-        SCHEMA_FIELD(bool                            , m_bUserFriendlyNameSealed                       , 0x10) // bool
-        SCHEMA_FIELD(bool                            , m_bUserFriendlyNameLong                         , 0x11) // bool
-        SCHEMA_FIELD(std::uint32_t                   , m_nToolMaterialHash                             , 0x14) // uint32
-    };
-
-    // FeFitInfluence_t
-    //   fields: 3
-    //   size: 0xC
-    //   @MGetKV3ClassDefaults
-    class FeFitInfluence_t {
-    public:
-        SCHEMA_FIELD(std::uint32_t                   , nVertexNode                                     , 0x0) // uint32
-        SCHEMA_FIELD(float                           , flWeight                                        , 0x4) // float32
-        SCHEMA_FIELD(std::uint32_t                   , nMatrixNode                                     , 0x8) // uint32
-    };
-
-    // CGenericShapeProxy
-    //   fields: 1
-    //   size: 0x98
-    class CGenericShapeProxy {
-    public:
-        using _Type0 = CUtlLeanVectorFixedGrowable<Vector,8>;
-        SCHEMA_FIELD(_Type0                          , m_verts                                         , 0x30) // CUtlLeanVectorFixedGrowable<Vector,8>
-    };
-
-    // FeSoftParent_t
-    //   fields: 2
-    //   size: 0x8
-    //   @MGetKV3ClassDefaults
-    class FeSoftParent_t {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , nParent                                         , 0x0) // int32
-        SCHEMA_FIELD(float                           , flAlpha                                         , 0x4) // float32
-    };
-
-    // RnSoftbodyCapsule_t
-    //   fields: 3
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class RnSoftbodyCapsule_t {
-    public:
-        SCHEMA_FIELD(::Vector                        , m_vCenter                                       , 0x0) // Vector[2]
-        SCHEMA_FIELD(float                           , m_flRadius                                      , 0x18) // float32
-        SCHEMA_FIELD(std::uint16_t                   , m_nParticle                                     , 0x1C) // uint16[2]
-    };
-
-    // RnSoftbodyParticle_t
-    //   fields: 1
-    //   size: 0x4
-    //   @MGetKV3ClassDefaults
-    class RnSoftbodyParticle_t {
-    public:
-        SCHEMA_FIELD(float                           , m_flMassInv                                     , 0x0) // float32
-    };
-
-    // FeSpringIntegrator_t
-    //   fields: 5
-    //   size: 0x14
-    //   @MGetKV3ClassDefaults
-    class FeSpringIntegrator_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[2]
-        SCHEMA_FIELD(float                           , flSpringRestLength                              , 0x4) // float32
-        SCHEMA_FIELD(float                           , flSpringConstant                                , 0x8) // float32
-        SCHEMA_FIELD(float                           , flSpringDamping                                 , 0xC) // float32
-        SCHEMA_FIELD(float                           , flNodeWeight0                                   , 0x10) // float32
-    };
-
-    // constraint_breakableparams_t
-    //   fields: 5
-    //   size: 0x18
-    class constraint_breakableparams_t {
-    public:
-        SCHEMA_FIELD(float                           , strength                                        , 0x0) // float32
-        SCHEMA_FIELD(float                           , forceLimit                                      , 0x4) // float32
-        SCHEMA_FIELD(float                           , torqueLimit                                     , 0x8) // float32
-        SCHEMA_FIELD(float                           , bodyMassScale                                   , 0xC) // float32[2]
-        SCHEMA_FIELD(bool                            , isActive                                        , 0x14) // bool
-    };
-
-    // RnCapsuleDesc_t
-    //   fields: 1
-    //   size: 0x38
-    //   @MGetKV3ClassDefaults
-    class RnCapsuleDesc_t {
-    public:
-        SCHEMA_FIELD(RnCapsule_t                     , m_Capsule                                       , 0x18) // RnCapsule_t
-    };
-
-    // CFeIndexedJiggleBone
-    //   fields: 3
-    //   size: 0xA4
-    //   @MGetKV3ClassDefaults
-    class CFeIndexedJiggleBone {
-    public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nNode                                         , 0x0) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nJiggleParent                                 , 0x4) // uint32
-        SCHEMA_FIELD(CFeJiggleBone                   , m_jiggleBone                                    , 0x8) // CFeJiggleBone
-    };
-
-    // FeSDFRigid_t
-    //   fields: 11
-    //   size: 0x50
-    //   @MGetKV3ClassDefaults
-    class FeSDFRigid_t {
-    public:
-        SCHEMA_FIELD(::Vector                        , vLocalMin                                       , 0x0) // Vector
-        SCHEMA_FIELD(::Vector                        , vLocalMax                                       , 0xC) // Vector
-        SCHEMA_FIELD(float                           , flBounciness                                    , 0x18) // float32
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x1C) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nCollisionMask                                  , 0x1E) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nVertexMapIndex                                 , 0x20) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nFlags                                          , 0x22) // uint16
-        SCHEMA_FIELD(CUtlVector<float32>             , m_Distances                                     , 0x28) // CUtlVector<float32>
-        SCHEMA_FIELD(std::int32_t                    , m_nWidth                                        , 0x40) // int32
-        SCHEMA_FIELD(std::int32_t                    , m_nHeight                                       , 0x44) // int32
-        SCHEMA_FIELD(std::int32_t                    , m_nDepth                                        , 0x48) // int32
-    };
-
-    // IPhysicsJoint
-    //   fields: 0
-    //   size: 0x8
-    class IPhysicsJoint {
-    public:
-    };
-
-    // RnNode_t
-    //   fields: 4
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class RnNode_t {
+    class RnMesh_t {
     public:
         SCHEMA_FIELD(::Vector                        , m_vMin                                          , 0x0) // Vector
-        SCHEMA_FIELD(std::uint32_t                   , m_nChildren                                     , 0xC) // uint32
-        SCHEMA_FIELD(::Vector                        , m_vMax                                          , 0x10) // Vector
-        SCHEMA_FIELD(std::uint32_t                   , m_nTriangleOffset                               , 0x1C) // uint32
+        SCHEMA_FIELD(::Vector                        , m_vMax                                          , 0xC) // Vector
+        SCHEMA_FIELD(CUtlVector<RnNode_t>            , m_Nodes                                         , 0x18) // CUtlVector<RnNode_t>
+        SCHEMA_FIELD(CUtlVectorSIMDPaddedVector      , m_Vertices                                      , 0x30) // CUtlVectorSIMDPaddedVector
+        SCHEMA_FIELD(CUtlVector<RnTriangle_t>        , m_Triangles                                     , 0x48) // CUtlVector<RnTriangle_t>
+        SCHEMA_FIELD(CUtlVector<RnWing_t>            , m_Wings                                         , 0x60) // CUtlVector<RnWing_t>
+        SCHEMA_FIELD(CUtlVector<uint8>               , m_TriangleEdgeFlags                             , 0x78) // CUtlVector<uint8>
+        SCHEMA_FIELD(CUtlVector<uint8>               , m_Materials                                     , 0x90) // CUtlVector<uint8>
+        SCHEMA_FIELD(::Vector                        , m_vOrthographicAreas                            , 0xA8) // Vector
+        SCHEMA_FIELD(std::uint32_t                   , m_nFlags                                        , 0xB4) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nDebugFlags                                   , 0xB8) // uint32
+        SCHEMA_FIELD(float                           , m_flSurfaceArea                                 , 0xBC) // float32
     };
 
     // RnBodyDesc_t
@@ -882,77 +562,102 @@ namespace vphysics2 {
         SCHEMA_FIELD(DynamicContinuousContactBehavior_t, m_nDynamicContinuousContactBehavior             , 0xDA) // DynamicContinuousContactBehavior_t
     };
 
-    // FeSimdAnimStrayRadius_t
+    // RnSoftbodyCapsule_t
     //   fields: 3
-    //   size: 0x30
+    //   size: 0x20
     //   @MGetKV3ClassDefaults
-    class FeSimdAnimStrayRadius_t {
+    class RnSoftbodyCapsule_t {
     public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4][2]
-        SCHEMA_FIELD(fltx4                           , flMaxDist                                       , 0x10) // fltx4
-        SCHEMA_FIELD(fltx4                           , flRelaxationFactor                              , 0x20) // fltx4
+        SCHEMA_FIELD(::Vector                        , m_vCenter                                       , 0x0) // Vector[2]
+        SCHEMA_FIELD(float                           , m_flRadius                                      , 0x18) // float32
+        SCHEMA_FIELD(std::uint16_t                   , m_nParticle                                     , 0x1C) // uint16[2]
     };
 
-    // vphysics_save_cphysicsbody_t
+    // RnMeshDesc_t
     //   fields: 1
-    //   size: 0xE8
+    //   size: 0xD8
     //   @MGetKV3ClassDefaults
-    class vphysics_save_cphysicsbody_t {
+    class RnMeshDesc_t {
     public:
-        SCHEMA_FIELD(std::uint64_t                   , m_nOldPointer                                   , 0xE0) // uint64
+        SCHEMA_FIELD(RnMesh_t                        , m_Mesh                                          , 0x18) // RnMesh_t
     };
 
-    // FeKelagerBend2_t
-    //   fields: 4
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class FeKelagerBend2_t {
-    public:
-        SCHEMA_FIELD(float                           , flWeight                                        , 0x0) // float32[3]
-        SCHEMA_FIELD(float                           , flHeight0                                       , 0xC) // float32
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x10) // uint16[3]
-        SCHEMA_FIELD(std::uint16_t                   , nReserved                                       , 0x16) // uint16
-    };
-
-    // FeFollowNode_t
+    // FeQuad_t
     //   fields: 3
+    //   size: 0x4C
+    //   @MGetKV3ClassDefaults
+    class FeQuad_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4]
+        SCHEMA_FIELD(float                           , flSlack                                         , 0x8) // float32
+        SCHEMA_FIELD(::Vector4D                      , vShape                                          , 0xC) // Vector4D[4]
+    };
+
+    // FeWorldCollisionParams_t
+    //   fields: 4
+    //   size: 0xC
+    //   @MGetKV3ClassDefaults
+    class FeWorldCollisionParams_t {
+    public:
+        SCHEMA_FIELD(float                           , flWorldFriction                                 , 0x0) // float32
+        SCHEMA_FIELD(float                           , flGroundFriction                                , 0x4) // float32
+        SCHEMA_FIELD(std::uint16_t                   , nListBegin                                      , 0x8) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nListEnd                                        , 0xA) // uint16
+    };
+
+    // FeHingeLimit_t
+    //   fields: 6
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class FeHingeLimit_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[6]
+        SCHEMA_FIELD(std::uint32_t                   , nFlags                                          , 0xC) // uint32
+        SCHEMA_FIELD(float                           , flWeight4                                       , 0x10) // float32
+        SCHEMA_FIELD(float                           , flWeight5                                       , 0x14) // float32
+        SCHEMA_FIELD(float                           , flAngleCenter                                   , 0x18) // float32
+        SCHEMA_FIELD(float                           , flAngleExtents                                  , 0x1C) // float32
+    };
+
+    // FeAntiTunnelGroupBuild_t
+    //   fields: 2
     //   size: 0x8
     //   @MGetKV3ClassDefaults
-    class FeFollowNode_t {
+    class FeAntiTunnelGroupBuild_t {
     public:
-        SCHEMA_FIELD(std::uint16_t                   , nParentNode                                     , 0x0) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nChildNode                                      , 0x2) // uint16
-        SCHEMA_FIELD(float                           , flWeight                                        , 0x4) // float32
+        SCHEMA_FIELD(std::uint32_t                   , m_nVertexMapHash                                , 0x0) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nCollisionMask                                , 0x4) // uint32
     };
 
-    // VertexPositionColor_t
+    // RnFace_t
     //   fields: 1
+    //   size: 0x1
+    //   @MGetKV3ClassDefaults
+    class RnFace_t {
+    public:
+        SCHEMA_FIELD(std::uint8_t                    , m_nEdge                                         , 0x0) // uint8
+    };
+
+    // FourCovMatrices3
+    //   fields: 4
+    //   size: 0x60
+    //   @MGetKV3ClassDefaults
+    class FourCovMatrices3 {
+    public:
+        SCHEMA_FIELD(FourVectors                     , m_vDiag                                         , 0x0) // FourVectors
+        SCHEMA_FIELD(fltx4                           , m_flXY                                          , 0x30) // fltx4
+        SCHEMA_FIELD(fltx4                           , m_flXZ                                          , 0x40) // fltx4
+        SCHEMA_FIELD(fltx4                           , m_flYZ                                          , 0x50) // fltx4
+    };
+
+    // CollisionDetailLayerInfo_t::Name_t
+    //   fields: 2
     //   size: 0x10
-    class VertexPositionColor_t {
-    public:
-        SCHEMA_FIELD(::Vector                        , m_vPosition                                     , 0x0) // Vector
-    };
-
-    // RnHullDesc_t
-    //   fields: 1
-    //   size: 0x110
     //   @MGetKV3ClassDefaults
-    class RnHullDesc_t {
+    class CollisionDetailLayerInfo_t_Name_t {
     public:
-        SCHEMA_FIELD(RnHull_t                        , m_Hull                                          , 0x18) // RnHull_t
-    };
-
-    // FeTri_t
-    //   fields: 5
-    //   size: 0x1C
-    //   @MGetKV3ClassDefaults
-    class FeTri_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[3]
-        SCHEMA_FIELD(float                           , w1                                              , 0x8) // float32
-        SCHEMA_FIELD(float                           , w2                                              , 0xC) // float32
-        SCHEMA_FIELD(float                           , v1x                                             , 0x10) // float32
-        SCHEMA_FIELD(::Vector2D                      , v2                                              , 0x14) // Vector2D
+        SCHEMA_FIELD(CUtlStringToken                 , m_nNameToken                                    , 0x0) // CUtlStringToken
+        SCHEMA_FIELD(::CUtlString                    , m_sNameString                                   , 0x8) // CUtlString
     };
 
     // FeModelSelfCollisionLayer_t
@@ -968,216 +673,32 @@ namespace vphysics2 {
         SCHEMA_FIELD(std::uint32_t                   , m_nEndIdx                                       , 0x28) // uint32[4]
     };
 
-    // RnCompoundTreeNode_t
-    //   fields: 4
-    //   size: 0x1C
-    //   @MGetKV3ClassDefaults
-    class RnCompoundTreeNode_t {
+    // VertexPositionColor_t
+    //   fields: 1
+    //   size: 0x10
+    class VertexPositionColor_t {
     public:
-        SCHEMA_FIELD(::Vector                        , m_vMin                                          , 0x0) // Vector
-        SCHEMA_FIELD(::Vector                        , m_vMax                                          , 0xC) // Vector
-        // SKIPPED: m_nType (bitfield type not supported)
-        // SKIPPED: m_nSubtreeEndOrCompoundId (bitfield type not supported)
+        SCHEMA_FIELD(::Vector                        , m_vPosition                                     , 0x0) // Vector
     };
 
-    // FeSimdRodConstraint_t
-    //   fields: 5
-    //   size: 0x50
-    //   @MGetKV3ClassDefaults
-    class FeSimdRodConstraint_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4][2]
-        SCHEMA_FIELD(fltx4                           , f4MaxDist                                       , 0x10) // fltx4
-        SCHEMA_FIELD(fltx4                           , f4MinDist                                       , 0x20) // fltx4
-        SCHEMA_FIELD(fltx4                           , f4Weight0                                       , 0x30) // fltx4
-        SCHEMA_FIELD(fltx4                           , f4RelaxationFactor                              , 0x40) // fltx4
-    };
-
-    // CFeNamedJiggleBone
-    //   fields: 4
-    //   size: 0xD0
-    //   @MGetKV3ClassDefaults
-    class CFeNamedJiggleBone {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_strParentBone                                 , 0x0) // CUtlString
-        SCHEMA_FIELD(CTransform                      , m_transform                                     , 0x10) // CTransform
-        SCHEMA_FIELD(std::uint32_t                   , m_nJiggleParent                                 , 0x30) // uint32
-        SCHEMA_FIELD(CFeJiggleBone                   , m_jiggleBone                                    , 0x34) // CFeJiggleBone
-    };
-
-    // FeAxialEdgeBend_t
-    //   fields: 5
-    //   size: 0x28
-    //   @MGetKV3ClassDefaults
-    class FeAxialEdgeBend_t {
-    public:
-        SCHEMA_FIELD(float                           , te                                              , 0x0) // float32
-        SCHEMA_FIELD(float                           , tv                                              , 0x4) // float32
-        SCHEMA_FIELD(float                           , flDist                                          , 0x8) // float32
-        SCHEMA_FIELD(float                           , flWeight                                        , 0xC) // float32[4]
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x1C) // uint16[6]
-    };
-
-    // FeFitWeight_t
-    //   fields: 3
-    //   size: 0x8
-    //   @MGetKV3ClassDefaults
-    class FeFitWeight_t {
-    public:
-        SCHEMA_FIELD(float                           , flWeight                                        , 0x0) // float32
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x4) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nDummy                                          , 0x6) // uint16
-    };
-
-    // FeAntiTunnelProbe_t
-    //   fields: 8
-    //   size: 0x1C
-    //   @MGetKV3ClassDefaults
-    class FeAntiTunnelProbe_t {
-    public:
-        SCHEMA_FIELD(float                           , flWeight                                        , 0x0) // float32
-        SCHEMA_FIELD(std::uint32_t                   , nFlags                                          , 0x4) // uint32
-        SCHEMA_FIELD(std::uint16_t                   , nProbeNode                                      , 0x8) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nCount                                          , 0xA) // uint16
-        SCHEMA_FIELD(std::uint32_t                   , nBegin                                          , 0xC) // uint32
-        SCHEMA_FIELD(float                           , flActivationDistance                            , 0x10) // float32
-        SCHEMA_FIELD(float                           , flCurvatureRadius                               , 0x14) // float32
-        SCHEMA_FIELD(float                           , flBias                                          , 0x18) // float32
-    };
-
-    // FeAntiTunnelGroupBuild_t
+    // RnSoftbodySpring_t
     //   fields: 2
     //   size: 0x8
     //   @MGetKV3ClassDefaults
-    class FeAntiTunnelGroupBuild_t {
+    class RnSoftbodySpring_t {
     public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nVertexMapHash                                , 0x0) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nCollisionMask                                , 0x4) // uint32
+        SCHEMA_FIELD(std::uint16_t                   , m_nParticle                                     , 0x0) // uint16[2]
+        SCHEMA_FIELD(float                           , m_flLength                                      , 0x4) // float32
     };
 
-    // RnCompound_t
-    //   fields: 13
-    //   size: 0x160
-    //   @MGetKV3ClassDefaults
-    class RnCompound_t {
-    public:
-        using _Type0 = CUtlLeanVectorFixedGrowable<RnMesh_t,1>;
-        SCHEMA_FIELD(RnCompoundTree_t                , m_Tree                                          , 0x0) // RnCompoundTree_t
-        SCHEMA_FIELD(std::int32_t                    , m_nHullBaseIndex                                , 0x18) // int32
-        SCHEMA_FIELD(std::int32_t                    , m_nMeshBaseIndex                                , 0x1C) // int32
-        SCHEMA_FIELD(std::int32_t                    , m_nShapeCount                                   , 0x20) // int32
-        SCHEMA_FIELD(_Type0                          , m_Meshes                                        , 0x28) // CUtlLeanVectorFixedGrowable<RnMesh_t,1>
-        SCHEMA_FIELD(CUtlLeanVector<RnHull_t>        , m_Hulls                                         , 0xF0) // CUtlLeanVector<RnHull_t>
-        SCHEMA_FIELD(CUtlLeanVector<RnCapsule_t>     , m_Capsules                                      , 0x100) // CUtlLeanVector<RnCapsule_t>
-        SCHEMA_FIELD(CUtlLeanVector<RnSphere_t>      , m_Spheres                                       , 0x110) // CUtlLeanVector<RnSphere_t>
-        SCHEMA_FIELD(CUtlLeanVector<uint8>           , m_CompoundMaterialIndices                       , 0x120) // CUtlLeanVector<uint8>
-        SCHEMA_FIELD(::AABB_t                        , m_Bounds                                        , 0x130) // AABB_t
-        SCHEMA_FIELD(::Vector                        , m_vOrthographicAreas                            , 0x148) // Vector
-        SCHEMA_FIELD(float                           , m_flSurfaceArea                                 , 0x154) // float32
-        SCHEMA_FIELD(float                           , m_flVolume                                      , 0x158) // float32
-    };
-
-    // FeTaperedCapsuleStretch_t
-    //   fields: 4
+    // FePrism_t
+    //   fields: 2
     //   size: 0x10
     //   @MGetKV3ClassDefaults
-    class FeTaperedCapsuleStretch_t {
+    class FePrism_t {
     public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[2]
-        SCHEMA_FIELD(std::uint16_t                   , nCollisionMask                                  , 0x4) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nDummy                                          , 0x6) // uint16 [MPropertySuppressField]
-        SCHEMA_FIELD(float                           , flRadius                                        , 0x8) // float32[2]
-    };
-
-    // CRegionSVM
-    //   fields: 2
-    //   size: 0x30
-    //   @MGetKV3ClassDefaults
-    class CRegionSVM {
-    public:
-        SCHEMA_FIELD(CUtlVector<RnPlane_t>           , m_Planes                                        , 0x0) // CUtlVector<RnPlane_t>
-        SCHEMA_FIELD(CUtlVector<uint32>              , m_Nodes                                         , 0x18) // CUtlVector<uint32>
-    };
-
-    // FeNodeStrayBox_t
-    //   fields: 4
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class FeNodeStrayBox_t {
-    public:
-        SCHEMA_FIELD(::Vector                        , vMin                                            , 0x0) // Vector
-        SCHEMA_FIELD(std::uint32_t                   , nFlags                                          , 0xC) // uint32
-        SCHEMA_FIELD(::Vector                        , vMax                                            , 0x10) // Vector
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x1C) // uint16[2]
-    };
-
-    // VPhysEntityId_t
-    //   fields: 1
-    //   size: 0x4
-    //   @MGetKV3ClassDefaults
-    class VPhysEntityId_t {
-    public:
-        SCHEMA_FIELD(std::uint32_t                   , m_Id                                            , 0x0) // uint32
-    };
-
-    // RnCapsule_t
-    //   fields: 2
-    //   size: 0x1C
-    //   @MGetKV3ClassDefaults
-    class RnCapsule_t {
-    public:
-        SCHEMA_FIELD(::Vector                        , m_vCenter                                       , 0x0) // Vector[2]
-        SCHEMA_FIELD(float                           , m_flRadius                                      , 0x18) // float32
-    };
-
-    // FeAntiTunnelProbeBuild_t
-    //   fields: 7
-    //   size: 0x30
-    //   @MGetKV3ClassDefaults
-    class FeAntiTunnelProbeBuild_t {
-    public:
-        SCHEMA_FIELD(float                           , flWeight                                        , 0x0) // float32
-        SCHEMA_FIELD(float                           , flActivationDistance                            , 0x4) // float32
-        SCHEMA_FIELD(float                           , flBias                                          , 0x8) // float32
-        SCHEMA_FIELD(float                           , flCurvature                                     , 0xC) // float32
-        SCHEMA_FIELD(std::uint32_t                   , nFlags                                          , 0x10) // uint32
-        SCHEMA_FIELD(std::uint16_t                   , nProbeNode                                      , 0x14) // uint16
-        SCHEMA_FIELD(CUtlVector<uint16>              , targetNodes                                     , 0x18) // CUtlVector<uint16>
-    };
-
-    // RnBlendVertex_t
-    //   fields: 8
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class RnBlendVertex_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , m_nWeight0                                      , 0x0) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , m_nIndex0                                       , 0x2) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , m_nWeight1                                      , 0x4) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , m_nIndex1                                       , 0x6) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , m_nWeight2                                      , 0x8) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , m_nIndex2                                       , 0xA) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , m_nFlags                                        , 0xC) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , m_nTargetIndex                                  , 0xE) // uint16
-    };
-
-    // RnWing_t
-    //   fields: 1
-    //   size: 0xC
-    //   @MGetKV3ClassDefaults
-    class RnWing_t {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nIndex                                        , 0x0) // int32[3]
-    };
-
-    // RnCompoundTree_t
-    //   fields: 2
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class RnCompoundTree_t {
-    public:
-        SCHEMA_FIELD(CUtlLeanVector<RnCompoundTreeNode_t>, m_Nodes                                         , 0x0) // CUtlLeanVector<RnCompoundTreeNode_t>
-        SCHEMA_FIELD(std::uint32_t                   , m_nStartIterationIndex                          , 0x10) // uint32
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[6]
+        SCHEMA_FIELD(float                           , flVolume                                        , 0xC) // float32
     };
 
     // FeBuildSphereRigid_t
@@ -1191,50 +712,13 @@ namespace vphysics2 {
         SCHEMA_FIELD(std::uint32_t                   , m_nAntitunnelGroupBits                          , 0x28) // uint32
     };
 
-    // FeRigidColliderIndices_t
-    //   fields: 5
-    //   size: 0xA
-    //   @MGetKV3ClassDefaults
-    class FeRigidColliderIndices_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , m_nTaperedCapsuleRigidIndex                     , 0x0) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , m_nSphereRigidIndex                             , 0x2) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , m_nBoxRigidIndex                                , 0x4) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , m_nSDFRigidIndex                                , 0x6) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , m_nCollisionPlaneIndex                          , 0x8) // uint16
-    };
-
-    // FeStiffHingeBuild_t
-    //   fields: 4
-    //   size: 0x1C
-    //   @MGetKV3ClassDefaults
-    class FeStiffHingeBuild_t {
-    public:
-        SCHEMA_FIELD(float                           , flMaxAngle                                      , 0x0) // float32
-        SCHEMA_FIELD(float                           , flStrength                                      , 0x4) // float32
-        SCHEMA_FIELD(float                           , flMotionBias                                    , 0x8) // float32[3]
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x14) // uint16[3]
-    };
-
-    // FeNodeWindBase_t
-    //   fields: 4
-    //   size: 0x8
-    //   @MGetKV3ClassDefaults
-    class FeNodeWindBase_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNodeX0                                         , 0x0) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nNodeX1                                         , 0x2) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nNodeY0                                         , 0x4) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nNodeY1                                         , 0x6) // uint16
-    };
-
-    // RnVertex_t
+    // vphysics_save_cphysicsbody_t
     //   fields: 1
-    //   size: 0x1
+    //   size: 0xE8
     //   @MGetKV3ClassDefaults
-    class RnVertex_t {
+    class vphysics_save_cphysicsbody_t {
     public:
-        SCHEMA_FIELD(std::uint8_t                    , m_nEdge                                         , 0x0) // uint8
+        SCHEMA_FIELD(std::uint64_t                   , m_nOldPointer                                   , 0xE0) // uint64
     };
 
     // CFeJiggleBone
@@ -1280,6 +764,119 @@ namespace vphysics2 {
         SCHEMA_FIELD(std::uint16_t                   , m_nCollisionMask                                , 0x98) // uint16
     };
 
+    // RnPlane_t
+    //   fields: 2
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class RnPlane_t {
+    public:
+        SCHEMA_FIELD(::Vector                        , m_vNormal                                       , 0x0) // Vector
+        SCHEMA_FIELD(float                           , m_flOffset                                      , 0xC) // float32
+    };
+
+    // FeSDFRigid_t
+    //   fields: 11
+    //   size: 0x50
+    //   @MGetKV3ClassDefaults
+    class FeSDFRigid_t {
+    public:
+        SCHEMA_FIELD(::Vector                        , vLocalMin                                       , 0x0) // Vector
+        SCHEMA_FIELD(::Vector                        , vLocalMax                                       , 0xC) // Vector
+        SCHEMA_FIELD(float                           , flBounciness                                    , 0x18) // float32
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x1C) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nCollisionMask                                  , 0x1E) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nVertexMapIndex                                 , 0x20) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nFlags                                          , 0x22) // uint16
+        SCHEMA_FIELD(CUtlVector<float32>             , m_Distances                                     , 0x28) // CUtlVector<float32>
+        SCHEMA_FIELD(std::int32_t                    , m_nWidth                                        , 0x40) // int32
+        SCHEMA_FIELD(std::int32_t                    , m_nHeight                                       , 0x44) // int32
+        SCHEMA_FIELD(std::int32_t                    , m_nDepth                                        , 0x48) // int32
+    };
+
+    // PhysicsParticleId_t
+    //   fields: 1
+    //   size: 0x4
+    class PhysicsParticleId_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_Value                                         , 0x0) // uint32
+    };
+
+    // FeVertexMapBuild_t
+    //   fields: 6
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class FeVertexMapBuild_t {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_VertexMapName                                 , 0x0) // CUtlString
+        SCHEMA_FIELD(std::uint32_t                   , m_nNameHash                                     , 0x8) // uint32
+        SCHEMA_FIELD(::Color                         , m_Color                                         , 0xC) // Color
+        SCHEMA_FIELD(float                           , m_flVolumetricSolveStrength                     , 0x10) // float32
+        SCHEMA_FIELD(std::int32_t                    , m_nScaleSourceNode                              , 0x14) // int32
+        SCHEMA_FIELD(CUtlVector<float32>             , m_Weights                                       , 0x18) // CUtlVector<float32>
+    };
+
+    // RnHalfEdge_t
+    //   fields: 4
+    //   size: 0x4
+    //   @MGetKV3ClassDefaults
+    class RnHalfEdge_t {
+    public:
+        SCHEMA_FIELD(std::uint8_t                    , m_nNext                                         , 0x0) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , m_nTwin                                         , 0x1) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , m_nOrigin                                       , 0x2) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , m_nFace                                         , 0x3) // uint8
+    };
+
+    // IPhysicsPlayerController
+    //   fields: 0
+    //   size: 0x8
+    class IPhysicsPlayerController {
+    public:
+    };
+
+    // RnCompoundTree_t
+    //   fields: 2
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class RnCompoundTree_t {
+    public:
+        SCHEMA_FIELD(CUtlLeanVector<RnCompoundTreeNode_t>, m_Nodes                                         , 0x0) // CUtlLeanVector<RnCompoundTreeNode_t>
+        SCHEMA_FIELD(std::uint32_t                   , m_nStartIterationIndex                          , 0x10) // uint32
+    };
+
+    // RnHullDesc_t
+    //   fields: 1
+    //   size: 0x110
+    //   @MGetKV3ClassDefaults
+    class RnHullDesc_t {
+    public:
+        SCHEMA_FIELD(RnHull_t                        , m_Hull                                          , 0x18) // RnHull_t
+    };
+
+    // FeEffectDesc_t
+    //   fields: 4
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class FeEffectDesc_t {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , sName                                           , 0x0) // CUtlString
+        SCHEMA_FIELD(std::uint32_t                   , nNameHash                                       , 0x8) // uint32
+        SCHEMA_FIELD(std::int32_t                    , nType                                           , 0xC) // int32
+        SCHEMA_FIELD(KeyValues3                      , m_Params                                        , 0x10) // KeyValues3
+    };
+
+    // RnNode_t
+    //   fields: 4
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class RnNode_t {
+    public:
+        SCHEMA_FIELD(::Vector                        , m_vMin                                          , 0x0) // Vector
+        SCHEMA_FIELD(std::uint32_t                   , m_nChildren                                     , 0xC) // uint32
+        SCHEMA_FIELD(::Vector                        , m_vMax                                          , 0x10) // Vector
+        SCHEMA_FIELD(std::uint32_t                   , m_nTriangleOffset                               , 0x1C) // uint32
+    };
+
     // Dop26_t
     //   fields: 1
     //   size: 0x68
@@ -1289,48 +886,110 @@ namespace vphysics2 {
         SCHEMA_FIELD(float                           , m_flSupport                                     , 0x0) // float32[26]
     };
 
-    // RnMeshDesc_t
+    // CGenericShapeProxy
     //   fields: 1
-    //   size: 0xD8
-    //   @MGetKV3ClassDefaults
-    class RnMeshDesc_t {
+    //   size: 0x98
+    class CGenericShapeProxy {
     public:
-        SCHEMA_FIELD(RnMesh_t                        , m_Mesh                                          , 0x18) // RnMesh_t
+        using _Type0 = CUtlLeanVectorFixedGrowable<Vector,8>;
+        SCHEMA_FIELD(_Type0                          , m_verts                                         , 0x30) // CUtlLeanVectorFixedGrowable<Vector,8>
     };
 
-    // FeProxyVertexMap_t
-    //   fields: 2
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class FeProxyVertexMap_t {
-    public:
-        SCHEMA_FIELD(::CUtlString                    , m_Name                                          , 0x0) // CUtlString
-        SCHEMA_FIELD(float                           , m_flWeight                                      , 0x8) // float32
-    };
-
-    // FeNodeIntegrator_t
-    //   fields: 4
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class FeNodeIntegrator_t {
-    public:
-        SCHEMA_FIELD(float                           , flPointDamping                                  , 0x0) // float32
-        SCHEMA_FIELD(float                           , flAnimationForceAttraction                      , 0x4) // float32
-        SCHEMA_FIELD(float                           , flAnimationVertexAttraction                     , 0x8) // float32
-        SCHEMA_FIELD(float                           , flGravity                                       , 0xC) // float32
-    };
-
-    // FeTaperedCapsuleRigid_t
+    // FeTri_t
     //   fields: 5
-    //   size: 0x30
+    //   size: 0x1C
     //   @MGetKV3ClassDefaults
-    class FeTaperedCapsuleRigid_t {
+    class FeTri_t {
     public:
-        SCHEMA_FIELD(fltx4                           , vSphere                                         , 0x0) // fltx4[2]
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[3]
+        SCHEMA_FIELD(float                           , w1                                              , 0x8) // float32
+        SCHEMA_FIELD(float                           , w2                                              , 0xC) // float32
+        SCHEMA_FIELD(float                           , v1x                                             , 0x10) // float32
+        SCHEMA_FIELD(::Vector2D                      , v2                                              , 0x14) // Vector2D
+    };
+
+    // VPhysEntityId_t
+    //   fields: 1
+    //   size: 0x4
+    //   @MGetKV3ClassDefaults
+    class VPhysEntityId_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_Id                                            , 0x0) // uint32
+    };
+
+    // FeCtrlSoftOffset_t
+    //   fields: 4
+    //   size: 0x14
+    //   @MGetKV3ClassDefaults
+    class FeCtrlSoftOffset_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nCtrlParent                                     , 0x0) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nCtrlChild                                      , 0x2) // uint16
+        SCHEMA_FIELD(::Vector                        , vOffset                                         , 0x4) // Vector
+        SCHEMA_FIELD(float                           , flAlpha                                         , 0x10) // float32
+    };
+
+    // FeNodeStrayBox_t
+    //   fields: 4
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class FeNodeStrayBox_t {
+    public:
+        SCHEMA_FIELD(::Vector                        , vMin                                            , 0x0) // Vector
+        SCHEMA_FIELD(std::uint32_t                   , nFlags                                          , 0xC) // uint32
+        SCHEMA_FIELD(::Vector                        , vMax                                            , 0x10) // Vector
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x1C) // uint16[2]
+    };
+
+    // FeAxialEdgeBend_t
+    //   fields: 5
+    //   size: 0x28
+    //   @MGetKV3ClassDefaults
+    class FeAxialEdgeBend_t {
+    public:
+        SCHEMA_FIELD(float                           , te                                              , 0x0) // float32
+        SCHEMA_FIELD(float                           , tv                                              , 0x4) // float32
+        SCHEMA_FIELD(float                           , flDist                                          , 0x8) // float32
+        SCHEMA_FIELD(float                           , flWeight                                        , 0xC) // float32[4]
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x1C) // uint16[6]
+    };
+
+    // FeSimdTri_t
+    //   fields: 5
+    //   size: 0x80
+    //   @MGetKV3ClassDefaults
+    class FeSimdTri_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , nNode                                           , 0x0) // uint32[4][3]
+        SCHEMA_FIELD(fltx4                           , w1                                              , 0x30) // fltx4
+        SCHEMA_FIELD(fltx4                           , w2                                              , 0x40) // fltx4
+        SCHEMA_FIELD(fltx4                           , v1x                                             , 0x50) // fltx4
+        SCHEMA_FIELD(FourVectors2D                   , v2                                              , 0x60) // FourVectors2D
+    };
+
+    // FeFollowNode_t
+    //   fields: 3
+    //   size: 0x8
+    //   @MGetKV3ClassDefaults
+    class FeFollowNode_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nParentNode                                     , 0x0) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nChildNode                                      , 0x2) // uint16
+        SCHEMA_FIELD(float                           , flWeight                                        , 0x4) // float32
+    };
+
+    // FeBoxRigid_t
+    //   fields: 6
+    //   size: 0x40
+    //   @MGetKV3ClassDefaults
+    class FeBoxRigid_t {
+    public:
+        SCHEMA_FIELD(CTransform                      , tmFrame2                                        , 0x0) // CTransform
         SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x20) // uint16
         SCHEMA_FIELD(std::uint16_t                   , nCollisionMask                                  , 0x22) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nVertexMapIndex                                 , 0x24) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nFlags                                          , 0x26) // uint16
+        SCHEMA_FIELD(::Vector                        , vSize                                           , 0x24) // Vector
+        SCHEMA_FIELD(std::uint16_t                   , nVertexMapIndex                                 , 0x30) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nFlags                                          , 0x32) // uint16
     };
 
     // constraint_hingeparams_t
@@ -1345,106 +1004,70 @@ namespace vphysics2 {
         SCHEMA_FIELD(constraint_breakableparams_t    , constraint                                      , 0x28) // constraint_breakableparams_t [MNotSaved]
     };
 
-    // FeBuildTaperedCapsuleRigid_t
-    //   fields: 3
-    //   size: 0x40
-    //   @MGetKV3ClassDefaults
-    class FeBuildTaperedCapsuleRigid_t {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nPriority                                     , 0x30) // int32
-        SCHEMA_FIELD(std::uint32_t                   , m_nVertexMapHash                                , 0x34) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nAntitunnelGroupBits                          , 0x38) // uint32
-    };
-
-    // RnMesh_t
-    //   fields: 12
-    //   size: 0xC0
-    //   @MGetKV3ClassDefaults
-    class RnMesh_t {
-    public:
-        SCHEMA_FIELD(::Vector                        , m_vMin                                          , 0x0) // Vector
-        SCHEMA_FIELD(::Vector                        , m_vMax                                          , 0xC) // Vector
-        SCHEMA_FIELD(CUtlVector<RnNode_t>            , m_Nodes                                         , 0x18) // CUtlVector<RnNode_t>
-        SCHEMA_FIELD(CUtlVectorSIMDPaddedVector      , m_Vertices                                      , 0x30) // CUtlVectorSIMDPaddedVector
-        SCHEMA_FIELD(CUtlVector<RnTriangle_t>        , m_Triangles                                     , 0x48) // CUtlVector<RnTriangle_t>
-        SCHEMA_FIELD(CUtlVector<RnWing_t>            , m_Wings                                         , 0x60) // CUtlVector<RnWing_t>
-        SCHEMA_FIELD(CUtlVector<uint8>               , m_TriangleEdgeFlags                             , 0x78) // CUtlVector<uint8>
-        SCHEMA_FIELD(CUtlVector<uint8>               , m_Materials                                     , 0x90) // CUtlVector<uint8>
-        SCHEMA_FIELD(::Vector                        , m_vOrthographicAreas                            , 0xA8) // Vector
-        SCHEMA_FIELD(std::uint32_t                   , m_nFlags                                        , 0xB4) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_nDebugFlags                                   , 0xB8) // uint32
-        SCHEMA_FIELD(float                           , m_flSurfaceArea                                 , 0xBC) // float32
-    };
-
-    // FeRodConstraint_t
+    // FeSimdSpringIntegrator_t
     //   fields: 5
-    //   size: 0x14
+    //   size: 0x50
     //   @MGetKV3ClassDefaults
-    class FeRodConstraint_t {
+    class FeSimdSpringIntegrator_t {
     public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[2]
-        SCHEMA_FIELD(float                           , flMaxDist                                       , 0x4) // float32
-        SCHEMA_FIELD(float                           , flMinDist                                       , 0x8) // float32
-        SCHEMA_FIELD(float                           , flWeight0                                       , 0xC) // float32
-        SCHEMA_FIELD(float                           , flRelaxationFactor                              , 0x10) // float32
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4][2]
+        SCHEMA_FIELD(fltx4                           , flSpringRestLength                              , 0x10) // fltx4
+        SCHEMA_FIELD(fltx4                           , flSpringConstant                                , 0x20) // fltx4
+        SCHEMA_FIELD(fltx4                           , flSpringDamping                                 , 0x30) // fltx4
+        SCHEMA_FIELD(fltx4                           , flNodeWeight0                                   , 0x40) // fltx4
     };
 
-    // FeEdgeDesc_t
-    //   fields: 3
-    //   size: 0x10
+    // FeSimdRodConstraint_t
+    //   fields: 5
+    //   size: 0x50
     //   @MGetKV3ClassDefaults
-    class FeEdgeDesc_t {
+    class FeSimdRodConstraint_t {
     public:
-        SCHEMA_FIELD(std::uint16_t                   , nEdge                                           , 0x0) // uint16[2]
-        SCHEMA_FIELD(std::uint16_t                   , nSide                                           , 0x4) // uint16[2][2]
-        SCHEMA_FIELD(std::uint16_t                   , nVirtElem                                       , 0xC) // uint16[2]
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4][2]
+        SCHEMA_FIELD(fltx4                           , f4MaxDist                                       , 0x10) // fltx4
+        SCHEMA_FIELD(fltx4                           , f4MinDist                                       , 0x20) // fltx4
+        SCHEMA_FIELD(fltx4                           , f4Weight0                                       , 0x30) // fltx4
+        SCHEMA_FIELD(fltx4                           , f4RelaxationFactor                              , 0x40) // fltx4
     };
 
-    // FeNodeBase_t
-    //   fields: 7
+    // IPhysicsBodyList
+    //   fields: 0
+    //   size: 0x8
+    class IPhysicsBodyList {
+    public:
+    };
+
+    // VertexPositionNormal_t
+    //   fields: 2
+    //   size: 0x18
+    class VertexPositionNormal_t {
+    public:
+        SCHEMA_FIELD(::Vector                        , m_vPosition                                     , 0x0) // Vector
+        SCHEMA_FIELD(::Vector                        , m_vNormal                                       , 0xC) // Vector
+    };
+
+    // FeSphereRigid_t
+    //   fields: 5
     //   size: 0x20
     //   @MGetKV3ClassDefaults
-    class FeNodeBase_t {
+    class FeSphereRigid_t {
     public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nDummy                                          , 0x2) // uint16[3]
-        SCHEMA_FIELD(std::uint16_t                   , nNodeX0                                         , 0x8) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nNodeX1                                         , 0xA) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nNodeY0                                         , 0xC) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nNodeY1                                         , 0xE) // uint16
-        SCHEMA_FIELD(QuaternionStorage               , qAdjust                                         , 0x10) // QuaternionStorage
+        SCHEMA_FIELD(fltx4                           , vSphere                                         , 0x0) // fltx4
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x10) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nCollisionMask                                  , 0x12) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nVertexMapIndex                                 , 0x14) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nFlags                                          , 0x16) // uint16
     };
 
-    // FeQuad_t
+    // CFeIndexedJiggleBone
     //   fields: 3
-    //   size: 0x4C
+    //   size: 0xA4
     //   @MGetKV3ClassDefaults
-    class FeQuad_t {
+    class CFeIndexedJiggleBone {
     public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4]
-        SCHEMA_FIELD(float                           , flSlack                                         , 0x8) // float32
-        SCHEMA_FIELD(::Vector4D                      , vShape                                          , 0xC) // Vector4D[4]
-    };
-
-    // FeWeightedNode_t
-    //   fields: 2
-    //   size: 0x4
-    //   @MGetKV3ClassDefaults
-    class FeWeightedNode_t {
-    public:
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nWeight                                         , 0x2) // uint16
-    };
-
-    // constraint_axislimit_t
-    //   fields: 4
-    //   size: 0x10
-    class constraint_axislimit_t {
-    public:
-        SCHEMA_FIELD(float                           , flMinRotation                                   , 0x0) // float32
-        SCHEMA_FIELD(float                           , flMaxRotation                                   , 0x4) // float32
-        SCHEMA_FIELD(float                           , flMotorTargetAngSpeed                           , 0x8) // float32
-        SCHEMA_FIELD(float                           , flMotorMaxTorque                                , 0xC) // float32
+        SCHEMA_FIELD(std::uint32_t                   , m_nNode                                         , 0x0) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nJiggleParent                                 , 0x4) // uint32
+        SCHEMA_FIELD(CFeJiggleBone                   , m_jiggleBone                                    , 0x8) // CFeJiggleBone
     };
 
     // CFeMorphLayer
@@ -1462,14 +1085,45 @@ namespace vphysics2 {
         SCHEMA_FIELD(CUtlVector<float32>             , m_GoalDamping                                   , 0x70) // CUtlVector<float32>
     };
 
-    // RnPlane_t
-    //   fields: 2
-    //   size: 0x10
+    // FeBandBendLimit_t
+    //   fields: 3
+    //   size: 0x14
     //   @MGetKV3ClassDefaults
-    class RnPlane_t {
+    class FeBandBendLimit_t {
     public:
-        SCHEMA_FIELD(::Vector                        , m_vNormal                                       , 0x0) // Vector
-        SCHEMA_FIELD(float                           , m_flOffset                                      , 0xC) // float32
+        SCHEMA_FIELD(float                           , flDistMin                                       , 0x0) // float32
+        SCHEMA_FIELD(float                           , flDistMax                                       , 0x4) // float32
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x8) // uint16[6]
+    };
+
+    // FeSoftParent_t
+    //   fields: 2
+    //   size: 0x8
+    //   @MGetKV3ClassDefaults
+    class FeSoftParent_t {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , nParent                                         , 0x0) // int32
+        SCHEMA_FIELD(float                           , flAlpha                                         , 0x4) // float32
+    };
+
+    // FeVertexMapDesc_t
+    //   fields: 12
+    //   size: 0x38
+    //   @MGetKV3ClassDefaults
+    class FeVertexMapDesc_t {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , sName                                           , 0x0) // CUtlString
+        SCHEMA_FIELD(std::uint32_t                   , nNameHash                                       , 0x8) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , nColor                                          , 0xC) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , nFlags                                          , 0x10) // uint32
+        SCHEMA_FIELD(std::uint16_t                   , nVertexBase                                     , 0x14) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nVertexCount                                    , 0x16) // uint16
+        SCHEMA_FIELD(std::uint32_t                   , nMapOffset                                      , 0x18) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , nNodeListOffset                                 , 0x1C) // uint32
+        SCHEMA_FIELD(::Vector                        , vCenterOfMass                                   , 0x20) // Vector
+        SCHEMA_FIELD(float                           , flVolumetricSolveStrength                       , 0x2C) // float32
+        SCHEMA_FIELD(std::int16_t                    , nScaleSourceNode                                , 0x30) // int16
+        SCHEMA_FIELD(std::uint16_t                   , nNodeListCount                                  , 0x32) // uint16
     };
 
     // FourVectors2D
@@ -1482,64 +1136,114 @@ namespace vphysics2 {
         SCHEMA_FIELD(fltx4                           , y                                               , 0x10) // fltx4
     };
 
-    // IPhysicsMotionController
+    // FeCtrlOffset_t
+    //   fields: 3
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class FeCtrlOffset_t {
+    public:
+        SCHEMA_FIELD(::Vector                        , vOffset                                         , 0x0) // Vector
+        SCHEMA_FIELD(std::uint16_t                   , nCtrlParent                                     , 0xC) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nCtrlChild                                      , 0xE) // uint16
+    };
+
+    // IPhysicsRagdollControl
     //   fields: 0
     //   size: 0x8
-    class IPhysicsMotionController {
+    class IPhysicsRagdollControl {
     public:
     };
 
-    // FeSimdTri_t
-    //   fields: 5
-    //   size: 0x80
+    // FeSimdRodConstraintAnim_t
+    //   fields: 3
+    //   size: 0x30
     //   @MGetKV3ClassDefaults
-    class FeSimdTri_t {
+    class FeSimdRodConstraintAnim_t {
     public:
-        SCHEMA_FIELD(std::uint32_t                   , nNode                                           , 0x0) // uint32[4][3]
-        SCHEMA_FIELD(fltx4                           , w1                                              , 0x30) // fltx4
-        SCHEMA_FIELD(fltx4                           , w2                                              , 0x40) // fltx4
-        SCHEMA_FIELD(fltx4                           , v1x                                             , 0x50) // fltx4
-        SCHEMA_FIELD(FourVectors2D                   , v2                                              , 0x60) // FourVectors2D
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4][2]
+        SCHEMA_FIELD(fltx4                           , f4Weight0                                       , 0x10) // fltx4
+        SCHEMA_FIELD(fltx4                           , f4RelaxationFactor                              , 0x20) // fltx4
     };
 
-    // FeTreeChildren_t
-    //   fields: 1
-    //   size: 0x4
+    // FeEdgeDesc_t
+    //   fields: 3
+    //   size: 0x10
     //   @MGetKV3ClassDefaults
-    class FeTreeChildren_t {
+    class FeEdgeDesc_t {
     public:
-        SCHEMA_FIELD(std::uint16_t                   , nChild                                          , 0x0) // uint16[2]
+        SCHEMA_FIELD(std::uint16_t                   , nEdge                                           , 0x0) // uint16[2]
+        SCHEMA_FIELD(std::uint16_t                   , nSide                                           , 0x4) // uint16[2][2]
+        SCHEMA_FIELD(std::uint16_t                   , nVirtElem                                       , 0xC) // uint16[2]
     };
 
-    // FeCollisionPlane_t
+    // RnCompoundTreeNode_t
     //   fields: 4
-    //   size: 0x18
+    //   size: 0x1C
     //   @MGetKV3ClassDefaults
-    class FeCollisionPlane_t {
+    class RnCompoundTreeNode_t {
     public:
-        SCHEMA_FIELD(std::uint16_t                   , nCtrlParent                                     , 0x0) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nChildNode                                      , 0x2) // uint16
-        SCHEMA_FIELD(RnPlane_t                       , m_Plane                                         , 0x4) // RnPlane_t
-        SCHEMA_FIELD(float                           , flStrength                                      , 0x14) // float32
+        SCHEMA_FIELD(::Vector                        , m_vMin                                          , 0x0) // Vector
+        SCHEMA_FIELD(::Vector                        , m_vMax                                          , 0xC) // Vector
+        // SKIPPED: m_nType (bitfield type not supported)
+        // SKIPPED: m_nSubtreeEndOrCompoundId (bitfield type not supported)
     };
 
-    // FeBoneMergeLink_t
-    //   fields: 2
+    // RnCompound_t
+    //   fields: 13
+    //   size: 0x160
+    //   @MGetKV3ClassDefaults
+    class RnCompound_t {
+    public:
+        using _Type0 = CUtlLeanVectorFixedGrowable<RnMesh_t,1>;
+        SCHEMA_FIELD(RnCompoundTree_t                , m_Tree                                          , 0x0) // RnCompoundTree_t
+        SCHEMA_FIELD(std::int32_t                    , m_nHullBaseIndex                                , 0x18) // int32
+        SCHEMA_FIELD(std::int32_t                    , m_nMeshBaseIndex                                , 0x1C) // int32
+        SCHEMA_FIELD(std::int32_t                    , m_nShapeCount                                   , 0x20) // int32
+        SCHEMA_FIELD(_Type0                          , m_Meshes                                        , 0x28) // CUtlLeanVectorFixedGrowable<RnMesh_t,1>
+        SCHEMA_FIELD(CUtlLeanVector<RnHull_t>        , m_Hulls                                         , 0xF0) // CUtlLeanVector<RnHull_t>
+        SCHEMA_FIELD(CUtlLeanVector<RnCapsule_t>     , m_Capsules                                      , 0x100) // CUtlLeanVector<RnCapsule_t>
+        SCHEMA_FIELD(CUtlLeanVector<RnSphere_t>      , m_Spheres                                       , 0x110) // CUtlLeanVector<RnSphere_t>
+        SCHEMA_FIELD(CUtlLeanVector<uint8>           , m_CompoundMaterialIndices                       , 0x120) // CUtlLeanVector<uint8>
+        SCHEMA_FIELD(::AABB_t                        , m_Bounds                                        , 0x130) // AABB_t
+        SCHEMA_FIELD(::Vector                        , m_vOrthographicAreas                            , 0x148) // Vector
+        SCHEMA_FIELD(float                           , m_flSurfaceArea                                 , 0x154) // float32
+        SCHEMA_FIELD(float                           , m_flVolume                                      , 0x158) // float32
+    };
+
+    // FeSpringIntegrator_t
+    //   fields: 5
+    //   size: 0x14
+    //   @MGetKV3ClassDefaults
+    class FeSpringIntegrator_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[2]
+        SCHEMA_FIELD(float                           , flSpringRestLength                              , 0x4) // float32
+        SCHEMA_FIELD(float                           , flSpringConstant                                , 0x8) // float32
+        SCHEMA_FIELD(float                           , flSpringDamping                                 , 0xC) // float32
+        SCHEMA_FIELD(float                           , flNodeWeight0                                   , 0x10) // float32
+    };
+
+    // IPhysicsBody
+    //   fields: 0
     //   size: 0x8
-    //   @MGetKV3ClassDefaults
-    class FeBoneMergeLink_t {
+    class IPhysicsBody {
     public:
-        SCHEMA_FIELD(std::uint32_t                   , m_nParentHash                                   , 0x0) // uint32
-        SCHEMA_FIELD(std::uint16_t                   , m_nChildNode                                    , 0x4) // uint16
     };
 
-    // VertexPositionNormal_t
-    //   fields: 2
-    //   size: 0x18
-    class VertexPositionNormal_t {
+    // IPhysicsJoint
+    //   fields: 0
+    //   size: 0x8
+    class IPhysicsJoint {
     public:
-        SCHEMA_FIELD(::Vector                        , m_vPosition                                     , 0x0) // Vector
-        SCHEMA_FIELD(::Vector                        , m_vNormal                                       , 0xC) // Vector
+    };
+
+    // RnCompoundDesc_t
+    //   fields: 1
+    //   size: 0x178
+    //   @MGetKV3ClassDefaults
+    class RnCompoundDesc_t {
+    public:
+        SCHEMA_FIELD(RnCompound_t                    , m_Compound                                      , 0x18) // RnCompound_t
     };
 
     // FeSimdQuad_t
@@ -1554,62 +1258,48 @@ namespace vphysics2 {
         SCHEMA_FIELD(fltx4                           , f4Weights                                       , 0xF0) // fltx4[4]
     };
 
-    // RnTriangle_t
-    //   fields: 1
-    //   size: 0xC
-    //   @MGetKV3ClassDefaults
-    class RnTriangle_t {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nIndex                                        , 0x0) // int32[3]
-    };
-
-    // FeWorldCollisionParams_t
+    // FeKelagerBend2_t
     //   fields: 4
-    //   size: 0xC
+    //   size: 0x18
     //   @MGetKV3ClassDefaults
-    class FeWorldCollisionParams_t {
+    class FeKelagerBend2_t {
     public:
-        SCHEMA_FIELD(float                           , flWorldFriction                                 , 0x0) // float32
-        SCHEMA_FIELD(float                           , flGroundFriction                                , 0x4) // float32
-        SCHEMA_FIELD(std::uint16_t                   , nListBegin                                      , 0x8) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nListEnd                                        , 0xA) // uint16
+        SCHEMA_FIELD(float                           , flWeight                                        , 0x0) // float32[3]
+        SCHEMA_FIELD(float                           , flHeight0                                       , 0xC) // float32
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x10) // uint16[3]
+        SCHEMA_FIELD(std::uint16_t                   , nReserved                                       , 0x16) // uint16
     };
 
-    // vphysics_save_ragdoll_control_t
-    //   fields: 10
-    //   size: 0x38
+    // FeBuildBoxRigid_t
+    //   fields: 3
+    //   size: 0x50
     //   @MGetKV3ClassDefaults
-    class vphysics_save_ragdoll_control_t {
+    class FeBuildBoxRigid_t {
     public:
-        SCHEMA_FIELD(float                           , m_flMinSpringFrequency                          , 0x0) // float32
-        SCHEMA_FIELD(float                           , m_flMaxSpringFrequency                          , 0x4) // float32
-        SCHEMA_FIELD(float                           , m_flMaxStretch                                  , 0x8) // float32
-        SCHEMA_FIELD(bool                            , m_bSolidCollisionAtZeroWeight                   , 0xC) // bool
-        SCHEMA_FIELD(bool                            , m_bRequiresDynamicBodies                        , 0xD) // bool
-        SCHEMA_FIELD(bool                            , m_bIgnoreTeleport                               , 0xE) // bool
-        SCHEMA_FIELD(::Vector                        , m_vLinearVelocityAccumulator                    , 0x10) // Vector
-        SCHEMA_FIELD(RotationVector                  , m_vAngularVelocityAccumulator                   , 0x1C) // RotationVector
-        SCHEMA_FIELD(::Vector                        , m_vForceAccumulator                             , 0x28) // Vector
-        SCHEMA_FIELD(std::int32_t                    , m_nBodyCount                                    , 0x34) // int32
+        SCHEMA_FIELD(std::int32_t                    , m_nPriority                                     , 0x40) // int32
+        SCHEMA_FIELD(std::uint32_t                   , m_nVertexMapHash                                , 0x44) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nAntitunnelGroupBits                          , 0x48) // uint32
     };
 
-    // RnFace_t
+    // CFeVertexMapBuildArray
     //   fields: 1
-    //   size: 0x1
+    //   size: 0x18
     //   @MGetKV3ClassDefaults
-    class RnFace_t {
+    class CFeVertexMapBuildArray {
     public:
-        SCHEMA_FIELD(std::uint8_t                    , m_nEdge                                         , 0x0) // uint8
+        SCHEMA_FIELD(CUtlVector<FeVertexMapBuild_t*> , m_Array                                         , 0x0) // CUtlVector<FeVertexMapBuild_t*>
     };
 
-    // FeDynKinLink_t
-    //   fields: 2
-    //   size: 0x4
+    // FeNodeIntegrator_t
+    //   fields: 4
+    //   size: 0x10
     //   @MGetKV3ClassDefaults
-    class FeDynKinLink_t {
+    class FeNodeIntegrator_t {
     public:
-        SCHEMA_FIELD(std::uint16_t                   , m_nParent                                       , 0x0) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , m_nChild                                        , 0x2) // uint16
+        SCHEMA_FIELD(float                           , flPointDamping                                  , 0x0) // float32
+        SCHEMA_FIELD(float                           , flAnimationForceAttraction                      , 0x4) // float32
+        SCHEMA_FIELD(float                           , flAnimationVertexAttraction                     , 0x8) // float32
+        SCHEMA_FIELD(float                           , flGravity                                       , 0xC) // float32
     };
 
     // RnHull_t
@@ -1635,6 +1325,249 @@ namespace vphysics2 {
         SCHEMA_FIELD(CUtlVector<RnFace_t>            , m_Faces                                         , 0xE0) // CUtlVector<RnFace_t>
     };
 
+    // CovMatrix3
+    //   fields: 4
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class CovMatrix3 {
+    public:
+        SCHEMA_FIELD(::Vector                        , m_vDiag                                         , 0x0) // Vector
+        SCHEMA_FIELD(float                           , m_flXY                                          , 0xC) // float32
+        SCHEMA_FIELD(float                           , m_flXZ                                          , 0x10) // float32
+        SCHEMA_FIELD(float                           , m_flYZ                                          , 0x14) // float32
+    };
+
+    // FeCollisionPlane_t
+    //   fields: 4
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class FeCollisionPlane_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nCtrlParent                                     , 0x0) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nChildNode                                      , 0x2) // uint16
+        SCHEMA_FIELD(RnPlane_t                       , m_Plane                                         , 0x4) // RnPlane_t
+        SCHEMA_FIELD(float                           , flStrength                                      , 0x14) // float32
+    };
+
+    // FeTreeChildren_t
+    //   fields: 1
+    //   size: 0x4
+    //   @MGetKV3ClassDefaults
+    class FeTreeChildren_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nChild                                          , 0x0) // uint16[2]
+    };
+
+    // RnVertex_t
+    //   fields: 1
+    //   size: 0x1
+    //   @MGetKV3ClassDefaults
+    class RnVertex_t {
+    public:
+        SCHEMA_FIELD(std::uint8_t                    , m_nEdge                                         , 0x0) // uint8
+    };
+
+    // FeCtrlOsOffset_t
+    //   fields: 2
+    //   size: 0x4
+    //   @MGetKV3ClassDefaults
+    class FeCtrlOsOffset_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nCtrlParent                                     , 0x0) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nCtrlChild                                      , 0x2) // uint16
+    };
+
+    // constraint_breakableparams_t
+    //   fields: 5
+    //   size: 0x18
+    class constraint_breakableparams_t {
+    public:
+        SCHEMA_FIELD(float                           , strength                                        , 0x0) // float32
+        SCHEMA_FIELD(float                           , forceLimit                                      , 0x4) // float32
+        SCHEMA_FIELD(float                           , torqueLimit                                     , 0x8) // float32
+        SCHEMA_FIELD(float                           , bodyMassScale                                   , 0xC) // float32[2]
+        SCHEMA_FIELD(bool                            , isActive                                        , 0x14) // bool
+    };
+
+    // CRegionSVM
+    //   fields: 2
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class CRegionSVM {
+    public:
+        SCHEMA_FIELD(CUtlVector<RnPlane_t>           , m_Planes                                        , 0x0) // CUtlVector<RnPlane_t>
+        SCHEMA_FIELD(CUtlVector<uint32>              , m_Nodes                                         , 0x18) // CUtlVector<uint32>
+    };
+
+    // CollisionDetailLayerInfo_t
+    //   fields: 6
+    //   size: 0x40
+    //   @MGetKV3ClassDefaults
+    //   @MVDataOutlinerLeafNameFn
+    class CollisionDetailLayerInfo_t {
+    public:
+        SCHEMA_FIELD(::CUtlString                    , m_sDescription                                  , 0x0) // CUtlString [MPropertyFriendlyName, MPropertyDescription]
+        SCHEMA_FIELD(::CUtlString                    , m_sFriendlyName                                 , 0x8) // CUtlString [MPropertyFriendlyName, MPropertyDescription]
+        SCHEMA_FIELD(bool                            , m_bIsQueryOnly                                  , 0x10) // bool [MPropertyDescription]
+        SCHEMA_FIELD(::CUtlString                    , m_sParentDetailLayer                            , 0x18) // CUtlString [MPropertyDescription]
+        SCHEMA_FIELD(CUtlVector<CollisionDetailLayerInfo_t_Name_t>, m_vecSubtreeDetailLayers                        , 0x20) // CUtlVector<CollisionDetailLayerInfo_t::Name_t> [MPropertySuppressField]
+        SCHEMA_FIELD(bool                            , m_bNotPickable                                  , 0x38) // bool [MPropertySuppressField]
+    };
+
+    // RnSoftbodyParticle_t
+    //   fields: 1
+    //   size: 0x4
+    //   @MGetKV3ClassDefaults
+    class RnSoftbodyParticle_t {
+    public:
+        SCHEMA_FIELD(float                           , m_flMassInv                                     , 0x0) // float32
+    };
+
+    // FeSimdAnimStrayRadius_t
+    //   fields: 3
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class FeSimdAnimStrayRadius_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4][2]
+        SCHEMA_FIELD(fltx4                           , flMaxDist                                       , 0x10) // fltx4
+        SCHEMA_FIELD(fltx4                           , flRelaxationFactor                              , 0x20) // fltx4
+    };
+
+    // FeFitMatrix_t
+    //   fields: 5
+    //   size: 0x40
+    //   @MGetKV3ClassDefaults
+    class FeFitMatrix_t {
+    public:
+        SCHEMA_FIELD(CTransform                      , bone                                            , 0x0) // CTransform
+        SCHEMA_FIELD(::Vector                        , vCenter                                         , 0x20) // Vector
+        SCHEMA_FIELD(std::uint16_t                   , nEnd                                            , 0x2C) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x2E) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nBeginDynamic                                   , 0x30) // uint16
+    };
+
+    // FeRodConstraint_t
+    //   fields: 5
+    //   size: 0x14
+    //   @MGetKV3ClassDefaults
+    class FeRodConstraint_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[2]
+        SCHEMA_FIELD(float                           , flMaxDist                                       , 0x4) // float32
+        SCHEMA_FIELD(float                           , flMinDist                                       , 0x8) // float32
+        SCHEMA_FIELD(float                           , flWeight0                                       , 0xC) // float32
+        SCHEMA_FIELD(float                           , flRelaxationFactor                              , 0x10) // float32
+    };
+
+    // FeBuildTaperedCapsuleRigid_t
+    //   fields: 3
+    //   size: 0x40
+    //   @MGetKV3ClassDefaults
+    class FeBuildTaperedCapsuleRigid_t {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nPriority                                     , 0x30) // int32
+        SCHEMA_FIELD(std::uint32_t                   , m_nVertexMapHash                                , 0x34) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nAntitunnelGroupBits                          , 0x38) // uint32
+    };
+
+    // FeSimdNodeBase_t
+    //   fields: 7
+    //   size: 0x70
+    //   @MGetKV3ClassDefaults
+    class FeSimdNodeBase_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[4]
+        SCHEMA_FIELD(std::uint16_t                   , nNodeX0                                         , 0x8) // uint16[4]
+        SCHEMA_FIELD(std::uint16_t                   , nNodeX1                                         , 0x10) // uint16[4]
+        SCHEMA_FIELD(std::uint16_t                   , nNodeY0                                         , 0x18) // uint16[4]
+        SCHEMA_FIELD(std::uint16_t                   , nNodeY1                                         , 0x20) // uint16[4]
+        SCHEMA_FIELD(std::uint16_t                   , nDummy                                          , 0x28) // uint16[4]
+        SCHEMA_FIELD(::resourcesystem::FourQuaternions, qAdjust                                         , 0x30) // FourQuaternions
+    };
+
+    // FeTwistConstraint_t
+    //   fields: 4
+    //   size: 0xC
+    //   @MGetKV3ClassDefaults
+    class FeTwistConstraint_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNodeOrient                                     , 0x0) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nNodeEnd                                        , 0x2) // uint16
+        SCHEMA_FIELD(float                           , flTwistRelax                                    , 0x4) // float32
+        SCHEMA_FIELD(float                           , flSwingRelax                                    , 0x8) // float32
+    };
+
+    // FeTaperedCapsuleRigid_t
+    //   fields: 5
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class FeTaperedCapsuleRigid_t {
+    public:
+        SCHEMA_FIELD(fltx4                           , vSphere                                         , 0x0) // fltx4[2]
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x20) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nCollisionMask                                  , 0x22) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nVertexMapIndex                                 , 0x24) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nFlags                                          , 0x26) // uint16
+    };
+
+    // FeBoneMergeLink_t
+    //   fields: 2
+    //   size: 0x8
+    //   @MGetKV3ClassDefaults
+    class FeBoneMergeLink_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_nParentHash                                   , 0x0) // uint32
+        SCHEMA_FIELD(std::uint16_t                   , m_nChildNode                                    , 0x4) // uint16
+    };
+
+    // FeDynKinLink_t
+    //   fields: 2
+    //   size: 0x4
+    //   @MGetKV3ClassDefaults
+    class FeDynKinLink_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , m_nParent                                       , 0x0) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , m_nChild                                        , 0x2) // uint16
+    };
+
+    // FeHingeLimitBuild_t
+    //   fields: 4
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class FeHingeLimitBuild_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[6]
+        SCHEMA_FIELD(std::uint32_t                   , nFlags                                          , 0xC) // uint32
+        SCHEMA_FIELD(float                           , flLimitCW                                       , 0x10) // float32
+        SCHEMA_FIELD(float                           , flLimitCCW                                      , 0x14) // float32
+    };
+
+    // RnShapeDesc_t
+    //   fields: 6
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class RnShapeDesc_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_nCollisionAttributeIndex                      , 0x0) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_nSurfacePropertyIndex                         , 0x4) // uint32
+        SCHEMA_FIELD(::CUtlString                    , m_UserFriendlyName                              , 0x8) // CUtlString
+        SCHEMA_FIELD(bool                            , m_bUserFriendlyNameSealed                       , 0x10) // bool
+        SCHEMA_FIELD(bool                            , m_bUserFriendlyNameLong                         , 0x11) // bool
+        SCHEMA_FIELD(std::uint32_t                   , m_nToolMaterialHash                             , 0x14) // uint32
+    };
+
+    // FeNodeReverseOffset_t
+    //   fields: 3
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class FeNodeReverseOffset_t {
+    public:
+        SCHEMA_FIELD(::Vector                        , vOffset                                         , 0x0) // Vector
+        SCHEMA_FIELD(std::uint16_t                   , nBoneCtrl                                       , 0xC) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nTargetNode                                     , 0xE) // uint16
+    };
+
     // IPhysAggregateInstance
     //   fields: 2
     //   size: 0x18
@@ -1644,20 +1577,119 @@ namespace vphysics2 {
         SCHEMA_FIELD(bool                            , m_bIsAxisAligned                                , 0x10) // bool
     };
 
-    // FeMorphLayerDepr_t
-    //   fields: 8
-    //   size: 0x90
+    // FeSourceEdge_t
+    //   fields: 1
+    //   size: 0x4
     //   @MGetKV3ClassDefaults
-    class FeMorphLayerDepr_t {
+    class FeSourceEdge_t {
     public:
-        SCHEMA_FIELD(::CUtlString                    , m_Name                                          , 0x0) // CUtlString
-        SCHEMA_FIELD(std::uint32_t                   , m_nNameHash                                     , 0x8) // uint32
-        SCHEMA_FIELD(CUtlVector<uint16>              , m_Nodes                                         , 0x10) // CUtlVector<uint16>
-        SCHEMA_FIELD(CUtlVector<Vector>              , m_InitPos                                       , 0x28) // CUtlVector<Vector>
-        SCHEMA_FIELD(CUtlVector<float32>             , m_Gravity                                       , 0x40) // CUtlVector<float32>
-        SCHEMA_FIELD(CUtlVector<float32>             , m_GoalStrength                                  , 0x58) // CUtlVector<float32>
-        SCHEMA_FIELD(CUtlVector<float32>             , m_GoalDamping                                   , 0x70) // CUtlVector<float32>
-        SCHEMA_FIELD(std::uint32_t                   , m_nFlags                                        , 0x88) // uint32
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[2]
+    };
+
+    // RnTriangle_t
+    //   fields: 1
+    //   size: 0xC
+    //   @MGetKV3ClassDefaults
+    class RnTriangle_t {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nIndex                                        , 0x0) // int32[3]
+    };
+
+    // IPhysicsParticleRope
+    //   fields: 0
+    //   size: 0x8
+    class IPhysicsParticleRope {
+    public:
+    };
+
+    // constraint_axislimit_t
+    //   fields: 4
+    //   size: 0x10
+    class constraint_axislimit_t {
+    public:
+        SCHEMA_FIELD(float                           , flMinRotation                                   , 0x0) // float32
+        SCHEMA_FIELD(float                           , flMaxRotation                                   , 0x4) // float32
+        SCHEMA_FIELD(float                           , flMotorTargetAngSpeed                           , 0x8) // float32
+        SCHEMA_FIELD(float                           , flMotorMaxTorque                                , 0xC) // float32
+    };
+
+    // FeNodeBase_t
+    //   fields: 7
+    //   size: 0x20
+    //   @MGetKV3ClassDefaults
+    class FeNodeBase_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nDummy                                          , 0x2) // uint16[3]
+        SCHEMA_FIELD(std::uint16_t                   , nNodeX0                                         , 0x8) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nNodeX1                                         , 0xA) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nNodeY0                                         , 0xC) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nNodeY1                                         , 0xE) // uint16
+        SCHEMA_FIELD(QuaternionStorage               , qAdjust                                         , 0x10) // QuaternionStorage
+    };
+
+    // FeFitWeight_t
+    //   fields: 3
+    //   size: 0x8
+    //   @MGetKV3ClassDefaults
+    class FeFitWeight_t {
+    public:
+        SCHEMA_FIELD(float                           , flWeight                                        , 0x0) // float32
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x4) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nDummy                                          , 0x6) // uint16
+    };
+
+    // FeTaperedCapsuleStretch_t
+    //   fields: 4
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class FeTaperedCapsuleStretch_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x0) // uint16[2]
+        SCHEMA_FIELD(std::uint16_t                   , nCollisionMask                                  , 0x4) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , nDummy                                          , 0x6) // uint16 [MPropertySuppressField]
+        SCHEMA_FIELD(float                           , flRadius                                        , 0x8) // float32[2]
+    };
+
+    // RnBlendVertex_t
+    //   fields: 8
+    //   size: 0x10
+    //   @MGetKV3ClassDefaults
+    class RnBlendVertex_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , m_nWeight0                                      , 0x0) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , m_nIndex0                                       , 0x2) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , m_nWeight1                                      , 0x4) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , m_nIndex1                                       , 0x6) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , m_nWeight2                                      , 0x8) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , m_nIndex2                                       , 0xA) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , m_nFlags                                        , 0xC) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , m_nTargetIndex                                  , 0xE) // uint16
+    };
+
+    // FeRigidColliderIndices_t
+    //   fields: 5
+    //   size: 0xA
+    //   @MGetKV3ClassDefaults
+    class FeRigidColliderIndices_t {
+    public:
+        SCHEMA_FIELD(std::uint16_t                   , m_nTaperedCapsuleRigidIndex                     , 0x0) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , m_nSphereRigidIndex                             , 0x2) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , m_nBoxRigidIndex                                , 0x4) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , m_nSDFRigidIndex                                , 0x6) // uint16
+        SCHEMA_FIELD(std::uint16_t                   , m_nCollisionPlaneIndex                          , 0x8) // uint16
+    };
+
+    // FeStiffHingeBuild_t
+    //   fields: 4
+    //   size: 0x1C
+    //   @MGetKV3ClassDefaults
+    class FeStiffHingeBuild_t {
+    public:
+        SCHEMA_FIELD(float                           , flMaxAngle                                      , 0x0) // float32
+        SCHEMA_FIELD(float                           , flStrength                                      , 0x4) // float32
+        SCHEMA_FIELD(float                           , flMotionBias                                    , 0x8) // float32[3]
+        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x14) // uint16[3]
     };
 
     // RnSphereDesc_t
@@ -1667,38 +1699,6 @@ namespace vphysics2 {
     class RnSphereDesc_t {
     public:
         SCHEMA_FIELD(RnSphere_t                      , m_Sphere                                        , 0x18) // RnSphere_t
-    };
-
-    // CollisionDetailLayerInfo_t::Name_t
-    //   fields: 2
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class CollisionDetailLayerInfo_t_Name_t {
-    public:
-        SCHEMA_FIELD(CUtlStringToken                 , m_nNameToken                                    , 0x0) // CUtlStringToken
-        SCHEMA_FIELD(::CUtlString                    , m_sNameString                                   , 0x8) // CUtlString
-    };
-
-    // FeSphereRigid_t
-    //   fields: 5
-    //   size: 0x20
-    //   @MGetKV3ClassDefaults
-    class FeSphereRigid_t {
-    public:
-        SCHEMA_FIELD(fltx4                           , vSphere                                         , 0x0) // fltx4
-        SCHEMA_FIELD(std::uint16_t                   , nNode                                           , 0x10) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nCollisionMask                                  , 0x12) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nVertexMapIndex                                 , 0x14) // uint16
-        SCHEMA_FIELD(std::uint16_t                   , nFlags                                          , 0x16) // uint16
-    };
-
-    // RnCompoundDesc_t
-    //   fields: 1
-    //   size: 0x178
-    //   @MGetKV3ClassDefaults
-    class RnCompoundDesc_t {
-    public:
-        SCHEMA_FIELD(RnCompound_t                    , m_Compound                                      , 0x18) // RnCompound_t
     };
 
 } // namespace vphysics2

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-09-23T01:05:32.142347600-03:00",
+  "generated_at": "2026-09-23T01:20:17.973306500-03:00",
   "build": 14182,
   "symbols": [
     {
@@ -828079,6 +828079,34 @@
       ]
     },
     {
+      "id": "cs2:pattern:engine2_dll:sendmovepacket",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "SendMovePacket",
+      "normalized_name": "sendmovepacket",
+      "module": "engine2.dll",
+      "status": "verified",
+      "address": {
+        "rva": 411264
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 4C 24 48 4C 8D 05 ? ? ? ? 8B 0D ? ? ? ? 44 8B CE",
+        "pattern_synth": "48 89 4C 24 48 4C 8D 05 ? ? ? ? 8B 0D 3A 6F",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:engine2.dll:sendmovepacket",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14182
+        }
+      ]
+    },
+    {
       "id": "cs2:pattern:engine2_dll:engine_registerconvar",
       "kind": "pattern",
       "engine": "cs2",
@@ -837804,7 +837832,7 @@
       ]
     },
     {
-      "id": "cs2:pattern:engine2_dll:sendmovepacket",
+      "id": "cs2:pattern:engine2_dll:sendmovepacket:2",
       "kind": "pattern",
       "engine": "cs2",
       "name": "SendMovePacket",
@@ -838868,12 +838896,15 @@
       "name": "Engine_GetLevelNameShort",
       "normalized_name": "engine_getlevelnameshort",
       "module": "engine2.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 1311067
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 83 EC ? E8 ? ? ? ? 84 C0 74 ? 48 8D 05 ? ? ? ? 48 83 C4 ? C3 48 8B 0D ? ? ? ? 48 85 C9 74 ? 83 B9 ? ? ? ? ? 7C ? 48 8B 89 ? ? ? ? 48 8D 05 ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 ? C3 48 8D 05 ? ? ? ? 48 83 C4 ? C3 ? ? ? ? ? ? ? ? ? ? ? ? B8",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 8D 15 ? ? ? ? 89 5F 30 48 8B CD FF 15 ? ? ? ?",
+        "pattern_synth": "48 8D 15 ? ? ? ? 89 5F 30 48 8B CD FF 15 EA",
         "resolve": "raw"
       },
       "sources": [
@@ -838883,14 +838914,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14182
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -838979,12 +839002,15 @@
       "name": "Engine_LoadGameInfo",
       "normalized_name": "engine_loadgameinfo",
       "module": "engine2.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 1642914
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "40 55 56 41 56 48 8D 6C 24 F0 48 81 EC 10 01 00 00 4C 8B F1 C7 44 24 40 00 00 00 00 48 8B CA 48",
+        "found": true,
+        "matches": 1,
+        "pattern": "4C 8B C0 48 8D 0D ? ? ? ? 48 8B D6 FF 15 ? ? ? ? CC",
+        "pattern_synth": "4C 8B C0 48 8D 0D ? ? ? ? 48 8B D6 FF 15 D3",
         "prototype": "char __fastcall Engine_LoadGameInfo(__int64 a1, const char *a2)",
         "resolve": "raw"
       },
@@ -838996,13 +839022,26 @@
           "path": "src/patterns/database.rs",
           "build": 14182
         }
-      ],
-      "evidence": [
+      ]
+    },
+    {
+      "id": "cs2:function:engine2_dll:engine_loadgameinfo",
+      "kind": "function",
+      "engine": "cs2",
+      "name": "Engine_LoadGameInfo",
+      "normalized_name": "engine_loadgameinfo",
+      "module": "engine2.dll",
+      "status": "derived",
+      "address": {
+        "rva": 1642914
+      },
+      "sources": [
         {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
+          "id": "live:cs2:engine2_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "engine2.dll",
+          "build": 14182
         }
       ]
     },
@@ -839063,12 +839102,15 @@
       "name": "Engine_NetTimeoutDisconnect",
       "normalized_name": "engine_nettimeoutdisconnect",
       "module": "engine2.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 1909904
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "40 53 55 56 57 41 56 48 81 EC 80 00 00 00 0F 29 74 24 70 49 8B F8",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B D9 E8 ? ? ? ? 8B F8 85 C0 0F 85 ? ? ? ? 48 8B",
+        "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B D9 E8 C9",
         "prototype": "__int64 __fastcall Engine_NetTimeoutDisconnect(__int64 a1, unsigned int a2, __int64 a3)",
         "resolve": "raw"
       },
@@ -839080,13 +839122,26 @@
           "path": "src/patterns/database.rs",
           "build": 14182
         }
-      ],
-      "evidence": [
+      ]
+    },
+    {
+      "id": "cs2:function:engine2_dll:engine_nettimeoutdisconnect",
+      "kind": "function",
+      "engine": "cs2",
+      "name": "Engine_NetTimeoutDisconnect",
+      "normalized_name": "engine_nettimeoutdisconnect",
+      "module": "engine2.dll",
+      "status": "derived",
+      "address": {
+        "rva": 1909904
+      },
+      "sources": [
         {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
+          "id": "live:cs2:engine2_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "engine2.dll",
+          "build": 14182
         }
       ]
     },
@@ -1352380,6 +1352435,21 @@
     },
     {
       "from": "cs2:module:engine2_dll:engine2_dll",
+      "to": "cs2:pattern:engine2_dll:sendmovepacket",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:engine2_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "engine2.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:engine2_dll:engine2_dll",
       "to": "cs2:pattern:engine2_dll:engine_registerconvar",
       "kind": "contains",
       "status": "derived",
@@ -1357945,7 +1358015,7 @@
     },
     {
       "from": "cs2:module:engine2_dll:engine2_dll",
-      "to": "cs2:pattern:engine2_dll:sendmovepacket",
+      "to": "cs2:pattern:engine2_dll:sendmovepacket:2",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1358634,6 +1358704,21 @@
       ]
     },
     {
+      "from": "cs2:function:engine2_dll:engine_loadgameinfo",
+      "to": "cs2:pattern:engine2_dll:engine_loadgameinfo",
+      "kind": "resolved_by_pattern",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:engine2_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "engine2.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
       "from": "cs2:module:engine2_dll:engine2_dll",
       "to": "cs2:pattern:engine2_dll:engine_mountaddon",
       "kind": "contains",
@@ -1358667,6 +1358752,21 @@
       "from": "cs2:module:engine2_dll:engine2_dll",
       "to": "cs2:pattern:engine2_dll:engine_nettimeoutdisconnect",
       "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:engine2_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "engine2.dll",
+          "build": 14182
+        }
+      ]
+    },
+    {
+      "from": "cs2:function:engine2_dll:engine_nettimeoutdisconnect",
+      "to": "cs2:pattern:engine2_dll:engine_nettimeoutdisconnect",
+      "kind": "resolved_by_pattern",
       "status": "derived",
       "sources": [
         {
@@ -1365194,16 +1365294,16 @@
       "name": "analysis",
       "status": "passed",
       "counts": {
-        "relations": 34278,
-        "symbols": 33834
+        "relations": 34281,
+        "symbols": 33837
       }
     },
     {
       "name": "patterns",
       "status": "passed",
       "counts": {
-        "found": 648,
-        "total": 735
+        "found": 652,
+        "total": 736
       }
     },
     {
@@ -1365219,13 +1365319,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14182,
-      "bytes": 81851
+      "bytes": 82319
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14182,
-      "bytes": 672347
+      "bytes": 676357
     },
     {
       "path": "Patterns/patterns_dedup.json",
