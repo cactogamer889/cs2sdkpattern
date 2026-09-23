@@ -266,6 +266,7 @@ namespace offsets {
         constexpr std::ptrdiff_t SoundSystem001 = 0x535340;
         constexpr std::ptrdiff_t SoundSystem_engineViewData = 0x7C;
         constexpr std::ptrdiff_t VMixEditTool001 = 0x5943D7F;
+        constexpr std::ptrdiff_t pSoundChannels = 0xFFFFFFFF837B97EB;
         constexpr std::ptrdiff_t pSoundSystem = 0x535340;
     }
     namespace steamaudio {
