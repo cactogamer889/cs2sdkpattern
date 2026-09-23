@@ -1,0 +1,35 @@
+
+OnVoteResult:
+  0x181c98928 xref 0x180cd1482 -> func 0x180cd1420
+  0x181cd3cb0 xref 0x18010b940 -> func 0x18010b8c0
+
+FlashOverlay:
+  0x181aed4e0 xref 0x180302e35 -> func 0x180302d00
+  0x181aed4e0 xref 0x18030802a -> func 0x180307590
+  0x181aed4e0 xref 0x1803081a4 -> func 0x180307590
+  0x181aed4e0 xref 0x1821c4c00 -> no func
+
+ClipRayToEntity:
+  0x181ac5230 xref 0x1801b5b14 -> func 0x1801b4a00
+  0x181ac5230 xref 0x1801c262b -> func 0x1801c1960
+  0x181ac5230 xref 0x1801cd393 -> func 0x1801cb760
+  0x181ac5230 xref 0x1801cd3f5 -> func 0x1801cb760
+  0x181ab8060 xref 0x180147db0 -> func 0x180147db0
+
+AutowallInit:
+  0x181aed2b8 xref 0x1821c4860 -> no func
+  0x181af1448 xref 0x18033b3d6 -> func 0x18033ac50
+  0x181af1448 xref 0x18033c6c7 -> func 0x18033bf20
+  0x181af1448 xref 0x1821c71d0 -> no func
+  0x181c03810 xref 0x1800af32a -> func 0x1800af2c0
+
+AutowallTraceData:
+  0x181bcd140 xref 0x180819f5e -> func 0x180818340
+  0x181bcd140 xref 0x18081c038 -> func 0x18081a630
+  0x181bcd140 xref 0x182213780 -> no func
+  0x181c03870 xref 0x1800af340 -> func 0x1800af2c0
+
+WeaponUpdateMesh:
+  0x181c8a460 xref 0x180cb9246 -> func 0x180cb9220
+  0x181b0e4b8 xref 0x1803f7f60 -> func 0x1803f7cf0
+  0x181b0e4b8 xref 0x1821eb0a8 -> no func

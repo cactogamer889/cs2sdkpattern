@@ -1,0 +1,143 @@
+{
+  "AddNametagEntity": {
+    "new_needle": "48 89 5c 24 08 48 89 74 24 10 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 21 5a",
+    "matches": 1,
+    "func": "0x18009e630",
+    "status": "ok"
+  },
+  "AutowallInit": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "AutowallTraceData": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "AutowallTracePos": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "BuildTemplateMaterialFromFile": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "C_CSWeaponBaseGun_GetSpread": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "C_EconEntity_BuildLegacyWeaponSkinMaterial": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "ClipRayToEntity": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "DrawSmokeArray": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "FlashOverlay": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "GlobalLightUpdateState": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "HandleEntityList": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "OnVoteResult": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "OverrideView": {
+    "new_needle": "48 89 5c 24 10 56 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 86 86",
+    "matches": 1,
+    "func": "0x180cb1a60",
+    "status": "ok"
+  },
+  "RenderDecals": {
+    "new_needle": "40 53 55 56 41 56 41 57 48 83 ec 60 48 8d 05 ?? ?? ?? ?? 48",
+    "matches": 1,
+    "func": "0x18038a460",
+    "status": "ok"
+  },
+  "TraceShape": {
+    "new_needle": "48 89 54 24 10 48 89 4c 24 08 55 53 56 57 41 54 41 56 41 57 48 8d ac 24 f0 db",
+    "matches": 1,
+    "func": "0x180a18cd0",
+    "status": "ok"
+  },
+  "WeaponGetEntityIndex": {
+    "new_needle": "48 83 ec 48 48 8b 05 ?? ?? ?? ?? 48 85 c0 0f 85 ?? ?? ?? ?? 48 89 5c 24 50 b9 50 00 00 00 48 89 7c",
+    "matches": 1,
+    "func": "0x1815d5330",
+    "status": "ok"
+  },
+  "WeaponUpdateMesh": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "WeaponUpdateSkin": {
+    "new_needle": null,
+    "matches": 0,
+    "func": null,
+    "status": "not_found"
+  },
+  "GetCommandContext": {
+    "new_needle": "40 55 41 56 48 83 ec 68 4c 8b f2 83 f9 06 0f 87 ?? ?? ?? ?? 48 63 c1 48 8d 15 92",
+    "matches": 1,
+    "func": "0x180915550",
+    "status": "ok"
+  }
+}
+// LOG:
+// OK AddNametagEntity: 0x18009e630 48 89 5c 24 08 48 89 74 24 10 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 21 5a
+// MISS AutowallInit
+// MISS AutowallTraceData
+// MISS AutowallTracePos
+// MISS BuildTemplateMaterialFromFile
+// MISS C_CSWeaponBaseGun_GetSpread
+// MISS C_EconEntity_BuildLegacyWeaponSkinMaterial
+// MISS ClipRayToEntity
+// MISS DrawSmokeArray
+// MISS FlashOverlay
+// MISS GlobalLightUpdateState
+// MISS HandleEntityList
+// MISS OnVoteResult
+// OK OverrideView: 0x180cb1a60 48 89 5c 24 10 56 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 86 86
+// OK RenderDecals: 0x18038a460 40 53 55 56 41 56 41 57 48 83 ec 60 48 8d 05 ?? ?? ?? ?? 48
+// OK TraceShape: 0x180a18cd0 48 89 54 24 10 48 89 4c 24 08 55 53 56 57 41 54 41 56 41 57 48 8d ac 24 f0 db
+// OK WeaponGetEntityIndex: 0x1815d5330 48 83 ec 48 48 8b 05 ?? ?? ?? ?? 48 85 c0 0f 85 ?? ?? ?? ?? 48 89 5c 24 50 b9 50 00 00 00 48 89 7c
+// MISS WeaponUpdateMesh
+// MISS WeaponUpdateSkin
+// OK GetCommandContext: 0x180915550 40 55 41 56 48 83 ec 68 4c 8b f2 83 f9 06 0f 87 ?? ?? ?? ?? 48 63 c1 48 8d 15 92

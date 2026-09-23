@@ -14242,7 +14242,7 @@
           {
             "index": 40,
             "module": "engine2.dll",
-            "name": "Engine_IsConnected",
+            "name": "IsConnected",
             "rva": 482528
           },
           {
@@ -14308,7 +14308,7 @@
           {
             "index": 51,
             "module": "engine2.dll",
-            "name": "Engine_RunCommand",
+            "name": "RunCommand",
             "rva": 480912
           },
           {
@@ -14386,7 +14386,7 @@
           {
             "index": 64,
             "module": "engine2.dll",
-            "name": "GetLevelName",
+            "name": "Engine_GetLevelName",
             "rva": 482688
           },
           {
@@ -14530,7 +14530,7 @@
           {
             "index": 88,
             "module": "engine2.dll",
-            "name": null,
+            "name": "GetAspectRatio",
             "rva": 483920
           },
           {
@@ -25271,7 +25271,7 @@
           {
             "index": 29,
             "module": "materialsystem2.dll",
-            "name": "material_create",
+            "name": "CreateMaterial",
             "rva": 241120
           },
           {

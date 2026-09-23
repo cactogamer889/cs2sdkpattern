@@ -1,0 +1,34 @@
+
+ClipRayToEntity:
+  'ClipRayToEntity': NOT in strings
+  'ClipRay': NOT in strings
+  'clip_ray': NOT in strings
+
+FlashOverlay:
+  'flash_overlay': NOT in strings
+  'FlashOverlay': ['0x181c7dc98']
+    xref 0x182230880 -> no func
+  'flash_overlay_alpha': NOT in strings
+
+OnVoteResult:
+  'vote_result': NOT in strings
+  'VoteResult': NOT in strings
+  'OnVote': NOT in strings
+
+AutowallInit:
+  'AutowallInit': NOT in strings
+  'autowall_init': NOT in strings
+  'CAutoWall': NOT in strings
+  'Autowall': NOT in strings
+
+AutowallTraceData:
+  'autowall_trace': NOT in strings
+  'AutowallTrace': NOT in strings
+
+AutowallTracePos:
+  'autowall_trace_pos': NOT in strings
+
+WeaponUpdateMesh:
+  'UpdateMesh': NOT in strings
+  'weapon_mesh': NOT in strings
+  'UpdateBody': NOT in strings
