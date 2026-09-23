@@ -202,6 +202,7 @@ namespace offsets {
         constexpr std::ptrdiff_t NetworkMessagesVersion001 = 0x2A2DB0;
         constexpr std::ptrdiff_t NetworkSystemVersion001 = 0x290180;
         constexpr std::ptrdiff_t SerializedEntitiesVersion001 = 0x290270;
+        constexpr std::ptrdiff_t pNetworkSystem = 0x416384CE;
     }
     namespace panorama {
         constexpr std::ptrdiff_t PanoramaUIEngine001 = 0x512DA0;

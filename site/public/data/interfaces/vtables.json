@@ -32341,7 +32341,7 @@
           {
             "index": 19,
             "module": "scenesystem.dll",
-            "name": null,
+            "name": "ToneMapUpdate",
             "rva": 1588272
           },
           {

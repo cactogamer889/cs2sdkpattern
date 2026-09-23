@@ -541,6 +541,7 @@ namespace pattern {
         inline constexpr std::string_view Engine_MountAddon = "48 85 D2 0F 84 ? ? ? ? 48 8B C4 44 88 40 18";
         inline constexpr std::string_view Engine_NetTimeoutDisconnect = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B D9 E8 C9";
         inline constexpr std::string_view Engine_NetworkGameClient_Connect = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 44 89 81 3C";
+        inline constexpr std::string_view Engine_NetworkGameClient_SetSignonState = "44 89 44 24 18 89 54 24 10 55 53 56 57 41 55 41";
         inline constexpr std::string_view Engine_RegisterConCommand = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 09";
         inline constexpr std::string_view Engine_RegisterConVar = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 81 EC D0 00 00";
         inline constexpr std::string_view Engine_RunCommand = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC 70";
@@ -581,6 +582,7 @@ namespace pattern {
         inline constexpr std::string_view set_postprocess_vec = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 66 0F 6E CA 49 8B F8 66 0F 70 C9 00 8B F2 48 8B D9 45 33 C9 48 8B C1 66 66 0F 1F 84 00 00 00 00 00";
     }
     namespace filesystem_stdio {
+        inline constexpr std::string_view filesystem_close = "48 89 54 24 10 53 55 57 48 81 EC A0 00 00 00 48 8D 05 ?? ?? ?? ?? 48 C7 44 24 48 94 0D 00 00 48 89 44 24 40 4C 8D 44 24";
         inline constexpr std::string_view service_read = "00 48 89 07 48 8D 05 ?? ?? ?? ?? 48 89 87 E0 00 00 00";
     }
     namespace inputsystem {
@@ -606,6 +608,7 @@ namespace pattern {
         inline constexpr std::string_view NetSystem_CNetChan_ProcessMessages = "48 8B C4 44 88 40 18 48 89 50 10 55 53 48 8D A8";
         inline constexpr std::string_view NetSystem_CNetChan_SendNetMessage = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F";
         inline constexpr std::string_view RegisterNetMessageHandlerAbstract = "48 89 5C 24 10 48 89 6C 24 18 57 41 56 41 57 48 83 EC 50 4C";
+        inline constexpr std::string_view pNetworkSystem = "40 55 53 57 41 54 41 55 41 57 48 8D AC 24 98 FC FF FF 48 81 EC 68 04 00 00 4C 8B E9 48 8D 0D ?? ?? ?? ??";
     }
     namespace panorama {
         inline constexpr std::string_view DispatchEvent = "48 8B C4 48 89 58 18 88 50 10 55 56 57 41 54 41";
@@ -620,6 +623,7 @@ namespace pattern {
         inline constexpr std::string_view imaterialsystem_48895C24 = "48 89 5C 24 08 57 48 81 EC C0 00 00 00 33 C0 8B";
     }
     namespace rendersystemdx11 {
+        inline constexpr std::string_view GetResourceView = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 48 89 4C 24 08 55 41 54 41 55 41 56 41 57 48 8D 6C 24 E0 48 81 EC 20 01 00 00 33 FF 4D 0F BE F8 89";
         inline constexpr std::string_view cmd_interpreter = "44 88 44 24 18 55 53 56 57 41 54 41 55 41 56 48";
     }
     namespace resourcesystem {
@@ -630,19 +634,23 @@ namespace pattern {
     namespace scenesystem {
         inline constexpr std::string_view AllocateAttributeList = "40 55 48 83 EC 20 48 83 BA A8 00 00 00 00 48 8B";
         inline constexpr std::string_view BuildSceneInfoGpu = "4C 89 4C 24 20 4C 89 44 24 18 48 89 4C 24 08 55 48 8D AC 24";
+        inline constexpr std::string_view CAnimatableSceneObjectDescRender = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 A0 FE FF FF";
         inline constexpr std::string_view CreateStaticShape = "48 8B C4 48 89 48 08 55 41 54 41 56 48 8D 68 D8";
         inline constexpr std::string_view DeleteObjectForReal = "40 53 56 41 54 48 83 EC 50 0F B6 82 9B 00 00 00";
         inline constexpr std::string_view DeleteSceneObject = "48 85 D2 0F 84 ? ? ? ? 48 8B C4 48 89 50 10";
+        inline constexpr std::string_view DrawAggeregateObject = "48 8B C4 44 89 48 20 48 89 48 08 55 53 48 8D A8";
         inline constexpr std::string_view DrawAggregateSceneObject = "48 8B C4 4C 89 40 18 48 89 50 10 55 53 41 57 48";
         inline constexpr std::string_view DrawAggregateSceneObjectArray = "48 8B C4 48 89 50 10 48 89 48 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 98 F8";
         inline constexpr std::string_view DrawLightScene = "8B 02 89 01 F2 0F 10 42 04 F2 0F 11 41 04 8B 42 0C 89 41 0C F2 0F 10 42";
         inline constexpr std::string_view DrawSkyboxArray = "45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55 41 56 49";
         inline constexpr std::string_view FrameUpdate = "48 8B C4 88 50 10 48 89 48 08 55 53 41 54 41 55";
+        inline constexpr std::string_view GeneratePrimitives = "4C 89 4C 24 20 55 56 41 55 41 56 48 81 EC 78 01";
         inline constexpr std::string_view GeneratePrimitives_Animated = "48 8B C4 48 89 58 08 48 89 50 10 55 56 57 41 54 41 55 41 56 41 57 48 81";
         inline constexpr std::string_view GeneratePrimitives_Static = "48 8B C4 48 89 58 20 4C 89 40 18 48 89 50 10 48";
         inline constexpr std::string_view SceneSystem_Thread_RenderSceneDrawList = "48 89 5C 24 10 4C 89 44 24 18 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D";
         inline constexpr std::string_view SetupMapTone = "48 8B 05 ? ? ? ? 0F 57 C0 F3 0F 10 1D D6 2E";
         inline constexpr std::string_view SkyboxDrawArray = "45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55 41 56 49";
+        inline constexpr std::string_view ToneMapUpdate = "48 89 5C 24 08 57 48 83 EC 20 48 8B FA 48 8D 0D";
         inline constexpr std::string_view UpdateLightObject = "48 89 54 24 10 55 57 41 56 48 83 EC 50 48 8B 05";
         inline constexpr std::string_view draw_scene_object_array = "48 8B C4 48 89 50 10 48 89 48 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 98 F8";
         inline constexpr std::string_view draw_skybox_array = "45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55 41 56 49";
@@ -739,6 +747,7 @@ namespace pattern {
         inline constexpr std::string_view Plat_MSTime = "40 53 48 83 EC 20 48 8B 1D ? ? ? ? 48 85 DB 75 0C E8 D9";
         inline constexpr std::string_view UtlBuffer = "48 89 5C 24 08 57 48 83 EC 20 8B 41 04 8D 7A 08";
         inline constexpr std::string_view i_cvar_40535556 = "40 53 55 56 41 56 41 57 48 83 EC 30 49 8B D8 48";
+        inline constexpr std::string_view i_cvar_48895C24 = "E9 ? ? ? ? CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 48";
         inline constexpr std::string_view i_cvar_48897424 = "48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 30 48 8B F2 48";
         inline constexpr std::string_view kv3_alloc = "40 53 48 83 EC 30 80 FA 06 0F B6 C2 41 B9 16 00";
         inline constexpr std::string_view kv3_destroy = "40 57 41 57 48 83 EC 38 4C 8B 01 44 8B FA 49 8B";
