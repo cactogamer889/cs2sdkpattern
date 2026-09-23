@@ -1,6 +1,6 @@
 {
   "build_number": 14182,
-  "generated_at": "2026-09-23T13:55:05.601612300-03:00",
+  "generated_at": "2026-09-23T14:10:00.803828200-03:00",
   "modules": [
     "client.dll",
     "engine2.dll",
@@ -25,25 +25,25 @@
   "offsets_ok": true,
   "process": "cs2.exe",
   "signature_counts": {
-    "found": 746,
+    "found": 755,
     "total": 785
   },
   "signatures_ok": true,
-  "snapshot_relations": 34344,
+  "snapshot_relations": 34347,
   "snapshot_schema_version": 1,
-  "snapshot_symbols": 33900,
+  "snapshot_symbols": 33903,
   "stages": [
     {
       "counts": {
-        "relations": 34344,
-        "symbols": 33900
+        "relations": 34347,
+        "symbols": 33903
       },
       "name": "analysis",
       "status": "passed"
     },
     {
       "counts": {
-        "found": 746,
+        "found": 755,
         "total": 785
       },
       "name": "patterns",

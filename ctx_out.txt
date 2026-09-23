@@ -1,0 +1,220 @@
+=== AnimGraph (21-shown) ===
+  0x1AC5601: X...............3.......~.......{......CAnimGraphControllerBase........hU................[.....p+.......r......`................n.
+  0x1AC5871: [%%3.3s] (%%5d) %%%d.%ds:..%s %s.......CAnimGraph2ParamRefBase<class CGlobalSymbol>::Bind......m_nParamIndex < 0.......globalSymbo
+  0x1AC7E89: .......P|......0.......@........~......CAnimGraphControllerManager::CreateAndBindController....nullptr == GetControllerInternal( T
+  0x1AC7F21:  pOwner, hExternalGraph, false ).......CAnimGraph2ParamOptionalRef.....CUtlLeanVectorBase<struct UtlLinkedListElem_t<class CRender
+  0x1AC8011: iedData for unsupported type (%d)......CAnimGraph2ParamRefBase<class CNmTarget>::Bind..pointer types differ (net %s - pred %s).emb
+  0x1AC9389: c......WaterWheelFrictionScale_t.......CAnimGraphTagRef........CAnimGraphTagOptionalRef........Touch Test......Start Touch.....Wat
+  0x1AC93A1: nScale_t.......CAnimGraphTagRef........CAnimGraphTagOptionalRef........Touch Test......Start Touch.....WaterWheelDrag_t........End
+  0x1AEED71: .......@...............eSequence.......eAnimGraph2.....eAnimGraph2Secondary....@...............m_pitch.m_volume...................
+  0x1AEED81: .......eSequence.......eAnimGraph2.....eAnimGraph2Secondary....@...............m_pitch.m_volume...................................
+  0x1AF0070: .V......pe......m_bIsRunning....ExternalAnimGraphHandle_t.......@...............@...............m_hSpriteMaterial.......m_hAttache
+  0x1AF67A8: .#4.....`"4..... #4.....0#4.....@#4.....AnimGraphUpdate.demo_playback_override_settings.........P#4.....`#4.....p#4......#4.....`$
+  0x1AFAC00: game\shared\animgraph_gamesystem.cpp....AnimGraph Server Tick...AnimGraph Client Tick...InvalidatePhysicsRecursive......PreUpdateA
+  0x1AFAC18: mesystem.cpp....AnimGraph Server Tick...AnimGraph Client Tick...InvalidatePhysicsRecursive......PreUpdateAnimGraphAnimations....CA
+  0x1AFAC59: nvalidatePhysicsRecursive......PreUpdateAnimGraphAnimations....CAnimGraphGameSystem::PreUpdateAnimGraphAnimations......Pose Evalua
+  0x1AFAC71: e......PreUpdateAnimGraphAnimations....CAnimGraphGameSystem::PreUpdateAnimGraphAnimations......Pose Evaluation Report:............
+  0x1AFAC8F: tions....CAnimGraphGameSystem::PreUpdateAnimGraphAnimations......Pose Evaluation Report:..................Totals: %d/%d (%.3f%%) E
+  0x1AFAEE1: .......[%5d] %s %s : %s ("%s").........CAnimGraphGameSystem::ProcessPostNetworkingAnimationDecodes(), C:\buildworker\csgo_rel_win6
+  0x1AFAFBE: AnimList - Job Execute Func.......UpdateAnimGraph2Animations.......................................u6......x6.....0.......@.......
+  0x1AFD435: LeanVectorBase<class CHandle<class CBaseAnimGraph>,int,class CMemAllocAllocator>,class CHandle<class CBaseAnimGraph>,int>::AddMult
+  0x1AFD477: llocAllocator>,class CHandle<class CBaseAnimGraph>,int>::AddMultipleToTail.......8.......@Y5......V8.............0]5..............
+  0x1B0C331: _errorHistoryCount.....m_averageError..CAnimGraphParamRef.......V..............m_hExternalGraph........ExternalAnimGraphInactiveBe
+
+=== nametag (13-shown) ===
+  0x1BB6298: _legacy.stattrak_legacy.stattrak........nametag_legacy..nametag.keychain_legacy.keychain...._hd.StickerMarkup...Rotation....Scale.
+  0x1BB62A8: _legacy.stattrak........nametag_legacy..nametag.keychain_legacy.keychain...._hd.StickerMarkup...Rotation....Scale.......UICameraRo
+  0x1BCDEFB: stattrak.....m_szName........weapon_all_nametag......weapon_skin_force_legacy................Whether or not to disable holding sec
+  0x1BCE818: m_nKeychainDefID........m_nKeychainSeed.nametag_module..C_NametagModule.C_WeaponFiveSeven.......keychain_module.C_KeychainModule..
+  0x1BD460E: ..NametagModule...weapons/models/shared/nametag/nametag_module.vmdl................Y......p................V......p.......Nametag:
+  0x1BD4616: gModule...weapons/models/shared/nametag/nametag_module.vmdl................Y......p................V......p.......Nametag: %s.....
+  0x1BD4686: ..Nametag: %s.....weapons/models/shared/nametag/nametag_default.vcompmat..low-res nametag.label........... Y......`...............
+  0x1BD468E: g: %s.....weapons/models/shared/nametag/nametag_default.vcompmat..low-res nametag.label........... Y......`............... V......
+  0x1BD46B0: metag/nametag_default.vcompmat..low-res nametag.label........... Y......`............... V......`.......set supply crate series.Ma
+  0x1CC7E90: odel....models/props/crates/....fall....nametag apply ui........sticker slot %i id......CUI_Item3dPanel::OnNextStickerButtonPresse
+  0x1CC7EF8: :OnNextStickerButtonPressed.....pWeapon.nametag preview ui......8.......0.........z..................... ............... ........b
+  0x1CED1F0: dded....casket_removed..casket_inv_full.nametag_add.....nametag_remove..sticker_apply...sticker_remove..sticker_extract.patch_appl
+  0x1CED200: emoved..casket_inv_full.nametag_add.....nametag_remove..sticker_apply...sticker_remove..sticker_extract.patch_apply.....patch_remo
+
+=== GetTournamentTeam (7-shown) ===
+  0x1CE6630: ShowFairPlayGuidelinesForCooldown.......GetTournamentTeamCount..GetTournamentTeamNameByIndex....GetTournamentTeamTagByIndex.....Ge
+  0x1CE6648: rCooldown.......GetTournamentTeamCount..GetTournamentTeamNameByIndex....GetTournamentTeamTagByIndex.....GetTournamentTeamFlagByInd
+  0x1CE6668: mCount..GetTournamentTeamNameByIndex....GetTournamentTeamTagByIndex.....GetTournamentTeamFlagByIndex....GetTournamentTeamNameByID.
+  0x1CE6688: ndex....GetTournamentTeamTagByIndex.....GetTournamentTeamFlagByIndex....GetTournamentTeamNameByID.......GetTournamentTeamTagByID..
+  0x1CE66A8: dex.....GetTournamentTeamFlagByIndex....GetTournamentTeamNameByID.......GetTournamentTeamTagByID........GetTournamentTeamFlagByID.
+  0x1CE66C8: ndex....GetTournamentTeamNameByID.......GetTournamentTeamTagByID........GetTournamentTeamFlagByID.......GetTournamentStageCount.Ge
+  0x1CE66E8: D.......GetTournamentTeamTagByID........GetTournamentTeamFlagByID.......GetTournamentStageCount.GetTournamentStageNameByIndex...Ge
+
+=== VOTE_FAILED (21-shown) ===
+  0x1AEDEE0: ...................?...?m_vecSummaries..VOTE_FAILED_GENERIC.....VOTE_FAILED_TRANSITIONING_PLAYERS.......VOTE_FAILED_RATE_EXCEEDED.
+  0x1AEDEF8: m_vecSummaries..VOTE_FAILED_GENERIC.....VOTE_FAILED_TRANSITIONING_PLAYERS.......VOTE_FAILED_RATE_EXCEEDED.......VOTE_FAILED_YES_MU
+  0x1AEDF20: VOTE_FAILED_TRANSITIONING_PLAYERS.......VOTE_FAILED_RATE_EXCEEDED.......VOTE_FAILED_YES_MUST_EXCEED_NO..VOTE_FAILED_QUORUM_FAILURE
+  0x1AEDF40: S.......VOTE_FAILED_RATE_EXCEEDED.......VOTE_FAILED_YES_MUST_EXCEED_NO..VOTE_FAILED_QUORUM_FAILURE......VOTE_FAILED_ISSUE_DISABLED
+  0x1AEDF60: D.......VOTE_FAILED_YES_MUST_EXCEED_NO..VOTE_FAILED_QUORUM_FAILURE......VOTE_FAILED_ISSUE_DISABLED......VOTE_FAILED_MAP_NOT_FOUND.
+  0x1AEDF80: EED_NO..VOTE_FAILED_QUORUM_FAILURE......VOTE_FAILED_ISSUE_DISABLED......VOTE_FAILED_MAP_NOT_FOUND.......VOTE_FAILED_MAP_NAME_REQUI
+  0x1AEDFA0: RE......VOTE_FAILED_ISSUE_DISABLED......VOTE_FAILED_MAP_NOT_FOUND.......VOTE_FAILED_MAP_NAME_REQUIRED...VOTE_FAILED_FAILED_RECENTL
+  0x1AEDFC0: ED......VOTE_FAILED_MAP_NOT_FOUND.......VOTE_FAILED_MAP_NAME_REQUIRED...VOTE_FAILED_FAILED_RECENTLY.....VOTE_FAILED_TEAM_CANT_CALL
+  0x1AEDFE0: D.......VOTE_FAILED_MAP_NAME_REQUIRED...VOTE_FAILED_FAILED_RECENTLY.....VOTE_FAILED_TEAM_CANT_CALL......VOTE_FAILED_WAITINGFORPLAY
+  0x1AEE000: UIRED...VOTE_FAILED_FAILED_RECENTLY.....VOTE_FAILED_TEAM_CANT_CALL......VOTE_FAILED_WAITINGFORPLAYERS...VOTE_FAILED_PLAYERNOTFOUND
+  0x1AEE020: TLY.....VOTE_FAILED_TEAM_CANT_CALL......VOTE_FAILED_WAITINGFORPLAYERS...VOTE_FAILED_PLAYERNOTFOUND......VOTE_FAILED_CANNOT_KICK_AD
+  0x1AEE040: LL......VOTE_FAILED_WAITINGFORPLAYERS...VOTE_FAILED_PLAYERNOTFOUND......VOTE_FAILED_CANNOT_KICK_ADMIN...VOTE_FAILED_SCRAMBLE_IN_PR
+  0x1AEE060: AYERS...VOTE_FAILED_PLAYERNOTFOUND......VOTE_FAILED_CANNOT_KICK_ADMIN...VOTE_FAILED_SCRAMBLE_IN_PROGRESS........VOTE_FAILED_SPECTA
+  0x1AEE080: ND......VOTE_FAILED_CANNOT_KICK_ADMIN...VOTE_FAILED_SCRAMBLE_IN_PROGRESS........VOTE_FAILED_SPECTATOR...VOTE_FAILED_FAILED_RECENT_
+  0x1AEE0A8: VOTE_FAILED_SCRAMBLE_IN_PROGRESS........VOTE_FAILED_SPECTATOR...VOTE_FAILED_FAILED_RECENT_KICK..VOTE_FAILED_FAILED_RECENT_CHANGEMA
+  0x1AEE0C0: PROGRESS........VOTE_FAILED_SPECTATOR...VOTE_FAILED_FAILED_RECENT_KICK..VOTE_FAILED_FAILED_RECENT_CHANGEMAP.....VOTE_FAILED_FAILED
+  0x1AEE0E0: TATOR...VOTE_FAILED_FAILED_RECENT_KICK..VOTE_FAILED_FAILED_RECENT_CHANGEMAP.....VOTE_FAILED_FAILED_RECENT_SWAPTEAMS.....VOTE_FAILE
+  0x1AEE108: VOTE_FAILED_FAILED_RECENT_CHANGEMAP.....VOTE_FAILED_FAILED_RECENT_SWAPTEAMS.....VOTE_FAILED_FAILED_RECENT_SCRAMBLETEAMS.VOTE_FAILE
+  0x1AEE130: VOTE_FAILED_FAILED_RECENT_SWAPTEAMS.....VOTE_FAILED_FAILED_RECENT_SCRAMBLETEAMS.VOTE_FAILED_FAILED_RECENT_RESTART.......VOTE_FAILE
+  0x1AEE158: VOTE_FAILED_FAILED_RECENT_SCRAMBLETEAMS.VOTE_FAILED_FAILED_RECENT_RESTART.......VOTE_FAILED_SWAP_IN_PROGRESS....VOTE_FAILED_DISABL
+  0x1AEE180: VOTE_FAILED_FAILED_RECENT_RESTART.......VOTE_FAILED_SWAP_IN_PROGRESS....VOTE_FAILED_DISABLED....VOTE_FAILED_NEXTLEVEL_SET.......VO
+
+=== CEntitySpawner (21-shown) ===
+  0x1ABCFB8: ild\src\game\shared\entityspawner.h.....CEntitySpawner<class C_PortraitWorldCallbackHandler>::Spawn.....CHandle< T >....C_NetworkU
+  0x1AC1F80: are marked for destruction, ignoring!...CEntitySpawner<class CPointOffScreenIndicatorUi>::Spawn.angles..OwnerContext....CUtlLeanVe
+  0x1AD12D0: CMemAllocAllocator>::EnsureCapacity.....CEntitySpawner<class C_BaseModelEntity>::Spawn.........../#......4#......2#......4#....../
+  0x1B0BAA0: ..........................:.............CEntitySpawner<class C_BaseEntity>::Spawn.......No free conversion of %s variant to %s rig
+  0x1BBD548: .Lx......oy......oy..... py......py.....CEntitySpawner<class C_CSGO_TeamPreviewModel>::Spawn....CEntitySpawner<class CBaseAnimGrap
+  0x1BBD580: lass C_CSGO_TeamPreviewModel>::Spawn....CEntitySpawner<class CBaseAnimGraph>::Spawn.....sky_camera_volume.......C_SkyCameraVolume.
+  0x1BC4438: o table %s with an invalid iTableID.....CEntitySpawner<class CWaterSplasher>::Spawn.owner.......CUtlLeanVectorBase<struct UtlRBTre
+  0x1BF5CF8: .J................}.....CDecoyGrenade...CEntitySpawner<class C_StattrakModule>::Spawn...useLocalOffset..CEntitySpawner<class C_Nam
+  0x1BF5D38: tattrakModule>::Spawn...useLocalOffset..CEntitySpawner<class C_NametagModule>::Spawn....CEntitySpawner<class C_KeychainModule>::Sp
+  0x1BF5D68: pawner<class C_NametagModule>::Spawn....CEntitySpawner<class C_KeychainModule>::Spawn...CEntitySpawner<class C_PhysPropClientside>
+  0x1BF5D98: pawner<class C_KeychainModule>::Spawn...CEntitySpawner<class C_PhysPropClientside>::Spawn.....u=...=...=...>ff.>...?ff&?...?ff.@..
+  0x1C02188: ........ ........s......................CEntitySpawner<class C_CSObserverPawn>::Spawn...CAnimGraph2ParamRefBase<bool>::Bind.....CA
+  0x1C171A0: s CMemAllocAllocator>::EnsureCapacity...CEntitySpawner<class C_ClientRagdoll>::Spawn............................@.......0.......0.
+  0x1C56070: ........P.......PI.......9......`'......CEntitySpawner<class C_RopeKeyframe>::Spawn.....CUtlLeanVectorBase<struct UtlRBTreeNode_t<
+  0x1C6F5D0: iction time offset of %.1f ticks........CEntitySpawner<class C_EntityDissolve>::Spawn...CEntitySpawner<class C_EntityFlame>::Spawn
+  0x1C6F600: pawner<class C_EntityDissolve>::Spawn...CEntitySpawner<class C_EntityFlame>::Spawn.......G......`................H................
+  0x1C7A4D8: particles/generic_fx/fx_metalspark.vpcf.CEntitySpawner<class C_LocalTempEntity>::Spawn..........CUtlLeanVectorBase<struct UtlLinke
+  0x1C85AC8: .........c......0...............Pf......CEntitySpawner<class C_BulletHitModel>::Spawn...CEntitySpawner<class C_WorldModelGloves>::
+  0x1C85AF8: pawner<class C_BulletHitModel>::Spawn...CEntitySpawner<class C_WorldModelGloves>::Spawn.h.......P.......................`.........
+  0x1C85DE8: ........Pd......P.......@........j......CEntitySpawner<class C_PointWorldText>::Spawn.............................................
+  0x1C91620: 09......cable_b009......cable_floor.....CEntitySpawner<class C_CSGO_EndOfMatchCharacterPosition>::Spawn.CEntitySpawner<class C_Mul
+
+=== DynamicAttribute (2-shown) ===
+  0x1D15CBB: nClientFlags.m_AttributeList.m_NetworkedDynamicAttributes....m_szCustomName..m_szCustomNameOverride..m_szCustomNameOverride2.m_szC
+  0x22F753A: ...............?AVNetworkVar_m_NetworkedDynamicAttributes@C_EconItemView@@....H................?AV?$CNetworkStringBase@$0KB@VNetwo
+
+=== InvalidatePhysics (5-shown) ===
+  0x1AFAC30: h Server Tick...AnimGraph Client Tick...InvalidatePhysicsRecursive......PreUpdateAnimGraphAnimations....CAnimGraphGameSystem::PreU
+  0x1B20415: erarchyType........m_nDoNotSetAnimTimeInInvalidatePhysicsCount.....m_hierarchyAttachName...m_flClientLocalScale....EInButtonState.
+  0x1C2AE5F: ntity "%s" (model "%s")!.........PerformInvalidatePhysicsRecursive.......%s:  %d:%f - %s origin changed ( %8.3f, %8.3f, %8.3f ) to
+  0x2311369: lelFor@$00V<lambda_1>@?BH@??BatchCallsToInvalidatePhysicsRecursive@CGameSceneNode@@SAX_N@Z@@@YAXHHPEBD$$QEAV1?BH@??BatchCallsToInv
+  0x23113C0: N@Z@@@YAXHHPEBD$$QEAV1?BH@??BatchCallsToInvalidatePhysicsRecursive@CGameSceneNode@@SAX_N@Z@HHW4JobPriority_t@@@Z@@CParallelProcess
+
+=== TraceShape (7-shown) ===
+  0x1C2A108: rlapMultiple....RemoveDuplicates........TraceShape......CGamePhysicsQueryInterface::TraceShape..Physics/TraceShape (Client).....Tr
+  0x1C2A134: eShape......CGamePhysicsQueryInterface::TraceShape..Physics/TraceShape (Client).....TraceShapeToEntity......CGamePhysicsQueryInter
+  0x1C2A148: sicsQueryInterface::TraceShape..Physics/TraceShape (Client).....TraceShapeToEntity......CGamePhysicsQueryInterface::TraceShapeToEn
+  0x1C2A160: eShape..Physics/TraceShape (Client).....TraceShapeToEntity......CGamePhysicsQueryInterface::TraceShapeToEntity..EntitiesInBox...CG
+  0x1C2A194: Entity......CGamePhysicsQueryInterface::TraceShapeToEntity..EntitiesInBox...CGamePhysicsQueryInterface::EntitiesInBox.......Entiti
+  0x1C2A360: sicsQueryInterface::GetPointContents....TraceShapeWithSortedResults.....CGamePhysicsQueryInterface::TraceShapeWithSortedResults.Tr
+  0x1C2A39C: Results.....CGamePhysicsQueryInterface::TraceShapeWithSortedResults.TraceLineIntervals......CGamePhysicsQueryInterface::TraceLineI
+
+=== round_end (6-shown) ===
+  0x1BAE0F8: data1...funfact_data2...funfact_data3...round_end...winner......player_count....nomusic.legacy..round_number....C_CSGameRules *.CC
+  0x1C92868: ........Rdr opt = %s....in_buy_menu.....round_end_via_bombing...death_cam_phase1........death_cam_phase1_low_violence...death_cam_
+  0x1C982F0: t.......lighting/postprocessing/effects/round_end_via_bombing.vpost.....lighting/postprocessing/effects/death_cam_phase1.vpost....
+  0x1CD21FB: h....HUD_WINPANEL_VISIBLE....cl_disable_round_end_report.....CSGOHudProgressBar..............................P.......p.......CSGOH
+  0x1CD2D8F: uts_exhausted....#SFUI_vote_failed_cant_round_end........CSGOHudVote.....PanoramaCastVoteYes.....Cast a YES vote for the currently
+  0x1D05C94: vampiric_heal.......act_win_round...act_round_end...act_round_mvp...act_dm_bonus_points.....act_income......act_cash........act_sp
+
+=== m_iAccount (4-shown) ===
+  0x1C0BCA0: ECT_LOOP........WPN_INSPECT_OUTRO.......m_iAccount......m_iStartAccount.m_iTotalCashSpent.......m_iCashSpentThisRound...CCS2Weapon
+  0x1D15BB0: D.......m_iItemIDHigh...m_iItemIDLow....m_iAccountID....m_iInventoryPosition....m_bInitialized..m_bDisallowSOC..m_bIsStoreItem..m_
+  0x22E66A3: ......?AV?$CNetworkVarBase@HVNetworkVar_m_iAccount@CCSPlayerController_InGameMoneyServices@@@@.......H................?AV?$CNetwor
+  0x22F73B3: ......?AV?$CNetworkVarBase@IVNetworkVar_m_iAccountID@C_EconItemView@@@@..............H................?AV?$CNetworkVarBase@IVNetwo
+
+=== GetCSWeaponData (1-shown) ===
+  0x1CA1580: m failed for weapon %s..FX_FireBullets: GetCSWeaponDataFromItem failed for weapon %s.....1...............I.......I........!.......
+
+=== m_flSpread (1-shown) ===
+  0x1BCBF60: BetweenBurstShots.......m_flMaxSpeed....m_flSpread......m_flInaccuracyCrouch....m_flInaccuracyStand.....m_flInaccuracyJump......m_
+
+=== GetPlayerMoney (1-shown) ===
+  0x1CE9B70: ........GetPlayerDeaths.GetPlayerMVPs...GetPlayerMoney..GetPlayerScore..GetPlayerClanTag........GetPlayerActiveCoinRank.GetPlayerC
+
+=== GetSettingString (1-shown) ===
+  0x1CE8F78: rm......IsConsoleEnabledByCommandLine...GetSettingString........SetSettingString........returns an object with metadata about the 
+
+=== IsFakePlayer (1-shown) ===
+  0x1CE9CA0: rDisplayFlairItem.......GetPlayerStatus.IsFakePlayer....GetPlayerActiveWeaponItemId.....IsXuidValid.....GetPlayerVoiceVolume....Se
+
+=== m_flWaterJumpTime (1-shown) ===
+  0x1C0B730: .@.D...E. .F...H..@H......4...p.........m_flWaterJumpTime.......m_vecWaterJumpVel.......m_flSwimSoundTime.......m_perRoundStats.m_
+
+=== cs_observer_observerservices (1-shown) ===
+  0x1C01A1E: l_win64\build\src\game\shared\cstrike15\cs_observer_observerservices.cpp..CCSGO_MapOverview.......lastinv.+attack.spec_next.......
+
+=== thirdperson_default (1-shown) ===
+  0x1BB0530: nt......m_nOrdinal......m_sWeaponName...thirdperson_default.....thirdperson_hide_default_gloves.firstperson_default.....firstperso
+
+=== regenerate_weapon_skins (1-shown) ===
+  0x1BCCEC0: otgun...C_WeaponTec9....C_WeaponNOVA....regenerate_weapon_skins.weapons/paints/legacy/sp_hazard_bravo.vcompmat..weapons/paints/leg
+
+=== cl_firstperson_legs (2-shown) ===
+  0x1C7D780: tAlphaThinkTime.C_BulletHitModel........cl_firstperson_legs.....cl_firstperson_legs_aoproxy.....Render CS players.......r_drawcspl
+  0x1C7D798: HitModel........cl_firstperson_legs.....cl_firstperson_legs_aoproxy.....Render CS players.......r_drawcsplayers.The Y position use
+
+=== QueuePostDataUpdates (1-shown) ===
+  0x1D8C3D7: e missing from entity!...CEntitySystem::QueuePostDataUpdates.....m_bInvokePostDataUpdates........Cannot call QueuePostDataUpdate o
+
+=== CGlobalLightBase::UpdateState (1-shown) ===
+  0x1C4A4F8: ow_map_texture..fog_flow_map_texture....CGlobalLightBase::UpdateState...ambientangles...specularangles..cloud1direction.cloud2dire
+
+=== SpectatorClientCmd (2-shown) ===
+  0x22E99E3: .....H................?AV<lambda_1>@?7??SpectatorClientCmd@CPlayer_ObserverServices@@SAXW4InputCommandSource_t@@PEBD@Z@...........
+  0x231228A: AV?$_Func_impl_no_alloc@V<lambda_1>@?7??SpectatorClientCmd@CPlayer_ObserverServices@@SAXW4InputCommandSource_t@@PEBD@Z@X$$V@std@@.
+
+=== PostDataUpdate (6-shown) ===
+  0x1AF6867: .Skip updating hierarchy information in PostDataUpdate for entities that have not changed........cl_skip_hierarchy_update_for_unch
+  0x1B20370: rkedScaleChanged........m_bWillBeCallingPostDataUpdate..m_bBoneMergeFlex........m_nLatchAbsOrigin.......m_bDirtyBoneMergeBoneToRoo
+  0x1B962ED: ClientPauseSimulate_t.......c .....EventPostDataUpdate_t...Pd .....EventPreDataUpdate_t....EventAppShutdown_t......Pe .....CRespon
+  0x1C2E5D1: Game::OnClientSimulate.CLoopModeGame::OnPostDataUpdate.CLoopModeGame::OnPreDataUpdate..CLoopModeGame::OnFrameBoundary..%s:  CLoopM
+  0x1C2EA2A: tem...OnPreDataUpdate: missing ent %d.OnPostDataUpdate........PostDataUpdate..NoiseStreamsManifest_global_client..............C:\b
+  0x1C2EA40:  missing ent %d.OnPostDataUpdate........PostDataUpdate..NoiseStreamsManifest_global_client..............C:\buildworker\csgo_rel_wi
+
+=== CSWeaponBaseGun (7-shown) ===
+  0x1BCE2CA: eychain_headshot$arg..X.......@W~.....C_CSWeaponBaseGun.......$keychain_bombplanted$arg................W~.....sv_csgo_shoot_log...
+  0x1BEF691: P45....CWeaponM249.....CWeaponRevolver.CCSWeaponBaseGun........p:.......a.......I.......I......`.D.............`O.......n.........
+  0x22E1A31: tworkVarBase@HVNetworkVar_m_zoomLevel@C_CSWeaponBaseGun@@@@............H................?AV?$CNetworkVarBase@HVNetworkVar_m_iBurst
+  0x22E1A9C: e@HVNetworkVar_m_iBurstShotsRemaining@C_CSWeaponBaseGun@@@@.H................?AV?$CNetworkVarBase@_NVNetworkVar_m_bNeedsBoltAction
+  0x22E1AF9: Base@_NVNetworkVar_m_bNeedsBoltAction@C_CSWeaponBaseGun@@@@....H................?AV?$CNetworkVarBase@HVNetworkVar_m_nRevolverCylin
+  0x22E1B5C: e@HVNetworkVar_m_nRevolverCylinderIdx@C_CSWeaponBaseGun@@@@.H................?AV?$CNetworkVarBase@_NVNetworkVar_m_bMagazineRemoved
+  0x230A666: eaponBase@@@@.....H................?AVC_CSWeaponBaseGun@@.H................?AVC_AK47@@....H................?AVC_WeaponAug@@.......
+
+=== SettingString (2-shown) ===
+  0x1CE8F7B: .....IsConsoleEnabledByCommandLine...GetSettingString........SetSettingString........returns an object with metadata about the set
+  0x1CE8F93: ommandLine...GetSettingString........SetSettingString........returns an object with metadata about the setting.......GetSettingInf
+
+=== nametag_material (0-shown) ===
+
+=== alternate searches ===
+Rebuild                      8 ['0x1CDCD68', '0x1CE493E', '0x1CE94AE', '0x1CE952E', '0x1CF4010', '0x1CF533C', '0x1D41DD5', '0x1E2EB10']
+HudElement                   3 ['0x1CD19B4', '0x1CE9FCA', '0x22EB5B1']
+hud_element                  0 []
+TraceBullet                  0 []
+trace_bullet                 0 []
+fov_sens                     0 []
+sensitivity                  15 ['0x1C3D561', '0x1C3D5A5', '0x1C58368', '0x1C58381', '0x1C583C7', '0x1C64213', '0x1C6422D', '0x1C64255']
+CAM_Think                    0 []
+cam_think                    0 []
+ThinkReturn                  0 []
+PerTick                      1 ['0x1CCD5A0']
+SetDynamicAttr               0 []
+DynamicAttribute             2 ['0x1D15CBB', '0x22F753A']
+GetTournamentTeamNameById    0 []
+Observe                      15 ['0x1B02E60', '0x1B0EA9B', '0x1B0F7A8', '0x1B12DC8', '0x1BFFD0B', '0x1BFFD14', '0x1BFFD2B', '0x1BFFD4B']
+WaterJump                    2 ['0x1C0B734', '0x1C0B74D']
+CheckJump                    0 []
+vote_failed                  15 ['0x1CD2926', '0x1CD293E', '0x1CD296A', '0x1CD2986', '0x1CD299E', '0x1CD29BE', '0x1CD29E6', '0x1CD2A06']
+VoteFailed                   15 ['0x1B2A239', '0x1B2A3C0', '0x1B2BA4E', '0x1B2BA90', '0x1B6043A', '0x1B6047E', '0x1B942EE', '0x1B943DA']
+OnVote                       0 []
+ResultString                 0 []
+fov                          15 ['0x1AB9B74', '0x1AD7A26', '0x1C02576', '0x1C02590', '0x1C025A0', '0x1C025B0', '0x1C025C8', '0x1C4A634']
+template_material            2 ['0x1BD430F', '0x1D6CD10']
+nametag                      13 ['0x1BB6298', '0x1BB62A8', '0x1BCDEFB', '0x1BCE818', '0x1BD460E', '0x1BD4616', '0x1BD4686', '0x1BD468E']
+FirstpersonLegs              4 ['0x1D24F08', '0x1D24F20', '0x1D24F50', '0x1D264CC']
+firstperson_legs             2 ['0x1C7D783', '0x1C7D79B']
+spawner                      1 ['0x1ABCFAA']
+Orchestrator                 0 []

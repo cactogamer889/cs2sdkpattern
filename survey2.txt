@@ -1,0 +1,140 @@
+targets: 68 string VAs
+=== 'entityspawner.h' str@0x1ABCFA4 va=0x181ABDDA4 code_xrefs=0 data_xrefs=0
+=== 'VOTE_FAILED_GENERIC' str@0x1AEDEE0 va=0x181AEECE0 code_xrefs=0 data_xrefs=1
+=== 'animgraph_gamesystem.cpp' str@0x1AFABE4 va=0x181AFB9E4 code_xrefs=0 data_xrefs=0
+=== 'InvalidatePhysicsRecursive' str@0x1AFAC30 va=0x181AFBA30 code_xrefs=1 data_xrefs=0
+    modrm@0x35A13D instr@0x35a13c fn@0x359a50 [lea rbp,[rsp-0x-34C70]] : 89 54 24 10 48 89 4c 24 08 55 57 41 54 41 55 41 57 48 8d ac 24 90 b3 fc ff b8 70 4d 03 00 e8 dd
+=== 'animgraph_gamesystem.cpp' str@0x1AFAF53 va=0x181AFBD53 code_xrefs=0 data_xrefs=0
+=== 'round_end' str@0x1BAE0F8 va=0x181BAEEF8 code_xrefs=17 data_xrefs=0
+    modrm@0x76CD7D instr@0x76cd7c fn@0x76ca90 [sub rsp,0x48] : 40 55 56 48 8b ec 48 83 ec 48 41 0f b6 00 48 8b f1 38 81 44 0f 00 00 0f 84 0d 05 00 00 48 89 5c
+    modrm@0xB273D4 instr@0xb273d3 fn@0xb27260 [sub rsp,0xA0] : 48 89 5c 24 20 55 57 41 54 41 56 41 57 48 8d 6c 24 c9 48 81 ec a0 00 00 00 4c 8b f1 4c 8b fa 48
+    modrm@0xB3C666 instr@0xb3c665 fn@0xb3c3b0 [sub rsp,0x90] : 40 53 56 57 48 81 ec 90 00 00 00 48 8b f9 48 8d 35 4b 9b 6e 01 33 db 83 fb 01 74 7d 48 8b 0d 35
+    modrm@0xBA8BAB instr@0xba8baa fn@0xba8a30 [sub rsp,0x40] : 40 53 48 83 ec 40 80 b9 70 01 00 00 00 48 8b d9 0f 85 9f 01 00 00 48 8d 05 63 10 00 00 48 89 7c
+    modrm@0xC5DF38 instr@0xc5df37 fn@0xc5ddb0 [sub rsp,0x30] : 48 89 5c 24 08 48 89 6c 24 10 48 89 74 24 18 57 41 56 41 57 48 83 ec 30 0f 29 74 24 20 48 8b d9
+    modrm@0xC73860 instr@0xc7385f fn@0xc736e0 [lea rbp,[rsp-0x-108] | sub rsp,0x208] : 40 55 56 57 41 57 48 8d ac 24 f8 fe ff ff 48 81 ec 08 02 00 00 4c 8d b9 38 eb ff ff 48 8b f9 49
+    modrm@0xC74A22 instr@0xc74a21 fn@0xc74680 [sub rsp,0xC0] : 48 89 5c 24 20 55 56 57 41 54 41 55 41 56 41 57 48 8d 6c 24 d9 48 81 ec c0 00 00 00 48 8b 02 48
+    modrm@0xCE83E1 instr@0xce83e0 fn@0xce7f70 [sub rsp,0x30] : 48 89 5c 24 18 48 89 74 24 20 55 57 41 56 48 8b ec 48 83 ec 30 48 8b 02 48 8b f9 48 8b ca 48 8b
+    modrm@0xCE90D0 instr@0xce90cf fn@0xce8700 [lea rbp,[rsp-0x-4B8] | sub rsp,0x5B8] : 48 89 4c 24 08 55 53 57 41 54 41 55 41 56 48 8d ac 24 48 fb ff ff 48 81 ec b8 05 00 00 48 8b 41
+    modrm@0xCEF9CF instr@0xcef9ce fn@0xcef970 [lea rbp,[rsp-0x-130] | sub rsp,0x230] : 48 89 5c 24 10 48 89 4c 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8d ac 24 d0 fe ff ff 48 81 ec
+    modrm@0xD01F36 instr@0xd01f35 fn@0xd01ee0 [sub rsp,0x80] : 40 53 55 57 41 54 41 55 48 81 ec 80 00 00 00 48 8b e9 c6 41 18 01 48 8b 0d 33 e8 83 01 4c 8d 05
+    modrm@0xD1300C instr@0xd1300b fn@0xd12f10 [sub rsp,0x20] : 40 57 48 83 ec 20 48 8b f9 48 8d 0d 80 25 52 01 ff 15 ca 0a d9 00 48 83 38 00 0f 84 39 01 00 00
+    modrm@0xE99AFB instr@0xe99afa fn@0xe99940 [sub rsp,0x50] : 48 89 5c 24 10 48 89 74 24 18 48 89 7c 24 20 55 41 54 41 55 41 56 41 57 48 8b ec 48 83 ec 50 48
+    modrm@0xEAB52D instr@0xeab52c fn@0xeab480 [sub rsp,0x38] : 40 56 57 41 56 41 57 48 83 ec 38 48 8b 02 48 8b f9 48 8b ca 4c 8b f2 ff 50 08 33 c9 48 8b f0 e8
+    modrm@0x104D4C9 instr@0x104d4c8 fn@0x104d4b0 [sub rsp,0x20] : 48 89 5c 24 08 57 48 83 ec 20 48 8b f9 48 8d 05 54 8b ca 00 48 89 01 4c 8d 05 2a 0e b6 00 48 c7
+    modrm@0x1064AE6 instr@0x1064ae5 fn@0x1064630 [lea rbp,[rsp-0x-25A0]] : 48 89 7c 24 20 55 41 56 41 57 48 8d ac 24 60 da ff ff b8 a0 26 00 00 e8 04 d2 98 00 48 2b e0 48
+    modrm@0x106BA90 instr@0x106ba8f fn@0x106ba50 [sub rsp,0x28] : 48 83 ec 28 48 8b 05 3d fa 54 01 48 85 c0 0f 85 ae 00 00 00 b9 60 00 00 00 48 89 7c 24 20 e8 5d
+=== 'm_flSpread' str@0x1BCBF60 va=0x181BCCD60 code_xrefs=2 data_xrefs=1
+    modrm@0x8185C7 instr@0x8185c6 fn@0x817760 [sub rsp,0x58] : 40 55 53 56 57 48 8b ec 48 83 ec 58 48 8d 05 ed bf a8 01 4c 89 a4 24 80 00 00 00 49 8b f0 48 8b
+    modrm@0x81A7D0 instr@0x81a7cf fn@0x819a50 [sub rsp,0x1A0] : 48 8b c4 55 56 57 48 8d a8 48 ff ff ff 48 81 ec a0 01 00 00 48 89 58 e0 48 8b fa 4c 89 60 d8 48
+=== 'C_CSWeaponBaseGun' str@0x1BCE2C8 va=0x181BCF0C8 code_xrefs=35 data_xrefs=2
+    modrm@0x9C36F instr@0x9c36e fn@0x9c070 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 61 67 42 02 8b
+    modrm@0x9C9F4 instr@0x9c9f3 fn@0x9c8d0 [sub rsp,0x20] : 48 89 5c 24 08 48 89 74 24 10 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 d1 5a 42 02 8b
+    modrm@0x9D39F instr@0x9d39e fn@0x9d0a0 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 f1 50 42 02 8b
+    modrm@0x9E2CF instr@0x9e2ce fn@0x9dfd0 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 91 4b 42 02 8b
+    modrm@0x9E62F instr@0x9e62e fn@0x9e330 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 b1 46 42 02 8b
+    modrm@0x9EC5F instr@0x9ec5e fn@0x9e960 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 c1 44 42 02 8b
+    modrm@0x9EFBF instr@0x9efbe fn@0x9ecc0 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 81 30 42 02 8b
+    modrm@0x9F31F instr@0x9f31e fn@0x9f020 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 01 41 42 02 8b
+    modrm@0x9F67F instr@0x9f67e fn@0x9f380 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 01 42 42 02 8b
+    modrm@0x9F9DF instr@0x9f9de fn@0x9f6e0 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 91 41 42 02 8b
+    modrm@0x9FD3F instr@0x9fd3e fn@0x9fa40 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 b1 3f 42 02 8b
+    modrm@0xA009F instr@0xa009e fn@0x9fda0 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 d1 3d 42 02 8b
+    modrm@0xA03FF instr@0xa03fe fn@0xa0100 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 f1 3b 42 02 8b
+    modrm@0xA075F instr@0xa075e fn@0xa0460 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 11 12 42 02 8b
+    modrm@0xA0ABF instr@0xa0abe fn@0xa07c0 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 21 f5 41 02 8b
+    modrm@0xA0E1F instr@0xa0e1e fn@0xa0b20 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 41 f0 41 02 8b
+    modrm@0xA117F instr@0xa117e fn@0xa0e80 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 e1 ef 41 02 8b
+    modrm@0xA14DF instr@0xa14de fn@0xa11e0 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 81 ef 41 02 8b
+    modrm@0xA183F instr@0xa183e fn@0xa1540 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 a1 ed 41 02 8b
+    modrm@0xA1B9F instr@0xa1b9e fn@0xa18a0 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 c1 eb 41 02 8b
+    modrm@0xA1EFF instr@0xa1efe fn@0xa1c00 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 e1 e3 41 02 8b
+    modrm@0xA25BF instr@0xa25be fn@0xa22c0 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 21 e3 41 02 8b
+    modrm@0xA291F instr@0xa291e fn@0xa2620 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 41 e1 41 02 8b
+    modrm@0xA2C7F instr@0xa2c7e fn@0xa2980 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 61 df 41 02 8b
+    modrm@0xA2FDF instr@0xa2fde fn@0xa2ce0 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 41 ec 41 02 8b
+    modrm@0xA333F instr@0xa333e fn@0xa3040 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 21 da 41 02 8b
+    modrm@0xA369F instr@0xa369e fn@0xa33a0 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 41 d8 41 02 8b
+    modrm@0xA39FF instr@0xa39fe fn@0xa3700 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 61 d6 41 02 8b
+    modrm@0xA40BF instr@0xa40be fn@0xa3dc0 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 d1 d2 41 02 8b
+    modrm@0xA441F instr@0xa441e fn@0xa4120 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 61 d2 41 02 8b
+    modrm@0xA477F instr@0xa477e fn@0xa4480 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 61 b5 41 02 8b
+    modrm@0xAA32F instr@0xaa32e fn@0xaa030 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 91 17 42 02 8b
+    modrm@0xAA68F instr@0xaa68e fn@0xaa390 [sub rsp,0x20] : 48 89 5c 24 10 48 89 74 24 18 57 48 83 ec 20 65 48 8b 04 25 58 00 00 00 48 8d 35 a1 15 42 02 8b
+    modrm@0x7F8BEB instr@0x7f8bea fn@0x7f8bb0 [sub rsp,0x28] : 48 83 ec 28 8b 0d f6 a7 f9 01 65 48 8b 04 25 58 00 00 00 ba 68 00 00 00 48 8b 04 c8 8b 04 02 39
+    modrm@0x8153B7 instr@0x8153b6 fn@0x814710 [sub rsp,0x58] : 40 55 53 48 8b ec 48 83 ec 58 8b 15 90 ec f7 01 48 8b d9 65 48 8b 04 25 58 00 00 00 b9 68 00 00
+=== 'template_material' str@0x1BD430F va=0x181BD510F code_xrefs=0 data_xrefs=0
+=== 'CCSWeaponBaseGun' str@0x1BEF690 va=0x181BF0490 code_xrefs=1 data_xrefs=0
+    modrm@0x7F57C4 instr@0x7f57c3 fn@0x7f5760 [sub rsp,0x28] : 48 83 ec 28 48 8d 15 15 ba a1 01 48 8d 4c 24 38 e8 6b 2f 18 01 8b 0d 35 dc f9 01 65 48 8b 04 25
+=== 'cs_observer_observerservices.cpp' str@0x1C01A1E va=0x181C0281E code_xrefs=0 data_xrefs=0
+=== 'TraceShape' str@0x1C2A108 va=0x181C2AF08 code_xrefs=1 data_xrefs=0
+    modrm@0xA18138 instr@0xa18137 fn@0xa180f0 [lea rbp,[rsp-0x-2410]] : 48 89 54 24 10 48 89 4c 24 08 55 53 56 57 41 54 41 56 41 57 48 8d ac 24 f0 db ff ff b8 10 25 00
+=== 'CGamePhysicsQueryInterface::TraceShape' str@0x1C2A118 va=0x181C2AF18 code_xrefs=1 data_xrefs=0
+    modrm@0xA18160 instr@0xa1815f fn@0xa180f0 [lea rbp,[rsp-0x-2410]] : 48 89 54 24 10 48 89 4c 24 08 55 53 56 57 41 54 41 56 41 57 48 8d ac 24 f0 db ff ff b8 10 25 00
+=== 'TraceShape' str@0x1C2A134 va=0x181C2AF34 code_xrefs=0 data_xrefs=0
+=== 'Physics/TraceShape (Client)' str@0x1C2A140 va=0x181C2AF40 code_xrefs=1 data_xrefs=0
+    modrm@0xA185CF instr@0xa185ce fn@0xa180f0 [lea rbp,[rsp-0x-2410]] : 48 89 54 24 10 48 89 4c 24 08 55 53 56 57 41 54 41 56 41 57 48 8d ac 24 f0 db ff ff b8 10 25 00
+=== 'TraceShape' str@0x1C2A148 va=0x181C2AF48 code_xrefs=0 data_xrefs=0
+=== 'TraceShape' str@0x1C2A160 va=0x181C2AF60 code_xrefs=1 data_xrefs=0
+    modrm@0xA18BA4 instr@0xa18ba3 fn@0xa18b60 [lea rbp,[rsp-0x-B0] | sub rsp,0x1B0] : 4c 89 44 24 18 48 89 54 24 10 48 89 4c 24 08 55 53 56 57 41 55 41 56 41 57 48 8d ac 24 50 ff ff
+=== 'CGamePhysicsQueryInterface::TraceShape' str@0x1C2A178 va=0x181C2AF78 code_xrefs=1 data_xrefs=0
+    modrm@0xA18BCA instr@0xa18bc9 fn@0xa18b60 [lea rbp,[rsp-0x-B0] | sub rsp,0x1B0] : 4c 89 44 24 18 48 89 54 24 10 48 89 4c 24 08 55 53 56 57 41 55 41 56 41 57 48 8d ac 24 50 ff ff
+=== 'TraceShape' str@0x1C2A194 va=0x181C2AF94 code_xrefs=0 data_xrefs=0
+=== 'TraceShape' str@0x1C2A360 va=0x181C2B160 code_xrefs=1 data_xrefs=0
+    modrm@0xA19098 instr@0xa19097 fn@0xa19050 [lea rbp,[rsp-0x-2478]] : 4c 89 44 24 18 48 89 54 24 10 48 89 4c 24 08 55 53 56 57 41 55 41 56 48 8d ac 24 88 db ff ff b8
+=== 'CGamePhysicsQueryInterface::TraceShape' str@0x1C2A380 va=0x181C2B180 code_xrefs=1 data_xrefs=0
+    modrm@0xA190C8 instr@0xa190c7 fn@0xa19050 [lea rbp,[rsp-0x-2478]] : 4c 89 44 24 18 48 89 54 24 10 48 89 4c 24 08 55 53 56 57 41 55 41 56 48 8d ac 24 88 db ff ff b8
+=== 'TraceShape' str@0x1C2A39C va=0x181C2B19C code_xrefs=0 data_xrefs=0
+=== 'InvalidatePhysicsRecursive' str@0x1C2AE5F va=0x181C2BC5F code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C3D561 va=0x181C3E361 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C3D5A5 va=0x181C3E3A5 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C58368 va=0x181C59168 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C58381 va=0x181C59181 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C583C7 va=0x181C591C7 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C64213 va=0x181C65013 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C6422D va=0x181C6502D code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C64255 va=0x181C65055 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C642A6 va=0x181C650A6 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C642C3 va=0x181C650C3 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C653AA va=0x181C661AA code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C653C0 va=0x181C661C0 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C653DC va=0x181C661DC code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C653F1 va=0x181C661F1 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C65456 va=0x181C66256 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C65468 va=0x181C66268 code_xrefs=2 data_xrefs=0
+    modrm@0xD7680 instr@0xd767f fn@0xd7600 [sub rsp,0xB8] : 4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 4c 24 30 89 44 24 30 0f 57 c0 66 89 44 24 34 0f 57 c9
+    modrm@0xCD665C instr@0xcd665b fn@0xcd61d0 [lea rbp,[rsp-0x-12A0]] : 48 89 5c 24 08 48 89 74 24 10 48 89 7c 24 18 55 41 56 41 57 48 8d ac 24 60 ed ff ff b8 a0 13 00
+=== 'sensitivity' str@0x1C654B0 va=0x181C662B0 code_xrefs=1 data_xrefs=0
+    modrm@0xD7738 instr@0xd7737 fn@0xd76c0 [sub rsp,0xB8] : 4c 8b dc 48 81 ec b8 00 00 00 33 c0 48 8d 4c 24 30 89 44 24 30 0f 57 c0 66 89 44 24 34 0f 57 c9
+=== 'round_end' str@0x1C92868 va=0x181C93668 code_xrefs=0 data_xrefs=1
+=== 'round_end' str@0x1C982F0 va=0x181C990F0 code_xrefs=0 data_xrefs=0
+=== 'sensitivity' str@0x1C99E1D va=0x181C9AC1D code_xrefs=0 data_xrefs=0
+=== 'GetCSWeaponDataFromItem' str@0x1CA1580 va=0x181CA2380 code_xrefs=0 data_xrefs=0
+=== 'PerTick' str@0x1CCD5A0 va=0x181CCE3A0 code_xrefs=0 data_xrefs=0
+=== 'HudElement' str@0x1CD19B4 va=0x181CD27B4 code_xrefs=0 data_xrefs=0
+=== 'round_end' str@0x1CD21FB va=0x181CD2FFB code_xrefs=0 data_xrefs=0
+=== 'round_end' str@0x1CD2D8F va=0x181CD3B8F code_xrefs=0 data_xrefs=0
+=== 'Rebuild' str@0x1CDCD68 va=0x181CDDB68 code_xrefs=1 data_xrefs=0
+    modrm@0xEDF791 instr@0xedf790 fn@0xedf750 [sub rsp,0x28] : 48 83 ec 28 e8 37 cb 91 00 45 33 c0 48 8d 15 31 88 ff ff 48 8d 0d ce d8 df 00 e8 61 42 ff ff 45
+=== 'Rebuild' str@0x1CE493E va=0x181CE573E code_xrefs=0 data_xrefs=0
+=== 'Rebuild' str@0x1CE94AE va=0x181CEA2AE code_xrefs=0 data_xrefs=0
+=== 'Rebuild' str@0x1CE952E va=0x181CEA32E code_xrefs=0 data_xrefs=0
+=== 'HudElement' str@0x1CE9FCA va=0x181CEADCA code_xrefs=0 data_xrefs=0
+=== 'Rebuild' str@0x1CF4010 va=0x181CF4E10 code_xrefs=1 data_xrefs=0
+    modrm@0x112469 instr@0x112468 fn@0x112460 [sub rsp,0x68] : 4c 8b dc 48 83 ec 68 48 8d 05 a2 1d be 01 41 b1 01 49 89 43 e8 48 8d 15 6c 1d be 01 48 8d 05 05
+=== 'Rebuild' str@0x1CF533C va=0x181CF613C code_xrefs=0 data_xrefs=0
+=== 'round_end' str@0x1D05C94 va=0x181D06A94 code_xrefs=0 data_xrefs=0
+=== 'Rebuild' str@0x1D41DD5 va=0x181D42BD5 code_xrefs=0 data_xrefs=0
+=== 'template_material' str@0x1D6CD10 va=0x181D6DB10 code_xrefs=2 data_xrefs=0
+    modrm@0x14C4DAC instr@0x14c4dab fn@0x14c44e0 [lea rbp,[rsp-0x-6F8] | sub rsp,0x7F8] : 48 89 4c 24 08 55 53 41 55 41 56 48 8d ac 24 08 f9 ff ff 48 81 ec f8 07 00 00 4c 8b f1 48 85 c9
+    modrm@0x14C7D2C instr@0x14c7d2b fn@0x14c7d00 [sub rsp,0x268] : 48 8b c4 55 53 48 8d a8 88 fe ff ff 48 81 ec 68 02 00 00 48 89 70 08 48 8b d9 4c 89 60 e0 48 8b
+=== 'Rebuild' str@0x1E2EB10 va=0x181E2F910 code_xrefs=1 data_xrefs=0
+    modrm@0x143837 instr@0x143836 fn@0x143700 [sub rsp,0x68] : 4c 8b dc 48 83 ec 68 48 8d 05 7a 3d 97 01 45 33 c9 49 89 43 e8 48 8d 15 cc b6 ce 01 49 89 43 e0
+=== 'sensitivity' str@0x1E4AA9A va=0x181E4B89A code_xrefs=0 data_xrefs=0
+=== 'C_CSWeaponBaseGun' str@0x22E1A2F va=0x1822E282F code_xrefs=0 data_xrefs=0
+=== 'C_CSWeaponBaseGun' str@0x22E1A9A va=0x1822E289A code_xrefs=0 data_xrefs=0
+=== 'C_CSWeaponBaseGun' str@0x22E1AF7 va=0x1822E28F7 code_xrefs=0 data_xrefs=0
+=== 'C_CSWeaponBaseGun' str@0x22E1B5A va=0x1822E295A code_xrefs=0 data_xrefs=0
+=== 'HudElement' str@0x22EB5B1 va=0x1822EC3B1 code_xrefs=0 data_xrefs=0
+=== 'C_CSWeaponBaseGun' str@0x230A664 va=0x18230B464 code_xrefs=0 data_xrefs=0
+=== 'InvalidatePhysicsRecursive' str@0x2311369 va=0x182312169 code_xrefs=0 data_xrefs=0
+=== 'InvalidatePhysicsRecursive' str@0x23113C0 va=0x1823121C0 code_xrefs=0 data_xrefs=0
