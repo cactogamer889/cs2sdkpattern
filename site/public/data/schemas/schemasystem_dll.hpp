@@ -3,7 +3,7 @@
 // module:        schemasystem.dll
 // classes:       7
 // enums:         1
-// generated_at:  2026-09-24T02:09:34.367638200+00:00
+// generated_at:  2026-09-24T16:14:45.365747900+00:00
 //
 // Use:
 //   auto* pawn = reinterpret_cast<C_CSPlayerPawn*>(addr);
@@ -26,6 +26,25 @@ namespace schemasystem {
         TRS_FALSE = 0x0,
         TRS_TRUE = 0x1,
         TRS_NONE = 0x2,
+    };
+
+    // CExampleSchemaVData_Monomorphic
+    //   fields: 2
+    //   size: 0x8
+    //   @MGetKV3ClassDefaults
+    class CExampleSchemaVData_Monomorphic {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nExample1                                     , 0x0) // int32
+        SCHEMA_FIELD(std::int32_t                    , m_nExample2                                     , 0x4) // int32
+    };
+
+    // CExampleSchemaVData_PolymorphicDerivedA
+    //   fields: 1
+    //   size: 0x18
+    //   @MGetKV3ClassDefaults
+    class CExampleSchemaVData_PolymorphicDerivedA {
+    public:
+        SCHEMA_FIELD(std::int32_t                    , m_nDerivedA                                     , 0x10) // int32
     };
 
     // CSchemaSystemInternalRegistration
@@ -58,22 +77,12 @@ namespace schemasystem {
         SCHEMA_FIELD(KeyValues3                      , m_KV3                                           , 0x168) // KeyValues3
     };
 
-    // CExampleSchemaVData_PolymorphicDerivedA
-    //   fields: 1
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class CExampleSchemaVData_PolymorphicDerivedA {
+    // InfoForResourceTypeCResourceManifestInternal
+    //   fields: 0
+    //   size: 0x1
+    //   @MResourceTypeForInfoType
+    class InfoForResourceTypeCResourceManifestInternal {
     public:
-        SCHEMA_FIELD(std::int32_t                    , m_nDerivedA                                     , 0x10) // int32
-    };
-
-    // CExampleSchemaVData_PolymorphicBase
-    //   fields: 1
-    //   size: 0x10
-    //   @MGetKV3ClassDefaults
-    class CExampleSchemaVData_PolymorphicBase {
-    public:
-        SCHEMA_FIELD(std::int32_t                    , m_nBase                                         , 0x8) // int32
     };
 
     // CExampleSchemaVData_PolymorphicDerivedB
@@ -85,14 +94,6 @@ namespace schemasystem {
         SCHEMA_FIELD(std::int32_t                    , m_nDerivedB                                     , 0x10) // int32
     };
 
-    // InfoForResourceTypeCResourceManifestInternal
-    //   fields: 0
-    //   size: 0x1
-    //   @MResourceTypeForInfoType
-    class InfoForResourceTypeCResourceManifestInternal {
-    public:
-    };
-
     // ResourceId_t
     //   fields: 1
     //   size: 0x8
@@ -101,14 +102,13 @@ namespace schemasystem {
         SCHEMA_FIELD(std::uint64_t                   , m_Value                                         , 0x0) // uint64
     };
 
-    // CExampleSchemaVData_Monomorphic
-    //   fields: 2
-    //   size: 0x8
+    // CExampleSchemaVData_PolymorphicBase
+    //   fields: 1
+    //   size: 0x10
     //   @MGetKV3ClassDefaults
-    class CExampleSchemaVData_Monomorphic {
+    class CExampleSchemaVData_PolymorphicBase {
     public:
-        SCHEMA_FIELD(std::int32_t                    , m_nExample1                                     , 0x0) // int32
-        SCHEMA_FIELD(std::int32_t                    , m_nExample2                                     , 0x4) // int32
+        SCHEMA_FIELD(std::int32_t                    , m_nBase                                         , 0x8) // int32
     };
 
 } // namespace schemasystem
