@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-09-23T21:52:18.058316-03:00",
+  "generated_at": "2026-09-23T23:09:32.596955400-03:00",
   "build": 14183,
   "symbols": [
     {
@@ -1191795,6 +1191795,566 @@
           "build": 14183
         }
       ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:button_flag_handler",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "button_flag_handler",
+      "normalized_name": "button_flag_handler",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 24793792
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 ? 66 44 89 44 24 ? 57 48 83 EC 20 48 8B D9 49 8B F9 48 8B 49 08 48 8B 01 FF 90 28 07 00 00",
+        "pattern_synth": "48 89 5C 24 08 66 44 89 44 24 18 57 48 83 EC 20",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:button_flag_handler",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:pixelsurf_assist",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "pixelsurf_assist",
+      "normalized_name": "pixelsurf_assist",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 12661696
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 ? 48 89 6C 24 ? 56 57 41 56 48 81 EC ? ? ? ? 4C 8B F1 48 8D 94 24 D0 00 00 00 48 8B 0D ? ? ? ? 48 8B 01 FF 90 10 03 00 00",
+        "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 81 EC B0 00 00",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:pixelsurf_assist",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:angle_writer",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "angle_writer",
+      "normalized_name": "angle_writer",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 12077424
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 8B EA 48 8D 59 20 48 8B F9 48 8D 71 40",
+        "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B EA 48 8D 59 20 48",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:angle_writer",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:desync_syncfields",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "Desync_SyncFields",
+      "normalized_name": "desync_syncfields",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 4851728
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 18 48 89 74 24 20 55 57 41 54 41 56 41 57 48 8D AC 24 30 FF FF FF 48 81 EC",
+        "pattern_synth": "48 89 5C 24 18 48 89 74 24 20 55 57 41 54 41 56 41 57 48 8D AC 24 30 FF",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:desync_syncfields",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:footik_synclocal",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "FootIK_SyncLocal",
+      "normalized_name": "footik_synclocal",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 8897280
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 83 EC 28 8B 0D C6 8C F1 01 65 48 8B 04 25 58 00 00 00 BA 68 00 00 00 48 8B 04 C8 8B 04 02 39 05 03",
+        "pattern_synth": "48 83 EC 28 8B 0D ? ? ? ? 65 48 8B 04 25 58 00 00 00 BA 68 00 00 00 48 8B 04 C8 8B 04 02 39 05 03 8E CA 01 0F 8F BB",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:footik_synclocal",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:invalidatephysicsrecursive",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "InvalidatePhysicsRecursive",
+      "normalized_name": "invalidatephysicsrecursive",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 3516000
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41 57 48 8D AC 24 90 B3 FC FF",
+        "pattern_synth": "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:invalidatephysicsrecursive",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:animlayerworker",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "AnimLayerWorker",
+      "normalized_name": "animlayerworker",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 24604880
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "4C 89 44 24 18 53 56 57 48 81 EC 10 01 00 00 F3 0F 10 41 10 48 8B F1 0F 2E 41 14",
+        "pattern_synth": "4C 89 44 24 18 53 56 57 48 81 EC 10 01 00 00 F3",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:animlayerworker",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:getanimlayers",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "GetAnimLayers",
+      "normalized_name": "getanimlayers",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9629952
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "40 53 56 57 48 83 EC 50 33 F6 48 8B F9 41 83 F8 02 0F 85",
+        "pattern_synth": "40 53 56 57 48 83 EC 50 33 F6 48 8B F9 41 83 F8",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:getanimlayers",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:setanimlayers",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "SetAnimLayers",
+      "normalized_name": "setanimlayers",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9632240
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "40 57 41 54 41 55 48 81 EC F0 00 00 00 48 83 B9 50 04 00 00 00 4C 8B E1",
+        "pattern_synth": "40 57 41 54 41 55 48 81 EC F0 00 00 00 48 83 B9",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:setanimlayers",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:aimcstask_setupsolver",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "AimCSTask_SetupSolver",
+      "normalized_name": "aimcstask_setupsolver",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 7403968
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 8B C4 55 53 57 48 8B EC 48 83 EC 60 49 8B D8 48 8B F9 48 85 D2 0F 84",
+        "pattern_synth": "48 8B C4 55 53 57 48 8B EC 48 83 EC 60 49 8B D8",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:aimcstask_setupsolver",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:movementservices_ctor",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "MovementServices_ctor",
+      "normalized_name": "movementservices_ctor",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9158128
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B D9 E8 ? ? ? ? 33 ED 48 8D 05 ? ? ? ? 48 89 03",
+        "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B D9 E8 ? ? ? ? 33 ED 48 8D",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:movementservices_ctor",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:sequenceactivity",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "SequenceActivity",
+      "normalized_name": "sequenceactivity",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 24609792
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 8B DA 48 8B F1 E8 ?? ?? ?? ?? BA 00 10 00 00 48 8B",
+        "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 8B DA 48 8B F1",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:sequenceactivity",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:bonemerge",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "BoneMerge",
+      "normalized_name": "bonemerge",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 10282944
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "40 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 50 48 8D 6C 24 50 80 A1 06 01 00 00 FB 4C 8B F9 80",
+        "pattern_synth": "40 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 50 48 8D 6C 24 50 80 A1 06",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:bonemerge",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:animationsystem_dll:accumulatepose",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "AccumulatePose",
+      "normalized_name": "accumulatepose",
+      "module": "animationsystem.dll",
+      "status": "verified",
+      "address": {
+        "rva": 4671616
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 18 48 89 74 24 20 57 48 83 EC 70 48 8B D9 48 8B FA 48 8B 49 08 48 85 C9 0F 84",
+        "pattern_synth": "48 89 5C 24 18 48 89 74 24 20 57 48 83 EC 70 48 8B D9 48 8B",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:animationsystem.dll:accumulatepose",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:animationsystem_dll:accumulatesequence",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "AccumulateSequence",
+      "normalized_name": "accumulatesequence",
+      "module": "animationsystem.dll",
+      "status": "verified",
+      "address": {
+        "rva": 4671616
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 18 48 89 74 24 20 57 48 83 EC 70 48 8B D9 48 8B FA 48 8B 49 08 48 85 C9 0F 84",
+        "pattern_synth": "48 89 5C 24 18 48 89 74 24 20 57 48 83 EC 70 48 8B D9 48 8B",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:animationsystem.dll:accumulatesequence",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:animationsystem_dll:calcautoplaysequences",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "CalcAutoplaySequences",
+      "normalized_name": "calcautoplaysequences",
+      "module": "animationsystem.dll",
+      "status": "verified",
+      "address": {
+        "rva": 4673040
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 41 56 48 83 EC 50 48 8B F2 0F 29 7C 24 30 48 8B F9 41 8B D0 48 8B 49 08 0F",
+        "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 41 56 48 83 EC 50 48 8B F2",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:animationsystem.dll:calcautoplaysequences",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:animationsystem_dll:init",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "Init",
+      "normalized_name": "init",
+      "module": "animationsystem.dll",
+      "status": "verified",
+      "address": {
+        "rva": 5418272
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "40 53 48 83 EC 20 48 8B D9 48 8B D1 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 85 C0 75 35 B9 18 00 00",
+        "pattern_synth": "40 53 48 83 EC 20 48 8B D9 48 8B D1 48 8D 0D E5",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:animationsystem.dll:init",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:footik_clamp",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "FootIK_Clamp",
+      "normalized_name": "footik_clamp",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 8571920
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "F3 0F 10 0A F3 0F 10 41 2C 0F 2F C1 76 05 F3 0F 11 49 2C F3 0F 10 02 0F 2F 41 38 76 05 F3 0F 11 41 38 F3 0F 10 4A 04 F3 0F 10 41 30 0F 2F C1 76 05 F3 0F 11 49 30 F3 0F 10 42 04 0F 2F 41 3C 76 05 F3 0F 11 41 3C F3 0F 10 4A 08 F3 0F 10 41 34 0F 2F C1 76 05 F3 0F 11 49 34 F3 0F 10 42 08 0F 2F 41 40 76 05 F3 0F 11 41 40 C3 CC CC CC CC CC 45",
+        "pattern_synth": "F3 0F 10 0A F3 0F 10 41 2C 0F 2F C1 76 05 F3 0F 11 49 2C F3 0F 10 02 0F 2F 41 38 76 05 F3 0F 11 41 38 F3 0F 10 4A 04 F3 0F 10 41 30 0F 2F C1 76",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:footik_clamp",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:animsystem_tick",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "AnimSystem_Tick",
+      "normalized_name": "animsystem_tick",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 27694880
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "40 53 48 83 EC ? 8B 05 90 0E 9F 00 33 DB 48 8B 15 7B 0E 9F 00 89 1D 6D 0E 9F 00 A9 ? ? ? ? 75 ? 48 85 D2 74 1F 48",
+        "pattern_synth": "40 53 48 83 EC 20 8B 05 ? ? ? ? 33 DB 48 8B 15 7B 0E 9F",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:animsystem_tick",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:player_validator",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "player_validator",
+      "normalized_name": "player_validator",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 12251184
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC 20 44 8B 89 30 05 00 00",
+        "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 20 44 8B 89 30",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:player_validator",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14183
+        }
+      ]
     }
   ],
   "relations": [
@@ -1902842,6 +1903402,306 @@
           "build": 14183
         }
       ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:button_flag_handler",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:pixelsurf_assist",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:angle_writer",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:desync_syncfields",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:footik_synclocal",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:invalidatephysicsrecursive",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:animlayerworker",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:getanimlayers",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:setanimlayers",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:aimcstask_setupsolver",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:movementservices_ctor",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:sequenceactivity",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:bonemerge",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:animationsystem_dll:animationsystem_dll",
+      "to": "cs2:pattern:animationsystem_dll:accumulatepose",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:animationsystem_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "animationsystem.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:animationsystem_dll:animationsystem_dll",
+      "to": "cs2:pattern:animationsystem_dll:accumulatesequence",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:animationsystem_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "animationsystem.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:animationsystem_dll:animationsystem_dll",
+      "to": "cs2:pattern:animationsystem_dll:calcautoplaysequences",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:animationsystem_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "animationsystem.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:animationsystem_dll:animationsystem_dll",
+      "to": "cs2:pattern:animationsystem_dll:init",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:animationsystem_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "animationsystem.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:footik_clamp",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:animsystem_tick",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:player_validator",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14183
+        }
+      ]
     }
   ],
   "stages": [
@@ -1902849,16 +1903709,16 @@
       "name": "analysis",
       "status": "passed",
       "counts": {
-        "relations": 47403,
-        "symbols": 46960
+        "relations": 47423,
+        "symbols": 46980
       }
     },
     {
       "name": "patterns",
       "status": "passed",
       "counts": {
-        "found": 792,
-        "total": 792
+        "found": 812,
+        "total": 812
       }
     },
     {
@@ -1902874,13 +1903734,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14183,
-      "bytes": 99621
+      "bytes": 102263
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14183,
-      "bytes": 823414
+      "bytes": 844194
     },
     {
       "path": "Patterns/patterns_dedup.json",
@@ -1902910,7 +1903770,7 @@
       "path": "convars/convars.json",
       "status": "passed",
       "build": 14183,
-      "bytes": 1668605
+      "bytes": 1668608
     },
     {
       "path": "cs2-sdk.log",
@@ -1903246,7 +1904106,7 @@
       "path": "interfaces/vtables.json",
       "status": "passed",
       "build": 14183,
-      "bytes": 33637388
+      "bytes": 33637269
     },
     {
       "path": "macros.hpp",
@@ -1903402,7 +1904262,7 @@
       "path": "weapons/weapons.json",
       "status": "passed",
       "build": 14183,
-      "bytes": 2380
+      "bytes": 6548
     }
   ]
 }

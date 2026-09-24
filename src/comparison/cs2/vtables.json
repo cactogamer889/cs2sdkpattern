@@ -1144823,7 +1144823,7 @@
     "name": "CBodyComponentBaseAnimGraph::NetworkVar_m_animationController::vfunc_37",
     "normalized": "cbody component base anim graph network var m animation controller vfunc 37",
     "value": "37",
-    "module": "client.dll",
+    "module": "server.dll",
     "context": "CBodyComponentBaseAnimGraph::NetworkVar_m_animationController",
     "source": "interfaces/vtables.json",
     "line": 0,
@@ -1144903,7 +1144903,7 @@
     "name": "CBodyComponentBaseAnimGraph::NetworkVar_m_animationController::vfunc_9",
     "normalized": "cbody component base anim graph network var m animation controller vfunc 9",
     "value": "9",
-    "module": "client.dll",
+    "module": "server.dll",
     "context": "CBodyComponentBaseAnimGraph::NetworkVar_m_animationController",
     "source": "interfaces/vtables.json",
     "line": 0,
@@ -1208773,6 +1208773,16 @@
     "name": "CClientInput::vfunc_32",
     "normalized": "cclient input vfunc 32",
     "value": "32",
+    "module": "client.dll",
+    "context": "CClientInput",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CClientInput::vfunc_5",
+    "normalized": "cclient input vfunc 5",
+    "value": "5",
     "module": "client.dll",
     "context": "CClientInput",
     "source": "interfaces/vtables.json",
@@ -1375640,6 +1375650,16 @@
     "raw": ""
   },
   {
+    "name": "CCSGOInput::vfunc_25",
+    "normalized": "ccsgoinput vfunc 25",
+    "value": "25",
+    "module": "client.dll",
+    "context": "CCSGOInput",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CCSGOInput::vfunc_26",
     "normalized": "ccsgoinput vfunc 26",
     "value": "26",
@@ -1375723,6 +1375743,16 @@
     "name": "CCSGOInput::vfunc_4",
     "normalized": "ccsgoinput vfunc 4",
     "value": "4",
+    "module": "client.dll",
+    "context": "CCSGOInput",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSGOInput::vfunc_5",
+    "normalized": "ccsgoinput vfunc 5",
+    "value": "5",
     "module": "client.dll",
     "context": "CCSGOInput",
     "source": "interfaces/vtables.json",
@@ -2253600,16 +2253630,6 @@
     "raw": ""
   },
   {
-    "name": "ConstructInput",
-    "normalized": "construct input",
-    "value": "25",
-    "module": "client.dll",
-    "context": "CCSGOInput",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "COrientConstraint::vfunc_0",
     "normalized": "corient constraint vfunc 0",
     "value": "0",
@@ -2460630,16 +2460650,6 @@
     "raw": ""
   },
   {
-    "name": "CPrediction::vfunc_11",
-    "normalized": "cprediction vfunc 11",
-    "value": "11",
-    "module": "client.dll",
-    "context": "CPrediction",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "CPrediction::vfunc_12",
     "normalized": "cprediction vfunc 12",
     "value": "12",
@@ -2516605,26 +2516615,6 @@
     "value": "30",
     "module": "materialsystem2.dll",
     "context": "VMaterialSystem2_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CreateMovePre",
-    "normalized": "create move pre",
-    "value": "5",
-    "module": "client.dll",
-    "context": "CCSGOInput",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CreateMovePre",
-    "normalized": "create move pre",
-    "value": "5",
-    "module": "client.dll",
-    "context": "CClientInput",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -2906160,16 +2906150,6 @@
     "raw": ""
   },
   {
-    "name": "CViewRender::vfunc_4",
-    "normalized": "cview render vfunc 4",
-    "value": "4",
-    "module": "client.dll",
-    "context": "CViewRender",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "CViewRender::vfunc_5",
     "normalized": "cview render vfunc 5",
     "value": "5",
@@ -3118050,6 +3118030,16 @@
     "raw": ""
   },
   {
+    "name": "GetAnimLayers",
+    "normalized": "get anim layers",
+    "value": "9",
+    "module": "client.dll",
+    "context": "CBodyComponentBaseAnimGraph::NetworkVar_m_animationController",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GetAspectRatio",
     "normalized": "get aspect ratio",
     "value": "88",
@@ -3243940,6 +3243930,16 @@
     "raw": ""
   },
   {
+    "name": "pixelsurf_assist",
+    "normalized": "pixelsurf assist",
+    "value": "4",
+    "module": "client.dll",
+    "context": "CViewRender",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "PlaceDecalEvent_t::vfunc_0",
     "normalized": "place decal event t vfunc 0",
     "value": "0",
@@ -3261980,6 +3261980,16 @@
     "raw": ""
   },
   {
+    "name": "SetAnimLayers",
+    "normalized": "set anim layers",
+    "value": "37",
+    "module": "client.dll",
+    "context": "CBodyComponentBaseAnimGraph::NetworkVar_m_animationController",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "SetPredictionCommand",
     "normalized": "set prediction command",
     "value": "47",
@@ -3268923,16 +3268933,6 @@
     "name": "Source2ClientPrediction001::method_10",
     "normalized": "source2client prediction001 method 10",
     "value": "10",
-    "module": "client.dll",
-    "context": "Source2ClientPrediction001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "Source2ClientPrediction001::method_11",
-    "normalized": "source2client prediction001 method 11",
-    "value": "11",
     "module": "client.dll",
     "context": "Source2ClientPrediction001",
     "source": "interfaces/vtables.json",
@@ -3292725,6 +3292725,26 @@
     "value": "2",
     "module": "panorama.dll",
     "context": "type_info",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Update",
+    "normalized": "update",
+    "value": "11",
+    "module": "client.dll",
+    "context": "CPrediction",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "Update",
+    "normalized": "update",
+    "value": "11",
+    "module": "client.dll",
+    "context": "Source2ClientPrediction001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""

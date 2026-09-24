@@ -20,6 +20,26 @@
     "raw": ""
   },
   {
+    "name": "AccumulatePose",
+    "normalized": "accumulate pose",
+    "value": "4671616",
+    "module": "animationsystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "AccumulateSequence",
+    "normalized": "accumulate sequence",
+    "value": "4671616",
+    "module": "animationsystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "ActionAbandonOngoingMatch",
     "normalized": "action abandon ongoing match",
     "value": "16219504",
@@ -70,11 +90,31 @@
     "raw": ""
   },
   {
+    "name": "AddNametagEntity",
+    "normalized": "add nametag entity",
+    "value": "648752",
+    "module": "client.dll",
+    "context": "char __fastcall AddNametagEntity(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "AddStattrakEntity",
     "normalized": "add stattrak entity",
     "value": "8395600",
     "module": "client.dll",
     "context": "char __fastcall AddStattrakEntity(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "AimCSTask_SetupSolver",
+    "normalized": "aim cstask setup solver",
+    "value": "7403968",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -90,11 +130,31 @@
     "raw": ""
   },
   {
+    "name": "angle_writer",
+    "normalized": "angle writer",
+    "value": "12077424",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "AnimGraphRebuild",
     "normalized": "anim graph rebuild",
     "value": "3516000",
     "module": "client.dll",
     "context": "__int64 __fastcall AnimGraphRebuild(__int64 a1, char a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "AnimLayerWorker",
+    "normalized": "anim layer worker",
+    "value": "24604880",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -210,6 +270,16 @@
     "raw": ""
   },
   {
+    "name": "BoneMerge",
+    "normalized": "bone merge",
+    "value": "10282944",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "BotNavIgnore",
     "normalized": "bot nav ignore",
     "value": "2845418",
@@ -265,6 +335,16 @@
     "value": "8405457",
     "module": "client.dll",
     "context": "__int64 __fastcall BulkRegenIterator(char a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "button_flag_handler",
+    "normalized": "button flag handler",
+    "value": "24793792",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -410,6 +490,16 @@
     "raw": ""
   },
   {
+    "name": "C_EconEntity_BuildLegacyWeaponSkinMaterial",
+    "normalized": "c econ entity build legacy weapon skin material",
+    "value": "692096",
+    "module": "client.dll",
+    "context": "void __fastcall C_EconEntity_BuildLegacyWeaponSkinMaterial(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "C_EconEntity_BuildModernWeaponSkinMaterial",
     "normalized": "c econ entity build modern weapon skin material",
     "value": "14934672",
@@ -450,11 +540,31 @@
     "raw": ""
   },
   {
+    "name": "CalcAutoplaySequences",
+    "normalized": "calc autoplay sequences",
+    "value": "4673040",
+    "module": "animationsystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CalcSpread",
     "normalized": "calc spread",
     "value": "11471184",
     "module": "client.dll",
     "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CalcViewmodel",
+    "normalized": "calc viewmodel",
+    "value": "4402592",
+    "module": "client.dll",
+    "context": "void __fastcall CalcViewmodel(__int64 a1, float *a2, float *a3)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -605,6 +715,16 @@
     "value": "9843664",
     "module": "client.dll",
     "context": "__int64 __fastcall ChangeModel(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ChangeTeammateColor",
+    "normalized": "change teammate color",
+    "value": "323488",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -1220,6 +1340,16 @@
     "raw": ""
   },
   {
+    "name": "Desync_SyncFields",
+    "normalized": "desync sync fields",
+    "value": "4851728",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "DisablePvsAccessor",
     "normalized": "disable pvs accessor",
     "value": "2353682",
@@ -1320,6 +1450,16 @@
     "raw": ""
   },
   {
+    "name": "DrawCrosshair",
+    "normalized": "draw crosshair",
+    "value": "18667664",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "draw_flash_effect",
     "normalized": "draw flash effect",
     "value": "18693648",
@@ -1383,6 +1523,16 @@
     "name": "DrawOverhead",
     "normalized": "draw overhead",
     "value": "11530912",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "draw_overhead",
+    "normalized": "draw overhead",
+    "value": "342112",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -1473,6 +1623,16 @@
     "name": "dynamic_light_alloc",
     "normalized": "dynamic light alloc",
     "value": "871901431",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "dynamic_light_manager",
+    "normalized": "dynamic light manager",
+    "value": "362403855",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -1870,6 +2030,16 @@
     "raw": ""
   },
   {
+    "name": "FindOrCreateStaticComboData_CacheGate",
+    "normalized": "find or create static combo data cache gate",
+    "value": "709696",
+    "module": "materialsystem2.dll",
+    "context": "__int64 __fastcall FindOrCreateStaticComboData_CacheGate(__int64 a1, unsigned __int64 a2, __int64 a3, int a4, __int64 a5, int a6, char a7)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "FindParameter",
     "normalized": "find parameter",
     "value": "71600",
@@ -1945,6 +2115,26 @@
     "value": "10448048",
     "module": "client.dll",
     "context": "void __fastcall FlashOverlay(__int64 a1, int a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "FootIK_Clamp",
+    "normalized": "foot ik clamp",
+    "value": "8571920",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "FootIK_SyncLocal",
+    "normalized": "foot ik sync local",
+    "value": "8897280",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -2260,6 +2450,16 @@
     "raw": ""
   },
   {
+    "name": "GetAnimLayers",
+    "normalized": "get anim layers",
+    "value": "9629952",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GetAspectRatio",
     "normalized": "get aspect ratio",
     "value": "483920",
@@ -2365,6 +2565,16 @@
     "value": "18490432",
     "module": "client.dll",
     "context": "__int64 GetChatObject()",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GetClientSystem",
+    "normalized": "get client system",
+    "value": "2125236",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -2640,16 +2850,6 @@
     "raw": ""
   },
   {
-    "name": "get_inaccuracy",
-    "normalized": "get inaccuracy",
-    "value": "323072",
-    "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GetInaccuracy",
     "normalized": "get inaccuracy",
     "value": "8438544",
@@ -2760,6 +2960,16 @@
     "raw": ""
   },
   {
+    "name": "GetLocalController",
+    "normalized": "get local controller",
+    "value": "9869504",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GetLocalControllerById",
     "normalized": "get local controller by id",
     "value": "9869568",
@@ -2842,7 +3052,7 @@
   {
     "name": "GetMatchmakingStatusString",
     "normalized": "get matchmaking status string",
-    "value": "1387712",
+    "value": "16403872",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -2922,7 +3132,7 @@
   {
     "name": "GetPlayerAssists",
     "normalized": "get player assists",
-    "value": "16308688",
+    "value": "16415392",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -2942,7 +3152,7 @@
   {
     "name": "GetPlayerDeaths",
     "normalized": "get player deaths",
-    "value": "16308688",
+    "value": "16420112",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -2972,7 +3182,7 @@
   {
     "name": "GetPlayerKills",
     "normalized": "get player kills",
-    "value": "16308688",
+    "value": "16420512",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3002,7 +3212,7 @@
   {
     "name": "GetPlayerMVPs",
     "normalized": "get player mvps",
-    "value": "16308688",
+    "value": "16420880",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3012,7 +3222,7 @@
   {
     "name": "GetPlayerPing",
     "normalized": "get player ping",
-    "value": "16308688",
+    "value": "16422336",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3032,7 +3242,7 @@
   {
     "name": "GetPlayerRoundKills",
     "normalized": "get player round kills",
-    "value": "16308688",
+    "value": "16422992",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3780,6 +3990,16 @@
     "raw": ""
   },
   {
+    "name": "Init",
+    "normalized": "init",
+    "value": "5418272",
+    "module": "animationsystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "InitAllSystems_pFirst",
     "normalized": "init all systems p first",
     "value": "5499155",
@@ -3920,6 +4140,16 @@
     "raw": ""
   },
   {
+    "name": "InvalidatePhysicsRecursive",
+    "normalized": "invalidate physics recursive",
+    "value": "3516000",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "inventory_destroy",
     "normalized": "inventory destroy",
     "value": "27584005",
@@ -4052,7 +4282,7 @@
   {
     "name": "IsPlayerAlive",
     "normalized": "is player alive",
-    "value": "16308688",
+    "value": "16555216",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4062,7 +4292,7 @@
   {
     "name": "IsPlayerConnected",
     "normalized": "is player connected",
-    "value": "16308688",
+    "value": "16555376",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4445,6 +4675,16 @@
     "value": "718848",
     "module": "client.dll",
     "context": "void __fastcall MovementServices_CheckJumpButton(__int64 a1, __int64 a2, __int64 a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "MovementServices_ctor",
+    "normalized": "movement services ctor",
+    "value": "9158128",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -5180,6 +5420,16 @@
     "raw": ""
   },
   {
+    "name": "pixelsurf_assist",
+    "normalized": "pixelsurf assist",
+    "value": "12661696",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "planted_c4",
     "normalized": "planted c4",
     "value": "38555168",
@@ -5265,6 +5515,26 @@
     "value": "23191184",
     "module": "client.dll",
     "context": "__int64 __fastcall PlayVSound_client(__int64 a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "player_validator",
+    "normalized": "player validator",
+    "value": "12251184",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "PooGetEntityList",
+    "normalized": "poo get entity list",
+    "value": "324160",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -5620,6 +5890,26 @@
     "raw": ""
   },
   {
+    "name": "RegenerateWeaponSkin",
+    "normalized": "regenerate weapon skin",
+    "value": "342112",
+    "module": "client.dll",
+    "context": "void __fastcall RegenerateWeaponSkin(__int64 a1, char a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "RegenerateWeaponSkin_v2",
+    "normalized": "regenerate weapon skin v2",
+    "value": "639152",
+    "module": "client.dll",
+    "context": "void __fastcall RegenerateWeaponSkin_v2(__int64 a1, char a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "RegenerateWeaponSkins",
     "normalized": "regenerate weapon skins",
     "value": "8557152",
@@ -5660,6 +5950,16 @@
     "raw": ""
   },
   {
+    "name": "RemoveLegs",
+    "normalized": "remove legs",
+    "value": "934160",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "RemovePlayerItem",
     "normalized": "remove player item",
     "value": "11525584",
@@ -5683,6 +5983,16 @@
     "name": "render_game_system_storage",
     "normalized": "render game system storage",
     "value": "37435808",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "render_scope",
+    "normalized": "render scope",
+    "value": "342112",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5900,6 +6210,16 @@
     "raw": ""
   },
   {
+    "name": "SequenceActivity",
+    "normalized": "sequence activity",
+    "value": "24609792",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "serialize_move_crc",
     "normalized": "serialize move crc",
     "value": "19054352",
@@ -5955,6 +6275,16 @@
     "value": "2272800",
     "module": "client.dll",
     "context": "__int64 __fastcall SetAbsOrigin_Pawn(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "SetAnimLayers",
+    "normalized": "set anim layers",
+    "value": "9632240",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -6810,6 +7140,16 @@
     "raw": ""
   },
   {
+    "name": "ThinkReturn",
+    "normalized": "think return",
+    "value": "3421295",
+    "module": "client.dll",
+    "context": "char __fastcall ThinkReturn(__int64 a1, _DWORD *a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "ThirdPersonOffHandler",
     "normalized": "third person off handler",
     "value": "11939040",
@@ -6825,6 +7165,16 @@
     "value": "11939264",
     "module": "client.dll",
     "context": "__int64 ThirdPersonOnHandler()",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ThirdPersonReset",
+    "normalized": "third person reset",
+    "value": "585344",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -7162,7 +7512,7 @@
   {
     "name": "Update",
     "normalized": "update",
-    "value": "10743056",
+    "value": "12525120",
     "module": "client.dll",
     "context": "__int64 __fastcall Update(__int64 thisptr, int reason)",
     "source": "patterns/patterns.json",
@@ -7242,7 +7592,7 @@
   {
     "name": "UpdateSessionSettings",
     "normalized": "update session settings",
-    "value": "16561136",
+    "value": "16745056",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -7362,7 +7712,7 @@
   {
     "name": "ValidateDirectChallengeCode",
     "normalized": "validate direct challenge code",
-    "value": "319328",
+    "value": "16748176",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",

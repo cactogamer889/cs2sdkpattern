@@ -1,8 +1,38 @@
 [
   {
+    "name": "weapon_c4",
+    "normalized": "weapon c4",
+    "value": "50",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "weapon_deagle",
     "normalized": "weapon deagle",
     "value": "86",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_hegrenade",
+    "normalized": "weapon hegrenade",
+    "value": "99",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_incgrenade",
+    "normalized": "weapon incgrenade",
+    "value": "40",
     "module": "client.dll",
     "context": "damage",
     "source": "weapons/weapons.json",
@@ -20,9 +50,39 @@
     "raw": ""
   },
   {
+    "name": "weapon_molotov",
+    "normalized": "weapon molotov",
+    "value": "40",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_smokegrenade",
+    "normalized": "weapon smokegrenade",
+    "value": "50",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "weapon_ssg08",
     "normalized": "weapon ssg08",
     "value": "88",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_taser",
+    "normalized": "weapon taser",
+    "value": "500",
     "module": "client.dll",
     "context": "damage",
     "source": "weapons/weapons.json",

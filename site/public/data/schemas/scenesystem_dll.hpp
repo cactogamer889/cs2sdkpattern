@@ -3,7 +3,7 @@
 // module:        scenesystem.dll
 // classes:       9
 // enums:         7
-// generated_at:  2026-09-24T00:52:19.363517600+00:00
+// generated_at:  2026-09-24T02:09:34.367638200+00:00
 //
 // Use:
 //   auto* pawn = reinterpret_cast<C_CSPlayerPawn*>(addr);
@@ -87,6 +87,14 @@ namespace scenesystem {
         SCENEOBJECT_VIS_INSTANCING = 0x5,
     };
 
+    // CSSDSMsg_PostLayer
+    //   fields: 0
+    //   size: 0x30
+    //   @MGetKV3ClassDefaults
+    class CSSDSMsg_PostLayer {
+    public:
+    };
+
     // CSSDSMsg_LayerBase
     //   fields: 5
     //   size: 0x30
@@ -119,22 +127,23 @@ namespace scenesystem {
         SCHEMA_FIELD(CUtlVector<CSSDSMsg_ViewTarget> , m_Targets                                       , 0x18) // CUtlVector<CSSDSMsg_ViewTarget>
     };
 
-    // CSSDSEndFrameViewInfo
+    // CSSDSMsg_ViewRender
     //   fields: 2
-    //   size: 0x10
+    //   size: 0x18
     //   @MGetKV3ClassDefaults
-    class CSSDSEndFrameViewInfo {
+    class CSSDSMsg_ViewRender {
     public:
-        SCHEMA_FIELD(std::uint64_t                   , m_nViewId                                       , 0x0) // uint64
-        SCHEMA_FIELD(::CUtlString                    , m_ViewName                                      , 0x8) // CUtlString
+        SCHEMA_FIELD(SceneViewId_t                   , m_viewId                                        , 0x0) // SceneViewId_t
+        SCHEMA_FIELD(::CUtlString                    , m_ViewName                                      , 0x10) // CUtlString
     };
 
-    // CSSDSMsg_PostLayer
-    //   fields: 0
-    //   size: 0x30
+    // CSSDSMsg_EndFrame
+    //   fields: 1
+    //   size: 0x18
     //   @MGetKV3ClassDefaults
-    class CSSDSMsg_PostLayer {
+    class CSSDSMsg_EndFrame {
     public:
+        SCHEMA_FIELD(CUtlVector<CSSDSEndFrameViewInfo>, m_Views                                         , 0x0) // CUtlVector<CSSDSEndFrameViewInfo>
     };
 
     // SceneViewId_t
@@ -165,23 +174,14 @@ namespace scenesystem {
         SCHEMA_FIELD(std::int32_t                    , m_nFormat                                       , 0x2C) // int32
     };
 
-    // CSSDSMsg_ViewRender
+    // CSSDSEndFrameViewInfo
     //   fields: 2
-    //   size: 0x18
+    //   size: 0x10
     //   @MGetKV3ClassDefaults
-    class CSSDSMsg_ViewRender {
+    class CSSDSEndFrameViewInfo {
     public:
-        SCHEMA_FIELD(SceneViewId_t                   , m_viewId                                        , 0x0) // SceneViewId_t
-        SCHEMA_FIELD(::CUtlString                    , m_ViewName                                      , 0x10) // CUtlString
-    };
-
-    // CSSDSMsg_EndFrame
-    //   fields: 1
-    //   size: 0x18
-    //   @MGetKV3ClassDefaults
-    class CSSDSMsg_EndFrame {
-    public:
-        SCHEMA_FIELD(CUtlVector<CSSDSEndFrameViewInfo>, m_Views                                         , 0x0) // CUtlVector<CSSDSEndFrameViewInfo>
+        SCHEMA_FIELD(std::uint64_t                   , m_nViewId                                       , 0x0) // uint64
+        SCHEMA_FIELD(::CUtlString                    , m_ViewName                                      , 0x8) // CUtlString
     };
 
     // c_mesh_draw_primitive — per-element mesh draw primitive (0x68 bytes)

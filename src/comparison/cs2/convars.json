@@ -4042,7 +4042,7 @@
   {
     "name": "cl_crosshair_drawoutline",
     "normalized": "cl crosshair drawoutline",
-    "value": "1",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4112,7 +4112,7 @@
   {
     "name": "cl_crosshair_gap",
     "normalized": "cl crosshair gap",
-    "value": "4",
+    "value": "0",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4172,7 +4172,7 @@
   {
     "name": "cl_crosshair_thickness",
     "normalized": "cl crosshair thickness",
-    "value": "2",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -4252,7 +4252,7 @@
   {
     "name": "cl_crosshairstyle",
     "normalized": "cl crosshairstyle",
-    "value": "2",
+    "value": "7",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -7722,7 +7722,7 @@
   {
     "name": "cl_promoted_settings_acknowledged",
     "normalized": "cl promoted settings acknowledged",
-    "value": "1:1790205349863",
+    "value": "1:1790215526350",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -52052,7 +52052,7 @@
   {
     "name": "volume",
     "normalized": "volume",
-    "value": "0",
+    "value": "0.49",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
