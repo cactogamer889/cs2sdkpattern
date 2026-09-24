@@ -1803,9 +1803,6 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     Pattern { name: "FindHudElement",                       module: "client.dll", needle: "40 53 48 83 EC ? 48 8B 05 ? ? ? ? 48 8B D9 48 85 C0 74 ? 48 89 5C 24", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GetMapBspName",                                 module: "client.dll", needle: "48 8B 0D ? ? ? ? ? ? ? 48 FF A0 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? 48 89 5C 24 ? 57 48 83 EC ? 41 8B D8", resolve: NONE, extra_off: 0, prototype: "" },
     // ENGINE2.DLL
-    Pattern { name: "Engine_GetLevelName",     module: "engine2.dll", needle: "48 83 EC ? E8 ? ? ? ? 84 C0 74 ? 48 8D 05 ? ? ? ? 48 83 C4 ? C3 48 8B 0D ? ? ? ? 48 85 C9 74 ? 83 B9 ? ? ? ? ? 7C ? 48 8B 89 ? ? ? ? 48 8D 05 ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 ? C3 48 8D 05 ? ? ? ? 48 83 C4 ? C3 ? ? ? ? ? ? ? ? ? ? ? ? 48 83 EC", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "Engine_IsConnected",      module: "engine2.dll", needle: "48 8B 05 ? ? ? ? 48 85 C0 74 ? 83 B8 ? ? ? ? ? 0F 9D C0", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "RunCommand", module: "engine2.dll", needle: "48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 41 56 41 57 48 81 EC ? ? ? ? 0F 29 70 ? 41 0F B6 E9", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "GetAspectRatio", module: "engine2.dll", needle: "48 83 EC ? 48 8D 0D ? ? ? ? E8 ? ? ? ? 0F 57 C9", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "Connect", module: "engine2.dll", needle: "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 44 89 81", resolve: NONE, extra_off: 0, prototype: "" },
     // SCENESYSTEM.DLL
@@ -1846,7 +1843,6 @@ Pattern { name: "CBaseModelEntity_SetModel", module: "server.dll", needle: "40 5
     // (CreateMaterial duplicate removed — use CMaterialSystem2_CreateMaterial)
     Pattern { name: "DrawAggregateSceneObject", module: "scenesystem.dll", needle: "48 8B C4 4C 89 40 ? 48 89 50 ? 55 53 41 57", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "SkyboxDrawArray", module: "scenesystem.dll", needle: "45 85 C9 0F 8E ? ? ? ? 4C 8B DC", resolve: NONE, extra_off: 0, prototype: "" },
-    Pattern { name: "IsConnected", module: "engine2.dll", needle: "48 8B 05 ? ? ? ? 48 85 C0 74 ? 83 B8 ? ? ? ? ? 0F 9D C0", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "game_event_get_pawn", module: "client.dll", needle: "48 8D 05 ? ? ? ? 4D 8B F8 48 89 01", resolve: RIPREL_3, extra_off: 136, prototype: "" },
     Pattern { name: "base_fire_guns_get_inaccuracy", module: "client.dll", needle: "48 8B 06 45 33 C0 33 D2 48 8B CE 0F 28 F8 FF 90 F8 0C 00 00 44 8B 45 ? 48 8D 55 ? 49 8B CE 0F 28 F0 E8 ? ? ? ?", resolve: NONE, extra_off: 0, prototype: "" },
     Pattern { name: "base_fire_guns_get_inaccuracy_alt", module: "client.dll", needle: "49 8B 0F 45 33 C0 33 D2 44 0F 28 C0 4C 8B 89 F8 0C 00 00 49 8B CF 41 FF D1 44 8B 45 ? 48 8D 55 ?", resolve: NONE, extra_off: 0, prototype: "" },

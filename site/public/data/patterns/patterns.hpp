@@ -614,7 +614,6 @@ namespace pattern {
         inline constexpr std::string_view HostStateRequest_Start = "40 53 48 83 EC 40 8B 01 48 8B D9 C6 41 18 01 83";
         inline constexpr std::string_view Host_FilterTime = "48 89 5C 24 10 48 89 74 24 18 48 89 4C 24 08 57 48 81 EC A0";
         inline constexpr std::string_view InternalProcessPacketEntities = "40 55 56 41 56 41 57 48 8D AC 24 38 FF FF FF 48";
-        inline constexpr std::string_view IsConnected = "48 8B 05 ? ? ? ? 48 85 C0 74 0B 83 B8 30 02 00 00 02 0F";
         inline constexpr std::string_view IsHearingClient = "40 53 48 83 EC 20 48 8B D9 3B 51 48 75 0D 0F B6";
         inline constexpr std::string_view IsInGame = "48 8B 05 ? ? ? ? 48 85 C0 74 15 80 B8 3F 14";
         inline constexpr std::string_view OnLoopActivate = "48 8D 0D ? ? ? ? 33 D2 FF 50 30 48 8B CF C7";
@@ -623,7 +622,6 @@ namespace pattern {
         inline constexpr std::string_view ProcessServerInfo = "48 89 5C 24 08 57 48 83 EC 30 48 8B FA 48 8B D9";
         inline constexpr std::string_view ProcessTick = "48 89 5C 24 20 55 57 41 57 48 81 EC F0 00 00 00";
         inline constexpr std::string_view ReplyConnection = "48 8B C4 55 41 55 41 56 41 57 48 8D A8 F8 FE FF";
-        inline constexpr std::string_view RunCommand = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC 70";
         inline constexpr std::string_view RunPrediction = "40 55 41 56 48 83 EC 68 80 B9 00 01 00 00 00 8B";
         inline constexpr std::string_view SendMovePacket = "40 55 53 41 56 48 8D 6C 24 F0 48 81 EC 10 01 00 00 4C 8B F1";
         inline constexpr std::string_view SendSnapshot = "48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 56";

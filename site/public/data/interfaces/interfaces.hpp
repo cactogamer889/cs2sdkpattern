@@ -1153,7 +1153,7 @@ namespace ifc {
             static constexpr std::size_t kMethod37Slot = 37;
             static constexpr std::size_t kMethod38Slot = 38;
             static constexpr std::size_t kIsInGameSlot = 39;
-            static constexpr std::size_t kIsConnectedSlot = 40;
+            static constexpr std::size_t kEngine_IsConnectedSlot = 40;
             static constexpr std::size_t kget_net_channelSlot = 41;
             static constexpr std::size_t kMethod42Slot = 42;
             static constexpr std::size_t kMethod43Slot = 43;
@@ -1164,7 +1164,7 @@ namespace ifc {
             static constexpr std::size_t kMethod48Slot = 48;
             static constexpr std::size_t kMethod49Slot = 49;
             static constexpr std::size_t kMethod50Slot = 50;
-            static constexpr std::size_t kRunCommandSlot = 51;
+            static constexpr std::size_t kEngine_RunCommandSlot = 51;
             static constexpr std::size_t kMethod52Slot = 52;
             static constexpr std::size_t kMethod53Slot = 53;
             static constexpr std::size_t kMethod54Slot = 54;
@@ -1177,7 +1177,7 @@ namespace ifc {
             static constexpr std::size_t kMethod61Slot = 61;
             static constexpr std::size_t kMethod62Slot = 62;
             static constexpr std::size_t kMethod63Slot = 63;
-            static constexpr std::size_t kEngine_GetLevelNameSlot = 64;
+            static constexpr std::size_t kGetLevelNameSlot = 64;
             static constexpr std::size_t kGetLevelNameShortSlot = 65;
             static constexpr std::size_t kMethod66Slot = 66;
             static constexpr std::size_t kMethod67Slot = 67;

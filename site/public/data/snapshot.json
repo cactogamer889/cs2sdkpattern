@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-09-24T13:14:41.016566400-03:00",
+  "generated_at": "2026-09-24T13:28:34.398048800-03:00",
   "build": 14183,
   "symbols": [
     {
@@ -854689,11 +854689,11 @@
       ]
     },
     {
-      "id": "cs2:vtable_method:engine2_dll:isconnected",
+      "id": "cs2:vtable_method:engine2_dll:engine_isconnected",
       "kind": "v_table_method",
       "engine": "cs2",
-      "name": "IsConnected",
-      "normalized_name": "isconnected",
+      "name": "Engine_IsConnected",
+      "normalized_name": "engine_isconnected",
       "namespace": "Source2EngineToClient001",
       "module": "engine2.dll",
       "status": "derived",
@@ -854964,11 +854964,11 @@
       ]
     },
     {
-      "id": "cs2:vtable_method:engine2_dll:runcommand",
+      "id": "cs2:vtable_method:engine2_dll:engine_runcommand",
       "kind": "v_table_method",
       "engine": "cs2",
-      "name": "RunCommand",
-      "normalized_name": "runcommand",
+      "name": "Engine_RunCommand",
+      "normalized_name": "engine_runcommand",
       "namespace": "Source2EngineToClient001",
       "module": "engine2.dll",
       "status": "derived",
@@ -855289,11 +855289,11 @@
       ]
     },
     {
-      "id": "cs2:vtable_method:engine2_dll:engine_getlevelname",
+      "id": "cs2:vtable_method:engine2_dll:getlevelname",
       "kind": "v_table_method",
       "engine": "cs2",
-      "name": "Engine_GetLevelName",
-      "normalized_name": "engine_getlevelname",
+      "name": "GetLevelName",
+      "normalized_name": "getlevelname",
       "namespace": "Source2EngineToClient001",
       "module": "engine2.dll",
       "status": "derived",
@@ -1190204,90 +1190204,6 @@
       ]
     },
     {
-      "id": "cs2:pattern:engine2_dll:engine_getlevelname:2",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "Engine_GetLevelName",
-      "normalized_name": "engine_getlevelname",
-      "module": "engine2.dll",
-      "status": "verified",
-      "address": {
-        "rva": 482688
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "48 83 EC ? E8 ? ? ? ? 84 C0 74 ? 48 8D 05 ? ? ? ? 48 83 C4 ? C3 48 8B 0D ? ? ? ? 48 85 C9 74 ? 83 B9 ? ? ? ? ? 7C ? 48 8B 89 ? ? ? ? 48 8D 05 ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 ? C3 48 8D 05 ? ? ? ? 48 83 C4 ? C3 ? ? ? ? ? ? ? ? ? ? ? ? 48 83 EC",
-        "pattern_synth": "48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D 05 ? ? ? ? 48 83 C4 28 C3 48 8B 0D ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B",
-        "resolve": "raw"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:engine2.dll:engine_getlevelname",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14183
-        }
-      ]
-    },
-    {
-      "id": "cs2:pattern:engine2_dll:engine_isconnected:2",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "Engine_IsConnected",
-      "normalized_name": "engine_isconnected",
-      "module": "engine2.dll",
-      "status": "verified",
-      "address": {
-        "rva": 482528
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "48 8B 05 ? ? ? ? 48 85 C0 74 ? 83 B8 ? ? ? ? ? 0F 9D C0",
-        "pattern_synth": "48 8B 05 ? ? ? ? 48 85 C0 74 0B 83 B8 30 02 00 00 02 0F",
-        "resolve": "raw"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:engine2.dll:engine_isconnected",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14183
-        }
-      ]
-    },
-    {
-      "id": "cs2:pattern:engine2_dll:runcommand",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "RunCommand",
-      "normalized_name": "runcommand",
-      "module": "engine2.dll",
-      "status": "verified",
-      "address": {
-        "rva": 480912
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 41 56 41 57 48 81 EC ? ? ? ? 0F 29 70 ? 41 0F B6 E9",
-        "pattern_synth": "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC 70",
-        "resolve": "raw"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:engine2.dll:runcommand",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14183
-        }
-      ]
-    },
-    {
       "id": "cs2:pattern:engine2_dll:getaspectratio",
       "kind": "pattern",
       "engine": "cs2",
@@ -1191344,34 +1191260,6 @@
       "sources": [
         {
           "id": "pattern-db:scenesystem.dll:skyboxdrawarray",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14183
-        }
-      ]
-    },
-    {
-      "id": "cs2:pattern:engine2_dll:isconnected",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "IsConnected",
-      "normalized_name": "isconnected",
-      "module": "engine2.dll",
-      "status": "verified",
-      "address": {
-        "rva": 482528
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "48 8B 05 ? ? ? ? 48 85 C0 74 ? 83 B8 ? ? ? ? ? 0F 9D C0",
-        "pattern_synth": "48 8B 05 ? ? ? ? 48 85 C0 74 0B 83 B8 30 02 00 00 02 0F",
-        "resolve": "raw"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:engine2.dll:isconnected",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1706345,7 +1706233,7 @@
     },
     {
       "from": "cs2:vtable:engine2_dll:source2enginetoclient001",
-      "to": "cs2:vtable_method:engine2_dll:isconnected",
+      "to": "cs2:vtable_method:engine2_dll:engine_isconnected",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1706510,7 +1706398,7 @@
     },
     {
       "from": "cs2:vtable:engine2_dll:source2enginetoclient001",
-      "to": "cs2:vtable_method:engine2_dll:runcommand",
+      "to": "cs2:vtable_method:engine2_dll:engine_runcommand",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1706705,7 +1706593,7 @@
     },
     {
       "from": "cs2:vtable:engine2_dll:source2enginetoclient001",
-      "to": "cs2:vtable_method:engine2_dll:engine_getlevelname",
+      "to": "cs2:vtable_method:engine2_dll:getlevelname",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1902635,51 +1902523,6 @@
     },
     {
       "from": "cs2:module:engine2_dll:engine2_dll",
-      "to": "cs2:pattern:engine2_dll:engine_getlevelname:2",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:engine2_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "engine2.dll",
-          "build": 14183
-        }
-      ]
-    },
-    {
-      "from": "cs2:module:engine2_dll:engine2_dll",
-      "to": "cs2:pattern:engine2_dll:engine_isconnected:2",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:engine2_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "engine2.dll",
-          "build": 14183
-        }
-      ]
-    },
-    {
-      "from": "cs2:module:engine2_dll:engine2_dll",
-      "to": "cs2:pattern:engine2_dll:runcommand",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:engine2_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "engine2.dll",
-          "build": 14183
-        }
-      ]
-    },
-    {
-      "from": "cs2:module:engine2_dll:engine2_dll",
       "to": "cs2:pattern:engine2_dll:getaspectratio",
       "kind": "contains",
       "status": "derived",
@@ -1903244,21 +1903087,6 @@
           "kind": "live_process",
           "engine": "cs2",
           "path": "scenesystem.dll",
-          "build": 14183
-        }
-      ]
-    },
-    {
-      "from": "cs2:module:engine2_dll:engine2_dll",
-      "to": "cs2:pattern:engine2_dll:isconnected",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:engine2_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "engine2.dll",
           "build": 14183
         }
       ]
@@ -1903839,16 +1903667,16 @@
       "name": "analysis",
       "status": "passed",
       "counts": {
-        "relations": 47426,
-        "symbols": 46983
+        "relations": 47422,
+        "symbols": 46979
       }
     },
     {
       "name": "patterns",
       "status": "passed",
       "counts": {
-        "found": 815,
-        "total": 815
+        "found": 811,
+        "total": 811
       }
     },
     {
@@ -1903864,19 +1903692,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14183,
-      "bytes": 102488
+      "bytes": 102243
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14183,
-      "bytes": 847311
-    },
-    {
-      "path": "Patterns/patterns_dedup.json",
-      "status": "passed",
-      "build": 14183,
-      "bytes": 303881
+      "bytes": 843155
     },
     {
       "path": "buttons.hpp",
@@ -1904230,13 +1904052,13 @@
       "path": "interfaces/interfaces.hpp",
       "status": "passed",
       "build": 14183,
-      "bytes": 465689
+      "bytes": 465696
     },
     {
       "path": "interfaces/vtables.json",
       "status": "passed",
       "build": 14183,
-      "bytes": 33638005
+      "bytes": 33638012
     },
     {
       "path": "macros.hpp",
