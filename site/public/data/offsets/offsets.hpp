@@ -51,6 +51,7 @@ namespace offsets {
         constexpr std::ptrdiff_t WeaponC4 = 0x24C0530;
         constexpr std::ptrdiff_t create_move = 0x59C2F46;
         constexpr std::ptrdiff_t csgo_input = 0x2571A90;
+        constexpr std::ptrdiff_t dynamic_light_manager = 0x1599D80F;
         constexpr std::ptrdiff_t entity_list = 0x23B2100;
         constexpr std::ptrdiff_t game_entity_system = 0x2711048;
         constexpr std::ptrdiff_t game_event_get_controller = 0x1C2B390;
