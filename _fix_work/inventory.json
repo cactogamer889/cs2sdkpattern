@@ -1,0 +1,181 @@
+{
+ "Update": {
+  "n": 3,
+  "first": 10743056,
+  "recorded": 10743056,
+  "first_matches_recorded": true,
+  "hits_head": [
+   10743056,
+   12525120,
+   20770208
+  ]
+ },
+ "ValidateDirectChallengeCode": {
+  "n": 529,
+  "first": 319328,
+  "recorded": 319328,
+  "first_matches_recorded": true,
+  "hits_head": [
+   319328,
+   319424,
+   319520,
+   319632,
+   319920,
+   320384
+  ]
+ },
+ "get_inaccuracy": {
+  "n": 700,
+  "first": 323072,
+  "recorded": 323072,
+  "first_matches_recorded": true,
+  "hits_head": [
+   323072,
+   329504,
+   329680,
+   330176,
+   337056,
+   341344
+  ]
+ },
+ "UpdateSessionSettings": {
+  "n": 6,
+  "first": 16561136,
+  "recorded": 16561136,
+  "first_matches_recorded": true,
+  "hits_head": [
+   16561136,
+   16564400,
+   17340192,
+   17341648,
+   17346288,
+   17350368
+  ]
+ },
+ "GetMatchmakingStatusString": {
+  "n": 667,
+  "first": 1387712,
+  "recorded": 1387712,
+  "first_matches_recorded": true,
+  "hits_head": [
+   1387712,
+   1388016,
+   1388320,
+   1388736,
+   1448928,
+   1505360
+  ]
+ },
+ "IsPlayerConnected": {
+  "n": 25,
+  "first": 16308688,
+  "recorded": 16308688,
+  "first_matches_recorded": true,
+  "hits_head": [
+   16308688,
+   16316432,
+   16316848,
+   16322304,
+   16324064,
+   16414928
+  ]
+ },
+ "IsPlayerAlive": {
+  "n": 25,
+  "first": 16308688,
+  "recorded": 16308688,
+  "first_matches_recorded": true,
+  "hits_head": [
+   16308688,
+   16316432,
+   16316848,
+   16322304,
+   16324064,
+   16414928
+  ]
+ },
+ "GetPlayerPing": {
+  "n": 25,
+  "first": 16308688,
+  "recorded": 16308688,
+  "first_matches_recorded": true,
+  "hits_head": [
+   16308688,
+   16316432,
+   16316848,
+   16322304,
+   16324064,
+   16414928
+  ]
+ },
+ "GetPlayerKills": {
+  "n": 25,
+  "first": 16308688,
+  "recorded": 16308688,
+  "first_matches_recorded": true,
+  "hits_head": [
+   16308688,
+   16316432,
+   16316848,
+   16322304,
+   16324064,
+   16414928
+  ]
+ },
+ "GetPlayerRoundKills": {
+  "n": 25,
+  "first": 16308688,
+  "recorded": 16308688,
+  "first_matches_recorded": true,
+  "hits_head": [
+   16308688,
+   16316432,
+   16316848,
+   16322304,
+   16324064,
+   16414928
+  ]
+ },
+ "GetPlayerAssists": {
+  "n": 25,
+  "first": 16308688,
+  "recorded": 16308688,
+  "first_matches_recorded": true,
+  "hits_head": [
+   16308688,
+   16316432,
+   16316848,
+   16322304,
+   16324064,
+   16414928
+  ]
+ },
+ "GetPlayerDeaths": {
+  "n": 25,
+  "first": 16308688,
+  "recorded": 16308688,
+  "first_matches_recorded": true,
+  "hits_head": [
+   16308688,
+   16316432,
+   16316848,
+   16322304,
+   16324064,
+   16414928
+  ]
+ },
+ "GetPlayerMVPs": {
+  "n": 25,
+  "first": 16308688,
+  "recorded": 16308688,
+  "first_matches_recorded": true,
+  "hits_head": [
+   16308688,
+   16316432,
+   16316848,
+   16322304,
+   16324064,
+   16414928
+  ]
+ }
+}

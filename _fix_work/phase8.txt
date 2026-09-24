@@ -1,0 +1,20 @@
+== get_inaccuracy body field check (0x80c310)
+get_inaccuracy: ok hit=0x80c310 via=masked-branches
+
+== FINAL VERIFY all13
+IsPlayerConnected              n=1 hit=0xfc9d70 rva=0xfc9d70 begin=True fmt=True -> ok
+IsPlayerAlive                  n=1 hit=0xfc9cd0 rva=0xfc9cd0 begin=True fmt=True -> ok
+GetPlayerPing                  n=1 hit=0xfa95c0 rva=0xfa95c0 begin=True fmt=True -> ok
+GetPlayerKills                 n=1 hit=0xfa8ea0 rva=0xfa8ea0 begin=True fmt=True -> ok
+GetPlayerRoundKills            n=1 hit=0xfa9850 rva=0xfa9850 begin=True fmt=True -> ok
+GetPlayerAssists               n=1 hit=0xfa7aa0 rva=0xfa7aa0 begin=True fmt=True -> ok
+GetPlayerDeaths                n=1 hit=0xfa8d10 rva=0xfa8d10 begin=True fmt=True -> ok
+GetPlayerMVPs                  n=1 hit=0xfa9010 rva=0xfa9010 begin=True fmt=True -> ok
+GetMatchmakingStatusString     n=1 hit=0xfa4da0 rva=0xfa4da0 begin=True fmt=True -> ok
+UpdateSessionSettings          n=1 hit=0xff8260 rva=0xff8260 begin=True fmt=True -> ok
+ValidateDirectChallengeCode    n=1 hit=0xff8e90 rva=0xff8e90 begin=True fmt=True -> ok
+Update                         n=1 hit=0xbf1e40 rva=0xbf1e40 begin=True fmt=True -> ok
+get_inaccuracy                 n=1 hit=0x80c310 rva=0x80c310 begin=True fmt=True -> ok
+ALL OK
+client_dll_path_used = C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\bin\win64\client.dll True
+wrote _fix_multi.json; count= 13

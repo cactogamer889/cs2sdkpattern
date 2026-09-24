@@ -1,0 +1,80 @@
+{
+ "IsPlayerConnected": [
+  "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 3E",
+  "0xfc9d70",
+  "ok",
+  "masked-branches"
+ ],
+ "IsPlayerAlive": [
+  "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 8B C8",
+  "0xfc9cd0",
+  "ok",
+  "masked-branches"
+ ],
+ "GetPlayerPing": [
+  "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 55 02 B2 FF",
+  "0xfa95c0",
+  "ok",
+  "concrete-branches"
+ ],
+ "GetPlayerKills": [
+  "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 75 09 B2 FF",
+  "0xfa8ea0",
+  "ok",
+  "concrete-branches"
+ ],
+ "GetPlayerRoundKills": [
+  "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 C5 FF B1 FF",
+  "0xfa9850",
+  "ok",
+  "concrete-branches"
+ ],
+ "GetPlayerAssists": [
+  "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 75 1D B2 FF",
+  "0xfa7aa0",
+  "ok",
+  "concrete-branches"
+ ],
+ "GetPlayerDeaths": [
+  "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 05 ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 65 A3 99 FF",
+  "0xfa8d10",
+  "ok",
+  "concrete-branches"
+ ],
+ "GetPlayerMVPs": [
+  "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 05 ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 65 A0 99 FF",
+  "0xfa9010",
+  "ok",
+  "concrete-branches"
+ ],
+ "GetMatchmakingStatusString": [
+  "40 53 48 83 EC 20 8B 15 ?? ?? ?? ?? 48 8B D9 65 48 8B 04 25 58 00 00 00 B9 68 00 00 00 48 8B 04 D0 8B 04 01 39 05 ?? ?? ?? ?? 7F 38",
+  "0xfa4da0",
+  "ok",
+  "masked-branches"
+ ],
+ "UpdateSessionSettings": [
+  "48 89 5C 24 08 57 48 83 EC 20 48 8B 0D ?? ?? ?? ?? 48 8B DA 48 8B 01",
+  "0xff8260",
+  "ok",
+  "masked-branches"
+ ],
+ "ValidateDirectChallengeCode": [
+  "40 53 57 48 83 EC 48 49 8B F8",
+  "0xff8e90",
+  "ok",
+  "masked-branches"
+ ],
+ "Update": [
+  "48 8B C4 89 50 10 48 89 48 08 55 53 56 57 41 56 48 8D A8 18 FF FF FF",
+  "0xbf1e40",
+  "ok",
+  "masked-branches"
+ ],
+ "get_inaccuracy": [
+  "48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00",
+  "0x80c310",
+  "ok",
+  "masked-branches"
+ ]
+}

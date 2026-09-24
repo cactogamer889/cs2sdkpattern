@@ -1,0 +1,96 @@
+################ USS second registration desc + pkg
+desc@0x1cfaa10: 'Takes a string that will be parsed as keyvalues then applied to update the session settings'
+around name@0x1cf05c8 region pkg? try find pkg names: 
+  0x108aef0: mov      qword ptr [rsp + 8], rbx
+  0x108aef5: push     rbp
+  0x108aef6: mov      rbp, rsp
+  0x108aef9: sub      rsp, 0x40
+  0x108aefd: lea      rax, [rip - 0x1f7e4] ; ->0x106b720
+  0x108af04: xor      ebx, ebx
+  0x108af06: mov      qword ptr [rbp - 0x10], rax
+  0x108af0a: lea      r8, [rip + 0xa2e177] ; ->0x1ab9088
+  0x108af11: mov      dword ptr [rbp - 8], ebx
+  0x108af14: lea      rdx, [rbp - 0x10]
+  0x108af18: movaps   xmm0, xmmword ptr [rbp - 0x10]
+  0x108af1c: lea      rcx, [rip + 0xc5f12d] ; ->0x1cea050 "GetFriendName"
+  0x108af23: movdqa   xmmword ptr [rbp - 0x10], xmm0
+  0x108af28: call     0x1033710
+  0x108af2d: mov      dword ptr [rbp - 8], ebx
+  0x108af30: lea      rax, [rip - 0x1f9a7] ; ->0x106b590
+  0x108af37: mov      qword ptr [rbp - 0x10], rax
+  0x108af3b: lea      r8, [rip + 0xa2e146] ; ->0x1ab9088
+  0x108af42: movaps   xmm0, xmmword ptr [rbp - 0x10]
+  0x108af46: lea      rdx, [rbp - 0x10]
+  0x108af4a: lea      rcx, [rip + 0xc5f207] ; ->0x1cea158 "GetFriendIsVacBanned"
+  0x108af51: movdqa   xmmword ptr [rbp - 0x10], xmm0
+  0x108af56: call     0x1032bb0
+  0x108af5b: mov      dword ptr [rbp - 8], ebx
+  0x108af5e: lea      rax, [rip - 0x20145] ; ->0x106ae20
+  0x108af65: mov      qword ptr [rbp - 0x10], rax
+  0x108af69: lea      r8, [rip + 0xa2e118] ; ->0x1ab9088
+  0x108af70: movaps   xmm0, xmmword ptr [rbp - 0x10]
+  0x108af74: lea      rdx, [rbp - 0x10]
+  0x108af78: lea      rcx, [rip + 0xc5f1f1] ; ->0x1cea170 "GetFriendCompetitiveRank"
+  0x108af7f: movdqa   xmmword ptr [rbp - 0x10], xmm0
+  0x108af84: call     0x1032bb0
+  0x108af89: mov      dword ptr [rbp - 8], ebx
+  0x108af8c: lea      rax, [rip - 0x1fe73] ; ->0x106b120
+  0x108af93: mov      qword ptr [rbp - 0x10], rax
+  0x108af97: lea      r8, [rip + 0xa2e0ea] ; ->0x1ab9088
+  0x108af9e: movaps   xmm0, xmmword ptr [rbp - 0x10]
+  0x108afa2: lea      rdx, [rbp - 0x10]
+  0x108afa6: lea      rcx, [rip + 0xc5f1e3] ; ->0x1cea190 "GetFriendCompetitiveWins"
+  0x108afad: movdqa   xmmword ptr [rbp - 0x10], xmm0
+  0x108afb2: call     0x1032bb0
+  0x108afb7: mov      dword ptr [rbp - 8], ebx
+  0x108afba: lea      rax, [rip - 0x20031] ; ->0x106af90
+  0x108afc1: mov      qword ptr [rbp - 0x10], rax
+  0x108afc5: lea      r8, [rip + 0xa2e0bc] ; ->0x1ab9088
+  0x108afcc: movaps   xmm0, xmmword ptr [rbp - 0x10]
+  0x108afd0: lea      rdx, [rbp - 0x10]
+  0x108afd4: lea      rcx, [rip + 0xc5f1d5] ; ->0x1cea1b0 "GetFriendCompetitiveWindowStats"
+  0x108afdb: movdqa   xmmword ptr [rbp - 0x10], xmm0
+  0x108afe0: call     0x1033710
+  0x108afe5: mov      dword ptr [rbp - 8], ebx
+  0x108afe8: lea      rax, [rip - 0x2015f] ; ->0x106ae90
+  0x108afef: mov      qword ptr [rbp - 0x10], rax
+  0x108aff3: lea      r8, [rip + 0xa2e08e] ; ->0x1ab9088
+  0x108affa: movaps   xmm0, xmmword ptr [rbp - 0x10]
+  0x108affe: lea      rdx, [rbp - 0x10]
+  0x108b002: lea      rcx, [rip + 0xc5f1f7] ; ->0x1cea200 "GetFriendCompetitiveRankType"
+  0x108b009: movdqa   xmmword ptr [rbp - 0x10], xmm0
+  0x108b00e: call     0x1033710
+  0x108b013: lea      rax, [rip - 0x2037a] ; ->0x106aca0
+  0x108b01a: mov      dword ptr [rbp - 8], ebx
+  0x108b01d: lea      rdx, [rip + 0xc5f1ac] ; ->0x1cea1d0 "GetFriendCompetitivePremierWindowStatsObject"
+  0x108b024: mov      qword ptr [rbp - 0x10], rax
+  0x108b028: lea      rcx, [rbp + 0x18]
+  0x108b02c: call     0x178f390
+  0x108b031: movaps   xmm0, xmmword ptr [rbp - 0x10]
+  0x108b035: lea      r9, [rip + 0xa2e04c] ; ->0x1ab9088
+  0x108b03c: lea      r8, [rbp - 0x10]
+  0x108b040: movdqa   xmmword ptr [rbp - 0x10], xmm0
+  0x108b045: lea      rdx, [rip + 0xc5f184] ; ->0x1cea1d0 "GetFriendCompetitivePremierWindowStatsObject"
+
+################ what fns do the6 USS matches belong to?
+  match 0xfcb3f0 -> fn (16561136, 16563168)
+  match 0xfcc0b0 -> fn (16564400, 16569463)
+  match 0x1089720 -> fn (17340192, 17341644)
+  match 0x1089cd0 -> fn (17341648, 17344825)
+  match 0x108aef0 -> fn (17346288, 17347998)
+  match 0x108bee0 -> fn (17350368, 17352257)
+
+################ GMSS target membership in667 matches
+  target 0xfa4da0 in hits: True  | hits head: ['0x152cc0', '0x152df0', '0x152f20', '0x1530c0'] n= 667
+  0xfa4da0 pdata: (16403872, 16404019)
+
+################ VDCC target membership in529 matches
+  target 0xff8e90 in hits: False n= 529
+  0xff8e90 pdata: (16748176, 16748333)
+
+################ Update candidates: refs
+  cand 0xa3ed10 pdata=(10743056, 10743357) refs=[('0x19d7811', ['push'])] nrefs=1
+  cand 0xbf1e40 pdata=(12525120, 12525150) refs=[] nrefs=0
+  cand 0x13ceda0 pdata=(20770208, 20771702) refs=[('0x13d02be', ['call']), ('0x13d7e3b', ['call'])] nrefs=2
+
+################ registration-like refs for Update candidates (lea-only view)

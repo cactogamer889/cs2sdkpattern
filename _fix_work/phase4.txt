@@ -1,0 +1,159 @@
+#### Update c1 va-ref neighborhoods
+-- @0x1b25410
+        [  -64] 0x00000001804dca70 ptr 0x4dca70
+        [  -56] 0x0000000180a50860 FN 0xa50860
+        [  -48] 0x0000000181ec5db8 ptr 0x1ec5db8
+        [  -40] 0x00000001804d8a7c ptr 0x4d8a7c
+        [  -32] 0x0000000180a3d9c0 FN 0xa3d9c0
+        [  -24] 0x0000000180a46000 FN 0xa46000
+        [  -16] 0x0000000180a46200 FN 0xa46200
+        [   -8] 0x0000000180a46410 FN 0xa46410
+   <<< [   +0] 0x0000000180a3ed10 FN 0xa3ed10
+        [  +24] 0x000000003e206564 u32ish 0x3e206564
+-- @0x1c33088
+        [  -64] 0x0000000180a52f60 FN 0xa52f60
+        [  -56] 0x00000001804dbee0 ptr 0x4dbee0
+        [  -48] 0x0000000181f03b98 ptr 0x1f03b98
+        [  -40] 0x0000000180a36bf8 ptr 0xa36bf8
+        [  -32] 0x0000000180a3d9c0 FN 0xa3d9c0
+        [  -24] 0x0000000180a46000 FN 0xa46000
+        [  -16] 0x0000000180a46200 FN 0xa46200
+        [   -8] 0x0000000180a46410 FN 0xa46410
+   <<< [   +0] 0x0000000180a3ed10 FN 0xa3ed10
+        [  +16] 0x0000000000706f6f u32ish 0x706f6f
+
+#### Update c2 va-ref neighborhood
+        [  -96] 0x0000000181f14480 ptr 0x1f14480
+        [  -88] 0x0000000180bd1f00 FN 0xbd1f00
+        [  -80] 0x0000000180bd3b20 FN 0xbd3b20
+        [  -72] 0x0000000180bea630 ptr 0xbea630
+        [  -64] 0x0000000180bdb030 FN 0xbdb030
+        [  -56] 0x0000000180befbc0 FN 0xbefbc0
+        [  -48] 0x0000000180be82f0 ptr 0xbe82f0
+        [  -40] 0x0000000180bd81c0 ptr 0xbd81c0
+        [  -32] 0x0000000180bd9ec0 ptr 0xbd9ec0
+        [  -24] 0x0000000180beac50 FN 0xbeac50
+        [  -16] 0x0000000180be1490 ptr 0xbe1490
+        [   -8] 0x0000000180bd9eb0 ptr 0xbd9eb0
+   <<< [   +0] 0x0000000180bf1e40 FN 0xbf1e40
+        [   +8] 0x0000000180be4a90 FN 0xbe4a90
+        [  +16] 0x0000000180be4ca0 FN 0xbe4ca0
+        [  +24] 0x0000000180be7210 FN 0xbe7210
+        [  +32] 0x0000000180be7510 FN 0xbe7510
+        [  +40] 0x0000000180be6020 FN 0xbe6020
+        [  +48] 0x0000000180bcfce0 FN 0xbcfce0
+        [  +56] 0x0000000180b6f520 ptr 0xb6f520
+        [  +64] 0x0000000180bceef0 FN 0xbceef0
+        [  +72] 0x0000000180bda570 ptr 0xbda570
+        [  +80] 0x0000000180bda670 FN 0xbda670
+        [  +88] 0x0000000180bda620 FN 0xbda620
+
+#### Update c2 tail raw bytes (pdata end may be odd)
+   48 8b c4 89 50 10 48 89 48 08 55 53 56 57 41 56 48 8d a8 18 ff ff ff 48 81 ec c0 01 00 00 4c 89 60 d0 4c 8b f1 48 8b 0d 0c 19 ba 01 44 8b e2 4c
+   0xbf1e5b: add dword ptr [rax], eax
+   0xbf1e5d: add byte ptr [rcx + rcx*4 + 0x60], cl
+   0xbf1e61: ror byte ptr [rbx + rcx*4 - 0xf], 1
+   0xbf1e65: mov rcx, qword ptr [rip + 0x1ba190c]
+   0xbf1e6c: mov r12d, edx
+   next pdata entries: [('0xbf1e5e', '0xbf2017'), ('0xbf2017', '0xbf20a0'), ('0xbf20a0', '0xbf3690')]
+
+#### Update c3 call sites: containing fns
+   call@0x13d02be in fn ('0x13d02a7', '0x13d02ce')
+      0x13d02b7: and al, 0x58
+      0x13d02b9: call 0x13ceda0
+      0x13d02be: inc ebx
+      0x13d02c0: cmp ebx, esi
+   call@0x13d7e3b in fn ('0x13d7df0', '0x13d7e55')
+      0x13d7e34: mov edx, ebx
+      0x13d7e36: call 0x13ceda0
+      0x13d7e3b: inc ebx
+      0x13d7e3d: cmp ebx, edi
+
+#### get_inaccuracy: callee0x19a5720 head + data objects
+   0x19a5720: mov      qword ptr [rsp + 8], rbx
+   0x19a5725: mov      qword ptr [rsp + 0x10], rsi
+   0x19a572a: push     rdi
+   0x19a572b: sub      rsp, 0x20
+   0x19a572f: mov      eax, 0xffffffff
+   0x19a5734: movsx    rsi, r8w
+   0x19a5738: mov      qword ptr [rcx], rax
+   0x19a573b: mov      rdi, rcx
+   0x19a573e: mov      qword ptr [rcx + 8], 0
+   0x19a5746: mov      rbx, rdx
+   0x19a5749: mov      rcx, qword ptr [rip + 0xdedd28] ; ->0x2793478
+   0x19a5750: test     rcx, rcx
+   0x19a5753: je       0x19a5767
+   0x19a5755: mov      rax, qword ptr [rcx]
+   0x19a5758: call     qword ptr [rax + 0x148]
+   0x19a575e: mov      qword ptr [rdi + 8], rax
+   0x19a5762: test     rax, rax
+   0x19a5765: jne      0x19a5789
+   0x19a5767: cmp      si, -1
+   0x19a576b: je       0x19a577e
+   0x19a576d: imul     rcx, rsi, 0x58
+   0x19a5771: lea      rax, [rip + 0x8fef48] ; ->0x22a46c0
+   0x19a5778: mov      rax, qword ptr [rcx + rax]
+   0x19a577c: jmp      0x19a5785
+   obj match 0x4ee00 @0x2365c00:
+      [0] 0x0000000000000000 
+      [1] 0x0000000000000000 
+      [2] 0x0000000000000000 
+      [3] 0x0000000000000000 
+      [4] 0x0000000000000000 
+      [5] 0x0000000000000000 
+      [6] 0x0000000000000000 
+      [7] 0x0000000000000000 
+   obj match 0x50720 @0x23674f8:
+      [0] 0x0000000000000000 
+      [1] 0x0000000000000000 
+      [2] 0x0000000000000000 
+      [3] 0x0000000000000000 
+      [4] 0x0000000000000000 
+      [5] 0x0000000000000000 
+      [6] 0x0000000000000000 
+      [7] 0x0000000000000000 
+   obj match 0x507d0 @0x23674e8:
+      [0] 0x0000000000000000 
+      [1] 0x0000000000000000 
+      [2] 0x0000000000000000 
+      [3] 0x0000000000000000 
+      [4] 0x0000000000000000 
+      [5] 0x0000000000000000 
+      [6] 0x0000000000000000 
+      [7] 0x0000000000000000 
+   obj match 0x509c0 @0x2367508:
+      [0] 0x0000000000000000 
+      [1] 0x0000000000000000 
+      [2] 0x0000000000000000 
+      [3] 0x0000000000000000 
+      [4] 0x0000000000000000 
+      [5] 0x0000000000000000 
+      [6] 0x0000000000000000 
+      [7] 0x0000000000000000 
+   obj match 0x524a0 @0x23689e8:
+      [0] 0x0000000000000000 
+      [1] 0x0000000000000000 
+      [2] 0x0000000000000000 
+      [3] 0x0000000000000000 
+      [4] 0x0000000000000000 
+      [5] 0x0000000000000000 
+      [6] 0x0000000000000000 
+      [7] 0x0000000000000000 
+   obj match 0x53560 @0x2374c28:
+      [0] 0x0000000000000000 
+      [1] 0x0000000000000000 
+      [2] 0x0000000000000000 
+      [3] 0x0000000000000000 
+      [4] 0x0000000000000000 
+      [5] 0x0000000000000000 
+      [6] 0x0000000000000000 
+      [7] 0x0000000000000000 
+
+#### scan ALL700 objects: first qword -> string?
+   kinds: {'noname': 700}
+   inaccuracy-ish names: {}
+   sample names: []
+
+#### GetSessionSettings / StartMatchmaking family check
+   GetSessionSettings: n=1 ['0xfcee60']
+   StartMatchmaking: n=1 ['0xf834a0']

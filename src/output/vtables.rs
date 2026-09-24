@@ -23,6 +23,20 @@ pub fn render_json(map: &VTableMap) -> Result<String> {
                         .iter()
                         .enumerate()
                         .map(|(index, m)| {
+                            // Slots whose schema name misleads users (input
+                            // stack: CreateMovePre / ConstructInput) — emit
+                            // plain vfunc_N instead of the custom name.
+                            let mut name = m.name.clone();
+                            if let Some(n) = &name {
+                                let bare = n.rsplit("::").next().unwrap_or(n);
+                                if bare == "CreateMovePre" || bare == "ConstructInput" {
+                                    name = Some(format!(
+                                        "{}::vfunc_{}",
+                                        info.rtti_class.as_deref().unwrap_or(iface_name),
+                                        index
+                                    ));
+                                }
+                            }
                             // `module` is omitted when it equals the map key —
                             // with the RTTI sweep (~400k slots) repeating the
                             // parent key per method adds ~9MB of pure noise.
@@ -30,14 +44,14 @@ pub fn render_json(map: &VTableMap) -> Result<String> {
                                 json!({
                                     "index": index,
                                     "rva": m.rva,
-                                    "name": m.name,
+                                    "name": name,
                                 })
                             } else {
                                 json!({
                                     "index": index,
                                     "module": m.module,
                                     "rva": m.rva,
-                                    "name": m.name,
+                                    "name": name,
                                 })
                             }
                         })

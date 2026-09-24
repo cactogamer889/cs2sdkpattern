@@ -1,0 +1,79 @@
+classes with >=400 methods: 47
+  C_BaseCSGrenade n=428 max_idx=427 vtable_rva=29149672
+  C_DecoyGrenade n=428 max_idx=427 vtable_rva=29322312
+  C_Flashbang n=428 max_idx=427 vtable_rva=29333280
+  C_HEGrenade n=428 max_idx=427 vtable_rva=29337000
+  C_IncendiaryGrenade n=428 max_idx=427 vtable_rva=29348784
+  C_Item_Healthshot n=428 max_idx=427 vtable_rva=29140536
+  C_MolotovGrenade n=428 max_idx=427 vtable_rva=29345080
+  C_SmokeGrenade n=428 max_idx=427 vtable_rva=29352768
+  C_C4 n=426 max_idx=425 vtable_rva=29183896
+  C_AK47 n=425 max_idx=424 vtable_rva=29194608
+  C_CSWeaponBaseGun n=425 max_idx=424 vtable_rva=29190928
+  C_DEagle n=425 max_idx=424 vtable_rva=29318624
+  C_WeaponAWP n=425 max_idx=424 vtable_rva=29202152
+  C_WeaponAug n=425 max_idx=424 vtable_rva=29198424
+  C_WeaponBizon n=425 max_idx=424 vtable_rva=29205880
+  C_WeaponCZ75a n=425 max_idx=424 vtable_rva=29314800
+  C_WeaponElite n=425 max_idx=424 vtable_rva=29329408
+  C_WeaponFamas n=425 max_idx=424 vtable_rva=29209608
+  C_WeaponFiveSeven n=425 max_idx=424 vtable_rva=29213336
+  C_WeaponG3SG1 n=425 max_idx=424 vtable_rva=29217064
+  C_WeaponGalilAR n=425 max_idx=424 vtable_rva=29220792
+  C_WeaponGlock n=425 max_idx=424 vtable_rva=29224520
+  C_WeaponHKP2000 n=425 max_idx=424 vtable_rva=29228248
+  C_WeaponM249 n=425 max_idx=424 vtable_rva=29291656
+  C_WeaponM4A1 n=425 max_idx=424 vtable_rva=29235720
+  C_WeaponM4A1Silencer n=425 max_idx=424 vtable_rva=29239448
+  C_WeaponMAC10 n=425 max_idx=424 vtable_rva=29243192
+  C_WeaponMP5SD n=425 max_idx=424 vtable_rva=29250648
+  C_WeaponMP7 n=425 max_idx=424 vtable_rva=29254376
+  C_WeaponMP9 n=425 max_idx=424 vtable_rva=29258104
+  C_WeaponMag7 n=425 max_idx=424 vtable_rva=29246920
+  C_WeaponNegev n=425 max_idx=424 vtable_rva=29261832
+  C_WeaponP250 n=425 max_idx=424 vtable_rva=29265560
+  C_WeaponP90 n=425 max_idx=424 vtable_rva=29269288
+  C_WeaponRevolver n=425 max_idx=424 vtable_rva=29295384
+  C_WeaponSCAR20 n=425 max_idx=424 vtable_rva=29273016
+  C_WeaponSG556 n=425 max_idx=424 vtable_rva=29276744
+  C_WeaponSSG08 n=425 max_idx=424 vtable_rva=29280472
+  C_WeaponTaser n=425 max_idx=424 vtable_rva=29356488
+  C_WeaponTec9 n=425 max_idx=424 vtable_rva=29284200
+WEAPON C_AK47 n=425 slot483=None
+WEAPON C_CSWeaponBaseGun n=425 slot483=None
+WEAPON C_CSWeaponBaseShotgun n=423 slot483=None
+WEAPON C_WeaponAWP n=425 slot483=None
+WEAPON C_WeaponAug n=425 slot483=None
+WEAPON C_WeaponBizon n=425 slot483=None
+WEAPON C_WeaponCZ75a n=425 slot483=None
+WEAPON C_WeaponElite n=425 slot483=None
+WEAPON C_WeaponFamas n=425 slot483=None
+WEAPON C_WeaponFiveSeven n=425 slot483=None
+WEAPON C_WeaponG3SG1 n=425 slot483=None
+WEAPON C_WeaponGalilAR n=425 slot483=None
+WEAPON C_WeaponGlock n=425 slot483=None
+WEAPON C_WeaponHKP2000 n=425 slot483=None
+WEAPON C_WeaponM249 n=425 slot483=None
+WEAPON C_WeaponM4A1 n=425 slot483=None
+WEAPON C_WeaponM4A1Silencer n=425 slot483=None
+WEAPON C_WeaponMAC10 n=425 slot483=None
+WEAPON C_WeaponMP5SD n=425 slot483=None
+WEAPON C_WeaponMP7 n=425 slot483=None
+WEAPON C_WeaponMP9 n=425 slot483=None
+WEAPON C_WeaponMag7 n=425 slot483=None
+WEAPON C_WeaponNOVA n=423 slot483=None
+WEAPON C_WeaponNegev n=425 slot483=None
+WEAPON C_WeaponP250 n=425 slot483=None
+WEAPON C_WeaponP90 n=425 slot483=None
+WEAPON C_WeaponRevolver n=425 slot483=None
+WEAPON C_WeaponSCAR20 n=425 slot483=None
+WEAPON C_WeaponSG556 n=425 slot483=None
+WEAPON C_WeaponSSG08 n=425 slot483=None
+WEAPON C_WeaponSawedoff n=423 slot483=None
+WEAPON C_WeaponTaser n=425 slot483=None
+WEAPON C_WeaponTec9 n=425 slot483=None
+WEAPON C_WeaponUMP45 n=425 slot483=None
+WEAPON C_WeaponUSPSilencer n=425 slot483=None
+WEAPON C_WeaponXM1014 n=423 slot483=None
+
+classes with slot483: 0
