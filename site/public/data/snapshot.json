@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-09-24T13:28:34.398048800-03:00",
+  "generated_at": "2026-09-24T13:36:11.050011700-03:00",
   "build": 14183,
   "symbols": [
     {
@@ -1190484,34 +1190484,6 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:isdemoorhltv:2",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "IsDemoOrHLTV",
-      "normalized_name": "isdemoorhltv",
-      "module": "client.dll",
-      "status": "verified",
-      "address": {
-        "rva": 16551712
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "48 83 EC ? 48 8B 0D ? ? ? ? ? ? ? FF 90 ? ? ? ? 84 C0 75 ? 38 05",
-        "pattern_synth": "48 83 EC 28 48 8B 0D ? ? ? ? 48 8B 01 FF 90 50 01 00 00 84 C0 75 0D",
-        "resolve": "raw"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:client.dll:isdemoorhltv",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14183
-        }
-      ]
-    },
-    {
       "id": "cs2:pattern:client_dll:drawoverhead:2",
       "kind": "pattern",
       "engine": "cs2",
@@ -1190596,34 +1190568,6 @@
       ]
     },
     {
-      "id": "cs2:pattern:client_dll:showfairplayguidelinesforcooldown:2",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "ShowFairplayGuidelinesForCooldown",
-      "normalized_name": "showfairplayguidelinesforcooldown",
-      "module": "client.dll",
-      "status": "verified",
-      "address": {
-        "rva": 16699552
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "8B 05 ? ? ? ? 32 D2",
-        "pattern_synth": "8B 05 ? ? ? ? 32 D2 FF C8 83 F8 16 77 1F 4C",
-        "resolve": "raw"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:client.dll:showfairplayguidelinesforcooldown",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14183
-        }
-      ]
-    },
-    {
       "id": "cs2:pattern:client_dll:gettournamentteamnamebyid:2",
       "kind": "pattern",
       "engine": "cs2",
@@ -1190644,34 +1190588,6 @@
       "sources": [
         {
           "id": "pattern-db:client.dll:gettournamentteamnamebyid",
-          "kind": "curated",
-          "engine": "cs2",
-          "path": "src/patterns/database.rs",
-          "build": 14183
-        }
-      ]
-    },
-    {
-      "id": "cs2:pattern:client_dll:gettournamentteamtagbyid:2",
-      "kind": "pattern",
-      "engine": "cs2",
-      "name": "GetTournamentTeamTagById",
-      "normalized_name": "gettournamentteamtagbyid",
-      "module": "client.dll",
-      "status": "verified",
-      "address": {
-        "rva": 16470960
-      },
-      "attributes": {
-        "found": true,
-        "matches": 1,
-        "pattern": "48 89 5C 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? 41 8B F8 A8 ? 74",
-        "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? A8 01 74 76",
-        "resolve": "raw"
-      },
-      "sources": [
-        {
-          "id": "pattern-db:client.dll:gettournamentteamtagbyid",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1902673,21 +1902589,6 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:isdemoorhltv:2",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
-          "build": 14183
-        }
-      ]
-    },
-    {
-      "from": "cs2:module:client_dll:client_dll",
       "to": "cs2:pattern:client_dll:drawoverhead:2",
       "kind": "contains",
       "status": "derived",
@@ -1902733,37 +1902634,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:showfairplayguidelinesforcooldown:2",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
-          "build": 14183
-        }
-      ]
-    },
-    {
-      "from": "cs2:module:client_dll:client_dll",
       "to": "cs2:pattern:client_dll:gettournamentteamnamebyid:2",
-      "kind": "contains",
-      "status": "derived",
-      "sources": [
-        {
-          "id": "live:cs2:client_dll",
-          "kind": "live_process",
-          "engine": "cs2",
-          "path": "client.dll",
-          "build": 14183
-        }
-      ]
-    },
-    {
-      "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:pattern:client_dll:gettournamentteamtagbyid:2",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1903667,16 +1903538,16 @@
       "name": "analysis",
       "status": "passed",
       "counts": {
-        "relations": 47422,
-        "symbols": 46979
+        "relations": 47419,
+        "symbols": 46976
       }
     },
     {
       "name": "patterns",
       "status": "passed",
       "counts": {
-        "found": 811,
-        "total": 811
+        "found": 808,
+        "total": 808
       }
     },
     {
@@ -1903692,13 +1903563,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14183,
-      "bytes": 102243
+      "bytes": 101842
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14183,
-      "bytes": 843155
+      "bytes": 840038
     },
     {
       "path": "buttons.hpp",
