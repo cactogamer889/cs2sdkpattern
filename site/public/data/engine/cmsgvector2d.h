@@ -1,4 +1,4 @@
-// cmsgvector2d.h  ·  CS2 build 14183  ·  cs2-sdk.com
+// cmsgvector2d.h  ·  CS2 build 14184  ·  cs2-sdk.com
 // 2D vector protobuf message. Has x/y fields.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

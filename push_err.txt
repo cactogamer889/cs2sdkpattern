@@ -1,7 +1,0 @@
-remote: error: Trace: b5d9be91fc7a12e4b5dc8108a38d1ac4e9a60364dccf9a70e63067c0566d747f        
-remote: error: See https://gh.io/lfs for more information.        
-remote: error: File site/public/data/snapshot.json is 480.24 MB; this exceeds GitHub's file size limit of 100.00 MB        
-remote: error: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com.        
-To https://github.com/cactogamer889/cs2sdkpattern.git
- ! [remote rejected] main -> main (pre-receive hook declined)
-error: failed to push some refs to 'https://github.com/cactogamer889/cs2sdkpattern.git'

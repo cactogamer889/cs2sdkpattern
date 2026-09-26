@@ -162,6 +162,7 @@ fn main() -> Result<()> {
                     });
 
                 if let Err(e) = output::dump_sdk_extras(&out_dir, &result, build_number) {
+                    offsets_ok = false;
                     ui::warn(&format!("sdk extras emitter failed: {}", e));
                 } else {
                     ui::ok("sdk extras emitted");
@@ -213,8 +214,14 @@ fn main() -> Result<()> {
                     report.modules.len()
                 ));
 
-                output::atomic::write(&sig_dir.join("patterns.json"), format_found_patterns(&report))?;
-                output::atomic::write(&sig_dir.join("patterns.hpp"), patterns::writers::render_hpp(&report.hits))?;
+                output::atomic::write(
+                    &sig_dir.join("patterns.json"),
+                    format_found_patterns(&report),
+                )?;
+                output::atomic::write(
+                    &sig_dir.join("patterns.hpp"),
+                    patterns::writers::render_hpp(&report.hits),
+                )?;
                 ui::ok("wrote patterns/patterns.{hpp,json}");
 
                 // RIPREL patterns + a2x-style dwXxx aliases + registered-interface RVAs.
@@ -222,15 +229,36 @@ fn main() -> Result<()> {
                 let empty_ifaces = analysis::InterfaceMap::new();
                 let offset_map = analysis_result.as_ref().map(|r| &r.offsets).unwrap_or(&empty_offsets);
                 let iface_map  = analysis_result.as_ref().map(|r| &r.interfaces).unwrap_or(&empty_ifaces);
-                fs::write(off_dir.join("offsets.hpp"), patterns::offsets_writer::render_offsets_hpp(&report.hits, offset_map, iface_map))?;
-                fs::write(off_dir.join("offsets.json"), patterns::offsets_writer::render_offsets_json(offset_map))?;
+                output::atomic::write(
+                    &off_dir.join("offsets.hpp"),
+                    patterns::offsets_writer::render_offsets_hpp(
+                        &report.hits,
+                        offset_map,
+                        iface_map,
+                    ),
+                )?;
+                output::atomic::write(
+                    &off_dir.join("offsets.json"),
+                    patterns::offsets_writer::render_offsets_json(offset_map),
+                )?;
+                output::atomic::write(
+                    &off_dir.join("offsets_all.json"),
+                    patterns::offsets_writer::render_offsets_all_json(
+                        &report.hits,
+                        offset_map,
+                        iface_map,
+                    ),
+                )?;
 
                 // buttons.{hpp,json}
                 if let Some(result) = analysis_result.as_ref()
                     && !result.buttons.is_empty()
                 {
                     if let Err(e) = output::write_buttons(&out_dir, &result.buttons) {
-                        ui::warn(&format!("buttons emit failed: {}", e));
+                        {
+                            sigs_ok = false;
+                            ui::warn(&format!("buttons emit failed: {}", e));
+                        }
                     } else {
                         ui::ok(&format!(
                             "buttons emitted ({} entries)",
@@ -252,14 +280,14 @@ fn main() -> Result<()> {
                             if let Err(e) = fs::create_dir_all(&cv_dir) {
                                 ui::warn(&format!("convars dir create failed: {}", e));
                             } else {
-                                let _ = fs::write(
-                                    cv_dir.join("convars.json"),
+                                output::atomic::write(
+                                    &cv_dir.join("convars.json"),
                                     output::convars::render_json(&dump, build_number),
-                                );
-                                let _ = fs::write(
-                                    cv_dir.join("convars.hpp"),
+                                )?;
+                                output::atomic::write(
+                                    &cv_dir.join("convars.hpp"),
                                     output::convars::render_hpp(&dump, build_number),
-                                );
+                                )?;
                                 ui::ok(&format!(
                                     "convars emitted ({} convars, {} commands)",
                                     dump.convars.len(),
@@ -267,7 +295,10 @@ fn main() -> Result<()> {
                                 ));
                             }
                         }
-                        Err(e) => ui::warn(&format!("convars walk failed: {}", e)),
+                        Err(e) => {
+                            sigs_ok = false;
+                            ui::warn(&format!("convars walk failed: {}", e));
+                        }
                     }
                 }
 
@@ -282,16 +313,22 @@ fn main() -> Result<()> {
                     match analysis::weapons::walk(&mut process, va, schemas) {
                         Ok(weapons) if !weapons.is_empty() => {
                             let wp_dir = out_dir.join("weapons");
-                            if fs::create_dir_all(&wp_dir).is_ok() {
-                                let _ = fs::write(
-                                    wp_dir.join("weapons.json"),
+                            if let Err(error) = fs::create_dir_all(&wp_dir) {
+                                sigs_ok = false;
+                                ui::warn(&format!("weapons dir create failed: {}", error));
+                            } else {
+                                output::atomic::write(
+                                    &wp_dir.join("weapons.json"),
                                     output::weapons::render_json(&weapons, build_number),
-                                );
+                                )?;
                                 ui::ok(&format!("weapons emitted ({} weapons)", weapons.len()));
                             }
                         }
                         Ok(_) => ui::warn("weapons: no weapon entities found (run the dump in a match for coverage)"),
-                        Err(e) => ui::warn(&format!("weapons walk failed: {}", e)),
+                        Err(e) => {
+                            sigs_ok = false;
+                            ui::warn(&format!("weapons walk failed: {}", e));
+                        }
                     }
                 }
 
@@ -303,16 +340,22 @@ fn main() -> Result<()> {
                     match analysis::gameevents::walk(&mut process, va) {
                         Ok(events) if !events.is_empty() => {
                             let ge_dir = out_dir.join("gameevents");
-                            if fs::create_dir_all(&ge_dir).is_ok() {
-                                let _ = fs::write(
-                                    ge_dir.join("gameevents.json"),
+                            if let Err(error) = fs::create_dir_all(&ge_dir) {
+                                sigs_ok = false;
+                                ui::warn(&format!("gameevents dir create failed: {}", error));
+                            } else {
+                                output::atomic::write(
+                                    &ge_dir.join("gameevents.json"),
                                     output::gameevents::render_json(&events, build_number),
-                                );
+                                )?;
                                 ui::ok(&format!("game events emitted ({} events)", events.len()));
                             }
                         }
                         Ok(_) => ui::warn("game events: registry empty"),
-                        Err(e) => ui::warn(&format!("game events walk failed: {}", e)),
+                        Err(e) => {
+                            sigs_ok = false;
+                            ui::warn(&format!("game events walk failed: {}", e));
+                        }
                     }
                 }
 
@@ -321,19 +364,29 @@ fn main() -> Result<()> {
                 if let Some(hit) = report.hits.iter().find(|h| h.name == "pEntitySystem" && h.found)
                     && let Some(va) = hit.va
                 {
-                    match analysis::entities::walk(&mut process, va) {
+                    match analysis::entities::walk(
+                        &mut process,
+                        va,
+                        analysis_result.as_ref().map(|result| &result.schemas),
+                    ) {
                         Ok(ents) if !ents.is_empty() => {
                             let en_dir = out_dir.join("entities");
-                            if fs::create_dir_all(&en_dir).is_ok() {
-                                let _ = fs::write(
-                                    en_dir.join("entities.json"),
+                            if let Err(error) = fs::create_dir_all(&en_dir) {
+                                sigs_ok = false;
+                                ui::warn(&format!("entities dir create failed: {}", error));
+                            } else {
+                                output::atomic::write(
+                                    &en_dir.join("entities.json"),
                                     output::entities::render_json(&ents, build_number),
-                                );
+                                )?;
                                 ui::ok(&format!("entity snapshot emitted ({} entities)", ents.len()));
                             }
                         }
                         Ok(_) => ui::warn("entities: none found (run the dump in-game)"),
-                        Err(e) => ui::warn(&format!("entity snapshot failed: {}", e)),
+                        Err(e) => {
+                            sigs_ok = false;
+                            ui::warn(&format!("entity snapshot failed: {}", e));
+                        }
                     }
                 }
 
@@ -343,6 +396,27 @@ fn main() -> Result<()> {
                 sigs_ok = false;
                 ui::err(&format!("patterns pass failed: {}", e));
             }
+        }
+    }
+
+    // Engine struct layouts — function/instance RVAs resolved from this run's
+    // pattern pass by pattern name (same threading as offsets_all.json above).
+    // Empty hit list when the pattern pass was skipped or failed: addresses
+    // stay unresolved (`null` / `// … did not resolve`) instead of shipping a
+    // stale hardcoded constant; the curated fields/size tables still ship.
+    let engine_hits: &[patterns::PatternHit] = sig_report
+        .as_ref()
+        .map(|report| report.hits.as_slice())
+        .unwrap_or(&[]);
+    match output::write_engine_structs(&out_dir, build_number, engine_hits) {
+        Ok(()) => ui::ok(&format!(
+            "engine structs emitted ({} structs from {} pattern hits)",
+            output::engine_structs::ENGINE_STRUCTS.len(),
+            engine_hits.len()
+        )),
+        Err(e) => {
+            sigs_ok = false;
+            ui::warn(&format!("engine structs emit failed: {}", e));
         }
     }
 
@@ -368,7 +442,7 @@ fn main() -> Result<()> {
         if !result.vtables.is_empty() {
             match output::vtables::render_json(&result.vtables) {
                 Ok(j) => {
-                    let _ = fs::write(ifc_dir.join("vtables.json"), j);
+                    output::atomic::write(&ifc_dir.join("vtables.json"), j)?;
                     let total_methods: usize = result
                         .vtables
                         .values()
@@ -387,7 +461,10 @@ fn main() -> Result<()> {
                         total_methods, total_named
                     ));
                 }
-                Err(e) => ui::warn(&format!("vtables.json emit failed: {}", e)),
+                Err(e) => {
+                    sigs_ok = false;
+                    ui::warn(&format!("vtables.json emit failed: {}", e));
+                }
             }
 
             // Registered interfaces — discovered via CreateInterface walk in analysis.
@@ -424,10 +501,10 @@ fn main() -> Result<()> {
                 classes.extend(discovered);
             }
 
-            let _ = fs::write(
-                ifc_dir.join("interfaces.hpp"),
+            output::atomic::write(
+                &ifc_dir.join("interfaces.hpp"),
                 output::interface_classes::render_hpp(&result.interfaces, &classes, build_number),
-            );
+            )?;
             ui::ok(&format!(
                 "interfaces emitted ({} classes)",
                 classes.len()

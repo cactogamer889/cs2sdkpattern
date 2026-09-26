@@ -7722,7 +7722,7 @@
   {
     "name": "cl_promoted_settings_acknowledged",
     "normalized": "cl promoted settings acknowledged",
-    "value": "1:1790215526350",
+    "value": "1:1790390186309",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -44790,6 +44790,16 @@
     "raw": ""
   },
   {
+    "name": "sv_clantags_enabled",
+    "normalized": "sv clantags enabled",
+    "value": "true",
+    "module": "",
+    "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "sv_client_max_interp_ratio",
     "normalized": "sv client max interp ratio",
     "value": "5",
@@ -47825,6 +47835,16 @@
     "value": "sky_urb01",
     "module": "",
     "context": "convars",
+    "source": "convars/convars.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "sv_smoke_lighting_changed",
+    "normalized": "sv smoke lighting changed",
+    "value": "",
+    "module": "",
+    "context": "commands",
     "source": "convars/convars.json",
     "line": 0,
     "raw": ""

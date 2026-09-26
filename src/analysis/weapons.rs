@@ -1,10 +1,11 @@
 use std::collections::BTreeMap;
 
 use anyhow::{Result, bail};
+use log::warn;
 use memflow::prelude::v1::*;
 use serde::Serialize;
 
-use crate::analysis::SchemaMap;
+use crate::analysis::{SchemaMap, schema_lookup};
 
 const CHUNK_ARRAY_BASE: u64 = 0x10;
 const CHUNK_PTR_STRIDE: u64 = 0x8;
@@ -14,60 +15,51 @@ const HANDLE_INDEX_MASK: u32 = 0x7FFF;
 const IDENTITY_DESIGNER_NAME: u64 = 0x20;
 const MAX_ENTITY_INDEX: u32 = 8192;
 
-const VDATA_PTR_CANDIDATES: &[u64] = &[0x340, 0x348, 0x388, 0x338, 0x350, 0x358];
+/// Last-known candidates for the `CCSWeaponBaseVData*` pointer on the weapon
+/// entity — **fallback list only**. The primary location is schema-derived
+/// (`C_BaseEntity::m_nSubclassID + 8`, tried first by [`vdata_ptr_offsets`]);
+/// these hardcoded offsets are consulted only when the schema-derived pointer
+/// fails the deref sanity gate, so layout drift picks whichever offset reads
+/// sane — never garbage.
+const VDATA_PTR_CANDIDATES: &[u64] = &[0x340, 0x348, 0x388, 0x390, 0x338, 0x350, 0x358];
 
 const VDATA_CLASS: &str = "CCSWeaponBaseVData";
 const BASE_VDATA_CLASS: &str = "CBasePlayerWeaponVData";
-
-struct Fallbacks {
-    weapon_type: u64,
-    price: u64,
-    num_bullets: u64,
-    cycle_time: u64,
-    max_speed: u64,
-    spread: u64,
-    inaccuracy_crouch: u64,
-    inaccuracy_stand: u64,
-    inaccuracy_land: u64,
-    inaccuracy_move: u64,
-    recoil_magnitude: u64,
-    damage: u64,
-    headshot_mult: u64,
-    armor_ratio: u64,
-    penetration: u64,
-    range: u64,
-    range_modifier: u64,
-    weight: u64,
-    max_clip1: u64,
-    max_clip2: u64,
-    default_clip1: u64,
-    default_clip2: u64,
-}
-
-const FALLBACKS: Fallbacks = Fallbacks {
-    weapon_type: 0x520,
-    price: 0x70C,
-    num_bullets: 0x738,
-    cycle_time: 0x740,
-    max_speed: 0x750,
-    spread: 0x758,
-    inaccuracy_crouch: 0x760,
-    inaccuracy_stand: 0x768,
-    inaccuracy_land: 0x778,
-    inaccuracy_move: 0x790,
-    recoil_magnitude: 0x7A8,
-    damage: 0x828,
-    headshot_mult: 0x82C,
-    armor_ratio: 0x830,
-    penetration: 0x834,
-    range: 0x838,
-    range_modifier: 0x83C,
-    weight: 0x4C8,
-    max_clip1: 0x4D0,
-    max_clip2: 0x4D4,
-    default_clip1: 0x4D8,
-    default_clip2: 0x4DC,
-};
+const VDATA_SCHEMA_MODULE: &str = "client.dll";
+/// `(field, last-known offset)` — LAST-KNOWN (build 14184) defaults handed to
+/// `schema_lookup::field_or`, so a skipped/failed schema pass degrades to
+/// logged fallbacks instead of failing the whole walk.
+const VDATA_FIELDS: &[(&str, u64)] = &[
+    ("m_szName", 0x720),
+    ("m_WeaponType", 0x520),
+    ("m_nPrice", 0x70C),
+    ("m_nNumBullets", 0x730),
+    ("m_flCycleTime", 0x738),
+    ("m_flMaxSpeed", 0x748),
+    ("m_flSpread", 0x750),
+    ("m_flInaccuracyCrouch", 0x758),
+    ("m_flInaccuracyStand", 0x760),
+    ("m_flInaccuracyLand", 0x770),
+    ("m_flInaccuracyMove", 0x788),
+    ("m_flRecoilMagnitude", 0x7A0),
+    ("m_nDamage", 0x820),
+    ("m_flHeadshotMultiplier", 0x824),
+    ("m_flArmorRatio", 0x828),
+    ("m_flPenetration", 0x82C),
+    ("m_flRange", 0x830),
+    ("m_flRangeModifier", 0x834),
+];
+/// LAST-KNOWN (14184) base-weapon fields, same `field_or` contract.
+const BASE_VDATA_FIELDS: &[(&str, u64)] = &[
+    ("m_iWeight", 0x4C8),
+    ("m_iMaxClip1", 0x4D0),
+    ("m_iMaxClip2", 0x4D4),
+    ("m_iDefaultClip1", 0x4D8),
+    ("m_iDefaultClip2", 0x4DC),
+];
+/// LAST-KNOWN (14184) `C_BaseEntity::m_nSubclassID` — the schema-derived
+/// `CCSWeaponBaseVData*` lives at this offset + 8 (see [`vdata_ptr_offsets`]).
+const SUBCLASS_ID_FALLBACK: u64 = 0x380;
 
 #[derive(Debug, Serialize)]
 pub struct Weapon {
@@ -98,21 +90,39 @@ pub struct Weapon {
     pub vdata_ptr_offset: u64,
 }
 
+#[derive(Clone, Copy)]
+enum VDataNameStorage {
+    Pointer,
+    Symbol,
+}
+
+struct FieldOffsets {
+    values: BTreeMap<&'static str, u64>,
+    /// Ordered pointer locations probed on each weapon entity: schema-derived
+    /// `C_BaseEntity::m_nSubclassID + 8` first, then the last-known candidates.
+    vdata_ptr_offsets: Vec<u64>,
+    name_storage: VDataNameStorage,
+}
+
 pub fn walk<P: Process + MemoryView>(
     process: &mut P,
     entity_system_global_va: u64,
     schemas: &SchemaMap,
 ) -> Result<Vec<Weapon>> {
+    let field_off = build_field_offsets(schemas)?;
     let list = rd_u64(process, entity_system_global_va);
     if list == 0 {
         bail!("entity system global is null");
     }
 
-    let field_off = build_field_offsets(schemas);
     let mut by_name: BTreeMap<String, Weapon> = BTreeMap::new();
+    let mut rejected = 0usize;
     for idx in 0..MAX_ENTITY_INDEX {
         let i = idx & HANDLE_INDEX_MASK;
-        let chunk = rd_u64(process, list + CHUNK_ARRAY_BASE + CHUNK_PTR_STRIDE * (i >> 9) as u64);
+        let chunk = rd_u64(
+            process,
+            list + CHUNK_ARRAY_BASE + CHUNK_PTR_STRIDE * (i >> 9) as u64,
+        );
         if chunk == 0 {
             continue;
         }
@@ -122,101 +132,343 @@ pub fn walk<P: Process + MemoryView>(
             continue;
         }
         let name_ptr = rd_u64(process, ident + IDENTITY_DESIGNER_NAME);
-        let name = rd_cstr(process, name_ptr);
-        if !name.starts_with("weapon_") || by_name.contains_key(&name) {
-            continue;
-        }
-        if let Some(w) = read_weapon(process, &name, inst, &field_off) {
-            by_name.insert(name, w);
+        let designer_name = rd_cstr(process, name_ptr);
+
+        match read_weapon(process, &designer_name, inst, &field_off) {
+            Some(weapon) => {
+                by_name.entry(weapon.name.clone()).or_insert(weapon);
+            }
+            None if designer_name.starts_with("weapon_") => rejected += 1,
+            None => {}
         }
     }
 
+    if rejected > 0 {
+        warn!("weapons: omitted {rejected} weapon entities without a live-schema-validated VData");
+    }
     Ok(by_name.into_values().collect())
 }
 
-fn build_field_offsets(schemas: &SchemaMap) -> BTreeMap<String, u64> {
-    let mut map = BTreeMap::new();
-    for (_module, (classes, _)) in schemas {
-        for class in classes {
-            if class.name == VDATA_CLASS || class.name == BASE_VDATA_CLASS {
-                for field in &class.fields {
-                    map.entry(field.name.clone())
-                        .or_insert(field.offset as u64);
-                }
-            }
+fn build_field_offsets(schemas: &SchemaMap) -> Result<FieldOffsets> {
+    // Schema first: every offset resolved through `schema_lookup::field_or`,
+    // which logs "schema lookup missed <Class>::<field> - using last-known
+    // 0x…" and returns the LAST-KNOWN (14184) constant when the schema pass
+    // was skipped/failed — the walk degrades instead of dying.
+    let mut offsets = BTreeMap::new();
+    for (class_name, fields) in [
+        (VDATA_CLASS, VDATA_FIELDS),
+        (BASE_VDATA_CLASS, BASE_VDATA_FIELDS),
+    ] {
+        for (name, fallback) in fields {
+            offsets.insert(
+                *name,
+                schema_lookup::field_or(Some(schemas), class_name, name, *fallback),
+            );
         }
     }
-    map
+
+    // Primary `CCSWeaponBaseVData*` location: schema-derived
+    // `C_BaseEntity::m_nSubclassID + 8` from this run's schema; the
+    // last-known constant applies only when that schema field is gone.
+    let subclass_vdata = schema_lookup::field(Some(schemas), "C_BaseEntity", "m_nSubclassID")
+        .or_else(|| {
+            warn!(
+                "schema lookup missed C_BaseEntity::m_nSubclassID - using last-known 0x{SUBCLASS_ID_FALLBACK:X}"
+            );
+            Some(SUBCLASS_ID_FALLBACK)
+        })
+        .map(|off| off + 8);
+    let vdata_ptr_offsets = vdata_ptr_offsets(subclass_vdata);
+
+    // m_szName storage class: live type read from this run's schema. Schema
+    // pass skipped ⇒ assume the LAST-KNOWN (14184) type CGlobalSymbol; an
+    // unsupported *live* type is a real anomaly and still fails loudly.
+    let name_type = schemas
+        .get(VDATA_SCHEMA_MODULE)
+        .and_then(|(classes, _)| classes.iter().find(|class| class.name == VDATA_CLASS))
+        .and_then(|class| class.fields.iter().find(|field| field.name == "m_szName"))
+        .map(|field| field.type_name.clone());
+    let name_storage = match name_type.as_deref() {
+        None => {
+            warn!("schema lookup missed {VDATA_CLASS}::m_szName - assuming last-known type CGlobalSymbol");
+            VDataNameStorage::Symbol
+        }
+        Some("CGlobalSymbol") => VDataNameStorage::Symbol,
+        Some("CUtlString") => VDataNameStorage::Pointer,
+        Some(t) => bail!("weapon VData m_szName has unsupported live type {t}"),
+    };
+
+    Ok(FieldOffsets {
+        values: offsets,
+        vdata_ptr_offsets,
+        name_storage,
+    })
+}
+
+/// Ordered `CCSWeaponBaseVData*` pointer locations to probe on one weapon
+/// entity: the **schema-derived** `C_BaseEntity::m_nSubclassID + 8` first
+/// (still validated by the same deref sanity gate), then the last-known
+/// candidate list as fallback, deduplicated so a schema value equal to a
+/// candidate isn't probed twice.
+fn vdata_ptr_offsets(schema_first: Option<u64>) -> Vec<u64> {
+    let mut offsets = Vec::with_capacity(VDATA_PTR_CANDIDATES.len() + 1);
+    if let Some(off) = schema_first {
+        offsets.push(off);
+    }
+    for &candidate in VDATA_PTR_CANDIDATES {
+        if !offsets.contains(&candidate) {
+            offsets.push(candidate);
+        }
+    }
+    offsets
 }
 
 fn read_weapon<P: MemoryView>(
     process: &mut P,
-    name: &str,
+    designer_name: &str,
     entity: u64,
-    field_off: &BTreeMap<String, u64>,
+    field_off: &FieldOffsets,
 ) -> Option<Weapon> {
-    macro_rules! off {
-        ($tag:expr, $fallback:expr) => {
-            *field_off.get($tag).unwrap_or(&$fallback)
-        };
-    }
+    let off = |name| {
+        *field_off
+            .values
+            .get(name)
+            .expect("weapon schema fields validated")
+    };
 
-    for &off in VDATA_PTR_CANDIDATES {
-        let vd = rd_u64(process, entity + off);
-        if vd < 0x10000 {
+    // Schema-derived m_nSubclassID + 8 first, then last-known candidates —
+    // each validated by the deref sanity gate before use (never garbage).
+    for &vdata_ptr_offset in &field_off.vdata_ptr_offsets {
+        let vdata = rd_u64(process, entity + vdata_ptr_offset);
+        if vdata < 0x1_0000 {
             continue;
         }
-        let damage = rd_i32(process, vd + off!("m_nDamage", FALLBACKS.damage));
-        let penetration = rd_f32(process, vd + off!("m_flPenetration", FALLBACKS.penetration));
-        let price = rd_i32(process, vd + off!("m_nPrice", FALLBACKS.price));
-        if (1..=1000).contains(&damage)
-            && (0.0..=10.0).contains(&penetration)
-            && (0..=20000).contains(&price)
+
+        let name_address = vdata + off("m_szName");
+        let vdata_name = match field_off.name_storage {
+            VDataNameStorage::Pointer => {
+                let name_ptr = rd_u64(process, name_address);
+                let value = rd_cstr(process, name_ptr);
+                if !is_valid_weapon_name(&value) {
+                    continue;
+                }
+                value
+            }
+            VDataNameStorage::Symbol => {
+                // The live schema exposes a 32-bit symbol ID, not a pointer.
+                // It cannot be decoded portably here; designer name remains the
+                // observed fallback after structural validation.
+                if rd_u32(process, name_address) == 0 {
+                    continue;
+                }
+                String::new()
+            }
+        };
+
+        let weapon_type = rd_i32(process, vdata + off("m_WeaponType"));
+        let damage = rd_i32(process, vdata + off("m_nDamage"));
+        let price = rd_i32(process, vdata + off("m_nPrice"));
+        let num_bullets = rd_i32(process, vdata + off("m_nNumBullets"));
+        let headshot_multiplier = rd_f32(process, vdata + off("m_flHeadshotMultiplier"));
+        let armor_ratio = rd_f32(process, vdata + off("m_flArmorRatio"));
+        let penetration = rd_f32(process, vdata + off("m_flPenetration"));
+        let range = rd_f32(process, vdata + off("m_flRange"));
+        let range_modifier = rd_f32(process, vdata + off("m_flRangeModifier"));
+        let cycle_time = rd_f32(process, vdata + off("m_flCycleTime"));
+        let max_speed = rd_f32(process, vdata + off("m_flMaxSpeed"));
+        let spread = rd_f32(process, vdata + off("m_flSpread"));
+        let inaccuracy_crouch = rd_f32(process, vdata + off("m_flInaccuracyCrouch"));
+        let inaccuracy_stand = rd_f32(process, vdata + off("m_flInaccuracyStand"));
+        let inaccuracy_land = rd_f32(process, vdata + off("m_flInaccuracyLand"));
+        let inaccuracy_move = rd_f32(process, vdata + off("m_flInaccuracyMove"));
+        let recoil_magnitude = rd_f32(process, vdata + off("m_flRecoilMagnitude"));
+        let floats = [
+            headshot_multiplier,
+            armor_ratio,
+            penetration,
+            range,
+            range_modifier,
+            cycle_time,
+            max_speed,
+            spread,
+            inaccuracy_crouch,
+            inaccuracy_stand,
+            inaccuracy_land,
+            inaccuracy_move,
+            recoil_magnitude,
+        ];
+        if !(1..=1000).contains(&damage)
+            || !(0..=20_000).contains(&price)
+            || !(0..=1000).contains(&num_bullets)
+            || !floats.iter().all(|value| value.is_finite())
+            || !(0.0..=10.0).contains(&penetration)
+            || !(0.0..=10.0).contains(&cycle_time)
+            || !(1.0..=100_000.0).contains(&range)
         {
-            return Some(Weapon {
-                name: name.to_string(),
-                weapon_type: rd_i32(process, vd + off!("m_nWeaponType", FALLBACKS.weapon_type)),
-                damage,
-                headshot_multiplier: rd_f32(process, vd + off!("m_flHeadshotMultiplier", FALLBACKS.headshot_mult)),
-                armor_ratio: rd_f32(process, vd + off!("m_flArmorRatio", FALLBACKS.armor_ratio)),
-                penetration,
-                range: rd_f32(process, vd + off!("m_flRange", FALLBACKS.range)),
-                range_modifier: rd_f32(process, vd + off!("m_flRangeModifier", FALLBACKS.range_modifier)),
-                cycle_time: rd_f32(process, vd + off!("m_flCycleTime", FALLBACKS.cycle_time)),
-                price,
-                num_bullets: rd_i32(process, vd + off!("m_nNumBullets", FALLBACKS.num_bullets)),
-                max_speed: rd_f32(process, vd + off!("m_flMaxSpeed", FALLBACKS.max_speed)),
-                spread: rd_f32(process, vd + off!("m_flSpread", FALLBACKS.spread)),
-                weight: rd_i32(process, vd + off!("m_iWeight", FALLBACKS.weight)),
-                max_clip1: rd_i32(process, vd + off!("m_iMaxClip1", FALLBACKS.max_clip1)),
-                max_clip2: rd_i32(process, vd + off!("m_iMaxClip2", FALLBACKS.max_clip2)),
-                default_clip1: rd_i32(process, vd + off!("m_iDefaultClip1", FALLBACKS.default_clip1)),
-                default_clip2: rd_i32(process, vd + off!("m_iDefaultClip2", FALLBACKS.default_clip2)),
-                inaccuracy_crouch: rd_f32(process, vd + off!("m_flInaccuracyCrouch", FALLBACKS.inaccuracy_crouch)),
-                inaccuracy_stand: rd_f32(process, vd + off!("m_flInaccuracyStand", FALLBACKS.inaccuracy_stand)),
-                inaccuracy_land: rd_f32(process, vd + off!("m_flInaccuracyLand", FALLBACKS.inaccuracy_land)),
-                inaccuracy_move: rd_f32(process, vd + off!("m_flInaccuracyMove", FALLBACKS.inaccuracy_move)),
-                recoil_magnitude: rd_f32(process, vd + off!("m_flRecoilMagnitude", FALLBACKS.recoil_magnitude)),
-                address: vd,
-                vdata_ptr_offset: off,
-            });
+            continue;
         }
+
+        let Some(name) = weapon_identity(&vdata_name, designer_name) else {
+            continue;
+        };
+
+        return Some(Weapon {
+            name,
+            weapon_type,
+            damage,
+            headshot_multiplier,
+            armor_ratio,
+            penetration,
+            range,
+            range_modifier,
+            cycle_time,
+            price,
+            num_bullets,
+            max_speed,
+            spread,
+            weight: rd_i32(process, vdata + off("m_iWeight")),
+            max_clip1: rd_i32(process, vdata + off("m_iMaxClip1")),
+            max_clip2: rd_i32(process, vdata + off("m_iMaxClip2")),
+            default_clip1: rd_i32(process, vdata + off("m_iDefaultClip1")),
+            default_clip2: rd_i32(process, vdata + off("m_iDefaultClip2")),
+            inaccuracy_crouch,
+            inaccuracy_stand,
+            inaccuracy_land,
+            inaccuracy_move,
+            recoil_magnitude,
+            address: vdata,
+            vdata_ptr_offset,
+        });
     }
     None
 }
 
+fn weapon_identity(vdata_name: &str, designer_name: &str) -> Option<String> {
+    [vdata_name, designer_name]
+        .into_iter()
+        .find(|name| is_valid_weapon_name(name))
+        .map(str::to_owned)
+}
+
+fn is_valid_weapon_name(name: &str) -> bool {
+    name.len() > "weapon_".len()
+        && name.starts_with("weapon_")
+        && name.len() <= 64
+        && name.bytes().all(|byte| byte.is_ascii_graphic())
+}
+
 fn rd_u64<P: MemoryView>(process: &mut P, va: u64) -> u64 {
-    process.read::<u64>(Address::from(va)).data_part().unwrap_or(0)
+    process
+        .read::<u64>(Address::from(va))
+        .data_part()
+        .unwrap_or(0)
+}
+fn rd_u32<P: MemoryView>(process: &mut P, va: u64) -> u32 {
+    process
+        .read::<u32>(Address::from(va))
+        .data_part()
+        .unwrap_or(0)
 }
 fn rd_i32<P: MemoryView>(process: &mut P, va: u64) -> i32 {
-    process.read::<i32>(Address::from(va)).data_part().unwrap_or(0)
+    process
+        .read::<i32>(Address::from(va))
+        .data_part()
+        .unwrap_or(0)
 }
 fn rd_f32<P: MemoryView>(process: &mut P, va: u64) -> f32 {
-    process.read::<f32>(Address::from(va)).data_part().unwrap_or(0.0)
+    process
+        .read::<f32>(Address::from(va))
+        .data_part()
+        .unwrap_or(0.0)
 }
 fn rd_cstr<P: MemoryView>(process: &mut P, ptr: u64) -> String {
     if ptr == 0 {
         return String::new();
     }
-    process.read_utf8_lossy(Address::from(ptr), 64).data_part().unwrap_or_default()
+    process
+        .read_utf8_lossy(Address::from(ptr), 64)
+        .data_part()
+        .unwrap_or_default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::analysis::schemas::{Class, ClassField, ClassMetadata};
+
+    fn class(name: &str, fields: &[(&str, &str, i32)]) -> Class {
+        Class {
+            name: name.into(),
+            module_name: "client.dll".into(),
+            parent_name: None,
+            size: 0,
+            alignment: 0,
+            metadata: Vec::<ClassMetadata>::new(),
+            fields: fields
+                .iter()
+                .map(|(name, ty, offset)| ClassField {
+                    name: (*name).into(),
+                    type_name: (*ty).into(),
+                    offset: *offset,
+                    metadata: Vec::new(),
+                })
+                .collect(),
+        }
+    }
+
+    #[test]
+    fn vdata_ptr_offsets_try_schema_first_then_fallback_candidates() {
+        // Schema-derived location leads; equal candidate deduped, order kept.
+        assert_eq!(
+            vdata_ptr_offsets(Some(0x388)),
+            vec![0x388, 0x340, 0x348, 0x390, 0x338, 0x350, 0x358]
+        );
+        // A novel schema location is still probed before the candidates.
+        assert_eq!(vdata_ptr_offsets(Some(0x400))[0], 0x400);
+        // Schema pass skipped: plain last-known candidate list, order intact.
+        assert_eq!(vdata_ptr_offsets(None), VDATA_PTR_CANDIDATES.to_vec());
+    }
+
+    #[test]
+    fn build_field_offsets_degrades_with_last_known_fallbacks() {
+        let empty = SchemaMap::new();
+        let offsets =
+            build_field_offsets(&empty).expect("empty schema must not fail the walk");
+        // LAST-KNOWN (14184) defaults for both VData classes.
+        assert_eq!(offsets.values["m_nPrice"], 0x70C);
+        assert_eq!(offsets.values["m_iMaxClip1"], 0x4D0);
+        // Last-known m_nSubclassID (0x380) + 8, probed first.
+        assert_eq!(offsets.vdata_ptr_offsets.first(), Some(&0x388));
+        // Last-known m_szName storage: CGlobalSymbol.
+        assert!(matches!(offsets.name_storage, VDataNameStorage::Symbol));
+    }
+
+    #[test]
+    fn build_field_offsets_prefers_live_schema_over_fallbacks() {
+        let map = SchemaMap::from([(
+            "client.dll".into(),
+            (
+                vec![
+                    class(
+                        VDATA_CLASS,
+                        &[
+                            ("m_szName", "CGlobalSymbol", 0x640),
+                            ("m_nPrice", "int32", 0x555),
+                        ],
+                    ),
+                    class(BASE_VDATA_CLASS, &[("m_iMaxClip1", "int32", 0x4E0)]),
+                    class("C_BaseEntity", &[("m_nSubclassID", "CUtlStringToken", 0x400)]),
+                ],
+                Vec::new(),
+            ),
+        )]);
+        let offsets = build_field_offsets(&map).expect("live schema resolves");
+        // Live schema wins over the last-known constants.
+        assert_eq!(offsets.values["m_nPrice"], 0x555);
+        assert_eq!(offsets.values["m_iMaxClip1"], 0x4E0);
+        assert_eq!(offsets.vdata_ptr_offsets.first(), Some(&0x408));
+        assert!(matches!(offsets.name_storage, VDataNameStorage::Symbol));
+        // Fields the live schema doesn't carry still fall back per-field.
+        assert_eq!(offsets.values["m_flRange"], 0x830);
+    }
 }

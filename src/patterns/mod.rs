@@ -13,8 +13,7 @@
 //!                       function prologue — the Ghidra "find by string"
 //!                       workflow, robust across CS2 patches.
 
-use std::collections::BTreeMap;
-
+use std::collections::{BTreeMap, BTreeSet};
 
 use anyhow::{Context, Result, anyhow};
 use memflow::prelude::v1::*;
@@ -23,8 +22,8 @@ use pelite::pe64::{Pe, PeView};
 use crate::ui;
 
 pub mod database;
-pub mod writers;
 pub mod offsets_writer;
+pub mod writers;
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -54,9 +53,12 @@ pub struct Pattern {
     pub prototype: &'static str,
 }
 
-#[derive(Clone, Debug, serde::Serialize)]
+#[derive(Clone, Debug, Default, serde::Serialize)]
 pub struct PatternHit {
     pub name: String,
+    /// Other Pattern names that resolve to the same module-relative target.
+    /// Kept symmetrically on every hit so no provenance is discarded.
+    pub aliases: Vec<String>,
     pub module: String,
     pub resolve: &'static str,
     pub pattern: String,
@@ -100,6 +102,8 @@ const ALLOW_MULTI: &[&str] = &[];
 pub struct PatternReport {
     pub total: usize,
     pub found: usize,
+    /// Distinct module-relative function targets among found hits.
+    pub unique_functions: usize,
     pub modules: Vec<String>,
     pub hits: Vec<PatternHit>,
 }
@@ -117,8 +121,12 @@ where
         let key = sig.module.to_ascii_lowercase();
         if !module_cache.contains_key(&key) {
             match ModuleCache::load(process, sig.module) {
-                Ok(mc)  => { module_cache.insert(key, mc); }
-                Err(e)  => { log::warn!("module load failed for {}: {}", sig.module, e); }
+                Ok(mc) => {
+                    module_cache.insert(key, mc);
+                }
+                Err(e) => {
+                    log::warn!("module load failed for {}: {}", sig.module, e);
+                }
             }
         }
     }
@@ -136,7 +144,7 @@ where
 
         let hit = match module_cache.get(&sig.module.to_ascii_lowercase()) {
             Some(mc) => scan_one(mc, sig),
-            None     => PatternHit::fail(sig, "module not loaded"),
+            None => PatternHit::fail(sig, "module not loaded"),
         };
 
         if hit.found {
@@ -145,7 +153,11 @@ where
                 ui::ambiguous(&hit.name, hit.matches, &hit.module);
             }
             if hit.matches == 1 {
-                ui::found(&hit.name, hit.va.unwrap_or(0), &format!("[{}, {}]", hit.resolve, hit.module));
+                ui::found(
+                    &hit.name,
+                    hit.va.unwrap_or(0),
+                    &format!("[{}, {}]", hit.resolve, hit.module),
+                );
             }
             report.found += 1;
         } else {
@@ -166,8 +178,44 @@ where
             ambiguous
         );
     }
+    report.unique_functions = annotate_function_aliases(&mut report.hits);
 
     Ok(report)
+}
+
+fn annotate_function_aliases(hits: &mut [PatternHit]) -> usize {
+    let mut functions: BTreeMap<(String, u64), Vec<String>> = BTreeMap::new();
+    let mut unique_functions = BTreeSet::new();
+    for hit in hits.iter().filter(|hit| hit.found) {
+        let Some(rva) = hit.rva else {
+            continue;
+        };
+        functions
+            .entry((hit.module.clone(), rva))
+            .or_default()
+            .push(hit.name.clone());
+        if hit.resolve != "riprel" {
+            unique_functions.insert((hit.module.clone(), rva));
+        }
+    }
+
+    for hit in hits.iter_mut().filter(|hit| hit.found) {
+        let Some(rva) = hit.rva else {
+            continue;
+        };
+        let Some(names) = functions.get(&(hit.module.clone(), rva)) else {
+            continue;
+        };
+        hit.aliases = names
+            .iter()
+            .filter(|name| **name != hit.name)
+            .cloned()
+            .collect::<std::collections::BTreeSet<_>>()
+            .into_iter()
+            .collect();
+    }
+
+    unique_functions.len()
 }
 // ---------------------------------------------------------------------------
 // Module cache — full image + PeView
@@ -394,6 +442,7 @@ fn scan_pattern(mc: &ModuleCache, sig: &Pattern) -> PatternHit {
 
     PatternHit {
         name: display_name(sig.name),
+        aliases: Vec::new(),
         module: mc.name.clone(),
         resolve: kind_name(sig.resolve),
         pattern: sig.needle.to_string(),
@@ -475,11 +524,12 @@ impl PatternHit {
     fn fail(sig: &Pattern, err: &str) -> Self {
         Self {
             name: display_name(sig.name),
+            aliases: Vec::new(),
             module: sig.module.to_string(),
             resolve: kind_name(sig.resolve),
             pattern: sig.needle.to_string(),
             prototype: opt_proto(sig.name, sig.prototype),
-                bytes: None,
+            bytes: None,
             pattern_synth: None,
             found: false,
             match_rva: None,
@@ -487,7 +537,7 @@ impl PatternHit {
             rva: None,
             va: None,
             matches: 0,
-                error: Some(err.to_string()),
+            error: Some(err.to_string()),
         }
     }
 }
@@ -499,7 +549,12 @@ fn display_name(raw: &str) -> String {
     if let Some(idx) = raw.rfind("::") {
         return raw[idx + 2..].to_string();
     }
-    if raw.starts_with("m_") || raw.starts_with("dw") || raw.starts_with("g_") || raw.starts_with("C_") || raw.ends_with("_t") {
+    if raw.starts_with("m_")
+        || raw.starts_with("dw")
+        || raw.starts_with("g_")
+        || raw.starts_with("C_")
+        || raw.ends_with("_t")
+    {
         return raw.to_string();
     }
 
@@ -521,7 +576,12 @@ fn display_name(raw: &str) -> String {
             // Only strip when the remainder reads as a real method name (starts
             // uppercase). Otherwise keep the full name so we don't reduce it to a
             // meaningless fragment (`CSGOInput_ptr` -> `ptr`).
-            if rest.chars().next().map(|c| c.is_ascii_uppercase()).unwrap_or(false) {
+            if rest
+                .chars()
+                .next()
+                .map(|c| c.is_ascii_uppercase())
+                .unwrap_or(false)
+            {
                 return rest;
             }
         }
@@ -709,4 +769,33 @@ fn format_ida(bytes: &[u8], mask: &[bool]) -> String {
         }
     }
     s
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{PatternHit, annotate_function_aliases};
+
+    fn found(name: &str, rva: u64) -> PatternHit {
+        PatternHit {
+            name: name.into(),
+            module: "client.dll".into(),
+            found: true,
+            rva: Some(rva),
+            ..PatternHit::default()
+        }
+    }
+
+    #[test]
+    fn aliases_and_unique_functions_group_same_target() {
+        let mut hits = vec![
+            found("Alpha", 0x1000),
+            found("Beta", 0x1000),
+            found("Gamma", 0x2000),
+        ];
+
+        assert_eq!(annotate_function_aliases(&mut hits), 2);
+        assert_eq!(hits[0].aliases, ["Beta"]);
+        assert_eq!(hits[1].aliases, ["Alpha"]);
+        assert!(hits[2].aliases.is_empty());
+    }
 }

@@ -272,7 +272,7 @@ fn read_enum_binding(
     Ok(Enum {
         name,
         alignment: binding.alignment,
-        size: binding.enumerator_count,
+        size: binding.size.into(),
         members,
     })
 }

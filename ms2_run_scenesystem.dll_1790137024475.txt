@@ -1,9 +1,0 @@
-=== scenesystem.dll ===
-GetVertexShaderInputSignature: NOT FOUND in scenesystem.dll
-LoadShadersAndSetupModes: NOT FOUND in scenesystem.dll
-ApplyMaterialVarsForBatch: NOT FOUND in scenesystem.dll
-FindOrCreateStaticComboData_CacheGate: NOT FOUND in scenesystem.dll
-PrepareSceneMaterial: NOT FOUND in scenesystem.dll
-
---- Broad search ---
-=== DONE: scenesystem.dll ===

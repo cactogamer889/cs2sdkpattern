@@ -246,7 +246,13 @@
   }
   .toolbar .count { font-size: 12px; color: var(--ink-faint); }
   .toolbar .count b { color: var(--accent); font-weight: 600; }
-  .toolbar .filters { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .toolbar .filters { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+  .toolbar select {
+    height: 28px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--panel); color: var(--ink-dim); font-size: 11px; font-family: var(--sans);
+    cursor: pointer; max-width: 240px;
+  }
+  .toolbar select:hover { color: var(--ink); border-color: var(--line2); }
   .toolbar .filters .f-lbl { font-size: 11px; color: var(--ink-faint); margin-right: 2px; }
   .pill {
     height: 28px; padding: 0 12px; border-radius: var(--radius); border: 1px solid var(--line);
@@ -381,6 +387,12 @@
   }
   .card-head:hover { background: var(--panel3); }
   .card-head .meta { margin-left: auto; color: var(--ink-faint); font-size: 11px; font-weight: 400; }
+  /* parent breadcrumb in the class card head */
+  .card-head .crumb { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 3px;
+    font-size: 10.5px; font-weight: 400; color: var(--ink-faint); font-family: var(--mono); }
+  .crumb-hop { background: none; border: none; padding: 0; margin: 0; font: inherit; color: var(--accent); cursor: pointer; }
+  .crumb-hop:hover { text-decoration: underline; }
+  table.nm-join tbody tr[data-nm-msg]:hover td { background: var(--row-hover); }
   .card-body { display: block; max-height: 0; overflow: hidden; transition: max-height .28s ease; }
   table.fields { width: 100%; border-collapse: collapse; font-size: 12px; }
   table.fields th { text-align: left; padding: 5px 12px; color: var(--ink-faint); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--line); background: var(--panel2); white-space: nowrap; }
@@ -496,12 +508,16 @@
     transition:all .15s; cursor:pointer; text-decoration:none;
   }
   .dl-card:hover { border-color:var(--accent-line); transform:translateY(-1px); box-shadow:0 4px 12px rgba(0,0,0,.2); }
+  .dl-card.unavailable { opacity:.45; cursor:not-allowed; border-style:dashed; }
+  .dl-card.unavailable:hover { border-color:var(--line); transform:none; box-shadow:none; }
   .dl-icon { font-size:18px; flex-shrink:0; }
   .dl-info { flex:1; min-width:0; }
   .dl-name { font-size:12.5px; font-weight:600; color:var(--ink); }
   .dl-desc { font-size:10.5px; color:var(--ink-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .dl-action { font-size:14px; color:var(--accent); flex-shrink:0; opacity:.6; transition:opacity .15s; }
   .dl-card:hover .dl-action { opacity:1; }
+  .dl-card.unavailable .dl-action { color:var(--ink-faint); font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+  .dl-fmt { font-family:var(--mono); font-size:9.5px; font-weight:600; color:var(--ink-faint); background:var(--panel3); border:1px solid var(--line); border-radius:4px; padding:0 5px; margin-left:6px; }
   .conf-bar { display:inline-block; vertical-align:middle; width:52px; height:5px; border-radius:var(--radius-sm); background:var(--panel2); margin-right:7px; overflow:hidden; }
   .conf-bar i { display:block; height:100%; background:var(--accent); }
 
@@ -832,6 +848,40 @@ const ENDPOINTS = {
   comparison: '/data/comparison.json',
 };
 
+/* Root-relative paths also work in an iframe rendered with srcDoc. Resolve
+   them against the embedding document's base so local viewer mode and Vercel
+   both receive a real same-origin URL. */
+const dataUrl = (file) => {
+  const canonical = file.startsWith('/data/') ? file : `/data/${file.replace(/^data\//, '')}`;
+  try { return new URL(canonical, document.baseURI).href; } catch { return canonical; }
+};
+const downloadName = (file) => file.split('/').pop();
+const fmtBytes = (n) => {
+  n = Number(n);
+  if (!isFinite(n) || n <= 0) return '';
+  if (n >= 1048576) return (n / 1048576).toFixed(1) + ' MB';
+  if (n >= 1024) return (n / 1024).toFixed(1) + ' KB';
+  return n + ' B';
+};
+const downloadCard = (f) => {
+  const ext = (f.file.match(/\.[a-z0-9]+$/i) || [''])[0];
+  const size = fmtBytes(f.bytes);
+  const body = `
+    <div class="dl-icon">${f.icon}</div>
+    <div class="dl-info"><div class="dl-name">${esc(f.name)}<span class="dl-fmt">${esc(ext)}</span>${size ? `<span class="dl-fmt">${esc(size)}</span>` : ''}</div><div class="dl-desc">${esc(f.desc)}</div></div>`;
+  if (f.available === false) {
+    return `<div class="dl-card unavailable" data-download="${esc(f.file)}" aria-disabled="true">${body}<div class="dl-action">Unavailable</div></div>`;
+  }
+  return `<a class="dl-card" href="${esc(dataUrl(f.file))}" data-download="${esc(f.file)}" download="${esc(downloadName(f.file))}" style="text-decoration:none;color:inherit">${body}<div class="dl-action">⬇</div></a>`;
+};
+const revealDownload = async (target, file, html) => {
+  if (!target) return;
+  try {
+    const response = await fetch(dataUrl(file), { method: 'HEAD', cache: 'no-store' });
+    if (response.status === 200 && target.isConnected) target.outerHTML = typeof html === 'function' ? html(response.headers.get('content-length')) : html;
+  } catch {}
+};
+
 async function loadData() {
   if (EMBEDDED && typeof EMBEDDED === 'object' && Object.keys(EMBEDDED).length) return EMBEDDED;
   const out = {};
@@ -855,6 +905,7 @@ function derive() {
   (LG.match(/outdated pattern:\s*(\w+)/g) || []).forEach(m => { const name = m.split(':')[1].trim(); if (!MISSING.has(name)) MISSING.set(name, ''); });
   patternsList = (P.patterns || []).map(x => ({ ...x, err: MISSING.has(x.name) }));
   XG = null;
+  WP_TYPES = null; ENT_ROWS = null; // weapon-type labels + parsed entity rows follow SC / EN
 }
 
 /* ---------- vtables: one lazy fetch (31.8 MB) + one flat in-memory index ---------- */
@@ -973,7 +1024,7 @@ const TABS = [
   { id: 'download', label: 'Download' },
 ];
 
-let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'patterns', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all', comparisonMode: 'dumper', vtFilter: '', vtFilterFocus: false };
+let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'patterns', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all', comparisonMode: 'dumper', engineMod: '', vtFilter: '', vtFilterFocus: false };
 const PAGE_SIZE = 100;
 
 function paged(list) {
@@ -1060,17 +1111,19 @@ function searchGroups() {
   const add = (tab, txt) => { (g[tab] || (g[tab] = [])).push(String(txt ?? '')); };
   (patternsList || []).forEach(p => add('signatures', `${p.name} ${p.module} ${p.pattern}`));
   for (const [m, v] of Object.entries(O || {})) for (const n of Object.keys(v || {})) add('offsets', `${n} ${m}`);
+  (patternsList || []).forEach(pp => { if (pp.resolve === 'riprel') add('offsets', `${pp.name} ${pp.module}`); });
   for (const [m, v] of Object.entries(BT || {})) for (const n of Object.keys(v || {})) add('buttons', `${n} ${m}`);
   // vtables: index class/module names only — indexing all 412k method names would bloat the search index.
   for (const it of (VT_INDEX || [])) add('vtsec', it.hay);
   g.vtables = g.vtsec || [];
-  for (const [m, d] of Object.entries(SC || {})) for (const c of (d.classes || [])) add('classes', `${c.name} ${m}`);
+  for (const [m, d] of Object.entries(SC || {})) for (const c of (d.classes || [])) add('classes', `${c.name} ${m} ${(c.fields || []).map(f => `${f.name} ${f.type}`).join(' ')}`);
   [...(CV.convars || []), ...(CV.commands || [])].forEach(c => add('convars', `${c.name} ${c.value ?? ''} ${c.description ?? ''}`));
   for (const [m, msgs] of Object.entries(PB || {})) for (const n of Object.keys(msgs || {})) add('netmessages', `${n} ${m}`);
-  (WP?.weapons || []).forEach(w => add('weapons', w.name));
+  netMsgRows().forEach(r => add('netmessages', `${r.name} ${r.group} ${r.enumName}`));
+  (WP?.weapons || []).forEach(w => add('weapons', `${w.name} ${weaponTypeLabel(w.weapon_type)}`));
   (GE.events || []).forEach(ev => add('gameevents', `${ev.name} ${(ev.fields || []).map(f => f.name).join(' ')}`));
-  (EN.entities || []).forEach(ent => add('entities', `${ent.classname} ${ent.index}`));
-  (EG.structs || []).forEach(s => add('engine', `${s.name} ${s.module || ''} ${s.desc || ''}`));
+  entityRows().forEach(ent => add('entities', `${ent.classname} ${entityKind(ent.classname)} ${ent.index}`));
+  (EG.structs || []).forEach(s => add('engine', `${s.name} ${s.module || ''} ${s.desc || ''} ${(s.fields || []).map(f => f.name).join(' ')}`));
   for (const rep of Object.values(CMP?.categories || {})) for (const row of (rep.rows || [])) add('comparison', `${row.csgo?.name || ''} ${(row.candidates || []).map(c => c.name).join(' ')}`);
   XG = g;
   return g;
@@ -1094,7 +1147,7 @@ function autoSwitch(q) {
 function tabCount(id) {
   switch (id) {
     case 'signatures': return P.patterns?.length || 0;
-    case 'offsets': return Object.values(O || {}).reduce((n, values) => n + Object.keys(values || {}).length, 0);
+    case 'offsets': return offsetsAllRows().length;
     case 'buttons': return Object.values(BT || {}).reduce((n, values) => n + Object.keys(values || {}).length, 0);
     case 'vtables': return countInterfaces();
     case 'classes': return countClasses();
@@ -1103,7 +1156,7 @@ function tabCount(id) {
     case 'vtsec': return VT_STATS ? VT_STATS.vtables : '…'; // sidebar badge = vtable count (13,100), not method count
     case 'weapons': return WP?.weapon_count || 0;
     case 'gameevents': return GE.events?.length || 0;
-    case 'entities': return EN.entities?.length || 0;
+    case 'entities': return entityRows().length;
     case 'engine': return EG.structs?.length || 0;
     case 'comparison': return Object.values(CMP.categories || {}).reduce((n, category) => n + (category.csgo_count || 0), 0) + ((CMP.feature_pairs || []).length || (CMP.features || []).length);
     default: return null;
@@ -1136,7 +1189,12 @@ function itemsForTab(tab) {
       patternsList.forEach(p => { if (!per.has(p.module)) per.set(p.module, 0); per.set(p.module, per.get(p.module) + 1); });
       return [...per.entries()].map(([m, n]) => ({ id: m, label: m, meta: n }));
     }
-    case 'offsets': return Object.entries(O || {}).map(([m, values]) => ({ id: m, label: m, meta: Object.keys(values || {}).length }));
+    case 'offsets': {
+      // modules from the offsets-all view (offsets.json globals + patterns.json riprel signatures)
+      const per = new Map();
+      for (const r of offsetsAllRows()) per.set(r.module, (per.get(r.module) || 0) + 1);
+      return [...per.entries()].map(([m, n]) => ({ id: m, label: m, meta: n }));
+    }
     case 'buttons': return Object.entries(BT || {}).map(([m, values]) => ({ id: m, label: m, meta: Object.keys(values || {}).length }));
     case 'vtables': {
       // registered interfaces only (synthetic:false); the RTTI sweep lives in the VTables section
@@ -1162,6 +1220,12 @@ function itemsForTab(tab) {
       for (const it of (VT_INDEX || [])) { const e = per.get(it.mod) || { c: 0, s: 0 }; e.c++; e.s += it.slots; per.set(it.mod, e); }
       return [...per.entries()].map(([m, e]) => ({ id: m, label: m, meta: `${e.c.toLocaleString()} cls · ${e.s.toLocaleString()}` })).sort((a, b) => b.label.length - a.label.length || b.label.localeCompare(a.label));
     }
+    case 'weapons': return (WP?.weapons || []).map(w => ({ id: w.name, label: w.name.replace(/^weapon_/, ''), meta: weaponTypeLabel(w.weapon_type) }));
+    case 'entities': {
+      const per = new Map();
+      entityRows().forEach(e => per.set(e.classname, (per.get(e.classname) || 0) + 1));
+      return [...per.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c, n]) => ({ id: c, label: c, meta: n }));
+    }
     default: return null;
   }
 }
@@ -1180,7 +1244,7 @@ function renderItems() {
   const box = document.getElementById('sideitems');
   const items = itemsForTab(state.tab);
   if (!items) { label.textContent = ''; box.innerHTML = ''; return; }
-  label.textContent = ['signatures', 'offsets', 'buttons', 'netmessages', 'vtsec'].includes(state.tab) ? 'Modules' : state.tab === 'vtables' ? 'Interfaces' : state.tab === 'classes' ? 'Classes' : 'Items';
+  label.textContent = ['signatures', 'offsets', 'buttons', 'netmessages', 'vtsec'].includes(state.tab) ? 'Modules' : state.tab === 'vtables' ? 'Interfaces' : state.tab === 'classes' || state.tab === 'entities' ? 'Classes' : state.tab === 'weapons' ? 'Weapons' : 'Items';
   const filt = items.filter(i => fuzzyMatch(state.itemQ, i.label));
   const MAX_SIDE = 500;
   const hidden = Math.max(0, filt.length - MAX_SIDE);
@@ -1231,28 +1295,91 @@ function filterLog(log) {
   return lines.join('\n');
 }
 
+/* offsets.hpp identifier: upstream strips a leading `dw` (only before uppercase) and a `_ptr` suffix */
+function offAlias(name) {
+  const s = String(name);
+  const a = s.replace(/^dw(?=[A-Z])/, '').replace(/_ptr$/, '');
+  return a === s ? '' : a;
+}
+/* offsets-all view (mirrors upstream offsets_all.json kinds, minus interface data this dump does not carry):
+   kind=global  ← offsets.json (a2x dwXxx globals)
+   kind=signature ← patterns.json riprel-resolved globals */
+function offsetsAllRows() {
+  const rows = [];
+  for (const [module, values] of Object.entries(O || {}))
+    for (const [name, value] of Object.entries(values || {}))
+      rows.push({ name, module, kind: 'global', hx: hexValue(value), dec: Number(value) });
+  for (const p of (patternsList || []))
+    if (p.resolve === 'riprel')
+      rows.push({ name: p.name, module: p.module, kind: 'signature', hx: hexValue(p.rva), dec: Number(p.rva) });
+  return rows;
+}
+
 function renderOffsets() {
-  const q = state.q.toLowerCase();
-  let rows = [];
-  for (const [module, values] of Object.entries(O || {})) {
-    if (state.item && state.item !== module) continue;
-    for (const [name, value] of Object.entries(values || {})) {
-      if (mq(name, module, value)) rows.push({ name, module, value });
-    }
-  }
-  rows.sort((a, b) => a.module.localeCompare(b.module) || a.name.localeCompare(b.name));
-  setTitle('Offsets', `${rows.length} live offsets · build ${M.build_number || '?'}`);
+  if (state.offKind == null) state.offKind = 'all';
+  const all = offsetsAllRows();
+  const kinds = ['all', ...new Set(all.map(r => r.kind))];
+  const modCount = new Map();
+  all.forEach(r => modCount.set(r.module, (modCount.get(r.module) || 0) + 1));
+  const mods = [...modCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const rows = all.filter(r =>
+      (state.offKind === 'all' || r.kind === state.offKind) &&
+      (!state.item || state.item === r.module) &&
+      mq(r.name, offAlias(r.name), r.module, r.kind, r.hx, String(r.dec)))
+    .sort((a, b) => a.module.localeCompare(b.module) || a.name.localeCompare(b.name));
+  setTitle('Offsets', `offsets-all · build ${M.build_number || '?'}`);
   const p = paged(rows);
   $body.innerHTML = `
-    <div class="toolbar"><div class="count"><b>${rows.length.toLocaleString()}</b> offsets</div><span class="chip">verified live scan</span><span class="dim">source: analysis/offsets.rs · build ${esc(M.build_number || '?')}</span></div>
-    <table class="list"><thead><tr><th>Name</th><th style="width:170px">Module</th><th style="width:150px">RVA</th><th style="width:130px">Decimal</th><th style="width:90px"></th></tr></thead><tbody>
-    ${p.rows.map(row => `<tr>
-      <td class="name">${esc(row.name)}</td>
-      <td class="mod"><span class="modtag">${esc(row.module)}</span></td>
-      <td class="addr">${esc(hexValue(row.value))}</td>
-      <td class="dim mono" style="font-size:11.5px">${Number(row.value).toLocaleString()}</td>
-      <td>${copyBtn(hexValue(row.value), 'copy rva')}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No offsets.</td></tr>'}
-    </tbody></table>${pagerHTML(p)}`;
+    <div class="toolbar">
+      <div class="count"><b>${rows.length.toLocaleString()}</b> of ${all.length.toLocaleString()} offsets-all</div>
+      <div class="filters"><span class="f-lbl">kind</span>
+        ${kinds.map(k => {
+          const n = k === 'all' ? all.length : all.filter(r => r.kind === k).length;
+          return `<button class="pill ${state.offKind === k ? 'on' : ''}" data-off-kind="${k}">${k === 'all' ? 'All' : k} (${n})</button>`;
+        }).join('')}
+        <span class="f-lbl">module</span>
+        <select data-off-mod title="filter by module">
+          <option value="">all modules (${all.length})</option>
+          ${mods.map(([m, n]) => `<option value="${esc(m)}" ${state.item === m ? 'selected' : ''}>${esc(m)} (${n})</option>`).join('')}
+        </select>
+        <input class="search" type="search" data-off-search placeholder="search name / hpp / value" value="${esc(state.q)}">
+      </div>
+    </div>
+    <table class="list">
+      <thead><tr><th>Name</th><th style="width:160px">Module</th><th style="width:100px">Kind</th><th style="width:130px">Value</th><th style="width:110px">Decimal</th><th style="width:70px"></th></tr></thead>
+      <tbody>
+        ${p.rows.map(r => {
+          const a = offAlias(r.name);
+          return `<tr>
+          <td class="name">${esc(r.name)}${a ? `<span class="dim mono" style="font-size:10.5px;margin-left:8px" title="offsets.hpp identifier — leading dw / trailing _ptr stripped">hpp: ${esc(a)}</span>` : ''}</td>
+          <td class="mod"><span class="modtag">${esc(r.module)}</span></td>
+          <td><span class="chip">${r.kind}</span></td>
+          <td class="addr">${esc(r.hx)}</td>
+          <td class="dim mono" style="font-size:11.5px">${Number.isFinite(r.dec) ? r.dec.toLocaleString() : '—'}</td>
+          <td>${copyBtn(r.hx, 'copy rva')}</td></tr>`;
+        }).join('') || '<tr><td colspan="6" class="empty">No offsets.</td></tr>'}
+      </tbody>
+    </table>${pagerHTML(p)}
+    <div class="dim" style="padding:11px 20px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.7">
+      Provenance: <span class="mono" style="color:var(--green)">global</span> ← /data/offsets/offsets.json (a2x <span class="mono">dwXxx</span> globals, analysis/offsets.rs) ·
+      <span class="mono" style="color:var(--accent2)">signature</span> ← /data/patterns/patterns.json riprel-resolved globals (pattern database) ·
+      RVAs are relative to the module base · field offsets live under Classes → Schemas.
+    </div>`;
+  $body.querySelector('.toolbar').addEventListener('click', e => {
+    const b = e.target.closest('[data-off-kind]');
+    if (b) { state.offKind = b.dataset.offKind; state.page = 1; renderMain(); }
+  });
+  $body.querySelector('[data-off-mod]').addEventListener('change', e => {
+    state.item = e.target.value || null; state.page = 1; renderItems(); renderMain();
+  });
+  const si = $body.querySelector('[data-off-search]');
+  si.addEventListener('input', () => {
+    state.q = si.value; state.page = 1;
+    const g = document.getElementById('gsearch'); if (g) g.value = si.value;
+    renderMain();
+    const ni = $body.querySelector('[data-off-search]');
+    if (ni) { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); }
+  });
   bindPager($body);
 }
 
@@ -1457,7 +1584,7 @@ function renderOverview() {
     { key: 'netmessages', label: 'Net Messages', num: countNetMessages(), ok: countNetMessages() > 0, color: '#fb923c' },
     { key: 'gameevents', label: 'Game Events', num: GE.events?.length || 0, ok: (GE.events?.length || 0) > 0, color: '#f472b6' },
     { key: 'weapons', label: 'Weapons', num: WP?.weapon_count || 0, ok: (WP?.weapon_count || 0) > 0, color: '#fbbf24' },
-    { key: 'entities', label: 'Entities', num: EN.entities?.length || 0, ok: (EN.entities?.length || 0) > 0, color: '#22c55e' },
+    { key: 'entities', label: 'Entities', num: entityRows().length, ok: entityRows().length > 0, color: '#22c55e' },
     { key: 'build', label: 'Build', num: M.build_number ?? '?', ok: true, color: 'var(--ink-dim)' },
     { key: 'modules', label: 'Modules', num: (P.modules || []).length, ok: (P.modules || []).length > 0, color: 'var(--accent)' },
   ];
@@ -1701,25 +1828,131 @@ function renderVTablesSection() {
 }
 
 /* ---------- classes ---------- */
+let CLS_SRC = null, CLS_IDX = null;
+/* one global name → classes index across every schema module (parents may live in another module's list) */
+function classIndex() {
+  if (CLS_SRC === SC) return CLS_IDX;
+  CLS_SRC = SC;
+  const idx = new Map();
+  for (const [mod, d] of Object.entries(SC || {}))
+    for (const c of (d.classes || [])) {
+      let arr = idx.get(c.name);
+      if (!arr) idx.set(c.name, arr = []);
+      arr.push({ mod, c });
+    }
+  CLS_IDX = idx;
+  return idx;
+}
+function classLookup(name, preferMod) {
+  const arr = classIndex().get(name);
+  if (!arr || !arr.length) return null;
+  return (preferMod ? arr.find(x => x.mod === preferMod) : null) || arr[0];
+}
+/* ancestor chain — prefers a parent declared in the child's own module, cross-module aware,
+   null-parent / duplicate-name loop / missing-parent safe (max 24 hops) */
+function classChain(cls, mod) {
+  const out = [], seen = new Set([cls.name]);
+  let parent = cls.parent, pmod = mod;
+  for (let i = 0; parent && i < 24; i++) {
+    if (seen.has(parent)) { out.push({ name: parent, mod: null, size: null }); break; }
+    seen.add(parent);
+    const hit = classLookup(parent, pmod);
+    if (!hit) { out.push({ name: parent, mod: null, size: null }); break; }
+    out.push({ name: hit.c.name, mod: hit.mod, size: hit.c.size });
+    parent = hit.c.parent; pmod = hit.mod;
+  }
+  return out;
+}
+/* breadcrumb hop: land on the ancestor's module + exact class, open its card */
+function gotoClass(name, mod) {
+  const hit = classLookup(name, mod);
+  if (!hit) return;
+  state.item = hit.mod; state.q = name; state.page = 1;
+  const g = document.getElementById('gsearch'); if (g) g.value = name;
+  renderItems(); renderMain();
+  let card = null;
+  try { card = $body.querySelector(`[data-cls="${CSS.escape(name)}"]`); } catch { /* CSS.escape unsupported */ }
+  if (card) { setExpanded(card, true); card.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+}
+
 function renderClasses() {
-  setTitle('Classes', state.item ? `module: ${state.item}` : 'all');
-  const mods = state.item ? { [state.item]: SC[state.item] } : SC;
-  const q = state.q.toLowerCase();
-  let cards = [];
-  for (const [mod, data] of Object.entries(mods)) for (const c of (data.classes || [])) {
-    if (!mq(c.name, mod)) continue;
-    cards.push({ mod, c });
+  setTitle('Classes', state.item ? `module: ${state.item}` : `${countClasses()} classes · build ${M.build_number || '?'}`);
+  const q = state.q.trim();
+  const modCounts = [];
+  let total = 0;
+  for (const [m, d] of Object.entries(SC || {})) {
+    const n = (d.classes || []).length;
+    if (n) { modCounts.push([m, n]); total += n; }
+  }
+  const mods = !state.item ? SC : (SC[state.item] ? { [state.item]: SC[state.item] } : {});
+  const scopeTotal = state.item ? (mods[state.item] ? (mods[state.item].classes || []).length : 0) : total;
+  const cards = [];
+  for (const [mod, data] of Object.entries(mods)) {
+    for (const c of (data.classes || [])) {
+      // field search is scoped to this result set: class name, field name, field type
+      const fhay = (c.fields || []).map(f => `${f.name} ${f.type}`).join(' ');
+      if (!mq(c.name, mod, fhay)) continue;
+      cards.push({ mod, c });
+    }
   }
   const p = paged(cards);
-  $body.innerHTML = `<div class="grid2">${p.rows.map(({ mod, c }) => `
-    <div class="card" data-card>
-      <div class="card-head">${esc(c.name)}<span class="meta">${c.size != null ? '0x' + Number(c.size).toString(16) : ''}</span></div>
-      <div class="card-body"><div class="mono" style="padding:4px 12px;font-size:11px;color:var(--ink-faint)">${esc(mod)}</div>
-      <table class="fields"><thead><tr><th>Field</th><th>Offset</th><th>Type</th></tr></thead><tbody>
-      ${(c.fields || []).map(f => `<tr><td>${esc(f.name)}</td><td class="f-off">${f.offset != null ? '0x' + Number(f.offset).toString(16) : ''}</td><td class="f-type">${esc(f.type)}</td></tr>`).join('') || '<tr><td class="empty">no fields</td></tr>'}
-      </tbody></table></div>
-    </div>`).join('') || '<div class="empty">no classes</div>'}</div>${pagerHTML(p)}`;
-  bindCards(document);
+  $body.innerHTML = `
+    <div class="toolbar">
+      <div class="count"><b>${cards.length.toLocaleString()}</b> of ${scopeTotal.toLocaleString()} classes${q ? ` · match <b>${esc(q)}</b>` : ''}</div>
+      <div class="filters"><span class="f-lbl">module</span>
+        <button class="pill ${!state.item ? 'on' : ''}" data-cls-mod="">all (${total})</button>
+        ${modCounts.map(([m, n]) => `<button class="pill ${state.item === m ? 'on' : ''}" data-cls-mod="${esc(m)}">${esc(m)} (${n})</button>`).join('')}
+      </div>
+    </div>
+    <div class="grid2">${p.rows.map(({ mod, c }) => {
+      const size = c.size != null ? hexValue(c.size) : '';
+      const parent = c.parent || '';
+      const clsMeta = (c.metadata || []).filter(Boolean);
+      const chain = classChain(c, mod);
+      let fields = c.fields || [];
+      if (q) {
+        const hitFields = fields.filter(f => fuzzyMatch(q, `${f.name} ${f.type}`));
+        if (hitFields.length) fields = hitFields;
+      }
+      const crumb = `<span class="crumb">${esc(c.name)}${chain.map(h => ` <span class="dim">→</span> ${h.mod
+        ? `<button type="button" class="crumb-hop" data-goto-cls="${esc(h.name)}" data-goto-mod="${esc(h.mod)}" title="open ${esc(h.name)}${h.size != null ? ` · ${hexValue(h.size)}` : ''} in ${esc(h.mod)}">${esc(h.name)}</button>`
+        : `<span class="dim" title="not present in this dump">${esc(h.name)}</span>`}`).join('')} <span class="dim">→ root</span></span>`;
+      return `
+      <div class="card" data-card data-cls="${esc(c.name)}">
+        <div class="card-head" style="flex-wrap:wrap;row-gap:3px">
+          <span>${esc(c.name)}</span>
+          <span class="meta">${size ? `<span class="mono">${size}</span> · ` : ''}parent: ${parent ? esc(parent) : 'root'}<span class="modtag" style="margin-left:8px">${esc(mod)}</span></span>
+          ${crumb}
+        </div>
+        <div class="card-body">
+          ${clsMeta.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;padding:6px 12px;border-bottom:1px solid var(--line)">${clsMeta.map(md => `<span class="chip" style="font-size:10.5px" title="class metadata">${esc(md)}</span>`).join('')}</div>` : ''}
+          <div class="mono" style="padding:5px 12px;font-size:11px;color:var(--ink-faint)">${esc(mod)} · ${(c.fields || []).length} fields${size ? ` · size ${size} (${c.size})` : ''}${parent ? ` · parent ${esc(parent)}` : ' · root'}</div>
+          <table class="fields">
+            <thead><tr><th>Field</th><th style="width:100px">Offset</th><th>Type</th><th style="width:70px"></th></tr></thead>
+            <tbody>${fields.map(f => {
+              const md = (f.metadata || []).filter(Boolean);
+              const hx = f.offset != null ? hexValue(f.offset) : '';
+              return `<tr>
+              <td>${esc(f.name)}${md.length ? `<span class="dim" style="font-size:9.5px;margin-left:5px" title="${esc(md.join(' · '))}">◆</span>` : ''}</td>
+              <td class="f-off">${hx}</td>
+              <td class="f-type">${esc(f.type)}</td>
+              <td>${copyBtn(hx, 'copy')}</td></tr>`;
+            }).join('') || '<tr><td class="empty" colspan="4">no fields</td></tr>'}</tbody>
+          </table>
+        </div>
+      </div>`;
+    }).join('') || '<div class="empty">No classes.</div>'}</div>
+    ${pagerHTML(p)}`;
+  $body.querySelector('.toolbar').addEventListener('click', e => {
+    const b = e.target.closest('[data-cls-mod]');
+    if (!b) return;
+    state.item = b.dataset.clsMod || null; state.page = 1; renderItems(); renderMain();
+  });
+  $body.querySelectorAll('[data-goto-cls]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    gotoClass(b.dataset.gotoCls, b.dataset.gotoMod);
+  }));
+  bindCards($body);
   bindPager($body);
 }
 
@@ -1756,16 +1989,116 @@ function renderConVars() {
   bindPager($body);
 }
 
-/* ---------- net messages (+ offsets segment from /data/offsets/offsets.json) ---------- */
+/* ---------- net messages: engine-routed id ↔ name ↔ protobuf join ----------
+   ids come from the schema enums (NET/SVC/CLC + user/entity/client/bidirectional/P2P),
+   layouts from protobufs.json; joined by an ordered candidate-prefix list at runtime. */
+const NM_GROUPS = {
+  NET_Messages: 'NET', SVC_Messages: 'SVC', CLC_Messages: 'CLC',
+  EBaseUserMessages: 'UserMessage', ECstrike15UserMessages: 'UserMessage',
+  EBaseEntityMessages: 'EntityMessage', EBaseClientMessages: 'ClientMessage',
+  Bidirectional_Messages: 'Bidirectional', P2P_Messages: 'P2P',
+};
+const NM_GROUP_ORDER = ['NET', 'SVC', 'CLC', 'UserMessage', 'EntityMessage', 'ClientMessage', 'Bidirectional', 'P2P'];
+
+let NM_SRC = null, NM_IDX = null, NM_CACHE = null;
+function netMsgIndex() {
+  if (NM_SRC === PB) return NM_IDX;
+  NM_SRC = PB;
+  NM_IDX = new Map(); // lowercased protobuf name → { name, mod, info }
+  for (const [mod, msgs] of Object.entries(PB || {}))
+    for (const [n, info] of Object.entries(msgs || {})) {
+      const k = n.toLowerCase();
+      if (!NM_IDX.has(k)) NM_IDX.set(k, { name: n, mod, info });
+    }
+  NM_CACHE = new Map();
+  return NM_IDX;
+}
+/* ordered candidate prefixes per group (first hit wins, exact match preferred,
+   then nested-family prefix fallback `Name_*`) */
+function netMsgCandidates(n) {
+  const out = [];
+  const add = s => { if (s) out.push(s); };
+  if (n.startsWith('net_')) add('CNETMsg_' + n.slice(4));
+  else if (n.startsWith('svc_')) add('CSVCMsg_' + n.slice(4));
+  else if (n.startsWith('clc_')) add('CCLCMsg_' + n.slice(4));
+  else if (n.startsWith('CS_UM_')) { add('CCSUsrMsg_' + n.slice(6)); add('CUserMessage' + n.slice(6)); }
+  else if (n.startsWith('UM_')) { const b = n.slice(3); add('CUserMessage' + b); add('CUserMessage_' + b); add('CUserMsg_' + b); add('CCSUsrMsg_' + b); }
+  else if (n.startsWith('EM_')) { const b = n.slice(3); add('CEntityMessage' + b); add('CEntityMessage_' + b); add('CUserMessage' + b); }
+  else if (n.startsWith('CM_')) { const b = n.slice(3); add('CClientMsg_' + b); add('CClientMsg_' + b + 'Event'); add('CClientMessage' + b); add('CUserMessage' + b); }
+  else if (n.startsWith('bi_')) add('CBidirMsg_' + n.slice(3));
+  else if (n.startsWith('p2p_')) { const b = n.slice(4); add('CP2P_' + b); add('CP2P' + b); }
+  add(n);
+  return out;
+}
+function netMsgJoin(name) {
+  netMsgIndex();
+  if (NM_CACHE.has(name)) return NM_CACHE.get(name);
+  let res = null;
+  for (const base of netMsgCandidates(name)) {
+    const k = base.toLowerCase();
+    const hit = NM_IDX.get(k);
+    if (hit) { res = { pb: hit.name, mod: hit.mod, info: hit.info, family: 0 }; break; }
+    const pre = k + '_';
+    const fam = [];
+    for (const kk of NM_IDX.keys()) if (kk.startsWith(pre)) fam.push(kk);
+    if (fam.length) { res = { pb: base + '_*', mod: null, info: null, family: fam.length, members: fam.map(kk => NM_IDX.get(kk)) }; break; }
+  }
+  NM_CACHE.set(name, res);
+  return res;
+}
+function netMsgRows() {
+  const rows = [], seen = new Set();
+  for (const [mod, d] of Object.entries(SC || {}))
+    for (const e of (d.enums || [])) {
+      const group = NM_GROUPS[e.name];
+      if (!group) continue;
+      for (const mem of (e.members || [])) {
+        const key = `${group}|${mem.name}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        rows.push({ id: Number(mem.value), name: mem.name, group, enumName: e.name, enumMod: mod, meta: mem.metadata });
+      }
+    }
+  rows.sort((a, b) => a.id - b.id || a.name.localeCompare(b.name));
+  return rows;
+}
+/* engine drop-in header link, HEAD-probed like the Download/Engine tabs (cached) */
+const NM_HDR = new Map();
+function nmHdrLink(file) {
+  return `<a class="mono" style="font-size:10.5px" href="${esc(dataUrl('/data/engine/' + file))}" target="_blank" rel="noopener" title="drop-in header">.h</a>`;
+}
+function nmHdrCell(pb) {
+  if (!pb || pb.endsWith('*')) return '';
+  const file = pb.toLowerCase() + '.h';
+  const st = NM_HDR.get(file);
+  if (st === true) return nmHdrLink(file);
+  if (st === false) return '';
+  return `<span class="dim mono" data-nm-hdr="${esc(file)}" style="font-size:10.5px;cursor:wait">.h</span>`;
+}
+function nmProbeHdr() {
+  $body.querySelectorAll('[data-nm-hdr]').forEach(el => {
+    const file = el.dataset.nmHdr;
+    if (NM_HDR.has(file)) {
+      if (NM_HDR.get(file)) el.outerHTML = nmHdrLink(file); else el.remove();
+      return;
+    }
+    fetch(dataUrl('/data/engine/' + file), { method: 'HEAD', cache: 'no-store' })
+      .then(r => { NM_HDR.set(file, r.status === 200); if (el.isConnected) { if (r.status === 200) el.outerHTML = nmHdrLink(file); else el.remove(); } })
+      .catch(() => { NM_HDR.set(file, false); if (el.isConnected) el.remove(); });
+  });
+}
+
 function renderNetMessages() {
-  const seg = state.subtab === 'offsets' ? 'offsets' : 'messages';
-  setTitle('Net Messages', state.item ? `module: ${state.item}` : 'all');
+  const seg = state.subtab === 'offsets' || state.subtab === 'protobufs' ? state.subtab : 'messages';
+  setTitle('Net Messages', state.item ? `module: ${state.item}` : 'id ↔ name ↔ protobuf');
 
   // header stats (consistent .stat chips)
   let msgCount = 0, fieldCount = 0;
   for (const msgs of Object.values(PB)) for (const [, info] of Object.entries(msgs || {})) { msgCount++; fieldCount += Object.keys(info?.fields || {}).length; }
   const offRows = [];
   for (const [mod, ks] of Object.entries(O)) for (const [name, val] of Object.entries(ks || {})) offRows.push({ mod, name, val });
+  const nmAll = netMsgRows();
+  const nmLinked = nmAll.reduce((n, r) => n + (netMsgJoin(r.name) ? 1 : 0), 0);
 
   // fields are either { offset, number, has_bit, type, label } objects or legacy "@{offset=N; number=M}" strings
   const parseField = v => {
@@ -1789,7 +2122,7 @@ function renderNetMessages() {
       <table class="list"><thead><tr><th>Offset</th><th style="width:180px">Module</th><th style="width:170px">Value</th></tr></thead><tbody>
       ${p.rows.map(r => `<tr><td class="name mono">${esc(r.name)}</td><td><span class="modtag">${esc(r.mod)}</span></td><td class="addr">${esc(String(r.val))}</td></tr>`).join('') || '<tr><td colspan="3" class="empty">no offsets for this module — sidebar modules come from protobufs.json, pick “All”</td></tr>'}
       </tbody></table>${pagerHTML(p)}`;
-  } else {
+  } else if (seg === 'protobufs') {
     const mods = state.item ? { [state.item]: PB[state.item] || {} } : PB;
     const cards = [];
     for (const [mod, msgs] of Object.entries(mods)) for (const [name, info] of Object.entries(msgs || {})) {
@@ -1807,13 +2140,60 @@ function renderNetMessages() {
         ${Object.entries(info?.fields || {}).map(([f, v]) => { const pf = parseField(v); return `<tr><td>${esc(f)}</td><td class="f-off">${pf.offset}</td><td class="f-num">${pf.number}</td><td class="dim">${pf.type !== '' ? pf.type : '—'}</td></tr>`; }).join('') || '<tr><td class="empty">no fields</td></tr>'}
         </tbody></table></div>
       </div>`; }).join('') || '<div class="empty">no messages</div>'}</div>${pagerHTML(p)}`;
+  } else {
+    // messages segment: engine-routed ids (schema enums) joined to protobuf layouts
+    if (state.nmGroup == null) state.nmGroup = 'all';
+    const rows = nmAll.map(r => ({ ...r, jb: netMsgJoin(r.name) })).filter(r =>
+      (state.nmGroup === 'all' || r.group === state.nmGroup) &&
+      (!state.item || r.enumMod === state.item || r.jb?.mod === state.item) &&
+      mq(r.name, r.group, r.enumName, r.jb ? r.jb.pb : ''));
+    shownCount = rows.length;
+    const linkedShown = rows.filter(r => r.jb).length;
+    const groupCounts = new Map();
+    nmAll.forEach(r => groupCounts.set(r.group, (groupCounts.get(r.group) || 0) + 1));
+    const p = paged(rows);
+    const nmDetail = r => {
+      const j = r.jb;
+      if (!j) return `<div class="dim" style="padding:14px 16px;font-size:12px">No protobuf layout in protobufs.json for this id — routed without a generated parser struct.</div>`;
+      if (j.family) return `<div style="padding:12px 16px;font-size:12px">Nested-family join — <span class="mono" style="color:var(--accent2)">${esc(j.pb)}</span> has no single top-level message; ${j.family} messages share the prefix: <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${j.members.map(m => `<span class="chip" title="${Object.keys(m.info?.fields || {}).length} fields">${esc(m.name)}</span>`).join('')}</div></div>`;
+      const info = j.info;
+      return `<div class="mono" style="padding:7px 16px 3px;font-size:11.5px;color:var(--ink-faint)">${esc(j.name)} · ${esc(j.mod)} · ${Object.keys(info?.fields || {}).length} fields${info?.size != null ? ` · size ${info.size}` : ''}${info?.has_bits_offset != null ? ` · has_bits ${info.has_bits_offset}` : ''}</div>
+        <table class="fields"><thead><tr><th>Field</th><th style="width:90px">Offset</th><th style="width:50px">#</th><th>Type</th></tr></thead><tbody>
+        ${Object.entries(info?.fields || {}).map(([f, v]) => { const pf = parseField(v); return `<tr><td>${esc(f)}</td><td class="f-off">${pf.offset}</td><td class="f-num">${pf.number}</td><td class="dim">${pf.type !== '' ? pf.type : '—'}</td></tr>`; }).join('') || '<tr><td class="empty">no fields</td></tr>'}
+        </tbody></table>`;
+    };
+    bodyHTML = `
+      <div class="toolbar"><div class="count"><b>${rows.length.toLocaleString()}</b> of ${nmAll.length} routed ids · ${linkedShown.toLocaleString()} protobuf-linked in view</div>
+        <div class="filters"><span class="f-lbl">group</span>
+          <button class="pill ${state.nmGroup === 'all' ? 'on' : ''}" data-nm-group="all">all (${nmAll.length})</button>
+          ${NM_GROUP_ORDER.filter(g => groupCounts.has(g)).map(g => `<button class="pill ${state.nmGroup === g ? 'on' : ''}" data-nm-group="${g}">${g} (${groupCounts.get(g)})</button>`).join('')}
+        </div></div>
+      <table class="list nm-join"><thead><tr><th style="width:120px">Group</th><th style="width:120px">ID</th><th>Message</th><th>Protobuf</th><th style="width:70px">Fields</th><th style="width:70px"></th></tr></thead><tbody>
+      ${p.rows.map(r => {
+        const j = r.jb;
+        const nfields = j ? (j.family ? j.members.reduce((n, m) => n + Object.keys(m.info?.fields || {}).length, 0) : Object.keys(j.info?.fields || {}).length) : null;
+        const md = (r.meta || []).filter(Boolean);
+        return `
+      <tr data-nm-msg="${esc(r.name)}" style="cursor:pointer">
+        <td><span class="chip">${r.group}</span></td>
+        <td class="addr">${r.id} <span class="dim mono" style="font-size:10.5px">0x${r.id.toString(16).toUpperCase()}</span></td>
+        <td class="name mono">${esc(r.name)}${md.length ? `<span class="dim" style="font-size:9.5px;margin-left:5px" title="${esc(md.join(' · '))}">◆</span>` : ''}</td>
+        <td class="mono" style="font-size:11.5px">${j ? `<span style="color:var(--accent2)">${esc(j.pb)}</span> ${nmHdrCell(j.pb)}` : '<span class="dim">— no protobuf</span>'}</td>
+        <td class="dim mono">${nfields != null ? nfields : '—'}</td>
+        <td>${j && !j.family ? copyBtn(j.pb, 'copy pb') : ''}</td>
+      </tr>
+      <tr data-nm-det="${esc(r.name)}" style="display:none"><td colspan="6" style="background:var(--panel2)">${nmDetail(r)}</td></tr>`;
+      }).join('') || '<tr><td colspan="6" class="empty">No messages.</td></tr>'}
+      </tbody></table>${pagerHTML(p)}`;
   }
 
   $body.innerHTML = `
     <div class="ov-wrap" style="padding-bottom:0">
-      <div class="sec-hero"><div class="sec-eyebrow">/data/protobufs/protobufs.json · /data/offsets/offsets.json</div><div class="sec-h1">Net Messages</div></div>
+      <div class="sec-hero"><div class="sec-eyebrow">schemas.json enums ⋈ protobufs.json · offsets.json</div><div class="sec-h1">Net Messages</div></div>
       <div class="stats">
-        <div class="stat ok" style="--stat-accent:var(--accent)"><div class="num">${msgCount.toLocaleString()}</div><div class="lbl">messages</div></div>
+        <div class="stat ok" style="--stat-accent:var(--accent)"><div class="num">${nmAll.length.toLocaleString()}</div><div class="lbl">routed ids</div></div>
+        <div class="stat ok" style="--stat-accent:var(--yellow)"><div class="num">${nmLinked.toLocaleString()}</div><div class="lbl">protobuf-linked</div></div>
+        <div class="stat ok" style="--stat-accent:var(--accent2)"><div class="num">${msgCount.toLocaleString()}</div><div class="lbl">messages</div></div>
         <div class="stat ok" style="--stat-accent:var(--accent2)"><div class="num">${Object.keys(PB).length}</div><div class="lbl">modules</div></div>
         <div class="stat ok" style="--stat-accent:var(--green)"><div class="num">${fieldCount.toLocaleString()}</div><div class="lbl">fields</div></div>
         <div class="stat ok" style="--stat-accent:var(--purple)"><div class="num">${offRows.length.toLocaleString()}</div><div class="lbl">offsets</div></div>
@@ -1824,25 +2204,238 @@ function renderNetMessages() {
       <div class="filters">
         <span class="f-lbl">segment</span>
         <button class="pill ${seg === 'messages' ? 'on' : ''}" data-nm-seg="messages">Messages</button>
+        <button class="pill ${seg === 'protobufs' ? 'on' : ''}" data-nm-seg="protobufs">Protobufs</button>
         <button class="pill ${seg === 'offsets' ? 'on' : ''}" data-nm-seg="offsets">Offsets</button>
       </div>
     </div>
     ${bodyHTML}`;
   $body.querySelectorAll('[data-nm-seg]').forEach(b => b.addEventListener('click', () => {
-    state.subtab = b.dataset.nmSeg === 'offsets' ? 'offsets' : null; state.page = 1; renderMain();
+    state.subtab = b.dataset.nmSeg === 'messages' ? null : b.dataset.nmSeg; state.page = 1; renderMain();
   }));
+  $body.querySelectorAll('[data-nm-group]').forEach(b => b.addEventListener('click', () => {
+    state.nmGroup = b.dataset.nmGroup; state.page = 1; renderMain();
+  }));
+  const nmTbody = $body.querySelector('.nm-join tbody');
+  if (nmTbody) nmTbody.addEventListener('click', e => {
+    if (e.target.closest('[data-copy]')) return;
+    const main = e.target.closest('[data-nm-msg]');
+    if (!main) return;
+    const det = nmTbody.querySelector(`[data-nm-det="${CSS.escape(main.dataset.nmMsg)}"]`);
+    if (det) det.style.display = det.style.display === 'none' ? '' : 'none';
+  });
+  if (seg === 'messages') nmProbeHdr();
   bindCards($body);
   bindPager($body);
 }
 
+/* ---------- weapons / entities: shared presentation helpers ---------- */
+function loadView(k, d) { try { const v = localStorage.getItem('cs2sdk:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } }
+function saveView(k, v) { try { localStorage.setItem('cs2sdk:' + k, JSON.stringify(v)); } catch {} }
+const numFmt = v => typeof v !== 'number' ? String(v ?? '—') : Number.isInteger(v) ? String(v) : String(Number(v.toPrecision(4)));
+/* per-tab search input (state.q is the shared query, same contract as Offsets) */
+function bindTabSearch() {
+  const si = $body.querySelector('[data-tab-search]');
+  if (!si) return;
+  si.addEventListener('input', () => {
+    state.q = si.value; state.page = 1;
+    const g = document.getElementById('gsearch'); if (g) g.value = si.value;
+    renderMain();
+    const ni = $body.querySelector('[data-tab-search]');
+    if (ni) { ni.focus(); ni.setSelectionRange(ni.value.length, ni.value.length); }
+  });
+}
+
+/* weapon_type → CSWeaponType member, read from schemas.json with a last-known fallback list */
+let WP_TYPES = null;
+function weaponTypeLabel(t) {
+  if (!WP_TYPES) {
+    const map = new Map();
+    for (const d of Object.values(SC || {})) for (const e of (d.enums || [])) {
+      if (e.name !== 'CSWeaponType') continue;
+      for (const m of (e.members || [])) map.set(Number(m.value), String(m.name).replace(/^WEAPONTYPE_/, ''));
+    }
+    ['KNIFE', 'PISTOL', 'SUBMACHINEGUN', 'RIFLE', 'SHOTGUN', 'SNIPER_RIFLE', 'MACHINEGUN', 'C4', 'TASER', 'GRENADE', 'EQUIPMENT', 'STACKABLEITEM', 'UNKNOWN']
+      .forEach((n, i) => { if (!map.has(i)) map.set(i, n); });
+    WP_TYPES = map;
+  }
+  return WP_TYPES.has(Number(t)) ? WP_TYPES.get(Number(t)) : `TYPE_${t}`;
+}
+
+/* entities.json ships a CSV body ("[N]{field:type,…}" header + rows) — parse once */
+let ENT_ROWS = null;
+function entityRows() {
+  if (ENT_ROWS) return ENT_ROWS;
+  const src = EN.entities;
+  const out = [];
+  const csv = line => { const cells = []; let cur = '', q = false;
+    for (const ch of line) { if (ch === '"') q = !q; else if (ch === ',' && !q) { cells.push(cur); cur = ''; } else cur += ch; }
+    cells.push(cur); return cells; };
+  if (Array.isArray(src)) out.push(...src);
+  else if (typeof src === 'string') for (const raw of src.split('\n')) {
+    const line = raw.trim();
+    if (!line || line.startsWith('[')) continue; // "[9]{classname:string,…}" header line
+    const c = csv(line);
+    if (c.length < 6) continue;
+    const num = v => { const n = Number(v); return Number.isFinite(n) ? n : null; };
+    let origin = null;
+    try { origin = JSON.parse(c[4]); } catch {}
+    out.push({ classname: c[0], health: num(c[1]), index: num(c[2]), max_health: num(c[3]), origin, team: num(c[5]) });
+  }
+  ENT_ROWS = out;
+  return out;
+}
+
+/* designer name → kind. Order matters: cs_player_controller is a controller, not a player. */
+function entityKind(name) {
+  const n = String(name || '').toLowerCase();
+  if (/^world/.test(n)) return 'world';
+  if (/controller|_manager$/.test(n)) return 'controller';
+  if (/player|pawn|observer/.test(n)) return 'player';
+  if (/projectile|rocket|missile|bullet/.test(n)) return 'projectile';
+  if (/^weapon|weaponbase/.test(n)) return 'weapon';
+  if (/physics|prop_|ragdoll|debris/.test(n)) return 'physics';
+  return 'generic';
+}
+const TEAMS = { 0: ['unassigned', 'var(--ink-faint)'], 1: ['spectator', 'var(--ink-faint)'], 2: ['T', '#e0a15e'], 3: ['CT', '#7dd3fc'] };
+const teamCell = t => { const c = TEAMS[t] || [`team ${t}`, 'var(--ink-faint)']; return `<span style="color:${c[1]};font-weight:600">${c[0]}</span>`; };
+const originCell = o => Array.isArray(o) ? o.map(v => Math.round(v)).join(', ') : '—';
+
+/* designer name → schema class. The joined tokens must appear contiguously in the class
+   name (cs_gamerules → csgamerules → C_CSGameRules); if that fails every token may match
+   separately. Shortest class name wins, so C_CSPlayerController beats its _InventoryServices
+   child, and a precache helper with no class stays unmatched. */
+function schemaMatchFor(designer) {
+  const toks = String(designer || '').toLowerCase().split(/[^a-z0-9]+/).filter(t => t.length >= 2 && !['for', 'and', 'the'].includes(t));
+  const wants = [toks.join('')];
+  if (toks.length === 1 && toks[0].endsWith('ent')) wants.push(toks[0].slice(0, -3)); // worldent → world → C_World
+  const strip = n => n.toLowerCase().replace(/^c_?/, '');
+  const pick = pred => {
+    let best = null;
+    for (const [mod, d] of Object.entries(SC || {})) for (const c of (d.classes || [])) {
+      const n = strip(c.name);
+      if (!pred(n)) continue;
+      if (!best || n.length < best.n.length) best = { mod, c, n };
+    }
+    return best;
+  };
+  for (const want of wants) {
+    if (want.length < 2) continue;
+    const hit = pick(n => n.includes(want));
+    if (hit) return { mod: hit.mod, c: hit.c };
+  }
+  if (toks.length) {
+    const hit = pick(n => toks.every(t => n.includes(t)));
+    if (hit) return { mod: hit.mod, c: hit.c };
+  }
+  return null;
+}
+/* dump key ↔ schema field name, e.g. cycle_time ↔ m_flCycleTime, price ↔ m_nPrice */
+const schemaNorm = s => String(s ?? '').toLowerCase().replace(/^m_(?:n|fl|b|sz|i|u)?/, '');
+
 /* ---------- weapons ---------- */
+function weaponDetail(w) {
+  const cls = classLookup('CCSWeaponBaseVData', 'client.dll');
+  const fields = cls ? (cls.c.fields || []) : [];
+  const byNorm = new Map(fields.filter(f => f.name).map(f => [schemaNorm(f.name), f]));
+  const statRows = Object.entries(w).filter(([k]) => k !== 'name')
+    .map(([k, v]) => `<tr><td>${esc(k)}</td><td class="f-off">${esc(numFmt(v))}</td><td>${copyBtn(String(v), 'copy')}</td></tr>`).join('');
+  const mapRows = Object.entries(w).map(([k, v]) => {
+    const f = byNorm.get(schemaNorm(k));
+    return `<tr><td>${esc(k)}</td><td class="mono" style="font-size:11.5px">${f ? esc(f.name) : '<span class="dim">not in schemas.json</span>'}</td>`
+      + `<td class="f-off" style="white-space:nowrap">${f ? hexValue(f.offset) : ''}</td><td class="dim" style="font-family:var(--sans)">${f ? esc(f.type || '') : ''}</td>`
+      + `<td>${f ? copyBtn(hexValue(f.offset), 'copy') : ''}</td></tr>`;
+  }).join('');
+  return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
+    <div>
+      <div class="mono" style="padding:7px 16px 3px;font-size:11px;color:var(--ink-faint)">vdata values · ${esc(w.name)}</div>
+      <table class="fields"><thead><tr><th>Key</th><th style="width:110px">Value</th><th style="width:64px"></th></tr></thead>
+        <tbody>${statRows}</tbody></table>
+    </div>
+    <div>
+      <div class="mono" style="padding:7px 16px 3px;font-size:11px;color:var(--ink-faint)">
+        ${cls ? `${esc(cls.c.name)} · ${esc(cls.mod)} · size ${hexValue(cls.c.size)} · ${fields.length} fields <button type="button" class="crumb-hop" data-goto-cls="${esc(cls.c.name)}" data-goto-mod="${esc(cls.mod)}">open in Classes →</button>` : 'CCSWeaponBaseVData not in schemas.json'}
+      </div>
+      <table class="fields"><thead><tr><th>Key</th><th>Schema field</th><th style="width:82px">Offset</th><th>Type</th><th style="width:58px"></th></tr></thead>
+        <tbody>${mapRows}</tbody></table>
+    </div>
+  </div>`;
+}
 function renderWeapons() {
-  setTitle('Weapons', `${WP?.weapon_count || 0} weapons`);
-  const q = state.q.toLowerCase();
-  const rows = (WP?.weapons || []).filter(w => mq(w.name));
-  $body.innerHTML = `<div class="ov-wrap"><table class="plain"><thead><tr><th>Name</th><th>Damage</th><th>Pen</th><th>Armor</th><th>Range</th><th>RngMod</th><th>Cycle</th><th>Price</th><th>Clip</th><th>Spread</th></tr></thead><tbody>
-    ${rows.map(w => `<tr><td class="mono">${esc(w.name)}</td><td>${w.damage}</td><td>${w.penetration}</td><td>${w.armor_ratio}</td><td>${w.range}</td><td>${w.range_modifier}</td><td>${w.cycle_time}</td><td>${w.price}</td><td>${w.max_clip1}</td><td>${w.spread}</td></tr>`).join('') || '<tr><td class="empty">no weapons (run dump in a match)</td></tr>'}
-    </tbody></table></div>`;
+  if (state.wpType == null) state.wpType = loadView('weapons:type', 'all');
+  const all = (WP?.weapons || []).map(w => ({ ...w, type: weaponTypeLabel(w.weapon_type) }));
+  const counts = new Map();
+  all.forEach(w => counts.set(w.type, (counts.get(w.type) || 0) + 1));
+  const types = [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a) || a.localeCompare(b));
+  const rows = all.filter(w =>
+    (state.wpType === 'all' || w.type === state.wpType) &&
+    (!state.item || w.name === state.item) &&
+    mq(w.name, w.type, String(w.damage ?? '')));
+  const vdata = classLookup('CCSWeaponBaseVData', 'client.dll');
+  setTitle('Weapons', `${rows.length} of ${all.length} weapons`);
+  const p = paged(rows);
+  $body.innerHTML = `
+    <div class="ov-wrap" style="padding-bottom:0">
+      <div class="sec-hero"><div class="sec-eyebrow">/data/weapons/weapons.json · CCSWeaponBaseVData</div>
+        <div class="sec-h1">Weapons <span class="dim">live vdata — click a row for values + schema backing</span></div></div>
+      <div class="stats">
+        <div class="stat ok" style="--stat-accent:var(--yellow)"><div class="num">${all.length}</div><div class="lbl">weapons</div></div>
+        <div class="stat ok" style="--stat-accent:var(--accent)"><div class="num">${types.length}</div><div class="lbl">weapon types</div></div>
+        <div class="stat ok" style="--stat-accent:var(--accent2)"><div class="num">${vdata ? (vdata.c.fields || []).length : 0}</div><div class="lbl">vdata fields</div></div>
+        <div class="stat ok" style="--stat-accent:var(--ink-dim)"><div class="num">${WP?.build_number ?? '—'}</div><div class="lbl">dumped on build</div></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="count"><b>${rows.length}</b> / ${all.length} weapons${state.item ? ` · weapon <b>${esc(state.item)}</b>` : ''}</div>
+      <div class="filters"><span class="f-lbl">type</span>
+        <button class="pill ${state.wpType === 'all' ? 'on' : ''}" data-wp-type="all">All (${all.length})</button>
+        ${types.map(t => `<button class="pill ${state.wpType === t ? 'on' : ''}" data-wp-type="${esc(t)}">${esc(t)} (${counts.get(t)})</button>`).join('')}
+        <input class="search" type="search" data-tab-search placeholder="search weapon / type" value="${esc(state.q)}">
+      </div>
+    </div>
+    <table class="list">
+      <thead><tr><th>Name</th><th>Type</th><th>Damage</th><th>HS ×</th><th>Armor</th><th>Pen</th><th>Range</th><th>Cycle</th><th>Price</th><th>Clip</th><th>Spread</th><th></th></tr></thead>
+      <tbody>
+      ${p.rows.map(w => `
+        <tr data-wp-row="${esc(w.name)}" style="cursor:pointer">
+          <td class="name">${esc(w.name)}</td>
+          <td><span class="chip">${esc(w.type)}</span></td>
+          <td class="mono">${numFmt(w.damage)}</td>
+          <td class="mono">${numFmt(w.headshot_multiplier)}</td>
+          <td class="mono">${numFmt(w.armor_ratio)}</td>
+          <td class="mono">${numFmt(w.penetration)}</td>
+          <td class="mono">${numFmt(w.range)}</td>
+          <td class="mono">${numFmt(w.cycle_time)}</td>
+          <td class="mono">${w.price ?? '—'}</td>
+          <td class="mono">${w.max_clip1 ?? '—'}</td>
+          <td class="mono">${numFmt(w.spread)}</td>
+          <td class="dim">▸</td>
+        </tr>
+        <tr data-wp-det="${esc(w.name)}" style="display:none"><td colspan="12" style="background:var(--panel2)">${weaponDetail(w)}</td></tr>`).join('')
+        || '<tr><td colspan="12" class="empty">no weapons (run the dump in a match)</td></tr>'}
+      </tbody>
+    </table>${pagerHTML(p)}
+    <div class="dim" style="padding:11px 20px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.7">
+      ${esc(WP?.note || '')} · type labels resolve through the <span class="mono">CSWeaponType</span> enum in /data/schemas/schemas.json ·
+      click a row to expand its vdata values next to the schema field and offset behind each one.
+    </div>`;
+  $body.querySelector('.toolbar').addEventListener('click', e => {
+    const b = e.target.closest('[data-wp-type]');
+    if (!b) return;
+    state.wpType = b.dataset.wpType; state.page = 1; saveView('weapons:type', state.wpType); renderMain();
+  });
+  const tb = $body.querySelector('.list tbody');
+  if (tb) tb.addEventListener('click', e => {
+    if (e.target.closest('[data-copy]') || e.target.closest('[data-goto-cls]')) return;
+    const main = e.target.closest('[data-wp-row]');
+    if (!main) return;
+    try {
+      const det = tb.querySelector(`[data-wp-det="${CSS.escape(main.dataset.wpRow)}"]`);
+      if (det) det.style.display = det.style.display === 'none' ? '' : 'none';
+    } catch {}
+  });
+  $body.querySelectorAll('[data-goto-cls]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); gotoClass(b.dataset.gotoCls, b.dataset.gotoMod); }));
+  bindTabSearch();
+  bindPager($body);
 }
 
 /* ---------- game events ---------- */
@@ -1856,34 +2449,215 @@ function renderGameEvents() {
 }
 
 /* ---------- entities ---------- */
+function entityDetail(e) {
+  const base = classLookup('C_BaseEntity', 'client.dll');
+  const want = ['m_pGameSceneNode', 'm_iMaxHealth', 'm_iHealth', 'm_lifeState', 'm_iTeamNum'];
+  const fields = base ? (base.c.fields || []).filter(f => want.includes(f.name)) : [];
+  const hit = schemaMatchFor(e.classname);
+  const stats = [['index', e.index], ['classname', e.classname], ['kind', e.kind], ['health', e.health],
+    ['max_health', e.max_health], ['team', e.team], ['origin', Array.isArray(e.origin) ? JSON.stringify(e.origin) : 'null']]
+    .map(([k, v]) => `<tr><td>${esc(k)}</td><td class="f-off">${esc(v == null ? 'null' : v)}</td></tr>`).join('');
+  return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+    <div>
+      <div class="mono" style="padding:7px 16px 3px;font-size:11px;color:var(--ink-faint)">snapshot values · index ${e.index}</div>
+      <table class="fields"><thead><tr><th>Key</th><th>Value</th></tr></thead><tbody>${stats}</tbody></table>
+    </div>
+    <div>
+      <div class="mono" style="padding:7px 16px 3px;font-size:11px;color:var(--ink-faint)">
+        ${base ? `${esc(base.c.name)} · ${esc(base.mod)} · offsets the dumper reads <button type="button" class="crumb-hop" data-goto-cls="${esc(base.c.name)}" data-goto-mod="${esc(base.mod)}">open in Classes →</button>` : 'C_BaseEntity not in schemas.json'}
+      </div>
+      <table class="fields"><thead><tr><th>Field</th><th style="width:88px">Offset</th><th>Type</th><th style="width:58px"></th></tr></thead>
+        <tbody>${fields.map(f => `<tr><td>${esc(f.name)}</td><td class="f-off" style="white-space:nowrap">${hexValue(f.offset)}</td><td class="dim" style="font-family:var(--sans)">${esc(f.type || '')}</td><td>${copyBtn(hexValue(f.offset), 'copy')}</td></tr>`).join('')
+          || '<tr><td class="empty" colspan="4">no fields</td></tr>'}</tbody></table>
+      <div class="mono" style="padding:7px 16px 3px;font-size:11px;color:var(--ink-faint)">designer name → schema class</div>
+      <div style="padding:0 16px 10px;font-size:12px">${hit
+        ? `<span class="crumb" style="display:inline-flex;gap:3px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--ink-faint)">${esc(hit.c.name)}${classChain(hit.c, hit.mod).map(h => ` <span class="dim">→</span> ${h.mod
+            ? `<button type="button" class="crumb-hop" data-goto-cls="${esc(h.name)}" data-goto-mod="${esc(h.mod)}" title="open ${esc(h.name)}${h.size != null ? ` · ${hexValue(h.size)}` : ''} in ${esc(h.mod)}">${esc(h.name)}</button>`
+            : `<span class="dim" title="not present in this dump">${esc(h.name)}</span>`}`).join('')} <span class="dim">→ root</span></span>
+          <span class="dim mono" style="font-size:11px;margin-left:8px">${esc(hit.mod)} · ${(hit.c.fields || []).length} fields${hit.c.size != null ? ' · size ' + hexValue(hit.c.size) : ''} · <button type="button" class="crumb-hop" data-goto-cls="${esc(hit.c.name)}" data-goto-mod="${esc(hit.mod)}">open in Classes →</button></span>`
+        : '<span class="dim">no schema class matches this designer name — the entity lives outside the schema dump.</span>'}</div>
+    </div>
+  </div>`;
+}
 function renderEntities() {
-  setTitle('Entities', `${EN.entities?.length || 0} entities`);
-  const rows = (EN.entities || []).filter(ent => mq(ent.classname, ent.index));
-  $body.innerHTML = `<div class="ov-wrap"><table class="plain"><thead><tr><th>Index</th><th>Classname</th><th>Health</th><th>Team</th></tr></thead><tbody>
-    ${rows.map(e => `<tr><td class="addr">${e.index}</td><td class="mono">${esc(e.classname)}</td><td>${e.health ?? '-'}</td><td>${e.team ?? '-'}</td></tr>`).join('') || '<tr><td class="empty">no entities (run dump in-game)</td></tr>'}
-    </tbody></table></div>`;
+  if (state.entKind == null) state.entKind = loadView('entities:kind', 'all');
+  const all = entityRows().map(e => ({ ...e, kind: entityKind(e.classname) }));
+  const kinds = new Map();
+  all.forEach(e => kinds.set(e.kind, (kinds.get(e.kind) || 0) + 1));
+  const classes = new Map();
+  all.forEach(e => classes.set(e.classname, (classes.get(e.classname) || 0) + 1));
+  const rows = all.filter(e =>
+    (state.entKind === 'all' || e.kind === state.entKind) &&
+    (!state.item || e.classname === state.item) &&
+    mq(e.classname, e.kind, String(e.index ?? '')));
+  setTitle('Entities', `${rows.length} of ${all.length} entities`);
+  const p = paged(rows);
+  $body.innerHTML = `
+    <div class="ov-wrap" style="padding-bottom:0">
+      <div class="sec-hero"><div class="sec-eyebrow">/data/entities/entities.json · CGameEntitySystem</div>
+        <div class="sec-h1">Entities <span class="dim">live snapshot — click a row for schema backing</span></div></div>
+      <div class="stats">
+        <div class="stat ok" style="--stat-accent:var(--green)"><div class="num">${all.length}</div><div class="lbl">entities</div></div>
+        <div class="stat ok" style="--stat-accent:var(--accent)"><div class="num">${classes.size}</div><div class="lbl">classes</div></div>
+        <div class="stat ok" style="--stat-accent:var(--accent2)"><div class="num">${kinds.size}</div><div class="lbl">kinds</div></div>
+        <div class="stat ok" style="--stat-accent:var(--ink-dim)"><div class="num">${EN.build_number ?? '—'}</div><div class="lbl">dumped on build</div></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="count"><b>${rows.length}</b> / ${all.length} entities · <b>${classes.size}</b> classes${state.item ? ` · class <b>${esc(state.item)}</b>` : ''}</div>
+      <div class="filters"><span class="f-lbl">kind</span>
+        <button class="pill ${state.entKind === 'all' ? 'on' : ''}" data-ent-kind="all">All (${all.length})</button>
+        ${[...kinds.keys()].sort().map(k => `<button class="pill ${state.entKind === k ? 'on' : ''}" data-ent-kind="${esc(k)}">${esc(k)} (${kinds.get(k)})</button>`).join('')}
+        <input class="search" type="search" data-tab-search placeholder="search classname / kind" value="${esc(state.q)}">
+      </div>
+    </div>
+    <table class="list">
+      <thead><tr><th style="width:72px">Index</th><th>Class</th><th style="width:112px">Kind</th><th style="width:110px">Health</th><th style="width:104px">Team</th><th>Origin</th><th style="width:36px"></th></tr></thead>
+      <tbody>
+      ${p.rows.map(e => `
+        <tr data-ent-row="${e.index}" style="cursor:pointer">
+          <td class="addr">${e.index}</td>
+          <td class="name">${esc(e.classname)}</td>
+          <td><span class="chip">${esc(e.kind)}</span></td>
+          <td class="mono" style="${e.health === 0 ? 'color:var(--ink-faint)' : ''}">${e.health == null ? '—' : `${e.health}${e.max_health ? ' / ' + e.max_health : ''}`}</td>
+          <td>${teamCell(e.team)}</td>
+          <td class="dim mono" style="font-size:11.5px">${originCell(e.origin)}</td>
+          <td class="dim">▸</td>
+        </tr>
+        <tr data-ent-det="${e.index}" style="display:none"><td colspan="7" style="background:var(--panel2)">${entityDetail(e)}</td></tr>`).join('')
+        || '<tr><td colspan="7" class="empty">no entities (run the dump in-game)</td></tr>'}
+      </tbody>
+    </table>${pagerHTML(p)}
+    <div class="dim" style="padding:11px 20px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.7">
+      ${esc(EN.note || '')} · <span class="mono">kind</span> is derived from the designer name · health / team / origin are read from
+      <span class="mono">C_BaseEntity</span> schema offsets, so logic and non-spatial entities report null.
+    </div>`;
+  $body.querySelector('.toolbar').addEventListener('click', e => {
+    const b = e.target.closest('[data-ent-kind]');
+    if (!b) return;
+    state.entKind = b.dataset.entKind; state.page = 1; saveView('entities:kind', state.entKind); renderMain();
+  });
+  const tb = $body.querySelector('.list tbody');
+  if (tb) tb.addEventListener('click', e => {
+    if (e.target.closest('[data-copy]') || e.target.closest('[data-goto-cls]')) return;
+    const main = e.target.closest('[data-ent-row]');
+    if (!main) return;
+    try {
+      const det = tb.querySelector(`[data-ent-det="${CSS.escape(main.dataset.entRow)}"]`);
+      if (det) det.style.display = det.style.display === 'none' ? '' : 'none';
+    } catch {}
+  });
+  $body.querySelectorAll('[data-goto-cls]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); gotoClass(b.dataset.gotoCls, b.dataset.gotoMod); }));
+  bindTabSearch();
+  bindPager($body);
 }
 
 /* ---------- engine structs ---------- */
+const ENGINE_OPEN_KEY = 'cs2sdk:engine:open';
+let ENGINE_OPEN = null;
+function engineOpenSet(structs) {
+  if (ENGINE_OPEN) return ENGINE_OPEN;
+  let set = null;
+  try { const raw = localStorage.getItem(ENGINE_OPEN_KEY); if (raw) set = new Set(JSON.parse(raw)); } catch {}
+  if (!set) set = structs.length <= 3 ? new Set(structs.map(s => s.name)) : new Set();
+  ENGINE_OPEN = set;
+  return set;
+}
+function enginePersistOpen() {
+  try { localStorage.setItem(ENGINE_OPEN_KEY, JSON.stringify([...ENGINE_OPEN])); } catch {}
+}
+/* constexpr header snippet in the spirit of upstream's include/engine/*.h */
+function engineCpp(s) {
+  const v = x => String(x ?? '');
+  const L = [`// ${s.name} - CS2 build ${EG.build_number ?? '?'} - engine struct`];
+  L.push(`namespace ${s.name} {`);
+  if (s.size) L.push(`    inline constexpr std::size_t kSize = ${v(s.size)};`);
+  if (s.instance_rva) L.push(`    inline constexpr std::ptrdiff_t kInstance_rva = ${v(s.instance_rva)};${s.instance ? ` // ${v(s.instance)}` : ''}`);
+  for (const fn of (s.functions || [])) {
+    const id = v(fn.name).replace(/[^A-Za-z0-9_]/g, '_');
+    L.push(`    inline constexpr std::ptrdiff_t k${id}_rva = ${v(fn.rva)};${fn.pattern ? ` // pattern ${v(fn.pattern)}` : ''}`);
+  }
+  for (const f of (s.fields || [])) {
+    const note = [f.type, f.note].filter(Boolean).join(' - ');
+    L.push(`    inline constexpr std::ptrdiff_t ${v(f.name)} = ${v(f.offset)};${note ? ` // ${note}` : ''}`);
+  }
+  L.push('}');
+  return L.join('\n');
+}
+/* resolve a struct function to its IDA pattern: fn.pattern when the dump ships one,
+   otherwise a patterns.json lookup by (unqualified) function name. */
+function enginePatternTxt(s, fn) {
+  if (fn.pattern) return { txt: fn.pattern, bytes: true };
+  const list = patternsList || [];
+  const hit = list.find(p => p.name === fn.name)
+    || list.find(p => p.name === `${s.name}_${fn.name}`)
+    || list.find(p => p.name && p.name.endsWith('_' + fn.name));
+  const pat = hit && (hit.pattern_synth || hit.pattern);
+  return pat ? { txt: pat, bytes: true } : { txt: fn.name, bytes: false };
+}
 function renderEngine() {
-  setTitle('Engine', `${EG.structs?.length || 0} structs`);
-  const q = state.q.toLowerCase();
-  const cards = (EG.structs || []).filter(s => mq(s.name, s.module, s.desc));
+  const structs = EG.structs || [];
+  const modOf = s => s.module || 'unspecified';
+  const mod = state.engineMod || '';
+  const mods = [...new Set(structs.map(modOf))].sort();
+  const q = (state.q || '').trim().toLowerCase();
+  const toks = q ? q.split(/\s+/) : [];
+  const hay = s => [s.name, s.module, s.desc,
+    ...(s.fields || []).map(f => `${f.name} ${f.type || ''} ${f.note || ''}`),
+    ...(s.functions || []).map(f => `${f.name} ${f.rva || ''}`)].join(' ').toLowerCase();
+  const cards = structs.filter(s =>
+    (!mod || modOf(s) === mod) && (!q || toks.every(t => hay(s).includes(t))));
+  const open = engineOpenSet(structs);
   const p = paged(cards);
-  $body.innerHTML = `<div class="grid2">${p.rows.map(s => `
-    <div class="card" data-card>
-      <div class="card-head">${esc(s.name)}<span class="meta">${esc(s.module || '')}</span></div>
-      <div class="card-body">
+  const fieldTotal = cards.reduce((n, s) => n + (s.fields || []).length, 0);
+  setTitle('Engine', `${cards.length} of ${structs.length} structs`);
+  $body.innerHTML = `
+    <div class="toolbar">
+      <div class="count"><b>${cards.length}</b> / ${structs.length} structs · <b>${fieldTotal}</b> fields${EG.build_number ? ` · build ${EG.build_number}` : ''}</div>
+      <div class="filters">
+        <span class="f-lbl">module</span>
+        <button class="pill ${mod === '' ? 'on' : ''}" data-eng-mod="">all</button>
+        ${mods.map(m => `<button class="pill ${mod === m ? 'on' : ''}" data-eng-mod="${esc(m)}">${esc(m)} (${structs.filter(s => modOf(s) === m).length})</button>`).join('')}
+      </div>
+    </div>
+    <div class="grid2">${p.rows.map(s => engineCard(s, open.has(s.name))).join('') || '<div class="empty">no structs</div>'}</div>${pagerHTML(p)}`;
+  $body.querySelectorAll('[data-eng-mod]').forEach(b => b.addEventListener('click', () => {
+    state.engineMod = b.dataset.engMod || ''; state.page = 1; renderMain();
+  }));
+  bindCards(document);
+  $body.querySelectorAll('[data-struct] .card-head').forEach(head => head.addEventListener('click', () => {
+    const name = head.closest('[data-struct]').dataset.struct;
+    if (open.has(name)) open.delete(name); else open.add(name);
+    enginePersistOpen();
+  }));
+  bindPager($body);
+  /* probe the drop-in header so a struct without a checked-in .h never renders a live link */
+  $body.querySelectorAll('[data-hdr]').forEach(el => {
+    const base = el.dataset.hdr;
+    const file = '/data/engine/' + base;
+    revealDownload(el, file, `<a class="pill" href="${esc(dataUrl(file))}" download="${esc(base)}" style="text-decoration:none">⬇ ${esc(base)}</a>`);
+  });
+}
+function engineCard(s, isOpen) {
+  const base = s.name.toLowerCase() + '.h';
+  const hasHdr = ENGINE_HDRS.includes('/data/engine/' + base);
+  return `
+    <div class="card${isOpen ? ' open' : ''}" data-card data-struct="${esc(s.name)}">
+      <div class="card-head">${esc(s.name)}<span class="meta">${esc(s.module || '')}${s.size ? ` · ${esc(s.size)}` : ''}</span></div>
+      <div class="card-body"${isOpen ? ' style="max-height:none"' : ''}>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line)">
+          ${copyBtn(engineCpp(s), 'copy as C++')}
+          ${hasHdr ? `<span class="pill" data-hdr="${esc(base)}" aria-disabled="true" style="opacity:.45;cursor:wait;font-size:11px">⬇ header…</span>` : '<span class="dim" style="font-size:11px">no checked-in header</span>'}
+          ${s.instance_rva ? `<span class="dim" style="margin-left:auto;font-size:11px">instance <span class="addr">${esc(s.instance_rva)}</span></span>` : ''}
+        </div>
         ${s.desc ? `<div class="dim" style="padding:8px 12px;font-size:11.5px;border-bottom:1px solid var(--line);line-height:1.5">${esc(s.desc)}</div>` : ''}
         ${s.instance ? `<div class="mono" style="padding:8px 12px;font-size:11px;color:var(--yellow);border-bottom:1px solid var(--line)">▸ ${esc(s.instance)}</div>` : ''}
         <table class="fields"><thead><tr><th>Field</th><th>Offset</th><th>Type</th><th>Note</th></tr></thead><tbody>
         ${(s.fields || []).map(f => `<tr><td>${esc(f.name)}</td><td class="f-off">${esc(f.offset || '')}</td><td class="f-type">${esc(f.type || '')}</td><td class="dim" style="font-family:var(--sans)">${esc(f.note || '')}</td></tr>`).join('') || '<tr><td class="empty" colspan="4">no fields</td></tr>'}
         </tbody></table>
-        ${(s.functions && s.functions.length) ? `<div style="padding:6px 12px;border-top:1px solid var(--line)"><span class="f-lbl" style="font-size:10.5px;letter-spacing:.06em">FUNCTIONS</span> ${s.functions.map(fn => `<span class="chip" style="border-color:var(--accent-line);color:var(--accent)">${esc(fn.name)} ${esc(fn.rva ?? '')}</span>`).join('')}</div>` : ''}
+        ${(s.functions && s.functions.length) ? `<div style="padding:6px 12px;border-top:1px solid var(--line)"><span class="f-lbl" style="font-size:10.5px;letter-spacing:.06em">FUNCTIONS</span> ${s.functions.map(fn => { const pt = enginePatternTxt(s, fn); return `<span class="chip" style="border-color:var(--accent-line);color:var(--accent)" title="${esc(pt.txt)}">${esc(fn.name)} ${esc(fn.rva ?? '')}</span>${copyBtn(pt.txt, pt.bytes ? 'copy pattern' : 'copy name')}`; }).join(' ')}</div>` : ''}
       </div>
-    </div>`).join('') || '<div class="empty">no structs</div>'}</div>${pagerHTML(p)}`;
-  bindCards(document);
-  bindPager($body);
+    </div>`;
 }
 
 /* ---------- CSGO / CS2 comparison ---------- */
@@ -2159,60 +2933,146 @@ function featSideHTML(f, which) {
 }
 
 /* ---------- download ---------- */
+/* Canonical lowercase download paths. Every literal below must exist case-exactly
+   as a git-tracked file under site/public/data — enforced by
+   site/scripts/check-downloads.js. */
+const ENGINE_HDRS = [
+  '/data/engine/cbaseusercmdexecutionnotes.h',
+  '/data/engine/cbaseusercmdpb.h',
+  '/data/engine/cconvar.h',
+  '/data/engine/ccsgoinput.h',
+  '/data/engine/ccsgousercmdpb.h',
+  '/data/engine/ccsplayer_movementservices.h',
+  '/data/engine/ceconitemdefinition.h',
+  '/data/engine/ceconitemschema.h',
+  '/data/engine/ceconitemsystem.h',
+  '/data/engine/centitymsg.h',
+  '/data/engine/cinbuttonstate.h',
+  '/data/engine/cinbuttonstatepb.h',
+  '/data/engine/cmsg_cvars.h',
+  '/data/engine/cmsg_cvars_cvar.h',
+  '/data/engine/cmsgplayerinfo.h',
+  '/data/engine/cmsgqangle.h',
+  '/data/engine/cmsgquaternion.h',
+  '/data/engine/cmsgrgba.h',
+  '/data/engine/cmsgtransform.h',
+  '/data/engine/cmsgvector.h',
+  '/data/engine/cmsgvector2d.h',
+  '/data/engine/cnetmsg_debugoverlay.h',
+  '/data/engine/cnetmsg_nop.h',
+  '/data/engine/cnetmsg_setconvar.h',
+  '/data/engine/cnetmsg_signonstate.h',
+  '/data/engine/cnetmsg_spawngroup_load.h',
+  '/data/engine/cnetmsg_spawngroup_loadcompleted.h',
+  '/data/engine/cnetmsg_spawngroup_manifestupdate.h',
+  '/data/engine/cnetmsg_spawngroup_setcreationtick.h',
+  '/data/engine/cnetmsg_spawngroup_unload.h',
+  '/data/engine/cnetmsg_splitscreenuser.h',
+  '/data/engine/cnetmsg_stringcmd.h',
+  '/data/engine/cnetmsg_tick.h',
+  '/data/engine/cnetworkgameclient.h',
+  '/data/engine/cpaintkit.h',
+  '/data/engine/csgoinputhistoryentrypb.h',
+  '/data/engine/csgointerpolationinfopb.h',
+  '/data/engine/csgointerpolationinfopb_cl.h',
+  '/data/engine/csgousercmdpb.h',
+  '/data/engine/csubtickmovestep.h',
+  '/data/engine/csvcmsg_gameevent.h',
+  '/data/engine/csvcmsg_gameevent_key_t.h',
+  '/data/engine/csvcmsg_gamesessionconfiguration.h',
+  '/data/engine/csvcmsglist_gameevents.h',
+  '/data/engine/cusercmd.h',
+  '/data/engine/cusercmdbasepb.h',
+  '/data/engine/cviewsetup.h',
+];
+const SCHEMA_HDRS = [
+  '/data/schemas/animationsystem_dll.hpp',
+  '/data/schemas/client_dll.hpp',
+  '/data/schemas/engine2_dll.hpp',
+  '/data/schemas/host_dll.hpp',
+  '/data/schemas/materialsystem2_dll.hpp',
+  '/data/schemas/networksystem_dll.hpp',
+  '/data/schemas/panorama_dll.hpp',
+  '/data/schemas/particles_dll.hpp',
+  '/data/schemas/pulse_system_dll.hpp',
+  '/data/schemas/rendersystemdx11_dll.hpp',
+  '/data/schemas/resourcesystem_dll.hpp',
+  '/data/schemas/scenesystem_dll.hpp',
+  '/data/schemas/schemasystem_dll.hpp',
+  '/data/schemas/server_dll.hpp',
+  '/data/schemas/soundsystem_dll.hpp',
+  '/data/schemas/steamaudio_dll.hpp',
+  '/data/schemas/vphysics2_dll.hpp',
+  '/data/schemas/worldrenderer_dll.hpp',
+];
 function renderDownload() {
   setTitle('Download', '');
   // Available files from the dump
   const files = [
-    { name: 'Patterns', file: 'data/Patterns/patterns.json', desc: `${P.found || 0} patterns across all modules`, icon: '🔍' },
-    { name: 'Offsets', file: 'data/offsets/offsets.json', desc: `${countOffsetEntries()} verified live offsets`, icon: '📐' },
-    { name: 'Interfaces', file: 'data/interfaces/vtables.json', desc: 'VTable definitions and interface registrations', icon: '🔌' },
-    { name: 'ConVars', file: 'data/convars/convars.json', desc: `${CV.convar_count || 0} console variables`, icon: '⚙️' },
-    { name: 'Schemas', file: 'data/schemas/schemas.json', desc: 'Schema class and enum definitions', icon: '📋' },
-    { name: 'Game Events', file: 'data/gameevents/gameevents.json', desc: 'Game event definitions and keys', icon: '⚡' },
-    { name: 'Weapons', file: 'data/weapons/weapons.json', desc: 'Weapon stats and properties', icon: '🔫' },
-    { name: 'Buttons', file: 'data/buttons.json', desc: 'Input button definitions', icon: '🎮' },
-    { name: 'Entities', file: 'data/entities/entities.json', desc: 'Entity class definitions', icon: '🧩' },
-    { name: 'Protobufs', file: 'data/protobufs/protobufs.json', desc: 'Protobuf message definitions', icon: '📦' },
-    { name: 'Engine Structs', file: 'data/engine/engine_structs.json', desc: 'Non-schema engine struct layouts', icon: '🔧' },
-    { name: 'Verified Features', file: 'data/verified_features.json', desc: 'Feature verification data', icon: '✅' },
-    { name: 'Manifest', file: 'data/manifest.json', desc: 'Build manifest with metadata', icon: '📄' },
-    { name: 'Snapshot', file: 'data/snapshot.json', desc: 'Full dump snapshot (all data combined)', icon: '💾' },
-    { name: 'Comparison', file: 'data/comparison.json', desc: 'CS2SDK vs Fatality CSGO comparison', icon: '📊' },
-  ];
-  // C header files
+    { name: 'Patterns', file: '/data/patterns/patterns.json', dataKey: 'patterns', group: 'Patterns', desc: `${P.found || 0} patterns across all modules`, icon: '🔍' },
+    { name: 'Engine Structs', file: '/data/engine/engine_structs.json', dataKey: 'engine', group: 'Engine structs', desc: `${EG.struct_count || (EG.structs || []).length} non-schema engine struct layouts`, icon: '🔧' },
+    { name: 'Offsets', file: '/data/offsets/offsets.json', dataKey: 'offsets', group: 'Offsets & SDK headers', desc: `${countOffsetEntries()} verified live offsets`, icon: '📐' },
+    { name: 'Schemas', file: '/data/schemas/schemas.json', dataKey: 'schemas', group: 'Offsets & SDK headers', desc: 'Schema class and enum definitions', icon: '📋' },
+    { name: 'Interfaces', file: '/data/interfaces/vtables.json', group: 'Interfaces & protobufs', desc: 'VTable definitions and interface registrations', icon: '🔌' },
+    { name: 'Protobufs', file: '/data/protobufs/protobufs.json', dataKey: 'protobufs', group: 'Interfaces & protobufs', desc: 'Protobuf message definitions', icon: '📦' },
+    { name: 'ConVars', file: '/data/convars/convars.json', dataKey: 'convars', group: 'Runtime data', desc: `${CV.convar_count || 0} console variables`, icon: '⚙️' },
+    { name: 'Game Events', file: '/data/gameevents/gameevents.json', dataKey: 'gameevents', group: 'Runtime data', desc: 'Game event definitions and keys', icon: '⚡' },
+    { name: 'Weapons', file: '/data/weapons/weapons.json', dataKey: 'weapons', group: 'Runtime data', desc: 'Weapon stats and properties', icon: '🔫' },
+    { name: 'Buttons', file: '/data/buttons.json', dataKey: 'buttons', group: 'Runtime data', desc: 'Input button definitions', icon: '🎮' },
+    { name: 'Entities', file: '/data/entities/entities.json', dataKey: 'entities', group: 'Runtime data', desc: 'Entity class definitions', icon: '🧩' },
+    { name: 'Verified Features', file: '/data/verified_features.json', probe: true, group: 'Runtime data', desc: 'Feature verification data', icon: '✅' },
+    { name: 'Manifest', file: '/data/manifest.json', dataKey: 'manifest', group: 'Runtime data', desc: 'Build manifest with metadata', icon: '📄' },
+    { name: 'Snapshot', file: '/data/snapshot.json', probe: true, group: 'Runtime data', desc: 'Full dump snapshot (all data combined)', icon: '💾' },
+    { name: 'Comparison', file: '/data/comparison.json', dataKey: 'comparison', group: 'Runtime data', desc: 'CS2SDK vs Fatality CSGO comparison', icon: '📊' },
+    { name: 'Build Info', file: '/data/_build.json', probe: true, group: 'Runtime data', desc: 'Build metadata (number, generated_at)', icon: '🧾' },
+  ].map(f => ({ ...f, available: f.probe ? false : (!f.dataKey || DATA[f.dataKey] != null) }));
+  const hdr = (file, group, desc, icon) => ({ name: file.split('/').pop(), file, group, desc, icon });
+  // Header files are only enabled after a successful HEAD probe.
   const headers = [
-    { name: 'Patterns (.hpp)', file: 'data/Patterns/patterns.hpp', desc: 'Pattern scan headers', icon: '📝' },
-    { name: 'Offsets (.hpp)', file: 'data/offsets/offsets.hpp', desc: 'Offset definitions header', icon: '📝' },
-    { name: 'ConVars (.hpp)', file: 'data/convars/convars.hpp', desc: 'Console variable header', icon: '📝' },
-    { name: 'Interfaces (.hpp)', file: 'data/interfaces/interfaces.hpp', desc: 'Interface registration header', icon: '📝' },
-    { name: 'Schemas (.hpp)', file: 'data/schemas/client_dll.hpp', desc: 'Schema classes header (client.dll)', icon: '📝' },
-    { name: 'Protobufs (.hpp)', file: 'data/protobufs/protobufs.hpp', desc: 'Protobuf message header', icon: '📝' },
-  ];
+    hdr('/data/patterns/patterns.hpp', 'Patterns', 'Pattern scan header (IDA byte format)', '📝'),
+    ...ENGINE_HDRS.map(u => hdr(u, 'Engine structs', 'Engine struct drop-in header', '📄')),
+    ...SCHEMA_HDRS.map(u => hdr(u, 'Offsets & SDK headers', `Schema classes — ${u.split('/').pop().replace('_dll.hpp', '')}.dll`, '📝')),
+    hdr('/data/offsets/offsets.hpp', 'Offsets & SDK headers', 'Resolved RVAs, cs2::offsets namespaces', '📝'),
+    hdr('/data/impl/entity_system.hpp', 'Offsets & SDK headers', 'Entity-system helpers (CS2_GetEntityByIndex)', '📝'),
+    hdr('/data/convars/convars.hpp', 'Runtime data', 'Console variable header', '📝'),
+    hdr('/data/interfaces/interfaces.hpp', 'Interfaces & protobufs', 'Interface registration header', '📝'),
+    hdr('/data/protobufs/protobufs.hpp', 'Interfaces & protobufs', 'Protobuf message header', '📝'),
+  ].map(f => ({ ...f, available: false }));
+  const snapshotFile = '/data/snapshot.json';
+  const snapshotHtml = `<a class="pill" href="${esc(dataUrl(snapshotFile))}" data-download="${snapshotFile}" download="cs2-sdk-snapshot.json" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">⬇ Download snapshot.json</a>`;
+  const GROUPS = ['Patterns', 'Engine structs', 'Offsets & SDK headers', 'Runtime data', 'Interfaces & protobufs'];
+  const all = [...files, ...headers];
+  const incSnippet = [
+    '#include "cs2.hpp"      // single-include SDK amalgamation',
+    '#include "patterns.hpp" // byte patterns (IDA format)',
+    '#include "offsets.hpp"  // resolved RVAs (cs2::offsets)',
+  ].join('\n');
+  const jsonSnippet = "const { patterns } = await (await fetch('/data/patterns/patterns.json')).json(); // patterns[] → { name, module, rva, pattern }";
   $body.innerHTML = `
     <div class="ov-wrap">
-      <div class="section-title">JSON Data Files</div>
-      <div class="download-grid">${files.map(f => `
-        <a class="dl-card" href="${f.file}" download="${f.file.split('/').pop()}" style="text-decoration:none;color:inherit">
-          <div class="dl-icon">${f.icon}</div>
-          <div class="dl-info"><div class="dl-name">${f.name}</div><div class="dl-desc">${f.desc}</div></div>
-          <div class="dl-action">⬇</div>
-        </a>`).join('')}
-      </div>
-      <div class="section-title">C++ Headers</div>
-      <div class="download-grid">${headers.map(f => `
-        <a class="dl-card" href="${f.file}" download="${f.file.split('/').pop()}" style="text-decoration:none;color:inherit">
-          <div class="dl-icon">${f.icon}</div>
-          <div class="dl-info"><div class="dl-name">${f.name}</div><div class="dl-desc">${f.desc}</div></div>
-          <div class="dl-action">⬇</div>
-        </a>`).join('')}
-      </div>
+      ${GROUPS.map(g => {
+        const items = all.filter(f => f.group === g);
+        if (!items.length) return '';
+        return `<div class="section-title">${esc(g)} <span class="dim">${items.length} files</span></div>
+      <div class="download-grid">${items.map(f => downloadCard(f)).join('')}</div>`;
+      }).join('')}
       <div class="section-title">Full Dump</div>
       <div style="padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg)">
         <div style="font-size:13px;color:var(--ink);margin-bottom:6px">📦 Complete dump snapshot</div>
         <div style="font-size:11.5px;color:var(--ink-dim);margin-bottom:10px">All data combined in a single JSON file (~1.3MB)</div>
-        <a class="pill" href="data/snapshot.json" download="cs2-sdk-snapshot.json" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">⬇ Download snapshot.json</a>
+        <span class="pill" id="snapshot-download" aria-disabled="true" style="opacity:.45;cursor:not-allowed">⬇ Download snapshot.json · unavailable</span>
       </div>
+      <div class="section-title">Use in your project</div>
+      <div class="code-box"><code style="white-space:pre-wrap">${esc(incSnippet)}</code>${copyBtn(incSnippet, 'copy includes')}</div>
+      <div class="code-box"><code style="white-space:pre-wrap">${esc(jsonSnippet)}</code>${copyBtn(jsonSnippet, 'copy snippet')}</div>
     </div>`;
+  const unavailableCards = [...$body.querySelectorAll('.dl-card.unavailable[data-download]')];
+  [...files, ...headers].forEach(f => {
+    if (f.available) return;
+    const card = unavailableCards.find(el => el.dataset.download === f.file);
+    revealDownload(card, f.file, bytes => downloadCard({ ...f, available: true, bytes }));
+  });
+  revealDownload($body.querySelector('#snapshot-download'), snapshotFile, snapshotHtml);
 }
 function countOffsetEntries() {
   let n = 0; for (const m of Object.values(O || {})) n += Object.keys(m || {}).length; return n;

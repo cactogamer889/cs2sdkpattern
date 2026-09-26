@@ -1,4 +1,4 @@
-// cmsgquaternion.h  ·  CS2 build 14183  ·  cs2-sdk.com
+// cmsgquaternion.h  ·  CS2 build 14184  ·  cs2-sdk.com
 // Quaternion protobuf message (x, y, z, w). Used in CMsgTransform.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

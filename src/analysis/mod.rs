@@ -24,6 +24,7 @@ mod protobufs;
 pub mod rtti;
 pub mod rtti_scan;
 mod schemas;
+pub mod schema_lookup;
 mod vtables;
 pub mod weapons;
 

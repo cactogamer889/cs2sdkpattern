@@ -2902,7 +2902,7 @@
   {
     "name": "m_activeLightParticleIndex",
     "normalized": "m active light particle index",
-    "value": "7952",
+    "value": "7968",
     "module": "client.dll",
     "context": "C_C4",
     "source": "schemas/schemas.json",
@@ -7502,7 +7502,7 @@
   {
     "name": "m_bBombPlacedAnimation",
     "normalized": "m b bomb placed animation",
-    "value": "7968",
+    "value": "7984",
     "module": "client.dll",
     "context": "C_C4",
     "source": "schemas/schemas.json",
@@ -7532,7 +7532,7 @@
   {
     "name": "m_bBombPlanted",
     "normalized": "m b bomb planted",
-    "value": "8011",
+    "value": "8027",
     "module": "client.dll",
     "context": "C_C4",
     "source": "schemas/schemas.json",
@@ -7852,7 +7852,7 @@
   {
     "name": "m_bCanBePickedUp",
     "normalized": "m b can be picked up",
-    "value": "6952",
+    "value": "6960",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -8312,7 +8312,7 @@
   {
     "name": "m_bClearWeaponIdentifyingUGC",
     "normalized": "m b clear weapon identifying ugc",
-    "value": "6936",
+    "value": "6944",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -8352,7 +8352,7 @@
   {
     "name": "m_bClientPredictDelete",
     "normalized": "m b client predict delete",
-    "value": "7952",
+    "value": "7968",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -9732,7 +9732,7 @@
   {
     "name": "m_bDidGroundScorch",
     "normalized": "m b did ground scorch",
-    "value": "11833",
+    "value": "11841",
     "module": "server.dll",
     "context": "CSmokeGrenadeProjectile",
     "source": "schemas/schemas.json",
@@ -10842,7 +10842,7 @@
   {
     "name": "m_bDroppedNearBuyZone",
     "normalized": "m b dropped near buy zone",
-    "value": "4052",
+    "value": "4056",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -10852,7 +10852,7 @@
   {
     "name": "m_bDroppedNearBuyZone",
     "normalized": "m b dropped near buy zone",
-    "value": "6760",
+    "value": "6764",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -12282,7 +12282,7 @@
   {
     "name": "m_bExplodeFromInferno",
     "normalized": "m b explode from inferno",
-    "value": "11832",
+    "value": "11840",
     "module": "server.dll",
     "context": "CSmokeGrenadeProjectile",
     "source": "schemas/schemas.json",
@@ -12722,7 +12722,7 @@
   {
     "name": "m_bFirstAttack",
     "normalized": "m b first attack",
-    "value": "7952",
+    "value": "7968",
     "module": "client.dll",
     "context": "C_Knife",
     "source": "schemas/schemas.json",
@@ -16602,7 +16602,7 @@
   {
     "name": "m_bIsHeldByPlayer",
     "normalized": "m b is held by player",
-    "value": "7954",
+    "value": "7970",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -17032,7 +17032,7 @@
   {
     "name": "m_bIsPlantingViaUse",
     "normalized": "m b is planting via use",
-    "value": "7969",
+    "value": "7985",
     "module": "client.dll",
     "context": "C_C4",
     "source": "schemas/schemas.json",
@@ -17832,7 +17832,7 @@
   {
     "name": "m_bJumpThrow",
     "normalized": "m b jump throw",
-    "value": "7956",
+    "value": "7972",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -17872,7 +17872,7 @@
   {
     "name": "m_bJustPulledPin",
     "normalized": "m b just pulled pin",
-    "value": "8096",
+    "value": "8112",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -19122,7 +19122,7 @@
   {
     "name": "m_bMagazineRemoved",
     "normalized": "m b magazine removed",
-    "value": "8000",
+    "value": "8016",
     "module": "client.dll",
     "context": "C_WeaponCZ75a",
     "source": "schemas/schemas.json",
@@ -19732,7 +19732,7 @@
   {
     "name": "m_bNeedsBoltAction",
     "normalized": "m b needs bolt action",
-    "value": "7981",
+    "value": "7997",
     "module": "client.dll",
     "context": "C_CSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -21592,7 +21592,7 @@
   {
     "name": "m_bPinPulled",
     "normalized": "m b pin pulled",
-    "value": "7955",
+    "value": "7971",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -21762,7 +21762,7 @@
   {
     "name": "m_bPlayedArmingBeeps",
     "normalized": "m b played arming beeps",
-    "value": "8004",
+    "value": "8020",
     "module": "client.dll",
     "context": "C_C4",
     "source": "schemas/schemas.json",
@@ -22912,7 +22912,7 @@
   {
     "name": "m_bRedraw",
     "normalized": "m b redraw",
-    "value": "7953",
+    "value": "7969",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -22922,7 +22922,7 @@
   {
     "name": "m_bRedraw",
     "normalized": "m b redraw",
-    "value": "7953",
+    "value": "7969",
     "module": "client.dll",
     "context": "C_WeaponBaseItem",
     "source": "schemas/schemas.json",
@@ -22975,6 +22975,26 @@
     "value": "4740",
     "module": "client.dll",
     "context": "C_ClientRagdoll",
+    "source": "schemas/schemas.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "m_bReloadHeldSinceStart",
+    "normalized": "m b reload held since start",
+    "value": "4040",
+    "module": "server.dll",
+    "context": "CCSWeaponBase",
+    "source": "schemas/schemas.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "m_bReloadHeldSinceStart",
+    "normalized": "m b reload held since start",
+    "value": "6748",
+    "module": "client.dll",
+    "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
     "line": 0,
     "raw": ""
@@ -24392,7 +24412,7 @@
   {
     "name": "m_bSequenceInProgress",
     "normalized": "m b sequence in progress",
-    "value": "7952",
+    "value": "7968",
     "module": "client.dll",
     "context": "C_WeaponBaseItem",
     "source": "schemas/schemas.json",
@@ -25200,6 +25220,16 @@
     "raw": ""
   },
   {
+    "name": "m_bSilentReloadStatPending",
+    "normalized": "m b silent reload stat pending",
+    "value": "4035",
+    "module": "server.dll",
+    "context": "CCSWeaponBase",
+    "source": "schemas/schemas.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "m_bSimulate",
     "normalized": "m b simulate",
     "value": "0",
@@ -25352,7 +25382,7 @@
   {
     "name": "m_bSmokeEffectSpawned",
     "normalized": "m b smoke effect spawned",
-    "value": "5033",
+    "value": "5034",
     "module": "client.dll",
     "context": "C_SmokeGrenadeProjectile",
     "source": "schemas/schemas.json",
@@ -25362,7 +25392,7 @@
   {
     "name": "m_bSmokeVolumeDataReceived",
     "normalized": "m b smoke volume data received",
-    "value": "5032",
+    "value": "5033",
     "module": "client.dll",
     "context": "C_SmokeGrenadeProjectile",
     "source": "schemas/schemas.json",
@@ -26012,7 +26042,7 @@
   {
     "name": "m_bStartedArming",
     "normalized": "m b started arming",
-    "value": "7960",
+    "value": "7976",
     "module": "client.dll",
     "context": "C_C4",
     "source": "schemas/schemas.json",
@@ -26962,7 +26992,7 @@
   {
     "name": "m_bThrowAnimating",
     "normalized": "m b throw animating",
-    "value": "7957",
+    "value": "7973",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -27302,7 +27332,7 @@
   {
     "name": "m_bUIWeapon",
     "normalized": "m b uiweapon",
-    "value": "6938",
+    "value": "6946",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -28722,7 +28752,7 @@
   {
     "name": "m_bVisualsDataSet",
     "normalized": "m b visuals data set",
-    "value": "6937",
+    "value": "6945",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -28982,7 +29012,7 @@
   {
     "name": "m_bWasActiveWeaponWhenDropped",
     "normalized": "m b was active weapon when dropped",
-    "value": "6968",
+    "value": "6976",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -29072,7 +29102,7 @@
   {
     "name": "m_bWasOwnedByCT",
     "normalized": "m b was owned by ct",
-    "value": "7012",
+    "value": "7020",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -29092,7 +29122,7 @@
   {
     "name": "m_bWasOwnedByTerrorist",
     "normalized": "m b was owned by terrorist",
-    "value": "7013",
+    "value": "7021",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -35402,7 +35432,7 @@
   {
     "name": "m_donated",
     "normalized": "m donated",
-    "value": "7004",
+    "value": "7012",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -35832,7 +35862,7 @@
   {
     "name": "m_eActiveLightEffect",
     "normalized": "m e active light effect",
-    "value": "7956",
+    "value": "7972",
     "module": "client.dll",
     "context": "C_C4",
     "source": "schemas/schemas.json",
@@ -38332,7 +38362,7 @@
   {
     "name": "m_entitySpottedState",
     "normalized": "m entity spotted state",
-    "value": "7976",
+    "value": "7992",
     "module": "client.dll",
     "context": "C_C4",
     "source": "schemas/schemas.json",
@@ -39322,7 +39352,7 @@
   {
     "name": "m_fArmedTime",
     "normalized": "m f armed time",
-    "value": "7964",
+    "value": "7980",
     "module": "client.dll",
     "context": "C_C4",
     "source": "schemas/schemas.json",
@@ -39492,7 +39522,7 @@
   {
     "name": "m_fDropTime",
     "normalized": "m f drop time",
-    "value": "8088",
+    "value": "8104",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -39702,7 +39732,7 @@
   {
     "name": "m_fFireTime",
     "normalized": "m f fire time",
-    "value": "8000",
+    "value": "8016",
     "module": "client.dll",
     "context": "C_WeaponTaser",
     "source": "schemas/schemas.json",
@@ -40062,7 +40092,7 @@
   {
     "name": "m_fLastShotTime",
     "normalized": "m f last shot time",
-    "value": "7008",
+    "value": "7016",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -40502,7 +40532,7 @@
   {
     "name": "m_fPinPullTime",
     "normalized": "m f pin pull time",
-    "value": "8092",
+    "value": "8108",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -41042,7 +41072,7 @@
   {
     "name": "m_fThrowTime",
     "normalized": "m f throw time",
-    "value": "7960",
+    "value": "7976",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -55812,7 +55842,7 @@
   {
     "name": "m_flLastBounce",
     "normalized": "m fl last bounce",
-    "value": "2992",
+    "value": "2996",
     "module": "server.dll",
     "context": "CSmokeGrenadeProjectile",
     "source": "schemas/schemas.json",
@@ -56082,7 +56112,7 @@
   {
     "name": "m_flLastLOSTraceFailureTime",
     "normalized": "m fl last lostrace failure time",
-    "value": "7400",
+    "value": "7416",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -56212,7 +56242,7 @@
   {
     "name": "m_flLastShakeTime",
     "normalized": "m fl last shake time",
-    "value": "7516",
+    "value": "7532",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -60642,7 +60672,7 @@
   {
     "name": "m_flNextAttackRenderTimeOffset",
     "normalized": "m fl next attack render time offset",
-    "value": "4056",
+    "value": "4060",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -60652,7 +60682,7 @@
   {
     "name": "m_flNextAttackRenderTimeOffset",
     "normalized": "m fl next attack render time offset",
-    "value": "6764",
+    "value": "6768",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -60692,7 +60722,7 @@
   {
     "name": "m_flNextClientFireBulletTime",
     "normalized": "m fl next client fire bullet time",
-    "value": "7016",
+    "value": "7024",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -60702,7 +60732,7 @@
   {
     "name": "m_flNextClientFireBulletTime_Repredict",
     "normalized": "m fl next client fire bullet time repredict",
-    "value": "7020",
+    "value": "7028",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -60732,7 +60762,7 @@
   {
     "name": "m_flNextHoldFrac",
     "normalized": "m fl next hold frac",
-    "value": "8104",
+    "value": "8120",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -71182,7 +71212,7 @@
   {
     "name": "m_flThrowStrength",
     "normalized": "m fl throw strength",
-    "value": "7968",
+    "value": "7984",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -73432,7 +73462,7 @@
   {
     "name": "m_flWatTickOffset",
     "normalized": "m fl wat tick offset",
-    "value": "7496",
+    "value": "7512",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -73562,7 +73592,7 @@
   {
     "name": "m_flWeaponActionPlaybackRate",
     "normalized": "m fl weapon action playback rate",
-    "value": "4040",
+    "value": "4044",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -73572,7 +73602,7 @@
   {
     "name": "m_flWeaponActionPlaybackRate",
     "normalized": "m fl weapon action playback rate",
-    "value": "6748",
+    "value": "6752",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -75042,7 +75072,7 @@
   {
     "name": "m_fllastSimulationTime",
     "normalized": "m fllast simulation time",
-    "value": "2996",
+    "value": "3000",
     "module": "server.dll",
     "context": "CSmokeGrenadeProjectile",
     "source": "schemas/schemas.json",
@@ -80222,7 +80252,7 @@
   {
     "name": "m_hPrevOwner",
     "normalized": "m h prev owner",
-    "value": "6960",
+    "value": "6968",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -81082,7 +81112,7 @@
   {
     "name": "m_hSwitchToWeaponAfterThrow",
     "normalized": "m h switch to weapon after throw",
-    "value": "8108",
+    "value": "8124",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -82672,7 +82702,7 @@
   {
     "name": "m_iBurstShotsRemaining",
     "normalized": "m i burst shots remaining",
-    "value": "7956",
+    "value": "7972",
     "module": "client.dll",
     "context": "C_CSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -84262,7 +84292,7 @@
   {
     "name": "m_iIronSightMode",
     "normalized": "m i iron sight mode",
-    "value": "7280",
+    "value": "7296",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -84822,7 +84852,7 @@
   {
     "name": "m_iMostRecentTeamNumber",
     "normalized": "m i most recent team number",
-    "value": "4048",
+    "value": "4052",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -84832,7 +84862,7 @@
   {
     "name": "m_iMostRecentTeamNumber",
     "normalized": "m i most recent team number",
-    "value": "6756",
+    "value": "6760",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -85322,7 +85352,7 @@
   {
     "name": "m_iOriginalTeamNumber",
     "normalized": "m i original team number",
-    "value": "4044",
+    "value": "4048",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -85332,7 +85362,7 @@
   {
     "name": "m_iOriginalTeamNumber",
     "normalized": "m i original team number",
-    "value": "6752",
+    "value": "6756",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -86182,7 +86212,7 @@
   {
     "name": "m_iSilencerBodygroup",
     "normalized": "m i silencer bodygroup",
-    "value": "7960",
+    "value": "7976",
     "module": "client.dll",
     "context": "C_CSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -87112,7 +87142,7 @@
   {
     "name": "m_inPrecache",
     "normalized": "m in precache",
-    "value": "7980",
+    "value": "7996",
     "module": "client.dll",
     "context": "C_CSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -88162,7 +88192,7 @@
   {
     "name": "m_IronSightController",
     "normalized": "m iron sight controller",
-    "value": "7104",
+    "value": "7120",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -99572,7 +99602,7 @@
   {
     "name": "m_nCustomEconReloadEventId",
     "normalized": "m n custom econ reload event id",
-    "value": "6940",
+    "value": "6948",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -100732,7 +100762,7 @@
   {
     "name": "m_nDropTick",
     "normalized": "m n drop tick",
-    "value": "6964",
+    "value": "6972",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -107012,7 +107042,7 @@
   {
     "name": "m_nLastAttackTick",
     "normalized": "m n last attack tick",
-    "value": "8004",
+    "value": "8020",
     "module": "client.dll",
     "context": "C_WeaponTaser",
     "source": "schemas/schemas.json",
@@ -109372,7 +109402,7 @@
   {
     "name": "m_nNextHoldTick",
     "normalized": "m n next hold tick",
-    "value": "8100",
+    "value": "8116",
     "module": "client.dll",
     "context": "C_BaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -113172,7 +113202,7 @@
   {
     "name": "m_nRevolverCylinderIdx",
     "normalized": "m n revolver cylinder idx",
-    "value": "7984",
+    "value": "8000",
     "module": "client.dll",
     "context": "C_CSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -114960,6 +114990,26 @@
     "raw": ""
   },
   {
+    "name": "m_nSmokeLightProbeRegen",
+    "normalized": "m n smoke light probe regen",
+    "value": "2992",
+    "module": "server.dll",
+    "context": "CSmokeGrenadeProjectile",
+    "source": "schemas/schemas.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "m_nSmokeLightProbeRegen",
+    "normalized": "m n smoke light probe regen",
+    "value": "5032",
+    "module": "client.dll",
+    "context": "C_SmokeGrenadeProjectile",
+    "source": "schemas/schemas.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "m_nSmoothDir",
     "normalized": "m n smooth dir",
     "value": "24",
@@ -115582,7 +115632,7 @@
   {
     "name": "m_nSpotRules",
     "normalized": "m n spot rules",
-    "value": "8000",
+    "value": "8016",
     "module": "client.dll",
     "context": "C_C4",
     "source": "schemas/schemas.json",
@@ -120282,7 +120332,7 @@
   {
     "name": "m_nextPrevOwnerUseTime",
     "normalized": "m next prev owner use time",
-    "value": "6956",
+    "value": "6964",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -135272,7 +135322,7 @@
   {
     "name": "m_silencedModelIndex",
     "normalized": "m silenced model index",
-    "value": "7976",
+    "value": "7992",
     "module": "client.dll",
     "context": "C_CSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -155572,7 +155622,7 @@
   {
     "name": "m_zoomLevel",
     "normalized": "m zoom level",
-    "value": "7952",
+    "value": "7968",
     "module": "client.dll",
     "context": "C_CSWeaponBaseGun",
     "source": "schemas/schemas.json",

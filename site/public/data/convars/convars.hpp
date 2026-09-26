@@ -1,5 +1,5 @@
 // convars.hpp — CS2 ConVar / ConCommand catalogue (auto-generated)
-// build: 14183
+// build: 14184
 // 4110 convars, 1185 commands. Read-only snapshot of the tier0 CCvar registry.
 #pragma once
 
@@ -606,7 +606,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_prediction_savedata_postentitypacketreceived           bool     false                 FCVAR_CLIENTDLL|FCVAR_RELEASE  // Experimental optimization.  If you are reading this in 2026, please delete this convar.
 // cl_predictioncopy_runs                                    bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_prefer_lefthanded                                      bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Left handed preference
-// cl_promoted_settings_acknowledged                         string   1:1790267700472       FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// cl_promoted_settings_acknowledged                         string   1:1790288031056       FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // cl_quickinventory_filename                                string   radial_quickinvento…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // cl_quickinventory_lastinv                                 bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // cl_quickinventory_line_update_speed                       float32  65                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
@@ -1718,7 +1718,7 @@ If the server is behind NAT, y
 // mp_shorthanded_cash_bonus_round_delay                     int32    2                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // number of previous rounds that a team needs to have been shorthanded before they are eligible for the short-handed bonus
 // mp_solid_enemies                                          int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How solid are enemies: 0 = transparent; 1 = fully solid
 // mp_solid_teammates                                        int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How solid are teammates: 0 = transparent; 1 = fully solid; 2 = can stand on top of heads
-// mp_spawnprotectiontime                                    int32    5                     FCVAR_GAMEDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Kick players who team-kill within this many seconds of a round restart.
+// mp_spawnprotectiontime                                    int32    5                     FCVAR_GAMEDLL|FCVAR_RELEASE  // Kick players who team-kill within this many seconds of a round restart.
 // mp_spectators_max                                         int32    2                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How many spectators are allowed in a match.
 // mp_starting_losses                                        int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines what the initial loss streak is.
 // mp_startmoney                                             int32    800                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // amount of money each player gets when they reset
@@ -1729,9 +1729,9 @@ If the server is behind NAT, y
 // mp_t_default_secondary                                    string   weapon_glock          FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // The default secondary (pistol) weapon that the Ts will spawn with
 // mp_tagging_scale                                          float32  1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Scalar for player tagging modifier when hit. Lower values for greater tagging.
 // mp_taser_recharge_time                                    float32  30                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines recharge time for taser. -1 = disabled.
-// mp_td_dmgtokick                                           int32    300                   FCVAR_GAMEDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // The damage threshhold players have to exceed in a match to get kicked.
-// mp_td_dmgtowarn                                           int32    200                   FCVAR_GAMEDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // The damage threshhold players have to exceed in a match to get warned that they are about to be kicked.
-// mp_td_spawndmgthreshold                                   int32    50                    FCVAR_GAMEDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // The damage threshold players have to exceed at the start of the round to be warned/kick.
+// mp_td_dmgtokick                                           int32    300                   FCVAR_GAMEDLL|FCVAR_RELEASE  // The damage threshhold players have to exceed in a match to get kicked.
+// mp_td_dmgtowarn                                           int32    200                   FCVAR_GAMEDLL|FCVAR_RELEASE  // The damage threshhold players have to exceed in a match to get warned that they are about to be kicked.
+// mp_td_spawndmgthreshold                                   int32    50                    FCVAR_GAMEDLL|FCVAR_RELEASE  // The damage threshold players have to exceed at the start of the round to be warned/kick.
 // mp_team_intro_time                                        float32  6.5                   FCVAR_GAMEDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // How many seconds for team intro
 // mp_team_intro_type                                        string   auto                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // none, normal, wingman, rush, or auto (implies normal if mp_halftime is set, none otherwise)
 // mp_team_timeout_max                                       int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Number of timeouts each team gets per match.

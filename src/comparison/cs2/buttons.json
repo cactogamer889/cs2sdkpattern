@@ -2,7 +2,7 @@
   {
     "name": "attack",
     "normalized": "attack",
-    "value": "35831872",
+    "value": "35848384",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -12,7 +12,7 @@
   {
     "name": "attack2",
     "normalized": "attack2",
-    "value": "35832016",
+    "value": "35848528",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -22,7 +22,7 @@
   {
     "name": "back",
     "normalized": "back",
-    "value": "35832592",
+    "value": "35849104",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -32,7 +32,7 @@
   {
     "name": "duck",
     "normalized": "duck",
-    "value": "35833312",
+    "value": "35849824",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -42,7 +42,7 @@
   {
     "name": "forward",
     "normalized": "forward",
-    "value": "35832448",
+    "value": "35848960",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -52,7 +52,7 @@
   {
     "name": "jump",
     "normalized": "jump",
-    "value": "35833168",
+    "value": "35849680",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -62,7 +62,7 @@
   {
     "name": "left",
     "normalized": "left",
-    "value": "35832736",
+    "value": "35849248",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -72,7 +72,7 @@
   {
     "name": "lookatweapon",
     "normalized": "lookatweapon",
-    "value": "39262640",
+    "value": "39279312",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -82,7 +82,7 @@
   {
     "name": "reload",
     "normalized": "reload",
-    "value": "35831728",
+    "value": "35848240",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -92,7 +92,7 @@
   {
     "name": "right",
     "normalized": "right",
-    "value": "35832880",
+    "value": "35849392",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -102,7 +102,7 @@
   {
     "name": "showscores",
     "normalized": "showscores",
-    "value": "39262352",
+    "value": "39279024",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -112,7 +112,7 @@
   {
     "name": "sprint",
     "normalized": "sprint",
-    "value": "35831584",
+    "value": "35848096",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -122,7 +122,7 @@
   {
     "name": "turnleft",
     "normalized": "turnleft",
-    "value": "35832160",
+    "value": "35848672",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -132,7 +132,7 @@
   {
     "name": "turnright",
     "normalized": "turnright",
-    "value": "35832304",
+    "value": "35848816",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -142,7 +142,7 @@
   {
     "name": "use",
     "normalized": "use",
-    "value": "35833024",
+    "value": "35849536",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",
@@ -152,7 +152,7 @@
   {
     "name": "zoom",
     "normalized": "zoom",
-    "value": "39262496",
+    "value": "39279168",
     "module": "client.dll",
     "context": "",
     "source": "buttons.json",

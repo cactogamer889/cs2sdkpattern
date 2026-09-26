@@ -1,4 +1,4 @@
-﻿//! Multi-language emitters for resolved patterns.
+//! Multi-language emitters for resolved patterns.
 //!
 //! We already emit a hand-formatted [`patterns.json`].  This module adds
 //! sibling files in the same set of languages the offset pass produces
@@ -12,7 +12,7 @@
 //! runtime, which is build-portable and avoids leaking absolute
 //! addresses into compiled artefacts.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use super::PatternHit;
 
@@ -26,8 +26,12 @@ fn grouped<'a>(hits: &'a [PatternHit]) -> BTreeMap<&'a str, Vec<&'a PatternHit>>
         out.entry(h.module.as_str()).or_default().push(h);
     }
     for v in out.values_mut() {
-        v.sort_by(|a, b| a.name.cmp(&b.name));
-        v.dedup_by(|a, b| a.name == b.name);
+        v.sort_by(|a, b| {
+            a.name
+                .cmp(&b.name)
+                .then(a.rva.cmp(&b.rva))
+                .then(a.pattern.cmp(&b.pattern))
+        });
     }
     out
 }
@@ -41,7 +45,11 @@ fn ident(name: &str) -> String {
             s.push('_');
         }
     }
-    if s.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) {
+    if s.chars()
+        .next()
+        .map(|c| c.is_ascii_digit())
+        .unwrap_or(false)
+    {
         s.insert(0, '_');
     }
     s
@@ -87,12 +95,22 @@ pub fn render_hpp(hits: &[PatternHit]) -> String {
     s.push_str("namespace pattern {\n");
     for (module, items) in grouped(hits) {
         s.push_str(&format!("    namespace {} {{\n", module_ident(&module)));
-        for h in &items {
-            let Some(pattern) = emit_pattern(h) else { continue };
+        let emitted: Vec<_> = items
+            .iter()
+            .copied()
+            .filter(|hit| emit_pattern(hit).is_some())
+            .collect();
+        for (hit, identifier) in emitted.iter().zip(unique_idents(&emitted)) {
+            let pattern = emit_pattern(hit).expect("filtered hit must emit a pattern");
+            if !hit.aliases.is_empty() {
+                s.push_str(&format!(
+                    "        // Pattern: {}; aliases: {}\n",
+                    hit.name,
+                    hit.aliases.join(", ")
+                ));
+            }
             s.push_str(&format!(
-                "        inline constexpr std::string_view {} = \"{}\";\n",
-                ident(&h.name),
-                pattern,
+                "        inline constexpr std::string_view {identifier} = \"{pattern}\";\n"
             ));
         }
         s.push_str("    }\n");
@@ -101,3 +119,54 @@ pub fn render_hpp(hits: &[PatternHit]) -> String {
     s
 }
 
+fn unique_idents(hits: &[&PatternHit]) -> Vec<String> {
+    let mut next_suffix = BTreeMap::<String, usize>::new();
+    let mut used = BTreeSet::new();
+    let mut identifiers = Vec::with_capacity(hits.len());
+
+    for hit in hits {
+        let base = ident(&hit.name);
+        let suffix = next_suffix.entry(base.clone()).or_insert(1);
+        let mut identifier = base.clone();
+        while used.contains(&identifier) {
+            *suffix += 1;
+            identifier = format!("{base}_{}", *suffix);
+        }
+        used.insert(identifier.clone());
+        identifiers.push(identifier);
+    }
+    identifiers
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{PatternHit, render_hpp};
+
+    fn found(name: &str, aliases: &[&str]) -> PatternHit {
+        PatternHit {
+            name: name.into(),
+            aliases: aliases.iter().copied().map(str::to_owned).collect(),
+            module: "client.dll".into(),
+            found: true,
+            rva: Some(0x1000),
+            pattern: "90 90".into(),
+            ..PatternHit::default()
+        }
+    }
+
+    #[test]
+    fn writer_preserves_duplicate_names_and_aliases() {
+        let output = render_hpp(&[
+            found("Duplicate", &["AliasOne", "AliasTwo"]),
+            found("Duplicate", &[]),
+        ]);
+
+        assert!(output.contains("Duplicate = \"90 90\";"));
+        assert!(output.contains("Duplicate_2 = \"90 90\";"));
+        assert!(output.contains("Pattern: Duplicate; aliases: AliasOne, AliasTwo"));
+        assert_eq!(
+            output.matches("inline constexpr std::string_view").count(),
+            2
+        );
+    }
+}

@@ -1,2 +1,0 @@
-ptr at 0x1AF1810
-table 0x1AF1810..0x1AF1818 count=1

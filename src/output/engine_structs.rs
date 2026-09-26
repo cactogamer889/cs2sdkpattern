@@ -5,8 +5,11 @@
 //! from client.dll and emitted as `engine/engine_structs.json` plus a drop-in
 //! `.h` per struct.
 //!
-//! These are hand-curated constants (like `verified_features`), not read from
-//! live memory — struct layouts aren't values. Re-verify after a CS2 update.
+//! These are hand-curated *field* constants (like `verified_features`), not
+//! read from live memory — struct layouts aren't values. Function and
+//! instance *addresses*, however, are resolved from this run's pattern pass
+//! by pattern name at emit time (never hardcoded): a miss emits
+//! `null` / `// … did not resolve`, never a stale constant.
 
 use serde_json::json;
 
@@ -18,14 +21,22 @@ pub struct EField {
 }
 pub struct EFunc {
     pub name: &'static str,
-    pub rva: u32,
+    /// Pattern-database entry resolved from this run's pattern pass **by
+    /// name** (upstream practice — never a hardcoded RVA). `None` = the
+    /// database carries no pattern for this function yet.
+    pub pattern: Option<&'static str>,
 }
 pub struct EStruct {
     pub name: &'static str,
     pub module: &'static str,
     pub desc: &'static str,
-    /// RVA of the global that holds a pointer to the instance, if any.
-    pub instance_rva: Option<u32>,
+    /// `sizeof` when hand-verified (emitted as `"0x98"`-style hex, or `null`
+    /// when unknown).
+    pub size: Option<u32>,
+    /// Pattern-database entry whose resolved RVA identifies the instance /
+    /// owning global, resolved from this run's pattern pass. `None` = no
+    /// database pattern covers it.
+    pub instance_pattern: Option<&'static str>,
     pub instance_note: &'static str,
     pub fields: &'static [EField],
     pub functions: &'static [EFunc],
@@ -48,9 +59,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     // ═══════════════════════════════════════════════════════════════
     EStruct {
         name: "CMsgVector",
+        size: Some(0x28),
         module: "protobuf",
         desc: "Generic 3D vector protobuf message. Base type used by shoot positions, world offsets, and many CS2 network messages. has-bit i: *(uint32_t*)((char*)msg + 0x10) & (1u << i)",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "embedded in many network messages",
         fields: &[
             EField { name: "x", offset: HDR, ty: "float", note: "has-bit 0" },
@@ -62,9 +74,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CMsgVector2D",
+        size: None,
         module: "protobuf",
         desc: "2D vector protobuf message. Has x/y fields.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "embedded in protobuf messages",
         fields: &[
             EField { name: "x", offset: HDR, ty: "float", note: "has-bit 0" },
@@ -74,9 +87,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CMsgQAngle",
+        size: Some(0x28),
         module: "protobuf",
         desc: "Quaternion angle (pitch/yaw/roll) protobuf message. Primary view-angle transport in CBaseUserCmdPB and CSGOInputHistoryEntryPB.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "embedded in CBaseUserCmdPB.viewangles, CSGOInputHistoryEntryPB.view_angles",
         fields: &[
             EField { name: "x", offset: HDR, ty: "float", note: "has-bit 0 — pitch" },
@@ -87,9 +101,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CMsgQuaternion",
+        size: None,
         module: "protobuf",
         desc: "Quaternion protobuf message (x, y, z, w). Used in CMsgTransform.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "embedded in CMsgTransform.orientation",
         fields: &[
             EField { name: "x", offset: HDR, ty: "float", note: "has-bit 0" },
@@ -101,9 +116,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CMsgTransform",
+        size: None,
         module: "protobuf",
         desc: "Position + orientation + scale transform protobuf message.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "embedded in spawn group load messages",
         fields: &[
             EField { name: "position",    offset: HDR,      ty: "CMsgVector*",     note: "has-bit 0" },
@@ -114,9 +130,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CMsgRGBA",
+        size: None,
         module: "protobuf",
         desc: "RGBA color protobuf message (4× int32). Used in CNETMsg_DebugOverlay.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "embedded in CNETMsg_DebugOverlay.colors",
         fields: &[
             EField { name: "r", offset: HDR,      ty: "int32", note: "has-bit 0" },
@@ -128,9 +145,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CMsgPlayerInfo",
+        size: None,
         module: "protobuf",
         desc: "Player identity protobuf message. Carries name, xuid, steamid, userid, fakeplayer, ishltv.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "embedded in CSVCMsg_CmdKeyValues / game event lists",
         fields: &[
             EField { name: "name",       offset: HDR,      ty: "string_t*", note: "has-bit 0 — string" },
@@ -144,9 +162,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CEntityMsg",
+        size: None,
         module: "protobuf",
         desc: "Base entity message — carries a target_entity handle.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "base of entity-targeted protobuf messages",
         fields: &[
             EField { name: "target_entity", offset: HDR, ty: "uint32", note: "has-bit 0 — uint32" },
@@ -159,9 +178,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     // ─────────────────────────────────────────────────────────────
     EStruct {
         name: "CMsg_CVars",
+        size: None,
         module: "protobuf",
         desc: "Container of console-variable key/value pairs. Carried by CNETMsg_SetConVar.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "CNETMsg_SetConVar.convars → +0x18",
         fields: &[
             EField { name: "cvars", offset: HDR, ty: "RepeatedPtrField<CMsg_CVars.CVar>", note: "has-bit 0" },
@@ -170,9 +190,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CMsg_CVars_CVar",
+        size: None,
         module: "protobuf",
         desc: "Single console variable name/value pair inside CMsg_CVars.cvars. No has-bits (proto3 sub-message).",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "element of CMsg_CVars.cvars",
         fields: &[
             EField { name: "name", offset: 0x10, ty: "string_t*", note: "string — no has-bit" },
@@ -185,18 +206,20 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     // ═══════════════════════════════════════════════════════════════
     EStruct {
         name: "CNETMsg_NOP",
+        size: None,
         module: "protobuf",
         desc: "No-operation network message. Empty — just the 0x18 common header.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "no fields",
         fields: &[],
         functions: &[],
     },
     EStruct {
         name: "CNETMsg_SplitScreenUser",
+        size: None,
         module: "protobuf",
         desc: "Split-screen user notification. Tells which local slot a subsequent message applies to.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "sent when splitscreen context changes",
         fields: &[
             EField { name: "slot", offset: HDR, ty: "int32", note: "has-bit 0 — slot index" },
@@ -205,9 +228,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CNETMsg_Tick",
+        size: None,
         module: "protobuf",
         desc: "Server tick synchronization message. The most frequent network message — carries tick number, host timing stats, and HLTV replay state.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "received every server tick",
         fields: &[
             EField { name: "tick",                                offset: HDR,      ty: "uint32", note: "has-bit 1 — server tick" },
@@ -225,9 +249,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CNETMsg_StringCmd",
+        size: None,
         module: "protobuf",
         desc: "Raw console command string sent from client to server. Carries the command text and an optional prediction sync value.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "client sends when executing +forward, say, etc.",
         fields: &[
             EField { name: "command",         offset: HDR,      ty: "string_t*", note: "has-bit 0 — string" },
@@ -237,9 +262,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CNETMsg_SetConVar",
+        size: None,
         module: "protobuf",
         desc: "Console-variable replication message. Wraps a CMsg_CVars carrying all convar changes.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "carries CMsg_CVars",
         fields: &[
             EField { name: "convars", offset: HDR, ty: "CMsg_CVars*", note: "has-bit 0 — message" },
@@ -248,9 +274,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CNETMsg_SignonState",
+        size: None,
         module: "protobuf",
         desc: "Signon/connection state notification from server. Tracks which of the 7 SignonState_t phases the client is in, plus map name, player count, and addons.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "server sends on connection state changes",
         fields: &[
             EField { name: "players_networkids", offset: HDR,      ty: "RepeatedPtrField<string_t>", note: "repeated string — no has-bit" },
@@ -264,9 +291,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CNETMsg_SpawnGroup_Load",
+        size: None,
         module: "protobuf",
         desc: "Spawn-group load message from server. Carries world name, entity filter, manifest, and world offset transform for loading a map or map segment.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "server sends during map load",
         fields: &[
             EField { name: "worldname",              offset: HDR,       ty: "string_t*",  note: "has-bit 0 — string" },
@@ -294,9 +322,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CNETMsg_SpawnGroup_ManifestUpdate",
+        size: None,
         module: "protobuf",
         desc: "Spawn-group manifest update. Sends incremental manifest bytes and handle.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "server sends during streaming",
         fields: &[
             EField { name: "spawngroupmanifest", offset: HDR,      ty: "string_t*", note: "has-bit 0 — bytes" },
@@ -307,9 +336,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CNETMsg_SpawnGroup_SetCreationTick",
+        size: None,
         module: "protobuf",
         desc: "Spawn-group creation tick assignment.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "server sends after load",
         fields: &[
             EField { name: "spawngrouphandle",  offset: HDR,      ty: "uint32", note: "has-bit 0" },
@@ -320,9 +350,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CNETMsg_SpawnGroup_Unload",
+        size: None,
         module: "protobuf",
         desc: "Spawn-group unload notification.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "server sends on group unload",
         fields: &[
             EField { name: "spawngrouphandle", offset: HDR,      ty: "uint32", note: "has-bit 0" },
@@ -333,9 +364,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CNETMsg_SpawnGroup_LoadCompleted",
+        size: None,
         module: "protobuf",
         desc: "Spawn-group load completion acknowledgment.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "server sends when load finishes",
         fields: &[
             EField { name: "spawngrouphandle", offset: HDR, ty: "uint32", note: "has-bit 0" },
@@ -344,9 +376,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CNETMsg_DebugOverlay",
+        size: None,
         module: "protobuf",
         desc: "Debug overlay message carrying vectors, colors, dimensions, times, bools, uint64s, and strings for server-side debug drawing.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "server sends for debug rendering",
         fields: &[
             EField { name: "vectors",    offset: HDR,       ty: "RepeatedPtrField<CMsgVector>", note: "repeated message — no has-bit" },
@@ -366,9 +399,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     // ═══════════════════════════════════════════════════════════════
     EStruct {
         name: "CSVCMsg_GameEvent",
+        size: None,
         module: "protobuf",
         desc: "Single game event from server. Carries eventid, event_name, and a repeated list of key/value pairs.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "server sends for game events (player_death, round_start, ...)",
         fields: &[
             EField { name: "eventid",    offset: HDR,      ty: "int32",  note: "has-bit 0" },
@@ -379,9 +413,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CSVCMsg_GameEvent_key_t",
+        size: None,
         module: "protobuf",
         desc: "Key/value pair inside CSVCMsg_GameEvent.keys. Tagged union: type field selects which val_* is active.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "element of CSVCMsg_GameEvent.keys",
         fields: &[
             EField { name: "type",       offset: HDR + 32, ty: "int32",      note: "has-bit 0 — value type tag" },
@@ -396,9 +431,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CSVCMsgList_GameEvents",
+        size: None,
         module: "protobuf",
         desc: "Batch of game events with per-event tick stamps.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "used in snapshot batching",
         fields: &[
             EField { name: "events", offset: HDR + 8, ty: "RepeatedPtrField<CSVCMsgList_GameEvents.event_t>", note: "has-bit 1 — repeated message" },
@@ -407,9 +443,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CSVCMsg_GameSessionConfiguration",
+        size: None,
         module: "protobuf",
         desc: "Game session configuration from server. Carries hostname, map name, gamemode, tick interval, player limits, and flags (multiplayer, headless, background, transition).",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "server sends during connection setup",
         fields: &[
             EField { name: "hostname",          offset: HDR,       ty: "string_t*", note: "has-bit 0 — string" },
@@ -441,9 +478,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
 
     EStruct {
         name: "CInButtonStatePB",
+        size: Some(0x30),
         module: "protobuf",
         desc: "Protobuf mirror of the native button state inside CBaseUserCmdPB. Three 64-bit masks: buttonstate1 (down), buttonstate2 (queued-down), buttonstate3 (queued-change). Kept in sync by the subtick recorder.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "CBaseUserCmdPB.buttons_pb (+0x38) — POINTER to heap CInButtonStatePB (alloc 0x30), NOT inline",
         fields: &[
             EField { name: "buttonstate1", offset: HDR,      ty: "uint64", note: "has-bit 0 — currently down mask" },
@@ -454,9 +492,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CSubtickMoveStep",
+        size: Some(0x38),
         module: "protobuf",
         desc: "One subtick move step in CBaseUserCmdPB.subtick_moves (arena-backed RepeatedPtrField). Records a single button-edge + fractional server time + optional analog/view deltas so the server can re-simulate precisely.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "element of CBaseUserCmdPB.subtick_moves (+0x18) — sizeof 0x38",
         fields: &[
             EField { name: "button",              offset: HDR,      ty: "uint64", note: "has-bit 0 — button whose edge" },
@@ -471,9 +510,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CBaseUserCmdExecutionNotes",
+        size: None,
         module: "protobuf",
         desc: "Execution notes attached to CBaseUserCmdPB when the command is ignored or filtered.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "CBaseUserCmdPB.execution_notes (+0x48)",
         fields: &[
             EField { name: "ignored_reason", offset: HDR, ty: "string_t*", note: "has-bit 0 — string" },
@@ -482,9 +522,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CBaseUserCmdPB",
+        size: Some(0x88),
         module: "protobuf",
         desc: "Base protobuf user command — carries the subtick move-step list, buttons protobuf, viewangles, and all input scalars (forwardmove, leftmove, upmove, impulse, weaponselect, mousedx/dy). The central struct in CS2's input pipeline. sizeof = 0x88.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "CUserCmdBasePB.base (+0x18), CSGOUserCmdPB.base (+0x30)",
         fields: &[
             EField { name: "subtick_moves",                  offset: HDR,      ty: "RepeatedPtrField<CSubtickMoveStep>", note: "no has-bit — repeated message" },
@@ -511,9 +552,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CUserCmdBasePB",
+        size: None,
         module: "protobuf",
         desc: "Wrapper that holds a pointer to CBaseUserCmdPB. The outermost user-command envelope before CSGOUserCmdPB adds CS2-specific fields.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "protobuf envelope — sizeof 0x20",
         fields: &[
             EField { name: "base", offset: HDR, ty: "CBaseUserCmdPB*", note: "has-bit 0 — message pointer" },
@@ -522,9 +564,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CSGOInterpolationInfoPB",
+        size: Some(0x28),
         module: "protobuf",
         desc: "Server-side interpolation info. Carries source/destination ticks and interpolation fraction.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "embedded in CSGOInputHistoryEntryPB.sv_interp0/1, player_interp",
         fields: &[
             EField { name: "frac",     offset: HDR,      ty: "float", note: "has-bit 0" },
@@ -535,9 +578,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CSGOInterpolationInfoPB_CL",
+        size: None,
         module: "protobuf",
         desc: "Client-side interpolation info. Carries only the interpolation fraction (no tick pair — client derives ticks from render state).",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "embedded in CSGOInputHistoryEntryPB.cl_interp",
         fields: &[
             EField { name: "frac", offset: HDR, ty: "float", note: "has-bit 0" },
@@ -546,9 +590,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CSGOInputHistoryEntryPB",
+        size: Some(0x78),
         module: "protobuf",
         desc: "One input history entry in CSGOUserCmdPB.input_history. Records the view angle, shoot position, target positions for aimbot validation, render/player tick timing, and interpolation state. sizeof = 0x78.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "element of CSGOUserCmdPB.input_history — arena-backed RepeatedPtrField",
         fields: &[
             EField { name: "view_angles",         offset: HDR,       ty: "CMsgQAngle*",              note: "has-bit 0 — message" },
@@ -571,9 +616,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CSGOUserCmdPB",
+        size: Some(0x48),
         module: "protobuf",
         desc: "The top-level CS2 protobuf user command. Contains an input_history repeated field (CSGOInputHistoryEntryPB), a pointer to CBaseUserCmdPB (base), left_hand_desired, attack history indices, and prediction flags. sizeof = 0x48. This is the canonical protobuf user command in CS2's vectorized subtick pipeline.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "embedded in CUserCmd at +0x70 via the protobuf path",
         fields: &[
             EField { name: "input_history",                offset: HDR,      ty: "RepeatedPtrField<CSGOInputHistoryEntryPB>", note: "no has-bit — repeated message" },
@@ -594,9 +640,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
 
     EStruct {
         name: "CCSGOInput",
+        size: None,
         module: "client.dll",
         desc: "Client input singleton — turns raw mouse/keyboard state into the per-tick CUserCmd sent to the server. Not a schema (networked) class.",
-        instance_rva: Some(0x23BA790),
+        instance_pattern: Some("pCSGOInput"),
         instance_note: "(CCSGOInput*)(client.dll + 0x23BA790) — static object embedded at this RVA; the init routine (sub_1800EA030) constructs it in place and its vtable is written to qword_1823BA790",
         fields: &[
             EField { name: "vtable",                offset: 0x000, ty: "void**",    note: "CCSGOInput vftable" },
@@ -614,20 +661,21 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         ],
         // vtable slots (relative to *off_181AFE570): 5=CreateMove, 23=MouseInputEnabled, 76=EnableCursor
         functions: &[
-            EFunc { name: "CreateMove", rva: 0xB1FB80 },
-            EFunc { name: "CreateMove_vtable5", rva: 0xB09570 },
-            EFunc { name: "MouseInputEnabled_vtable23", rva: 0xB18B60 },
-            EFunc { name: "EnableCursor_vtable76", rva: 0x2277D0 },
-            EFunc { name: "GetViewAngles", rva: 0xAD5CA0 },
-            EFunc { name: "SetViewAngles", rva: 0xB24580 },
-            EFunc { name: "GetUserCmd", rva: 0x0 },
+            EFunc { name: "CreateMove", pattern: Some("CreateMove") },
+            EFunc { name: "CreateMove_vtable5", pattern: None },
+            EFunc { name: "MouseInputEnabled_vtable23", pattern: None },
+            EFunc { name: "EnableCursor_vtable76", pattern: None },
+            EFunc { name: "GetViewAngles", pattern: Some("GetViewAngles") },
+            EFunc { name: "SetViewAngles", pattern: Some("SetViewAngles") },
+            EFunc { name: "GetUserCmd", pattern: None },
         ],
     },
     EStruct {
         name: "CUserCmd",
+        size: Some(0x440),
         module: "client.dll",
         desc: "One entry in CCSGOInput's per-command ring buffer (1088 bytes / 0x440 each) — the resolved view angle + button masks CreateMove writes each tick. This is the client working buffer, not the networked protobuf.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "CCSGOInput.m_pUserCmds[i]  (base at CCSGOInput+0xB58, stride 1088)",
         fields: &[
             EField { name: "m_nButtons",             offset: 0x000, ty: "uint64", note: "pressed (down) button mask" },
@@ -643,22 +691,24 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CViewSetup",
+        size: None,
         module: "client.dll",
         desc: "The camera/view description filled each frame (fov, world origin, view angles). Written by OverrideView; read by the renderer. Not a schema class.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "received by OverrideView (client.dll + 0xC987F0) in rdx",
         fields: &[
             EField { name: "m_flFov",         offset: 0x498, ty: "float",  note: "field of view" },
             EField { name: "m_vecOrigin",     offset: 0x4A0, ty: "Vector", note: "world eye origin — x 0x4A0 / y 0x4A4 / z 0x4A8" },
             EField { name: "m_angViewAngles", offset: 0x4B8, ty: "QAngle", note: "view angles — pitch 0x4B8 / yaw 0x4BC / roll 0x4C0" },
         ],
-        functions: &[EFunc { name: "OverrideView", rva: 0xC987F0 }],
+        functions: &[EFunc { name: "OverrideView", pattern: Some("OverrideView") }],
     },
     EStruct {
         name: "CNetworkGameClient",
+        size: None,
         module: "engine2.dll",
         desc: "Client-side network state singleton (engine2) — connection signon state, tick bookkeeping, local player slot, background-map flag. Not a schema class.",
-        instance_rva: Some(0x90D490),
+        instance_pattern: Some("pNetworkGameClient"),
         instance_note: "(CNetworkGameClient*)(engine2.dll + 0x90D490) — resolved by the dwNetworkGameClient signature; also reachable via NetworkSystemService",
         fields: &[
             EField { name: "m_pLocalPlayer",      offset: 0x0F8, ty: "CPlayerSlot", note: "local player slot index" },
@@ -670,17 +720,18 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
             EField { name: "m_nClientTickCount",  offset: 0x378, ty: "int",         note: "client-side predicted tick" },
         ],
         functions: &[
-            EFunc { name: "ClientSidePredict", rva: 0x65C50 },
-            EFunc { name: "ProcessTick", rva: 0x6A2D0 },
-            EFunc { name: "SetSignonState", rva: 0x60740 },
-            EFunc { name: "SendMoveInternal", rva: 0x65130 },
+            EFunc { name: "ClientSidePredict", pattern: Some("ClientSidePredict") },
+            EFunc { name: "ProcessTick", pattern: Some("CNetworkGameClient_ProcessTick") },
+            EFunc { name: "SetSignonState", pattern: Some("Engine_NetworkGameClient_SetSignonState") },
+            EFunc { name: "SendMoveInternal", pattern: None },
         ],
     },
     EStruct {
         name: "CConVar",
+        size: None,
         module: "tier0.dll",
         desc: "A registered console variable (tier0). Header of the CUtlTSHash<CConVar> registry; value union at +0x58 holds the current typed value (float / int / bool / string pointer).",
-        instance_rva: Some(0x3A44F0),
+        instance_pattern: Some("pCvarRegistry"),
         instance_note: "(ICvar*)(tier0.dll + 0x3A44F0) — the VEngineCvar007 interface object; Find() walks registry entries",
         fields: &[
             EField { name: "szName",             offset: 0x000, ty: "const char*", note: "convar name" },
@@ -691,13 +742,14 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
             EField { name: "nFlags",             offset: 0x030, ty: "uint32",      note: "FCVAR_* flags (FCVAR_HIDDEN bit 4, FCVAR_CHEAT bit 14)" },
             EField { name: "value",              offset: 0x058, ty: "CVValue_t",   note: "current value union — read float at 0x58 for numeric convars" },
         ],
-        functions: &[EFunc { name: "Find", rva: 0x0 }],
+        functions: &[EFunc { name: "Find", pattern: None }],
     },
     EStruct {
         name: "CCSPlayer_MovementServices",
+        size: None,
         module: "client.dll",
         desc: "Per-player movement services (CCSPlayer_MovementServices). Holds input button state, duck, ladder, jump/stamina and ground/move vectors. Not a schema singleton — read via CBasePlayerPawn + m_pMovementServices.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "CBasePlayerPawn.m_pMovementServices (schema CPlayerPawnComponent + 0x38 m_pOuter)",
         fields: &[
             EField { name: "m_pOuter",                  offset: 0x038, ty: "CBasePlayerPawn*", note: "owning pawn" },
@@ -725,9 +777,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CInButtonState",
+        size: Some(0x20),
         module: "client.dll",
         desc: "Triple-mask button state used by CUserCmd (m_button_state). Three 64-bit masks encode down / queued-down / queued-change so subtick macros know press vs hold vs release.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "embedded in CUserCmd at +0x70 (after the CSGOUserCmdPB) and in CCSPlayer_MovementServices.m_nButtons",
         fields: &[
             EField { name: "vtable",         offset: 0x000, ty: "void**",  note: "CInButtonState vftable" },
@@ -739,20 +792,22 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CEconItemSystem",
+        size: None,
         module: "client.dll",
         desc: "Economy item system singleton. Reached from CCSource2Client the same way skinchangers do; obscures the global item definition & paint-kit schemas.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "CCSource2Client::GetEconItemSystem() — vtable slot 128 in the blegacyatt SDK",
         fields: &[
             EField { name: "m_ptrItemSchema", offset: 0x008, ty: "CEconItemSchema*", note: "GetEconItemSchema(): reads the schema pointer at +0x8" },
         ],
-        functions: &[EFunc { name: "GetEconItemSchema", rva: 0x0 }],
+        functions: &[EFunc { name: "GetEconItemSchema", pattern: None }],
     },
     EStruct {
         name: "CEconItemSchema",
+        size: None,
         module: "client.dll",
         desc: "Static definition of all economy items: the sorted item-definition map (every weapon/knife/glove/agent) and the paint-kit map used to enumerate finishes without a live entity. Offsets from the blegacyatt SDK.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "CEconItemSystem::GetEconItemSchema() return; maps are CUtlMap red-black trees",
         fields: &[
             EField { name: "m_sortItemDefMap", offset: 0x0F8, ty: "CUtlMap<defidx,CEconItemDefinition*>", note: "get_sorted_item_definition_map() — all item definitions" },
@@ -763,9 +818,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CEconItemDefinition",
+        size: None,
         module: "client.dll",
         desc: "One item definition from CEconItemSchema's sorted map. `item_type` is a localized hashable string (#CSGO_Type_Knife / #Type_Hands / #Type_CustomPlayer) that drives knife/glove/agent classification; get_model_name() feeds the item-schema walker.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "node value in CEconItemSchema.m_sortItemDefMap",
         fields: &[
             EField { name: "m_pKvItem",      offset: 0x008, ty: "void*",    note: "keyvalues item block" },
@@ -784,9 +840,10 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
     EStruct {
         name: "CPaintKit",
+        size: None,
         module: "client.dll",
         desc: "A paint kit / finish inside CEconItemSchema.m_paintKits. m_name is the finish stem (e.g. fade_ak47) matched against default_generated item textures to pair finishes with items.",
-        instance_rva: None,
+        instance_pattern: None,
         instance_note: "node value in CEconItemSchema.m_paintKits",
         fields: &[
             EField { name: "m_id",           offset: 0x000, ty: "int",       note: "paint kit id" },
@@ -799,8 +856,27 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
     },
 ];
 
+/// Resolve a Pattern-database name (or alias) against this run's pattern
+/// pass. `None` = the pattern did not resolve (or the pass was skipped) —
+/// callers emit `null` / `did not resolve` comments, never a stale constant.
+fn resolve_rva(hits: &[crate::patterns::PatternHit], pattern: &str) -> Option<u64> {
+    hits.iter()
+        .find(|hit| {
+            hit.found
+                && (hit.name == pattern
+                    || hit.aliases.iter().any(|alias| alias.as_str() == pattern))
+        })
+        .and_then(|hit| hit.rva)
+}
+
 /// Structured JSON of every engine struct.
-pub fn render_json(build: Option<u32>) -> String {
+///
+/// Function/instance addresses are resolved from **this run's pattern pass**
+/// by pattern name (never a hardcoded RVA): a miss emits `"rva": null`
+/// alongside the looked-up `"pattern"` string so consumers can see what was
+/// attempted. `size` is the hand-verified `sizeof` as a hex string
+/// (`"0x98"`), or `null` when unknown.
+pub fn render_json(build: Option<u32>, hits: &[crate::patterns::PatternHit]) -> String {
     let structs: Vec<_> = ENGINE_STRUCTS
         .iter()
         .map(|s| {
@@ -808,7 +884,11 @@ pub fn render_json(build: Option<u32>) -> String {
                 "name": s.name,
                 "module": s.module,
                 "desc": s.desc,
-                "instance_rva": s.instance_rva.map(|r| format!("0x{:X}", r)),
+                "size": s.size.map(|size| format!("0x{size:X}")),
+                "instance_rva": s.instance_pattern
+                    .and_then(|pattern| resolve_rva(hits, pattern))
+                    .map(|rva| format!("0x{rva:X}")),
+                "instance_pattern": s.instance_pattern,
                 "instance": s.instance_note,
                 "fields": s.fields.iter().map(|f| json!({
                     "name": f.name,
@@ -818,7 +898,10 @@ pub fn render_json(build: Option<u32>) -> String {
                 })).collect::<Vec<_>>(),
                 "functions": s.functions.iter().map(|fn_| json!({
                     "name": fn_.name,
-                    "rva": format!("0x{:X}", fn_.rva),
+                    "rva": fn_.pattern
+                        .and_then(|pattern| resolve_rva(hits, pattern))
+                        .map(|rva| format!("0x{rva:X}")),
+                    "pattern": fn_.pattern,
                 })).collect::<Vec<_>>(),
             })
         })
@@ -833,8 +916,15 @@ pub fn render_json(build: Option<u32>) -> String {
     .unwrap_or_else(|_| "{}".into())
 }
 
-/// Generate a drop-in C++ header for a single struct (offset constants + notes).
-pub fn render_header(s: &EStruct, build: Option<u32>) -> String {
+/// Generate a drop-in C++ header for a single struct (offset constants +
+/// notes). Function/instance RVAs resolve from this run's pattern pass by
+/// pattern name; a miss emits a `// … did not resolve` comment instead of a
+/// stale constant.
+pub fn render_header(
+    s: &EStruct,
+    build: Option<u32>,
+    hits: &[crate::patterns::PatternHit],
+) -> String {
     let mut out = String::new();
     let guard = s.name.to_ascii_uppercase();
     out.push_str(&format!(
@@ -846,21 +936,39 @@ pub fn render_header(s: &EStruct, build: Option<u32>) -> String {
     out.push_str("// Reverse-engineered from ");
     out.push_str(s.module);
     out.push_str("; offsets drift between builds — re-verify after a CS2 update.\n");
-    out.push_str(&format!("#pragma once\n#include <cstdint>\n\nnamespace {} {{\n", s.name));
+    out.push_str(&format!("#pragma once\n#include <cstddef>\n#include <cstdint>\n\nnamespace {} {{\n", s.name));
+    if let Some(size) = s.size {
+        out.push_str(&format!("\ninline constexpr std::size_t kSize = 0x{size:X};\n"));
+    }
 
-    if let Some(rva) = s.instance_rva {
-        out.push_str(&format!(
-            "\n// instance:  {}\ninline constexpr std::ptrdiff_t kInstance_rva = 0x{:X};\n",
-            s.instance_note, rva
-        ));
-    } else {
-        out.push_str(&format!("\n// instance:  {}\n", s.instance_note));
+    out.push_str(&format!("\n// instance:  {}\n", s.instance_note));
+    if let Some(pattern) = s.instance_pattern {
+        match resolve_rva(hits, pattern) {
+            Some(rva) => out.push_str(&format!(
+                "inline constexpr std::ptrdiff_t kInstance_rva = 0x{rva:X}; // pattern {pattern}\n"
+            )),
+            None => out.push_str(&format!(
+                "// kInstance_rva: pattern {pattern} did not resolve in this dump\n"
+            )),
+        }
     }
     for fn_ in s.functions {
-        out.push_str(&format!(
-            "inline constexpr std::ptrdiff_t k{}_rva = 0x{:X};\n",
-            fn_.name, fn_.rva
-        ));
+        match fn_.pattern {
+            Some(pattern) => match resolve_rva(hits, pattern) {
+                Some(rva) => out.push_str(&format!(
+                    "inline constexpr std::ptrdiff_t k{}_rva = 0x{rva:X}; // pattern {pattern}\n",
+                    fn_.name
+                )),
+                None => out.push_str(&format!(
+                    "// k{}_rva: pattern {pattern} did not resolve in this dump\n",
+                    fn_.name
+                )),
+            },
+            None => out.push_str(&format!(
+                "// k{}_rva unresolved (no pattern in database)\n",
+                fn_.name
+            )),
+        }
     }
 
     out.push_str("\n// --- fields ---\n");
@@ -879,4 +987,116 @@ pub fn render_header(s: &EStruct, build: Option<u32>) -> String {
 
 fn lower(s: &str) -> String {
     s.to_ascii_lowercase()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::patterns::PatternHit;
+
+    fn hit(name: &str, rva: Option<u64>) -> PatternHit {
+        PatternHit {
+            name: name.to_string(),
+            found: rva.is_some(),
+            rva,
+            ..PatternHit::default()
+        }
+    }
+
+    fn struct_json(hits: &[PatternHit], name: &str) -> serde_json::Value {
+        let json: serde_json::Value =
+            serde_json::from_str(&render_json(Some(14184), hits)).expect("valid json");
+        json["structs"]
+            .as_array()
+            .expect("structs array")
+            .iter()
+            .find(|s| s["name"] == name)
+            .unwrap_or_else(|| panic!("struct {name} missing"))
+            .clone()
+    }
+
+    fn function_json<'a>(s: &'a serde_json::Value, name: &str) -> &'a serde_json::Value {
+        s["functions"]
+            .as_array()
+            .expect("functions array")
+            .iter()
+            .find(|f| f["name"] == name)
+            .unwrap_or_else(|| panic!("function {name} missing"))
+    }
+
+    #[test]
+    fn resolves_instance_and_function_rvas_from_pattern_hits() {
+        let hits = vec![
+            hit("pCSGOInput", Some(0x23BA790)),
+            hit("CreateMove", Some(0xB1FB80)),
+            hit("GetViewAngles", Some(0xAD5CA0)),
+        ];
+
+        let ccsgo = struct_json(&hits, "CCSGOInput");
+        assert_eq!(ccsgo["instance_pattern"], "pCSGOInput");
+        assert_eq!(ccsgo["instance_rva"], "0x23BA790");
+
+        let create_move = function_json(&ccsgo, "CreateMove");
+        assert_eq!(create_move["pattern"], "CreateMove");
+        assert_eq!(create_move["rva"], "0xB1FB80");
+        assert_eq!(function_json(&ccsgo, "GetViewAngles")["rva"], "0xAD5CA0");
+
+        // `size`: hex string when hand-verified, null when unknown.
+        assert_eq!(ccsgo["size"], serde_json::Value::Null);
+        assert_eq!(struct_json(&hits, "CUserCmd")["size"], "0x440");
+        assert_eq!(struct_json(&hits, "CInButtonStatePB")["size"], "0x30");
+    }
+
+    #[test]
+    fn unresolved_patterns_emit_null_rva_not_stale_constants() {
+        // Failed hit and skipped pattern pass both resolve to null rva.
+        let failed = vec![hit("pCSGOInput", None), hit("CreateMove", None)];
+        let ccsgo = struct_json(&failed, "CCSGOInput");
+        assert_eq!(ccsgo["instance_rva"], serde_json::Value::Null);
+        let create_move = function_json(&ccsgo, "CreateMove");
+        assert_eq!(create_move["rva"], serde_json::Value::Null);
+        // The attempted lookup stays visible next to the null rva.
+        assert_eq!(create_move["pattern"], "CreateMove");
+
+        let empty = struct_json(&[], "CCSGOInput");
+        assert_eq!(empty["instance_rva"], serde_json::Value::Null);
+        assert_eq!(function_json(&empty, "CreateMove")["rva"], serde_json::Value::Null);
+    }
+
+    #[test]
+    fn resolves_by_alias_name() {
+        let mut aliased = hit("RealName", Some(0x1234));
+        aliased.aliases = vec!["CreateMove".to_string()];
+        let ccsgo = struct_json(&[aliased], "CCSGOInput");
+        assert_eq!(function_json(&ccsgo, "CreateMove")["rva"], "0x1234");
+    }
+
+    #[test]
+    fn header_documents_resolved_and_missed_patterns() {
+        let s = ENGINE_STRUCTS
+            .iter()
+            .find(|s| s.name == "CCSGOInput")
+            .expect("CCSGOInput table entry");
+
+        let resolved = render_header(s, Some(14184), &[hit("pCSGOInput", Some(0x23BA790))]);
+        assert!(resolved.contains("kInstance_rva = 0x23BA790; // pattern pCSGOInput"));
+        assert!(resolved.contains(
+            "// kGetViewAngles_rva: pattern GetViewAngles did not resolve in this dump"
+        ));
+        assert!(resolved
+            .contains("// kCreateMove_vtable5_rva unresolved (no pattern in database)"));
+
+        let missed = render_header(s, Some(14184), &[]);
+        assert!(missed.contains(
+            "// kInstance_rva: pattern pCSGOInput did not resolve in this dump"
+        ));
+
+        // Hand-verified size lands in the header too.
+        let usercmd = ENGINE_STRUCTS
+            .iter()
+            .find(|s| s.name == "CUserCmd")
+            .expect("CUserCmd table entry");
+        let header = render_header(usercmd, Some(14184), &[]);
+        assert!(header.contains("kSize = 0x440"));
+    }
 }
