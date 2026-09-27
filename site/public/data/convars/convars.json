@@ -12530,7 +12530,7 @@
       "name": "ammo_grenade_limit_flashbang",
       "type": "int32",
       "type_id": 3,
-      "value": "2"
+      "value": "1"
     },
     {
       "address": "0x39BD63A1178",
@@ -12545,7 +12545,7 @@
       "name": "ammo_grenade_limit_total",
       "type": "int32",
       "type_id": 3,
-      "value": "4"
+      "value": "3"
     },
     {
       "address": "0x39BD63A11E0",
@@ -13567,7 +13567,7 @@
       "name": "bot_defer_to_human_goals",
       "type": "bool",
       "type_id": 0,
-      "value": "true"
+      "value": "false"
     },
     {
       "address": "0x39BD63B4820",
@@ -13593,7 +13593,7 @@
       "name": "bot_difficulty",
       "type": "int32",
       "type_id": 3,
-      "value": "2"
+      "value": "1"
     },
     {
       "address": "0x39BD63B48F0",
@@ -14471,7 +14471,7 @@
       "name": "cash_player_bomb_defused",
       "type": "int32",
       "type_id": 3,
-      "value": "300"
+      "value": "200"
     },
     {
       "address": "0x39BD63A9980",
@@ -14487,7 +14487,7 @@
       "name": "cash_player_bomb_planted",
       "type": "int32",
       "type_id": 3,
-      "value": "300"
+      "value": "200"
     },
     {
       "address": "0x39BD63A9B20",
@@ -14585,7 +14585,7 @@
       "name": "cash_player_killed_enemy_default",
       "type": "int32",
       "type_id": 3,
-      "value": "300"
+      "value": "200"
     },
     {
       "address": "0x39BD63A98B0",
@@ -14601,7 +14601,7 @@
       "name": "cash_player_killed_enemy_factor",
       "type": "float32",
       "type_id": 7,
-      "value": "1"
+      "value": "0.5"
     },
     {
       "address": "0x39BD63A9B88",
@@ -14681,7 +14681,7 @@
       "name": "cash_team_bonus_shorthanded",
       "type": "int32",
       "type_id": 3,
-      "value": "1000"
+      "value": "0"
     },
     {
       "address": "0x39BD63A9300",
@@ -14697,7 +14697,7 @@
       "name": "cash_team_elimination_bomb_map",
       "type": "int32",
       "type_id": 3,
-      "value": "3250"
+      "value": "2700"
     },
     {
       "address": "0x39BD63A9298",
@@ -14713,7 +14713,7 @@
       "name": "cash_team_elimination_hostage_map_ct",
       "type": "int32",
       "type_id": 3,
-      "value": "3000"
+      "value": "2300"
     },
     {
       "address": "0x39BD63A9230",
@@ -14729,7 +14729,7 @@
       "name": "cash_team_elimination_hostage_map_t",
       "type": "int32",
       "type_id": 3,
-      "value": "3000"
+      "value": "2000"
     },
     {
       "address": "0x39BD63A96A8",
@@ -14761,7 +14761,7 @@
       "name": "cash_team_hostage_interaction",
       "type": "int32",
       "type_id": 3,
-      "value": "600"
+      "value": "500"
     },
     {
       "address": "0x39BD63A9508",
@@ -14777,7 +14777,7 @@
       "name": "cash_team_loser_bonus",
       "type": "int32",
       "type_id": 3,
-      "value": "1400"
+      "value": "2400"
     },
     {
       "address": "0x39BD63A9570",
@@ -14793,7 +14793,7 @@
       "name": "cash_team_loser_bonus_consecutive_rounds",
       "type": "int32",
       "type_id": 3,
-      "value": "500"
+      "value": "0"
     },
     {
       "address": "0x39BD63A9CC0",
@@ -14825,7 +14825,7 @@
       "name": "cash_team_planted_bomb_but_defused",
       "type": "int32",
       "type_id": 3,
-      "value": "600"
+      "value": "200"
     },
     {
       "address": "0x39BD63A9640",
@@ -14841,7 +14841,7 @@
       "name": "cash_team_rescued_hostage",
       "type": "int32",
       "type_id": 3,
-      "value": "600"
+      "value": "0"
     },
     {
       "address": "0x39BD63A91C8",
@@ -14857,7 +14857,7 @@
       "name": "cash_team_terrorist_win_bomb",
       "type": "int32",
       "type_id": 3,
-      "value": "3500"
+      "value": "2700"
     },
     {
       "address": "0x39BD63A9438",
@@ -14873,7 +14873,7 @@
       "name": "cash_team_win_by_defusing_bomb",
       "type": "int32",
       "type_id": 3,
-      "value": "3500"
+      "value": "2700"
     },
     {
       "address": "0x39BD63A94A0",
@@ -14889,7 +14889,7 @@
       "name": "cash_team_win_by_hostage_rescue",
       "type": "int32",
       "type_id": 3,
-      "value": "2900"
+      "value": "3000"
     },
     {
       "address": "0x39BD63A93D0",
@@ -14905,7 +14905,7 @@
       "name": "cash_team_win_by_time_running_out_bomb",
       "type": "int32",
       "type_id": 3,
-      "value": "3250"
+      "value": "2700"
     },
     {
       "address": "0x39BD63A9368",
@@ -14921,7 +14921,7 @@
       "name": "cash_team_win_by_time_running_out_hostage",
       "type": "int32",
       "type_id": 3,
-      "value": "3250"
+      "value": "2000"
     },
     {
       "address": "0x39BD63A95D8",
@@ -20513,7 +20513,7 @@
       "name": "cl_session",
       "type": "string",
       "type_id": 9,
-      "value": ""
+      "value": "$0"
     },
     {
       "address": "0x39BD636A820",
@@ -22726,7 +22726,7 @@
       "name": "contributionscore_participation",
       "type": "int32",
       "type_id": 3,
-      "value": "0"
+      "value": "1"
     },
     {
       "address": "0x39BD63A8E20",
@@ -23535,7 +23535,7 @@
       "name": "csm_sst_shadow_focus_region_maxz",
       "type": "float32",
       "type_id": 7,
-      "value": "2000"
+      "value": "1216"
     },
     {
       "address": "0x39B31DF8B60",
@@ -23548,7 +23548,7 @@
       "name": "csm_sst_shadow_focus_region_minz",
       "type": "float32",
       "type_id": 7,
-      "value": "-2000"
+      "value": "-2016"
     },
     {
       "address": "0x39B31DF8D00",
@@ -25761,7 +25761,7 @@
       "name": "ff_damage_reduction_bullets",
       "type": "float32",
       "type_id": 7,
-      "value": "0.33"
+      "value": "0"
     },
     {
       "address": "0x39BD63A7F90",
@@ -25776,7 +25776,7 @@
       "name": "ff_damage_reduction_grenade",
       "type": "float32",
       "type_id": 7,
-      "value": "0.85"
+      "value": "0"
     },
     {
       "address": "0x39BD63A8000",
@@ -25791,7 +25791,7 @@
       "name": "ff_damage_reduction_grenade_self",
       "type": "float32",
       "type_id": 7,
-      "value": "1"
+      "value": "0"
     },
     {
       "address": "0x39BD63A80D0",
@@ -25806,7 +25806,7 @@
       "name": "ff_damage_reduction_other",
       "type": "float32",
       "type_id": 7,
-      "value": "0.4"
+      "value": "0"
     },
     {
       "address": "0x39B306C0D88",
@@ -26917,7 +26917,7 @@
       "name": "game_mode",
       "type": "int32",
       "type_id": 3,
-      "value": "1"
+      "value": "0"
     },
     {
       "address": "0x39BD63AE930",
@@ -27425,7 +27425,7 @@
       "name": "hostip",
       "type": "int32",
       "type_id": 3,
-      "value": "0"
+      "value": "-1407430655"
     },
     {
       "address": "0x39B302DD930",
@@ -32025,7 +32025,7 @@
       "name": "mp_backup_round_file_last",
       "type": "string",
       "type_id": 9,
-      "value": ""
+      "value": "backup_round00.txt"
     },
     {
       "address": "0x39BD63AF160",
@@ -32128,7 +32128,7 @@
       "name": "mp_buytime",
       "type": "float32",
       "type_id": 7,
-      "value": "20"
+      "value": "45"
     },
     {
       "address": "0x39BD63AFBB8",
@@ -32514,7 +32514,7 @@
       "name": "mp_defuser_allocation",
       "type": "int32",
       "type_id": 3,
-      "value": "0"
+      "value": "2"
     },
     {
       "address": "0x39BD63AFE28",
@@ -33039,7 +33039,7 @@
       "name": "mp_forcecamera",
       "type": "int32",
       "type_id": 3,
-      "value": "1"
+      "value": "0"
     },
     {
       "address": "0x39B3125F0A8",
@@ -33082,7 +33082,7 @@
       "name": "mp_free_armor",
       "type": "int32",
       "type_id": 3,
-      "value": "0"
+      "value": "2"
     },
     {
       "address": "0x39BD63AD490",
@@ -33097,7 +33097,7 @@
       "name": "mp_freezetime",
       "type": "int32",
       "type_id": 3,
-      "value": "15"
+      "value": "5"
     },
     {
       "address": "0x39BB9BECC98",
@@ -33185,7 +33185,7 @@
       "name": "mp_halftime",
       "type": "bool",
       "type_id": 0,
-      "value": "true"
+      "value": "false"
     },
     {
       "address": "0x39BD63A04B0",
@@ -33561,7 +33561,7 @@
       "name": "mp_maxmoney",
       "type": "int32",
       "type_id": 3,
-      "value": "16000"
+      "value": "10000"
     },
     {
       "address": "0x39BD63AE138",
@@ -33577,7 +33577,7 @@
       "name": "mp_maxrounds",
       "type": "int32",
       "type_id": 3,
-      "value": "24"
+      "value": "15"
     },
     {
       "address": "0x39BD63A0528",
@@ -33846,7 +33846,7 @@
       "name": "mp_respawn_immunitytime",
       "type": "float32",
       "type_id": 7,
-      "value": "-1"
+      "value": "0"
     },
     {
       "address": "0x39BD63AC4E0",
@@ -34189,7 +34189,7 @@
       "name": "mp_round_restart_delay",
       "type": "float32",
       "type_id": 7,
-      "value": "7"
+      "value": "10"
     },
     {
       "address": "0x39BD63AD2B8",
@@ -34204,7 +34204,7 @@
       "name": "mp_roundtime",
       "type": "float32",
       "type_id": 7,
-      "value": "1.92"
+      "value": "3"
     },
     {
       "address": "0x39BD63AD3A8",
@@ -34219,7 +34219,7 @@
       "name": "mp_roundtime_defuse",
       "type": "float32",
       "type_id": 7,
-      "value": "1.92"
+      "value": "2.25"
     },
     {
       "address": "0x39BD63AD330",
@@ -34234,7 +34234,7 @@
       "name": "mp_roundtime_hostage",
       "type": "float32",
       "type_id": 7,
-      "value": "1.92"
+      "value": "2"
     },
     {
       "address": "0x39BD63A50D8",
@@ -34309,7 +34309,7 @@
       "name": "mp_solid_teammates",
       "type": "int32",
       "type_id": 3,
-      "value": "1"
+      "value": "2"
     },
     {
       "address": "0x39BD63AD6B8",
@@ -34352,7 +34352,7 @@
       "name": "mp_starting_losses",
       "type": "int32",
       "type_id": 3,
-      "value": "1"
+      "value": "0"
     },
     {
       "address": "0x39BD63AF660",
@@ -34367,7 +34367,7 @@
       "name": "mp_startmoney",
       "type": "int32",
       "type_id": 3,
-      "value": "800"
+      "value": "1000"
     },
     {
       "address": "0x39BD63AD650",
@@ -34882,7 +34882,7 @@
       "name": "mp_technical_timeout_duration_s",
       "type": "int32",
       "type_id": 3,
-      "value": "120"
+      "value": "0"
     },
     {
       "address": "0x39BD63AE488",
@@ -34897,7 +34897,7 @@
       "name": "mp_technical_timeout_per_team",
       "type": "int32",
       "type_id": 3,
-      "value": "1"
+      "value": "0"
     },
     {
       "address": "0x39BD63AE728",
@@ -35104,7 +35104,7 @@
       "name": "mp_warmuptime",
       "type": "float32",
       "type_id": 7,
-      "value": "120"
+      "value": "90"
     },
     {
       "address": "0x39BD63AFF68",
@@ -35119,7 +35119,7 @@
       "name": "mp_warmuptime_all_players_connected",
       "type": "float32",
       "type_id": 7,
-      "value": "15"
+      "value": "0"
     },
     {
       "address": "0x39BD63A0000",
@@ -35268,7 +35268,7 @@
       "name": "mp_weapons_allow_typecount",
       "type": "int32",
       "type_id": 3,
-      "value": "5"
+      "value": "2"
     },
     {
       "address": "0x39BD63AC0D0",
@@ -35283,7 +35283,7 @@
       "name": "mp_weapons_allow_zeus",
       "type": "int32",
       "type_id": 3,
-      "value": "5"
+      "value": "2"
     },
     {
       "address": "0x39BD63AE558",
@@ -52296,7 +52296,7 @@
       "name": "snd_music_mode",
       "type": "float32",
       "type_id": 7,
-      "value": "1"
+      "value": "2"
     },
     {
       "address": "0x39BD635AAC8",
@@ -53662,7 +53662,7 @@
       "name": "snd_soundmixer",
       "type": "string",
       "type_id": 9,
-      "value": "MainMenu_Mix"
+      "value": "Default_Mix"
     },
     {
       "address": "0x39B31EF32E0",
@@ -55488,7 +55488,7 @@
       "name": "spec_freeze_time",
       "type": "float32",
       "type_id": 7,
-      "value": "2"
+      "value": "3"
     },
     {
       "address": "0x39BD63A7C40",
@@ -56048,7 +56048,7 @@
       "name": "steamworks_sessionid_client",
       "type": "string",
       "type_id": 9,
-      "value": "0"
+      "value": "8949101451018"
     },
     {
       "address": "0x39BD63AB0B8",
@@ -56063,7 +56063,7 @@
       "name": "steamworks_sessionid_server",
       "type": "string",
       "type_id": 9,
-      "value": "0"
+      "value": "8949101447448"
     },
     {
       "address": "0x39BD6351AF0",
@@ -56338,7 +56338,7 @@
       "name": "sv_annotation_limits_max_rounds_per_half",
       "type": "int32",
       "type_id": 3,
-      "value": "5"
+      "value": "-1"
     },
     {
       "address": "0x39BD63B10A0",
@@ -56468,7 +56468,7 @@
       "name": "sv_auto_full_alltalk_during_warmup_half_end",
       "type": "bool",
       "type_id": 0,
-      "value": "false"
+      "value": "true"
     },
     {
       "address": "0x39BD63A4648",
@@ -57267,7 +57267,7 @@
       "name": "sv_deadtalk",
       "type": "bool",
       "type_id": 0,
-      "value": "true"
+      "value": "false"
     },
     {
       "address": "0x39BB9BEB6D0",
@@ -58149,7 +58149,7 @@
       "name": "sv_grenade_trajectory_time_spectator",
       "type": "float32",
       "type_id": 7,
-      "value": "4"
+      "value": "0"
     },
     {
       "address": "0x39BD63A8898",
@@ -61326,7 +61326,7 @@
       "name": "sv_talk_enemy_dead",
       "type": "bool",
       "type_id": 0,
-      "value": "false"
+      "value": "true"
     },
     {
       "address": "0x39BD63ACDD0",
@@ -62128,7 +62128,7 @@
       "name": "sv_vote_to_changelevel_before_match_point",
       "type": "bool",
       "type_id": 0,
-      "value": "false"
+      "value": "true"
     },
     {
       "address": "0x39BD63B8410",
@@ -62844,7 +62844,7 @@
       "name": "tv_delay",
       "type": "int32",
       "type_id": 3,
-      "value": "105"
+      "value": "30"
     },
     {
       "address": "0x39B302DA4D8",
@@ -63832,7 +63832,7 @@
       "name": "ui_playsettings_custom_preset",
       "type": "string",
       "type_id": 9,
-      "value": "mg_casualalpha"
+      "value": ""
     },
     {
       "address": "0x39BD6350340",

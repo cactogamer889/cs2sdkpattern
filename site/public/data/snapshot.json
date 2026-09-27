@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-09-26T21:17:04.823367-03:00",
+  "generated_at": "2026-09-27T10:39:45.996962800-03:00",
   "build": 14185,
   "symbols": [
     {
@@ -1183485,6 +1183485,56 @@
       ]
     },
     {
+      "id": "cs2:pattern:client_dll:animtickupdate",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "AnimTickUpdate",
+      "normalized_name": "animtickupdate",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 3516224
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41 57 48 8D AC 24 ?? ?? ?? ?? B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 4C 8B E9",
+        "pattern_synth": "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41",
+        "prototype": "void __fastcall AnimTickUpdate(__int64 a1, unsigned int a2)",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:animtickupdate",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14185
+        }
+      ]
+    },
+    {
+      "id": "cs2:function:client_dll:animtickupdate",
+      "kind": "function",
+      "engine": "cs2",
+      "name": "AnimTickUpdate",
+      "normalized_name": "animtickupdate",
+      "module": "client.dll",
+      "status": "derived",
+      "address": {
+        "rva": 3516224
+      },
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14185
+        }
+      ]
+    },
+    {
       "id": "cs2:pattern:client_dll:player_validator",
       "kind": "pattern",
       "engine": "cs2",
@@ -1889650,6 +1889700,36 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:animtickupdate",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14185
+        }
+      ]
+    },
+    {
+      "from": "cs2:function:client_dll:animtickupdate",
+      "to": "cs2:pattern:client_dll:animtickupdate",
+      "kind": "resolved_by_pattern",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14185
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
       "to": "cs2:pattern:client_dll:player_validator",
       "kind": "contains",
       "status": "derived",
@@ -1889714,16 +1889794,16 @@
       "name": "analysis",
       "status": "passed",
       "counts": {
-        "relations": 47074,
-        "symbols": 46631
+        "relations": 47076,
+        "symbols": 46633
       }
     },
     {
       "name": "patterns",
       "status": "partial",
       "counts": {
-        "found": 806,
-        "total": 806
+        "found": 807,
+        "total": 807
       }
     },
     {
@@ -1889739,13 +1889819,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 124210
+      "bytes": 124442
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14185,
-      "bytes": 1249826
+      "bytes": 1251376
     },
     {
       "path": "buttons.hpp",
@@ -1889769,7 +1889849,7 @@
       "path": "convars/convars.json",
       "status": "passed",
       "build": 14185,
-      "bytes": 1669127
+      "bytes": 1669143
     },
     {
       "path": "cs2-sdk.log",
@@ -1890075,7 +1890155,7 @@
       "path": "entities/entities.json",
       "status": "passed",
       "build": 14185,
-      "bytes": 2654
+      "bytes": 52321
     },
     {
       "path": "gameevents/gameevents.json",
@@ -1890147,73 +1890227,73 @@
       "path": "schemas/animationsystem_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 547209
+      "bytes": 547206
     },
     {
       "path": "schemas/client_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 503164
+      "bytes": 503161
     },
     {
       "path": "schemas/engine2_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 21347
+      "bytes": 21344
     },
     {
       "path": "schemas/host_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 883
+      "bytes": 880
     },
     {
       "path": "schemas/materialsystem2_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 16099
+      "bytes": 16096
     },
     {
       "path": "schemas/networksystem_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 678
+      "bytes": 675
     },
     {
       "path": "schemas/panorama_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 1325
+      "bytes": 1322
     },
     {
       "path": "schemas/particles_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 591126
+      "bytes": 591123
     },
     {
       "path": "schemas/pulse_system_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 16178
+      "bytes": 16175
     },
     {
       "path": "schemas/rendersystemdx11_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 9139
+      "bytes": 9136
     },
     {
       "path": "schemas/resourcesystem_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 22545
+      "bytes": 22542
     },
     {
       "path": "schemas/scenesystem_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 8520
+      "bytes": 8517
     },
     {
       "path": "schemas/schemas.json",
@@ -1890225,37 +1890305,37 @@
       "path": "schemas/schemasystem_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 5684
+      "bytes": 5681
     },
     {
       "path": "schemas/server_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 853692
+      "bytes": 853689
     },
     {
       "path": "schemas/soundsystem_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 137380
+      "bytes": 137377
     },
     {
       "path": "schemas/steamaudio_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 13939
+      "bytes": 13936
     },
     {
       "path": "schemas/vphysics2_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 97382
+      "bytes": 97379
     },
     {
       "path": "schemas/worldrenderer_dll.hpp",
       "status": "passed",
       "build": 14185,
-      "bytes": 29808
+      "bytes": 29805
     },
     {
       "path": "verified_features.json",
@@ -1890267,7 +1890347,7 @@
       "path": "weapons/weapons.json",
       "status": "passed",
       "build": 14185,
-      "bytes": 6548
+      "bytes": 2893
     }
   ]
 }

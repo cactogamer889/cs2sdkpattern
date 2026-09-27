@@ -27,9 +27,11 @@ namespace pattern {
         inline constexpr std::string_view AddNametagEntity = "40 55 53 56 48 8D AC 24 90 FC FF FF 48 81 EC 70";
         inline constexpr std::string_view AddStattrakEntity = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 C0 48 81 EC 40 01 00 00 48 8B DA 4C";
         inline constexpr std::string_view AimCSTask_SetupSolver = "48 8B C4 55 53 57 48 8B EC 48 83 EC 60 49 8B D8";
-        // Pattern: AnimGraphRebuild; aliases: InvalidatePhysicsRecursive
+        // Pattern: AnimGraphRebuild; aliases: AnimTickUpdate, InvalidatePhysicsRecursive
         inline constexpr std::string_view AnimGraphRebuild = "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41";
         inline constexpr std::string_view AnimLayerWorker = "4C 89 44 24 18 53 56 57 48 81 EC 10 01 00 00 F3";
+        // Pattern: AnimTickUpdate; aliases: AnimGraphRebuild, InvalidatePhysicsRecursive
+        inline constexpr std::string_view AnimTickUpdate = "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41";
         inline constexpr std::string_view ApplyEconCustomization = "48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8B D9 E8 ? ? ? ? 48 8B CB E8 ? ? ? ? 48 85 C0 74";
         // Pattern: AutoMakeUserCmd; aliases: GetCUserCmdBySequenceNumber, GetControllerCmd, get_usercmd
         inline constexpr std::string_view AutoMakeUserCmd = "40 53 48 83 EC 20 8B DA E8 ? ? ? ? 4C 8B C0";
@@ -347,7 +349,7 @@ namespace pattern {
         // Pattern: InitTraceInfo; aliases: TraceInitInfo, get_invalid_hitbox
         inline constexpr std::string_view InitTraceInfo = "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D 7F 8F FB";
         inline constexpr std::string_view InsecureEmitter = "48 89 5C 24 20 56 48 83 EC 20 48 8B D9 48 89 6C 24 30 48 8B E9 48 8B 0D";
-        // Pattern: InvalidatePhysicsRecursive; aliases: AnimGraphRebuild
+        // Pattern: InvalidatePhysicsRecursive; aliases: AnimGraphRebuild, AnimTickUpdate
         inline constexpr std::string_view InvalidatePhysicsRecursive = "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41";
         inline constexpr std::string_view IsDemoOrHltv = "48 83 EC 28 48 8B 0D ? ? ? ? 48 8B 01 FF 90 50 01 00 00 84 C0 75 0D";
         inline constexpr std::string_view IsFakePlayer = "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 ? ? ? ? FF 48 8B C8 E8 43 8A D8";
