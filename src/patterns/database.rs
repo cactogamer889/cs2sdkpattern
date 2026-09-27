@@ -5776,11 +5776,6 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    // CheckJumpButtonWater removed (server.dll MD5 6E66F155, build 14184): the published needle
-    // (+0x90 frame, 41 0F B6 F0 / F2 0F 10 02 / cmp byte [rbx+0x54],1 / 44 0F B7 5B 4C /
-    // 41 88 46 39) occurs nowhere in the current server.dll, no string or code xref identifies a
-    // CheckJumpButtonWater routine, and the previous needle resolved into an unrelated function
-    // (FuncTrackTrain). Removed rather than publish a wrong target; needs PDB/Hex-Rays to recover.
     Pattern {
         name: "CNavMesh_GetNearestNavArea",
         module: "server.dll",
@@ -6561,12 +6556,13 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     }, // added 14183: clone disamb at 0x82CC10 (+81 ext incl pad)
-    // AnimSystem_Tick re-derived (build 14185): real target = CAnimGraphGameSystem::AnimTickUpdate
+    // AnimTickUpdate re-derived (build 14185): real target = CAnimGraphGameSystem::AnimTickUpdate
     // (sub_18035A740, xref of string "AnimTickUpdate" @0x181aff9b8; the per-frame animation tick that
-    // drives per-player UpdateClientSideAnimation). The old 14183 needle pointed at a family of ~200
+    // drives per-player UpdateClientSideAnimation). The old 14183 needle (published as AnimSystem_Tick)
+    // pointed at a family of ~200
     // identical schema-global finalizer thunks (g_pMemAlloc Free + flag clear), never a tick.
     Pattern {
-        name: "AnimSystem_Tick",
+        name: "AnimTickUpdate",
         module: "client.dll",
         needle: "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41 57 48 8D AC 24 ?? ?? ?? ?? B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 4C 8B E9",
         resolve: NONE,
