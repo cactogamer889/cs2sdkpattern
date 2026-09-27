@@ -6561,11 +6561,18 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     }, // added 14183: clone disamb at 0x82CC10 (+81 ext incl pad)
-    // AnimSystem_Tick removed (client.dll MD5 7BE7125C, build 14184): the published needle (40 53
-    // 48 83 EC ? 8B 05 <rip> 33 DB 48 8B 15 <rip> 89 1D <rip> A9 ...) belongs to a family of ~200
-    // identical generated schema thunks (masking the three rip-disps leaves every twin matching), and
-    // no string, xref or decompile evidence singles out one true "animation system tick per frame"
-    // function in the current build.
+    // AnimSystem_Tick re-derived (build 14185): real target = CAnimGraphGameSystem::AnimTickUpdate
+    // (sub_18035A740, xref of string "AnimTickUpdate" @0x181aff9b8; the per-frame animation tick that
+    // drives per-player UpdateClientSideAnimation). The old 14183 needle pointed at a family of ~200
+    // identical schema-global finalizer thunks (g_pMemAlloc Free + flag clear), never a tick.
+    Pattern {
+        name: "AnimSystem_Tick",
+        module: "client.dll",
+        needle: "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41 57 48 8D AC 24 ?? ?? ?? ?? B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 4C 8B E9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall AnimTickUpdate(__int64 a1, unsigned int a2)",
+    }, // n=1 @0x35A740, derived via tools/make_needle.py
     Pattern {
         name: "player_validator",
         module: "client.dll",
