@@ -1684,8 +1684,8 @@ function renderVtables() {
     $body.innerHTML = `
       <div class="back-row"><button class="btn-back" data-vt-back>‹ back to interfaces</button></div>
       <div class="toolbar"><div class="count"><b>${rows.length}</b> slots</div><div class="dim">RTTI: ${esc(info.rtti_class || 'unknown')}</div></div>
-      <table class="list"><thead><tr><th style="width:70px">Slot</th><th>Method Name</th><th>Module</th></tr></thead><tbody>
-      ${rows.map(m => `<tr><td class="addr">[${m.index}]</td><td class="name mono">${esc(m.name || 'method_' + m.index)}</td><td class="mod"><span class="modtag">${esc(m.module || mod)}</span></td></tr>`).join('') || '<tr><td colspan="3" class="empty">no methods</td></tr>'}
+      <table class="list"><thead><tr><th style="width:70px">Slot</th><th>Method Name</th><th style="width:150px">Offset (RVA)</th><th style="width:140px">Module</th></tr></thead><tbody>
+      ${rows.map(m => `<tr><td class="addr">[${m.index}]</td><td class="name mono">${esc(m.name || 'method_' + m.index)}</td><td class="addr vt-addr">${hex(m.rva ?? 0)}</td><td class="mod"><span class="modtag">${esc(m.module || mod)}</span></td></tr>`).join('') || '<tr><td colspan="4" class="empty">no methods</td></tr>'}
       </tbody></table>`;
     $body.querySelector('[data-vt-back]').onclick = () => { state.item = null; state.page = 1; renderMain(); };
     return;

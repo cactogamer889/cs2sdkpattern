@@ -1,7 +1,8 @@
-// ceconitemdefinition.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// ceconitemdefinition.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // One item definition from CEconItemSchema's sorted map. `item_type` is a localized hashable string (#CSGO_Type_Knife / #Type_Hands / #Type_CustomPlayer) that drives knife/glove/agent classification; get_model_name() feeds the item-schema walker.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CEconItemDefinition {

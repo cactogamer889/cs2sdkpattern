@@ -1,7 +1,8 @@
-// ccsplayer_movementservices.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// ccsplayer_movementservices.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // Per-player movement services (CCSPlayer_MovementServices). Holds input button state, duck, ladder, jump/stamina and ground/move vectors. Not a schema singleton — read via CBasePlayerPawn + m_pMovementServices.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CCSPlayer_MovementServices {

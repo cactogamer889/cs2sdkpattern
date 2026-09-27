@@ -1,5 +1,5 @@
 {
-  "build_number": 14184,
+  "build_number": 14185,
   "note": "Non-schema client struct layouts + protobuf message definitions, reverse-engineered from client.dll. Offsets drift between builds.",
   "struct_count": 46,
   "structs": [
@@ -33,9 +33,11 @@
       ],
       "functions": [],
       "instance": "embedded in many network messages",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CMsgVector"
+      "name": "CMsgVector",
+      "size": "0x28"
     },
     {
       "desc": "2D vector protobuf message. Has x/y fields.",
@@ -55,9 +57,11 @@
       ],
       "functions": [],
       "instance": "embedded in protobuf messages",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CMsgVector2D"
+      "name": "CMsgVector2D",
+      "size": null
     },
     {
       "desc": "Quaternion angle (pitch/yaw/roll) protobuf message. Primary view-angle transport in CBaseUserCmdPB and CSGOInputHistoryEntryPB.",
@@ -83,9 +87,11 @@
       ],
       "functions": [],
       "instance": "embedded in CBaseUserCmdPB.viewangles, CSGOInputHistoryEntryPB.view_angles",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CMsgQAngle"
+      "name": "CMsgQAngle",
+      "size": "0x28"
     },
     {
       "desc": "Quaternion protobuf message (x, y, z, w). Used in CMsgTransform.",
@@ -117,9 +123,11 @@
       ],
       "functions": [],
       "instance": "embedded in CMsgTransform.orientation",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CMsgQuaternion"
+      "name": "CMsgQuaternion",
+      "size": null
     },
     {
       "desc": "Position + orientation + scale transform protobuf message.",
@@ -145,9 +153,11 @@
       ],
       "functions": [],
       "instance": "embedded in spawn group load messages",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CMsgTransform"
+      "name": "CMsgTransform",
+      "size": null
     },
     {
       "desc": "RGBA color protobuf message (4× int32). Used in CNETMsg_DebugOverlay.",
@@ -179,9 +189,11 @@
       ],
       "functions": [],
       "instance": "embedded in CNETMsg_DebugOverlay.colors",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CMsgRGBA"
+      "name": "CMsgRGBA",
+      "size": null
     },
     {
       "desc": "Player identity protobuf message. Carries name, xuid, steamid, userid, fakeplayer, ishltv.",
@@ -225,9 +237,11 @@
       ],
       "functions": [],
       "instance": "embedded in CSVCMsg_CmdKeyValues / game event lists",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CMsgPlayerInfo"
+      "name": "CMsgPlayerInfo",
+      "size": null
     },
     {
       "desc": "Base entity message — carries a target_entity handle.",
@@ -241,9 +255,11 @@
       ],
       "functions": [],
       "instance": "base of entity-targeted protobuf messages",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CEntityMsg"
+      "name": "CEntityMsg",
+      "size": null
     },
     {
       "desc": "Container of console-variable key/value pairs. Carried by CNETMsg_SetConVar.",
@@ -257,9 +273,11 @@
       ],
       "functions": [],
       "instance": "CNETMsg_SetConVar.convars → +0x18",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CMsg_CVars"
+      "name": "CMsg_CVars",
+      "size": null
     },
     {
       "desc": "Single console variable name/value pair inside CMsg_CVars.cvars. No has-bits (proto3 sub-message).",
@@ -273,18 +291,22 @@
       ],
       "functions": [],
       "instance": "element of CMsg_CVars.cvars",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CMsg_CVars_CVar"
+      "name": "CMsg_CVars_CVar",
+      "size": null
     },
     {
       "desc": "No-operation network message. Empty — just the 0x18 common header.",
       "fields": [],
       "functions": [],
       "instance": "no fields",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CNETMsg_NOP"
+      "name": "CNETMsg_NOP",
+      "size": null
     },
     {
       "desc": "Split-screen user notification. Tells which local slot a subsequent message applies to.",
@@ -298,9 +320,11 @@
       ],
       "functions": [],
       "instance": "sent when splitscreen context changes",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CNETMsg_SplitScreenUser"
+      "name": "CNETMsg_SplitScreenUser",
+      "size": null
     },
     {
       "desc": "Server tick synchronization message. The most frequent network message — carries tick number, host timing stats, and HLTV replay state.",
@@ -368,9 +392,11 @@
       ],
       "functions": [],
       "instance": "received every server tick",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CNETMsg_Tick"
+      "name": "CNETMsg_Tick",
+      "size": null
     },
     {
       "desc": "Raw console command string sent from client to server. Carries the command text and an optional prediction sync value.",
@@ -390,9 +416,11 @@
       ],
       "functions": [],
       "instance": "client sends when executing +forward, say, etc.",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CNETMsg_StringCmd"
+      "name": "CNETMsg_StringCmd",
+      "size": null
     },
     {
       "desc": "Console-variable replication message. Wraps a CMsg_CVars carrying all convar changes.",
@@ -406,9 +434,11 @@
       ],
       "functions": [],
       "instance": "carries CMsg_CVars",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CNETMsg_SetConVar"
+      "name": "CNETMsg_SetConVar",
+      "size": null
     },
     {
       "desc": "Signon/connection state notification from server. Tracks which of the 7 SignonState_t phases the client is in, plus map name, player count, and addons.",
@@ -452,9 +482,11 @@
       ],
       "functions": [],
       "instance": "server sends on connection state changes",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CNETMsg_SignonState"
+      "name": "CNETMsg_SignonState",
+      "size": null
     },
     {
       "desc": "Spawn-group load message from server. Carries world name, entity filter, manifest, and world offset transform for loading a map or map segment.",
@@ -582,9 +614,11 @@
       ],
       "functions": [],
       "instance": "server sends during map load",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CNETMsg_SpawnGroup_Load"
+      "name": "CNETMsg_SpawnGroup_Load",
+      "size": null
     },
     {
       "desc": "Spawn-group manifest update. Sends incremental manifest bytes and handle.",
@@ -610,9 +644,11 @@
       ],
       "functions": [],
       "instance": "server sends during streaming",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CNETMsg_SpawnGroup_ManifestUpdate"
+      "name": "CNETMsg_SpawnGroup_ManifestUpdate",
+      "size": null
     },
     {
       "desc": "Spawn-group creation tick assignment.",
@@ -638,9 +674,11 @@
       ],
       "functions": [],
       "instance": "server sends after load",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CNETMsg_SpawnGroup_SetCreationTick"
+      "name": "CNETMsg_SpawnGroup_SetCreationTick",
+      "size": null
     },
     {
       "desc": "Spawn-group unload notification.",
@@ -666,9 +704,11 @@
       ],
       "functions": [],
       "instance": "server sends on group unload",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CNETMsg_SpawnGroup_Unload"
+      "name": "CNETMsg_SpawnGroup_Unload",
+      "size": null
     },
     {
       "desc": "Spawn-group load completion acknowledgment.",
@@ -682,9 +722,11 @@
       ],
       "functions": [],
       "instance": "server sends when load finishes",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CNETMsg_SpawnGroup_LoadCompleted"
+      "name": "CNETMsg_SpawnGroup_LoadCompleted",
+      "size": null
     },
     {
       "desc": "Debug overlay message carrying vectors, colors, dimensions, times, bools, uint64s, and strings for server-side debug drawing.",
@@ -740,9 +782,11 @@
       ],
       "functions": [],
       "instance": "server sends for debug rendering",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CNETMsg_DebugOverlay"
+      "name": "CNETMsg_DebugOverlay",
+      "size": null
     },
     {
       "desc": "Single game event from server. Carries eventid, event_name, and a repeated list of key/value pairs.",
@@ -768,9 +812,11 @@
       ],
       "functions": [],
       "instance": "server sends for game events (player_death, round_start, ...)",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CSVCMsg_GameEvent"
+      "name": "CSVCMsg_GameEvent",
+      "size": null
     },
     {
       "desc": "Key/value pair inside CSVCMsg_GameEvent.keys. Tagged union: type field selects which val_* is active.",
@@ -820,9 +866,11 @@
       ],
       "functions": [],
       "instance": "element of CSVCMsg_GameEvent.keys",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CSVCMsg_GameEvent_key_t"
+      "name": "CSVCMsg_GameEvent_key_t",
+      "size": null
     },
     {
       "desc": "Batch of game events with per-event tick stamps.",
@@ -836,9 +884,11 @@
       ],
       "functions": [],
       "instance": "used in snapshot batching",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CSVCMsgList_GameEvents"
+      "name": "CSVCMsgList_GameEvents",
+      "size": null
     },
     {
       "desc": "Game session configuration from server. Carries hostname, map name, gamemode, tick interval, player limits, and flags (multiplayer, headless, background, transition).",
@@ -960,9 +1010,11 @@
       ],
       "functions": [],
       "instance": "server sends during connection setup",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CSVCMsg_GameSessionConfiguration"
+      "name": "CSVCMsg_GameSessionConfiguration",
+      "size": null
     },
     {
       "desc": "Protobuf mirror of the native button state inside CBaseUserCmdPB. Three 64-bit masks: buttonstate1 (down), buttonstate2 (queued-down), buttonstate3 (queued-change). Kept in sync by the subtick recorder.",
@@ -988,9 +1040,11 @@
       ],
       "functions": [],
       "instance": "CBaseUserCmdPB.buttons_pb (+0x38) — POINTER to heap CInButtonStatePB (alloc 0x30), NOT inline",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CInButtonStatePB"
+      "name": "CInButtonStatePB",
+      "size": "0x30"
     },
     {
       "desc": "One subtick move step in CBaseUserCmdPB.subtick_moves (arena-backed RepeatedPtrField). Records a single button-edge + fractional server time + optional analog/view deltas so the server can re-simulate precisely.",
@@ -1040,9 +1094,11 @@
       ],
       "functions": [],
       "instance": "element of CBaseUserCmdPB.subtick_moves (+0x18) — sizeof 0x38",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CSubtickMoveStep"
+      "name": "CSubtickMoveStep",
+      "size": "0x38"
     },
     {
       "desc": "Execution notes attached to CBaseUserCmdPB when the command is ignored or filtered.",
@@ -1056,9 +1112,11 @@
       ],
       "functions": [],
       "instance": "CBaseUserCmdPB.execution_notes (+0x48)",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CBaseUserCmdExecutionNotes"
+      "name": "CBaseUserCmdExecutionNotes",
+      "size": null
     },
     {
       "desc": "Base protobuf user command — carries the subtick move-step list, buttons protobuf, viewangles, and all input scalars (forwardmove, leftmove, upmove, impulse, weaponselect, mousedx/dy). The central struct in CS2's input pipeline. sizeof = 0x88.",
@@ -1180,9 +1238,11 @@
       ],
       "functions": [],
       "instance": "CUserCmdBasePB.base (+0x18), CSGOUserCmdPB.base (+0x30)",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CBaseUserCmdPB"
+      "name": "CBaseUserCmdPB",
+      "size": "0x88"
     },
     {
       "desc": "Wrapper that holds a pointer to CBaseUserCmdPB. The outermost user-command envelope before CSGOUserCmdPB adds CS2-specific fields.",
@@ -1196,9 +1256,11 @@
       ],
       "functions": [],
       "instance": "protobuf envelope — sizeof 0x20",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CUserCmdBasePB"
+      "name": "CUserCmdBasePB",
+      "size": null
     },
     {
       "desc": "Server-side interpolation info. Carries source/destination ticks and interpolation fraction.",
@@ -1224,9 +1286,11 @@
       ],
       "functions": [],
       "instance": "embedded in CSGOInputHistoryEntryPB.sv_interp0/1, player_interp",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CSGOInterpolationInfoPB"
+      "name": "CSGOInterpolationInfoPB",
+      "size": "0x28"
     },
     {
       "desc": "Client-side interpolation info. Carries only the interpolation fraction (no tick pair — client derives ticks from render state).",
@@ -1240,9 +1304,11 @@
       ],
       "functions": [],
       "instance": "embedded in CSGOInputHistoryEntryPB.cl_interp",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CSGOInterpolationInfoPB_CL"
+      "name": "CSGOInterpolationInfoPB_CL",
+      "size": null
     },
     {
       "desc": "One input history entry in CSGOUserCmdPB.input_history. Records the view angle, shoot position, target positions for aimbot validation, render/player tick timing, and interpolation state. sizeof = 0x78.",
@@ -1340,9 +1406,11 @@
       ],
       "functions": [],
       "instance": "element of CSGOUserCmdPB.input_history — arena-backed RepeatedPtrField",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CSGOInputHistoryEntryPB"
+      "name": "CSGOInputHistoryEntryPB",
+      "size": "0x78"
     },
     {
       "desc": "The top-level CS2 protobuf user command. Contains an input_history repeated field (CSGOInputHistoryEntryPB), a pointer to CBaseUserCmdPB (base), left_hand_desired, attack history indices, and prediction flags. sizeof = 0x48. This is the canonical protobuf user command in CS2's vectorized subtick pipeline.",
@@ -1398,9 +1466,11 @@
       ],
       "functions": [],
       "instance": "embedded in CUserCmd at +0x70 via the protobuf path",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "protobuf",
-      "name": "CSGOUserCmdPB"
+      "name": "CSGOUserCmdPB",
+      "size": "0x48"
     },
     {
       "desc": "Client input singleton — turns raw mouse/keyboard state into the per-tick CUserCmd sent to the server. Not a schema (networked) class.",
@@ -1481,37 +1551,46 @@
       "functions": [
         {
           "name": "CreateMove",
-          "rva": "0xB1FB80"
+          "pattern": "CreateMove",
+          "rva": "0xCFA9B0"
         },
         {
           "name": "CreateMove_vtable5",
-          "rva": "0xB09570"
+          "pattern": null,
+          "rva": null
         },
         {
           "name": "MouseInputEnabled_vtable23",
-          "rva": "0xB18B60"
+          "pattern": null,
+          "rva": null
         },
         {
           "name": "EnableCursor_vtable76",
-          "rva": "0x2277D0"
+          "pattern": null,
+          "rva": null
         },
         {
           "name": "GetViewAngles",
-          "rva": "0xAD5CA0"
+          "pattern": "GetViewAngles",
+          "rva": "0xB71600"
         },
         {
           "name": "SetViewAngles",
-          "rva": "0xB24580"
+          "pattern": "SetViewAngles",
+          "rva": "0xB81460"
         },
         {
           "name": "GetUserCmd",
-          "rva": "0x0"
+          "pattern": null,
+          "rva": null
         }
       ],
       "instance": "(CCSGOInput*)(client.dll + 0x23BA790) — static object embedded at this RVA; the init routine (sub_1800EA030) constructs it in place and its vtable is written to qword_1823BA790",
-      "instance_rva": "0x23BA790",
+      "instance_pattern": "pCSGOInput",
+      "instance_rva": "0x2238450",
       "module": "client.dll",
-      "name": "CCSGOInput"
+      "name": "CCSGOInput",
+      "size": null
     },
     {
       "desc": "One entry in CCSGOInput's per-command ring buffer (1088 bytes / 0x440 each) — the resolved view angle + button masks CreateMove writes each tick. This is the client working buffer, not the networked protobuf.",
@@ -1567,9 +1646,11 @@
       ],
       "functions": [],
       "instance": "CCSGOInput.m_pUserCmds[i]  (base at CCSGOInput+0xB58, stride 1088)",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "client.dll",
-      "name": "CUserCmd"
+      "name": "CUserCmd",
+      "size": "0x440"
     },
     {
       "desc": "The camera/view description filled each frame (fov, world origin, view angles). Written by OverrideView; read by the renderer. Not a schema class.",
@@ -1596,13 +1677,16 @@
       "functions": [
         {
           "name": "OverrideView",
-          "rva": "0xC987F0"
+          "pattern": "OverrideView",
+          "rva": "0xD03090"
         }
       ],
       "instance": "received by OverrideView (client.dll + 0xC987F0) in rdx",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "client.dll",
-      "name": "CViewSetup"
+      "name": "CViewSetup",
+      "size": null
     },
     {
       "desc": "Client-side network state singleton (engine2) — connection signon state, tick bookkeeping, local player slot, background-map flag. Not a schema class.",
@@ -1653,25 +1737,31 @@
       "functions": [
         {
           "name": "ClientSidePredict",
-          "rva": "0x65C50"
+          "pattern": "ClientSidePredict",
+          "rva": "0x655E0"
         },
         {
           "name": "ProcessTick",
-          "rva": "0x6A2D0"
+          "pattern": "CNetworkGameClient_ProcessTick",
+          "rva": null
         },
         {
           "name": "SetSignonState",
-          "rva": "0x60740"
+          "pattern": "Engine_NetworkGameClient_SetSignonState",
+          "rva": "0x60310"
         },
         {
           "name": "SendMoveInternal",
-          "rva": "0x65130"
+          "pattern": null,
+          "rva": null
         }
       ],
       "instance": "(CNetworkGameClient*)(engine2.dll + 0x90D490) — resolved by the dwNetworkGameClient signature; also reachable via NetworkSystemService",
-      "instance_rva": "0x90D490",
+      "instance_pattern": "pNetworkGameClient",
+      "instance_rva": "0x91B1C0",
       "module": "engine2.dll",
-      "name": "CNetworkGameClient"
+      "name": "CNetworkGameClient",
+      "size": null
     },
     {
       "desc": "A registered console variable (tier0). Header of the CUtlTSHash<CConVar> registry; value union at +0x58 holds the current typed value (float / int / bool / string pointer).",
@@ -1722,13 +1812,16 @@
       "functions": [
         {
           "name": "Find",
-          "rva": "0x0"
+          "pattern": null,
+          "rva": null
         }
       ],
       "instance": "(ICvar*)(tier0.dll + 0x3A44F0) — the VEngineCvar007 interface object; Find() walks registry entries",
-      "instance_rva": "0x3A44F0",
+      "instance_pattern": "pCvarRegistry",
+      "instance_rva": "0x3A9568",
       "module": "tier0.dll",
-      "name": "CConVar"
+      "name": "CConVar",
+      "size": null
     },
     {
       "desc": "Per-player movement services (CCSPlayer_MovementServices). Holds input button state, duck, ladder, jump/stamina and ground/move vectors. Not a schema singleton — read via CBasePlayerPawn + m_pMovementServices.",
@@ -1856,9 +1949,11 @@
       ],
       "functions": [],
       "instance": "CBasePlayerPawn.m_pMovementServices (schema CPlayerPawnComponent + 0x38 m_pOuter)",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "client.dll",
-      "name": "CCSPlayer_MovementServices"
+      "name": "CCSPlayer_MovementServices",
+      "size": null
     },
     {
       "desc": "Triple-mask button state used by CUserCmd (m_button_state). Three 64-bit masks encode down / queued-down / queued-change so subtick macros know press vs hold vs release.",
@@ -1890,9 +1985,11 @@
       ],
       "functions": [],
       "instance": "embedded in CUserCmd at +0x70 (after the CSGOUserCmdPB) and in CCSPlayer_MovementServices.m_nButtons",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "client.dll",
-      "name": "CInButtonState"
+      "name": "CInButtonState",
+      "size": "0x20"
     },
     {
       "desc": "Economy item system singleton. Reached from CCSource2Client the same way skinchangers do; obscures the global item definition & paint-kit schemas.",
@@ -1907,13 +2004,16 @@
       "functions": [
         {
           "name": "GetEconItemSchema",
-          "rva": "0x0"
+          "pattern": null,
+          "rva": null
         }
       ],
       "instance": "CCSource2Client::GetEconItemSystem() — vtable slot 128 in the blegacyatt SDK",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "client.dll",
-      "name": "CEconItemSystem"
+      "name": "CEconItemSystem",
+      "size": null
     },
     {
       "desc": "Static definition of all economy items: the sorted item-definition map (every weapon/knife/glove/agent) and the paint-kit map used to enumerate finishes without a live entity. Offsets from the blegacyatt SDK.",
@@ -1939,9 +2039,11 @@
       ],
       "functions": [],
       "instance": "CEconItemSystem::GetEconItemSchema() return; maps are CUtlMap red-black trees",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "client.dll",
-      "name": "CEconItemSchema"
+      "name": "CEconItemSchema",
+      "size": null
     },
     {
       "desc": "One item definition from CEconItemSchema's sorted map. `item_type` is a localized hashable string (#CSGO_Type_Knife / #Type_Hands / #Type_CustomPlayer) that drives knife/glove/agent classification; get_model_name() feeds the item-schema walker.",
@@ -2015,9 +2117,11 @@
       ],
       "functions": [],
       "instance": "node value in CEconItemSchema.m_sortItemDefMap",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "client.dll",
-      "name": "CEconItemDefinition"
+      "name": "CEconItemDefinition",
+      "size": null
     },
     {
       "desc": "A paint kit / finish inside CEconItemSchema.m_paintKits. m_name is the finish stem (e.g. fade_ak47) matched against default_generated item textures to pair finishes with items.",
@@ -2055,9 +2159,11 @@
       ],
       "functions": [],
       "instance": "node value in CEconItemSchema.m_paintKits",
+      "instance_pattern": null,
       "instance_rva": null,
       "module": "client.dll",
-      "name": "CPaintKit"
+      "name": "CPaintKit",
+      "size": null
     }
   ]
 }

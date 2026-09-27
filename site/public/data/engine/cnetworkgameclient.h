@@ -1,17 +1,18 @@
-// cnetworkgameclient.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// cnetworkgameclient.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // Client-side network state singleton (engine2) — connection signon state, tick bookkeeping, local player slot, background-map flag. Not a schema class.
 // Reverse-engineered from engine2.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CNetworkGameClient {
 
 // instance:  (CNetworkGameClient*)(engine2.dll + 0x90D490) — resolved by the dwNetworkGameClient signature; also reachable via NetworkSystemService
-inline constexpr std::ptrdiff_t kInstance_rva = 0x90D490;
-inline constexpr std::ptrdiff_t kClientSidePredict_rva = 0x65C50;
-inline constexpr std::ptrdiff_t kProcessTick_rva = 0x6A2D0;
-inline constexpr std::ptrdiff_t kSetSignonState_rva = 0x60740;
-inline constexpr std::ptrdiff_t kSendMoveInternal_rva = 0x65130;
+inline constexpr std::ptrdiff_t kInstance_rva = 0x91B1C0; // pattern pNetworkGameClient
+inline constexpr std::ptrdiff_t kClientSidePredict_rva = 0x655E0; // pattern ClientSidePredict
+// kProcessTick_rva: pattern CNetworkGameClient_ProcessTick did not resolve in this dump
+inline constexpr std::ptrdiff_t kSetSignonState_rva = 0x60310; // pattern Engine_NetworkGameClient_SetSignonState
+// kSendMoveInternal_rva unresolved (no pattern in database)
 
 // --- fields ---
 inline constexpr std::ptrdiff_t m_pLocalPlayer     = 0xF8  ; // CPlayerSlot — local player slot index

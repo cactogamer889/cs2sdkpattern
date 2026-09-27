@@ -1,7 +1,8 @@
-// cnetmsg_splitscreenuser.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// cnetmsg_splitscreenuser.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // Split-screen user notification. Tells which local slot a subsequent message applies to.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CNETMsg_SplitScreenUser {

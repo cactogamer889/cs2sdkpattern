@@ -1,7 +1,8 @@
-// cmsgtransform.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// cmsgtransform.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // Position + orientation + scale transform protobuf message.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CMsgTransform {

@@ -1,7 +1,8 @@
-// cnetmsg_setconvar.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// cnetmsg_setconvar.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // Console-variable replication message. Wraps a CMsg_CVars carrying all convar changes.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CNETMsg_SetConVar {

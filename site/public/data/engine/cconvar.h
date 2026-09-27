@@ -1,14 +1,15 @@
-// cconvar.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// cconvar.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // A registered console variable (tier0). Header of the CUtlTSHash<CConVar> registry; value union at +0x58 holds the current typed value (float / int / bool / string pointer).
 // Reverse-engineered from tier0.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CConVar {
 
 // instance:  (ICvar*)(tier0.dll + 0x3A44F0) — the VEngineCvar007 interface object; Find() walks registry entries
-inline constexpr std::ptrdiff_t kInstance_rva = 0x3A44F0;
-inline constexpr std::ptrdiff_t kFind_rva = 0x0;
+inline constexpr std::ptrdiff_t kInstance_rva = 0x3A9568; // pattern pCvarRegistry
+// kFind_rva unresolved (no pattern in database)
 
 // --- fields ---
 inline constexpr std::ptrdiff_t szName          = 0x0   ; // const char* — convar name

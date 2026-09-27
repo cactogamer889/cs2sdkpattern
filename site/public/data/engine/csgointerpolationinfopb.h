@@ -1,10 +1,13 @@
-// csgointerpolationinfopb.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// csgointerpolationinfopb.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // Server-side interpolation info. Carries source/destination ticks and interpolation fraction.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CSGOInterpolationInfoPB {
+
+inline constexpr std::size_t kSize = 0x28;
 
 // instance:  embedded in CSGOInputHistoryEntryPB.sv_interp0/1, player_interp
 

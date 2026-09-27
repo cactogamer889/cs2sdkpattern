@@ -1,10 +1,13 @@
-// csubtickmovestep.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// csubtickmovestep.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // One subtick move step in CBaseUserCmdPB.subtick_moves (arena-backed RepeatedPtrField). Records a single button-edge + fractional server time + optional analog/view deltas so the server can re-simulate precisely.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CSubtickMoveStep {
+
+inline constexpr std::size_t kSize = 0x38;
 
 // instance:  element of CBaseUserCmdPB.subtick_moves (+0x18) — sizeof 0x38
 

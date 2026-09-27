@@ -1,7 +1,8 @@
-// cnetmsg_tick.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// cnetmsg_tick.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // Server tick synchronization message. The most frequent network message — carries tick number, host timing stats, and HLTV replay state.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CNETMsg_Tick {

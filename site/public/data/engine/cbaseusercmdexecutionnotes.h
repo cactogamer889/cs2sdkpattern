@@ -1,7 +1,8 @@
-// cbaseusercmdexecutionnotes.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// cbaseusercmdexecutionnotes.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // Execution notes attached to CBaseUserCmdPB when the command is ignored or filtered.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CBaseUserCmdExecutionNotes {

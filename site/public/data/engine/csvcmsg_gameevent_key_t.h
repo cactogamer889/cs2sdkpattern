@@ -1,7 +1,8 @@
-// csvcmsg_gameevent_key_t.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// csvcmsg_gameevent_key_t.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // Key/value pair inside CSVCMsg_GameEvent.keys. Tagged union: type field selects which val_* is active.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CSVCMsg_GameEvent_key_t {

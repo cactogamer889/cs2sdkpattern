@@ -45720,14 +45720,20 @@
           },
           {
             "metadata": [],
-            "name": "m_bSmokeVolumeDataReceived",
+            "name": "m_nSmokeLightProbeRegen",
             "offset": 5032,
+            "type": "uint8"
+          },
+          {
+            "metadata": [],
+            "name": "m_bSmokeVolumeDataReceived",
+            "offset": 5033,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_bSmokeEffectSpawned",
-            "offset": 5033,
+            "offset": 5034,
             "type": "bool"
           }
         ],
@@ -122417,6 +122423,12 @@
           },
           {
             "metadata": [],
+            "name": "m_bSilentReloadStatPending",
+            "offset": 4035,
+            "type": "bool"
+          },
+          {
+            "metadata": [],
             "name": "m_flStealthHoldStartTime",
             "offset": 4036,
             "type": "GameTime_t"
@@ -128507,33 +128519,39 @@
           },
           {
             "metadata": [],
-            "name": "m_flLastBounce",
+            "name": "m_nSmokeLightProbeRegen",
             "offset": 2992,
-            "type": "GameTime_t"
+            "type": "uint8"
           },
           {
             "metadata": [],
-            "name": "m_fllastSimulationTime",
+            "name": "m_flLastBounce",
             "offset": 2996,
             "type": "GameTime_t"
           },
           {
             "metadata": [],
+            "name": "m_fllastSimulationTime",
+            "offset": 3000,
+            "type": "GameTime_t"
+          },
+          {
+            "metadata": [],
             "name": "m_bExplodeFromInferno",
-            "offset": 11832,
+            "offset": 11840,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_bDidGroundScorch",
-            "offset": 11833,
+            "offset": 11841,
             "type": "bool"
           }
         ],
         "metadata": [],
         "name": "CSmokeGrenadeProjectile",
         "parent": null,
-        "size": 11840
+        "size": 11856
       },
       {
         "fields": [

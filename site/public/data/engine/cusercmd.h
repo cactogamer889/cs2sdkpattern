@@ -1,10 +1,13 @@
-// cusercmd.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// cusercmd.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // One entry in CCSGOInput's per-command ring buffer (1088 bytes / 0x440 each) — the resolved view angle + button masks CreateMove writes each tick. This is the client working buffer, not the networked protobuf.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CUserCmd {
+
+inline constexpr std::size_t kSize = 0x440;
 
 // instance:  CCSGOInput.m_pUserCmds[i]  (base at CCSGOInput+0xB58, stride 1088)
 

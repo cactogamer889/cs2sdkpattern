@@ -1,10 +1,13 @@
-// cmsgqangle.h  ·  CS2 build 14184  ·  cs2-sdk.com
+// cmsgqangle.h  ·  CS2 build 14185  ·  cs2-sdk.com
 // Quaternion angle (pitch/yaw/roll) protobuf message. Primary view-angle transport in CBaseUserCmdPB and CSGOInputHistoryEntryPB.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 
 namespace CMsgQAngle {
+
+inline constexpr std::size_t kSize = 0x28;
 
 // instance:  embedded in CBaseUserCmdPB.viewangles, CSGOInputHistoryEntryPB.view_angles
 
