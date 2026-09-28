@@ -1128,7 +1128,12 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "FrameStageNotify",
         module: "client.dll",
-        needle: "48 89 5C 24 08 48 89 74 24 18 55 57 41 56 48 8B EC 48 83 EC 50 45 8B F1 48 8B FA 48 8B F1 45 85 C0 0F 85 B5 05 00 00",
+        // Corrigido 27/09: needle anterior = cópia de CLoopModeGame_OnPostDataUpdate
+        // (registrador de listener, 0x180A3F620) — consumers que detouravam
+        // "FrameStageNotify" acabavam no registrador e corrompiam a tabela de
+        // listener na troca de loop mode. FrameStageNotify real = sub_180B6DD00
+        // (cdll_client_int.cpp, switch de stages), n=1 is_start no IDB client.
+        needle: "48 89 5C 24 18 48 89 6C 24 20 57 48 83 EC 40 48 8B F9",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -4996,6 +5001,84 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
+    // Appendix batch (client.dll, build 14185): movement/prediction tick functions located by IDA
+    // decompile evidence (2026-09-10 appendix addresses shifted; found by semantics, not the table).
+    Pattern {
+        // sorted insert of 32-byte subtick slice (key = float, skips 0/1) into the vector that
+        // ModernSubtickJumpCheck (slice loop) walks — the appendix's "insert one subtick step",
+        // distinct from CreateSubtickMoveStep @0x4F6D20 (the 56-byte CSubtickMoveStep factory).
+        name: "InsertSubtickMoveStep",
+        module: "client.dll",
+        needle: "48 83 EC 58 0F 57 C0 4C 8B C1 0F 2E C8 7A 06 0F 84 ?? ?? ?? ?? 0F 2E 0D ?? ?? ?? ??",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    }, // n=1 @0xA6F160
+    Pattern {
+        // appendix "press-edge three-word machine": 3 dwords @+460/464/468 button-edge state,
+        // per-step single-bit mask <=0xE1F; sole caller mutates the 3-word state (sub_180A65700).
+        name: "PressEdgeMachine",
+        module: "client.dll",
+        needle: "40 53 48 83 EC 40 4C 8B 42 40 48 8D 1D ?? ?? ?? ?? 45 33 C9 0F 29 74 24 30",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    }, // n=1 @0xA78400
+    Pattern {
+        // appendix "subtick admission gate": type in {1,2,3} -> vtable+472 admit, vtable+456 submit;
+        // called from the jump path (sub_180A75880).
+        name: "SubtickAdmissionGate",
+        module: "client.dll",
+        needle: "48 89 5C 24 10 4C 89 44 24 18 55 56 57 41 54 41 55 41 56 41 57 48 81 EC 80 00 00 00",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    }, // n=1 @0xA77EE0
+    Pattern {
+        // appendix "writes tickbase / prev_tickbase": writes [+216]=tick, [+212]=tick-(flag^1)
+        // (prev), clears [+220], [+224]=1.0f; sole caller = per-command processing entry @0xA71637.
+        name: "TickbaseWrite",
+        module: "client.dll",
+        needle: "80 21 FE 44 08 09 41 0F B6 C1 83 F0 01 44 89 81 D8 00 00 00 44 2B C0 C7 81 DC 00 00 00 00 00 00 00",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    }, // n=1 @0xA53D60
+    Pattern {
+        name: "StorePredictionResults",
+        module: "client.dll",
+        needle: "48 8B C4 48 81 EC 98 00 00 00 48 89 58 08 48 89 68 10 48 8B EA 48 89 70 18",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall StorePredictionResults(...)",
+    }, // n=1 @0xBF30D0; literal strings "StorePredictionResults"/"save"/"savedata"
+    Pattern {
+        name: "RestoreEntityToPredSlot",
+        module: "client.dll",
+        needle: "48 8B C4 44 89 40 18 55 48 8D A8 68 FE FF FF 48 81 EC 90 02 00 00 48 89 58 08",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall RestoreEntityToPredictedSlot(...)",
+    }, // n=1 @0xBEDE00; string "restoretopred:slot %04d"; callers NetUpdatePreStart + CPrediction::Update
+    Pattern {
+        // CPrediction::PostNetworkDataReceived — string-evidenced; NOT the older
+        // post_network_data_received entry (that one @0xB0A950 is a different function).
+        name: "PostNetworkDataReceived",
+        module: "client.dll",
+        needle: "48 89 5C 24 10 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 00 FD FF FF",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall CPrediction::PostNetworkDataReceived(...)",
+    }, // n=1 @0xBE8EE0; strings "CPrediction::PostNetworkDataReceived", "PostNetworkDataReceived tick %d, ack %d cmds"
+    Pattern {
+        // CPrediction::NetUpdatePreStart — calls RestoreEntityToPredSlot; prediction.cpp.
+        name: "NetUpdatePreStart",
+        module: "client.dll",
+        needle: "40 53 57 41 54 41 55 41 57 48 83 EC 70 48 8D 05 ?? ?? ?? ?? 48 C7 44 24 28 4E 02 00 00",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall CPrediction::NetUpdatePreStart(...)",
+    }, // n=1 @0xBE6460; strings "NetUpdatePreStart", "CPrediction::NetUpdatePreStart"
     Pattern {
         name: "prediction_player",
         module: "client.dll",
