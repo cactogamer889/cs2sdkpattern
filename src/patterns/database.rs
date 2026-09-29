@@ -6800,6 +6800,186 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         // clamp/zero branches, plus m_flPredictionErrorTime +0x146C @0x180b04f87;
         // invocation path from PostNetworkDataReceived UNPROVEN (field writes are)
     },
+    Pattern {
+        name: "Kv3Ctor",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 57 48 83 EC 20 33 FF 48 8B D9 48 89 79 28 48 89 79 30 44 88 41 25",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x15C3A30 (client.dll) — uc "fortnite emotes" src, KeyValues3 ctor (uc emotes src, IDA-verified; n=1 on disk)
+    },
+    Pattern {
+        name: "Kv3Dtor",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 79 08 48 8B D9 48 85 FF 74 27",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x15C3B20 (client.dll) — uc "fortnite emotes" src, KeyValues3 dtor; IDB find_bytes n=1 @0x1803142B0 (dtor decompiles clean)
+    },
+    Pattern {
+        name: "Kv3Find",
+        module: "client.dll",
+        needle: "48 83 EC 38 8B 02 45 33 C0 89 44 24 20 8B 42 04 89 44 24 24 48 8B 42 08 48 8D 54 24 20 48 89 44 24 28 E8 ?? ?? ?? ?? 48 83 C4 38 C3",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x15C4D00 (client.dll) — uc "fortnite emotes" src, KeyValues3 find key
+    },
+    Pattern {
+        name: "Kv3SetString",
+        module: "client.dll",
+        needle: "48 89 5C 24 10 48 89 6C 24 18 56 48 83 EC 20 48 83 39 00 49 8B F0 48 8B EA 48 8B D9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x15C5C10 (client.dll) — uc "fortnite emotes" src, KeyValues3 set string
+    },
+    Pattern {
+        name: "QueueSpawnEntity",
+        module: "client.dll",
+        needle: "40 56 57 41 56 48 83 EC 30 F7 42 30 00 08 00 00 49 8B F0 4C 8B F2 48 8B F9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x15B95A0 (client.dll) — uc "fortnite emotes" src, QueueSpawnEntity (identity form, f7 [rdx+30h] 0x800)
+    },
+    Pattern {
+        name: "ExecuteQueuedCreation",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 57 48 81 EC 00 01 00 00 FF 81 48 0C 00 00 48 8D 44 24 28",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x15B0BE0 (client.dll) — uc "fortnite emotes" src, ExecuteQueuedCreation (flushes queued spawns, +0x1C8h counter)
+    },
+    Pattern {
+        name: "SetOrigin",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 48 8B D9 48 8B F2 48 83 E9 80 E8 ?? ?? ?? ?? 84 C0",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0xA10C80 (client.dll) — uc "fortnite emotes" src, C_BaseEntity::SetOrigin-style setter (cast SetVecFn in src)
+    },
+    Pattern {
+        name: "GetSpawnGroup",
+        module: "client.dll",
+        needle: "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0E E8 ?? ?? ?? ?? 48 8B 0D",
+        resolve: ResolveKind::Rel32 { rel_off: 13 },
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x169DC5 (client.dll) — uc "fortnite emotes" src, E8@+12 -> mov eax,[rcx+1FC0h]; ret = spawn-group accessor (src: ResolveRelative(call+12,1,5))
+    },
+    Pattern {
+        name: "ApplyAnimGraphPose",
+        module: "client.dll",
+        needle: "40 57 41 55 41 56 48 83 EC 30 48 8B FA 4C 8B F1 48 85 D2 0F 84 ?? ?? ?? ?? 83 7A 38 00 0F 84 ?? ?? ?? ?? 48 8B 81",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "bool(__fastcall*)(void* skel, void* pose)",
+        // n=1 @0xABE7C0 (client.dll) — uc "fortnite emotes" src, CSkeletonInstance::ApplyAnimGraphPose; every final AG2 pose passes here (hook target in src)
+    },
+    Pattern {
+        name: "CNmClip_GetPose",
+        module: "client.dll",
+        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 40 8B 59 08 0F 57 C0 FF CB 66 0F 6E CA",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x1391F00 (client.dll) — uc "fortnite emotes" src, CNmClip::GetPose(percentage, pose, allBones, floatChannels)
+    },
+    Pattern {
+        name: "pResourceSystem",
+        module: "client.dll",
+        needle: "48 8B 0D ?? ?? ?? ?? 48 8D 55 ?? 45 33 C0 48 8B 01 FF 90 ?? ?? ?? ?? 48 8B F0",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x94E7E2 (client.dll) — uc "fortnite emotes" src, mov rcx,[ResourceSystem013] global (src: ResolveRelative(site,3,7)); site @0x94E7E2 also carries resource-find disp at +19
+    },
+    Pattern {
+        name: "FollowEntity",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 33 DB 48 8B F2 48 8B F9 45 84 C0 74 ?? 48 8B 41 10 4C 8B 00 4D 85 C0 74 ?? 48 8B 40 08 48 63 15 ?? ?? ?? ?? 48 8B 88 ?? ?? ?? ?? 0F B7 04 51 B9 FF FF 00 00 66 3B C1 74 ?? 4A 8B 0C 00 EB ?? 48 8B CB 48 8B 49 08 48 8B 01 FF 50 ?? 48 85 C0 74 ?? 48 39 98 ?? ?? ?? ?? 74 ?? BB E6 48 97 1C",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x218280 (client.dll) — uc "fortnite emotes" src, FollowEntity (embeds "!bonemerge" token 0x1C9748E6; dance copy)
+    },
+    Pattern {
+        name: "SetSequence",
+        module: "client.dll",
+        needle: "48 85 D2 0F 84 ?? ?? ?? ?? 55 56 41 56 48 83 EC 50 C6 81 ?? ?? 00 00 00 45 8B F0 80 3A 00",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void(__fastcall*)(void* prop, const char* seq, int loopMode)",
+        // n=1 @0x9A74B0 (client.dll) — uc "fortnite emotes" src, set sequence/anim on prop (src SetAnimFn; loopMode 0=hold 1=loop)
+    },
+    Pattern {
+        name: "CAM_Think",
+        module: "client.dll",
+        needle: "40 55 53 56 57 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 48 63 DA 48 8B F9 48 69 F3 ?? ?? ?? ?? 4C 8B FB 48 83 BC 0E ?? ?? ?? ?? 00 74 ?? 8B D3 48 81 C4 ?? ?? ?? ?? 41 5F 5F 5E 5B 5D E9 ?? ?? ?? ?? 8B 8C 0E ?? ?? ?? ?? 4C 89 B4 24 ?? ?? ?? ?? 45 33 F6 83 E9 01 74 ?? 83 F9 01 75 ?? 44 88 B4 3E ?? ?? ?? ?? 44 89 B4 3E",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0xB62430 (client.dll) — uc "fortnite emotes" src, CAM_Think (thirdperson hook; src reads cmd/thirdperson disp32s at +0x48/+0x65/+0x6D)
+    },
+    Pattern {
+        name: "MouseInputEnabled",
+        module: "client.dll",
+        needle: "40 53 48 83 EC 20 80 B9 ?? ?? ?? ?? ?? 48 8B D9 75 78",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0xCFBF90 (client.dll) — uc "fortnite emotes" src, IMouseInputEnabled::MouseInputEnabled (vtable gate for input)
+    },
+    Pattern {
+        name: "PrecacheEntities",
+        module: "engine2.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 81 EC F0 00 00 00 48 83 79 58 00 49 8B F1 41 8B F8 8B EA 48 8B D9 74 ?? 45 85 C0 74",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x1B1170 (engine2.dll) — uc "fortnite emotes" src, engine2 IGameResourceService::PrecacheEntitiesAndConfirmResourcesAreLoaded (vt[35] confirms)
+    },
+    Pattern {
+        name: "CreateResourceManifest",
+        module: "engine2.dll",
+        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 70 48 83 79 58 00 45 0F B6 F1 49 8B D8 8B F2 48 8B F9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x1B1670 (engine2.dll) — uc "fortnite emotes" src, engine2 GameResourceService manifest create
+    },
+    Pattern {
+        name: "IsManifestLoaded",
+        module: "engine2.dll",
+        needle: "48 85 D2 74 0C 48 83 BA A0 00 00 00 00 0F 94 C0 C3 B0 01 C3",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x1B2050 (engine2.dll) — uc "fortnite emotes" src, engine2 manifest-loaded getter (48 85 D2 ... C3 B0 01 C3)
+    },
+    Pattern {
+        name: "DestroyResourceManifest",
+        module: "engine2.dll",
+        needle: "48 85 D2 74 4D 53 48 83 EC 20 48 8B 8A A0 00 00 00 48 8B DA 48 85 C9 74",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x1B1D40 (engine2.dll) — uc "fortnite emotes" src, engine2 manifest destroy
+    },
+    Pattern {
+        name: "AddSearchPath",
+        module: "filesystem_stdio.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 40 8B 44 24 78 41 8B F9 8B 5C 24 70 49 8B F0 89 44 24 30 48 8B EA",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void*(__fastcall*)(void* fs, const char* path, const char* pathID, int addType, int priority, int flags)",
+        // n=1 @0x52B40 (filesystem_stdio.dll) — uc "fortnite emotes" src, filesystem_stdio CFileSystem_Stdio::AddSearchPath (VFileSystem017 vt[31])
+    },
 ];
 
 // ==== PATTERN_ALIASES_BEGIN (generated by tools/gen_pattern_aliases.py) ====
