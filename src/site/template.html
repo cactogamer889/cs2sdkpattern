@@ -161,6 +161,11 @@
   }
   .sidebar-search input:focus { border-color: var(--accent-line); background: var(--panel3); }
   .sidebar-search input::placeholder { color: var(--ink-faint); }
+  /* pattern name rotation (aliases) */
+  .name-rot { display: inline-flex; align-items: baseline; gap: 6px; transition: opacity .18s, transform .18s; }
+  .name-rot.out { opacity: 0; transform: translateY(-3px); }
+  .name-rot .slot { color: var(--ink-faint); font-size: 9.5px; letter-spacing: .05em; font-variant-numeric: tabular-nums; transition: color .18s; }
+  .name-rot:hover .slot { color: var(--accent); }
 
   .side-section-label {
     padding: 12px 16px 4px; font-size: 10px; font-weight: 700;
@@ -1105,14 +1110,42 @@ function fuzzyMatch(q, hay) {
 }
 function mq(...parts) { return !state.q || fuzzyMatch(state.q, parts.join(' ')); }
 
+/* ---------- pattern name rotation (aliases: 1/N slot, cycles with a small slide) ---------- */
+function nameRotHtml(p) {
+  const names = [p.name, ...(p.aliases || [])];
+  if (names.length < 2) return `<span>${esc(p.name)}</span>`;
+  return `<span class="name-rot" data-names="${escAttr(JSON.stringify(names))}"><span class="rot-name">${esc(p.name)}</span><span class="slot">1/${names.length}</span></span>`;
+}
+function mountRot(root) {
+  (root || document).querySelectorAll('.name-rot').forEach(el => {
+    if (el.dataset.mounted) return;
+    el.dataset.mounted = '1';
+    let names; try { names = JSON.parse(el.dataset.names); } catch { return; }
+    if (!Array.isArray(names) || names.length < 2) return;
+    let i = 0;
+    const t = setInterval(() => {
+      if (!el.isConnected) { clearInterval(t); return; }
+      i = (i + 1) % names.length;
+      el.classList.add('out');
+      setTimeout(() => {
+        el.innerHTML = `<span class="rot-name">${esc(names[i])}</span><span class="slot">${i + 1}/${names.length}</span>`;
+        el.classList.remove('out');
+      }, 190);
+    }, 3000);
+  });
+}
+
 function searchGroups() {
   if (XG) return XG;
   const g = {};
   const add = (tab, txt) => { (g[tab] || (g[tab] = [])).push(String(txt ?? '')); };
-  (patternsList || []).forEach(p => add('signatures', `${p.name} ${p.module} ${p.pattern}`));
+  (patternsList || []).forEach(p => add('signatures', `${p.name} ${p.module} ${p.pattern} ${(p.aliases || []).join(' ')}`));
   for (const [m, v] of Object.entries(O || {})) for (const n of Object.keys(v || {})) add('offsets', `${n} ${m}`);
   (patternsList || []).forEach(pp => { if (pp.resolve === 'riprel') add('offsets', `${pp.name} ${pp.module}`); });
-  for (const [m, v] of Object.entries(BT || {})) for (const n of Object.keys(v || {})) add('buttons', `${n} ${m}`);
+  for (const [m, v] of Object.entries(BT || {})) {
+    if (Array.isArray(v)) { for (const n of v) add('buttons', `${n} ${m}`); continue; }
+    for (const n of Object.keys(v || {})) add('buttons', `${n} ${m}`);
+  }
   // vtables: index class/module names only — indexing all 412k method names would bloat the search index.
   for (const it of (VT_INDEX || [])) add('vtsec', it.hay);
   g.vtables = g.vtsec || [];
@@ -1148,7 +1181,7 @@ function tabCount(id) {
   switch (id) {
     case 'signatures': return P.patterns?.length || 0;
     case 'offsets': return offsetsAllRows().length;
-    case 'buttons': return Object.values(BT || {}).reduce((n, values) => n + Object.keys(values || {}).length, 0);
+    case 'buttons': return Object.values(BT || {}).reduce((n, values) => n + (Array.isArray(values) ? values.length : Object.keys(values || {}).length), 0);
     case 'vtables': return countInterfaces();
     case 'classes': return countClasses();
     case 'convars': return (CV.convar_count || 0) + (CV.command_count || 0);
@@ -1388,6 +1421,11 @@ function renderButtons() {
   let rows = [];
   for (const [module, values] of Object.entries(BT || {})) {
     if (state.item && state.item !== module) continue;
+    if (Array.isArray(values)) {
+      // stateless input-event names (no per-button state field)
+      for (const name of values) if (mq(name, module)) rows.push({ name, module, value: null });
+      continue;
+    }
     for (const [name, value] of Object.entries(values || {})) {
       if (mq(name, module, value)) rows.push({ name, module, value });
     }
@@ -1401,15 +1439,15 @@ function renderButtons() {
     ${p.rows.map(row => `<tr>
       <td class="name">${esc(row.name)}</td>
       <td class="mod"><span class="modtag">${esc(row.module)}</span></td>
-      <td class="addr">${esc(hexValue(row.value))}</td>
-      <td class="dim mono" style="font-size:11.5px">${Number(row.value).toLocaleString()}</td>
-      <td>${copyBtn(hexValue(row.value), 'copy rva')}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No buttons.</td></tr>'}
+      <td class="addr">${row.value == null ? '<span class="dim">—</span>' : esc(hexValue(row.value))}</td>
+      <td class="dim mono" style="font-size:11.5px">${row.value == null ? '<span class="dim">no state</span>' : Number(row.value).toLocaleString()}</td>
+      <td>${row.value == null ? '' : copyBtn(hexValue(row.value), 'copy rva')}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No buttons.</td></tr>'}
     </tbody></table>${pagerHTML(p)}`;
   bindPager($body);
 }
 
 /* ---------- patterns table ---------- */
-function findPattern(name) { return (patternsList || []).find(p => p.name === name); }
+function findPattern(name) { return (patternsList || []).find(p => p.name === name || (p.aliases || []).includes(name)); }
 
 function idaGuideHTML(p) {
   const isRel = p.resolve === 'rel32';
@@ -1465,6 +1503,7 @@ function renderPatternDetail() {
       <div class="detail-panel"><div class="lbl">VA (base 0x180000000)</div><div class="val addr">0x${(0x180000000 + Number(p.rva)).toString(16).toUpperCase()}</div></div>
       <div class="detail-panel"><div class="lbl">Module</div><div class="val">${esc(p.module)}</div><div style="margin-top:8px"><span class="badge-r ${p.err ? 'error' : p.resolve}">${esc(p.resolve)}</span></div></div>
       <div class="detail-panel"><div class="lbl">Prototype</div><div class="val" style="font-size:12px">${p.prototype ? esc(p.prototype) : '<span class="dim">—</span>'} ${p.prototype ? copyBtn(p.prototype) : ''}</div></div>
+      ${(p.aliases || []).length ? `<div class="detail-panel" style="grid-column:1/-1"><div class="lbl">Also known as · ${p.aliases.length + 1}/${p.aliases.length + 1} names</div><div class="val" style="font-size:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="chip" style="border-color:var(--accent-line);color:var(--accent)">${esc(p.name)}</span>${p.aliases.map((a, i) => `<span class="chip" title="alias ${i + 2}/${p.aliases.length + 1}">${esc(a)} <span style="color:var(--ink-faint);font-size:9.5px">${i + 2}/${p.aliases.length + 1}</span></span>`).join('')}</div></div>` : ''}
     </div>
     <div class="back-row" style="padding-top:0"><div class="detail-panel" style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px">
       <code class="mono" style="font-size:12px;word-break:break-all">${esc(p.pattern)}</code>${copyBtn(p.pattern, 'copy pattern')}
@@ -1478,7 +1517,7 @@ function renderSignatures() {
   let list = state.item ? patternsList.filter(p => p.module === state.item) : patternsList;
   if (state.resolve !== 'all') list = list.filter(p => p.resolve === state.resolve);
   const q = state.q.toLowerCase();
-  list = list.filter(p => mq(p.name, p.module, p.pattern));
+  list = list.filter(p => mq(p.name, p.module, p.pattern, (p.aliases || []).join(' ')));
   setTitle('Patterns', state.item ? `module: ${state.item}` : 'all modules');
   document.getElementById('page-sub').textContent += ` · ${list.length} of ${patternsList.length} patterns`;
   const resolves = ['all', ...new Set(patternsList.map(p => p.resolve))];
@@ -1494,7 +1533,7 @@ function renderSignatures() {
       <thead><tr><th>Name</th><th style="width:150px">Module</th><th style="width:130px">RVA</th><th>Pattern</th><th style="width:70px"></th></tr></thead>
       <tbody>
         ${p.rows.map(pp => `<tr class="pat-row" data-pat-row="${esc(pp.name)}" title="open detail + IDA guide">
-          <td class="name"><span class="badge-r ${pp.err ? 'error' : pp.resolve}">${esc(pp.resolve)}</span><span style="color:var(--accent);cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px">${esc(pp.name)}</span></td>
+          <td class="name"><span class="badge-r ${pp.err ? 'error' : pp.resolve}">${esc(pp.resolve)}</span><span style="color:var(--accent);cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px">${nameRotHtml(pp)}</span></td>
           <td class="mod">${esc(pp.module)}</td>
           <td class="rva">${hex(pp.rva)}</td>
           <td class="pat">${esc(pp.pattern.slice(0, 60))}${pp.pattern.length > 60 ? '…' : ''}</td>
@@ -1515,6 +1554,7 @@ function renderSignatures() {
     state.resolve = b.dataset.resolve; state.page = 1; renderMain();
   });
   bindPager($body);
+  mountRot($body);
 }
 
 const copyBtn = (txt, label) => `<button class="btn-copy" data-copy="${esc(txt)}" data-label="${esc(label || 'copy')}">${esc(label || 'copy')}</button>`;
@@ -2908,7 +2948,7 @@ function sdkCandidates(sigName) {
   }
   return [];
 }
-function findPattern(name) { return (patternsList || []).find(p => p.name === name); }
+function findPattern(name) { return (patternsList || []).find(p => p.name === name || (p.aliases || []).includes(name)); }
 
 const RELATION_LABELS = { matched: 'matched', fatality_only: 'fatality only', velocity_only: 'velocity only' };
 

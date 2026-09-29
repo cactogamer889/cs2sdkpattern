@@ -254,7 +254,7 @@ fn main() -> Result<()> {
                 if let Some(result) = analysis_result.as_ref()
                     && !result.buttons.is_empty()
                 {
-                    if let Err(e) = output::write_buttons(&out_dir, &result.buttons) {
+                    if let Err(e) = output::write_buttons(&out_dir, &result.buttons, &result.bind_names) {
                         {
                             sigs_ok = false;
                             ui::warn(&format!("buttons emit failed: {}", e));
@@ -818,8 +818,20 @@ fn format_found_patterns(report: &patterns::PatternReport) -> String {
             .as_deref()
             .map(|b| format!("\"{}\"", b.replace('\\', "\\\\").replace('"', "\\\"")))
             .unwrap_or_else(|| "\"\"".into());
+        let aliases_field = if h.aliases.is_empty() {
+            "[]".to_string()
+        } else {
+            format!(
+                "[{}]",
+                h.aliases
+                    .iter()
+                    .map(|a| format!("\"{}\"", a.replace('\\', "\\\\").replace('"', "\\\"")))
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            )
+        };
         s.push_str(&format!(
-            "    {{ \"name\": {:<nw$}, \"module\": {:<mw$}, \"resolve\": {:<rw$}, \"va\": {:>12}, \"rva\": {:>10}, \"pattern\": {:<pw$}, \"bytes\": {:<bw$}, \"pattern_synth\": {:<sw$}, \"prototype\": {:<pxw$} }}{}\n",
+            "    {{ \"name\": {:<nw$}, \"module\": {:<mw$}, \"resolve\": {:<rw$}, \"va\": {:>12}, \"rva\": {:>10}, \"pattern\": {:<pw$}, \"bytes\": {:<bw$}, \"pattern_synth\": {:<sw$}, \"prototype\": {:<pxw$}, \"aliases\": {} }}{}\n",
             format!("\"{}\"", h.name),
             format!("\"{}\"", h.module),
             format!("\"{}\"", h.resolve),
@@ -829,6 +841,7 @@ fn format_found_patterns(report: &patterns::PatternReport) -> String {
             bytes_field,
             synth_field,
             proto_field,
+            aliases_field,
             comma,
             nw = name_w + 2,
             mw = mod_w + 2,

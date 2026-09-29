@@ -39,6 +39,7 @@ pub use vtables::*;
 #[derive(Debug)]
 pub struct AnalysisResult {
     pub buttons: ButtonMap,
+    pub bind_names: BindNames,
     pub interfaces: InterfaceMap,
     pub offsets: OffsetMap,
     pub schemas: SchemaMap,
@@ -53,6 +54,9 @@ pub struct AnalysisResult {
 pub fn analyze_all<P: Process + MemoryView>(process: &mut P) -> Result<AnalysisResult> {
     let buttons = analyze(process, buttons);
     info!("found {} buttons", buttons.len());
+
+    let bind_names = analyze(process, bind_names);
+    info!("found {} input-event bind names", bind_names.len());
 
     let interfaces = analyze(process, interfaces);
     info!(
@@ -109,6 +113,7 @@ pub fn analyze_all<P: Process + MemoryView>(process: &mut P) -> Result<AnalysisR
 
     Ok(AnalysisResult {
         buttons,
+        bind_names,
         interfaces,
         offsets,
         schemas,

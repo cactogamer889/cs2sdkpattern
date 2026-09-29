@@ -215,6 +215,23 @@ fn annotate_function_aliases(hits: &mut [PatternHit]) -> usize {
             .collect();
     }
 
+    // Merge the curated static alias table (names other projects/search
+    // queries use for the same bytes): the dynamic same-RVA pass above
+    // cannot know them.
+    for (primary, aliases) in database::PATTERN_ALIASES {
+        if let Some(hit) = hits
+            .iter_mut()
+            .find(|h| h.found && h.name.as_str() == *primary)
+        {
+            for alias in aliases.iter() {
+                if !hit.aliases.iter().any(|a| a == alias) {
+                    hit.aliases.push((*alias).to_string());
+                }
+            }
+            hit.aliases.sort();
+        }
+    }
+
     unique_functions.len()
 }
 // ---------------------------------------------------------------------------

@@ -449,9 +449,9 @@ fn extract_type_idents(
     }
 }
 
-pub fn write_buttons(out_dir: &Path, buttons: &ButtonMap) -> Result<()> {
+pub fn write_buttons(out_dir: &Path, buttons: &ButtonMap, bind_names: &[String]) -> Result<()> {
     fs::create_dir_all(out_dir)?;
     fs::write(out_dir.join("buttons.hpp"),  buttons::render_hpp(buttons))?;
-    fs::write(out_dir.join("buttons.json"), buttons::render_json(buttons))?;
+    fs::write(out_dir.join("buttons.json"), buttons::render_json(buttons, bind_names))?;
     Ok(())
 }
