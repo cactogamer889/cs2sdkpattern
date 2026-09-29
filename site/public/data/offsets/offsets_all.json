@@ -45,12 +45,6 @@
         "rva": "0x222F8A0"
       },
       {
-        "hpp_name": "create_move",
-        "kind": "signature",
-        "name": "create_move",
-        "rva": "0x59C2FF6"
-      },
-      {
         "hpp_name": "csgo_input",
         "kind": "signature",
         "name": "csgo_input",
@@ -248,7 +242,7 @@
         "hpp_name": "handle_view_angles",
         "kind": "signature",
         "name": "handle_view_angles",
-        "rva": "0x59C300E"
+        "rva": "0x1C9AAC0"
       },
       {
         "hpp_name": "hud",
@@ -412,6 +406,12 @@
         "kind": "signature",
         "name": "prediction_state",
         "rva": "0x25464D0"
+      },
+      {
+        "hpp_name": "pResourceSystem",
+        "kind": "signature",
+        "name": "pResourceSystem",
+        "rva": "0x27976F0"
       },
       {
         "hpp_name": "process_input_event",

@@ -1743,7 +1743,7 @@
         {
           "name": "ProcessTick",
           "pattern": "CNetworkGameClient_ProcessTick",
-          "rva": null
+          "rva": "0x69CD0"
         },
         {
           "name": "SetSignonState",

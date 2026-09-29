@@ -65,7 +65,7 @@ namespace ifc {
             static constexpr std::size_t kMethod33Slot = 33;
             static constexpr std::size_t kMethod34Slot = 34;
             static constexpr std::size_t kMethod35Slot = 35;
-            static constexpr std::size_t kFrameUpdateSlot = 36;
+            static constexpr std::size_t kCAnimationSystem_FrameUpdateSlot = 36;
             static constexpr std::size_t kMethod37Slot = 37;
             static constexpr std::size_t kMethod38Slot = 38;
             static constexpr std::size_t kMethod39Slot = 39;
@@ -539,7 +539,7 @@ namespace ifc {
             static constexpr std::size_t kMethod8Slot = 8;
             static constexpr std::size_t kMethod9Slot = 9;
             static constexpr std::size_t kMethod10Slot = 10;
-            static constexpr std::size_t kUpdateSlot = 11;
+            static constexpr std::size_t kCPrediction_UpdateSlot = 11;
             static constexpr std::size_t kNetUpdatePreStartSlot = 12;
             static constexpr std::size_t kMethod13Slot = 13;
             static constexpr std::size_t kMethod14Slot = 14;
@@ -1491,7 +1491,7 @@ namespace ifc {
             static constexpr std::size_t kMethod43Slot = 43;
             static constexpr std::size_t kMethod44Slot = 44;
             static constexpr std::size_t kMethod45Slot = 45;
-            static constexpr std::size_t kClientCommandSlot = 46;
+            static constexpr std::size_t kCGameClient_ClientCommandSlot = 46;
             static constexpr std::size_t kMethod47Slot = 47;
             static constexpr std::size_t kMethod48Slot = 48;
             static constexpr std::size_t kMethod49Slot = 49;
@@ -1705,7 +1705,7 @@ namespace ifc {
             static constexpr std::size_t kMethod13Slot = 13;
             static constexpr std::size_t kMethod14Slot = 14;
             static constexpr std::size_t kMethod15Slot = 15;
-            static constexpr std::size_t kPostEventAbstractSlot = 16;
+            static constexpr std::size_t kCGameEventSystem_PostEventAbstractSlot = 16;
             static constexpr std::size_t kMethod17Slot = 17;
             static constexpr std::size_t kMethod18Slot = 18;
             static constexpr std::size_t kMethod19Slot = 19;
@@ -1824,15 +1824,15 @@ namespace ifc {
             static constexpr std::size_t kMethod24Slot = 24;
             static constexpr std::size_t kMethod25Slot = 25;
             static constexpr std::size_t kMethod26Slot = 26;
-            static constexpr std::size_t kMethod27Slot = 27;
+            static constexpr std::size_t kCreateResourceManifestSlot = 27;
             static constexpr std::size_t kMethod28Slot = 28;
-            static constexpr std::size_t kMethod29Slot = 29;
+            static constexpr std::size_t kIsManifestLoadedSlot = 29;
             static constexpr std::size_t kMethod30Slot = 30;
-            static constexpr std::size_t kMethod31Slot = 31;
+            static constexpr std::size_t kDestroyResourceManifestSlot = 31;
             static constexpr std::size_t kMethod32Slot = 32;
             static constexpr std::size_t kMethod33Slot = 33;
             static constexpr std::size_t kMethod34Slot = 34;
-            static constexpr std::size_t kMethod35Slot = 35;
+            static constexpr std::size_t kPrecacheEntitiesSlot = 35;
             static constexpr std::size_t kMethod36Slot = 36;
             static constexpr std::size_t kMethod37Slot = 37;
             static constexpr std::size_t kMethod38Slot = 38;
@@ -2479,7 +2479,7 @@ namespace ifc {
             static constexpr std::size_t kMethod9Slot = 9;
             static constexpr std::size_t kMethod10Slot = 10;
             static constexpr std::size_t kMethod11Slot = 11;
-            static constexpr std::size_t kCreateStringTableSlot = 12;
+            static constexpr std::size_t kCNetworkStringTableContainer_CreateStringTableSlot = 12;
             static constexpr std::size_t kMethod13Slot = 13;
             static constexpr std::size_t kMethod14Slot = 14;
             static constexpr std::size_t kMethod15Slot = 15;
@@ -3250,7 +3250,7 @@ namespace ifc {
             static constexpr std::size_t kMethod28Slot = 28;
             static constexpr std::size_t kMethod29Slot = 29;
             static constexpr std::size_t kMethod30Slot = 30;
-            static constexpr std::size_t kMethod31Slot = 31;
+            static constexpr std::size_t kAddSearchPathSlot = 31;
             static constexpr std::size_t kMethod32Slot = 32;
             static constexpr std::size_t kMethod33Slot = 33;
             static constexpr std::size_t kMethod34Slot = 34;
@@ -3667,7 +3667,7 @@ namespace ifc {
             static constexpr std::size_t kMethod8Slot = 8;
             static constexpr std::size_t kMethod9Slot = 9;
             static constexpr std::size_t kMethod10Slot = 10;
-            static constexpr std::size_t kAttachToWindowSlot = 11;
+            static constexpr std::size_t kCInputSystem_AttachToWindowSlot = 11;
             static constexpr std::size_t kMethod12Slot = 12;
             static constexpr std::size_t kMethod13Slot = 13;
             static constexpr std::size_t kMethod14Slot = 14;
@@ -4094,7 +4094,7 @@ namespace ifc {
             static constexpr std::size_t kMethod17Slot = 17;
             static constexpr std::size_t kMethod18Slot = 18;
             static constexpr std::size_t kMethod19Slot = 19;
-            static constexpr std::size_t kFrameUpdateSlot = 20;
+            static constexpr std::size_t kCMaterialSystem2_FrameUpdateSlot = 20;
             static constexpr std::size_t kMethod21Slot = 21;
             static constexpr std::size_t kMethod22Slot = 22;
             static constexpr std::size_t kMethod23Slot = 23;
@@ -4104,7 +4104,7 @@ namespace ifc {
             static constexpr std::size_t kMethod27Slot = 27;
             static constexpr std::size_t kMethod28Slot = 28;
             static constexpr std::size_t kMethod29Slot = 29;
-            static constexpr std::size_t kCreateMaterialSlot = 30;
+            static constexpr std::size_t kCMaterialSystem2_CreateMaterialSlot = 30;
             static constexpr std::size_t kMethod31Slot = 31;
             static constexpr std::size_t kMethod32Slot = 32;
             static constexpr std::size_t kMethod33Slot = 33;
@@ -4611,7 +4611,7 @@ namespace ifc {
             static constexpr std::size_t kMethod48Slot = 48;
             static constexpr std::size_t kMethod49Slot = 49;
             static constexpr std::size_t kMethod50Slot = 50;
-            static constexpr std::size_t kInitSlot = 51;
+            static constexpr std::size_t kCNetworkSystem_InitSlot = 51;
             static constexpr std::size_t kMethod52Slot = 52;
             static constexpr std::size_t kMethod53Slot = 53;
             static constexpr std::size_t kMethod54Slot = 54;
@@ -4814,10 +4814,10 @@ namespace ifc {
             static constexpr std::size_t kMethod12Slot = 12;
             static constexpr std::size_t kMethod13Slot = 13;
             static constexpr std::size_t kMethod14Slot = 14;
-            static constexpr std::size_t kFindParticleSystemSlot = 15;
+            static constexpr std::size_t kCParticleSystemMgr_FindParticleSystemSlot = 15;
             static constexpr std::size_t kMethod16Slot = 16;
             static constexpr std::size_t kMethod17Slot = 17;
-            static constexpr std::size_t kCreateParticleCollectionSlot = 18;
+            static constexpr std::size_t kCParticleSystemMgr_CreateParticleCollectionSlot = 18;
             static constexpr std::size_t kMethod19Slot = 19;
             static constexpr std::size_t kMethod20Slot = 20;
             static constexpr std::size_t kMethod21Slot = 21;
@@ -5348,7 +5348,7 @@ namespace ifc {
             static constexpr std::size_t kMethod71Slot = 71;
             static constexpr std::size_t kMethod72Slot = 72;
             static constexpr std::size_t kMethod73Slot = 73;
-            static constexpr std::size_t kFrameUpdateSlot = 74;
+            static constexpr std::size_t kCSceneSystem_FrameUpdateSlot = 74;
             static constexpr std::size_t kMethod75Slot = 75;
             static constexpr std::size_t kMethod76Slot = 76;
             static constexpr std::size_t kMethod77Slot = 77;
@@ -5596,13 +5596,13 @@ namespace ifc {
             static constexpr std::size_t kMethod18Slot = 18;
             static constexpr std::size_t kMethod19Slot = 19;
             static constexpr std::size_t kMethod20Slot = 20;
-            static constexpr std::size_t kRegisterModuleAndBuiltinsSlot = 21;
+            static constexpr std::size_t kCSchemaSystem_RegisterModuleAndBuiltinsSlot = 21;
             static constexpr std::size_t kMethod22Slot = 22;
             static constexpr std::size_t kMethod23Slot = 23;
             static constexpr std::size_t kMethod24Slot = 24;
             static constexpr std::size_t kMethod25Slot = 25;
             static constexpr std::size_t kMethod26Slot = 26;
-            static constexpr std::size_t kVerifySchemaBindingConsistencySlot = 27;
+            static constexpr std::size_t kCSchemaSystem_VerifySchemaBindingConsistencySlot = 27;
             static constexpr std::size_t kMethod28Slot = 28;
             static constexpr std::size_t kMethod29Slot = 29;
             static constexpr std::size_t kMethod30Slot = 30;
@@ -6303,7 +6303,7 @@ namespace ifc {
             static constexpr std::size_t kMethod29Slot = 29;
             static constexpr std::size_t kMethod30Slot = 30;
             static constexpr std::size_t kMethod31Slot = 31;
-            static constexpr std::size_t kIsValidNavMeshSlot = 32;
+            static constexpr std::size_t kCCSNavArea_IsValidNavMeshSlot = 32;
             static constexpr std::size_t kMethod33Slot = 33;
             static constexpr std::size_t kMethod34Slot = 34;
             static constexpr std::size_t kMethod35Slot = 35;
@@ -7040,7 +7040,7 @@ namespace ifc {
             static constexpr std::size_t kMethod10Slot = 10;
             static constexpr std::size_t kMethod11Slot = 11;
             static constexpr std::size_t kcvar_find_firstSlot = 12;
-            static constexpr std::size_t kcvar_find_nextSlot = 13;
+            static constexpr std::size_t kCvarGetNextIndexSlot = 13;
             static constexpr std::size_t kMethod14Slot = 14;
             static constexpr std::size_t kMethod15Slot = 15;
             static constexpr std::size_t kMethod16Slot = 16;
@@ -7068,7 +7068,7 @@ namespace ifc {
             static constexpr std::size_t kMethod38Slot = 38;
             static constexpr std::size_t kMethod39Slot = 39;
             static constexpr std::size_t kMethod40Slot = 40;
-            static constexpr std::size_t kMethod41Slot = 41;
+            static constexpr std::size_t kCvarGetByIndexSlot = 41;
             static constexpr std::size_t kMethod42Slot = 42;
             static constexpr std::size_t kMethod43Slot = 43;
             static constexpr std::size_t kMethod44Slot = 44;

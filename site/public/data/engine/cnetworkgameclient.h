@@ -10,7 +10,7 @@ namespace CNetworkGameClient {
 // instance:  (CNetworkGameClient*)(engine2.dll + 0x90D490) — resolved by the dwNetworkGameClient signature; also reachable via NetworkSystemService
 inline constexpr std::ptrdiff_t kInstance_rva = 0x91B1C0; // pattern pNetworkGameClient
 inline constexpr std::ptrdiff_t kClientSidePredict_rva = 0x655E0; // pattern ClientSidePredict
-// kProcessTick_rva: pattern CNetworkGameClient_ProcessTick did not resolve in this dump
+inline constexpr std::ptrdiff_t kProcessTick_rva = 0x69CD0; // pattern CNetworkGameClient_ProcessTick
 inline constexpr std::ptrdiff_t kSetSignonState_rva = 0x60310; // pattern Engine_NetworkGameClient_SetSignonState
 // kSendMoveInternal_rva unresolved (no pattern in database)
 

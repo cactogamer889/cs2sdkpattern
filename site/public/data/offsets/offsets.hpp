@@ -49,7 +49,6 @@ namespace offsets {
         constexpr std::ptrdiff_t ViewMatrix = 0x2565A20;
         constexpr std::ptrdiff_t ViewRender = 0x25662E0;
         constexpr std::ptrdiff_t WeaponC4 = 0x24C4550;
-        constexpr std::ptrdiff_t create_move = 0x59C2FF6;
         constexpr std::ptrdiff_t csgo_input = 0x2575BB0;
         constexpr std::ptrdiff_t dynamic_light_manager = 0x1599D8BF;
         constexpr std::ptrdiff_t entity_list = 0x23B6260;
@@ -60,7 +59,7 @@ namespace offsets {
         constexpr std::ptrdiff_t game_rules = 0x255C8D8;
         constexpr std::ptrdiff_t game_trace_manager = 0x2223248;
         constexpr std::ptrdiff_t global_vars = 0x222BF88;
-        constexpr std::ptrdiff_t handle_view_angles = 0x59C300E;
+        constexpr std::ptrdiff_t handle_view_angles = 0x1C9AAC0;
         constexpr std::ptrdiff_t hud = 0x25D0968;
         constexpr std::ptrdiff_t level_initialization = 0x1C65368;
         constexpr std::ptrdiff_t local_player_controller = 0x2537628;
@@ -81,6 +80,7 @@ namespace offsets {
         constexpr std::ptrdiff_t pLocalPlayerController = 0x2537628;
         constexpr std::ptrdiff_t pParticleManager = 0x22233E8;
         constexpr std::ptrdiff_t pPrediction = 0x25605E0;
+        constexpr std::ptrdiff_t pResourceSystem = 0x27976F0;
         constexpr std::ptrdiff_t pUiEngine = 0x272E820;
         constexpr std::ptrdiff_t pVPhys2World = 0x2223248;
         constexpr std::ptrdiff_t pViewMatrix = 0x2565A20;
