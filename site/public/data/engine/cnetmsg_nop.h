@@ -1,4 +1,4 @@
-// cnetmsg_nop.h  ·  CS2 build 14185  ·  cs2-sdk.com
+// cnetmsg_nop.h  ·  CS2 build 14186  ·  cs2-sdk.com
 // No-operation network message. Empty — just the 0x18 common header.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

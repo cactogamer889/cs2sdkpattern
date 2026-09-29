@@ -18,7 +18,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace ifc { inline constexpr std::uint32_t CS2_BUILD = 14185; }
+namespace ifc { inline constexpr std::uint32_t CS2_BUILD = 14186; }
 
 namespace ifc {
 
@@ -540,10 +540,10 @@ namespace ifc {
             static constexpr std::size_t kMethod9Slot = 9;
             static constexpr std::size_t kMethod10Slot = 10;
             static constexpr std::size_t kUpdateSlot = 11;
-            static constexpr std::size_t kMethod12Slot = 12;
+            static constexpr std::size_t kNetUpdatePreStartSlot = 12;
             static constexpr std::size_t kMethod13Slot = 13;
             static constexpr std::size_t kMethod14Slot = 14;
-            static constexpr std::size_t kMethod15Slot = 15;
+            static constexpr std::size_t kPostNetworkDataReceivedSlot = 15;
             static constexpr std::size_t kMethod16Slot = 16;
             static constexpr std::size_t kMethod17Slot = 17;
             static constexpr std::size_t kMethod18Slot = 18;

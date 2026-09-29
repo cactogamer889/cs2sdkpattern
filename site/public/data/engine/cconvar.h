@@ -1,4 +1,4 @@
-// cconvar.h  ·  CS2 build 14185  ·  cs2-sdk.com
+// cconvar.h  ·  CS2 build 14186  ·  cs2-sdk.com
 // A registered console variable (tier0). Header of the CUtlTSHash<CConVar> registry; value union at +0x58 holds the current typed value (float / int / bool / string pointer).
 // Reverse-engineered from tier0.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

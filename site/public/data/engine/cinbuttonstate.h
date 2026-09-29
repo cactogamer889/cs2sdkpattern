@@ -1,4 +1,4 @@
-// cinbuttonstate.h  ·  CS2 build 14185  ·  cs2-sdk.com
+// cinbuttonstate.h  ·  CS2 build 14186  ·  cs2-sdk.com
 // Triple-mask button state used by CUserCmd (m_button_state). Three 64-bit masks encode down / queued-down / queued-change so subtick macros know press vs hold vs release.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

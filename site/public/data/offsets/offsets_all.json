@@ -66,13 +66,13 @@
         "hpp_name": "EntityList",
         "kind": "global",
         "name": "dwEntityList",
-        "rva": "0x27151A8"
+        "rva": "0x27151E8"
       },
       {
         "hpp_name": "GameEntitySystem",
         "kind": "global",
         "name": "dwGameEntitySystem",
-        "rva": "0x27151A8"
+        "rva": "0x27151E8"
       },
       {
         "hpp_name": "GameEntitySystem_highestEntityIndex",
@@ -181,7 +181,7 @@
         "hpp_name": "game_entity_system",
         "kind": "signature",
         "name": "game_entity_system",
-        "rva": "0x27151A8"
+        "rva": "0x27151E8"
       },
       {
         "hpp_name": "game_event_get_controller",
@@ -285,7 +285,7 @@
         "hpp_name": "material_manager",
         "kind": "signature",
         "name": "material_manager",
-        "rva": "0x2797830"
+        "rva": "0x2797870"
       },
       {
         "hpp_name": "particle_manager",
@@ -309,13 +309,13 @@
         "hpp_name": "pCvar",
         "kind": "signature",
         "name": "pCvar",
-        "rva": "0x27975D8"
+        "rva": "0x2797618"
       },
       {
         "hpp_name": "pEntityList",
         "kind": "signature",
         "name": "pEntityList",
-        "rva": "0x27151A8"
+        "rva": "0x27151E8"
       },
       {
         "hpp_name": "pEntitySystem",
@@ -327,13 +327,13 @@
         "hpp_name": "pGameEntitySystem",
         "kind": "signature",
         "name": "pGameEntitySystem",
-        "rva": "0x27151A8"
+        "rva": "0x27151E8"
       },
       {
         "hpp_name": "pGameEventManager",
         "kind": "signature",
         "name": "pGameEventManager",
-        "rva": "0x27976E0"
+        "rva": "0x2797720"
       },
       {
         "hpp_name": "pGameRules",
@@ -423,7 +423,7 @@
         "hpp_name": "pUiEngine",
         "kind": "signature",
         "name": "pUiEngine",
-        "rva": "0x272E7E0"
+        "rva": "0x272E820"
       },
       {
         "hpp_name": "pViewMatrix",
