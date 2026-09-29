@@ -44,6 +44,6 @@ for path in targets:
             p['aliases'] = merged[p['name']]
             applied += 1
         else:
-            p.setdefault('aliases', [])
+            p['aliases'] = []  # sources are the full truth; scrub stale rows
     json.dump(data, open(path, 'w', encoding='utf-8', newline='\n'), indent=2, ensure_ascii=False)
     print(f'{path}: {applied} aliased / {len(hits)} total ({key})')

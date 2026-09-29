@@ -150,13 +150,13 @@
  "CAnimationSystem_FrameUpdate": [
   "rawFrameUpdate"
  ],
- "AnimGraphRebuild": [
-  "AnimSystem_Tick"
- ],
  "CPanoramaUIEngine_RunScript": [
   "Panorama_RunScript"
  ],
  "pUiEngine": [
   "Panorama_UiEnginePtr"
+ ],
+ "AnimTickUpdate": [
+  "AnimSystem_Tick"
  ]
 }
