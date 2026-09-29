@@ -912,7 +912,7 @@
   {
     "name": "dwEntityList",
     "normalized": "entity list",
-    "value": "0x27151A8",
+    "value": "0x27151E8",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -2192,7 +2192,7 @@
   {
     "name": "dwGameEntitySystem",
     "normalized": "game entity system",
-    "value": "0x27151A8",
+    "value": "0x27151E8",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",

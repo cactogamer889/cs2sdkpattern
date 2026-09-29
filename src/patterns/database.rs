@@ -77,10 +77,14 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "AnimGraphRebuild",
         module: "client.dll",
-        needle: "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41",
+        needle: "40 55 56 48 83 EC 28 4C 89 74 24 58",
         resolve: NONE,
         extra_off: 0,
-        prototype: "__int64 __fastcall sub_1808F1280(__int64 a1, char a2)",
+        prototype: "",
+        // user IDA pattern; n=1 @0x934FA0 (14186). sub_180934FA0(a1,a2): mode
+        // switch (a2==-1 reads a1+0x18), iterates stride-64 node list at a1+0x678,
+        // nulls *(a1+0x450), calls sub_180AB0130 twice + virtuals = graph rebuild
+        // pass. Old needle was AnimTickUpdate's prologue -> cross-named, replaced.
     },
     Pattern {
         name: "ApplyEconCustomization",
@@ -6536,14 +6540,6 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         prototype: "",
     },
     Pattern {
-        name: "InvalidatePhysicsRecursive",
-        module: "client.dll",
-        needle: "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41 57 48 8D AC 24 90 B3 FC FF",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    }, // added 14183: user rva 0x35A650 (-16), pdata start 0x35A660
-    Pattern {
         name: "AnimLayerWorker",
         module: "client.dll",
         needle: "4C 89 44 24 18 53 56 57 48 81 EC 10 01 00 00 F3 0F 10 41 10 48 8B F1 0F 2E 41 14",
@@ -6776,100 +6772,41 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         prototype: "",
     },
     Pattern {
-        name: "CBoneSetup_InitPose",
-        module: "animationsystem.dll",
-        needle: "48 89 5C 24 18 48 89 6C 24 20 57 48 83 EC 50 48 8B FA 48 8B D9 0F 29 74 24 30 48 8B 49 08",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    },
-    Pattern {
-        name: "CBoneSetup_CalcBoneAdj",
-        module: "animationsystem.dll",
-        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 60 48 8B FA 48 8B D9 48 8B 49 08",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    },
-    Pattern {
-        name: "CIKContext_Construct",
+        name: "CUserCmd_Reset",
         module: "client.dll",
-        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B F9 33 ED 48 89 2F 48 89 6F 08",
+        needle: "40 53 48 83 EC 20 48 8B 01 48 8B D9 FF 50 18 48 8B C8 48 8B 10 FF 52 18 48 8B 03 48 8B CB C7 43 08 00 00 00 00 48 83 C4 20 5B 48 FF 60 38",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
+        // n=1 @0xAC0B20 (sub_180AC0B20, 46B); unconditional call in CreateMovePre
+        // @0x180b666d4 right after input-queue drain; protobuf Clear virtual chain +
+        // mov dword [rbx+8],0 + tail jmp [rax+38]; also from alloc 0x9549D0 and
+        // ring-clear 0x951A10/0x95F0D0/0x95F0A0 — cmd-struct reset
     },
     Pattern {
-        name: "CIKContext_Destructor",
+        name: "CommandCloseOut",
         module: "client.dll",
-        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F9 48 8D 4F 08 E8 ?? ?? ?? ?? 48 8B 07 48 85 C0 74",
+        needle: "85 D2 0F 85 ?? ?? ?? ?? 48 89 5C 24 10 56 48 83 EC 30 48 8B F1 48 89 7C 24 40 8B CA 8B DA E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ??",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
+        // n=1 @0xB6CF80 (sub_180B6CF80, 265B); ring lookup 0x944E50 then
+        // unconditional mov dword [rdi+94h],1 (lifecycle=closed) @0x180b6cfed +
+        // angle mirror to controller; sole caller sub_180CEA580 = vtable sibling of
+        // CreateMovePre (0x181c9aac0 vs 0x181c9aaa8) — closes the active cmd slot
     },
     Pattern {
-        name: "CIKContext_Init",
+        name: "PredictionErrorMaint",
         module: "client.dll",
-        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 30 48 8B DA 48 8B E9",
+        needle: "48 8B C4 55 53 41 55 41 56 48 8D 6C 24 98 48 81 EC 68 01 00 00 44 0F 29 B0 48 FF FF FF",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
-    },
-    Pattern {
-        name: "CIKContext_UpdateTargets",
-        module: "client.dll",
-        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D AC 24",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    },
-    Pattern {
-        name: "CIKContext_SolveDependencies",
-        module: "client.dll",
-        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    },
-    Pattern {
-        name: "BoneMerge_UpdateCache",
-        module: "client.dll",
-        needle: "E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 85 C0 74 05 FF D0 EB 07 33 C0",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    },
-    Pattern {
-        name: "BoneMerge_CopyToFollow",
-        module: "client.dll",
-        needle: "E8 ?? ?? ?? ?? 8B 87 ?? ?? ?? ?? 8D 8C 24 ?? ?? ?? ?? 8B 7C 24 18",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    },
-    Pattern {
-        name: "BoneMerge_CopyFromFollow",
-        module: "client.dll",
-        needle: "E8 ?? ?? ?? ?? F3 0F 10 45 ?? 8D 84 24 ?? ?? ?? ??",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    },
-    Pattern {
-        name: "AttachmentHelper",
-        module: "client.dll",
-        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B FA 48 8B D9 48 8B 0D ?? ?? ?? ?? 48 85 C9",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    },
-    Pattern {
-        name: "IKAddDependencies",
-        module: "animationsystem.dll",
-        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 48 8B FA",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
+        // n=1 @0xB04A30 (sub_180B04A30, 1690B); every Vector store to
+        // m_vecPredictionError +0x1460/64/68 in module is inside this fn
+        // (F3 n=1 @0x180b04ef7, F2 n=1 @0x180b04f5f) with computed deltas +
+        // clamp/zero branches, plus m_flPredictionErrorTime +0x146C @0x180b04f87;
+        // invocation path from PostNetworkDataReceived UNPROVEN (field writes are)
     },
 ];
 
@@ -6943,7 +6880,7 @@ pub const PATTERN_ALIASES: &[(&str, &[&str])] = &[
     ("GetLocalPawn", &["get_aim_punch"]),
     ("GetChatObject", &["get_chat_object"]),
     ("GetPlayerInterp", &["get_player_interp"]),
-    ("GetTransformsForHitboxList", &["get_transforms_for_hitbox_list"]),
+    ("CSkeletonInstance_GetTransformsForHitboxList", &["get_transforms_for_hitbox_list"]),
     ("SetupCmd", &["get_usercmd_base"]),
     ("GetViewAngles", &["get_view_angles", "oGetViewAngles"]),
     ("CalcViewmodel", &["get_viewmodel_offsets"]),

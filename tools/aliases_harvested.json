@@ -77,7 +77,7 @@
    "alias": "get_player_interp"
   },
   {
-   "our_name": "GetTransformsForHitboxList",
+   "our_name": "CSkeletonInstance_GetTransformsForHitboxList",
    "alias": "get_transforms_for_hitbox_list"
   },
   {

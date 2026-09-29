@@ -380440,6 +380440,16 @@
     "raw": ""
   },
   {
+    "name": "C_Chicken::vfunc_9",
+    "normalized": "c chicken vfunc 9",
+    "value": "9",
+    "module": "client.dll",
+    "context": "C_Chicken",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "C_Chicken::vfunc_90",
     "normalized": "c chicken vfunc 90",
     "value": "90",
@@ -503830,6 +503840,16 @@
     "raw": ""
   },
   {
+    "name": "C_DynamicPropAlias_cable_dynamic::vfunc_9",
+    "normalized": "c dynamic prop alias cable dynamic vfunc 9",
+    "value": "9",
+    "module": "client.dll",
+    "context": "C_DynamicPropAlias_cable_dynamic",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "C_DynamicPropAlias_cable_dynamic::vfunc_90",
     "normalized": "c dynamic prop alias cable dynamic vfunc 90",
     "value": "90",
@@ -506680,6 +506700,16 @@
     "raw": ""
   },
   {
+    "name": "C_DynamicPropAlias_dynamic_prop::vfunc_9",
+    "normalized": "c dynamic prop alias dynamic prop vfunc 9",
+    "value": "9",
+    "module": "client.dll",
+    "context": "C_DynamicPropAlias_dynamic_prop",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "C_DynamicPropAlias_dynamic_prop::vfunc_90",
     "normalized": "c dynamic prop alias dynamic prop vfunc 90",
     "value": "90",
@@ -509523,6 +509553,16 @@
     "name": "C_DynamicPropAlias_prop_dynamic_override::vfunc_89",
     "normalized": "c dynamic prop alias prop dynamic override vfunc 89",
     "value": "89",
+    "module": "client.dll",
+    "context": "C_DynamicPropAlias_prop_dynamic_override",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_DynamicPropAlias_prop_dynamic_override::vfunc_9",
+    "normalized": "c dynamic prop alias prop dynamic override vfunc 9",
+    "value": "9",
     "module": "client.dll",
     "context": "C_DynamicPropAlias_prop_dynamic_override",
     "source": "interfaces/vtables.json",
@@ -824673,6 +824713,16 @@
     "name": "C_PropDoorRotating::vfunc_89",
     "normalized": "c prop door rotating vfunc 89",
     "value": "89",
+    "module": "client.dll",
+    "context": "C_PropDoorRotating",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_PropDoorRotating::vfunc_9",
+    "normalized": "c prop door rotating vfunc 9",
+    "value": "9",
     "module": "client.dll",
     "context": "C_PropDoorRotating",
     "source": "interfaces/vtables.json",
@@ -1412963,7 +1413013,7 @@
     "name": "CCSPlayerInventory::vfunc_0",
     "normalized": "ccsplayer inventory vfunc 0",
     "value": "0",
-    "module": "client.dll",
+    "module": "server.dll",
     "context": "CCSPlayerInventory",
     "source": "interfaces/vtables.json",
     "line": 0,
@@ -1804863,16 +1804913,6 @@
     "name": "CGamePlayerEquip::vfunc_146",
     "normalized": "cgame player equip vfunc 146",
     "value": "146",
-    "module": "server.dll",
-    "context": "CGamePlayerEquip",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CGamePlayerEquip::vfunc_147",
-    "normalized": "cgame player equip vfunc 147",
-    "value": "147",
     "module": "server.dll",
     "context": "CGamePlayerEquip",
     "source": "interfaces/vtables.json",
@@ -2460890,16 +2460930,6 @@
     "raw": ""
   },
   {
-    "name": "CPrediction::vfunc_12",
-    "normalized": "cprediction vfunc 12",
-    "value": "12",
-    "module": "client.dll",
-    "context": "CPrediction",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "CPrediction::vfunc_13",
     "normalized": "cprediction vfunc 13",
     "value": "13",
@@ -2460913,16 +2460943,6 @@
     "name": "CPrediction::vfunc_14",
     "normalized": "cprediction vfunc 14",
     "value": "14",
-    "module": "client.dll",
-    "context": "CPrediction",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CPrediction::vfunc_15",
-    "normalized": "cprediction vfunc 15",
-    "value": "15",
     "module": "client.dll",
     "context": "CPrediction",
     "source": "interfaces/vtables.json",
@@ -3136930,6 +3136950,16 @@
     "raw": ""
   },
   {
+    "name": "InputTriggerForActivatedPlayer",
+    "normalized": "input trigger for activated player",
+    "value": "147",
+    "module": "server.dll",
+    "context": "CGamePlayerEquip",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "IntervalTimer::vfunc_0",
     "normalized": "interval timer vfunc 0",
     "value": "0",
@@ -3150945,6 +3150975,26 @@
     "value": "9",
     "module": "networksystem.dll",
     "context": "NetMessageSplitscreenUserChanged_t",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetUpdatePreStart",
+    "normalized": "net update pre start",
+    "value": "12",
+    "module": "client.dll",
+    "context": "CPrediction",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetUpdatePreStart",
+    "normalized": "net update pre start",
+    "value": "12",
+    "module": "client.dll",
+    "context": "Source2ClientPrediction001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3242680,6 +3242730,26 @@
     "raw": ""
   },
   {
+    "name": "PostNetworkDataReceived",
+    "normalized": "post network data received",
+    "value": "15",
+    "module": "client.dll",
+    "context": "CPrediction",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "PostNetworkDataReceived",
+    "normalized": "post network data received",
+    "value": "15",
+    "module": "client.dll",
+    "context": "Source2ClientPrediction001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "PostProcessingSystem_001::method_0",
     "normalized": "post processing system 001 method 0",
     "value": "0",
@@ -3259640,6 +3259710,16 @@
     "raw": ""
   },
   {
+    "name": "SOCreated",
+    "normalized": "socreated",
+    "value": "0",
+    "module": "client.dll",
+    "context": "CCSPlayerInventory",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "SoundBugBugService001_Client::method_0",
     "normalized": "sound bug bug service001 client method 0",
     "value": "0",
@@ -3265880,16 +3265960,6 @@
     "raw": ""
   },
   {
-    "name": "Source2ClientPrediction001::method_12",
-    "normalized": "source2client prediction001 method 12",
-    "value": "12",
-    "module": "client.dll",
-    "context": "Source2ClientPrediction001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "Source2ClientPrediction001::method_13",
     "normalized": "source2client prediction001 method 13",
     "value": "13",
@@ -3265903,16 +3265973,6 @@
     "name": "Source2ClientPrediction001::method_14",
     "normalized": "source2client prediction001 method 14",
     "value": "14",
-    "module": "client.dll",
-    "context": "Source2ClientPrediction001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "Source2ClientPrediction001::method_15",
-    "normalized": "source2client prediction001 method 15",
-    "value": "15",
     "module": "client.dll",
     "context": "Source2ClientPrediction001",
     "source": "interfaces/vtables.json",
@@ -3289385,56 +3289445,6 @@
     "value": "9",
     "module": "client.dll",
     "context": "TournamentTeam",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "TracePlayerBBox",
-    "normalized": "trace player bbox",
-    "value": "9",
-    "module": "client.dll",
-    "context": "C_Chicken",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "TracePlayerBBox",
-    "normalized": "trace player bbox",
-    "value": "9",
-    "module": "client.dll",
-    "context": "C_DynamicPropAlias_cable_dynamic",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "TracePlayerBBox",
-    "normalized": "trace player bbox",
-    "value": "9",
-    "module": "client.dll",
-    "context": "C_DynamicPropAlias_dynamic_prop",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "TracePlayerBBox",
-    "normalized": "trace player bbox",
-    "value": "9",
-    "module": "client.dll",
-    "context": "C_DynamicPropAlias_prop_dynamic_override",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "TracePlayerBBox",
-    "normalized": "trace player bbox",
-    "value": "9",
-    "module": "client.dll",
-    "context": "C_PropDoorRotating",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""

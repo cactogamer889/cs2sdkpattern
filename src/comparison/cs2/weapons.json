@@ -12,7 +12,27 @@
   {
     "name": "weapon_deagle",
     "normalized": "weapon deagle",
-    "value": "86",
+    "value": "53",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_fiveseven",
+    "normalized": "weapon fiveseven",
+    "value": "32",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_glock",
+    "normalized": "weapon glock",
+    "value": "30",
     "module": "client.dll",
     "context": "damage",
     "source": "weapons/weapons.json",
@@ -30,9 +50,9 @@
     "raw": ""
   },
   {
-    "name": "weapon_incgrenade",
-    "normalized": "weapon incgrenade",
-    "value": "40",
+    "name": "weapon_hkp2000",
+    "normalized": "weapon hkp2000",
+    "value": "35",
     "module": "client.dll",
     "context": "damage",
     "source": "weapons/weapons.json",
@@ -50,9 +70,49 @@
     "raw": ""
   },
   {
-    "name": "weapon_molotov",
-    "normalized": "weapon molotov",
-    "value": "40",
+    "name": "weapon_mp9",
+    "normalized": "weapon mp9",
+    "value": "26",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_nova",
+    "normalized": "weapon nova",
+    "value": "26",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_p250",
+    "normalized": "weapon p250",
+    "value": "38",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_p90",
+    "normalized": "weapon p90",
+    "value": "26",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_sg556",
+    "normalized": "weapon sg556",
+    "value": "30",
     "module": "client.dll",
     "context": "damage",
     "source": "weapons/weapons.json",
@@ -73,16 +133,6 @@
     "name": "weapon_ssg08",
     "normalized": "weapon ssg08",
     "value": "88",
-    "module": "client.dll",
-    "context": "damage",
-    "source": "weapons/weapons.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_taser",
-    "normalized": "weapon taser",
-    "value": "500",
     "module": "client.dll",
     "context": "damage",
     "source": "weapons/weapons.json",

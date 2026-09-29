@@ -1,6 +1,6 @@
 # Patterns index
 
-Total: 838 · found: 815 · missing: 0 · pending dump: 23
+Total: 829 · found: 815 · missing: 0 · pending dump: 14
 
 Regenerate after every dump: `python tools/gen_pattern_index.py`.
 Each entry keeps the exact needle + evidence + last known RVA, so a stale
@@ -19,20 +19,11 @@ pattern can be re-derived from bytes instead of starting blind.
 - InterpolateShootPosition
 - CvarGetNextIndex
 - CvarGetByIndex
-- CBoneSetup_InitPose
-- CBoneSetup_CalcBoneAdj
-- CIKContext_Construct
-- CIKContext_Destructor
-- CIKContext_Init
-- CIKContext_UpdateTargets
-- CIKContext_SolveDependencies
-- BoneMerge_UpdateCache
-- BoneMerge_CopyToFollow
-- BoneMerge_CopyFromFollow
-- AttachmentHelper
-- IKAddDependencies
+- CUserCmd_Reset
+- CommandCloseOut
+- PredictionErrorMaint
 
-## animationsystem.dll (11)
+## animationsystem.dll (8)
 
 ### AccumulateSequence
 - found · rva `0x474880` · va `0x7FF9249A4880` · resolve `NONE` · extra `0x0`
@@ -62,18 +53,6 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `48 89 5C 24 18 48 89 74 24 20 57 48 83 EC 70 48 8B D9 48 8B FA 48 8B 49 08 48 85 C9 0F 84`
 - evidence: added 14183: n=1 @0x474880
 
-### CBoneSetup_CalcBoneAdj
-- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
-- needle: `48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 60 48 8B FA 48 8B D9 48 8B 49 08`
-
-### CBoneSetup_InitPose
-- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
-- needle: `48 89 5C 24 18 48 89 6C 24 20 57 48 83 EC 50 48 8B FA 48 8B D9 0F 29 74 24 30 48 8B 49 08`
-
-### IKAddDependencies
-- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
-- needle: `48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 48 8B FA`
-
 ### IKConstraint_Init
 - found · rva `0x52AD20` · va `0x7FF924A5AD20` · resolve `NONE` · extra `0x0`
 - needle: `40 53 48 83 EC 20 48 8B D9 48 8B D1 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 85 C0 75 35 B9 18 00 00`
@@ -88,7 +67,7 @@ pattern can be re-derived from bytes instead of starting blind.
 - prototype: `__int64 __fastcall sub_18014F0A0(__int64 a1, __int64 a2, __int64 a3)`
 - needle: `48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 49 8B 40 48`
 
-## client.dll (599)
+## client.dll (593)
 
 ### ActionAbandonOngoingMatch
 - found · rva `0xF7A9D0` · va `0x7FF908FBA9D0` · resolve `NONE` · extra `0x0`
@@ -156,10 +135,6 @@ pattern can be re-derived from bytes instead of starting blind.
 - prototype: `__int64 __fastcall sub_1807A8A90(__int64 a1, char a2)", // Tightened: 2→1 match`
 - needle: `48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8B D9 E8 ? ? ? ? 48 8B CB E8 ? ? ? ? 48 85 C0`
 
-### AttachmentHelper
-- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
-- needle: `48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B FA 48 8B D9 48 8B 0D ?? ?? ?? ?? 48 85 C9`
-
 ### AutoMakeUserCmd
 - found · rva `0x944E50` · va `0x7FF908984E50` · resolve `REL32_1` · extra `0x0`
 - needle: `E8 ? ? ? ? 48 89 44 24 40 48 8D 4D F0`
@@ -191,18 +166,6 @@ pattern can be re-derived from bytes instead of starting blind.
 - found · rva `0x9D0160` · va `0x7FF908A10160` · resolve `NONE` · extra `0x0`
 - needle: `40 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 50 48 8D 6C 24 50 80 A1 06 01 00 00 FB 4C 8B F9 80`
 - evidence: added 14183: n=1 @0x9CE7C0
-
-### BoneMerge_CopyFromFollow
-- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
-- needle: `E8 ?? ?? ?? ?? F3 0F 10 45 ?? 8D 84 24 ?? ?? ?? ??`
-
-### BoneMerge_CopyToFollow
-- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
-- needle: `E8 ?? ?? ?? ?? 8B 87 ?? ?? ?? ?? 8D 8C 24 ?? ?? ?? ?? 8B 7C 24 18`
-
-### BoneMerge_UpdateCache
-- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
-- needle: `E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 85 C0 74 05 FF D0 EB 07 33 C0`
 
 ### BulkRegenIterator
 - found · rva `0x805A61` · va `0x7FF908845A61` · resolve `NONE` · extra `0x0`
@@ -545,26 +508,6 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `48 8B C4 55 53 56 57 41 56 41 57 48 8D 68 ?? 48 81 EC ?? ?? ?? ??`
 - evidence: n=1 @0x8C4E60: z=clamp(1+vz*0.0005,0.2,1); m=min(1,tick*0.015625*1.1111894+z*z); *(a2+288)=m*speed_bound
 
-### CIKContext_Construct
-- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
-- needle: `48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B F9 33 ED 48 89 2F 48 89 6F 08`
-
-### CIKContext_Destructor
-- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
-- needle: `48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F9 48 8D 4F 08 E8 ?? ?? ?? ?? 48 8B 07 48 85 C0 74`
-
-### CIKContext_Init
-- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
-- needle: `48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 30 48 8B DA 48 8B E9`
-
-### CIKContext_SolveDependencies
-- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
-- needle: `48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D AC 24 ?? ?? ?? ?? 48 81 EC`
-
-### CIKContext_UpdateTargets
-- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
-- needle: `48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D AC 24`
-
 ### CInputPtrGlobal
 - found · rva `0x2238450` · va `0x7FF90A278450` · resolve `RIPREL_3` · extra `0x0`
 - needle: `48 8B 0D ? ? ? ? 4C 8D 47 14`
@@ -610,6 +553,10 @@ pattern can be re-derived from bytes instead of starting blind.
 - found · rva `0xF84D40` · va `0x7FF908FC4D40` · resolve `NONE` · extra `0x0`
 - aliases: button_state_alloc, dynamic_light_alloc, dynamic_light_time, knife_swing_or_stab, kv3_load, render_crosshair, weapon_calculate_spread
 - needle: `48 8B 0D ? ? ? ? ? ? ? 48 FF A0 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? C2 00 00 ? ? ? ? ? ? ? ? ? ? ? ? ? 48 63 C2`
+
+### CommandCloseOut
+- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
+- needle: `85 D2 0F 85 ?? ?? ?? ?? 48 89 5C 24 10 56 48 83 EC 30 48 8B F1 48 89 7C 24 40 8B CA 8B DA E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 0F 84 ?? ?? ?? ?? 48 8B C8 E8 ?? ?? ?? ??`
 
 ### CompositeMaterialInputLooseVariable_AddToTail
 - found · rva `0x801290` · va `0x7FF908841290` · resolve `REL32_1` · extra `0x0`
@@ -800,6 +747,10 @@ pattern can be re-derived from bytes instead of starting blind.
 ### CUserCmd_ParseSubtickFraction
 - found · rva `0xAFB40` · va `0x7FF9080EFB40` · resolve `NONE` · extra `0x0`
 - needle: `40 55 48 8D AC 24 40 FE FF FF 48 81 EC C0 02 00 00 F2 0F 10 05 ? ? ? ? 48 8D 05`
+
+### CUserCmd_Reset
+- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
+- needle: `40 53 48 83 EC 20 48 8B 01 48 8B D9 FF 50 18 48 8B C8 48 8B 10 FF 52 18 48 8B 03 48 8B CB C7 43 08 00 00 00 00 48 83 C4 20 5B 48 FF 60 38`
 
 ### CUtlVector_CompositeMaterialInput_AddToTail
 - found · rva `0x8012E2` · va `0x7FF908841290` · resolve `NONE` · extra `0x-52`
@@ -1015,6 +966,7 @@ pattern can be re-derived from bytes instead of starting blind.
 
 ### frame_stage_notify
 - found · rva `0xB6DD00` · va `0x7FF908BADD00` · resolve `NONE` · extra `0x0`
+- aliases: frame_stage_notify
 - needle: `48 89 5C 24 18 48 89 6C 24 20 57 48 83 EC 40 48 8B F9`
 - evidence: restored 7291792 original needle (cd11a6e wrongly copied CLoopModeGame_OnPostDataUpdate's); n=1 @0xB6C330 fn start
 
@@ -2149,6 +2101,10 @@ pattern can be re-derived from bytes instead of starting blind.
 ### prediction_state
 - found · rva `0x25464D0` · va `0x7FF90A5864D0` · resolve `RIPREL_3` · extra `0x0`
 - needle: `48 8B 0D ?? ?? ?? ?? 33 D2 8B 5B 38`
+
+### PredictionErrorMaint
+- pending dump (not in last dump) · resolve `NONE` · extra `0x0`
+- needle: `48 8B C4 55 53 41 55 41 56 48 8D 6C 24 98 48 81 EC 68 01 00 00 44 0F 29 B0 48 FF FF FF`
 
 ### PrepareCUserCmdBySequence
 - found · rva `0x9549D0` · va `0x7FF9089949D0` · resolve `NONE` · extra `0x0`

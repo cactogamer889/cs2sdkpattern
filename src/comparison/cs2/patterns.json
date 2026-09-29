@@ -1,35 +1,5 @@
 [
   {
-    "name": "AcceptInput",
-    "normalized": "accept input",
-    "value": "20631104",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "AcceptInput",
-    "normalized": "accept input",
-    "value": "20631728",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "AccumulatePose",
-    "normalized": "accumulate pose",
-    "value": "4671616",
-    "module": "animationsystem.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "AccumulateSequence",
     "normalized": "accumulate sequence",
     "value": "4671616",
@@ -80,11 +50,11 @@
     "raw": ""
   },
   {
-    "name": "AddEntityIOEvent",
-    "normalized": "add entity ioevent",
-    "value": "5838112",
-    "module": "server.dll",
-    "context": "",
+    "name": "AddNametagEntity",
+    "normalized": "add nametag entity",
+    "value": "8399120",
+    "module": "client.dll",
+    "context": "char __fastcall AddNametagEntity(__int64 a1, __int64 a2)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -142,9 +112,19 @@
   {
     "name": "AnimLayerWorker",
     "normalized": "anim layer worker",
-    "value": "24617344",
+    "value": "24618864",
     "module": "client.dll",
     "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "AnimTickUpdate",
+    "normalized": "anim tick update",
+    "value": "3516224",
+    "module": "client.dll",
+    "context": "void __fastcall AnimTickUpdate(__int64 a1, unsigned int a2)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -175,26 +155,6 @@
     "value": "8529088",
     "module": "client.dll",
     "context": "__int64 __fastcall ApplyEconCustomization(__int64 a1, char a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "ApplyMaterialVarsForBatch",
-    "normalized": "apply material vars for batch",
-    "value": "97040",
-    "module": "materialsystem2.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "AttachToWindow",
-    "normalized": "attach to window",
-    "value": "14816",
-    "module": "inputsystem.dll",
-    "context": "int __fastcall AttachToWindow(__int64 a1, HWND a2)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -280,41 +240,11 @@
     "raw": ""
   },
   {
-    "name": "BuildBoneMergeWork",
-    "normalized": "build bone merge work",
-    "value": "10289504",
-    "module": "client.dll",
-    "context": "char __fastcall BuildBoneMergeWork(__int64 a1, _QWORD *a2, char a3)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BuildPassCommandData",
-    "normalized": "build pass command data",
-    "value": "98128",
-    "module": "materialsystem2.dll",
-    "context": "int __fastcall BuildPassCommandData(__int64 a1, int a2, __int64 a3)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "BuildSceneInfoGpu",
     "normalized": "build scene info gpu",
     "value": "1530624",
     "module": "scenesystem.dll",
     "context": "__int64 __fastcall BuildSceneInfoGpu(__int64 *a1, __int64 a2, ...)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "BuildTemplateMaterialFromFile",
-    "normalized": "build template material from file",
-    "value": "8393888",
-    "module": "client.dll",
-    "context": "CKeyValues_Data *__fastcall BuildTemplateMaterialFromFile(__int64 a1, const char *a2)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -332,7 +262,7 @@
   {
     "name": "button_flag_handler",
     "normalized": "button flag handler",
-    "value": "24806256",
+    "value": "24807776",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -462,7 +392,7 @@
   {
     "name": "C_CSWeaponBase_UpdateCompositeMaterial",
     "normalized": "c csweapon base update composite material",
-    "value": "21904480",
+    "value": "21906000",
     "module": "client.dll",
     "context": "__int64 __fastcall C_CSWeaponBase_UpdateCompositeMaterial(__int64 *a1, char a2)",
     "source": "patterns/patterns.json",
@@ -475,6 +405,16 @@
     "value": "8404688",
     "module": "client.dll",
     "context": "void __fastcall C_CSWeaponBase_UpdateCompositeMaterialSet(__int64 a1, char a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_EconEntity_BuildLegacyWeaponSkinMaterial",
+    "normalized": "c econ entity build legacy weapon skin material",
+    "value": "692096",
+    "module": "client.dll",
+    "context": "void __fastcall C_EconEntity_BuildLegacyWeaponSkinMaterial(__int64 a1, __int64 a2)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -502,7 +442,7 @@
   {
     "name": "C_EconItemView_GetStaticData",
     "normalized": "c econ item view get static data",
-    "value": "18404896",
+    "value": "18406416",
     "module": "client.dll",
     "context": "__int64 __fastcall C_EconItemView_GetStaticData(__int64 a1)",
     "source": "patterns/patterns.json",
@@ -540,9 +480,19 @@
     "raw": ""
   },
   {
+    "name": "CalcViewmodel",
+    "normalized": "calc viewmodel",
+    "value": "9238032",
+    "module": "client.dll",
+    "context": "void __fastcall CalcViewmodel(__int64 a1, float *a2, float *a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CalcViewmodelTransform_v2",
     "normalized": "calc viewmodel transform v2",
-    "value": "17568576",
+    "value": "17570096",
     "module": "client.dll",
     "context": "void __fastcall CalcViewmodelTransform_v2(__int64 a1, float *a2, __int64 a3)",
     "source": "patterns/patterns.json",
@@ -560,19 +510,9 @@
     "raw": ""
   },
   {
-    "name": "CalcWorldSpaceBones",
-    "normalized": "calc world space bones",
-    "value": "11146544",
-    "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "CalculateInterpolation",
     "normalized": "calculate interpolation",
-    "value": "22920112",
+    "value": "22921632",
     "module": "client.dll",
     "context": "int *__fastcall CalculateInterpolation(__int64 a1, int *a2)",
     "source": "patterns/patterns.json",
@@ -600,10 +540,40 @@
     "raw": ""
   },
   {
+    "name": "CAM_ThinkReturn",
+    "normalized": "cam think return",
+    "value": "3421519",
+    "module": "client.dll",
+    "context": "char __fastcall CAM_ThinkReturn(__int64 a1, _DWORD *a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CAnimatableSceneObjectDescRender",
     "normalized": "canimatable scene object desc render",
     "value": "358608",
     "module": "scenesystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CAnimationSystem_FrameUpdate",
+    "normalized": "canimation system frame update",
+    "value": "440096",
+    "module": "animationsystem.dll",
+    "context": "void __fastcall CAnimationSystem_FrameUpdate(__int64 a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CAttributeList_SetOrAddAttributeValueByName",
+    "normalized": "cattribute list set or add attribute value by name",
+    "value": "17231008",
+    "module": "server.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -630,11 +600,251 @@
     "raw": ""
   },
   {
+    "name": "CBaseEntity_ChangeModel",
+    "normalized": "cbase entity change model",
+    "value": "9850224",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CBaseEntity_ChangeModel(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseEntity_DispatchSpawn",
+    "normalized": "cbase entity dispatch spawn",
+    "value": "13260496",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseEntity_EmitSoundFilter",
+    "normalized": "cbase entity emit sound filter",
+    "value": "16140704",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseEntity_EmitSoundParams",
+    "normalized": "cbase entity emit sound params",
+    "value": "13660832",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseEntity_SetGravityScale",
+    "normalized": "cbase entity set gravity scale",
+    "value": "4080160",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseEntity_SetMoveType",
+    "normalized": "cbase entity set move type",
+    "value": "4082880",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseEntity_TakeDamageOld",
+    "normalized": "cbase entity take damage old",
+    "value": "2286192",
+    "module": "client.dll",
+    "context": "unsigned __int64 __fastcall CBaseEntity_TakeDamageOld(__int64 a1, __int64 a2, __int64 **a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseFilter_InputTestActivator",
+    "normalized": "cbase filter input test activator",
+    "value": "12056320",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseModelEntity_SetBodyGroup",
+    "normalized": "cbase model entity set body group",
+    "value": "9845312",
+    "module": "client.dll",
+    "context": "void __fastcall CBaseModelEntity_SetBodyGroup(__int64 thisPtr, int iGroup, int iValue)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseModelEntity_SetModel",
+    "normalized": "cbase model entity set model",
+    "value": "11988448",
+    "module": "server.dll",
+    "context": "__int64 __fastcall CBaseModelEntity_SetModel(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerController_SetPawn",
+    "normalized": "cbase player controller set pawn",
+    "value": "11998576",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerPawn_GetEyeAngles",
+    "normalized": "cbase player pawn get eye angles",
+    "value": "11839760",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerPawn_GetEyePosition",
+    "normalized": "cbase player pawn get eye position",
+    "value": "11840128",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerPawn_PhysicsSimulate",
+    "normalized": "cbase player pawn physics simulate",
+    "value": "11937328",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerPawn_PrePhysicsSimulate",
+    "normalized": "cbase player pawn pre physics simulate",
+    "value": "11939744",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerPawn_RemovePlayerItem",
+    "normalized": "cbase player pawn remove player item",
+    "value": "11532976",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_EndTouch",
+    "normalized": "cbase trigger end touch",
+    "value": "21673184",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "4089792",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBoneSetup_AccumulatePose",
+    "normalized": "cbone setup accumulate pose",
+    "value": "4671616",
+    "module": "animationsystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CBufferStringInit",
     "normalized": "cbuffer string init",
-    "value": "26708208",
+    "value": "26709728",
     "module": "client.dll",
     "context": "char __fastcall CBufferStringInit(__int64 a1, const char *a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCommand_Tokenize",
+    "normalized": "ccommand tokenize",
+    "value": "4219840",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSGameRules_TerminateRound",
+    "normalized": "ccsgame rules terminate round",
+    "value": "9834480",
+    "module": "server.dll",
+    "context": "_BYTE *__fastcall CCSGameRules_TerminateRound(__int64 a1, __int64 a2, unsigned int a3, __int64 a4)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSGameRules_Think",
+    "normalized": "ccsgame rules think",
+    "value": "9744048",
+    "module": "server.dll",
+    "context": "double __fastcall CCSGameRules_Think(__int64 a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSGO_HudChat_OnSayText2",
+    "normalized": "ccsgo hud chat on say text2",
+    "value": "18504848",
+    "module": "client.dll",
+    "context": "void __fastcall CCSGO_HudChat_OnSayText2(int a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSGOHudVote_OnVoteResult",
+    "normalized": "ccsgohud vote on vote result",
+    "value": "15397216",
+    "module": "client.dll",
+    "context": "void __fastcall CCSGOHudVote_OnVoteResult(__int64 a1, int a2, const char *a3, int a4, __int64 a5)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -643,6 +853,16 @@
     "name": "ccsgoinput_get_sample",
     "normalized": "ccsgoinput get sample",
     "value": "11998720",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSGOInput_ProcessInput",
+    "normalized": "ccsgoinput process input",
+    "value": "12044768",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -660,11 +880,451 @@
     "raw": ""
   },
   {
+    "name": "CCSInventoryManager_EquipItemInLoadout",
+    "normalized": "ccsinventory manager equip item in loadout",
+    "value": "8632128",
+    "module": "client.dll",
+    "context": "char __fastcall CCSInventoryManager_EquipItemInLoadout(_QWORD *a1, unsigned int a2, int a3, unsigned __int64 a4)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSInventoryManager_Get",
+    "normalized": "ccsinventory manager get",
+    "value": "8650080",
+    "module": "client.dll",
+    "context": "__int64 *CCSInventoryManager_Get()",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSNavArea_IsValidNavMesh",
+    "normalized": "ccsnav area is valid nav mesh",
+    "value": "14511984",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayerController_SwitchTeam",
+    "normalized": "ccsplayer controller switch team",
+    "value": "11107040",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayerInventory_GetItemInLoadout",
+    "normalized": "ccsplayer inventory get item in loadout",
+    "value": "8639760",
+    "module": "client.dll",
+    "context": "__int64 *__fastcall CCSPlayerInventory_GetItemInLoadout(__int64 a1, unsigned int a2, unsigned int a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayer_ItemServices_CanAcquire",
+    "normalized": "ccsplayer item services can acquire",
+    "value": "2365920",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayer_ItemServices_GiveNamedItem",
+    "normalized": "ccsplayer item services give named item",
+    "value": "11221264",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayer_MovementServices_CheckJumpButton",
+    "normalized": "ccsplayer movement services check jump button",
+    "value": "9191168",
+    "module": "client.dll",
+    "context": "void __fastcall CCSPlayer_MovementServices_CheckJumpButton(__int64 a1, __int64 a2, __int64 a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayerPawnBase_PostThink",
+    "normalized": "ccsplayer pawn base post think",
+    "value": "13641728",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayerPawnBase_SwitchTeam",
+    "normalized": "ccsplayer pawn base switch team",
+    "value": "11107040",
+    "module": "server.dll",
+    "context": "__int64 __fastcall CCSPlayerPawnBase_SwitchTeam(__int64 a1, unsigned int a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayerPawn_GiveNamedItem",
+    "normalized": "ccsplayer pawn give named item",
+    "value": "11221264",
+    "module": "server.dll",
+    "context": "__int64 __fastcall CCSPlayerPawn_GiveNamedItem(__int64 a1, const char *a2, int a3, __int64 a4, char a5, unsigned __int64 *a6)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayer_ProcessForceSubtickMoves",
+    "normalized": "ccsplayer process force subtick moves",
+    "value": "10927328",
+    "module": "client.dll",
+    "context": "void *__fastcall CCSPlayer_ProcessForceSubtickMoves(int a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayer_QueueForceSubtickMove",
+    "normalized": "ccsplayer queue force subtick move",
+    "value": "10881056",
+    "module": "client.dll",
+    "context": "__int64 *__fastcall CCSPlayer_QueueForceSubtickMove(void)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayer_RunCommand_Context",
+    "normalized": "ccsplayer run command context",
+    "value": "10956400",
+    "module": "client.dll",
+    "context": "void __fastcall CCSPlayer_RunCommand_Context(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayer_ThirdPersonReset",
+    "normalized": "ccsplayer third person reset",
+    "value": "11940049",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayer_WeaponServices_CanUse",
+    "normalized": "ccsplayer weapon services can use",
+    "value": "11523888",
+    "module": "server.dll",
+    "context": "bool __fastcall CCSPlayer_WeaponServices_CanUse(__int64 thisptr, int weaponHandle)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayer_WeaponServices_EquipWeapon",
+    "normalized": "ccsplayer weapon services equip weapon",
+    "value": "11539312",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSWeaponBase_GetInaccuracy",
+    "normalized": "ccsweapon base get inaccuracy",
+    "value": "8444896",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CEconItemCreateInstance",
     "normalized": "cecon item create instance",
-    "value": "17651792",
+    "value": "17653312",
     "module": "client.dll",
     "context": "uintptr_t __cdecl CEconItemCreateInstance()",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEconItemSchema_GetAttributeDefinitionByName",
+    "normalized": "cecon item schema get attribute definition by name",
+    "value": "17998400",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CEconItemSchema_GetAttributeDefinitionByName(__int64 a1, unsigned __int8 *a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEconItemSchema_GetAttributeDefinitionInterface",
+    "normalized": "cecon item schema get attribute definition interface",
+    "value": "17998368",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CEconItemSchema_GetAttributeDefinitionInterface(__int64 a1, int a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEconItem_SerializeToProtoBufItem",
+    "normalized": "cecon item serialize to proto buf item",
+    "value": "18304368",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CEconItem_SerializeToProtoBufItem(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEconItemView_ConstructPaintKit",
+    "normalized": "cecon item view construct paint kit",
+    "value": "18392240",
+    "module": "client.dll",
+    "context": "char __fastcall CEconItemView_ConstructPaintKit(__int64 a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEconItemView_GetCustomPaintKitIndex",
+    "normalized": "cecon item view get custom paint kit index",
+    "value": "18392400",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CEconItemView_GetCustomPaintKitIndex(__int64 *a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEconItemView_UpdateSubclass",
+    "normalized": "cecon item view update subclass",
+    "value": "2131792",
+    "module": "client.dll",
+    "context": "void __fastcall CEconItemView_UpdateSubclass(__int64 a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEntityIdentity_AcceptInput",
+    "normalized": "centity identity accept input",
+    "value": "20631104",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEntityIdentity_SetEntityName",
+    "normalized": "centity identity set entity name",
+    "value": "20632128",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEntityInstance_AcceptInput",
+    "normalized": "centity instance accept input",
+    "value": "20631728",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEntityIOOutput_FireOutputInternal",
+    "normalized": "centity iooutput fire output internal",
+    "value": "20520432",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEntitySystem_AddEntityIOEvent",
+    "normalized": "centity system add entity ioevent",
+    "value": "5838112",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEntitySystem_QueuePostDataUpdates",
+    "normalized": "centity system queue post data updates",
+    "value": "22781472",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGameClient_ClientCommand",
+    "normalized": "cgame client client command",
+    "value": "662928",
+    "module": "engine2.dll",
+    "context": "char CGameClient_ClientCommand(__int64 a1, int a2, __int64 a3, ...)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGameEntitySystem_FindEntityByClassName",
+    "normalized": "cgame entity system find entity by class name",
+    "value": "12547216",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGameEntitySystem_FindEntityByName",
+    "normalized": "cgame entity system find entity by name",
+    "value": "12548544",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGameEntitySystem_GetLocalPlayerController",
+    "normalized": "cgame entity system get local player controller",
+    "value": "9876064",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CGameEntitySystem_GetLocalPlayerController(int a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGameEventManager_Init",
+    "normalized": "cgame event manager init",
+    "value": "12582464",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGameEventSystem_PostEventAbstract",
+    "normalized": "cgame event system post event abstract",
+    "value": "2193168",
+    "module": "engine2.dll",
+    "context": "__int64 __fastcall CGameEventSystem_PostEventAbstract(_BYTE *a1, unsigned int a2, char a3, int a4, __int64 *a5, __int64 a6, __int64 a7, __int64 a8, char a9)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGamePlayerEquip_InputTriggerForActivatedPlayer",
+    "normalized": "cgame player equip input trigger for activated player",
+    "value": "14943856",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGamePlayerEquip_InputTriggerForAllPlayers",
+    "normalized": "cgame player equip input trigger for all players",
+    "value": "14881152",
+    "module": "server.dll",
+    "context": "__int64 __fastcall CGamePlayerEquip_InputTriggerForAllPlayers(__int64 a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGameSceneNode_BuildBoneMergeWork",
+    "normalized": "cgame scene node build bone merge work",
+    "value": "10289504",
+    "module": "client.dll",
+    "context": "char __fastcall CGameSceneNode_BuildBoneMergeWork(__int64 a1, _QWORD *a2, char a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGameSceneNode_PerformBatchedInvalidatePhysicsRecursive",
+    "normalized": "cgame scene node perform batched invalidate physics recursive",
+    "value": "10284688",
+    "module": "client.dll",
+    "context": "void __fastcall CGameSceneNode_PerformBatchedInvalidatePhysicsRecursive(char a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGameSceneNode_StartHierarchicalAttachment",
+    "normalized": "cgame scene node start hierarchical attachment",
+    "value": "10583056",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGameTrace_TraceShape_Client",
+    "normalized": "cgame trace trace shape client",
+    "value": "10593952",
+    "module": "client.dll",
+    "context": "bool __fastcall CGameTrace_TraceShape_Client(__int64 **a1, __int64 a2, float *a3, __int64 a4, _BYTE *a5, __int64 a6)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGCClientSystem_GetInstance",
+    "normalized": "cgcclient system get instance",
+    "value": "17896416",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGlowProperty_OnGlowTypeChanged",
+    "normalized": "cglow property on glow type changed",
+    "value": "12238752",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CGlowProperty_OnGlowTypeChanged(__int64 a1)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -680,11 +1340,21 @@
     "raw": ""
   },
   {
-    "name": "ChangeModel",
-    "normalized": "change model",
-    "value": "9850224",
+    "name": "ChangeTeammateColor",
+    "normalized": "change teammate color",
+    "value": "16271136",
     "module": "client.dll",
-    "context": "__int64 __fastcall ChangeModel(__int64 a1, __int64 a2)",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CheckParameters",
+    "normalized": "check parameters",
+    "value": "9195104",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -700,11 +1370,71 @@
     "raw": ""
   },
   {
+    "name": "CHLTVClient_ExecuteStringCommand",
+    "normalized": "chltvclient execute string command",
+    "value": "1184752",
+    "module": "engine2.dll",
+    "context": "char __fastcall CHLTVClient_ExecuteStringCommand(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CHLTVClient_SendSnapshot",
+    "normalized": "chltvclient send snapshot",
+    "value": "1189072",
+    "module": "engine2.dll",
+    "context": "char __fastcall CHLTVClient_SendSnapshot(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CHLTVClient_SetSignonState",
+    "normalized": "chltvclient set signon state",
+    "value": "394000",
+    "module": "engine2.dll",
+    "context": "char __fastcall CHLTVClient_SetSignonState(__int64 a1, int a2, __int64 a3, int a4)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CHostStateMgr_HostStateRequest_Start",
+    "normalized": "chost state mgr host state request start",
+    "value": "2206704",
+    "module": "engine2.dll",
+    "context": "void __fastcall CHostStateMgr_HostStateRequest_Start(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CInputPtrGlobal",
     "normalized": "cinput ptr global",
     "value": "35882064",
     "module": "client.dll",
     "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CInputService_ProcessConVar",
+    "normalized": "cinput service process con var",
+    "value": "1859136",
+    "module": "engine2.dll",
+    "context": "void __fastcall CInputService_ProcessConVar(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CInputSystem_AttachToWindow",
+    "normalized": "cinput system attach to window",
+    "value": "14816",
+    "module": "inputsystem.dll",
+    "context": "int __fastcall CInputSystem_AttachToWindow(__int64 a1, HWND a2)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -720,19 +1450,9 @@
     "raw": ""
   },
   {
-    "name": "ClientCommand",
-    "normalized": "client command",
-    "value": "662928",
-    "module": "engine2.dll",
-    "context": "char ClientCommand(__int64 a1, int a2, __int64 a3, ...)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "Client_DispatchSpawn",
     "normalized": "client dispatch spawn",
-    "value": "22970080",
+    "value": "22971600",
     "module": "client.dll",
     "context": "__int64 __fastcall Client_DispatchSpawn(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)",
     "source": "patterns/patterns.json",
@@ -810,11 +1530,101 @@
     "raw": ""
   },
   {
+    "name": "CLoopModeGame_OnPostDataUpdate",
+    "normalized": "cloop mode game on post data update",
+    "value": "10745376",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CloseSession",
     "normalized": "close session",
     "value": "16272704",
     "module": "client.dll",
     "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CMaterialLayer_ApplyMaterialVarsForBatch",
+    "normalized": "cmaterial layer apply material vars for batch",
+    "value": "97040",
+    "module": "materialsystem2.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CMaterialLayer_BuildPassCommandData",
+    "normalized": "cmaterial layer build pass command data",
+    "value": "98128",
+    "module": "materialsystem2.dll",
+    "context": "int __fastcall CMaterialLayer_BuildPassCommandData(__int64 a1, int a2, __int64 a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CMaterialSystem2_CreateMaterial",
+    "normalized": "cmaterial system2 create material",
+    "value": "240624",
+    "module": "materialsystem2.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CMaterialSystem2_DynamicShaderCompile_ReloadAndSync",
+    "normalized": "cmaterial system2 dynamic shader compile reload and sync",
+    "value": "230032",
+    "module": "materialsystem2.dll",
+    "context": "__int64 __fastcall CMaterialSystem2_DynamicShaderCompile_ReloadAndSync(__int64 a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CMaterialSystem2_FrameUpdate",
+    "normalized": "cmaterial system2 frame update",
+    "value": "238976",
+    "module": "materialsystem2.dll",
+    "context": "__int64 __fastcall CMaterialSystem2_FrameUpdate(__int64 *a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CMaterial2_GetMode",
+    "normalized": "cmaterial2 get mode",
+    "value": "47312",
+    "module": "materialsystem2.dll",
+    "context": "__int64 __fastcall CMaterial2_GetMode(__int64 a1, unsigned int *a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CMaterial2_GetVertexShaderInputSignature",
+    "normalized": "cmaterial2 get vertex shader input signature",
+    "value": "50256",
+    "module": "materialsystem2.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CMaterial2_LoadShadersAndSetupModes",
+    "normalized": "cmaterial2 load shaders and setup modes",
+    "value": "64768",
+    "module": "materialsystem2.dll",
+    "context": "__int64 __fastcall CMaterial2_LoadShadersAndSetupModes(__int64 a1, __int64 a2, unsigned int a3)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -830,11 +1640,121 @@
     "raw": ""
   },
   {
-    "name": "CompositeMaterialInput_AddToTail",
-    "normalized": "composite material input add to tail",
-    "value": "8393442",
+    "name": "CNavMesh_GetNearestNavArea",
+    "normalized": "cnav mesh get nearest nav area",
+    "value": "21735840",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CNetChan_ProcessMessages",
+    "normalized": "cnet chan process messages",
+    "value": "790192",
+    "module": "networksystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CNetChan_SendNetMessage",
+    "normalized": "cnet chan send net message",
+    "value": "800304",
+    "module": "networksystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CNetworkGameClientBase_ForceDemoRecordingFullUpdateAfterNextDeltaPacket",
+    "normalized": "cnetwork game client base force demo recording full update after next delta packet",
+    "value": "165952",
+    "module": "engine2.dll",
+    "context": "char __fastcall CNetworkGameClientBase_ForceDemoRecordingFullUpdateAfterNextDeltaPacket(__int64 a1, const char *a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CNetworkGameClient_InternalProcessPacketEntities",
+    "normalized": "cnetwork game client internal process packet entities",
+    "value": "293216",
+    "module": "engine2.dll",
+    "context": "char __fastcall CNetworkGameClient_InternalProcessPacketEntities(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CNetworkGameClient_ProcessServerInfo",
+    "normalized": "cnetwork game client process server info",
+    "value": "434816",
+    "module": "engine2.dll",
+    "context": "char __fastcall CNetworkGameClient_ProcessServerInfo(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CNetworkGameClient_ProcessTick",
+    "normalized": "cnetwork game client process tick",
+    "value": "433360",
+    "module": "engine2.dll",
+    "context": "char __fastcall CNetworkGameClient_ProcessTick(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CNetworkStringTableContainer_CreateStringTable",
+    "normalized": "cnetwork string table container create string table",
+    "value": "1100800",
+    "module": "engine2.dll",
+    "context": "__int64 __fastcall CNetworkStringTableContainer_CreateStringTable(__int64 a1, const char *a2, __int64 a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CNetworkStringTableContainer_WriteUpdateMessageAtTick",
+    "normalized": "cnetwork string table container write update message at tick",
+    "value": "1103952",
+    "module": "engine2.dll",
+    "context": "__int64 __fastcall CNetworkStringTableContainer_WriteUpdateMessageAtTick(__int64 a1, __int64 a2, int a3, int a4, int a5)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CNetworkSystem_Init",
+    "normalized": "cnetwork system init",
+    "value": "1003648",
+    "module": "networksystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CNetworkSystem_RegisterNetMessageHandlerAbstract",
+    "normalized": "cnetwork system register net message handler abstract",
+    "value": "793808",
+    "module": "networksystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CommandCloseOut",
+    "normalized": "command close out",
+    "value": "11980672",
     "module": "client.dll",
-    "context": "__int64 __fastcall CompositeMaterialInput_AddToTail(int *a1, __int64 a2)",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -910,29 +1830,9 @@
     "raw": ""
   },
   {
-    "name": "ConstructPaintKit",
-    "normalized": "construct paint kit",
-    "value": "18390720",
-    "module": "client.dll",
-    "context": "char __fastcall ConstructPaintKit(__int64 a1)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "Constructor",
-    "normalized": "constructor",
-    "value": "15585648",
-    "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "ConvarGet",
     "normalized": "convar get",
-    "value": "26907516",
+    "value": "26909036",
     "module": "client.dll",
     "context": "__int64 __fastcall ConvarGet(__int64 a1, int a2)",
     "source": "patterns/patterns.json",
@@ -950,9 +1850,69 @@
     "raw": ""
   },
   {
+    "name": "CPanel_Constructor",
+    "normalized": "cpanel constructor",
+    "value": "15585648",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CPanoramaUIEngine_RunScript",
+    "normalized": "cpanorama uiengine run script",
+    "value": "738576",
+    "module": "panorama.dll",
+    "context": "__int64 __fastcall CPanoramaUIEngine_RunScript(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4, __int64 a5)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CParticleSystemMgr_CreateParticleCollection",
+    "normalized": "cparticle system mgr create particle collection",
+    "value": "732080",
+    "module": "particles.dll",
+    "context": "__int64 __fastcall CParticleSystemMgr_CreateParticleCollection(__int64 a1, const char *a2, __int64 a3, __int64 a4, char a5, int a6, int a7)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CParticleSystemMgr_FindParticleSystem",
+    "normalized": "cparticle system mgr find particle system",
+    "value": "731552",
+    "module": "particles.dll",
+    "context": "__int64 *__fastcall CParticleSystemMgr_FindParticleSystem(__int64 a1, __int64 *a2, const char *a3, char a4)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CPlantedC4_StartDefuse",
+    "normalized": "cplanted c4 start defuse",
+    "value": "13308912",
+    "module": "client.dll",
+    "context": "char __fastcall CPlantedC4_StartDefuse(__int64 a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CPrediction_Update",
+    "normalized": "cprediction update",
+    "value": "12531728",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CPrediction_Update(__int64 thisptr, int reason)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CreateBaseTypeCache",
     "normalized": "create base type cache",
-    "value": "23212256",
+    "value": "23213776",
     "module": "client.dll",
     "context": "__int64 __fastcall CreateBaseTypeCache(__int64 a1, unsigned int a2)",
     "source": "patterns/patterns.json",
@@ -962,7 +1922,7 @@
   {
     "name": "CreateEconItem",
     "normalized": "create econ item",
-    "value": "17651792",
+    "value": "17653312",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -972,7 +1932,7 @@
   {
     "name": "CreateEntityByClassName",
     "normalized": "create entity by class name",
-    "value": "24634262",
+    "value": "24635782",
     "module": "client.dll",
     "context": "__int64 __fastcall CreateEntityByClassName(__int64 a1, int a2, __int64 a3, __int64 a4)",
     "source": "patterns/patterns.json",
@@ -992,7 +1952,7 @@
   {
     "name": "CreateInterface",
     "normalized": "create interface",
-    "value": "27034336",
+    "value": "27035856",
     "module": "client.dll",
     "context": "__int64 __fastcall CreateInterface(__int64 a1, _DWORD *a2)",
     "source": "patterns/patterns.json",
@@ -1004,16 +1964,6 @@
     "normalized": "create interface resource system",
     "value": "290672",
     "module": "resourcesystem.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CreateMaterial",
-    "normalized": "create material",
-    "value": "240624",
-    "module": "materialsystem2.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -1060,16 +2010,6 @@
     "raw": ""
   },
   {
-    "name": "CreateParticleCollection",
-    "normalized": "create particle collection",
-    "value": "732080",
-    "module": "particles.dll",
-    "context": "__int64 __fastcall CreateParticleCollection(__int64 a1, const char *a2, __int64 a3, __int64 a4, char a5, int a6, int a7)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "CreateParticleEffect",
     "normalized": "create particle effect",
     "value": "10561104",
@@ -1082,7 +2022,7 @@
   {
     "name": "CreateSession",
     "normalized": "create session",
-    "value": "16724928",
+    "value": "16725968",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -1092,7 +2032,7 @@
   {
     "name": "CreateSharedObjectSubclassEconItem",
     "normalized": "create shared object subclass econ item",
-    "value": "17651792",
+    "value": "17653312",
     "module": "client.dll",
     "context": "__int64 CreateSharedObjectSubclassEconItem()",
     "source": "patterns/patterns.json",
@@ -1102,29 +2042,9 @@
   {
     "name": "CreateSOSubclassEconItem",
     "normalized": "create sosubclass econ item",
-    "value": "17651792",
+    "value": "17653312",
     "module": "client.dll",
     "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CreateStaticShape",
-    "normalized": "create static shape",
-    "value": "780400",
-    "module": "scenesystem.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CreateStringTable",
-    "normalized": "create string table",
-    "value": "1100800",
-    "module": "engine2.dll",
-    "context": "__int64 __fastcall CreateStringTable(__int64 a1, const char *a2, __int64 a3)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -1150,11 +2070,141 @@
     "raw": ""
   },
   {
+    "name": "CRenderingWorldSession_OnLoopActivate",
+    "normalized": "crendering world session on loop activate",
+    "value": "2356482",
+    "module": "engine2.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CS2ItemEditor_BuildTemplateMaterialFromFile",
+    "normalized": "cs2item editor build template material from file",
+    "value": "8393888",
+    "module": "client.dll",
+    "context": "CKeyValues_Data *__fastcall CS2ItemEditor_BuildTemplateMaterialFromFile(__int64 a1, const char *a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CSBaseGunFireData",
     "normalized": "csbase gun fire data",
-    "value": "23046064",
+    "value": "23047584",
     "module": "client.dll",
     "context": "void __fastcall CSBaseGunFireData(__int64 a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSceneSkyBoxObject_DrawSkyboxArray",
+    "normalized": "cscene sky box object draw skybox array",
+    "value": "1396656",
+    "module": "scenesystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSceneSystem_CreateStaticShape",
+    "normalized": "cscene system create static shape",
+    "value": "780400",
+    "module": "scenesystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSceneSystem_DeleteObjectForReal",
+    "normalized": "cscene system delete object for real",
+    "value": "877392",
+    "module": "scenesystem.dll",
+    "context": "void __fastcall CSceneSystem_DeleteObjectForReal(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSceneSystem_FrameUpdate",
+    "normalized": "cscene system frame update",
+    "value": "952384",
+    "module": "scenesystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSceneSystem_InitGfxObjects",
+    "normalized": "cscene system init gfx objects",
+    "value": "788448",
+    "module": "scenesystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSceneSystem_RenderViewLayer_Dispatch",
+    "normalized": "cscene system render view layer dispatch",
+    "value": "1002720",
+    "module": "scenesystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSchemaSystem_InstallSchemaBindings",
+    "normalized": "cschema system install schema bindings",
+    "value": "232928",
+    "module": "schemasystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSchemaSystem_RegisterModuleAndBuiltins",
+    "normalized": "cschema system register module and builtins",
+    "value": "67536",
+    "module": "schemasystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSchemaSystem_VerifySchemaBindingConsistency",
+    "normalized": "cschema system verify schema binding consistency",
+    "value": "22768",
+    "module": "schemasystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CServerSideClient_ExecuteStringCommand",
+    "normalized": "cserver side client execute string command",
+    "value": "780432",
+    "module": "engine2.dll",
+    "context": "__int64 __fastcall CServerSideClient_ExecuteStringCommand(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CServerSideClient_ProcessServerInfo",
+    "normalized": "cserver side client process server info",
+    "value": "542736",
+    "module": "engine2.dll",
+    "context": "char __fastcall CServerSideClient_ProcessServerInfo(__int64 a1, __int64 a2)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -1170,9 +2220,109 @@
     "raw": ""
   },
   {
+    "name": "CSkeletonInstance_CalcWorldSpaceBones",
+    "normalized": "cskeleton instance calc world space bones",
+    "value": "11146544",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSkeletonInstance_GetTransformsForHitboxList",
+    "normalized": "cskeleton instance get transforms for hitbox list",
+    "value": "11211056",
+    "module": "client.dll",
+    "context": "char __fastcall CSkeletonInstance_GetTransformsForHitboxList(__int64 a1, __int64 a2, int *a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSkeletonInstance_OnBodyGroupChoiceChanged",
+    "normalized": "cskeleton instance on body group choice changed",
+    "value": "11256096",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CSkeletonInstance_OnBodyGroupChoiceChanged(__int64 a1, __int64 a2, int a3, _DWORD *a4)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSkeletonInstance_OnSkeletonModelChanged",
+    "normalized": "cskeleton instance on skeleton model changed",
+    "value": "11256592",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CSkeletonInstance_OnSkeletonModelChanged(__int64 a1, __int64 a2, __int64 *a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSkeletonInstance_PostDataUpdate",
+    "normalized": "cskeleton instance post data update",
+    "value": "11260880",
+    "module": "client.dll",
+    "context": "char __fastcall CSkeletonInstance_PostDataUpdate(__int64 a1, __int64 a2, __int64 a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSkeletonInstance_SetMaterialGroup",
+    "normalized": "cskeleton instance set material group",
+    "value": "11285632",
+    "module": "client.dll",
+    "context": "void __fastcall CSkeletonInstance_SetMaterialGroup(__int64 a1, unsigned int a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSkeletonInstance_SetMeshGroupMask",
+    "normalized": "cskeleton instance set mesh group mask",
+    "value": "11324160",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CSkeletonInstance_SetMeshGroupMask(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSosOperatorSystem_StartSoundEvent",
+    "normalized": "csos operator system start sound event",
+    "value": "1858416",
+    "module": "soundsystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSource2Client_Shutdown",
+    "normalized": "csource2client shutdown",
+    "value": "12067408",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CSource2Client_Shutdown()",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CTakeDamageInfo",
     "normalized": "ctake damage info",
     "value": "17487696",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CTriggerGravity_GravityTouch",
+    "normalized": "ctrigger gravity gravity touch",
+    "value": "16548784",
     "module": "server.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -1200,6 +2350,66 @@
     "raw": ""
   },
   {
+    "name": "CUIEngine_DispatchEvent",
+    "normalized": "cuiengine dispatch event",
+    "value": "677792",
+    "module": "panorama.dll",
+    "context": "void __fastcall CUIEngine_DispatchEvent(int *a1, unsigned __int8 a2, __int64 a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CUIEngine_RunFrame",
+    "normalized": "cuiengine run frame",
+    "value": "748224",
+    "module": "panorama.dll",
+    "context": "__int64 __fastcall CUIEngine_RunFrame(_QWORD *a1)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CUserCmd_ParseSubtickDuration",
+    "normalized": "cuser cmd parse subtick duration",
+    "value": "718848",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CUserCmd_ParseSubtickFraction",
+    "normalized": "cuser cmd parse subtick fraction",
+    "value": "719680",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CUserCmd_Reset",
+    "normalized": "cuser cmd reset",
+    "value": "11275040",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CUtlVector_CompositeMaterialInput_AddToTail",
+    "normalized": "cutl vector composite material input add to tail",
+    "value": "8393442",
+    "module": "client.dll",
+    "context": "__int64 __fastcall CUtlVector_CompositeMaterialInput_AddToTail(int *a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "cvar_find_first",
     "normalized": "cvar find first",
     "value": "444608",
@@ -1212,6 +2422,26 @@
   {
     "name": "cvar_find_next",
     "normalized": "cvar find next",
+    "value": "444928",
+    "module": "tier0.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CvarGetByIndex",
+    "normalized": "cvar get by index",
+    "value": "443888",
+    "module": "tier0.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CvarGetNextIndex",
+    "normalized": "cvar get next index",
     "value": "444928",
     "module": "tier0.dll",
     "context": "",
@@ -1250,21 +2480,21 @@
     "raw": ""
   },
   {
-    "name": "DamageFeedbackEmitter",
-    "normalized": "damage feedback emitter",
-    "value": "9046880",
-    "module": "client.dll",
-    "context": "void __fastcall DamageFeedbackEmitter(__int64 a1, _QWORD *a2, __int64 a3)",
+    "name": "CVfxProgramData_FindOrCreateStaticComboData_CacheGate",
+    "normalized": "cvfx program data find or create static combo data cache gate",
+    "value": "709696",
+    "module": "materialsystem2.dll",
+    "context": "__int64 __fastcall CVfxProgramData_FindOrCreateStaticComboData_CacheGate(__int64 a1, unsigned __int64 a2, __int64 a3, int a4, __int64 a5, int a6, char a7)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
   },
   {
-    "name": "DeleteObjectForReal",
-    "normalized": "delete object for real",
-    "value": "877392",
-    "module": "scenesystem.dll",
-    "context": "void __fastcall DeleteObjectForReal(__int64 a1, __int64 a2)",
+    "name": "DamageFeedbackEmitter",
+    "normalized": "damage feedback emitter",
+    "value": "9046880",
+    "module": "client.dll",
+    "context": "void __fastcall DamageFeedbackEmitter(__int64 a1, _QWORD *a2, __int64 a3)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -1312,19 +2542,9 @@
   {
     "name": "DispatchEffect",
     "normalized": "dispatch effect",
-    "value": "19033408",
+    "value": "19034928",
     "module": "client.dll",
     "context": "__int64 __fastcall DispatchEffect(__int64 a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "DispatchEvent",
-    "normalized": "dispatch event",
-    "value": "677792",
-    "module": "panorama.dll",
-    "context": "void __fastcall DispatchEvent(int *a1, unsigned __int8 a2, __int64 a3)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -1340,19 +2560,9 @@
     "raw": ""
   },
   {
-    "name": "DispatchSpawn",
-    "normalized": "dispatch spawn",
-    "value": "13260496",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "DispatchSpawn_caller",
     "normalized": "dispatch spawn caller",
-    "value": "22970080",
+    "value": "22971600",
     "module": "client.dll",
     "context": "__int64 __fastcall DispatchSpawn_caller(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)",
     "source": "patterns/patterns.json",
@@ -1362,7 +2572,17 @@
   {
     "name": "DispatchUpdateOnRemove",
     "normalized": "dispatch update on remove",
-    "value": "22960512",
+    "value": "22962032",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "DoJump",
+    "normalized": "do jump",
+    "value": "9340960",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -1402,7 +2622,7 @@
   {
     "name": "DrawCrosshair",
     "normalized": "draw crosshair",
-    "value": "18680128",
+    "value": "18681648",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -1412,7 +2632,7 @@
   {
     "name": "draw_flash_effect",
     "normalized": "draw flash effect",
-    "value": "18706112",
+    "value": "18707632",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -1422,7 +2642,7 @@
   {
     "name": "draw_legs",
     "normalized": "draw legs",
-    "value": "18699392",
+    "value": "18700912",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -1432,7 +2652,7 @@
   {
     "name": "DrawLegs",
     "normalized": "draw legs",
-    "value": "18699392",
+    "value": "18700912",
     "module": "client.dll",
     "context": "void __fastcall DrawLegs(__int64 *a1, __int64 *a2, __int64 a3, __int64 a4, __int64 a5)",
     "source": "patterns/patterns.json",
@@ -1502,7 +2722,7 @@
   {
     "name": "DrawScopeOverlay",
     "normalized": "draw scope overlay",
-    "value": "18846944",
+    "value": "18848464",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -1570,6 +2790,16 @@
     "raw": ""
   },
   {
+    "name": "dynamic_light_manager",
+    "normalized": "dynamic light manager",
+    "value": "362404031",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "dynamic_light_time",
     "normalized": "dynamic light time",
     "value": "7734272",
@@ -1580,19 +2810,9 @@
     "raw": ""
   },
   {
-    "name": "DynamicShaderCompile_ReloadAndSync",
-    "normalized": "dynamic shader compile reload and sync",
-    "value": "230032",
-    "module": "materialsystem2.dll",
-    "context": "__int64 __fastcall DynamicShaderCompile_ReloadAndSync(__int64 a1)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "econ_item_view_invalidate_description",
     "normalized": "econ item view invalidate description",
-    "value": "18456128",
+    "value": "18457648",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -1602,7 +2822,7 @@
   {
     "name": "EconItemViewInvalidateDescription",
     "normalized": "econ item view invalidate description",
-    "value": "18456128",
+    "value": "18457648",
     "module": "client.dll",
     "context": "void __fastcall EconItemViewInvalidateDescription(__int64 a1)",
     "source": "patterns/patterns.json",
@@ -1612,7 +2832,7 @@
   {
     "name": "econ_item_view_remove_attribute",
     "normalized": "econ item view remove attribute",
-    "value": "18466128",
+    "value": "18467648",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -1622,7 +2842,7 @@
   {
     "name": "EconItemViewRemoveAttribute",
     "normalized": "econ item view remove attribute",
-    "value": "18466128",
+    "value": "18467648",
     "module": "client.dll",
     "context": "void __fastcall EconItemViewRemoveAttribute(__int64 a1, int a2)",
     "source": "patterns/patterns.json",
@@ -1632,7 +2852,7 @@
   {
     "name": "econ_item_view_set_attribute",
     "normalized": "econ item view set attribute",
-    "value": "18473744",
+    "value": "18475264",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -1642,7 +2862,7 @@
   {
     "name": "EconItemViewSetAttribute",
     "normalized": "econ item view set attribute",
-    "value": "18473744",
+    "value": "18475264",
     "module": "client.dll",
     "context": "__int64 __fastcall EconItemViewSetAttribute(__int64 a1)",
     "source": "patterns/patterns.json",
@@ -1665,36 +2885,6 @@
     "value": "12621712",
     "module": "client.dll",
     "context": "__int64 __fastcall EmitSoundByHandle(__int64 a1, int a2, int a3, __int64 a4)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EmitSoundFilter",
-    "normalized": "emit sound filter",
-    "value": "16140704",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EmitSoundParams",
-    "normalized": "emit sound params",
-    "value": "13660832",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "EndTouch",
-    "normalized": "end touch",
-    "value": "21673184",
-    "module": "server.dll",
-    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -1792,7 +2982,7 @@
   {
     "name": "Engine_NetTimeoutDisconnect",
     "normalized": "engine net timeout disconnect",
-    "value": "1912704",
+    "value": "428096",
     "module": "engine2.dll",
     "context": "__int64 __fastcall Engine_NetTimeoutDisconnect(__int64 a1, unsigned int a2, __int64 a3)",
     "source": "patterns/patterns.json",
@@ -1870,60 +3060,10 @@
     "raw": ""
   },
   {
-    "name": "EquipItemInLoadout",
-    "normalized": "equip item in loadout",
-    "value": "8632128",
-    "module": "client.dll",
-    "context": "char __fastcall EquipItemInLoadout(_QWORD *a1, unsigned int a2, int a3, unsigned __int64 a4)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "ExecuteStringCommand",
-    "normalized": "execute string command",
-    "value": "780432",
-    "module": "engine2.dll",
-    "context": "__int64 __fastcall ExecuteStringCommand(__int64 a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "ExecuteStringCommand",
-    "normalized": "execute string command",
-    "value": "1184752",
-    "module": "engine2.dll",
-    "context": "char __fastcall ExecuteStringCommand(__int64 a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "filesystem_close",
     "normalized": "filesystem close",
     "value": "271178558",
     "module": "filesystem_stdio.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "FindEntityByClassName",
-    "normalized": "find entity by class name",
-    "value": "12547216",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "FindEntityByName",
-    "normalized": "find entity by name",
-    "value": "12548544",
-    "module": "server.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -1960,16 +3100,6 @@
     "raw": ""
   },
   {
-    "name": "FindOrCreateStaticComboData_CacheGate",
-    "normalized": "find or create static combo data cache gate",
-    "value": "709696",
-    "module": "materialsystem2.dll",
-    "context": "__int64 __fastcall FindOrCreateStaticComboData_CacheGate(__int64 a1, unsigned __int64 a2, __int64 a3, int a4, __int64 a5, int a6, char a7)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "FindParameter",
     "normalized": "find parameter",
     "value": "71600",
@@ -1980,19 +3110,9 @@
     "raw": ""
   },
   {
-    "name": "FindParticleSystem",
-    "normalized": "find particle system",
-    "value": "731552",
-    "module": "particles.dll",
-    "context": "__int64 *__fastcall FindParticleSystem(__int64 a1, __int64 *a2, const char *a3, char a4)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "FindSOCache",
     "normalized": "find socache",
-    "value": "26956944",
+    "value": "26958464",
     "module": "client.dll",
     "context": "__int64 __fastcall FindSOCache(__int64 a1, int *a2, __int64 a3, __int64 a4)",
     "source": "patterns/patterns.json",
@@ -2022,7 +3142,7 @@
   {
     "name": "FirstPersonLegs",
     "normalized": "first person legs",
-    "value": "18699392",
+    "value": "18700912",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -2050,9 +3170,9 @@
     "raw": ""
   },
   {
-    "name": "ForceButtonsDown",
-    "normalized": "force buttons down",
-    "value": "10979200",
+    "name": "FootIK_SyncLocal",
+    "normalized": "foot ik sync local",
+    "value": "8597824",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -2060,11 +3180,11 @@
     "raw": ""
   },
   {
-    "name": "ForceDemoRecordingFullUpdateAfterNextDeltaPacket",
-    "normalized": "force demo recording full update after next delta packet",
-    "value": "165952",
-    "module": "engine2.dll",
-    "context": "char __fastcall ForceDemoRecordingFullUpdateAfterNextDeltaPacket(__int64 a1, const char *a2)",
+    "name": "ForceButtonsDown",
+    "normalized": "force buttons down",
+    "value": "10979200",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -2092,49 +3212,9 @@
   {
     "name": "FrameStageNotify",
     "normalized": "frame stage notify",
-    "value": "10745376",
-    "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "frame_stage_notify",
-    "normalized": "frame stage notify",
     "value": "11984128",
     "module": "client.dll",
     "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "FrameUpdate",
-    "normalized": "frame update",
-    "value": "952384",
-    "module": "scenesystem.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "FrameUpdate",
-    "normalized": "frame update",
-    "value": "238976",
-    "module": "materialsystem2.dll",
-    "context": "__int64 __fastcall FrameUpdate(__int64 *a1)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "FrameUpdate",
-    "normalized": "frame update",
-    "value": "440096",
-    "module": "animationsystem.dll",
-    "context": "void __fastcall FrameUpdate(__int64 a1)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -2152,7 +3232,7 @@
   {
     "name": "game_entity_system",
     "normalized": "game entity system",
-    "value": "40980904",
+    "value": "40980968",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -2340,16 +3420,6 @@
     "raw": ""
   },
   {
-    "name": "Get",
-    "normalized": "get",
-    "value": "8650080",
-    "module": "client.dll",
-    "context": "__int64 *Get()",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GetAbsOrigin",
     "normalized": "get abs origin",
     "value": "2200336",
@@ -2392,29 +3462,9 @@
   {
     "name": "GetAttributeDefByName",
     "normalized": "get attribute def by name",
-    "value": "17996880",
+    "value": "17998400",
     "module": "client.dll",
     "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetAttributeDefinitionByName",
-    "normalized": "get attribute definition by name",
-    "value": "17996880",
-    "module": "client.dll",
-    "context": "__int64 __fastcall GetAttributeDefinitionByName(__int64 a1, unsigned __int8 *a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetAttributeDefinitionInterface",
-    "normalized": "get attribute definition interface",
-    "value": "17996848",
-    "module": "client.dll",
-    "context": "__int64 __fastcall GetAttributeDefinitionInterface(__int64 a1, int a2)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -2452,7 +3502,7 @@
   {
     "name": "get_bone_index",
     "normalized": "get bone index",
-    "value": "24571152",
+    "value": "24572672",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -2462,7 +3512,7 @@
   {
     "name": "GetBonePosition",
     "normalized": "get bone position",
-    "value": "22930837",
+    "value": "22932357",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -2482,9 +3532,19 @@
   {
     "name": "GetChatObject",
     "normalized": "get chat object",
-    "value": "18502896",
+    "value": "18504416",
     "module": "client.dll",
     "context": "__int64 GetChatObject()",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GetClientSystem",
+    "normalized": "get client system",
+    "value": "17896416",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -2592,19 +3652,9 @@
   {
     "name": "GetCUserCmdTick",
     "normalized": "get cuser cmd tick",
-    "value": "22920112",
+    "value": "22921632",
     "module": "client.dll",
     "context": "int *__fastcall GetCUserCmdTick(__int64 a1, int *a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetCustomPaintKitIndex",
-    "normalized": "get custom paint kit index",
-    "value": "18390880",
-    "module": "client.dll",
-    "context": "__int64 __fastcall GetCustomPaintKitIndex(__int64 *a1)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -2632,7 +3682,7 @@
   {
     "name": "GetEconItemSystem",
     "normalized": "get econ item system",
-    "value": "18451984",
+    "value": "18453504",
     "module": "client.dll",
     "context": "__int64 GetEconItemSystem()",
     "source": "patterns/patterns.json",
@@ -2662,28 +3712,8 @@
   {
     "name": "GetEntityIndexFromController",
     "normalized": "get entity index from controller",
-    "value": "22920112",
+    "value": "22921632",
     "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetEyeAngles",
-    "normalized": "get eye angles",
-    "value": "11839760",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetEyePosition",
-    "normalized": "get eye position",
-    "value": "11840128",
-    "module": "server.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -2760,31 +3790,11 @@
     "raw": ""
   },
   {
-    "name": "GetInaccuracy",
+    "name": "get_inaccuracy",
     "normalized": "get inaccuracy",
     "value": "8444896",
     "module": "client.dll",
     "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetInstance",
-    "normalized": "get instance",
-    "value": "17894896",
-    "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetInt64",
-    "normalized": "get int64",
-    "value": "11473168",
-    "module": "client.dll",
-    "context": "__int64 __fastcall GetInt64(__int64 a1, _BYTE *a2, unsigned int a3)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -2812,7 +3822,7 @@
   {
     "name": "get_invalid_hitbox",
     "normalized": "get invalid hitbox",
-    "value": "24598224",
+    "value": "24599744",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -2830,19 +3840,9 @@
     "raw": ""
   },
   {
-    "name": "GetItemInLoadout",
-    "normalized": "get item in loadout",
-    "value": "8639760",
-    "module": "client.dll",
-    "context": "__int64 *__fastcall GetItemInLoadout(__int64 a1, unsigned int a2, unsigned int a3)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GetItemViewByID",
     "normalized": "get item view by id",
-    "value": "18009520",
+    "value": "18011040",
     "module": "client.dll",
     "context": "uintptr_t __fastcall GetItemViewByID(uintptr_t, uint64_t)",
     "source": "patterns/patterns.json",
@@ -2870,6 +3870,16 @@
     "raw": ""
   },
   {
+    "name": "GetLocalController",
+    "normalized": "get local controller",
+    "value": "9876064",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GetLocalControllerById",
     "normalized": "get local controller by id",
     "value": "9876128",
@@ -2885,16 +3895,6 @@
     "value": "9876128",
     "module": "client.dll",
     "context": "__int64 __fastcall GetLocalPawn(int a1)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetLocalPlayerController",
-    "normalized": "get local player controller",
-    "value": "9876064",
-    "module": "client.dll",
-    "context": "__int64 __fastcall GetLocalPlayerController(int a1)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -2970,36 +3970,6 @@
     "raw": ""
   },
   {
-    "name": "GetMode",
-    "normalized": "get mode",
-    "value": "47312",
-    "module": "materialsystem2.dll",
-    "context": "__int64 __fastcall GetMode(__int64 a1, unsigned int *a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetName",
-    "normalized": "get name",
-    "value": "10389040",
-    "module": "client.dll",
-    "context": "char *__fastcall GetName(__int64 a1)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetNearestNavArea",
-    "normalized": "get nearest nav area",
-    "value": "21735840",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "get_net_channel",
     "normalized": "get net channel",
     "value": "483488",
@@ -3012,7 +3982,7 @@
   {
     "name": "GetPanelAttrStringSetter",
     "normalized": "get panel attr string setter",
-    "value": "24842048",
+    "value": "24843568",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3030,11 +4000,21 @@
     "raw": ""
   },
   {
-    "name": "GetPlayerController",
-    "normalized": "get player controller",
-    "value": "10390080",
+    "name": "GetPlayerAssists",
+    "normalized": "get player assists",
+    "value": "16426768",
     "module": "client.dll",
-    "context": "__int64 __fastcall GetPlayerController(__int64 a1, __int64 a2)",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GetPlayerDeaths",
+    "normalized": "get player deaths",
+    "value": "16431488",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -3060,6 +4040,16 @@
     "raw": ""
   },
   {
+    "name": "GetPlayerKills",
+    "normalized": "get player kills",
+    "value": "16431888",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GetPlayerModel",
     "normalized": "get player model",
     "value": "16432432",
@@ -3080,9 +4070,19 @@
     "raw": ""
   },
   {
+    "name": "GetPlayerMVPs",
+    "normalized": "get player mvps",
+    "value": "16432256",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GetPlayerPing",
     "normalized": "get player ping",
-    "value": "16428944",
+    "value": "16433712",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3093,6 +4093,16 @@
     "name": "GetPlayerPremierRankStatsObject",
     "normalized": "get player premier rank stats object",
     "value": "16433888",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GetPlayerRoundKills",
+    "normalized": "get player round kills",
+    "value": "16434368",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3162,7 +4172,7 @@
   {
     "name": "GetRemovedAimpunch",
     "normalized": "get removed aimpunch",
-    "value": "24634194",
+    "value": "24635714",
     "module": "client.dll",
     "context": "__int64 GetRemovedAimpunch()",
     "source": "patterns/patterns.json",
@@ -3185,6 +4195,16 @@
     "value": "16458976",
     "module": "client.dll",
     "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GetScreenAspectRatio",
+    "normalized": "get screen aspect ratio",
+    "value": "484496",
+    "module": "engine2.dll",
+    "context": "float __fastcall GetScreenAspectRatio(__int64 a1, int a2, int a3)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -3232,7 +4252,7 @@
   {
     "name": "GetSoCache",
     "normalized": "get so cache",
-    "value": "26956944",
+    "value": "26958464",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3255,16 +4275,6 @@
     "value": "8190128",
     "module": "client.dll",
     "context": "__m128 __fastcall get_spread(__int64 a1)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetString",
-    "normalized": "get string",
-    "value": "10394928",
-    "module": "client.dll",
-    "context": "__int64 __fastcall GetString(__int64 a1, __int64 a2, __int64 a3)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -3430,16 +4440,6 @@
     "raw": ""
   },
   {
-    "name": "GetTransformsForHitboxList",
-    "normalized": "get transforms for hitbox list",
-    "value": "11211056",
-    "module": "client.dll",
-    "context": "char __fastcall GetTransformsForHitboxList(__int64 a1, __int64 a2, int *a3)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GetUserCmdManager",
     "normalized": "get user cmd manager",
     "value": "9719520",
@@ -3464,16 +4464,6 @@
     "normalized": "get usercmd base",
     "value": "18446744073319288008",
     "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetVertexShaderInputSignature",
-    "normalized": "get vertex shader input signature",
-    "value": "50256",
-    "module": "materialsystem2.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -3570,16 +4560,6 @@
     "raw": ""
   },
   {
-    "name": "GiveNamedItem",
-    "normalized": "give named item",
-    "value": "11221264",
-    "module": "server.dll",
-    "context": "__int64 __fastcall GiveNamedItem(__int64 a1, const char *a2, int a3, __int64 a4, char a5, unsigned __int64 *a6)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GlobalLightUpdateState",
     "normalized": "global light update state",
     "value": "11681552",
@@ -3630,16 +4610,6 @@
     "raw": ""
   },
   {
-    "name": "GravityTouch",
-    "normalized": "gravity touch",
-    "value": "16548784",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "HandleBulletPenetration",
     "normalized": "handle bullet penetration",
     "value": "9052720",
@@ -3662,7 +4632,7 @@
   {
     "name": "HandleEntityList",
     "normalized": "handle entity list",
-    "value": "11936688",
+    "value": "1989013127",
     "module": "client.dll",
     "context": "__int64 __fastcall HandleEntityList(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, int a6, int a7)",
     "source": "patterns/patterns.json",
@@ -3740,16 +4710,6 @@
     "raw": ""
   },
   {
-    "name": "HostStateRequest_Start",
-    "normalized": "host state request start",
-    "value": "2206704",
-    "module": "engine2.dll",
-    "context": "void __fastcall HostStateRequest_Start(__int64 a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "hud",
     "normalized": "hud",
     "value": "39651688",
@@ -3760,19 +4720,9 @@
     "raw": ""
   },
   {
-    "name": "HudChat_OnSayText2",
-    "normalized": "hud chat on say text2",
-    "value": "18503328",
-    "module": "client.dll",
-    "context": "void __fastcall HudChat_OnSayText2(int a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "HudChatPrintf",
     "normalized": "hud chat printf",
-    "value": "18493264",
+    "value": "18494784",
     "module": "client.dll",
     "context": "__int64 HudChatPrintf(__int64 a1, unsigned int a2, __int64 a3, ...)",
     "source": "patterns/patterns.json",
@@ -3800,29 +4750,59 @@
     "raw": ""
   },
   {
-    "name": "InfoForResourceTypeCCompositeMaterial_TypeManager",
-    "normalized": "info for resource type ccomposite material type manager",
-    "value": "21908656",
+    "name": "IGameEvent_GetInt64",
+    "normalized": "igame event get int64",
+    "value": "11473168",
     "module": "client.dll",
-    "context": "__int64 __fastcall InfoForResourceTypeCCompositeMaterial_TypeManager(int a1, __int64 a2)",
+    "context": "__int64 __fastcall IGameEvent_GetInt64(__int64 a1, _BYTE *a2, unsigned int a3)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
   },
   {
-    "name": "Init",
-    "normalized": "init",
-    "value": "1003648",
-    "module": "networksystem.dll",
-    "context": "",
+    "name": "IGameEvent_GetName",
+    "normalized": "igame event get name",
+    "value": "10389040",
+    "module": "client.dll",
+    "context": "char *__fastcall IGameEvent_GetName(__int64 a1)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
   },
   {
-    "name": "Init",
-    "normalized": "init",
-    "value": "12582464",
+    "name": "IGameEvent_GetPlayerController",
+    "normalized": "igame event get player controller",
+    "value": "10390080",
+    "module": "client.dll",
+    "context": "__int64 __fastcall IGameEvent_GetPlayerController(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "IGameEvent_GetString",
+    "normalized": "igame event get string",
+    "value": "10394928",
+    "module": "client.dll",
+    "context": "__int64 __fastcall IGameEvent_GetString(__int64 a1, __int64 a2, __int64 a3)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "IGameEvent_SetString",
+    "normalized": "igame event set string",
+    "value": "10567600",
+    "module": "client.dll",
+    "context": "__int64 __fastcall IGameEvent_SetString(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "IGameSystem_InitAllSystems_pFirst",
+    "normalized": "igame system init all systems p first",
+    "value": "5499443",
     "module": "server.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3830,8 +4810,28 @@
     "raw": ""
   },
   {
-    "name": "Init",
-    "normalized": "init",
+    "name": "IGameSystem_LoopDestroyAllSystems_s_GameSystems",
+    "normalized": "igame system loop destroy all systems s game systems",
+    "value": "5519014",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "IGameSystem_LoopPostInitAllSystems_pEventDispatcher",
+    "normalized": "igame system loop post init all systems p event dispatcher",
+    "value": "5520841",
+    "module": "server.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "IKConstraint_Init",
+    "normalized": "ikconstraint init",
     "value": "5418272",
     "module": "animationsystem.dll",
     "context": "",
@@ -3840,11 +4840,11 @@
     "raw": ""
   },
   {
-    "name": "InitAllSystems_pFirst",
-    "normalized": "init all systems p first",
-    "value": "5499443",
-    "module": "server.dll",
-    "context": "",
+    "name": "InfoForResourceTypeCCompositeMaterial_TypeManager",
+    "normalized": "info for resource type ccomposite material type manager",
+    "value": "21910176",
+    "module": "client.dll",
+    "context": "__int64 __fastcall InfoForResourceTypeCCompositeMaterial_TypeManager(int a1, __int64 a2)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -3860,19 +4860,9 @@
     "raw": ""
   },
   {
-    "name": "InitGfxObjects",
-    "normalized": "init gfx objects",
-    "value": "788448",
-    "module": "scenesystem.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "init_particle_path_buffer",
     "normalized": "init particle path buffer",
-    "value": "26708208",
+    "value": "26709728",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3882,7 +4872,7 @@
   {
     "name": "init_particle_path_buffer_alt",
     "normalized": "init particle path buffer alt",
-    "value": "26708208",
+    "value": "26709728",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3912,19 +4902,9 @@
   {
     "name": "InitTraceInfo",
     "normalized": "init trace info",
-    "value": "24598224",
+    "value": "24599744",
     "module": "client.dll",
     "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "InputTriggerForAllPlayers",
-    "normalized": "input trigger for all players",
-    "value": "14881152",
-    "module": "server.dll",
-    "context": "__int64 __fastcall InputTriggerForAllPlayers(__int64 a1)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -3940,21 +4920,21 @@
     "raw": ""
   },
   {
-    "name": "InstallSchemaBindings",
-    "normalized": "install schema bindings",
-    "value": "232928",
-    "module": "schemasystem.dll",
+    "name": "InsertSubtickMoveStep",
+    "normalized": "insert subtick move step",
+    "value": "10940768",
+    "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
   },
   {
-    "name": "InternalProcessPacketEntities",
-    "normalized": "internal process packet entities",
-    "value": "293216",
-    "module": "engine2.dll",
-    "context": "char __fastcall InternalProcessPacketEntities(__int64 a1, __int64 a2)",
+    "name": "InterpolateShootPosition",
+    "normalized": "interpolate shoot position",
+    "value": "9454560",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -3972,7 +4952,7 @@
   {
     "name": "inventory_destroy",
     "normalized": "inventory destroy",
-    "value": "27596469",
+    "value": "27597989",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4110,39 +5090,9 @@
     "raw": ""
   },
   {
-    "name": "IsValidNavMesh",
-    "normalized": "is valid nav mesh",
-    "value": "14511984",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "ItemServices_CanAcquire",
-    "normalized": "item services can acquire",
-    "value": "2365920",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "ItemServices_GiveNamedItem",
-    "normalized": "item services give named item",
-    "value": "11221264",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "item_system",
     "normalized": "item system",
-    "value": "18451984",
+    "value": "18453504",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4152,7 +5102,7 @@
   {
     "name": "KickPlayer",
     "normalized": "kick player",
-    "value": "16707312",
+    "value": "16708352",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4224,6 +5174,26 @@
     "normalized": "kv3set type",
     "value": "2182704",
     "module": "tier0.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "LandingBoundaryInjector",
+    "normalized": "landing boundary injector",
+    "value": "9328560",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "LandingRecordWriter",
+    "normalized": "landing record writer",
+    "value": "9300160",
+    "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -4350,16 +5320,6 @@
     "raw": ""
   },
   {
-    "name": "LoadShadersAndSetupModes",
-    "normalized": "load shaders and setup modes",
-    "value": "64768",
-    "module": "materialsystem2.dll",
-    "context": "__int64 __fastcall LoadShadersAndSetupModes(__int64 a1, __int64 a2, unsigned int a3)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "local_player_controller",
     "normalized": "local player controller",
     "value": "39024168",
@@ -4385,26 +5345,6 @@
     "value": "9777904",
     "module": "client.dll",
     "context": "__int64 __fastcall LookupBone(__int64 a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "LoopDestroyAllSystems_s_GameSystems",
-    "normalized": "loop destroy all systems s game systems",
-    "value": "5519014",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "LoopPostInitAllSystems_pEventDispatcher",
-    "normalized": "loop post init all systems p event dispatcher",
-    "value": "5520841",
-    "module": "server.dll",
-    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -4442,7 +5382,7 @@
   {
     "name": "material_manager",
     "normalized": "material manager",
-    "value": "41515056",
+    "value": "41515120",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4465,16 +5405,6 @@
     "value": "10951968",
     "module": "client.dll",
     "context": "__int64 __fastcall ModulationUpdate(__int64 a1, char a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "MovementServices_CheckJumpButton",
-    "normalized": "movement services check jump button",
-    "value": "718848",
-    "module": "client.dll",
-    "context": "void __fastcall MovementServices_CheckJumpButton(__int64 a1, __int64 a2, __int64 a3)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -4520,6 +5450,26 @@
     "raw": ""
   },
   {
+    "name": "NetSystem_CNetChan_SendNetMessage",
+    "normalized": "net system cnet chan send net message",
+    "value": "800304",
+    "module": "networksystem.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "NetUpdatePreStart",
+    "normalized": "net update pre start",
+    "value": "12477536",
+    "module": "client.dll",
+    "context": "void __fastcall CPrediction::NetUpdatePreStart(...)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "NetworkStateChanged",
     "normalized": "network state changed",
     "value": "20626768",
@@ -4560,71 +5510,11 @@
     "raw": ""
   },
   {
-    "name": "OnBodyGroupChoiceChanged",
-    "normalized": "on body group choice changed",
-    "value": "11256096",
-    "module": "client.dll",
-    "context": "__int64 __fastcall OnBodyGroupChoiceChanged(__int64 a1, __int64 a2, int a3, _DWORD *a4)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "OnGlowTypeChanged",
-    "normalized": "on glow type changed",
-    "value": "12238752",
-    "module": "client.dll",
-    "context": "__int64 __fastcall OnGlowTypeChanged(__int64 a1)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "OnLoopActivate",
-    "normalized": "on loop activate",
-    "value": "2356482",
-    "module": "engine2.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "OnPostDataUpdate",
-    "normalized": "on post data update",
-    "value": "10745376",
-    "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "OnRemoveEntity",
     "normalized": "on remove entity",
-    "value": "22924288",
+    "value": "22925808",
     "module": "client.dll",
     "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "OnSkeletonModelChanged",
-    "normalized": "on skeleton model changed",
-    "value": "11256592",
-    "module": "client.dll",
-    "context": "__int64 __fastcall OnSkeletonModelChanged(__int64 a1, __int64 a2, __int64 *a3)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "OnVoteResult",
-    "normalized": "on vote result",
-    "value": "15397216",
-    "module": "client.dll",
-    "context": "void __fastcall OnVoteResult(__int64 a1, int a2, const char *a3, int a4, __int64 a5)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -4692,7 +5582,7 @@
   {
     "name": "pCvar",
     "normalized": "p cvar",
-    "value": "41514456",
+    "value": "41514520",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4712,7 +5602,7 @@
   {
     "name": "pEntityList",
     "normalized": "p entity list",
-    "value": "40980904",
+    "value": "40980968",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4732,7 +5622,7 @@
   {
     "name": "pGameEntitySystem",
     "normalized": "p game entity system",
-    "value": "40980904",
+    "value": "40980968",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4742,7 +5632,7 @@
   {
     "name": "pGameEventManager",
     "normalized": "p game event manager",
-    "value": "41514720",
+    "value": "41514784",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4962,7 +5852,7 @@
   {
     "name": "pUiEngine",
     "normalized": "p ui engine",
-    "value": "41084896",
+    "value": "41084960",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5060,26 +5950,6 @@
     "raw": ""
   },
   {
-    "name": "ParseSubtickDuration",
-    "normalized": "parse subtick duration",
-    "value": "718848",
-    "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "ParseSubtickFraction",
-    "normalized": "parse subtick fraction",
-    "value": "719680",
-    "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "ParticleCollection",
     "normalized": "particle collection",
     "value": "2105648",
@@ -5160,16 +6030,6 @@
     "raw": ""
   },
   {
-    "name": "PerformBatchedInvalidatePhysicsRecursive",
-    "normalized": "perform batched invalidate physics recursive",
-    "value": "10284688",
-    "module": "client.dll",
-    "context": "void __fastcall PerformBatchedInvalidatePhysicsRecursive(char a1)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "PhysicsRunThink_Controller",
     "normalized": "physics run think controller",
     "value": "9835952",
@@ -5195,16 +6055,6 @@
     "value": "12247200",
     "module": "client.dll",
     "context": "char __fastcall PhysicsRunThink_Pawn(__int64 a1)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "PhysicsSimulate",
-    "normalized": "physics simulate",
-    "value": "11937328",
-    "module": "server.dll",
-    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -5302,7 +6152,7 @@
   {
     "name": "PlayVSound_client",
     "normalized": "play vsound client",
-    "value": "23203648",
+    "value": "23205168",
     "module": "client.dll",
     "context": "__int64 __fastcall PlayVSound_client(__int64 a1)",
     "source": "patterns/patterns.json",
@@ -5330,21 +6180,11 @@
     "raw": ""
   },
   {
-    "name": "PostDataUpdate",
-    "normalized": "post data update",
-    "value": "11260880",
+    "name": "PooGetEntityList",
+    "normalized": "poo get entity list",
+    "value": "324160",
     "module": "client.dll",
-    "context": "char __fastcall PostDataUpdate(__int64 a1, __int64 a2, __int64 a3)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "PostEventAbstract",
-    "normalized": "post event abstract",
-    "value": "2193168",
-    "module": "engine2.dll",
-    "context": "__int64 __fastcall PostEventAbstract(_BYTE *a1, unsigned int a2, char a3, int a4, __int64 *a5, __int64 a6, __int64 a7, __int64 a8, char a9)",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -5360,6 +6200,16 @@
     "raw": ""
   },
   {
+    "name": "PostNetworkDataReceived",
+    "normalized": "post network data received",
+    "value": "12488416",
+    "module": "client.dll",
+    "context": "void __fastcall CPrediction::PostNetworkDataReceived(...)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "PostProcessQuery",
     "normalized": "post process query",
     "value": "3590640",
@@ -5370,20 +6220,20 @@
     "raw": ""
   },
   {
-    "name": "PostThink",
-    "normalized": "post think",
-    "value": "13641728",
-    "module": "server.dll",
+    "name": "PostTakeoffClamp",
+    "normalized": "post takeoff clamp",
+    "value": "9295440",
+    "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
   },
   {
-    "name": "PrePhysicsSimulate",
-    "normalized": "pre physics simulate",
-    "value": "11939744",
-    "module": "server.dll",
+    "name": "PredictionErrorMaint",
+    "normalized": "prediction error maint",
+    "value": "11553328",
+    "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -5452,7 +6302,7 @@
   {
     "name": "prediction_set_state",
     "normalized": "prediction set state",
-    "value": "22800848",
+    "value": "22802368",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5500,21 +6350,11 @@
     "raw": ""
   },
   {
-    "name": "ProcessConVar",
-    "normalized": "process con var",
-    "value": "1859136",
-    "module": "engine2.dll",
-    "context": "void __fastcall ProcessConVar(__int64 a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "ProcessForceSubtickMoves",
-    "normalized": "process force subtick moves",
-    "value": "10927328",
+    "name": "PressEdgeMachine",
+    "normalized": "press edge machine",
+    "value": "10978304",
     "module": "client.dll",
-    "context": "void *__fastcall ProcessForceSubtickMoves(int a1)",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -5525,16 +6365,6 @@
     "value": "10905216",
     "module": "client.dll",
     "context": "__int64 __fastcall ProcessImpacts(_QWORD *a1, __int64 a2, __int64 a3)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "ProcessInput",
-    "normalized": "process input",
-    "value": "12044768",
-    "module": "client.dll",
-    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -5560,16 +6390,6 @@
     "raw": ""
   },
   {
-    "name": "ProcessMessages",
-    "normalized": "process messages",
-    "value": "790192",
-    "module": "networksystem.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "ProcessMovement",
     "normalized": "process movement",
     "value": "10949616",
@@ -5580,41 +6400,11 @@
     "raw": ""
   },
   {
-    "name": "ProcessServerInfo",
-    "normalized": "process server info",
-    "value": "434816",
-    "module": "engine2.dll",
-    "context": "char __fastcall ProcessServerInfo(__int64 a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "ProcessServerInfo",
-    "normalized": "process server info",
-    "value": "655216",
-    "module": "engine2.dll",
-    "context": "char __fastcall ProcessServerInfo(__int64 a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "ProcessSubTickInput",
     "normalized": "process sub tick input",
     "value": "11930928",
     "module": "client.dll",
     "context": "__int64 __fastcall ProcessSubTickInput(__int64 a1, int a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "ProcessTick",
-    "normalized": "process tick",
-    "value": "433360",
-    "module": "engine2.dll",
-    "context": "char __fastcall ProcessTick(__int64 a1, __int64 a2)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -5632,7 +6422,7 @@
   {
     "name": "ProtobufAddToRepeatedPtrElement",
     "normalized": "protobuf add to repeated ptr element",
-    "value": "19068176",
+    "value": "19069696",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5642,27 +6432,7 @@
   {
     "name": "protobuf_serialize_to_array",
     "normalized": "protobuf serialize to array",
-    "value": "19166496",
-    "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "QueueForceSubtickMove",
-    "normalized": "queue force subtick move",
-    "value": "10881056",
-    "module": "client.dll",
-    "context": "__int64 *__fastcall QueueForceSubtickMove(void)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "QueuePostDataUpdates",
-    "normalized": "queue post data updates",
-    "value": "22779952",
+    "value": "19168016",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5675,6 +6445,16 @@
     "value": "13653920",
     "module": "client.dll",
     "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "RegenerateWeaponSkin",
+    "normalized": "regenerate weapon skin",
+    "value": "8404688",
+    "module": "client.dll",
+    "context": "void __fastcall RegenerateWeaponSkin(__int64 a1, char a2)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -5700,26 +6480,6 @@
     "raw": ""
   },
   {
-    "name": "RegisterModuleAndBuiltins",
-    "normalized": "register module and builtins",
-    "value": "67536",
-    "module": "schemasystem.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "RegisterNetMessageHandlerAbstract",
-    "normalized": "register net message handler abstract",
-    "value": "793808",
-    "module": "networksystem.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "remove_entity",
     "normalized": "remove entity",
     "value": "18446744072806139871",
@@ -5730,10 +6490,10 @@
     "raw": ""
   },
   {
-    "name": "RemovePlayerItem",
-    "normalized": "remove player item",
-    "value": "11532976",
-    "module": "server.dll",
+    "name": "RemoveLegs",
+    "normalized": "remove legs",
+    "value": "934336",
+    "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -5751,6 +6511,16 @@
   },
   {
     "name": "RenderDecals",
+    "normalized": "render decals",
+    "value": "18687152",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "render_decals",
     "normalized": "render decals",
     "value": "3712336",
     "module": "client.dll",
@@ -5800,19 +6570,9 @@
     "raw": ""
   },
   {
-    "name": "RenderViewLayer_Dispatch",
-    "normalized": "render view layer dispatch",
-    "value": "1002720",
-    "module": "scenesystem.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "RepeatedPtrField_AddAllocatedForParse",
     "normalized": "repeated ptr field add allocated for parse",
-    "value": "19068176",
+    "value": "19069696",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5870,21 +6630,11 @@
     "raw": ""
   },
   {
-    "name": "RunCommand_Context",
-    "normalized": "run command context",
-    "value": "10956400",
+    "name": "RestoreEntityToPredSlot",
+    "normalized": "restore entity to pred slot",
+    "value": "12508672",
     "module": "client.dll",
-    "context": "void __fastcall RunCommand_Context(__int64 a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "RunFrame",
-    "normalized": "run frame",
-    "value": "748224",
-    "module": "panorama.dll",
-    "context": "__int64 __fastcall RunFrame(_QWORD *a1)",
+    "context": "void __fastcall RestoreEntityToPredictedSlot(...)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -5895,16 +6645,6 @@
     "value": "415200",
     "module": "engine2.dll",
     "context": "void __fastcall RunPrediction(__int64 a1, unsigned int a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "RunScript",
-    "normalized": "run script",
-    "value": "738576",
-    "module": "panorama.dll",
-    "context": "__int64 __fastcall RunScript(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4, __int64 a5)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -5942,7 +6682,7 @@
   {
     "name": "SendChatMessage",
     "normalized": "send chat message",
-    "value": "18493264",
+    "value": "18494784",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5960,29 +6700,9 @@
     "raw": ""
   },
   {
-    "name": "SendNetMessage",
-    "normalized": "send net message",
-    "value": "800304",
-    "module": "networksystem.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SendSnapshot",
-    "normalized": "send snapshot",
-    "value": "1189072",
-    "module": "engine2.dll",
-    "context": "char __fastcall SendSnapshot(__int64 a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "SequenceActivity",
     "normalized": "sequence activity",
-    "value": "24622256",
+    "value": "24623776",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5992,19 +6712,9 @@
   {
     "name": "serialize_move_crc",
     "normalized": "serialize move crc",
-    "value": "19066816",
+    "value": "19068336",
     "module": "client.dll",
     "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SerializeToProtoBufItem",
-    "normalized": "serialize to proto buf item",
-    "value": "18302848",
-    "module": "client.dll",
-    "context": "__int64 __fastcall SerializeToProtoBufItem(__int64 a1, __int64 a2)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -6080,16 +6790,6 @@
     "raw": ""
   },
   {
-    "name": "SetBodyGroup",
-    "normalized": "set body group",
-    "value": "9845312",
-    "module": "client.dll",
-    "context": "void __fastcall SetBodyGroup(__int64 thisPtr, int iGroup, int iValue)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "SetBodyGroup_inv",
     "normalized": "set body group inv",
     "value": "9746384",
@@ -6132,7 +6832,7 @@
   {
     "name": "SetDynamicAttributeValue",
     "normalized": "set dynamic attribute value",
-    "value": "17685632",
+    "value": "17687152",
     "module": "client.dll",
     "context": "__int64 __fastcall SetDynamicAttributeValue(__int64 a1, __int64 a2, _DWORD *a3)",
     "source": "patterns/patterns.json",
@@ -6142,18 +6842,8 @@
   {
     "name": "SetDynamicAttributeValue_raw",
     "normalized": "set dynamic attribute value raw",
-    "value": "17685632",
+    "value": "18176940",
     "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SetEntityName",
-    "normalized": "set entity name",
-    "value": "20632128",
-    "module": "server.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -6164,16 +6854,6 @@
     "normalized": "set glocals handler",
     "value": "12061996",
     "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SetGravityScale",
-    "normalized": "set gravity scale",
-    "value": "4080160",
-    "module": "server.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -6210,9 +6890,19 @@
     "raw": ""
   },
   {
+    "name": "SetLocalAngles",
+    "normalized": "set local angles",
+    "value": "10557136",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "SetLocalPlayerReady",
     "normalized": "set local player ready",
-    "value": "16707312",
+    "value": "16708352",
     "module": "client.dll",
     "context": "char __fastcall SetLocalPlayerReady(__int64 a1, __int64 a2)",
     "source": "patterns/patterns.json",
@@ -6220,11 +6910,11 @@
     "raw": ""
   },
   {
-    "name": "SetMaterialGroup",
-    "normalized": "set material group",
-    "value": "11285632",
+    "name": "SetLocalScale",
+    "normalized": "set local scale",
+    "value": "10557920",
     "module": "client.dll",
-    "context": "void __fastcall SetMaterialGroup(__int64 a1, unsigned int a2)",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -6250,26 +6940,6 @@
     "raw": ""
   },
   {
-    "name": "SetMeshGroupMask",
-    "normalized": "set mesh group mask",
-    "value": "11290464",
-    "module": "client.dll",
-    "context": "__int64 __fastcall SetMeshGroupMask(__int64 a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SetModel",
-    "normalized": "set model",
-    "value": "11988448",
-    "module": "server.dll",
-    "context": "__int64 __fastcall SetModel(__int64 a1, __int64 a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "SetModel",
     "normalized": "set model",
     "value": "9850224",
@@ -6280,30 +6950,10 @@
     "raw": ""
   },
   {
-    "name": "SetMoveType",
-    "normalized": "set move type",
-    "value": "4082880",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "SetParticleData",
     "normalized": "set particle data",
     "value": "10561008",
     "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SetPawn",
-    "normalized": "set pawn",
-    "value": "11998576",
-    "module": "server.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -6332,7 +6982,7 @@
   {
     "name": "SetPlayerReady",
     "normalized": "set player ready",
-    "value": "16707312",
+    "value": "16708352",
     "module": "client.dll",
     "context": "char __fastcall SetPlayerReady(__int64 a1, __int64 a2)",
     "source": "patterns/patterns.json",
@@ -6342,7 +6992,7 @@
   {
     "name": "SetPlayerVoiceVolume",
     "normalized": "set player voice volume",
-    "value": "16708272",
+    "value": "16709312",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -6410,26 +7060,6 @@
     "raw": ""
   },
   {
-    "name": "SetSignonState",
-    "normalized": "set signon state",
-    "value": "394000",
-    "module": "engine2.dll",
-    "context": "char __fastcall SetSignonState(__int64 a1, int a2, __int64 a3, int a4)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SetString",
-    "normalized": "set string",
-    "value": "10567600",
-    "module": "client.dll",
-    "context": "__int64 __fastcall SetString(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "SetTraceData",
     "normalized": "set trace data",
     "value": "8708464",
@@ -6452,7 +7082,7 @@
   {
     "name": "SetTypeKV3",
     "normalized": "set type kv3",
-    "value": "26938208",
+    "value": "26939728",
     "module": "client.dll",
     "context": "unsigned __int64 *__fastcall SetTypeKV3(unsigned __int64 *a1, unsigned __int8 a2, unsigned __int8 a3)",
     "source": "patterns/patterns.json",
@@ -6492,7 +7122,7 @@
   {
     "name": "setup_bone_matrices",
     "normalized": "setup bone matrices",
-    "value": "24604828",
+    "value": "24606348",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -6552,7 +7182,7 @@
   {
     "name": "SetupMovementMoves",
     "normalized": "setup movement moves",
-    "value": "19230799",
+    "value": "19232319",
     "module": "client.dll",
     "context": "__int64 __fastcall SetupMovementMoves(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
     "source": "patterns/patterns.json",
@@ -6592,7 +7222,7 @@
   {
     "name": "ShowFairPlayGuidelinesForCooldown",
     "normalized": "show fair play guidelines for cooldown",
-    "value": "16711920",
+    "value": "16712960",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -6620,16 +7250,6 @@
     "raw": ""
   },
   {
-    "name": "Shutdown",
-    "normalized": "shutdown",
-    "value": "12067408",
-    "module": "client.dll",
-    "context": "__int64 __fastcall Shutdown()",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "simulation_player",
     "normalized": "simulation player",
     "value": "150020912",
@@ -6652,7 +7272,7 @@
   {
     "name": "SOCreated",
     "normalized": "socreated",
-    "value": "3823750",
+    "value": "8665424",
     "module": "client.dll",
     "context": "void __fastcall SOCreated(uintptr_t, uint64_t, uintptr_t, int)",
     "source": "patterns/patterns.json",
@@ -6740,16 +7360,6 @@
     "raw": ""
   },
   {
-    "name": "StartDefuse",
-    "normalized": "start defuse",
-    "value": "13308912",
-    "module": "client.dll",
-    "context": "char __fastcall StartDefuse(__int64 a1)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "StartHierarchicalAttachment",
     "normalized": "start hierarchical attachment",
     "value": "10583056",
@@ -6770,31 +7380,21 @@
     "raw": ""
   },
   {
-    "name": "StartSoundEvent",
-    "normalized": "start sound event",
-    "value": "1858416",
-    "module": "soundsystem.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "4089792",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "StopMatchmaking",
     "normalized": "stop matchmaking",
     "value": "16480848",
     "module": "client.dll",
     "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "StorePredictionResults",
+    "normalized": "store prediction results",
+    "value": "12529872",
+    "module": "client.dll",
+    "context": "void __fastcall StorePredictionResults(...)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -6812,7 +7412,7 @@
   {
     "name": "SubmitCommendation",
     "normalized": "submit commendation",
-    "value": "16733984",
+    "value": "16735024",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -6822,7 +7422,7 @@
   {
     "name": "SubmitPlayerReport",
     "normalized": "submit player report",
-    "value": "16735072",
+    "value": "16736112",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -6830,41 +7430,11 @@
     "raw": ""
   },
   {
-    "name": "SwitchTeam",
-    "normalized": "switch team",
-    "value": "11107040",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SwitchTeam",
-    "normalized": "switch team",
-    "value": "11107040",
-    "module": "server.dll",
-    "context": "__int64 __fastcall SwitchTeam(__int64 a1, unsigned int a2)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "TakeDamageOld",
-    "normalized": "take damage old",
-    "value": "2286192",
+    "name": "SubtickAdmissionGate",
+    "normalized": "subtick admission gate",
+    "value": "10976992",
     "module": "client.dll",
-    "context": "unsigned __int64 __fastcall TakeDamageOld(__int64 a1, __int64 a2, __int64 **a3)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "TerminateRound",
-    "normalized": "terminate round",
-    "value": "9834480",
-    "module": "server.dll",
-    "context": "_BYTE *__fastcall TerminateRound(__int64 a1, __int64 a2, unsigned int a3, __int64 a4)",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -6875,16 +7445,6 @@
     "value": "8937776",
     "module": "client.dll",
     "context": "void __fastcall TestSurfaces(__int64 a1, float a2, float a3, float a4, int a5, int a6, __int64 a7)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "Think",
-    "normalized": "think",
-    "value": "9744048",
-    "module": "server.dll",
-    "context": "double __fastcall Think(__int64 a1)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -6940,10 +7500,10 @@
     "raw": ""
   },
   {
-    "name": "Tokenize",
-    "normalized": "tokenize",
-    "value": "4219840",
-    "module": "engine2.dll",
+    "name": "TickbaseWrite",
+    "normalized": "tickbase write",
+    "value": "10829152",
+    "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -7092,7 +7652,7 @@
   {
     "name": "TraceInitInfo",
     "normalized": "trace init info",
-    "value": "24598224",
+    "value": "24599744",
     "module": "client.dll",
     "context": "__int64 __fastcall TraceInitInfo(__int64 a1)",
     "source": "patterns/patterns.json",
@@ -7112,7 +7672,7 @@
   {
     "name": "TracePlayerBBox",
     "normalized": "trace player bbox",
-    "value": "10146288",
+    "value": "9310544",
     "module": "client.dll",
     "context": "__int64 __fastcall TracePlayerBBox(__int64 a1, __int64 *a2, __int64 *a3)",
     "source": "patterns/patterns.json",
@@ -7135,16 +7695,6 @@
     "value": "10593952",
     "module": "client.dll",
     "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "TraceShape_Client",
-    "normalized": "trace shape client",
-    "value": "10593952",
-    "module": "client.dll",
-    "context": "bool __fastcall TraceShape_Client(__int64 **a1, __int64 a2, float *a3, __int64 a4, _BYTE *a5, __int64 a6)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -7240,16 +7790,6 @@
     "raw": ""
   },
   {
-    "name": "Update",
-    "normalized": "update",
-    "value": "12531728",
-    "module": "client.dll",
-    "context": "__int64 __fastcall Update(__int64 thisptr, int reason)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "UpdateAimAngles",
     "normalized": "update aim angles",
     "value": "12084032",
@@ -7302,7 +7842,7 @@
   {
     "name": "UpdateOnRemove",
     "normalized": "update on remove",
-    "value": "22924288",
+    "value": "22925808",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -7322,7 +7862,7 @@
   {
     "name": "UpdatePostProcessing",
     "normalized": "update post processing",
-    "value": "16724560",
+    "value": "16725600",
     "module": "client.dll",
     "context": "void __fastcall UpdatePostProcessing(__int64 a1, _BYTE *a2)",
     "source": "patterns/patterns.json",
@@ -7332,7 +7872,7 @@
   {
     "name": "UpdateSessionSettings",
     "normalized": "update session settings",
-    "value": "16757504",
+    "value": "16758544",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -7355,16 +7895,6 @@
     "value": "2131792",
     "module": "client.dll",
     "context": "void __fastcall UpdateSubClass(_QWORD *a1)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "UpdateSubclass",
-    "normalized": "update subclass",
-    "value": "2131792",
-    "module": "client.dll",
-    "context": "void __fastcall UpdateSubclass(__int64 a1)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -7442,7 +7972,7 @@
   {
     "name": "utl_vector_push",
     "normalized": "utl vector push",
-    "value": "19068176",
+    "value": "19069696",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -7452,7 +7982,7 @@
   {
     "name": "ValidateDirectChallengeCode",
     "normalized": "validate direct challenge code",
-    "value": "16760624",
+    "value": "16761664",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -7464,16 +7994,6 @@
     "normalized": "validate input",
     "value": "13609392",
     "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "VerifySchemaBindingConsistency",
-    "normalized": "verify schema binding consistency",
-    "value": "22768",
-    "module": "schemasystem.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -7500,6 +8020,16 @@
     "raw": ""
   },
   {
+    "name": "WalkMove",
+    "normalized": "walk move",
+    "value": "9349984",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "weapon_calculate_spread",
     "normalized": "weapon calculate spread",
     "value": "299992155",
@@ -7512,7 +8042,7 @@
   {
     "name": "WeaponGetEntityIndex",
     "normalized": "weapon get entity index",
-    "value": "22920112",
+    "value": "22921632",
     "module": "client.dll",
     "context": "int __fastcall WeaponGetEntityIndex(__int64 a1)",
     "source": "patterns/patterns.json",
@@ -7522,7 +8052,7 @@
   {
     "name": "weapon_get_model_path",
     "normalized": "weapon get model path",
-    "value": "18402608",
+    "value": "18404128",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -7532,7 +8062,7 @@
   {
     "name": "WeaponGetModelPath",
     "normalized": "weapon get model path",
-    "value": "18402608",
+    "value": "18404128",
     "module": "client.dll",
     "context": "const char *__fastcall WeaponGetModelPath(__int64 a1)",
     "source": "patterns/patterns.json",
@@ -7580,26 +8110,6 @@
     "raw": ""
   },
   {
-    "name": "WeaponServices_CanUse",
-    "normalized": "weapon services can use",
-    "value": "11523888",
-    "module": "server.dll",
-    "context": "bool __fastcall WeaponServices_CanUse(__int64 thisptr, int weaponHandle)",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "WeaponServices_EquipWeapon",
-    "normalized": "weapon services equip weapon",
-    "value": "11539312",
-    "module": "server.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "weapon_set_mesh_group_mask",
     "normalized": "weapon set mesh group mask",
     "value": "11290464",
@@ -7632,7 +8142,7 @@
   {
     "name": "WeaponUpdateCompositeMaterial",
     "normalized": "weapon update composite material",
-    "value": "21904480",
+    "value": "21906000",
     "module": "client.dll",
     "context": "void __fastcall WeaponUpdateCompositeMaterial(__int64 a1, char a2)",
     "source": "patterns/patterns.json",
@@ -7675,16 +8185,6 @@
     "value": "13609392",
     "module": "client.dll",
     "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "WriteUpdateMessageAtTick",
-    "normalized": "write update message at tick",
-    "value": "1103952",
-    "module": "engine2.dll",
-    "context": "__int64 __fastcall WriteUpdateMessageAtTick(__int64 a1, __int64 a2, int a3, int a4, int a5)",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""

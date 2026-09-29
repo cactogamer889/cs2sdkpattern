@@ -23,7 +23,7 @@
   "missing_names": [],
   "patterns": [
     {
-      "name": "FrameUpdate",
+      "name": "CAnimationSystem_FrameUpdate",
       "module": "animationsystem.dll",
       "resolve": "raw",
       "va": 140708033443616,
@@ -32,7 +32,9 @@
       "bytes": "48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 C8 EB FF",
       "pattern_synth": "48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 C8 EB FF",
       "prototype": "void __fastcall FrameUpdate(__int64 a1)",
-      "aliases": []
+      "aliases": [
+        "rawFrameUpdate"
+      ]
     },
     {
       "name": "pAnimationSystemUtils",
@@ -335,7 +337,7 @@
       "aliases": []
     },
     {
-      "name": "ThinkReturn",
+      "name": "CAM_ThinkReturn",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707561485647,
@@ -383,7 +385,7 @@
       "aliases": []
     },
     {
-      "name": "TakeDamageOld",
+      "name": "CBaseEntity_TakeDamageOld",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707560350320,
@@ -422,7 +424,7 @@
       "aliases": []
     },
     {
-      "name": "HudChat_OnSayText2",
+      "name": "CCSGO_HudChat_OnSayText2",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707576568976,
@@ -434,7 +436,7 @@
       "aliases": []
     },
     {
-      "name": "OnVoteResult",
+      "name": "CCSGOHudVote_OnVoteResult",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707573461344,
@@ -458,7 +460,7 @@
       "aliases": []
     },
     {
-      "name": "MovementServices_CheckJumpButton",
+      "name": "CCSPlayer_MovementServices_CheckJumpButton",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707567255296,
@@ -467,10 +469,12 @@
       "bytes": "40 55 53 56 57 41 56 41 57 48 8D 6C 24 D1 48 81 EC 88 00 00 00 8B 9A D4",
       "pattern_synth": "40 55 53 56 57 41 56 41 57 48 8D 6C 24 D1 48 81 EC 88 00 00 00 8B 9A D4",
       "prototype": "void __fastcall MovementServices_CheckJumpButton(__int64 a1, __int64 a2, __int64 a3)",
-      "aliases": []
+      "aliases": [
+        "CheckJumpButton"
+      ]
     },
     {
-      "name": "ProcessForceSubtickMoves",
+      "name": "CCSPlayer_ProcessForceSubtickMoves",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707568991456,
@@ -479,10 +483,12 @@
       "bytes": "40 55 53 48 8D AC 24 78 FF FF FF 48 81 EC 88 01 00 00 8B 15 78 D4 D2 01",
       "pattern_synth": "40 55 53 48 8D AC 24 78 FF FF FF 48 81 EC 88 01 00 00 8B 15 ? ? ? ? 48 8B D9 65 48 8B 04 25 58 00 00 00 B9 68 00 00 00 48 8B 04 D0 8B 04 01",
       "prototype": "void *__fastcall ProcessForceSubtickMoves(int a1)",
-      "aliases": []
+      "aliases": [
+        "ProcessForceSubtickMoves"
+      ]
     },
     {
-      "name": "QueueForceSubtickMove",
+      "name": "CCSPlayer_QueueForceSubtickMove",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707568945184,
@@ -494,7 +500,7 @@
       "aliases": []
     },
     {
-      "name": "RunCommand_Context",
+      "name": "CCSPlayer_RunCommand_Context",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707569020528,
@@ -506,7 +512,7 @@
       "aliases": []
     },
     {
-      "name": "ThirdPersonReset",
+      "name": "CCSPlayer_ThirdPersonReset",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707570004177,
@@ -518,7 +524,7 @@
       "aliases": []
     },
     {
-      "name": "GetItemInLoadout",
+      "name": "CCSPlayerInventory_GetItemInLoadout",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707566703888,
@@ -566,7 +572,7 @@
       "aliases": []
     },
     {
-      "name": "GetCustomPaintKitIndex",
+      "name": "CEconItemView_GetCustomPaintKitIndex",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707576456528,
@@ -578,7 +584,7 @@
       "aliases": []
     },
     {
-      "name": "QueuePostDataUpdates",
+      "name": "CEntitySystem_QueuePostDataUpdates",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707580845600,
@@ -626,7 +632,7 @@
       "aliases": []
     },
     {
-      "name": "PerformBatchedInvalidatePhysicsRecursive",
+      "name": "CGameSceneNode_PerformBatchedInvalidatePhysicsRecursive",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707568348816,
@@ -638,7 +644,7 @@
       "aliases": []
     },
     {
-      "name": "UpdateSubclass",
+      "name": "CEconItemView_UpdateSubclass",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707560195920,
@@ -650,7 +656,7 @@
       "aliases": []
     },
     {
-      "name": "ConstructPaintKit",
+      "name": "CEconItemView_ConstructPaintKit",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707576456368,
@@ -659,10 +665,12 @@
       "bytes": "48 89 5C 24 10 56 48 83 EC 20 48 8B 01 FF 50 18 48 8B 1D D9 45 46 01 8B",
       "pattern_synth": "48 89 5C 24 10 56 48 83 EC 20 48 8B 01 FF 50 18",
       "prototype": "char __fastcall ConstructPaintKit(__int64 a1)",
-      "aliases": []
+      "aliases": [
+        "CEconItemView::ConstructPaintKit"
+      ]
     },
     {
-      "name": "TraceShape_Client",
+      "name": "CGameTrace_TraceShape_Client",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707568658080,
@@ -674,7 +682,7 @@
       "aliases": []
     },
     {
-      "name": "OnGlowTypeChanged",
+      "name": "CGlowProperty_OnGlowTypeChanged",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707570302880,
@@ -734,7 +742,7 @@
       "aliases": []
     },
     {
-      "name": "OnPostDataUpdate",
+      "name": "CLoopModeGame_OnPostDataUpdate",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707568809504,
@@ -796,7 +804,7 @@
       "aliases": []
     },
     {
-      "name": "Constructor",
+      "name": "CPanel_Constructor",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707573649776,
@@ -808,7 +816,7 @@
       "aliases": []
     },
     {
-      "name": "StartDefuse",
+      "name": "CPlantedC4_StartDefuse",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707571373040,
@@ -820,7 +828,7 @@
       "aliases": []
     },
     {
-      "name": "Update",
+      "name": "CPrediction_Update",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707570595856,
@@ -1302,7 +1310,7 @@
       ]
     },
     {
-      "name": "BuildTemplateMaterialFromFile",
+      "name": "CS2ItemEditor_BuildTemplateMaterialFromFile",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707566458016,
@@ -1326,7 +1334,7 @@
       "aliases": []
     },
     {
-      "name": "GetTransformsForHitboxList",
+      "name": "CSkeletonInstance_GetTransformsForHitboxList",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707569275184,
@@ -1340,7 +1348,7 @@
       ]
     },
     {
-      "name": "OnBodyGroupChoiceChanged",
+      "name": "CSkeletonInstance_OnBodyGroupChoiceChanged",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707569320224,
@@ -1352,7 +1360,7 @@
       "aliases": []
     },
     {
-      "name": "OnSkeletonModelChanged",
+      "name": "CSkeletonInstance_OnSkeletonModelChanged",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707569320720,
@@ -1364,7 +1372,7 @@
       "aliases": []
     },
     {
-      "name": "PostDataUpdate",
+      "name": "CSkeletonInstance_PostDataUpdate",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707569325008,
@@ -1376,7 +1384,7 @@
       "aliases": []
     },
     {
-      "name": "SetMaterialGroup",
+      "name": "CSkeletonInstance_SetMaterialGroup",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707569349760,
@@ -1414,7 +1422,7 @@
       "aliases": []
     },
     {
-      "name": "ParseSubtickDuration",
+      "name": "CUserCmd_ParseSubtickDuration",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707558782976,
@@ -1426,7 +1434,7 @@
       "aliases": []
     },
     {
-      "name": "ParseSubtickFraction",
+      "name": "CUserCmd_ParseSubtickFraction",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707558783808,
@@ -1684,7 +1692,7 @@
       "aliases": []
     },
     {
-      "name": "FrameStageNotify",
+      "name": "frame_stage_notify",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707570048256,
@@ -4177,7 +4185,7 @@
       "aliases": []
     },
     {
-      "name": "ProcessInput",
+      "name": "CCSGOInput_ProcessInput",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707570108896,
@@ -4186,7 +4194,10 @@
       "bytes": "85 D2 0F 85 14 05 00 00 48 8B C4 55 53 41 57 48 8D 68 A1 48 81 EC D0 00",
       "pattern_synth": "85 D2 0F 85 ? ? ? ? 48 8B C4 55 53 41 57 48",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "CCSGOInput::ProcessInput",
+        "csgo_input"
+      ]
     },
     {
       "name": "FireEventClientSide",
@@ -4309,7 +4320,7 @@
       "aliases": []
     },
     {
-      "name": "Tokenize",
+      "name": "CCommand_Tokenize",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711437689792,
@@ -4321,7 +4332,7 @@
       "aliases": []
     },
     {
-      "name": "ClientCommand",
+      "name": "CGameClient_ClientCommand",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711434132880,
@@ -4333,7 +4344,7 @@
       "aliases": []
     },
     {
-      "name": "PostEventAbstract",
+      "name": "CGameEventSystem_PostEventAbstract",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711435663120,
@@ -4357,7 +4368,7 @@
       "aliases": []
     },
     {
-      "name": "SendSnapshot",
+      "name": "CHLTVClient_SendSnapshot",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711434659024,
@@ -4369,7 +4380,7 @@
       "aliases": []
     },
     {
-      "name": "SetSignonState",
+      "name": "CHLTVClient_SetSignonState",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711433863952,
@@ -4381,7 +4392,7 @@
       "aliases": []
     },
     {
-      "name": "HostStateRequest_Start",
+      "name": "CHostStateMgr_HostStateRequest_Start",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711435676656,
@@ -4393,7 +4404,7 @@
       "aliases": []
     },
     {
-      "name": "ProcessConVar",
+      "name": "CInputService_ProcessConVar",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711435329088,
@@ -4405,7 +4416,7 @@
       "aliases": []
     },
     {
-      "name": "InternalProcessPacketEntities",
+      "name": "CNetworkGameClient_InternalProcessPacketEntities",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711433763168,
@@ -4417,7 +4428,7 @@
       "aliases": []
     },
     {
-      "name": "ProcessServerInfo",
+      "name": "CNetworkGameClient_ProcessServerInfo",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711433904768,
@@ -4429,7 +4440,7 @@
       "aliases": []
     },
     {
-      "name": "ProcessTick",
+      "name": "CNetworkGameClient_ProcessTick",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711433903312,
@@ -4441,7 +4452,7 @@
       "aliases": []
     },
     {
-      "name": "ForceDemoRecordingFullUpdateAfterNextDeltaPacket",
+      "name": "CNetworkGameClientBase_ForceDemoRecordingFullUpdateAfterNextDeltaPacket",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711433635904,
@@ -4453,7 +4464,7 @@
       "aliases": []
     },
     {
-      "name": "CreateStringTable",
+      "name": "CNetworkStringTableContainer_CreateStringTable",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711434570752,
@@ -4465,7 +4476,7 @@
       "aliases": []
     },
     {
-      "name": "WriteUpdateMessageAtTick",
+      "name": "CNetworkStringTableContainer_WriteUpdateMessageAtTick",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711434573904,
@@ -4477,7 +4488,7 @@
       "aliases": []
     },
     {
-      "name": "ExecuteStringCommand",
+      "name": "CServerSideClient_ExecuteStringCommand",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711434250384,
@@ -4489,7 +4500,7 @@
       "aliases": []
     },
     {
-      "name": "ProcessServerInfo",
+      "name": "CServerSideClient_ProcessServerInfo",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711434012688,
@@ -4827,7 +4838,7 @@
       ]
     },
     {
-      "name": "AttachToWindow",
+      "name": "CInputSystem_AttachToWindow",
       "module": "inputsystem.dll",
       "resolve": "raw",
       "va": 140718889646560,
@@ -4875,7 +4886,7 @@
       "aliases": []
     },
     {
-      "name": "GetMode",
+      "name": "CMaterial2_GetMode",
       "module": "materialsystem2.dll",
       "resolve": "raw",
       "va": 140712489892048,
@@ -4887,7 +4898,7 @@
       "aliases": []
     },
     {
-      "name": "GetVertexShaderInputSignature",
+      "name": "CMaterial2_GetVertexShaderInputSignature",
       "module": "materialsystem2.dll",
       "resolve": "raw",
       "va": 140712489894992,
@@ -4899,7 +4910,7 @@
       "aliases": []
     },
     {
-      "name": "LoadShadersAndSetupModes",
+      "name": "CMaterial2_LoadShadersAndSetupModes",
       "module": "materialsystem2.dll",
       "resolve": "raw",
       "va": 140712489909504,
@@ -4911,7 +4922,7 @@
       "aliases": []
     },
     {
-      "name": "ApplyMaterialVarsForBatch",
+      "name": "CMaterialLayer_ApplyMaterialVarsForBatch",
       "module": "materialsystem2.dll",
       "resolve": "raw",
       "va": 140712489941776,
@@ -4923,7 +4934,7 @@
       "aliases": []
     },
     {
-      "name": "BuildPassCommandData",
+      "name": "CMaterialLayer_BuildPassCommandData",
       "module": "materialsystem2.dll",
       "resolve": "raw",
       "va": 140712489942864,
@@ -4935,7 +4946,7 @@
       "aliases": []
     },
     {
-      "name": "CreateMaterial",
+      "name": "CMaterialSystem2_CreateMaterial",
       "module": "materialsystem2.dll",
       "resolve": "raw",
       "va": 140712490085360,
@@ -4944,10 +4955,12 @@
       "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 81",
       "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 81 EC 10 01 00 00 48 8B 05 ? ? ? ? 4C 8B F2 BA",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "CreateMaterial"
+      ]
     },
     {
-      "name": "DynamicShaderCompile_ReloadAndSync",
+      "name": "CMaterialSystem2_DynamicShaderCompile_ReloadAndSync",
       "module": "materialsystem2.dll",
       "resolve": "raw",
       "va": 140712490074768,
@@ -4959,7 +4972,7 @@
       "aliases": []
     },
     {
-      "name": "FrameUpdate",
+      "name": "CMaterialSystem2_FrameUpdate",
       "module": "materialsystem2.dll",
       "resolve": "raw",
       "va": 140712490083712,
@@ -4971,7 +4984,7 @@
       "aliases": []
     },
     {
-      "name": "FindOrCreateStaticComboData_CacheGate",
+      "name": "CVfxProgramData_FindOrCreateStaticComboData_CacheGate",
       "module": "materialsystem2.dll",
       "resolve": "raw",
       "va": 140712490554432,
@@ -5007,7 +5020,7 @@
       "aliases": []
     },
     {
-      "name": "ProcessMessages",
+      "name": "CNetChan_ProcessMessages",
       "module": "networksystem.dll",
       "resolve": "raw",
       "va": 140708108439216,
@@ -5019,7 +5032,7 @@
       "aliases": []
     },
     {
-      "name": "SendNetMessage",
+      "name": "CNetChan_SendNetMessage",
       "module": "networksystem.dll",
       "resolve": "raw",
       "va": 140708108449328,
@@ -5031,7 +5044,7 @@
       "aliases": []
     },
     {
-      "name": "Init",
+      "name": "CNetworkSystem_Init",
       "module": "networksystem.dll",
       "resolve": "raw",
       "va": 140708108652672,
@@ -5043,7 +5056,7 @@
       "aliases": []
     },
     {
-      "name": "RegisterNetMessageHandlerAbstract",
+      "name": "CNetworkSystem_RegisterNetMessageHandlerAbstract",
       "module": "networksystem.dll",
       "resolve": "raw",
       "va": 140708108442832,
@@ -5067,7 +5080,7 @@
       "aliases": []
     },
     {
-      "name": "RunScript",
+      "name": "CPanoramaUIEngine_RunScript",
       "module": "panorama.dll",
       "resolve": "raw",
       "va": 140707705013520,
@@ -5076,10 +5089,12 @@
       "bytes": "4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 55 53 56 57 41 54 41 56 41",
       "pattern_synth": "4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 55 53 56 57 41 54 41 56 41",
       "prototype": "__int64 __fastcall RunScript(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4, __int64 a5)",
-      "aliases": []
+      "aliases": [
+        "Panorama_RunScript"
+      ]
     },
     {
-      "name": "DispatchEvent",
+      "name": "CUIEngine_DispatchEvent",
       "module": "panorama.dll",
       "resolve": "raw",
       "va": 140707704952736,
@@ -5091,7 +5106,7 @@
       "aliases": []
     },
     {
-      "name": "RunFrame",
+      "name": "CUIEngine_RunFrame",
       "module": "panorama.dll",
       "resolve": "raw",
       "va": 140707705023168,
@@ -5103,7 +5118,7 @@
       "aliases": []
     },
     {
-      "name": "CreateParticleCollection",
+      "name": "CParticleSystemMgr_CreateParticleCollection",
       "module": "particles.dll",
       "resolve": "raw",
       "va": 140707926977456,
@@ -5115,7 +5130,7 @@
       "aliases": []
     },
     {
-      "name": "FindParticleSystem",
+      "name": "CParticleSystemMgr_FindParticleSystem",
       "module": "particles.dll",
       "resolve": "raw",
       "va": 140707926976928,
@@ -5216,7 +5231,7 @@
       ]
     },
     {
-      "name": "CreateStaticShape",
+      "name": "CSceneSystem_CreateStaticShape",
       "module": "scenesystem.dll",
       "resolve": "raw",
       "va": 140707935938672,
@@ -5228,7 +5243,7 @@
       "aliases": []
     },
     {
-      "name": "DeleteObjectForReal",
+      "name": "CSceneSystem_DeleteObjectForReal",
       "module": "scenesystem.dll",
       "resolve": "raw",
       "va": 140707936035664,
@@ -5240,7 +5255,7 @@
       "aliases": []
     },
     {
-      "name": "FrameUpdate",
+      "name": "CSceneSystem_FrameUpdate",
       "module": "scenesystem.dll",
       "resolve": "raw",
       "va": 140707936110656,
@@ -5252,7 +5267,7 @@
       "aliases": []
     },
     {
-      "name": "InitGfxObjects",
+      "name": "CSceneSystem_InitGfxObjects",
       "module": "scenesystem.dll",
       "resolve": "raw",
       "va": 140707935946720,
@@ -5264,7 +5279,7 @@
       "aliases": []
     },
     {
-      "name": "RenderViewLayer_Dispatch",
+      "name": "CSceneSystem_RenderViewLayer_Dispatch",
       "module": "scenesystem.dll",
       "resolve": "raw",
       "va": 140707936160992,
@@ -5392,7 +5407,7 @@
       "aliases": []
     },
     {
-      "name": "InstallSchemaBindings",
+      "name": "CSchemaSystem_InstallSchemaBindings",
       "module": "schemasystem.dll",
       "resolve": "raw",
       "va": 140717572525536,
@@ -5404,7 +5419,7 @@
       "aliases": []
     },
     {
-      "name": "RegisterModuleAndBuiltins",
+      "name": "CSchemaSystem_RegisterModuleAndBuiltins",
       "module": "schemasystem.dll",
       "resolve": "raw",
       "va": 140717572360144,
@@ -5416,7 +5431,7 @@
       "aliases": []
     },
     {
-      "name": "VerifySchemaBindingConsistency",
+      "name": "CSchemaSystem_VerifySchemaBindingConsistency",
       "module": "schemasystem.dll",
       "resolve": "raw",
       "va": 140717572315376,
@@ -5440,7 +5455,7 @@
       "aliases": []
     },
     {
-      "name": "SetOrAddAttributeValueByName",
+      "name": "CAttributeList_SetOrAddAttributeValueByName",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707618942112,
@@ -5452,7 +5467,7 @@
       "aliases": []
     },
     {
-      "name": "DispatchSpawn",
+      "name": "CBaseEntity_DispatchSpawn",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707614971600,
@@ -5464,7 +5479,7 @@
       "aliases": []
     },
     {
-      "name": "EmitSoundFilter",
+      "name": "CBaseEntity_EmitSoundFilter",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707617851808,
@@ -5476,7 +5491,7 @@
       "aliases": []
     },
     {
-      "name": "EmitSoundParams",
+      "name": "CBaseEntity_EmitSoundParams",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707615371936,
@@ -5488,7 +5503,7 @@
       "aliases": []
     },
     {
-      "name": "SetGravityScale",
+      "name": "CBaseEntity_SetGravityScale",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707605791264,
@@ -5500,7 +5515,7 @@
       "aliases": []
     },
     {
-      "name": "SetMoveType",
+      "name": "CBaseEntity_SetMoveType",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707605793984,
@@ -5512,7 +5527,7 @@
       "aliases": []
     },
     {
-      "name": "InputTestActivator",
+      "name": "CBaseFilter_InputTestActivator",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707613767424,
@@ -5536,7 +5551,7 @@
       "aliases": []
     },
     {
-      "name": "SetPawn",
+      "name": "CBasePlayerController_SetPawn",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707613709680,
@@ -5548,7 +5563,7 @@
       "aliases": []
     },
     {
-      "name": "GetEyeAngles",
+      "name": "CBasePlayerPawn_GetEyeAngles",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707613550864,
@@ -5560,7 +5575,7 @@
       "aliases": []
     },
     {
-      "name": "RemovePlayerItem",
+      "name": "CBasePlayerPawn_RemovePlayerItem",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707613244080,
@@ -5572,7 +5587,7 @@
       "aliases": []
     },
     {
-      "name": "EndTouch",
+      "name": "CBaseTrigger_EndTouch",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707623384288,
@@ -5584,7 +5599,7 @@
       "aliases": []
     },
     {
-      "name": "StartTouch",
+      "name": "CBaseTrigger_StartTouch",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707605800896,
@@ -5596,7 +5611,7 @@
       "aliases": []
     },
     {
-      "name": "TerminateRound",
+      "name": "CCSGameRules_TerminateRound",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707611545584,
@@ -5608,7 +5623,7 @@
       "aliases": []
     },
     {
-      "name": "Think",
+      "name": "CCSGameRules_Think",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707611455152,
@@ -5620,7 +5635,7 @@
       "aliases": []
     },
     {
-      "name": "ItemServices_CanAcquire",
+      "name": "CCSPlayer_ItemServices_CanAcquire",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707604077024,
@@ -5632,7 +5647,7 @@
       "aliases": []
     },
     {
-      "name": "WeaponServices_CanUse",
+      "name": "CCSPlayer_WeaponServices_CanUse",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707613234992,
@@ -5644,7 +5659,7 @@
       "aliases": []
     },
     {
-      "name": "WeaponServices_EquipWeapon",
+      "name": "CCSPlayer_WeaponServices_EquipWeapon",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707613250416,
@@ -5656,7 +5671,7 @@
       "aliases": []
     },
     {
-      "name": "SwitchTeam",
+      "name": "CCSPlayerController_SwitchTeam",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707612818144,
@@ -5680,7 +5695,7 @@
       "aliases": []
     },
     {
-      "name": "PostThink",
+      "name": "CCSPlayerPawnBase_PostThink",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707615352832,
@@ -5692,7 +5707,7 @@
       "aliases": []
     },
     {
-      "name": "SwitchTeam",
+      "name": "CCSPlayerPawnBase_SwitchTeam",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707612818144,
@@ -5704,7 +5719,7 @@
       "aliases": []
     },
     {
-      "name": "AcceptInput",
+      "name": "CEntityIdentity_AcceptInput",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707622342208,
@@ -5716,7 +5731,7 @@
       "aliases": []
     },
     {
-      "name": "SetEntityName",
+      "name": "CEntityIdentity_SetEntityName",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707622343232,
@@ -5728,7 +5743,7 @@
       "aliases": []
     },
     {
-      "name": "AcceptInput",
+      "name": "CEntityInstance_AcceptInput",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707622342832,
@@ -5740,7 +5755,7 @@
       "aliases": []
     },
     {
-      "name": "FireOutputInternal",
+      "name": "CEntityIOOutput_FireOutputInternal",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707622231536,
@@ -5752,7 +5767,7 @@
       "aliases": []
     },
     {
-      "name": "AddEntityIOEvent",
+      "name": "CEntitySystem_AddEntityIOEvent",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707607549216,
@@ -5764,7 +5779,7 @@
       "aliases": []
     },
     {
-      "name": "FindEntityByClassName",
+      "name": "CGameEntitySystem_FindEntityByClassName",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707614258320,
@@ -5776,7 +5791,7 @@
       "aliases": []
     },
     {
-      "name": "FindEntityByName",
+      "name": "CGameEntitySystem_FindEntityByName",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707614259648,
@@ -5788,7 +5803,7 @@
       "aliases": []
     },
     {
-      "name": "Init",
+      "name": "CGameEventManager_Init",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707614293568,
@@ -5800,7 +5815,7 @@
       "aliases": []
     },
     {
-      "name": "InputTriggerForActivatedPlayer",
+      "name": "CGamePlayerEquip_InputTriggerForActivatedPlayer",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707616654960,
@@ -5812,7 +5827,7 @@
       "aliases": []
     },
     {
-      "name": "InputTriggerForAllPlayers",
+      "name": "CGamePlayerEquip_InputTriggerForAllPlayers",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707616592256,
@@ -5872,7 +5887,7 @@
       "aliases": []
     },
     {
-      "name": "GravityTouch",
+      "name": "CTriggerGravity_GravityTouch",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707618259888,
@@ -5968,7 +5983,7 @@
       "aliases": []
     },
     {
-      "name": "InitAllSystems_pFirst",
+      "name": "IGameSystem_InitAllSystems_pFirst",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707607210547,
@@ -5980,7 +5995,7 @@
       "aliases": []
     },
     {
-      "name": "LoopDestroyAllSystems_s_GameSystems",
+      "name": "IGameSystem_LoopDestroyAllSystems_s_GameSystems",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707607230118,
@@ -5992,7 +6007,7 @@
       "aliases": []
     },
     {
-      "name": "LoopPostInitAllSystems_pEventDispatcher",
+      "name": "IGameSystem_LoopPostInitAllSystems_pEventDispatcher",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707607231945,
@@ -6124,7 +6139,7 @@
       "aliases": []
     },
     {
-      "name": "PhysicsSimulate",
+      "name": "CBasePlayerPawn_PhysicsSimulate",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707613648432,
@@ -6136,7 +6151,7 @@
       "aliases": []
     },
     {
-      "name": "PrePhysicsSimulate",
+      "name": "CBasePlayerPawn_PrePhysicsSimulate",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707613650848,
@@ -6148,7 +6163,7 @@
       "aliases": []
     },
     {
-      "name": "StartSoundEvent",
+      "name": "CSosOperatorSystem_StartSoundEvent",
       "module": "soundsystem.dll",
       "resolve": "raw",
       "va": 140707946978160,
@@ -6342,7 +6357,7 @@
       "aliases": []
     },
     {
-      "name": "GetLocalPlayerController",
+      "name": "CGameEntitySystem_GetLocalPlayerController",
       "module": "client.dll",
       "resolve": "rel32",
       "va": 140707567940192,
@@ -6354,7 +6369,7 @@
       "aliases": []
     },
     {
-      "name": "Get",
+      "name": "CCSInventoryManager_Get",
       "module": "client.dll",
       "resolve": "rel32",
       "va": 140707566714208,
@@ -6378,7 +6393,7 @@
       "aliases": []
     },
     {
-      "name": "GetAttributeDefinitionInterface",
+      "name": "CEconItemSchema_GetAttributeDefinitionInterface",
       "module": "client.dll",
       "resolve": "rel32",
       "va": 140707576062496,
@@ -6390,7 +6405,7 @@
       "aliases": []
     },
     {
-      "name": "GetName",
+      "name": "IGameEvent_GetName",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707568453168,
@@ -6399,10 +6414,12 @@
       "bytes": "8B 41 14 0F BA E0 1E 73 05 48 8D 41 18 C3 A9 FF FF FF 3F 76 05 48 8B 41",
       "pattern_synth": "8B 41 14 0F BA E0 1E 73 05 48 8D 41 18 C3 A9 FF",
       "prototype": "char *__fastcall GetName(__int64 a1)",
-      "aliases": []
+      "aliases": [
+        "GameEvent::GetName"
+      ]
     },
     {
-      "name": "GetInt64",
+      "name": "IGameEvent_GetInt64",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707569537296,
@@ -6411,10 +6428,12 @@
       "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 30 48 8B 01 41",
       "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 30 48 8B 01 41 8B F0 48 8B",
       "prototype": "__int64 __fastcall GetInt64(__int64 a1, _BYTE *a2, unsigned int a3)",
-      "aliases": []
+      "aliases": [
+        "GameEvent_GetInt64"
+      ]
     },
     {
-      "name": "GetPlayerController",
+      "name": "IGameEvent_GetPlayerController",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707568454208,
@@ -6426,7 +6445,7 @@
       "aliases": []
     },
     {
-      "name": "GetString",
+      "name": "IGameEvent_GetString",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707568459056,
@@ -6438,7 +6457,7 @@
       "aliases": []
     },
     {
-      "name": "SetString",
+      "name": "IGameEvent_SetString",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707568631728,
@@ -6447,7 +6466,9 @@
       "bytes": "48 83 EC 38 8B 02 48 83 C1 58 89 44 24 20 41 B1 1A 8B 42 04 89 44 24 24",
       "pattern_synth": "48 83 EC 38 8B 02 48 83 C1 58 89 44 24 20 41 B1 1A 8B 42 04",
       "prototype": "__int64 __fastcall SetString(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
-      "aliases": []
+      "aliases": [
+        "GameEvent::SetString"
+      ]
     },
     {
       "name": "C_BaseEntity_ComputeHitboxSurroundingBox",
@@ -6610,7 +6631,7 @@
       "aliases": []
     },
     {
-      "name": "SerializeToProtoBufItem",
+      "name": "CEconItem_SerializeToProtoBufItem",
       "module": "client.dll",
       "resolve": "raw",
       "va": 140707576368496,
@@ -8417,7 +8438,7 @@
       "aliases": []
     },
     {
-      "name": "OnLoopActivate",
+      "name": "CRenderingWorldSession_OnLoopActivate",
       "module": "engine2.dll",
       "resolve": "raw",
       "va": 140711435826434,
@@ -8855,7 +8876,7 @@
       "aliases": []
     },
     {
-      "name": "GetNearestNavArea",
+      "name": "CNavMesh_GetNearestNavArea",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707623446944,
@@ -8891,7 +8912,7 @@
       "aliases": []
     },
     {
-      "name": "GetEyePosition",
+      "name": "CBasePlayerPawn_GetEyePosition",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707613551232,
@@ -8903,7 +8924,7 @@
       "aliases": []
     },
     {
-      "name": "IsValidNavMesh",
+      "name": "CCSNavArea_IsValidNavMesh",
       "module": "server.dll",
       "resolve": "raw",
       "va": 140707616223088,
@@ -8953,7 +8974,7 @@
       ]
     },
     {
-      "name": "GetInstance",
+      "name": "CGCClientSystem_GetInstance",
       "module": "client.dll",
       "resolve": "rel32",
       "va": 140707575960544,
@@ -9987,7 +10008,7 @@
       "aliases": []
     },
     {
-      "name": "Init",
+      "name": "IKConstraint_Init",
       "module": "animationsystem.dll",
       "resolve": "raw",
       "va": 140708038421792,

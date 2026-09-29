@@ -1,0 +1,518 @@
+{
+  "groups": {
+    "0x10d5e40": {
+      "action": "merge",
+      "primary": "CreateEconItem",
+      "aliases": [
+        "CEconItemCreateInstance",
+        "CreateSOSubclassEconItem",
+        "CreateSharedObjectSubclassEconItem"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle n=1; create-econ-item name family (CEconItemCreateInstance = class form, SO/Subclass = how an econ item is created)",
+        "IDB site drifted (14184) — decompile inconclusive; merge on name family"
+      ]
+    },
+    "0x112a240": {
+      "action": "merge",
+      "primary": "GetAttributeDefByName",
+      "aliases": [
+        "CEconItemSchema_GetAttributeDefinitionByName"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle n=1; bare core vs class-prefixed long form (GetAttributeDefinitionByName)"
+      ]
+    },
+    "0x1155bac": {
+      "action": "merge",
+      "primary": "SetDynamicAttributeValue",
+      "aliases": [
+        "SetDynamicAttributeValue_raw"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "site = E9 rel32 stub -> 0x10DE270 = attr setter (RTTI ISchemaAttributeType, attr-slot lookup, vtable+56 write)",
+        "REL entry = resolved target, _raw(NONE) = stub site — same fn, naming variant"
+      ]
+    },
+    "0x118d320": {
+      "action": "merge",
+      "primary": "WeaponGetModelPath",
+      "aliases": [
+        "weapon_get_model_path"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; snake_case case-variant of WeaponGetModelPath"
+      ]
+    },
+    "0x1199400": {
+      "action": "merge",
+      "primary": "GetEconItemSystem",
+      "aliases": [
+        "item_system"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle n=1; get_x vs x singleton accessor synonyms (needle = lazy global getter: mov rax,[rip]; test/jnz)"
+      ]
+    },
+    "0x119a430": {
+      "action": "merge",
+      "primary": "EconItemViewInvalidateDescription",
+      "aliases": [
+        "econ_item_view_invalidate_description"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; Pascal vs snake_case variants of same fn"
+      ]
+    },
+    "0x119cb40": {
+      "action": "merge",
+      "primary": "EconItemViewRemoveAttribute",
+      "aliases": [
+        "econ_item_view_remove_attribute"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; Pascal vs snake_case variants of same fn"
+      ]
+    },
+    "0x119e900": {
+      "action": "merge",
+      "primary": "EconItemViewSetAttribute",
+      "aliases": [
+        "econ_item_view_set_attribute"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; Pascal vs snake_case variants of same fn"
+      ]
+    },
+    "0x11d5a70": {
+      "action": "merge",
+      "primary": "DrawLegs",
+      "aliases": [
+        "FirstPersonLegs",
+        "draw_legs"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "decompile builds render passes FirstpersonLegsPrepass/Pass1/Pass2 -> draws first-person legs",
+        "FirstPersonLegs = feature-name variant, draw_legs = case variant — same fn"
+      ]
+    },
+    "0x122fb00": {
+      "action": "merge",
+      "primary": "ProtobufAddToRepeatedPtrElement",
+      "aliases": [
+        "RepeatedPtrField_AddAllocatedForParse"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "decompile = allocate/clone std::string element, take ownership (free src when !a3), append into container -> add-allocated into RepeatedPtrField",
+        "RepeatedPtrField_AddAllocatedForParse = Class_Method form of same operation"
+      ]
+    },
+    "0x15dd1f0": {
+      "action": "keep_conflict",
+      "primary": null,
+      "aliases": [],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "IDB site returns mis-typed float-lerp (\"local variable allocation has failed\") — not OnRemoveEntity/UpdateOnRemove (build drift 14184 vs 14186)",
+        "neither name provable at this rva -> keep_conflict"
+      ]
+    },
+    "0x15e84d0": {
+      "action": "rename",
+      "primary": "Client_DispatchSpawn",
+      "aliases": [],
+      "renames": {
+        "DispatchSpawn_caller||4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1 48 85 ED 0F 84 72 01 00 00": "Client_DispatchSpawn"
+      },
+      "delete": [],
+      "evidence": [
+        "decompile = CRC-hash classname (len^0x31415926) lookup + type-nibble dispatch filling spawn output — implementation, not a thin caller",
+        "DispatchSpawn_caller name proven wrong -> Client_DispatchSpawn"
+      ]
+    },
+    "0x1775cc0": {
+      "action": "keep_conflict",
+      "primary": null,
+      "aliases": [],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "decompile = pure mask accumulator: iterate name list, MakeGlobalSymbol lookup in 16-byte table, a3 |= mask, return mask",
+        "fits InitTraceInfo (mask-init) or get_invalid_hitbox alike — unproven -> keep_conflict"
+      ]
+    },
+    "0x1978ee0": {
+      "action": "merge",
+      "primary": "init_particle_path_buffer",
+      "aliases": [
+        "CBufferStringInit",
+        "init_particle_path_buffer_alt"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "decompile = parse path into CBufferString + CUtlSymbolTable::Find/AddString interning (file-extension handling) -> path-buffer init",
+        "CBufferStringInit (class form) and _alt = naming variants"
+      ]
+    },
+    "0x19b5a80": {
+      "action": "merge",
+      "primary": "FindSOCache",
+      "aliases": [
+        "GetSoCache"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle n=1; Find vs Get SO-cache lookup synonyms",
+        "IDB site shows unrelated serializer — build drift, semantics not re-verifiable"
+      ]
+    },
+    "0x208750": {
+      "action": "merge",
+      "primary": "UpdateSubClass",
+      "aliases": [
+        "CEconItemView_UpdateSubclass"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; CEconItemView_UpdateSubclass = class-prefixed variant of bare UpdateSubClass"
+      ]
+    },
+    "0x3521b0": {
+      "action": "merge",
+      "primary": "InitFilter",
+      "aliases": [
+        "TraceInitFilter",
+        "trace_filter_init"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; TraceInitFilter / trace_filter_init = word-order + case variants of InitFilter"
+      ]
+    },
+    "0x76e5d0": {
+      "action": "rename",
+      "primary": "HandleTeamIntro",
+      "aliases": [],
+      "renames": {
+        "DrawTeamIntro||48 83 EC ? ? ? ? ? 44 38 89": "HandleTeamIntro"
+      },
+      "delete": [],
+      "evidence": [
+        "decompile = toggles a1[3844] flag, fires event team_intro_start/end via global dispatcher — handler, zero rendering",
+        "DrawTeamIntro (draw verb) proven wrong -> HandleTeamIntro"
+      ]
+    },
+    "0x7cb410": {
+      "action": "merge",
+      "primary": "CacheParticleEffect",
+      "aliases": [
+        "particle_create_effect"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "decompile = wrapper packs effect-descriptor defaults (-1.0f, FLT_MAX bounds) then forwards to sub_1809D58B0 — effect create/cache wrapper",
+        "CreateParticleEffect name already taken by separate db entry -> snake name = variant"
+      ]
+    },
+    "0x7cf8b0": {
+      "action": "rename",
+      "primary": "get_spread",
+      "aliases": [],
+      "renames": {
+        "PointerToGetSpreadFunction||48 63 91 00 1A 00 00 48 8B 81 88 03 00 00 85 D2 78 10 48 83 FA 02 73 0A F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC": "get_spread"
+      },
+      "delete": [],
+      "evidence": [
+        "decompile = float fn at exact rva: idx=[a1+0x1A00], return table[base+1864+4*idx]; needle ends movss/ret — IS the function, not a pointer",
+        "PointerToGetSpreadFunction proven wrong -> get_spread"
+      ]
+    },
+    "0x7e0109": {
+      "action": "keep_conflict",
+      "primary": null,
+      "aliases": [],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "REL resolves (E8 at site) -> 0x964D70 = generic SetModel(entity,path); NONE = call site inside fn sub_0x7E00B0 hardcoding models/inventory_items/dogtags.vmdl",
+        "two different addresses, neither name proven for its own value -> keep_conflict"
+      ]
+    },
+    "0x802910": {
+      "action": "merge",
+      "primary": "AddNametagEntity",
+      "aliases": [
+        "SpawnNameTagModule"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "decompile uses CEntitySpawner<C_NametagModule> vftable, sets model weapons/.../nametag_module.vmdl, compares existing nametag string -> spawns/attaches nametag entity",
+        "SpawnNameTagModule = same fn, naming variant"
+      ]
+    },
+    "0x803ed0": {
+      "action": "merge",
+      "primary": "RegenerateWeaponSkin",
+      "aliases": [
+        "C_CSWeaponBase_UpdateCompositeMaterialSet"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "decompile rebuilds weapon composite material (weapons/paints/legacy/, g_flWearAmount, g_nRandomSeed, econ_instance, vcompmat) -> skin regen = composite-material update",
+        "C_CSWeaponBase_UpdateCompositeMaterialSet = class-prefixed variant"
+      ]
+    },
+    "0x80dbe0": {
+      "action": "merge",
+      "primary": "GetInaccuracy",
+      "aliases": [
+        "CCSWeaponBase_GetInaccuracy",
+        "C_CSWeaponBaseGun_GetInaccuracy",
+        "C_CSWeaponBaseGun_GetSpread",
+        "get_inaccuracy"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "decompile = returns min(1.0, base + a1[1669] + components) while writing two spread-component out-params — one fn yields both",
+        "4-of-5 names say inaccuracy -> GetInaccuracy primary; C_CSWeaponBaseGun_GetSpread = out-param name, alias"
+      ]
+    },
+    "0x828d20": {
+      "action": "merge",
+      "primary": "WeaponUpdateAccuracy",
+      "aliases": [
+        "weapon_update_accuracy"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; snake_case case-variant of WeaponUpdateAccuracy"
+      ]
+    },
+    "0x83b740": {
+      "action": "merge",
+      "primary": "EquipItemInLoadout",
+      "aliases": [
+        "CCSInventoryManager_EquipItemInLoadout"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; CCSInventoryManager_EquipItemInLoadout = class-prefixed form of bare EquipItemInLoadout"
+      ]
+    },
+    "0x87f820": {
+      "action": "merge",
+      "primary": "InitTraceData",
+      "aliases": [
+        "TraceInitData"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; TraceInitData vs InitTraceData = word-order synonyms"
+      ]
+    },
+    "0x883b00": {
+      "action": "rename",
+      "primary": "CreateTrace",
+      "aliases": [
+        "TraceCreate",
+        "trace_bullet_data_init"
+      ],
+      "renames": {
+        "trace_to_exit||48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 F2 0F 10 02": "CreateTrace"
+      },
+      "delete": [],
+      "evidence": [
+        "decompile = writes start pos into trace struct, sets filter flags, builds ray-data (sub_18089D490) + global manager dispatch (sub_180A1A530, -1.0f) — create/init semantics; no directional args",
+        "CreateTrace/TraceCreate/trace_bullet_data_init agree; trace_to_exit rejected -> CreateTrace"
+      ]
+    },
+    "0x886130": {
+      "action": "merge",
+      "primary": "TestSurfaces",
+      "aliases": [
+        "trace_bullet"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "decompile = packs ray struct, loops stored 24-byte elements calling sub_1808A2230 (= HandleBulletPenetration @0x8A2230) per element, writes hit results, compacts list -> tests surfaces via bullet penetration",
+        "trace_bullet = snake variant of TestSurfaces"
+      ]
+    },
+    "0x886250": {
+      "action": "merge",
+      "primary": "GetTraceInfo",
+      "aliases": [
+        "TraceGetInfo",
+        "GetTraceInfo_v2"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; TraceGetInfo (word order) + GetTraceInfo_v2 (_v2 suffix) = variants of GetTraceInfo"
+      ]
+    },
+    "0x8a2230": {
+      "action": "merge",
+      "primary": "HandleBulletPenetration",
+      "aliases": [
+        "TraceHandleBulletPen",
+        "HandleBulletPenetration_v2",
+        "trace_penetrate"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; TraceHandleBulletPen / _v2 suffix / snake trace_penetrate = naming variants"
+      ]
+    },
+    "0x93ffa0": {
+      "action": "merge",
+      "primary": "GetPlayerInterp",
+      "aliases": [
+        "get_player_interp"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; get_player_interp = snake/case variant of GetPlayerInterp"
+      ]
+    },
+    "0x942040": {
+      "action": "keep_conflict",
+      "primary": null,
+      "aliases": [],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "REL proven: -> 0x944EE0 = allocator/init of 150x152-byte CUserCmdBase/CUserCmd ring (get_usercmd_base correct for its value)",
+        "NONE site = pure dword getter at ring+0x5910 (read only, no mutation) — SetupCmd unproven, identity unknown -> keep_conflict"
+      ]
+    },
+    "0x944e50": {
+      "action": "merge",
+      "primary": "get_usercmd",
+      "aliases": [
+        "GetControllerCmd",
+        "GetCUserCmdBySequenceNumber"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "decompile = base + 152*(seq%150), validate [entry+8]==seq else 0 — get CUserCmd by sequence number",
+        "GetControllerCmd / GetCUserCmdBySequenceNumber = variants of same lookup -> aliases"
+      ]
+    },
+    "0x9615b0": {
+      "action": "merge",
+      "primary": "PhysicsRunThink_Controller",
+      "aliases": [
+        "PhysicsRunThink_Ctrl"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; _Controller vs _Ctrl = suffix abbreviation of same fn (db sibling PhysicsRunThink_Pawn uses full word)"
+      ]
+    },
+    "0x963a40": {
+      "action": "merge",
+      "primary": "SetBodyGroup",
+      "aliases": [
+        "CBaseModelEntity_SetBodyGroup",
+        "SetBodygroup",
+        "set_bodygroup"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "same needle; class-prefixed + case variants of SetBodyGroup (entries contain both SetBodyGroup and SetBodygroup)"
+      ]
+    },
+    "0x964d70": {
+      "action": "merge",
+      "primary": "SetModel",
+      "aliases": [
+        "CBaseEntity_ChangeModel",
+        "ChangeModel"
+      ],
+      "renames": {},
+      "delete": [],
+      "evidence": [
+        "decompile = resolve model path via global model-info (vtable+96) then sub_180964DB0 apply; caller passes .vmdl path -> sets entity model",
+        "CBaseEntity_ChangeModel / ChangeModel = class + verb variants of SetModel"
+      ]
+    }
+  },
+  "handled": [
+    "0x10d5e40",
+    "0x112a240",
+    "0x1155bac",
+    "0x118d320",
+    "0x1199400",
+    "0x119a430",
+    "0x119cb40",
+    "0x119e900",
+    "0x11d5a70",
+    "0x122fb00",
+    "0x15dd1f0",
+    "0x15e84d0",
+    "0x1775cc0",
+    "0x1978ee0",
+    "0x19b5a80",
+    "0x208750",
+    "0x3521b0",
+    "0x76e5d0",
+    "0x7cb410",
+    "0x7cf8b0",
+    "0x7e0109",
+    "0x802910",
+    "0x803ed0",
+    "0x80dbe0",
+    "0x828d20",
+    "0x83b740",
+    "0x87f820",
+    "0x883b00",
+    "0x886130",
+    "0x886250",
+    "0x8a2230",
+    "0x93ffa0",
+    "0x942040",
+    "0x944e50",
+    "0x9615b0",
+    "0x963a40",
+    "0x964d70"
+  ]
+}

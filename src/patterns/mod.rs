@@ -458,7 +458,7 @@ fn scan_pattern(mc: &ModuleCache, sig: &Pattern) -> PatternHit {
     }
 
     PatternHit {
-        name: display_name(sig.name),
+        name: sig.name.to_string(),
         aliases: Vec::new(),
         module: mc.name.clone(),
         resolve: kind_name(sig.resolve),
@@ -540,7 +540,7 @@ fn kind_name(k: ResolveKind) -> &'static str {
 impl PatternHit {
     fn fail(sig: &Pattern, err: &str) -> Self {
         Self {
-            name: display_name(sig.name),
+            name: sig.name.to_string(),
             aliases: Vec::new(),
             module: sig.module.to_string(),
             resolve: kind_name(sig.resolve),
@@ -559,53 +559,6 @@ impl PatternHit {
     }
 }
 
-fn display_name(raw: &str) -> String {
-    if raw.is_empty() {
-        return String::new();
-    }
-    if let Some(idx) = raw.rfind("::") {
-        return raw[idx + 2..].to_string();
-    }
-    if raw.starts_with("m_")
-        || raw.starts_with("dw")
-        || raw.starts_with("g_")
-        || raw.starts_with("C_")
-        || raw.ends_with("_t")
-    {
-        return raw.to_string();
-    }
-
-    let parts: Vec<&str> = raw.split('_').filter(|p| !p.is_empty()).collect();
-    if parts.len() > 1 {
-        let head = parts[0];
-        // Only strip the leading token when it is genuinely a C++ class prefix
-        // (`CCSPlayer`, `CBaseEntity`, `IGameSystem`) — i.e. `C`/`I` followed by
-        // an uppercase letter. An ordinary verb head like `SetAbsOrigin` or
-        // `PhysicsRunThink` must NOT be stripped, otherwise a descriptive name
-        // collapses to a meaningless fragment (`SetAbsOrigin_Pawn` -> `Pawn`).
-        let mut hc = head.chars();
-        let looks_like_class = matches!(hc.next(), Some('C') | Some('I'))
-            && hc.next().map(|c| c.is_ascii_uppercase()).unwrap_or(false);
-        if looks_like_class {
-            // Keep every segment after the class prefix so multi-word method
-            // names survive (`CCSPlayer_RunCommand_Context` -> `RunCommand_Context`).
-            let rest = parts[1..].join("_");
-            // Only strip when the remainder reads as a real method name (starts
-            // uppercase). Otherwise keep the full name so we don't reduce it to a
-            // meaningless fragment (`CSGOInput_ptr` -> `ptr`).
-            if rest
-                .chars()
-                .next()
-                .map(|c| c.is_ascii_uppercase())
-                .unwrap_or(false)
-            {
-                return rest;
-            }
-        }
-    }
-    raw.to_string()
-}
-
 fn opt_proto(sig_name: &str, p: &'static str) -> Option<String> {
     if p.is_empty() {
         return None;
@@ -615,7 +568,7 @@ fn opt_proto(sig_name: &str, p: &'static str) -> Option<String> {
         return Some("bool __fastcall CreateMove(void* pthis, int nSlot, float flInputSampleTime, bool bActive)".to_string());
     }
 
-    let display = display_name(sig_name);
+    let display = sig_name.to_string();
     let mut out = p.to_string();
     if let Some(start) = out.find("sub_") {
         let mut end = start + 4;

@@ -81392,7 +81392,7 @@
   {
     "name": "dwEntityList",
     "normalized": "entity list",
-    "value": "0x27151A8",
+    "value": "0x27151E8",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 interface)",
     "source": "offsets/offsets.json",

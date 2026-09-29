@@ -1,28 +1,97 @@
 {
-  "_comment": "Manual alias decisions for harvest rows the auto-resolver dropped (ambiguous or no name match). Rows: our_name (must match a Pattern.name exactly) <- alias (search term). No cheat-source citations, bare names only.",
-  "aliases": [
-    {"our_name": "DrawOverHead", "alias": "draw_overhead"},
-    {"our_name": "DrawOverhead", "alias": "draw_overhead"},
-    {"our_name": "C_CSWeaponBaseGun_GetInaccuracy", "alias": "get_inaccuracy"},
-    {"our_name": "GetInaccuracy", "alias": "get_inaccuracy"},
-    {"our_name": "HandleBulletPenetration", "alias": "handle_bullet_penetration"},
-    {"our_name": "HandleBulletPenetration_v2", "alias": "handle_bullet_penetration"},
-    {"our_name": "HandleBulletPenetration", "alias": "oHandleBulletPenetration"},
-    {"our_name": "HandleBulletPenetration_v2", "alias": "oHandleBulletPenetration"},
-    {"our_name": "C_BaseEntity_ProcessInterpolatedList", "alias": "process_interpolated_list"},
-    {"our_name": "ProcessInterpolatedList", "alias": "process_interpolated_list"},
-    {"our_name": "SetBodyGroup", "alias": "set_bodygroup"},
-    {"our_name": "SetBodygroup", "alias": "set_bodygroup"},
-    {"our_name": "SetBodygroup", "alias": "SetBodyGroup"},
-    {"our_name": "SetViewAngle", "alias": "set_view_angles"},
-    {"our_name": "SetViewAngles", "alias": "set_view_angles"},
-    {"our_name": "global_vars", "alias": "GlobalVars"},
-    {"our_name": "UpdateGlobalVars", "alias": "GlobalVars"},
-    {"our_name": "global_vars", "alias": "I::GlobalVars"},
-    {"our_name": "pCSGOInput", "alias": "csgo_input"},
-    {"our_name": "CCSGOInput_ProcessInput", "alias": "csgo_input"},
-    {"our_name": "ccsgoinput_store_sample", "alias": "csgo_input"},
-    {"our_name": "ccsgoinput_get_sample", "alias": "csgo_input"},
-    {"our_name": "create_move", "alias": "hkCreateMove.Create"}
-  ]
+ "_comment": "Manual alias decisions for harvest rows the auto-resolver dropped (ambiguous or no name match). Rows: our_name (must match a Pattern.name exactly) <- alias (search term). No cheat-source citations, bare names only.",
+ "aliases": [
+  {
+   "our_name": "DrawOverHead",
+   "alias": "draw_overhead"
+  },
+  {
+   "our_name": "DrawOverhead",
+   "alias": "draw_overhead"
+  },
+  {
+   "our_name": "C_CSWeaponBaseGun_GetInaccuracy",
+   "alias": "get_inaccuracy"
+  },
+  {
+   "our_name": "GetInaccuracy",
+   "alias": "get_inaccuracy"
+  },
+  {
+   "our_name": "HandleBulletPenetration",
+   "alias": "handle_bullet_penetration"
+  },
+  {
+   "our_name": "HandleBulletPenetration_v2",
+   "alias": "handle_bullet_penetration"
+  },
+  {
+   "our_name": "HandleBulletPenetration",
+   "alias": "oHandleBulletPenetration"
+  },
+  {
+   "our_name": "HandleBulletPenetration_v2",
+   "alias": "oHandleBulletPenetration"
+  },
+  {
+   "our_name": "C_BaseEntity_ProcessInterpolatedList",
+   "alias": "process_interpolated_list"
+  },
+  {
+   "our_name": "ProcessInterpolatedList",
+   "alias": "process_interpolated_list"
+  },
+  {
+   "our_name": "SetBodyGroup",
+   "alias": "set_bodygroup"
+  },
+  {
+   "our_name": "SetBodygroup",
+   "alias": "set_bodygroup"
+  },
+  {
+   "our_name": "SetBodygroup",
+   "alias": "SetBodyGroup"
+  },
+  {
+   "our_name": "SetViewAngle",
+   "alias": "set_view_angles"
+  },
+  {
+   "our_name": "SetViewAngles",
+   "alias": "set_view_angles"
+  },
+  {
+   "our_name": "global_vars",
+   "alias": "GlobalVars"
+  },
+  {
+   "our_name": "UpdateGlobalVars",
+   "alias": "GlobalVars"
+  },
+  {
+   "our_name": "global_vars",
+   "alias": "I::GlobalVars"
+  },
+  {
+   "our_name": "pCSGOInput",
+   "alias": "csgo_input"
+  },
+  {
+   "our_name": "CCSGOInput_ProcessInput",
+   "alias": "csgo_input"
+  },
+  {
+   "our_name": "ccsgoinput_store_sample",
+   "alias": "csgo_input"
+  },
+  {
+   "our_name": "ccsgoinput_get_sample",
+   "alias": "csgo_input"
+  },
+  {
+   "our_name": "create_move",
+   "alias": "hkCreateMove.Create"
+  }
+ ]
 }
