@@ -178,7 +178,9 @@
       "bytes": "4C 8B DC 49 89 5B 10 49 89 6B 18 49 89 73 20 57 41 54 41 57 48 83 EC 60",
       "pattern_synth": "4C 8B DC 49 89 5B 10 49 89 6B 18 49 89 73 20 57 41 54 41 57",
       "prototype": "__int64 __fastcall ProcessInterpolatedList(__int64 a1, unsigned int a2, int a3, unsigned int a4)",
-      "aliases": []
+      "aliases": [
+        "process_interpolated_list"
+      ]
     },
     {
       "name": "C_BaseEntity_RestoreData",
@@ -250,7 +252,9 @@
       "bytes": "4C 8B DC 53 48 81 EC 90 00 00 00 F2 0F 10 05 D5 35 2F 01 48 8B DA 48 8B",
       "pattern_synth": "4C 8B DC 53 48 81 EC 90 00 00 00 F2 0F 10 05 D5",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "particle_create_effect"
+      ]
     },
     {
       "name": "CalcSpread",
@@ -302,7 +306,9 @@
       "bytes": "40 55 53 56 41 56 41 57 48 8B EC 48 83 EC 20 4D 8B F8 4C 8B F2 48 8B F1",
       "pattern_synth": "40 55 53 56 41 56 41 57 48 8B EC 48 83 EC 20 4D",
       "prototype": "void __fastcall CalcViewmodel(__int64 a1, float *a2, float *a3)",
-      "aliases": []
+      "aliases": [
+        "get_viewmodel_offsets"
+      ]
     },
     {
       "name": "CalcViewmodelTransform_v2",
@@ -399,7 +405,8 @@
       "pattern_synth": "85 D2 0F 88 ? ? ? ? 55 56 57 48 83 EC 60 41",
       "prototype": "void __fastcall SetBodyGroup(__int64 thisPtr, int iGroup, int iValue)",
       "aliases": [
-        "CBaseModelEntity::SetBodyGroup"
+        "CBaseModelEntity::SetBodyGroup",
+        "set_bodygroup"
       ]
     },
     {
@@ -748,7 +755,9 @@
       "bytes": "48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10 0A 48 8D 8C 24 10 01 00",
       "pattern_synth": "48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10",
       "prototype": "__int64 __fastcall ComputeRandomSeed(__int64 a1, __int64 a2, int a3)",
-      "aliases": []
+      "aliases": [
+        "compute_random_seed"
+      ]
     },
     {
       "name": "ConCommand_firstperson",
@@ -964,7 +973,9 @@
       "bytes": "4C 8B DC 49 89 5B 10 49 89 6B 18 49 89 73 20 57 41 54 41 57 48 83 EC 60",
       "pattern_synth": "4C 8B DC 49 89 5B 10 49 89 6B 18 49 89 73 20 57 41 54 41 57",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "process_interpolated_list"
+      ]
     },
     {
       "name": "GetInaccuracy",
@@ -976,7 +987,9 @@
       "bytes": "48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00 44 0F 29 84 24 80 00 00 00",
       "pattern_synth": "48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00 44",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "get_inaccuracy"
+      ]
     },
     {
       "name": "StartHierarchicalAttachment",
@@ -1024,7 +1037,9 @@
       "bytes": "48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00 44 0F 29 84 24 80 00 00 00",
       "pattern_synth": "48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00 44",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "get_inaccuracy"
+      ]
     },
     {
       "name": "C_CSWeaponBaseGun_GetSpread",
@@ -1072,7 +1087,9 @@
       "bytes": "4C 8D 49 10 81 FA FE 7F 00 00 77 47 8B CA C1 F9 09 83 F9 3F 77 3D 48 63",
       "pattern_synth": "4C 8D 49 10 81 FA FE 7F 00 00 77 47 8B CA C1 F9",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "GetBaseEntity"
+      ]
     },
     {
       "name": "HandleTeamIntro",
@@ -1132,7 +1149,9 @@
       "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8D 99 40 01 00 00 48 8B",
       "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8D 99 40 01",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "weapon_set_mesh_group_mask"
+      ]
     },
     {
       "name": "TraceShape",
@@ -1278,7 +1297,9 @@
       "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40",
       "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 F2 0F 10 02",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "oCreateTrace"
+      ]
     },
     {
       "name": "BuildTemplateMaterialFromFile",
@@ -1376,7 +1397,9 @@
       "bytes": "40 53 48 83 EC 20 4C 8B 02 48 8B D9 4C 39 81 08 02 00 00 74 40 80 B9 AA",
       "pattern_synth": "40 53 48 83 EC 20 4C 8B 02 48 8B D9 4C 39 81 08",
       "prototype": "__int64 __fastcall SetMeshGroupMask(__int64 a1, __int64 a2)",
-      "aliases": []
+      "aliases": [
+        "weapon_set_mesh_group_mask"
+      ]
     },
     {
       "name": "Shutdown",
@@ -1448,7 +1471,9 @@
       "bytes": "83 FA FF 0F 84 D5 01 00 00 41 54 41 56 41 57 48 83 EC 40 48 89 5C 24 60",
       "pattern_synth": "83 FA FF 0F 84 ? ? ? ? 41 54 41 56 41 57 48",
       "prototype": "void __fastcall DestroyParticle(__int64 a1, __int64 a2, unsigned __int8 a3, char a4)",
-      "aliases": []
+      "aliases": [
+        "particle_destroy_effect"
+      ]
     },
     {
       "name": "DispatchEffect",
@@ -1520,7 +1545,9 @@
       "bytes": "40 53 48 83 EC 20 48 8B D9 83 FA FF 75 17 48 8B 0D C3 A1 A5 01 48 8D 54",
       "pattern_synth": "40 53 48 83 EC 20 48 8B D9 83 FA FF 75 17 48 8B",
       "prototype": "unsigned __int8 __fastcall DrawOverHead(__int64 a1, unsigned int a2)",
-      "aliases": []
+      "aliases": [
+        "draw_overhead"
+      ]
     },
     {
       "name": "DrawScopeOverlay",
@@ -1580,7 +1607,9 @@
       "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83",
       "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 40 49 8B E9 49 8B F8",
       "prototype": "float *__fastcall DrawViewPunch2(int a1, __int64 a2, __int64 a3, float *a4, float *a5, float *a6)",
-      "aliases": []
+      "aliases": [
+        "hkGetFOV.Create"
+      ]
     },
     {
       "name": "EmitPanoramaSound",
@@ -1664,7 +1693,9 @@
       "bytes": "48 89 5C 24 18 48 89 6C 24 20 57 48 83 EC 40 48 8B F9 33 ED 48 8B 89 60",
       "pattern_synth": "48 89 5C 24 18 48 89 6C 24 20 57 48 83 EC 40 48",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "frame_stage_notify"
+      ]
     },
     {
       "name": "FX_FireBullets",
@@ -1784,7 +1815,9 @@
       "bytes": "48 8B 05 09 A2 44 01 C3 CC CC CC CC CC CC CC CC 48 8B 05 39 38 06 01 48",
       "pattern_synth": "48 8B 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 8B 05 ? ? ? ? 48",
       "prototype": "__int64 GetChatObject()",
-      "aliases": []
+      "aliases": [
+        "get_chat_object"
+      ]
     },
     {
       "name": "GetClientSystem",
@@ -1820,7 +1853,9 @@
       "bytes": "48 83 EC 28 48 8B 05 95 56 45 01 48 85 C0 0F 85 81 00 00 00 48 89 5C 24",
       "pattern_synth": "48 83 EC 28 48 8B 05 ? ? ? ? 48 85 C0 0F 85 ? ? ? ? 48 89 5C 24 30 B9 10 00 00 00 48 89 7C 24 20 E8 ? ? ? ? 33 FF 48 8B D8 48 85 C0",
       "prototype": "__int64 GetEconItemSystem()",
-      "aliases": []
+      "aliases": [
+        "item_system"
+      ]
     },
     {
       "name": "GetEntityHandle",
@@ -1904,7 +1939,9 @@
       "bytes": "48 83 EC 28 83 F9 FF 75 17 48 8B 0D 98 FB BE 01 48 8D 54 24 30 48 8B 01",
       "pattern_synth": "48 83 EC 28 83 F9 FF 75 17 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 8B 08 48 63 C1 4C 8D 05 5E C3",
       "prototype": "__int64 __fastcall GetLocalPawn(int a1)",
-      "aliases": []
+      "aliases": [
+        "get_aim_punch"
+      ]
     },
     {
       "name": "GetMapName",
@@ -1940,7 +1977,9 @@
       "bytes": "40 53 48 83 EC 20 48 8B D9 48 8B 0D 70 57 C0 01 48 83 C1 08 48 8B 01 FF",
       "pattern_synth": "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08",
       "prototype": "float __fastcall GetPlayerInterp(__int64 a1)",
-      "aliases": []
+      "aliases": [
+        "get_player_interp"
+      ]
     },
     {
       "name": "GetPlayerTeamName",
@@ -2036,7 +2075,10 @@
       "bytes": "4C 8B C1 85 D2 74 08 48 8D 05 D2 D3 F4 00 C3 8B 81 50 0B 00 00 85 C0 74",
       "pattern_synth": "4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3 8B",
       "prototype": "__int64 *__fastcall GetViewAngles(__int64 a1, int a2)",
-      "aliases": []
+      "aliases": [
+        "get_view_angles",
+        "oGetViewAngles"
+      ]
     },
     {
       "name": "GetViewModelOffsets",
@@ -2084,7 +2126,9 @@
       "bytes": "4C 8B DC 57 48 81 EC C0 00 00 00 48 8B 05 CE 1E A3 01 48 8B F9 80 78 58",
       "pattern_synth": "4C 8B DC 57 48 81 EC C0 00 00 00 48 8B 05 CE 1E",
       "prototype": "_BYTE *__fastcall GlobalLightUpdateState(__int64 a1)",
-      "aliases": []
+      "aliases": [
+        "thirdperson_update"
+      ]
     },
     {
       "name": "GloveApply_PerTick",
@@ -2132,7 +2176,9 @@
       "bytes": "4C 89 44 24 18 4C 89 4C 24 20 53 B8 40 10 00 00 E8 2B 2E 85 00 48 2B E0",
       "pattern_synth": "4C 89 44 24 18 4C 89 4C 24 20 53 B8 40 10 00 00",
       "prototype": "__int64 HudChatPrintf(__int64 a1, unsigned int a2, __int64 a3, ...)",
-      "aliases": []
+      "aliases": [
+        "hud_chat_printf"
+      ]
     },
     {
       "name": "InfoForResourceTypeCCompositeMaterial_TypeManager",
@@ -2171,7 +2217,8 @@
       "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 0F B6 41 39 33 FF C7 41 34",
       "prototype": "__int64 __fastcall InitPlayerMovementTraceFilter(__int64 a1, _DWORD *a2, __int64 a3, char a4)",
       "aliases": [
-        "InitPlayerMovementTraceFilter2"
+        "InitPlayerMovementTraceFilter2",
+        "oTraceInit"
       ]
     },
     {
@@ -2244,7 +2291,9 @@
       "bytes": "40 55 56 41 56 48 8D 6C 24 90 48 81 EC 70 01 00 00 48 8B 01 4C 8B F1 FF",
       "pattern_synth": "40 55 56 41 56 48 8D 6C 24 90 48 81 EC 70 01 00",
       "prototype": "__int64 __fastcall LevelInit(__int64 a1)",
-      "aliases": []
+      "aliases": [
+        "hkLevelInit.Create"
+      ]
     },
     {
       "name": "LevelShutdown",
@@ -2256,7 +2305,10 @@
       "bytes": "48 83 EC 28 48 8B 0D 05 D7 9A 01 48 8D 15 A6 C7 0C 01 45 33 C9 45 33 C0",
       "pattern_synth": "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 A6 C7",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "hkLevelShutdown.Create",
+        "level_shutdown"
+      ]
     },
     {
       "name": "LookupBone",
@@ -2415,7 +2467,9 @@
       "pattern_synth": null,
       "prototype": "",
       "aliases": [
-        "CSGOInput_ptr"
+        "CSGOInput_ptr",
+        "Input",
+        "csgo_input"
       ]
     },
     {
@@ -2733,7 +2787,8 @@
       "pattern_synth": null,
       "prototype": "",
       "aliases": [
-        "view_matrix_ptr"
+        "view_matrix_ptr",
+        "view_matrix"
       ]
     },
     {
@@ -2772,7 +2827,7 @@
       "prototype": "",
       "aliases": [
         "VPhys2World_ptr",
-        "cubemap_fog_sky_material_access"
+        "GameTraceManager"
       ]
     },
     {
@@ -2869,7 +2924,9 @@
       "bytes": "40 53 48 83 EC 20 48 8D 05 2B 1F 4F 01 48 8D 59 08 48 89 01 F6 03 01 74",
       "pattern_synth": "40 53 48 83 EC 20 48 8D 05 ? ? ? ? 48 8D 59 08 48 89 01 F6 03 01 74 08 48 8B CB E8 3F BE E7",
       "prototype": "char __fastcall ReportHit(_QWORD *a1)",
-      "aliases": []
+      "aliases": [
+        "parse_report_hit"
+      ]
     },
     {
       "name": "SerializeUserCmd",
@@ -2918,7 +2975,8 @@
       "pattern_synth": "85 D2 0F 88 ? ? ? ? 55 56 57 48 83 EC 60 41",
       "prototype": "void __fastcall SetBodyGroup(__int64 a1, int a2, int a3)",
       "aliases": [
-        "CBaseModelEntity::SetBodyGroup"
+        "CBaseModelEntity::SetBodyGroup",
+        "set_bodygroup"
       ]
     },
     {
@@ -2931,7 +2989,10 @@
       "bytes": "85 D2 0F 88 B1 01 00 00 55 56 57 48 83 EC 60 41 8B E8 4C 89 B4 24 88 00",
       "pattern_synth": "85 D2 0F 88 ? ? ? ? 55 56 57 48 83 EC 60 41",
       "prototype": "void __fastcall SetBodygroup(__int64 a1, int a2, int a3)",
-      "aliases": []
+      "aliases": [
+        "set_bodygroup",
+        "SetBodyGroup"
+      ]
     },
     {
       "name": "WeaponUpdateSkin",
@@ -2970,7 +3031,9 @@
       "bytes": "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00 E8 1B FC FF FF 48 8B CB",
       "pattern_synth": "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00",
       "prototype": "__int64 __fastcall EconItemViewSetAttribute(__int64 a1)",
-      "aliases": []
+      "aliases": [
+        "econ_item_view_set_attribute"
+      ]
     },
     {
       "name": "EconItemViewRemoveAttribute",
@@ -2982,7 +3045,9 @@
       "bytes": "40 53 48 83 EC 20 48 63 81 10 02 00 00 44 0F B7 CA 33 D2 48 8B D9 85 C0",
       "pattern_synth": "40 53 48 83 EC 20 48 63 81 10 02 00 00 44 0F B7",
       "prototype": "void __fastcall EconItemViewRemoveAttribute(__int64 a1, int a2)",
-      "aliases": []
+      "aliases": [
+        "econ_item_view_remove_attribute"
+      ]
     },
     {
       "name": "EconItemViewInvalidateDescription",
@@ -2994,7 +3059,9 @@
       "bytes": "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8D B9 00 02 00 00 48 8B",
       "pattern_synth": "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8D B9 00 02",
       "prototype": "void __fastcall EconItemViewInvalidateDescription(__int64 a1)",
-      "aliases": []
+      "aliases": [
+        "econ_item_view_invalidate_description"
+      ]
     },
     {
       "name": "WeaponGetModelPath",
@@ -3006,7 +3073,9 @@
       "bytes": "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D 6F 17 46 01 48 8B F1 48 85 DB 75",
       "pattern_synth": "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D 6F 17 46",
       "prototype": "const char *__fastcall WeaponGetModelPath(__int64 a1)",
-      "aliases": []
+      "aliases": [
+        "weapon_get_model_path"
+      ]
     },
     {
       "name": "WeaponGetViewModel",
@@ -3018,7 +3087,9 @@
       "bytes": "40 53 48 83 EC 20 48 8B D9 E8 C2 1C 70 FF 48 83 BB 88 03 00 00 00 74 17",
       "pattern_synth": "40 53 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 83 BB 88 03 00",
       "prototype": "void __fastcall WeaponGetViewModel(__int64 a1)",
-      "aliases": []
+      "aliases": [
+        "weapon_get_viewmodel"
+      ]
     },
     {
       "name": "WeaponUpdateAccuracy",
@@ -3030,7 +3101,9 @@
       "bytes": "40 57 41 56 48 83 EC 68 48 8B F9 E8 20 9C 11 00 4C 8B F0 48 85 C0 0F 84",
       "pattern_synth": "40 57 41 56 48 83 EC 68 48 8B F9 E8 ? ? ? ?",
       "prototype": "char __fastcall WeaponUpdateAccuracy(__int64 a1)",
-      "aliases": []
+      "aliases": [
+        "weapon_update_accuracy"
+      ]
     },
     {
       "name": "WeaponUpdateMesh",
@@ -3150,7 +3223,9 @@
       "bytes": "48 89 6C 24 18 48 89 7C 24 20 41 56 48 83 EC 20 4C 63 31 48 8B EA 48 8B",
       "pattern_synth": "48 89 6C 24 18 48 89 7C 24 20 41 56 48 83 EC 20 4C 63 31 48 8B EA 48 8B F9 44 3B 71 10 0F 85 ? ? ? ? F7 41 14 00 00 00 40 0F 85 ? ? ? ?",
       "prototype": "__int64 __fastcall SetTraceData(int *a1, _OWORD *a2)",
-      "aliases": []
+      "aliases": [
+        "game_scene_node_set_mesh_group"
+      ]
     },
     {
       "name": "SetTraceInit",
@@ -3186,7 +3261,9 @@
       "bytes": "48 83 EC 28 E8 97 2E 00 00 8B 80 10 59 00 00 48 83 C4 28 C3 CC CC CC CC",
       "pattern_synth": "48 83 EC 28 E8 ? ? ? ? 8B 80 10 59 00 00 48",
       "prototype": "__int64 __fastcall SetupCmd(__int64 a1)",
-      "aliases": []
+      "aliases": [
+        "get_usercmd_base"
+      ]
     },
     {
       "name": "SetupMapInfo",
@@ -3234,7 +3311,10 @@
       "bytes": "85 D2 75 3D 48 63 81 50 0B 00 00 F2 41 0F 10 00 85 C0 74 1B 48 69 D0 40",
       "pattern_synth": "85 D2 75 3D 48 63 81 50 0B 00 00 F2 41 0F 10 00",
       "prototype": "void __fastcall SetViewAngle(__int64 a1, int a2, __int64 *a3)",
-      "aliases": []
+      "aliases": [
+        "oSetViewAngle",
+        "set_view_angles"
+      ]
     },
     {
       "name": "SetViewAngles",
@@ -3246,7 +3326,9 @@
       "bytes": "85 D2 75 3D 48 63 81 50 0B 00 00 F2 41 0F 10 00 85 C0 74 1B 48 69 D0 40",
       "pattern_synth": "85 D2 75 3D 48 63 81 50 0B 00 00 F2 41 0F 10 00",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "set_view_angles"
+      ]
     },
     {
       "name": "SharedRandomFloat",
@@ -3344,7 +3426,9 @@
       "bytes": "48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10 0A 48 8D 8C 24 10 01 00",
       "pattern_synth": "48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10",
       "prototype": "__int64 __fastcall SpreadSeedGen(__int64 a1, __int64 a2, int a3)",
-      "aliases": []
+      "aliases": [
+        "spread_seed_gen"
+      ]
     },
     {
       "name": "SubmitCommendation",
@@ -3380,7 +3464,9 @@
       "bytes": "40 53 57 41 56 48 83 EC 50 8B 84 24 90 00 00 00 4C 8B F1 48 81 C1 04 1D",
       "pattern_synth": "40 53 57 41 56 48 83 EC 50 8B 84 24 90 00 00 00",
       "prototype": "void __fastcall TestSurfaces(__int64 a1, float a2, float a3, float a4, int a5, int a6, __int64 a7)",
-      "aliases": []
+      "aliases": [
+        "trace_bullet"
+      ]
     },
     {
       "name": "ThirdPersonOffHandler",
@@ -3392,7 +3478,9 @@
       "bytes": "48 83 EC 28 48 8B 0D 8D 67 9F 01 48 8D 54 24 30 48 8B 01 FF 90 10 03 00",
       "pattern_synth": "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 83 7C 24 30 00 75 69",
       "prototype": "__int64 ThirdPersonOffHandler()",
-      "aliases": []
+      "aliases": [
+        "thirdperson_off_handler"
+      ]
     },
     {
       "name": "ThirdPersonOnHandler",
@@ -3404,7 +3492,9 @@
       "bytes": "48 83 EC 38 48 8B 0D AD 66 9F 01 48 8D 54 24 40 48 8B 01 FF 90 10 03 00",
       "pattern_synth": "48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 40",
       "prototype": "__int64 ThirdPersonOnHandler()",
-      "aliases": []
+      "aliases": [
+        "thirdperson_on_handler"
+      ]
     },
     {
       "name": "TraceCreate",
@@ -3573,7 +3663,8 @@
       "pattern_synth": "48 8B 0D ? ? ? ? 4C 8D 05 ? ? ? ? 48 85 D2 48 8D 05",
       "prototype": "void *__fastcall UpdateGlobalVars(__int64 a1, void *a2)",
       "aliases": [
-        "GlobalVars_ptr_alt"
+        "GlobalVars_ptr_alt",
+        "GlobalVars"
       ]
     },
     {
@@ -3670,7 +3761,9 @@
       "bytes": "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D CF 89 FB 00 45 33 ED 48 8B E9 4D",
       "pattern_synth": "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D CF 89 FB",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "oInitTraceInfo"
+      ]
     },
     {
       "name": "GetTraceInfo_v2",
@@ -3694,7 +3787,10 @@
       "bytes": "48 8B C4 44 89 48 20 48 89 50 10 48 89 48 08 55 57 41 57 48 8D A8 78 FE",
       "pattern_synth": "48 8B C4 44 89 48 20 48 89 50 10 48 89 48 08 55",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "handle_bullet_penetration",
+        "oHandleBulletPenetration"
+      ]
     },
     {
       "name": "GetMapBspName",
@@ -4726,7 +4822,9 @@
       "bytes": "40 55 41 56 48 83 EC 68 80 B9 00 01 00 00 00 8B EA 4C 8B F1 0F 84 BD 01",
       "pattern_synth": "40 55 41 56 48 83 EC 68 80 B9 00 01 00 00 00 8B",
       "prototype": "void __fastcall RunPrediction(__int64 a1, unsigned int a2)",
-      "aliases": []
+      "aliases": [
+        "func_t"
+      ]
     },
     {
       "name": "AttachToWindow",
@@ -5050,7 +5148,9 @@
       "bytes": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 54 41 56 41 57 48 81 EC 00 01 00",
       "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 54 41 56 41 57 48 81",
       "prototype": "void __fastcall SetMaterialShaderType(__int64 a1, int *a2)",
-      "aliases": []
+      "aliases": [
+        "oSetMaterialShaderType"
+      ]
     },
     {
       "name": "GetResourceView",
@@ -5111,7 +5211,8 @@
       "pattern_synth": "45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55 41 56 49",
       "prototype": "",
       "aliases": [
-        "SS_DrawSkyboxArray"
+        "SS_DrawSkyboxArray",
+        "draw_skybox_array"
       ]
     },
     {
@@ -5209,7 +5310,8 @@
       "pattern_synth": "48 8B C4 48 89 50 10 48 89 48 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 98 F8",
       "prototype": "",
       "aliases": [
-        "SS_DrawSceneObjectArray"
+        "SS_DrawSceneObjectArray",
+        "draw_scene_object_array"
       ]
     },
     {
@@ -5235,7 +5337,8 @@
       "pattern_synth": "45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55 41 56 49",
       "prototype": "",
       "aliases": [
-        "SS_DrawSkyboxArray"
+        "SS_DrawSkyboxArray",
+        "draw_skybox_array"
       ]
     },
     {
@@ -6126,7 +6229,9 @@
       "bytes": "48 89 5C 24 10 48 89 6C 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC",
       "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC 50 4D 8B F9",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "oLoadKeyValues"
+      ]
     },
     {
       "name": "LoadKV3",
@@ -6476,7 +6581,9 @@
       "bytes": "40 53 48 83 EC 20 8B DA E8 83 00 00 00 4C 8B C0 85 DB 7F 0A 33 C9 8B C1",
       "pattern_synth": "40 53 48 83 EC 20 8B DA E8 ? ? ? ? 4C 8B C0",
       "prototype": "__int64 __fastcall GetCUserCmdBySequenceNumber(__int64 a1, int a2)",
-      "aliases": []
+      "aliases": [
+        "get_usercmd"
+      ]
     },
     {
       "name": "PrepareCUserCmdBySequence",
@@ -6525,7 +6632,8 @@
       "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 81 EC 40 01 00 00 8B DA 48 8B F9 E8 ? ? ? ? 48 8B F0 48",
       "prototype": "__int64 __fastcall C_BaseEntity_GetHitBoxSet(__int64 a1, unsigned int a2)",
       "aliases": [
-        "GetHitboxSet"
+        "GetHitboxSet",
+        "oGetHitboxSet"
       ]
     },
     {
@@ -6564,7 +6672,9 @@
       "bytes": null,
       "pattern_synth": null,
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "subtick_move_alloc"
+      ]
     },
     {
       "name": "cmd_interpreter",
@@ -6588,7 +6698,10 @@
       "bytes": null,
       "pattern_synth": null,
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "handle_view_angles",
+        "hkCreateMove.Create"
+      ]
     },
     {
       "name": "csgo_input",
@@ -6809,7 +6922,8 @@
       "pattern_synth": null,
       "prototype": "",
       "aliases": [
-        "GameEvent::GetPlayerController"
+        "GameEvent::GetPlayerController",
+        "game_event_get_pawn"
       ]
     },
     {
@@ -7085,7 +7199,9 @@
       "pattern_synth": null,
       "prototype": "",
       "aliases": [
-        "GlobalVars_ptr"
+        "GlobalVars_ptr",
+        "GlobalVars",
+        "I::GlobalVars"
       ]
     },
     {
@@ -7098,7 +7214,9 @@
       "bytes": null,
       "pattern_synth": null,
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "create_move"
+      ]
     },
     {
       "name": "history_field_alloc",
@@ -7158,7 +7276,9 @@
       "bytes": "48 89 5C 24 10 57 48 83 EC 30 8B 41 04 48 8D 79 08 48 8B D9 A9 FF FF FF",
       "pattern_synth": "48 89 5C 24 10 57 48 83 EC 30 8B 41 04 48 8D 79",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "init_particle_path_buffer_alt"
+      ]
     },
     {
       "name": "is_glowing",
@@ -7196,7 +7316,9 @@
       "bytes": "40 53 48 83 EC 30 80 FA 06 0F B6 C2 41 B9 16 00 00 00 48 8B D9 44 0F 45",
       "pattern_synth": "40 53 48 83 EC 30 80 FA 06 0F B6 C2 41 B9 16 00",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "kv3_alloc"
+      ]
     },
     {
       "name": "kv3_destroy",
@@ -7784,7 +7906,9 @@
       "bytes": "48 89 5C 24 20 55 56 57 48 83 EC 30 49 8B C0 48 8B FA 48 8B F1 48 8B 09",
       "pattern_synth": "48 89 5C 24 20 55 56 57 48 83 EC 30 49 8B C0 48",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "oSetMessageData"
+      ]
     },
     {
       "name": "service_read",
@@ -8240,7 +8364,9 @@
       "bytes": "40 53 55 56 41 56 41 57 48 83 EC 30 49 8B D8 48 8D B1 54 01 00 00 4C 8B",
       "pattern_synth": "40 53 55 56 41 56 41 57 48 83 EC 30 49 8B D8 48",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "fnGetNextConvarIndex"
+      ]
     },
     {
       "name": "GetICVarFactory",
@@ -8324,7 +8450,9 @@
       "bytes": "E8 5F B5 FF FF 41 0F 10 14 3F 41 0F 10 5C 3F 10 85 C0 79 21 41 0F 10 4C",
       "pattern_synth": "E8 ? ? ? ? 41 0F 10 14 3F 41 0F 10 5C 3F 10",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "oGetBoneParent"
+      ]
     },
     {
       "name": "ccsgoinput_store_sample",
@@ -8336,7 +8464,9 @@
       "bytes": "85 D2 75 3D 48 63 81 50 0B 00 00 F2 41 0F 10 00 85 C0 74 1B 48 69 D0 40",
       "pattern_synth": "85 D2 75 3D 48 63 81 50 0B 00 00 F2 41 0F 10 00",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "csgo_input"
+      ]
     },
     {
       "name": "ccsgoinput_get_sample",
@@ -8348,7 +8478,9 @@
       "bytes": "4C 8B C1 85 D2 74 08 48 8D 05 D2 D3 F4 00 C3 8B 81 50 0B 00 00 85 C0 74",
       "pattern_synth": "4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3 8B",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "csgo_input"
+      ]
     },
     {
       "name": "trace_penetrate",
@@ -8372,7 +8504,9 @@
       "bytes": "48 89 5C 24 08 57 48 81 EC C0 00 00 00 33 C0 8B DA 41 8B F8 48 89 44 24",
       "pattern_synth": "48 89 5C 24 08 57 48 81 EC C0 00 00 00 33 C0 8B",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "oFindKeyVar"
+      ]
     },
     {
       "name": "Client_GetParticleManager",
@@ -8656,7 +8790,9 @@
       "bytes": "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC 70",
       "pattern_synth": "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC 70",
       "prototype": "void __fastcall Engine_RunCommand(__int64 a1, unsigned int channel, const char *command, char flags, __int64 a5, __int64 a6)",
-      "aliases": []
+      "aliases": [
+        "engine_client_cmd"
+      ]
     },
     {
       "name": "RenderSmoke",
@@ -8958,7 +9094,10 @@
       "bytes": "8B 0D DD 06 73 01 8B D3 E8 86 98 06 00 F2 0F 10 00 F2 0F 11 45 D7 8B 40",
       "pattern_synth": "8B 0D ? ? ? ? 8B D3 E8 ? ? ? ? F2 0F 10 00 F2 0F 11",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "get_view_angles",
+        "oGetViewAngles"
+      ]
     },
     {
       "name": "SetViewAngles",
@@ -8970,7 +9109,9 @@
       "bytes": "85 D2 75 3D 48 63 81 50 0B 00 00 F2 41 0F 10 00 85 C0 74 1B 48 69 D0 40",
       "pattern_synth": "85 D2 75 3D 48 63 81 50 0B 00 00 F2 41 0F 10 00",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "set_view_angles"
+      ]
     },
     {
       "name": "LevelInit",
@@ -8982,7 +9123,9 @@
       "bytes": "48 89 74 24 10 57 48 83 EC 30 48 8B 0D FF D7 9A 01 48 8B FA 45 33 C9 48",
       "pattern_synth": "48 89 74 24 10 57 48 83 EC 30 48 8B 0D FF D7 9A",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "hkLevelInit.Create"
+      ]
     },
     {
       "name": "LevelShutdown",
@@ -8994,7 +9137,10 @@
       "bytes": "48 83 EC 28 48 8B 0D 05 D7 9A 01 48 8D 15 A6 C7 0C 01 45 33 C9 45 33 C0",
       "pattern_synth": "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 A6 C7",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "hkLevelShutdown.Create",
+        "level_shutdown"
+      ]
     },
     {
       "name": "GetEntityByIndex",
@@ -9006,7 +9152,9 @@
       "bytes": "4C 8D 49 10 81 FA FE 7F 00 00 77 47 8B CA C1 F9 09 83 F9 3F 77 3D 48 63",
       "pattern_synth": "4C 8D 49 10 81 FA FE 7F 00 00 77 47 8B CA C1 F9",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "GetBaseEntity"
+      ]
     },
     {
       "name": "FindHudElement",
@@ -9126,7 +9274,10 @@
       "bytes": "48 8B C4 44 89 48 20 48 89 50 10 48 89 48 08 55 57 41 57 48 8D A8 78 FE",
       "pattern_synth": "48 8B C4 44 89 48 20 48 89 50 10 48 89 48 08 55",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "handle_bullet_penetration",
+        "oHandleBulletPenetration"
+      ]
     },
     {
       "name": "GetLocalController",
@@ -9150,7 +9301,9 @@
       "bytes": "48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00 44 0F 29 84 24 80 00 00 00",
       "pattern_synth": "48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00 44",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "get_inaccuracy"
+      ]
     },
     {
       "name": "DrawOverhead",
@@ -9162,7 +9315,9 @@
       "bytes": "40 53 48 83 EC 20 48 8B D9 83 FA FF 75 17 48 8B 0D C3 A1 A5 01 48 8D 54",
       "pattern_synth": "40 53 48 83 EC 20 48 8B D9 83 FA FF 75 17 48 8B",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "draw_overhead"
+      ]
     },
     {
       "name": "Shutdown",
@@ -9462,7 +9617,9 @@
       "bytes": null,
       "pattern_synth": null,
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "game_event_get_controller"
+      ]
     },
     {
       "name": "base_fire_guns_get_inaccuracy",
@@ -9523,7 +9680,8 @@
       "pattern_synth": null,
       "prototype": "",
       "aliases": [
-        "SS_DrawSceneObject"
+        "SS_DrawSceneObject",
+        "generate_primitives"
       ]
     },
     {
@@ -9596,7 +9754,9 @@
       "bytes": "48 89 5C 24 10 57 48 83 EC 30 8B 41 04 48 8D 79 08 48 8B D9 A9 FF FF FF",
       "pattern_synth": "48 89 5C 24 10 57 48 83 EC 30 8B 41 04 48 8D 79",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "init_particle_path_buffer"
+      ]
     },
     {
       "name": "item_system",

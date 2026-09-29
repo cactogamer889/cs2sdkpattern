@@ -70,6 +70,29 @@ pub fn walk<P: Process + MemoryView>(
     process: &mut P,
     manager_global_va: u64,
 ) -> Result<Vec<GameEvent>> {
+    // The descriptor CUtlVector at manager+8 fills while the game loads; a
+    // dump taken before menu population reads count=0 (same walk returned
+    // 273 events on a populated build-14183 run). Retry briefly instead of
+    // failing on a timing window.
+    let mut attempt = 0u32;
+    loop {
+        match walk_once(process, manager_global_va) {
+            Ok(events) => return Ok(events),
+            Err(e) => {
+                attempt += 1;
+                if attempt >= 10 {
+                    return Err(e);
+                }
+                std::thread::sleep(std::time::Duration::from_millis(500));
+            }
+        }
+    }
+}
+
+fn walk_once<P: Process + MemoryView>(
+    process: &mut P,
+    manager_global_va: u64,
+) -> Result<Vec<GameEvent>> {
     let manager = rd_u64(process, manager_global_va);
     if manager == 0 {
         bail!("g_pGameEventManager is null");

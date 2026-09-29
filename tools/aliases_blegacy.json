@@ -1,0 +1,162 @@
+{
+ "CalculateWorldSpaceBones": [
+  "CalcWorldSpaceBones"
+ ],
+ "CSkeletonInstance_SetMeshGroupMask": [
+  "CSkeletonInstance::SetMeshGroupMask"
+ ],
+ "SomeTimingFromPawn": [
+  "GetSomeTiming"
+ ],
+ "pEntitySystem": [
+  "EntitySystem"
+ ],
+ "global_vars": [
+  "GlobalVars_ptr"
+ ],
+ "UpdateGlobalVars": [
+  "GlobalVars_ptr_alt"
+ ],
+ "pCSGOInput": [
+  "CSGOInput_ptr"
+ ],
+ "pVPhys2World": [
+  "VPhys2World_ptr"
+ ],
+ "pViewMatrix": [
+  "view_matrix_ptr"
+ ],
+ "CCSGOInput_ProcessInput": [
+  "CCSGOInput::ProcessInput"
+ ],
+ "CCSPlayer_ProcessForceSubtickMoves": [
+  "ProcessForceSubtickMoves"
+ ],
+ "draw_flash_effect": [
+  "DrawFlashEffect"
+ ],
+ "render_scope": [
+  "RenderScope"
+ ],
+ "C_BaseEntity_GetHitBoxSet": [
+  "GetHitboxSet"
+ ],
+ "CEconItemView_ConstructPaintKit": [
+  "CEconItemView::ConstructPaintKit"
+ ],
+ "SetBodyGroup": [
+  "CBaseModelEntity::SetBodyGroup"
+ ],
+ "WeaponUpdateCompositeMaterial": [
+  "UpdateComposite"
+ ],
+ "ManageGlowSceneObject": [
+  "ManageGlowSceneObjectPointer"
+ ],
+ "get_glow_color": [
+  "GlowManagerApplyGlow"
+ ],
+ "game_trace_manager": [
+  "GameTraceManager"
+ ],
+ "InitFilter": [
+  "TraceInitFilter2"
+ ],
+ "InitPlayerMovementTraceFilter": [
+  "InitPlayerMovementTraceFilter2"
+ ],
+ "CCSWeaponBase_GetInaccuracy": [
+  "PointerToGetInaccuracyFunction"
+ ],
+ "get_spread": [
+  "GetSpread"
+ ],
+ "get_aim_punch": [
+  "GetAimPunch"
+ ],
+ "CCSPlayer_MovementServices_CheckJumpButton": [
+  "CheckJumpButton"
+ ],
+ "IGameEvent_GetName": [
+  "GameEvent::GetName"
+ ],
+ "game_event_get_string": [
+  "GameEvent::GetString"
+ ],
+ "game_event_get_float": [
+  "GameEvent::GetFloat"
+ ],
+ "IGameEvent_SetString": [
+  "GameEvent::SetString"
+ ],
+ "game_event_get_controller": [
+  "GameEvent::GetPlayerController"
+ ],
+ "IGameEvent_GetInt64": [
+  "GameEvent_GetInt64"
+ ],
+ "set_info": [
+  "SetInfo"
+ ],
+ "pSceneSystem": [
+  "SceneSystem_ptr"
+ ],
+ "GeneratePrimitives": [
+  "CSceneAnimatableObject::GeneratePrimitives"
+ ],
+ "sort_primitives": [
+  "SortPrimitives",
+  "SS_SortPrimitives"
+ ],
+ "DrawAggregateSceneObjectArray": [
+  "SS_DrawSceneObjectArray"
+ ],
+ "draw_scene_object": [
+  "SS_DrawSceneObject"
+ ],
+ "DrawSkyboxArray": [
+  "SS_DrawSkyboxArray"
+ ],
+ "light_scene_object": [
+  "SS_LightSceneObject"
+ ],
+ "light_data_queue": [
+  "SS_LightDataQueue"
+ ],
+ "set_shader_param_i": [
+  "CS_SetShaderParamI"
+ ],
+ "set_shader_param": [
+  "CS_SetShaderParam"
+ ],
+ "prepare_scene_material": [
+  "PrepareSceneMaterial"
+ ],
+ "CMaterialSystem2_CreateMaterial": [
+  "CreateMaterial"
+ ],
+ "engine_client_cmd": [
+  "EngineClientCmd"
+ ],
+ "kv3_alloc": [
+  "KV3Alloc"
+ ],
+ "kv3_destroy": [
+  "KV3Destroy"
+ ],
+ "cvar_find_first": [
+  "CvarGetFirstIndex"
+ ],
+ "CAnimationSystem_FrameUpdate": [
+  "rawFrameUpdate"
+ ],
+ "AnimGraphRebuild": [
+  "AnimSystem_Tick"
+ ],
+ "CPanoramaUIEngine_RunScript": [
+  "Panorama_RunScript"
+ ],
+ "pUiEngine": [
+  "Panorama_UiEnginePtr"
+ ]
+}
