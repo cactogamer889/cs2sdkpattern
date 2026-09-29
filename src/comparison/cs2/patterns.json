@@ -102,9 +102,9 @@
   {
     "name": "AnimGraphRebuild",
     "normalized": "anim graph rebuild",
-    "value": "3516224",
+    "value": "9654176",
     "module": "client.dll",
-    "context": "__int64 __fastcall AnimGraphRebuild(__int64 a1, char a2)",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -4933,16 +4933,6 @@
     "name": "InterpolateShootPosition",
     "normalized": "interpolate shoot position",
     "value": "9454560",
-    "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "InvalidatePhysicsRecursive",
-    "normalized": "invalidate physics recursive",
-    "value": "3516224",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",

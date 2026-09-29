@@ -17,10 +17,6 @@
    "alias": "calculate_interpolation"
   },
   {
-   "our_name": "handle_view_angles",
-   "alias": "create_move"
-  },
-  {
    "our_name": "DrawAggregateSceneObjectArray",
    "alias": "draw_scene_object_array"
   },
@@ -91,10 +87,6 @@
   {
    "our_name": "CalcViewmodel",
    "alias": "get_viewmodel_offsets"
-  },
-  {
-   "our_name": "create_move",
-   "alias": "handle_view_angles"
   },
   {
    "our_name": "DrawViewPunch2",

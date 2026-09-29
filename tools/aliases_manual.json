@@ -88,10 +88,6 @@
   {
    "our_name": "ccsgoinput_get_sample",
    "alias": "csgo_input"
-  },
-  {
-   "our_name": "create_move",
-   "alias": "hkCreateMove.Create"
   }
  ]
 }

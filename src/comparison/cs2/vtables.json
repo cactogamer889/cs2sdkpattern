@@ -820,16 +820,6 @@
     "raw": ""
   },
   {
-    "name": "AddEntityIOEvent",
-    "normalized": "add entity ioevent",
-    "value": "67",
-    "module": "server.dll",
-    "context": "CVScriptGameSystem",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "AI_BaseNPC_DebugSnapshotData_t::vfunc_0",
     "normalized": "ai base npc debug snapshot data t vfunc 0",
     "value": "0",
@@ -5345,26 +5335,6 @@
     "value": "9",
     "module": "server.dll",
     "context": "ApproachAreaCost",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "AttachToWindow",
-    "normalized": "attach to window",
-    "value": "11",
-    "module": "inputsystem.dll",
-    "context": "CInputSystem",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "AttachToWindow",
-    "normalized": "attach to window",
-    "value": "11",
-    "module": "inputsystem.dll",
-    "context": "InputSystemVersion001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -1093260,6 +1093230,16 @@
     "raw": ""
   },
   {
+    "name": "CAnimationSystem_FrameUpdate",
+    "normalized": "canimation system frame update",
+    "value": "36",
+    "module": "animationsystem.dll",
+    "context": "AnimationSystem_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CAppSystemDict::vfunc_0",
     "normalized": "capp system dict vfunc 0",
     "value": "0",
@@ -1128300,6 +1128280,46 @@
     "raw": ""
   },
   {
+    "name": "CBasePlayerPawn_GetEyeAngles",
+    "normalized": "cbase player pawn get eye angles",
+    "value": "190",
+    "module": "server.dll",
+    "context": "CCSObserverPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerPawn_GetEyeAngles",
+    "normalized": "cbase player pawn get eye angles",
+    "value": "190",
+    "module": "server.dll",
+    "context": "CCSPlayerPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerPawn_GetEyePosition",
+    "normalized": "cbase player pawn get eye position",
+    "value": "189",
+    "module": "server.dll",
+    "context": "CCSObserverPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerPawn_GetEyePosition",
+    "normalized": "cbase player pawn get eye position",
+    "value": "189",
+    "module": "server.dll",
+    "context": "CCSPlayerPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CBasePlayerPawn::NetworkVar_m_skybox3d::vfunc_0",
     "normalized": "cbase player pawn network var m skybox3d vfunc 0",
     "value": "0",
@@ -1128375,6 +1128395,46 @@
     "value": "7",
     "module": "server.dll",
     "context": "CBasePlayerPawn::NetworkVar_m_skybox3d",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerPawn_PhysicsSimulate",
+    "normalized": "cbase player pawn physics simulate",
+    "value": "161",
+    "module": "server.dll",
+    "context": "CCSObserverPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerPawn_PhysicsSimulate",
+    "normalized": "cbase player pawn physics simulate",
+    "value": "161",
+    "module": "server.dll",
+    "context": "CCSPlayerPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerPawn_PrePhysicsSimulate",
+    "normalized": "cbase player pawn pre physics simulate",
+    "value": "353",
+    "module": "server.dll",
+    "context": "CCSObserverPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBasePlayerPawn_PrePhysicsSimulate",
+    "normalized": "cbase player pawn pre physics simulate",
+    "value": "353",
+    "module": "server.dll",
+    "context": "CCSPlayerPawn",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -1137875,6 +1137935,396 @@
     "value": "9",
     "module": "particles.dll",
     "context": "CBaseTrailRenderer",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CBombTarget",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CBuyZone",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CCSMinimapVolume",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CChangeLevel",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CColorCorrectionVolume",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CDynamicNavConnectionsVolume",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CFogTrigger",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CFootstepControl",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CHostageRescueZone",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CHostageRescueZoneShim",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CPostProcessingVolume",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CPrecipitation",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CScriptTriggerHurt",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CScriptTriggerMultiple",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CScriptTriggerOnce",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CScriptTriggerPush",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CServerRagdollTrigger",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTonemapTrigger",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerActiveWeaponDetect",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerBuoyancy",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerCallback",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerDetectBulletFire",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerDetectExplosion",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerFan",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerGameEvent",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerGravity",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerHurt",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerImpact",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerLerpObject",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerLook",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerOnce",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerPhysics",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerProximity",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerPush",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerRemove",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerSave",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerSndSosOpvar",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerSoundscape",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CBaseTrigger_StartTouch",
+    "normalized": "cbase trigger start touch",
+    "value": "150",
+    "module": "server.dll",
+    "context": "CTriggerTeleport",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -1208550,16 +1209000,6 @@
     "raw": ""
   },
   {
-    "name": "CClientInput::vfunc_8",
-    "normalized": "cclient input vfunc 8",
-    "value": "8",
-    "module": "client.dll",
-    "context": "CClientInput",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "CClientInput::vfunc_9",
     "normalized": "cclient input vfunc 9",
     "value": "9",
@@ -1265095,6 +1265535,16 @@
     "value": "99",
     "module": "server.dll",
     "context": "CCSGameRulesProxy",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSGameRules_Think",
+    "normalized": "ccsgame rules think",
+    "value": "4",
+    "module": "server.dll",
+    "context": "CCSGameModeRules_ArmsRace",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -1375560,6 +1376010,16 @@
     "raw": ""
   },
   {
+    "name": "CCSGOInput_ProcessInput",
+    "normalized": "ccsgoinput process input",
+    "value": "4",
+    "module": "client.dll",
+    "context": "CClientInput",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CCSGOInput::vfunc_0",
     "normalized": "ccsgoinput vfunc 0",
     "value": "0",
@@ -1391875,6 +1392335,26 @@
     "value": "4",
     "module": "client.dll",
     "context": "CCSModeManager",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSNavArea_IsValidNavMesh",
+    "normalized": "ccsnav area is valid nav mesh",
+    "value": "32",
+    "module": "server.dll",
+    "context": "CSource2Server",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSNavArea_IsValidNavMesh",
+    "normalized": "ccsnav area is valid nav mesh",
+    "value": "32",
+    "module": "server.dll",
+    "context": "Source2Server001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -1413010,6 +1413490,16 @@
     "raw": ""
   },
   {
+    "name": "CCSPlayerInventory_GetItemInLoadout",
+    "normalized": "ccsplayer inventory get item in loadout",
+    "value": "8",
+    "module": "client.dll",
+    "context": "CCSPlayerInventory",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CCSPlayerInventory::vfunc_0",
     "normalized": "ccsplayer inventory vfunc 0",
     "value": "0",
@@ -1422565,6 +1423055,16 @@
     "value": "9",
     "module": "client.dll",
     "context": "CCSPlayer_WaterServices",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CCSPlayer_WeaponServices_CanUse",
+    "normalized": "ccsplayer weapon services can use",
+    "value": "27",
+    "module": "server.dll",
+    "context": "CCSPlayer_WeaponServices",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -1470853,16 +1471353,6 @@
     "name": "CCvar::vfunc_40",
     "normalized": "ccvar vfunc 40",
     "value": "40",
-    "module": "tier0.dll",
-    "context": "CCvar",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CCvar::vfunc_41",
-    "normalized": "ccvar vfunc 41",
-    "value": "41",
     "module": "tier0.dll",
     "context": "CCvar",
     "source": "interfaces/vtables.json",
@@ -1524280,6 +1524770,66 @@
     "raw": ""
   },
   {
+    "name": "CEconItemView_GetCustomPaintKitIndex",
+    "normalized": "cecon item view get custom paint kit index",
+    "value": "3",
+    "module": "client.dll",
+    "context": "C_AttributeContainer::NetworkVar_m_Item",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEconItemView_GetCustomPaintKitIndex",
+    "normalized": "cecon item view get custom paint kit index",
+    "value": "3",
+    "module": "client.dll",
+    "context": "C_CSGO_TeamPreviewCharacterPosition::NetworkVar_m_agentItem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEconItemView_GetCustomPaintKitIndex",
+    "normalized": "cecon item view get custom paint kit index",
+    "value": "3",
+    "module": "client.dll",
+    "context": "C_CSGO_TeamPreviewCharacterPosition::NetworkVar_m_glovesItem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEconItemView_GetCustomPaintKitIndex",
+    "normalized": "cecon item view get custom paint kit index",
+    "value": "3",
+    "module": "client.dll",
+    "context": "C_CSGO_TeamPreviewCharacterPosition::NetworkVar_m_petItem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEconItemView_GetCustomPaintKitIndex",
+    "normalized": "cecon item view get custom paint kit index",
+    "value": "3",
+    "module": "client.dll",
+    "context": "C_CSGO_TeamPreviewCharacterPosition::NetworkVar_m_weaponItem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEconItemView_GetCustomPaintKitIndex",
+    "normalized": "cecon item view get custom paint kit index",
+    "value": "3",
+    "module": "client.dll",
+    "context": "C_CSPlayerPawn::NetworkVar_m_EconGloves",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CEconItemView::NetworkVar_m_AttributeList::vfunc_0",
     "normalized": "cecon item view network var m attribute list vfunc 0",
     "value": "0",
@@ -1547065,6 +1547615,16 @@
     "value": "5",
     "module": "client.dll",
     "context": "CEntitySubclassVDataBase",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CEntitySystem_AddEntityIOEvent",
+    "normalized": "centity system add entity ioevent",
+    "value": "67",
+    "module": "server.dll",
+    "context": "CVScriptGameSystem",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -1791860,6 +1792420,16 @@
     "raw": ""
   },
   {
+    "name": "CGameClient_ClientCommand",
+    "normalized": "cgame client client command",
+    "value": "46",
+    "module": "engine2.dll",
+    "context": "Source2EngineToServer001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CGameClientExports::vfunc_0",
     "normalized": "cgame client exports vfunc 0",
     "value": "0",
@@ -1795825,6 +1796395,26 @@
     "value": "9",
     "module": "client.dll",
     "context": "CGameEventManager",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGameEventSystem_PostEventAbstract",
+    "normalized": "cgame event system post event abstract",
+    "value": "16",
+    "module": "engine2.dll",
+    "context": "GameEventSystemClientV001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGameEventSystem_PostEventAbstract",
+    "normalized": "cgame event system post event abstract",
+    "value": "16",
+    "module": "engine2.dll",
+    "context": "GameEventSystemServerV001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -1804375,6 +1804965,16 @@
     "value": "9",
     "module": "client.dll",
     "context": "CGameParticleManager",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CGamePlayerEquip_InputTriggerForActivatedPlayer",
+    "normalized": "cgame player equip input trigger for activated player",
+    "value": "147",
+    "module": "server.dll",
+    "context": "CGamePlayerEquip",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -1941840,6 +1942440,26 @@
     "raw": ""
   },
   {
+    "name": "CInputSystem_AttachToWindow",
+    "normalized": "cinput system attach to window",
+    "value": "11",
+    "module": "inputsystem.dll",
+    "context": "CInputSystem",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CInputSystem_AttachToWindow",
+    "normalized": "cinput system attach to window",
+    "value": "11",
+    "module": "inputsystem.dll",
+    "context": "InputSystemVersion001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CInputSystem::vfunc_0",
     "normalized": "cinput system vfunc 0",
     "value": "0",
@@ -1993255,16 +1993875,6 @@
     "value": "9",
     "module": "client.dll",
     "context": "ClientBugBugServic001_Client",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "ClientCommand",
-    "normalized": "client command",
-    "value": "46",
-    "module": "engine2.dll",
-    "context": "Source2EngineToServer001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -2104650,6 +2105260,26 @@
     "raw": ""
   },
   {
+    "name": "CMaterialSystem2_CreateMaterial",
+    "normalized": "cmaterial system2 create material",
+    "value": "30",
+    "module": "materialsystem2.dll",
+    "context": "VMaterialSystem2_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CMaterialSystem2_FrameUpdate",
+    "normalized": "cmaterial system2 frame update",
+    "value": "20",
+    "module": "materialsystem2.dll",
+    "context": "VMaterialSystem2_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CMaterialSystem2AppSystemDict::vfunc_0",
     "normalized": "cmaterial system2app system dict vfunc 0",
     "value": "0",
@@ -2105635,6 +2106265,26 @@
     "value": "9",
     "module": "materialsystem2.dll",
     "context": "CMaterialTypeManager",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CMaterial2_GetMode",
+    "normalized": "cmaterial2 get mode",
+    "value": "5",
+    "module": "materialsystem2.dll",
+    "context": "CMaterial2",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CMaterial2_GetVertexShaderInputSignature",
+    "normalized": "cmaterial2 get vertex shader input signature",
+    "value": "19",
+    "module": "materialsystem2.dll",
+    "context": "CMaterial2",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -2216380,6 +2217030,36 @@
     "raw": ""
   },
   {
+    "name": "CNetworkStringTableContainer_CreateStringTable",
+    "normalized": "cnetwork string table container create string table",
+    "value": "12",
+    "module": "engine2.dll",
+    "context": "Source2EngineToClientStringTable001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CNetworkStringTableContainer_CreateStringTable",
+    "normalized": "cnetwork string table container create string table",
+    "value": "12",
+    "module": "engine2.dll",
+    "context": "Source2EngineToServerStringTable001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CNetworkSystem_Init",
+    "normalized": "cnetwork system init",
+    "value": "51",
+    "module": "networksystem.dll",
+    "context": "NetworkSystemVersion001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CNetworkTransmitComponent::vfunc_0",
     "normalized": "cnetwork transmit component vfunc 0",
     "value": "0",
@@ -2250760,6 +2251440,16 @@
     "raw": ""
   },
   {
+    "name": "CommandCloseOut",
+    "normalized": "command close out",
+    "value": "8",
+    "module": "client.dll",
+    "context": "CClientInput",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "COmniLight::vfunc_0",
     "normalized": "comni light vfunc 0",
     "value": "0",
@@ -2263845,6 +2264535,26 @@
     "value": "2",
     "module": "client.dll",
     "context": "CParticleShadowRenderer",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CParticleSystemMgr_CreateParticleCollection",
+    "normalized": "cparticle system mgr create particle collection",
+    "value": "18",
+    "module": "particles.dll",
+    "context": "ParticleSystemMgr003",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CParticleSystemMgr_FindParticleSystem",
+    "normalized": "cparticle system mgr find particle system",
+    "value": "15",
+    "module": "particles.dll",
+    "context": "ParticleSystemMgr003",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -2460900,6 +2461610,26 @@
     "raw": ""
   },
   {
+    "name": "CPrediction_Update",
+    "normalized": "cprediction update",
+    "value": "11",
+    "module": "client.dll",
+    "context": "CPrediction",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CPrediction_Update",
+    "normalized": "cprediction update",
+    "value": "11",
+    "module": "client.dll",
+    "context": "Source2ClientPrediction001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CPrediction::vfunc_0",
     "normalized": "cprediction vfunc 0",
     "value": "0",
@@ -2516810,46 +2517540,6 @@
     "raw": ""
   },
   {
-    "name": "CreateMaterial",
-    "normalized": "create material",
-    "value": "30",
-    "module": "materialsystem2.dll",
-    "context": "VMaterialSystem2_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CreateParticleCollection",
-    "normalized": "create particle collection",
-    "value": "18",
-    "module": "particles.dll",
-    "context": "ParticleSystemMgr003",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CreateStringTable",
-    "normalized": "create string table",
-    "value": "12",
-    "module": "engine2.dll",
-    "context": "Source2EngineToClientStringTable001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CreateStringTable",
-    "normalized": "create string table",
-    "value": "12",
-    "module": "engine2.dll",
-    "context": "Source2EngineToServerStringTable001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "CRecipientFilter::vfunc_0",
     "normalized": "crecipient filter vfunc 0",
     "value": "0",
@@ -2566070,6 +2566760,16 @@
     "raw": ""
   },
   {
+    "name": "CSceneSystem_FrameUpdate",
+    "normalized": "cscene system frame update",
+    "value": "74",
+    "module": "scenesystem.dll",
+    "context": "SceneSystem_002",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CSchemaAttributeType_Default::vfunc_0",
     "normalized": "cschema attribute type default vfunc 0",
     "value": "0",
@@ -2566720,6 +2567420,16 @@
     "raw": ""
   },
   {
+    "name": "CSchemaSystem_RegisterModuleAndBuiltins",
+    "normalized": "cschema system register module and builtins",
+    "value": "21",
+    "module": "schemasystem.dll",
+    "context": "SchemaSystem_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CSchemaSystemTypeScope::vfunc_0",
     "normalized": "cschema system type scope vfunc 0",
     "value": "0",
@@ -2567065,6 +2567775,16 @@
     "value": "9",
     "module": "schemasystem.dll",
     "context": "CSchemaSystemTypeScope",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSchemaSystem_VerifySchemaBindingConsistency",
+    "normalized": "cschema system verify schema binding consistency",
+    "value": "27",
+    "module": "schemasystem.dll",
+    "context": "SchemaSystem_001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -2625185,6 +2625905,16 @@
     "value": "8",
     "module": "client.dll",
     "context": "CSkeletonInstance::NetworkVar_m_modelState",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CSkeletonInstance_PostDataUpdate",
+    "normalized": "cskeleton instance post data update",
+    "value": "25",
+    "module": "client.dll",
+    "context": "CBodyComponentSkeletonInstance::NetworkVar_m_skeletonInstance",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -2878950,16 +2879680,6 @@
     "raw": ""
   },
   {
-    "name": "CUserCmdBase::vfunc_2",
-    "normalized": "cuser cmd base vfunc 2",
-    "value": "2",
-    "module": "client.dll",
-    "context": "CUserCmdBase",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "CUserCmdBase::vfunc_3",
     "normalized": "cuser cmd base vfunc 3",
     "value": "3",
@@ -2879003,6 +2879723,16 @@
     "name": "CUserCmdBase::vfunc_7",
     "normalized": "cuser cmd base vfunc 7",
     "value": "7",
+    "module": "client.dll",
+    "context": "CUserCmdBase",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CUserCmd_Reset",
+    "normalized": "cuser cmd reset",
+    "value": "2",
     "module": "client.dll",
     "context": "CUserCmdBase",
     "source": "interfaces/vtables.json",
@@ -2903540,8 +2904270,28 @@
     "raw": ""
   },
   {
-    "name": "cvar_find_next",
-    "normalized": "cvar find next",
+    "name": "CvarGetByIndex",
+    "normalized": "cvar get by index",
+    "value": "41",
+    "module": "tier0.dll",
+    "context": "CCvar",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CvarGetByIndex",
+    "normalized": "cvar get by index",
+    "value": "41",
+    "module": "tier0.dll",
+    "context": "VEngineCvar007",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "CvarGetNextIndex",
+    "normalized": "cvar get next index",
     "value": "13",
     "module": "tier0.dll",
     "context": "CCvar",
@@ -2903550,8 +2904300,8 @@
     "raw": ""
   },
   {
-    "name": "cvar_find_next",
-    "normalized": "cvar find next",
+    "name": "CvarGetNextIndex",
+    "normalized": "cvar get next index",
     "value": "13",
     "module": "tier0.dll",
     "context": "VEngineCvar007",
@@ -3106080,16 +3106830,6 @@
     "raw": ""
   },
   {
-    "name": "FindParticleSystem",
-    "normalized": "find particle system",
-    "value": "15",
-    "module": "particles.dll",
-    "context": "ParticleSystemMgr003",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "FireEventClientSide",
     "normalized": "fire event client side",
     "value": "7",
@@ -3107675,36 +3108415,6 @@
     "value": "9",
     "module": "materialsystem2.dll",
     "context": "FontManager_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "FrameUpdate",
-    "normalized": "frame update",
-    "value": "36",
-    "module": "animationsystem.dll",
-    "context": "AnimationSystem_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "FrameUpdate",
-    "normalized": "frame update",
-    "value": "74",
-    "module": "scenesystem.dll",
-    "context": "SceneSystem_002",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "FrameUpdate",
-    "normalized": "frame update",
-    "value": "20",
-    "module": "materialsystem2.dll",
-    "context": "VMaterialSystem2_001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3115860,106 +3116570,6 @@
     "raw": ""
   },
   {
-    "name": "GetCustomPaintKitIndex",
-    "normalized": "get custom paint kit index",
-    "value": "3",
-    "module": "client.dll",
-    "context": "C_AttributeContainer::NetworkVar_m_Item",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetCustomPaintKitIndex",
-    "normalized": "get custom paint kit index",
-    "value": "3",
-    "module": "client.dll",
-    "context": "C_CSGO_TeamPreviewCharacterPosition::NetworkVar_m_agentItem",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetCustomPaintKitIndex",
-    "normalized": "get custom paint kit index",
-    "value": "3",
-    "module": "client.dll",
-    "context": "C_CSGO_TeamPreviewCharacterPosition::NetworkVar_m_glovesItem",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetCustomPaintKitIndex",
-    "normalized": "get custom paint kit index",
-    "value": "3",
-    "module": "client.dll",
-    "context": "C_CSGO_TeamPreviewCharacterPosition::NetworkVar_m_petItem",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetCustomPaintKitIndex",
-    "normalized": "get custom paint kit index",
-    "value": "3",
-    "module": "client.dll",
-    "context": "C_CSGO_TeamPreviewCharacterPosition::NetworkVar_m_weaponItem",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetCustomPaintKitIndex",
-    "normalized": "get custom paint kit index",
-    "value": "3",
-    "module": "client.dll",
-    "context": "C_CSPlayerPawn::NetworkVar_m_EconGloves",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetEyeAngles",
-    "normalized": "get eye angles",
-    "value": "190",
-    "module": "server.dll",
-    "context": "CCSObserverPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetEyeAngles",
-    "normalized": "get eye angles",
-    "value": "190",
-    "module": "server.dll",
-    "context": "CCSPlayerPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetEyePosition",
-    "normalized": "get eye position",
-    "value": "189",
-    "module": "server.dll",
-    "context": "CCSObserverPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetEyePosition",
-    "normalized": "get eye position",
-    "value": "189",
-    "module": "server.dll",
-    "context": "CCSPlayerPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GetInaccuracy",
     "normalized": "get inaccuracy",
     "value": "415",
@@ -3116430,16 +3117040,6 @@
     "raw": ""
   },
   {
-    "name": "GetItemInLoadout",
-    "normalized": "get item in loadout",
-    "value": "8",
-    "module": "client.dll",
-    "context": "CCSPlayerInventory",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "GetLevelName",
     "normalized": "get level name",
     "value": "64",
@@ -3116470,61 +3117070,11 @@
     "raw": ""
   },
   {
-    "name": "GetMode",
-    "normalized": "get mode",
-    "value": "5",
-    "module": "materialsystem2.dll",
-    "context": "CMaterial2",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetName",
-    "normalized": "get name",
-    "value": "1",
-    "module": "client.dll",
-    "context": "CGameEvent",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "get_net_channel",
     "normalized": "get net channel",
     "value": "41",
     "module": "engine2.dll",
     "context": "Source2EngineToClient001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetPlayerController",
-    "normalized": "get player controller",
-    "value": "16",
-    "module": "client.dll",
-    "context": "CGameEvent",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetString",
-    "normalized": "get string",
-    "value": "10",
-    "module": "client.dll",
-    "context": "CGameEvent",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "GetVertexShaderInputSignature",
-    "normalized": "get vertex shader input signature",
-    "value": "19",
-    "module": "materialsystem2.dll",
-    "context": "CMaterial2",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3129490,6 +3130040,36 @@
     "raw": ""
   },
   {
+    "name": "IGameEvent_GetName",
+    "normalized": "igame event get name",
+    "value": "1",
+    "module": "client.dll",
+    "context": "CGameEvent",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "IGameEvent_GetPlayerController",
+    "normalized": "igame event get player controller",
+    "value": "16",
+    "module": "client.dll",
+    "context": "CGameEvent",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "IGameEvent_GetString",
+    "normalized": "igame event get string",
+    "value": "10",
+    "module": "client.dll",
+    "context": "CGameEvent",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "IGameEventListener2::vfunc_0",
     "normalized": "igame event listener2 vfunc 0",
     "value": "0",
@@ -3129505,6 +3130085,16 @@
     "value": "1",
     "module": "client.dll",
     "context": "IGameEventListener2",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "IGameEvent_SetString",
+    "normalized": "igame event set string",
+    "value": "24",
+    "module": "client.dll",
+    "context": "CGameEvent",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3134920,16 +3135510,6 @@
     "raw": ""
   },
   {
-    "name": "Init",
-    "normalized": "init",
-    "value": "51",
-    "module": "networksystem.dll",
-    "context": "NetworkSystemVersion001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "INmRootMotionWarpDebugData::vfunc_0",
     "normalized": "inm root motion warp debug data vfunc 0",
     "value": "0",
@@ -3136945,16 +3137525,6 @@
     "value": "99",
     "module": "inputsystem.dll",
     "context": "InputSystemVersion001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "InputTriggerForActivatedPlayer",
-    "normalized": "input trigger for activated player",
-    "value": "147",
-    "module": "server.dll",
-    "context": "CGamePlayerEquip",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3139565,26 +3140135,6 @@
     "value": "39",
     "module": "engine2.dll",
     "context": "Source2EngineToClient001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "IsValidNavMesh",
-    "normalized": "is valid nav mesh",
-    "value": "32",
-    "module": "server.dll",
-    "context": "CSource2Server",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "IsValidNavMesh",
-    "normalized": "is valid nav mesh",
-    "value": "32",
-    "module": "server.dll",
-    "context": "Source2Server001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3240220,26 +3240770,6 @@
     "raw": ""
   },
   {
-    "name": "PhysicsSimulate",
-    "normalized": "physics simulate",
-    "value": "161",
-    "module": "server.dll",
-    "context": "CCSObserverPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "PhysicsSimulate",
-    "normalized": "physics simulate",
-    "value": "161",
-    "module": "server.dll",
-    "context": "CCSPlayerPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "PickupHostageState::vfunc_0",
     "normalized": "pickup hostage state vfunc 0",
     "value": "0",
@@ -3242700,36 +3243230,6 @@
     "raw": ""
   },
   {
-    "name": "PostDataUpdate",
-    "normalized": "post data update",
-    "value": "25",
-    "module": "client.dll",
-    "context": "CBodyComponentSkeletonInstance::NetworkVar_m_skeletonInstance",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "PostEventAbstract",
-    "normalized": "post event abstract",
-    "value": "16",
-    "module": "engine2.dll",
-    "context": "GameEventSystemClientV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "PostEventAbstract",
-    "normalized": "post event abstract",
-    "value": "16",
-    "module": "engine2.dll",
-    "context": "GameEventSystemServerV001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "PostNetworkDataReceived",
     "normalized": "post network data received",
     "value": "15",
@@ -3242970,26 +3243470,6 @@
     "raw": ""
   },
   {
-    "name": "PrePhysicsSimulate",
-    "normalized": "pre physics simulate",
-    "value": "353",
-    "module": "server.dll",
-    "context": "CCSObserverPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "PrePhysicsSimulate",
-    "normalized": "pre physics simulate",
-    "value": "353",
-    "module": "server.dll",
-    "context": "CCSPlayerPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "PredictionDiffManager001::method_0",
     "normalized": "prediction diff manager001 method 0",
     "value": "0",
@@ -3243145,16 +3243625,6 @@
     "value": "32",
     "module": "materialsystem2.dll",
     "context": "CMaterial2",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "ProcessInput",
-    "normalized": "process input",
-    "value": "4",
-    "module": "client.dll",
-    "context": "CClientInput",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3247915,16 +3248385,6 @@
     "value": "9",
     "module": "animationsystem.dll",
     "context": "Reflection::Object",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "RegisterModuleAndBuiltins",
-    "normalized": "register module and builtins",
-    "value": "21",
-    "module": "schemasystem.dll",
-    "context": "SchemaSystem_001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3258755,16 +3259215,6 @@
     "value": "47",
     "module": "client.dll",
     "context": "CCSPlayer_MovementServices",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "SetString",
-    "normalized": "set string",
-    "value": "24",
-    "module": "client.dll",
-    "context": "CGameEvent",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3281510,396 +3281960,6 @@
     "raw": ""
   },
   {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CBombTarget",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CBuyZone",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CCSMinimapVolume",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CChangeLevel",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CColorCorrectionVolume",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CDynamicNavConnectionsVolume",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CFogTrigger",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CFootstepControl",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CHostageRescueZone",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CHostageRescueZoneShim",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CPostProcessingVolume",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CPrecipitation",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CScriptTriggerHurt",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CScriptTriggerMultiple",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CScriptTriggerOnce",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CScriptTriggerPush",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CServerRagdollTrigger",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTonemapTrigger",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerActiveWeaponDetect",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerBuoyancy",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerCallback",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerDetectBulletFire",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerDetectExplosion",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerFan",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerGameEvent",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerGravity",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerHurt",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerImpact",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerLerpObject",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerLook",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerOnce",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerPhysics",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerProximity",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerPush",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerRemove",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerSave",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerSndSosOpvar",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerSoundscape",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "StartTouch",
-    "normalized": "start touch",
-    "value": "150",
-    "module": "server.dll",
-    "context": "CTriggerTeleport",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "StatsService_001::method_0",
     "normalized": "stats service 001 method 0",
     "value": "0",
@@ -3287610,16 +3287670,6 @@
     "raw": ""
   },
   {
-    "name": "Think",
-    "normalized": "think",
-    "value": "4",
-    "module": "server.dll",
-    "context": "CCSGameModeRules_ArmsRace",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "ThreadPoolTest::CPerFrameTestJob::vfunc_0",
     "normalized": "thread pool test cper frame test job vfunc 0",
     "value": "0",
@@ -3289520,26 +3289570,6 @@
     "raw": ""
   },
   {
-    "name": "Update",
-    "normalized": "update",
-    "value": "11",
-    "module": "client.dll",
-    "context": "CPrediction",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "Update",
-    "normalized": "update",
-    "value": "11",
-    "module": "client.dll",
-    "context": "Source2ClientPrediction001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "UpdateGlobalVars",
     "normalized": "update global vars",
     "value": "11",
@@ -3290450,16 +3290480,6 @@
     "raw": ""
   },
   {
-    "name": "VEngineCvar007::method_41",
-    "normalized": "vengine cvar007 method 41",
-    "value": "41",
-    "module": "tier0.dll",
-    "context": "VEngineCvar007",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "VEngineCvar007::method_42",
     "normalized": "vengine cvar007 method 42",
     "value": "42",
@@ -3290795,16 +3290815,6 @@
     "value": "9",
     "module": "engine2.dll",
     "context": "VENGINE_GAMEUIFUNCS_VERSION005",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "VerifySchemaBindingConsistency",
-    "normalized": "verify schema binding consistency",
-    "value": "27",
-    "module": "schemasystem.dll",
-    "context": "SchemaSystem_001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3297165,16 +3297175,6 @@
     "value": "4",
     "module": "client.dll",
     "context": "WeaponPurchaseTracker_t",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "WeaponServices_CanUse",
-    "normalized": "weapon services can use",
-    "value": "27",
-    "module": "server.dll",
-    "context": "CCSPlayer_WeaponServices",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""

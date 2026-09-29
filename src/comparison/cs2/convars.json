@@ -7722,7 +7722,7 @@
   {
     "name": "cl_promoted_settings_acknowledged",
     "normalized": "cl promoted settings acknowledged",
-    "value": "1:1790657068593",
+    "value": "1:1790699230384",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",

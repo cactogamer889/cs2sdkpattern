@@ -4452,14 +4452,6 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         prototype: "",
     },
     Pattern {
-        name: "create_move",
-        module: "client.dll",
-        needle: "FF FF FF FF 48 8D 05 ?? ?? ?? ?? 48 89 0D ?? ?? ?? ??",
-        resolve: RIPREL_3,
-        extra_off: 40,
-        prototype: "",
-    }, // Tightened: added prologue to disambiguate 61→1 match
-    Pattern {
         name: "csgo_input",
         module: "client.dll",
         needle: "84 C0 74 0C 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??",
@@ -4785,7 +4777,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         name: "handle_view_angles",
         module: "client.dll",
         needle: "FF FF FF FF 48 8D 05 ?? ?? ?? ?? 48 89 0D ?? ?? ?? ??",
-        resolve: RIPREL_3,
+        resolve: RIPREL_7,
         extra_off: 64,
         prototype: "",
     }, // Tightened: added prologue to disambiguate 61→1 match
@@ -6869,7 +6861,6 @@ pub const PATTERN_ALIASES: &[(&str, &[&str])] = &[
     ("AnimTickUpdate", &["AnimSystem_Tick"]),
     ("GetEntityByIndex", &["GetBaseEntity"]),
     ("CalculateInterpolation", &["calculate_interpolation"]),
-    ("handle_view_angles", &["create_move"]),
     ("EconItemViewInvalidateDescription", &["econ_item_view_invalidate_description"]),
     ("EconItemViewRemoveAttribute", &["econ_item_view_remove_attribute"]),
     ("Engine_RunCommand", &["engine_client_cmd"]),
@@ -6884,7 +6875,6 @@ pub const PATTERN_ALIASES: &[(&str, &[&str])] = &[
     ("SetupCmd", &["get_usercmd_base"]),
     ("GetViewAngles", &["get_view_angles", "oGetViewAngles"]),
     ("CalcViewmodel", &["get_viewmodel_offsets"]),
-    ("create_move", &["handle_view_angles", "hkCreateMove.Create"]),
     ("DrawViewPunch2", &["hkGetFOV.Create"]),
     ("LevelInit", &["hkLevelInit.Create"]),
     ("Kv3SetType", &["kv3_alloc"]),
