@@ -1,6 +1,6 @@
 # Patterns index
 
-Total: 850 · found: 850 · missing: 0 · pending dump: 0
+Total: 849 · found: 849 · missing: 0 · pending dump: 0
 
 Regenerate after every dump: `python tools/gen_pattern_index.py`.
 Each entry keeps the exact needle + evidence + last known RVA, so a stale
@@ -3424,7 +3424,7 @@ pattern can be re-derived from bytes instead of starting blind.
 - found · rva `0x16B20` · va `0x7FFB71BC6B20` · resolve `NONE` · extra `0x0`
 - needle: `40 53 55 57 48 81 EC 80 00 00 00`
 
-## scenesystem.dll (32)
+## scenesystem.dll (31)
 
 ### AllocateAttributeList
 - found · rva `0xD3B20` · va `0x7FFB63F83B20` · resolve `NONE` · extra `0x0`
@@ -3516,17 +3516,13 @@ pattern can be re-derived from bytes instead of starting blind.
 - aliases: SS_DrawSkyboxArray, draw_skybox_array
 - needle: `45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55`
 
-### GeneratePrimitives
-- found · rva `0x5BEA0` · va `0x7FFB63F0BEA0` · resolve `NONE` · extra `0x0`
-- aliases: CSceneAnimatableObject::GeneratePrimitives
-- needle: `48 8B C4 4C 89 48 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 53 48 8D 68 E8 48 81 EC 08 01 00 00`
-
 ### GeneratePrimitives_Animated
 - found · rva `0x78170` · va `0x7FFB63F28170` · resolve `NONE` · extra `0x0`
 - needle: `48 8B C4 48 89 58 08 48 89 50 10 55 56 57 41 54 41 55 41 56 41 57 48 81 EC ? ? ? ? 44 0F 29 40 ? 33 F6`
 
 ### GeneratePrimitives_Static
 - found · rva `0x7D7C0` · va `0x7FFB63F2D7C0` · resolve `NONE` · extra `0x0`
+- aliases: CSceneAnimatableObject::GeneratePrimitives
 - needle: `48 8B C4 48 89 58 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 44 0F 29 40`
 
 ### light_data_queue

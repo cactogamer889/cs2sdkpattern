@@ -1,6 +1,6 @@
 {
-  "total_scanned": 850,
-  "found": 850,
+  "total_scanned": 849,
+  "found": 849,
   "missing": 0,
   "modules": [
     "animationsystem.dll",
@@ -1251,20 +1251,6 @@
       "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F",
       "prototype": "",
       "aliases": []
-    },
-    {
-      "name": "GeneratePrimitives",
-      "module": "scenesystem.dll",
-      "resolve": "raw",
-      "va": 140717690240672,
-      "rva": 376480,
-      "pattern": "48 8B C4 4C 89 48 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 53 48 8D 68 E8 48 81 EC 08 01 00 00",
-      "bytes": "48 8B C4 4C 89 48 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 53 48 8D 68",
-      "pattern_synth": "48 8B C4 4C 89 48 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 53 48 8D 68",
-      "prototype": "",
-      "aliases": [
-        "CSceneAnimatableObject::GeneratePrimitives"
-      ]
     },
     {
       "name": "CreateParticleEffect",
@@ -9010,7 +8996,9 @@
       "bytes": "48 8B C4 48 89 58 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 56 57 41 54",
       "pattern_synth": "48 8B C4 48 89 58 20 4C 89 40 18 48 89 50 10 48",
       "prototype": "",
-      "aliases": []
+      "aliases": [
+        "CSceneAnimatableObject::GeneratePrimitives"
+      ]
     },
     {
       "name": "GeneratePrimitives_Animated",

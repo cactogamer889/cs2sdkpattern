@@ -101,7 +101,7 @@
  "pSceneSystem": [
   "SceneSystem_ptr"
  ],
- "GeneratePrimitives": [
+ "GeneratePrimitives_Static": [
   "CSceneAnimatableObject::GeneratePrimitives"
  ],
  "sort_primitives": [

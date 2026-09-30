@@ -844,14 +844,6 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         prototype: "",
     },
     Pattern {
-        name: "GeneratePrimitives",
-        module: "scenesystem.dll",
-        needle: "48 8B C4 4C 89 48 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 53 48 8D 68 E8 48 81 EC 08 01 00 00",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    },
-    Pattern {
         name: "CreateParticleEffect",
         module: "client.dll",
         needle: "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? F3 0F 10 1D ? ? ? ? 41 8B F8 8B DA 4C 8D 05",
@@ -7047,7 +7039,7 @@ pub const PATTERN_ALIASES: &[(&str, &[&str])] = &[
     ("IGameEvent_GetInt64", &["GameEvent_GetInt64"]),
     ("set_info", &["SetInfo"]),
     ("pSceneSystem", &["SceneSystem_ptr"]),
-    ("GeneratePrimitives", &["CSceneAnimatableObject::GeneratePrimitives"]),
+    ("GeneratePrimitives_Static", &["CSceneAnimatableObject::GeneratePrimitives"]),
     ("sort_primitives", &["SortPrimitives", "SS_SortPrimitives"]),
     ("DrawAggregateSceneObjectArray", &["SS_DrawSceneObjectArray", "draw_scene_object_array"]),
     ("draw_scene_object", &["SS_DrawSceneObject", "generate_primitives"]),
