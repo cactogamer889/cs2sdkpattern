@@ -121,7 +121,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "BulkRegenIterator",
         module: "client.dll",
-        needle: "57 48 83 EC 40 0F B6 F9 E8 ? ? ? ? 48 85 C0 0F 84",
+        needle: "40 56 48 83 EC 70 0F B6 F1 E8 ? ? ? ? 48 85 C0 0F 84",
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall sub_18078E570(char a1)",
@@ -1012,7 +1012,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "DrawCrosshair",
         module: "client.dll",
-        needle: "48 8B C4 4C 89 40 18 48 89 50 10 48 89 48 08 55 53 56 57 41 56 48 8D A8 ?? ?? FF FF 48 81 EC F0 08 00 00 4C 89 60 D0 48 8D 35 ?? ?? ?? ??",
+        needle: "48 8B C4 4C 89 40 18 48 89 50 10 48 89 48 08 55 53 56 57 41 55 41 56 41 57 48 8D 6C 24 80 48 81 EC 80 01 00 00 0F 29 78 98 0F 28 C3",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -1894,7 +1894,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "RegenerateWeaponSkin",
         module: "client.dll",
-        needle: "40 55 53 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B 05",
+        needle: "40 55 56 41 57 48 8D 6C 24 B9 48 81 EC D0 00 00 00 48 8B 05",
         resolve: NONE,
         extra_off: 0,
         prototype: "void __fastcall sub_18078C2A0(__int64 a1, char a2)",
@@ -2769,7 +2769,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "CompositeMaterialInputLooseVariable_AddToTail",
         module: "client.dll",
-        needle: "E8 ? ? ? ? 0F 28 B4 24 ? ? ? ? 4C 39 A5",
+        needle: "E8 ? ? ? ? 0F 28 B4 24 ? ? ? ? 4C 39 AD 78",
         resolve: REL32_1,
         extra_off: 0,
         prototype: "",
@@ -3415,7 +3415,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "GetResourceView",
         module: "rendersystemdx11.dll",
-        needle: "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 48 89 4C 24 08 55 41 54 41 55 41 56 41 57 48 8D 6C 24 E0 48 81 EC 20 01 00 00 33 FF 4D 0F BE F8 89 7D 50 45 0F B6 E1 4C 8B 2D B3 0A",
+        needle: "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 48 89 4C 24 08 55 41 54 41 55 41 56 41 57 48 8D 6C 24 E0 48 81 EC 20 01 00 00 33 FF 4D 0F BE F8 89 7D 50 45 0F B6 E1 4C 8B 2D 73 FA",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -4422,7 +4422,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "C_CSWeaponBase_UpdateCompositeMaterialSet",
         module: "client.dll",
-        needle: "40 55 53 41 57 48 8D AC 24 00 FE ? ?",
+        needle: "40 55 56 41 57 48 8D 6C 24 B9 48 81 EC D0",
         resolve: NONE,
         extra_off: 0,
         prototype: "void __fastcall sub_1807C5CA0(__int64 a1, char a2)",
@@ -5703,7 +5703,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "GetSessionSettings",
         module: "client.dll",
-        needle: "48 89 5C 24 ?? 55 48 8B EC 48 83 EC 30 48 8D 05 ?? 46 FB FF",
+        needle: "48 89 5C 24 ?? 55 48 8B EC 48 83 EC 30 48 8D 05 9C 41 FB FF",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6299,7 +6299,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         name: "GetPlayerMVPs",
         module: "client.dll",
         // verified (client.dll 7BE7125C): script-binding registrar names this fn "GetPlayerMVPs"; n=1 @0xFABC80
-        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ?? 48 8B 5C 24 30 B8 FF FF FF FF 48 8B 74 24 38 48 83 C4 20 5F C3 CC CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 40",
+        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ?? 48 8B 5C 24 30 B8 FF FF FF FF 48 8B 74 24 38 48 83 C4 20 5F C3 CC CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 E0",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6984,7 +6984,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "GetBonePositionInPanelSpace",
         module: "client.dll",
-        needle: "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? F3 0F 10 0D 6C 0A E9 00 48 8B F1 0F",
+        needle: "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? F3 0F 10 0D EC 0B E9 00 48 8B F1 0F",
         resolve: NONE,
         extra_off: 0,
         prototype: "",

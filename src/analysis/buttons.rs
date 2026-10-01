@@ -16,15 +16,15 @@ pub type ButtonMap = BTreeMap<String, umem>;
 /// Input-event bind names (stateless elements).
 pub type BindNames = Vec<String>;
 
-/// Input-event name table, build 14186: 24 qword pointers at client.dll
-/// RVA 0x1C97B40 (names in .rdata). Consumers sub_180D04CF0 / sub_180D04E50
+/// Input-event name table, build 14188: 24 qword pointers at client.dll
+/// RVA 0x1C96EA0 (names in .rdata). Consumers sub_180D04CF0 / sub_180D04E50
 /// validate +/-input-event names (V_stricmp_fast loop). 10 of the 24 are
 /// NOT KeyButtons (turnup/turndown/moveup/movedown/klook/strafe/yaw/pitch/
 /// forwardback/rightleft): registered into interface qword_182797920, no
 /// +0x88 chain and no state field, so the KeyButton walker cannot see them
 /// by design (IDA-verified on build 14186).
 pub fn bind_names<P: Process + MemoryView>(process: &mut P) -> Result<BindNames> {
-    const NAME_TABLE_RVA: u64 = 0x1C97B40;
+    const NAME_TABLE_RVA: u64 = 0x1C96EA0;
     const NAME_TABLE_COUNT: u64 = 24;
 
     let module = process.module_by_name("client.dll")?;
