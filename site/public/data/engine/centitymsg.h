@@ -1,4 +1,4 @@
-// centitymsg.h  ·  CS2 build 14186  ·  cs2-sdk.com
+// centitymsg.h  ·  CS2 build 14188  ·  cs2-sdk.com
 // Base entity message — carries a target_entity handle.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
