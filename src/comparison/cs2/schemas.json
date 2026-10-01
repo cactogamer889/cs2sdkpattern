@@ -7492,7 +7492,7 @@
   {
     "name": "m_bBombPlacedAnimation",
     "normalized": "m b bomb placed animation",
-    "value": "4800",
+    "value": "4816",
     "module": "server.dll",
     "context": "CC4",
     "source": "schemas/schemas.json",
@@ -7512,7 +7512,7 @@
   {
     "name": "m_bBombPlanted",
     "normalized": "m b bomb planted",
-    "value": "4843",
+    "value": "4859",
     "module": "server.dll",
     "context": "CC4",
     "source": "schemas/schemas.json",
@@ -7842,7 +7842,7 @@
   {
     "name": "m_bCanBePickedUp",
     "normalized": "m b can be picked up",
-    "value": "4080",
+    "value": "4088",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -10562,7 +10562,7 @@
   {
     "name": "m_bDoValidDroppedPositionCheck",
     "normalized": "m b do valid dropped position check",
-    "value": "4792",
+    "value": "4808",
     "module": "server.dll",
     "context": "CC4",
     "source": "schemas/schemas.json",
@@ -10842,7 +10842,7 @@
   {
     "name": "m_bDroppedNearBuyZone",
     "normalized": "m b dropped near buy zone",
-    "value": "4056",
+    "value": "4060",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -10852,7 +10852,7 @@
   {
     "name": "m_bDroppedNearBuyZone",
     "normalized": "m b dropped near buy zone",
-    "value": "6764",
+    "value": "6768",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -12712,7 +12712,7 @@
   {
     "name": "m_bFirstAttack",
     "normalized": "m b first attack",
-    "value": "4720",
+    "value": "4736",
     "module": "server.dll",
     "context": "CKnife",
     "source": "schemas/schemas.json",
@@ -15552,7 +15552,7 @@
   {
     "name": "m_bInSilentReloadSection",
     "normalized": "m b in silent reload section",
-    "value": "4033",
+    "value": "4037",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -15562,7 +15562,7 @@
   {
     "name": "m_bInSilentReloadSection",
     "normalized": "m b in silent reload section",
-    "value": "6741",
+    "value": "6745",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -16562,7 +16562,7 @@
   {
     "name": "m_bIsHauledBack",
     "normalized": "m b is hauled back",
-    "value": "4024",
+    "value": "4028",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -16572,7 +16572,7 @@
   {
     "name": "m_bIsHauledBack",
     "normalized": "m b is hauled back",
-    "value": "6732",
+    "value": "6736",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -16592,7 +16592,7 @@
   {
     "name": "m_bIsHeldByPlayer",
     "normalized": "m b is held by player",
-    "value": "4721",
+    "value": "4737",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -17022,7 +17022,7 @@
   {
     "name": "m_bIsPlantingViaUse",
     "normalized": "m b is planting via use",
-    "value": "4801",
+    "value": "4817",
     "module": "server.dll",
     "context": "CC4",
     "source": "schemas/schemas.json",
@@ -17822,7 +17822,7 @@
   {
     "name": "m_bJumpThrow",
     "normalized": "m b jump throw",
-    "value": "4723",
+    "value": "4739",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -17862,7 +17862,7 @@
   {
     "name": "m_bJustPulledPin",
     "normalized": "m b just pulled pin",
-    "value": "4744",
+    "value": "4760",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -19112,7 +19112,7 @@
   {
     "name": "m_bMagazineRemoved",
     "normalized": "m b magazine removed",
-    "value": "4752",
+    "value": "4768",
     "module": "server.dll",
     "context": "CWeaponCZ75a",
     "source": "schemas/schemas.json",
@@ -19722,7 +19722,7 @@
   {
     "name": "m_bNeedsBoltAction",
     "normalized": "m b needs bolt action",
-    "value": "4741",
+    "value": "4757",
     "module": "server.dll",
     "context": "CCSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -21582,7 +21582,7 @@
   {
     "name": "m_bPinPulled",
     "normalized": "m b pin pulled",
-    "value": "4722",
+    "value": "4738",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -21752,7 +21752,7 @@
   {
     "name": "m_bPlayedArmingBeeps",
     "normalized": "m b played arming beeps",
-    "value": "4836",
+    "value": "4852",
     "module": "server.dll",
     "context": "CC4",
     "source": "schemas/schemas.json",
@@ -22892,7 +22892,7 @@
   {
     "name": "m_bRedraw",
     "normalized": "m b redraw",
-    "value": "4720",
+    "value": "4736",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -22902,7 +22902,7 @@
   {
     "name": "m_bRedraw",
     "normalized": "m b redraw",
-    "value": "4721",
+    "value": "4737",
     "module": "server.dll",
     "context": "CWeaponBaseItem",
     "source": "schemas/schemas.json",
@@ -22982,7 +22982,7 @@
   {
     "name": "m_bReloadHeldSinceStart",
     "normalized": "m b reload held since start",
-    "value": "4040",
+    "value": "4044",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -22992,7 +22992,7 @@
   {
     "name": "m_bReloadHeldSinceStart",
     "normalized": "m b reload held since start",
-    "value": "6748",
+    "value": "6752",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -24402,7 +24402,7 @@
   {
     "name": "m_bSequenceInProgress",
     "normalized": "m b sequence in progress",
-    "value": "4720",
+    "value": "4736",
     "module": "server.dll",
     "context": "CWeaponBaseItem",
     "source": "schemas/schemas.json",
@@ -25192,7 +25192,7 @@
   {
     "name": "m_bSilencerOn",
     "normalized": "m b silencer on",
-    "value": "4025",
+    "value": "4029",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -25202,7 +25202,7 @@
   {
     "name": "m_bSilencerOn",
     "normalized": "m b silencer on",
-    "value": "6733",
+    "value": "6737",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -25212,7 +25212,7 @@
   {
     "name": "m_bSilentReloadStatCounted",
     "normalized": "m b silent reload stat counted",
-    "value": "4034",
+    "value": "4038",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -25222,7 +25222,7 @@
   {
     "name": "m_bSilentReloadStatPending",
     "normalized": "m b silent reload stat pending",
-    "value": "4035",
+    "value": "4039",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -25272,7 +25272,7 @@
   {
     "name": "m_bSkillBoltInterruptAvailable",
     "normalized": "m b skill bolt interrupt available",
-    "value": "4750",
+    "value": "4766",
     "module": "server.dll",
     "context": "CCSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -25282,7 +25282,7 @@
   {
     "name": "m_bSkillBoltLiftedFireKey",
     "normalized": "m b skill bolt lifted fire key",
-    "value": "4751",
+    "value": "4767",
     "module": "server.dll",
     "context": "CCSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -25292,7 +25292,7 @@
   {
     "name": "m_bSkillReloadAvailable",
     "normalized": "m b skill reload available",
-    "value": "4748",
+    "value": "4764",
     "module": "server.dll",
     "context": "CCSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -25302,7 +25302,7 @@
   {
     "name": "m_bSkillReloadLiftedReloadKey",
     "normalized": "m b skill reload lifted reload key",
-    "value": "4749",
+    "value": "4765",
     "module": "server.dll",
     "context": "CCSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -26032,7 +26032,7 @@
   {
     "name": "m_bStartedArming",
     "normalized": "m b started arming",
-    "value": "4793",
+    "value": "4809",
     "module": "server.dll",
     "context": "CC4",
     "source": "schemas/schemas.json",
@@ -26092,7 +26092,7 @@
   {
     "name": "m_bStealthy",
     "normalized": "m b stealthy",
-    "value": "4032",
+    "value": "4036",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -26102,7 +26102,7 @@
   {
     "name": "m_bStealthy",
     "normalized": "m b stealthy",
-    "value": "6740",
+    "value": "6744",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -26982,7 +26982,7 @@
   {
     "name": "m_bThrowAnimating",
     "normalized": "m b throw animating",
-    "value": "4724",
+    "value": "4740",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -27792,7 +27792,7 @@
   {
     "name": "m_bUseCanOverrideNextOwnerTouchTime",
     "normalized": "m b use can override next owner touch time",
-    "value": "4081",
+    "value": "4089",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -29002,7 +29002,7 @@
   {
     "name": "m_bWasActiveWeaponWhenDropped",
     "normalized": "m b was active weapon when dropped",
-    "value": "4108",
+    "value": "4116",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -29092,7 +29092,7 @@
   {
     "name": "m_bWasOwnedByCT",
     "normalized": "m b was owned by ct",
-    "value": "4148",
+    "value": "4156",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -29112,7 +29112,7 @@
   {
     "name": "m_bWasOwnedByTerrorist",
     "normalized": "m b was owned by terrorist",
-    "value": "4149",
+    "value": "4157",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -35422,7 +35422,7 @@
   {
     "name": "m_donated",
     "normalized": "m donated",
-    "value": "4140",
+    "value": "4148",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -38312,7 +38312,7 @@
   {
     "name": "m_entitySpottedState",
     "normalized": "m entity spotted state",
-    "value": "4808",
+    "value": "4824",
     "module": "server.dll",
     "context": "CC4",
     "source": "schemas/schemas.json",
@@ -39342,7 +39342,7 @@
   {
     "name": "m_fArmedTime",
     "normalized": "m f armed time",
-    "value": "4796",
+    "value": "4812",
     "module": "server.dll",
     "context": "CC4",
     "source": "schemas/schemas.json",
@@ -39512,7 +39512,7 @@
   {
     "name": "m_fDropTime",
     "normalized": "m f drop time",
-    "value": "4736",
+    "value": "4752",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -39722,7 +39722,7 @@
   {
     "name": "m_fFireTime",
     "normalized": "m f fire time",
-    "value": "4752",
+    "value": "4768",
     "module": "server.dll",
     "context": "CWeaponTaser",
     "source": "schemas/schemas.json",
@@ -40082,7 +40082,7 @@
   {
     "name": "m_fLastShotTime",
     "normalized": "m f last shot time",
-    "value": "4144",
+    "value": "4152",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -40522,7 +40522,7 @@
   {
     "name": "m_fPinPullTime",
     "normalized": "m f pin pull time",
-    "value": "4740",
+    "value": "4756",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -41062,7 +41062,7 @@
   {
     "name": "m_fThrowTime",
     "normalized": "m f throw time",
-    "value": "4728",
+    "value": "4744",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -42895,6 +42895,26 @@
     "value": "24",
     "module": "soundsystem.dll",
     "context": "CSosGroupActionMemberCountEnvelopeSchema",
+    "source": "schemas/schemas.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "m_flAttackHoldStartTime",
+    "normalized": "m fl attack hold start time",
+    "value": "4016",
+    "module": "server.dll",
+    "context": "CCSWeaponBase",
+    "source": "schemas/schemas.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "m_flAttackHoldStartTime",
+    "normalized": "m fl attack hold start time",
+    "value": "6724",
+    "module": "client.dll",
+    "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
     "line": 0,
     "raw": ""
@@ -48252,7 +48272,7 @@
   {
     "name": "m_flDroppedAtTime",
     "normalized": "m fl dropped at time",
-    "value": "4016",
+    "value": "4020",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -48262,7 +48282,7 @@
   {
     "name": "m_flDroppedAtTime",
     "normalized": "m fl dropped at time",
-    "value": "6724",
+    "value": "6728",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -56102,7 +56122,7 @@
   {
     "name": "m_flLastLOSTraceFailureTime",
     "normalized": "m fl last lostrace failure time",
-    "value": "4268",
+    "value": "4284",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -56232,7 +56252,7 @@
   {
     "name": "m_flLastShakeTime",
     "normalized": "m fl last shake time",
-    "value": "4288",
+    "value": "4304",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -60672,7 +60692,7 @@
   {
     "name": "m_flNextAttackRenderTimeOffset",
     "normalized": "m fl next attack render time offset",
-    "value": "4060",
+    "value": "4064",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -60682,7 +60702,7 @@
   {
     "name": "m_flNextAttackRenderTimeOffset",
     "normalized": "m fl next attack render time offset",
-    "value": "6768",
+    "value": "6772",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -60752,7 +60772,7 @@
   {
     "name": "m_flNextHoldFrac",
     "normalized": "m fl next hold frac",
-    "value": "4752",
+    "value": "4768",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -70302,7 +70322,7 @@
   {
     "name": "m_flStealthHoldStartTime",
     "normalized": "m fl stealth hold start time",
-    "value": "4036",
+    "value": "4040",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -70312,7 +70332,7 @@
   {
     "name": "m_flStealthHoldStartTime",
     "normalized": "m fl stealth hold start time",
-    "value": "6744",
+    "value": "6748",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -71202,7 +71222,7 @@
   {
     "name": "m_flThrowStrength",
     "normalized": "m fl throw strength",
-    "value": "4732",
+    "value": "4748",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -71552,7 +71572,7 @@
   {
     "name": "m_flTimeSilencerSwitchComplete",
     "normalized": "m fl time silencer switch complete",
-    "value": "4028",
+    "value": "4032",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -71562,7 +71582,7 @@
   {
     "name": "m_flTimeSilencerSwitchComplete",
     "normalized": "m fl time silencer switch complete",
-    "value": "6736",
+    "value": "6740",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -73452,7 +73472,7 @@
   {
     "name": "m_flWatTickOffset",
     "normalized": "m fl wat tick offset",
-    "value": "4272",
+    "value": "4288",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -73592,7 +73612,7 @@
   {
     "name": "m_flWeaponActionPlaybackRate",
     "normalized": "m fl weapon action playback rate",
-    "value": "4044",
+    "value": "4048",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -73602,7 +73622,7 @@
   {
     "name": "m_flWeaponActionPlaybackRate",
     "normalized": "m fl weapon action playback rate",
-    "value": "6752",
+    "value": "6756",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -80242,7 +80262,7 @@
   {
     "name": "m_hPrevOwner",
     "normalized": "m h prev owner",
-    "value": "4100",
+    "value": "4108",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -81102,7 +81122,7 @@
   {
     "name": "m_hSwitchToWeaponAfterThrow",
     "normalized": "m h switch to weapon after throw",
-    "value": "4756",
+    "value": "4772",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -82692,7 +82712,7 @@
   {
     "name": "m_iBurstShotsRemaining",
     "normalized": "m i burst shots remaining",
-    "value": "4724",
+    "value": "4740",
     "module": "server.dll",
     "context": "CCSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -84282,7 +84302,7 @@
   {
     "name": "m_iIronSightMode",
     "normalized": "m i iron sight mode",
-    "value": "4264",
+    "value": "4280",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -84852,7 +84872,7 @@
   {
     "name": "m_iMostRecentTeamNumber",
     "normalized": "m i most recent team number",
-    "value": "4052",
+    "value": "4056",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -84862,7 +84882,7 @@
   {
     "name": "m_iMostRecentTeamNumber",
     "normalized": "m i most recent team number",
-    "value": "6760",
+    "value": "6764",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -85352,7 +85372,7 @@
   {
     "name": "m_iOriginalTeamNumber",
     "normalized": "m i original team number",
-    "value": "4048",
+    "value": "4052",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -85362,7 +85382,7 @@
   {
     "name": "m_iOriginalTeamNumber",
     "normalized": "m i original team number",
-    "value": "6756",
+    "value": "6760",
     "module": "client.dll",
     "context": "C_CSWeaponBase",
     "source": "schemas/schemas.json",
@@ -87132,7 +87152,7 @@
   {
     "name": "m_inPrecache",
     "normalized": "m in precache",
-    "value": "4740",
+    "value": "4756",
     "module": "server.dll",
     "context": "CCSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -88182,7 +88202,7 @@
   {
     "name": "m_IronSightController",
     "normalized": "m iron sight controller",
-    "value": "4240",
+    "value": "4256",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -100752,7 +100772,7 @@
   {
     "name": "m_nDropTick",
     "normalized": "m n drop tick",
-    "value": "4104",
+    "value": "4112",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -107032,7 +107052,7 @@
   {
     "name": "m_nLastAttackTick",
     "normalized": "m n last attack tick",
-    "value": "4756",
+    "value": "4772",
     "module": "server.dll",
     "context": "CWeaponTaser",
     "source": "schemas/schemas.json",
@@ -109392,7 +109412,7 @@
   {
     "name": "m_nNextHoldTick",
     "normalized": "m n next hold tick",
-    "value": "4748",
+    "value": "4764",
     "module": "server.dll",
     "context": "CBaseCSGrenade",
     "source": "schemas/schemas.json",
@@ -113192,7 +113212,7 @@
   {
     "name": "m_nRevolverCylinderIdx",
     "normalized": "m n revolver cylinder idx",
-    "value": "4744",
+    "value": "4760",
     "module": "server.dll",
     "context": "CCSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -115582,7 +115602,7 @@
   {
     "name": "m_nSpotRules",
     "normalized": "m n spot rules",
-    "value": "4832",
+    "value": "4848",
     "module": "server.dll",
     "context": "CC4",
     "source": "schemas/schemas.json",
@@ -120302,7 +120322,7 @@
   {
     "name": "m_nextOwnerTouchTime",
     "normalized": "m next owner touch time",
-    "value": "4084",
+    "value": "4092",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -120312,7 +120332,7 @@
   {
     "name": "m_nextPrevOwnerTouchTime",
     "normalized": "m next prev owner touch time",
-    "value": "4088",
+    "value": "4096",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -120322,7 +120342,7 @@
   {
     "name": "m_nextPrevOwnerUseTime",
     "normalized": "m next prev owner use time",
-    "value": "4096",
+    "value": "4104",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -120952,7 +120972,7 @@
   {
     "name": "m_numRemoveUnownedWeaponThink",
     "normalized": "m num remove unowned weapon think",
-    "value": "4152",
+    "value": "4160",
     "module": "server.dll",
     "context": "CCSWeaponBase",
     "source": "schemas/schemas.json",
@@ -135312,7 +135332,7 @@
   {
     "name": "m_silencedModelIndex",
     "normalized": "m silenced model index",
-    "value": "4736",
+    "value": "4752",
     "module": "server.dll",
     "context": "CCSWeaponBaseGun",
     "source": "schemas/schemas.json",
@@ -150902,7 +150922,7 @@
   {
     "name": "m_vecLastValidDroppedPosition",
     "normalized": "m vec last valid dropped position",
-    "value": "4780",
+    "value": "4796",
     "module": "server.dll",
     "context": "CC4",
     "source": "schemas/schemas.json",
@@ -150912,7 +150932,7 @@
   {
     "name": "m_vecLastValidPlayerHeldPosition",
     "normalized": "m vec last valid player held position",
-    "value": "4768",
+    "value": "4784",
     "module": "server.dll",
     "context": "CC4",
     "source": "schemas/schemas.json",
@@ -155612,7 +155632,7 @@
   {
     "name": "m_zoomLevel",
     "normalized": "m zoom level",
-    "value": "4720",
+    "value": "4736",
     "module": "server.dll",
     "context": "CCSWeaponBaseGun",
     "source": "schemas/schemas.json",
