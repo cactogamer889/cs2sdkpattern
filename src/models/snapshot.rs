@@ -206,7 +206,10 @@ impl SdkSnapshot {
     pub fn validate(&self) -> Result<(), Vec<String>> {
         let mut errors = Vec::new();
         if self.schema_version != SNAPSHOT_SCHEMA_VERSION {
-            errors.push(format!("unsupported snapshot schema {}", self.schema_version));
+            errors.push(format!(
+                "unsupported snapshot schema {}",
+                self.schema_version
+            ));
         }
         let mut ids = BTreeSet::new();
         for symbol in &self.symbols {
@@ -218,13 +221,23 @@ impl SdkSnapshot {
         }
         for relation in &self.relations {
             if !ids.contains(relation.from.as_str()) {
-                errors.push(format!("relation references missing source '{}'", relation.from));
+                errors.push(format!(
+                    "relation references missing source '{}'",
+                    relation.from
+                ));
             }
             if !ids.contains(relation.to.as_str()) {
-                errors.push(format!("relation references missing target '{}'", relation.to));
+                errors.push(format!(
+                    "relation references missing target '{}'",
+                    relation.to
+                ));
             }
         }
-        if errors.is_empty() { Ok(()) } else { Err(errors) }
+        if errors.is_empty() {
+            Ok(())
+        } else {
+            Err(errors)
+        }
     }
 }
 

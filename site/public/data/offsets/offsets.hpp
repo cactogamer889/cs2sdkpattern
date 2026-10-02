@@ -50,7 +50,7 @@ namespace offsets {
         constexpr std::ptrdiff_t ViewRender = 0x2565D20;
         constexpr std::ptrdiff_t WeaponC4 = 0x24C4A90;
         constexpr std::ptrdiff_t csgo_input = 0x2576150;
-        constexpr std::ptrdiff_t dynamic_light_manager = 0x1599D7AF;
+        constexpr std::ptrdiff_t dynamic_light_manager = 0x1C435E0;
         constexpr std::ptrdiff_t entity_list = 0x23B67F0;
         constexpr std::ptrdiff_t game_entity_system = 0x2715818;
         constexpr std::ptrdiff_t game_event_get_controller = 0x1C2E860;
@@ -94,9 +94,7 @@ namespace offsets {
         constexpr std::ptrdiff_t prediction_seed = 0x21BF2B0;
         constexpr std::ptrdiff_t prediction_state = 0x2546BC0;
         constexpr std::ptrdiff_t process_input_event = 0x1C5E060;
-        constexpr std::ptrdiff_t remove_entity = 0xFFFFFFFFCA27002F;
         constexpr std::ptrdiff_t render_game_system_storage = 0x23B8358;
-        constexpr std::ptrdiff_t simulation_player = 0x8F11B60;
         constexpr std::ptrdiff_t view_matrix = 0x2566910;
         constexpr std::ptrdiff_t weapon_recoil_data = 0x2215728;
     }
@@ -205,7 +203,7 @@ namespace offsets {
         constexpr std::ptrdiff_t NetworkMessagesVersion001 = 0x2A3F10;
         constexpr std::ptrdiff_t NetworkSystemVersion001 = 0x2911A0;
         constexpr std::ptrdiff_t SerializedEntitiesVersion001 = 0x291290;
-        constexpr std::ptrdiff_t pNetworkSystem = 0x416391DE;
+        constexpr std::ptrdiff_t pNetworkSystem = 0x275840;
     }
     namespace panorama {
         constexpr std::ptrdiff_t PanoramaUIEngine001 = 0x586F60;
@@ -266,7 +264,7 @@ namespace offsets {
         constexpr std::ptrdiff_t SoundSystem001 = 0x535350;
         constexpr std::ptrdiff_t SoundSystem_engineViewData = 0x7C;
         constexpr std::ptrdiff_t VMixEditTool001 = 0x5943D7F;
-        constexpr std::ptrdiff_t pSoundChannels = 0xFFFFFFFF837B97EB;
+        constexpr std::ptrdiff_t pSoundChannels = 0x5CD728;
         constexpr std::ptrdiff_t pSoundSystem = 0x535350;
     }
     namespace steamaudio {

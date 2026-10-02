@@ -1,4 +1,4 @@
-﻿//! Shared helpers for the new SDK-style emitters.
+//! Shared helpers for the new SDK-style emitters.
 //!
 //! These are intentionally tiny and dependency-free so the new emitter
 //! files (`sdk_classes`, `netvars`, `interfaces_sdk`, `amalgamation`)
@@ -16,7 +16,11 @@ pub fn slugify(input: &str) -> String {
             s.push('_');
         }
     }
-    if s.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) {
+    if s.chars()
+        .next()
+        .map(|c| c.is_ascii_digit())
+        .unwrap_or(false)
+    {
         s.insert(0, '_');
     }
     s
@@ -40,7 +44,11 @@ pub fn type_ident(input: &str) -> String {
     if s.is_empty() {
         return "anonymous".to_string();
     }
-    if s.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) {
+    if s.chars()
+        .next()
+        .map(|c| c.is_ascii_digit())
+        .unwrap_or(false)
+    {
         s.insert(0, '_');
     }
     s
@@ -61,7 +69,11 @@ pub fn sanitize_ident(raw: &str) -> String {
             s.push('_');
         }
     }
-    if s.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) {
+    if s.chars()
+        .next()
+        .map(|c| c.is_ascii_digit())
+        .unwrap_or(false)
+    {
         s.insert(0, '_');
     }
     s

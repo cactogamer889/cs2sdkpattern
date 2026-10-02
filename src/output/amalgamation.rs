@@ -1,4 +1,4 @@
-﻿//! Single-include amalgamation header(s).
+//! Single-include amalgamation header(s).
 //!
 //! For internal cheats it's enormously useful to have one file you can
 //! `#include` (or one Rust module you can copy in) that pulls in
@@ -33,7 +33,9 @@ pub fn render_hpp(sdk_modules: &[String], build_number: Option<u32>) -> String {
     s.push_str("//     #include <cs2.hpp>\n\n");
     s.push_str("#pragma once\n\n");
     if let Some(bn) = build_number {
-        s.push_str(&format!("inline constexpr unsigned int CS2_BUILD = {bn};\n\n"));
+        s.push_str(&format!(
+            "inline constexpr unsigned int CS2_BUILD = {bn};\n\n"
+        ));
     }
     s.push_str("#include \"macros.hpp\"\n\n");
     s.push_str("// Per-module schema classes\n");

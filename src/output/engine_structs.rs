@@ -65,10 +65,30 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "embedded in many network messages",
         fields: &[
-            EField { name: "x", offset: HDR, ty: "float", note: "has-bit 0" },
-            EField { name: "y", offset: HDR + 4, ty: "float", note: "has-bit 1" },
-            EField { name: "z", offset: HDR + 8, ty: "float", note: "has-bit 2" },
-            EField { name: "w", offset: HDR + 12, ty: "float", note: "has-bit 3" },
+            EField {
+                name: "x",
+                offset: HDR,
+                ty: "float",
+                note: "has-bit 0",
+            },
+            EField {
+                name: "y",
+                offset: HDR + 4,
+                ty: "float",
+                note: "has-bit 1",
+            },
+            EField {
+                name: "z",
+                offset: HDR + 8,
+                ty: "float",
+                note: "has-bit 2",
+            },
+            EField {
+                name: "w",
+                offset: HDR + 12,
+                ty: "float",
+                note: "has-bit 3",
+            },
         ],
         functions: &[],
     },
@@ -80,8 +100,18 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "embedded in protobuf messages",
         fields: &[
-            EField { name: "x", offset: HDR, ty: "float", note: "has-bit 0" },
-            EField { name: "y", offset: HDR + 4, ty: "float", note: "has-bit 1" },
+            EField {
+                name: "x",
+                offset: HDR,
+                ty: "float",
+                note: "has-bit 0",
+            },
+            EField {
+                name: "y",
+                offset: HDR + 4,
+                ty: "float",
+                note: "has-bit 1",
+            },
         ],
         functions: &[],
     },
@@ -93,9 +123,24 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "embedded in CBaseUserCmdPB.viewangles, CSGOInputHistoryEntryPB.view_angles",
         fields: &[
-            EField { name: "x", offset: HDR, ty: "float", note: "has-bit 0 — pitch" },
-            EField { name: "y", offset: HDR + 4, ty: "float", note: "has-bit 1 — yaw" },
-            EField { name: "z", offset: HDR + 8, ty: "float", note: "has-bit 2 — roll" },
+            EField {
+                name: "x",
+                offset: HDR,
+                ty: "float",
+                note: "has-bit 0 — pitch",
+            },
+            EField {
+                name: "y",
+                offset: HDR + 4,
+                ty: "float",
+                note: "has-bit 1 — yaw",
+            },
+            EField {
+                name: "z",
+                offset: HDR + 8,
+                ty: "float",
+                note: "has-bit 2 — roll",
+            },
         ],
         functions: &[],
     },
@@ -107,10 +152,30 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "embedded in CMsgTransform.orientation",
         fields: &[
-            EField { name: "x", offset: HDR, ty: "float", note: "has-bit 0" },
-            EField { name: "y", offset: HDR + 4, ty: "float", note: "has-bit 1" },
-            EField { name: "z", offset: HDR + 8, ty: "float", note: "has-bit 2" },
-            EField { name: "w", offset: HDR + 12, ty: "float", note: "has-bit 3" },
+            EField {
+                name: "x",
+                offset: HDR,
+                ty: "float",
+                note: "has-bit 0",
+            },
+            EField {
+                name: "y",
+                offset: HDR + 4,
+                ty: "float",
+                note: "has-bit 1",
+            },
+            EField {
+                name: "z",
+                offset: HDR + 8,
+                ty: "float",
+                note: "has-bit 2",
+            },
+            EField {
+                name: "w",
+                offset: HDR + 12,
+                ty: "float",
+                note: "has-bit 3",
+            },
         ],
         functions: &[],
     },
@@ -122,9 +187,24 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "embedded in spawn group load messages",
         fields: &[
-            EField { name: "position",    offset: HDR,      ty: "CMsgVector*",     note: "has-bit 0" },
-            EField { name: "orientation", offset: HDR + 8,  ty: "CMsgQuaternion*", note: "has-bit 1" },
-            EField { name: "scale",       offset: HDR + 16, ty: "float",           note: "has-bit 2" },
+            EField {
+                name: "position",
+                offset: HDR,
+                ty: "CMsgVector*",
+                note: "has-bit 0",
+            },
+            EField {
+                name: "orientation",
+                offset: HDR + 8,
+                ty: "CMsgQuaternion*",
+                note: "has-bit 1",
+            },
+            EField {
+                name: "scale",
+                offset: HDR + 16,
+                ty: "float",
+                note: "has-bit 2",
+            },
         ],
         functions: &[],
     },
@@ -136,10 +216,30 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "embedded in CNETMsg_DebugOverlay.colors",
         fields: &[
-            EField { name: "r", offset: HDR,      ty: "int32", note: "has-bit 0" },
-            EField { name: "g", offset: HDR + 4,  ty: "int32", note: "has-bit 1" },
-            EField { name: "b", offset: HDR + 8,  ty: "int32", note: "has-bit 2" },
-            EField { name: "a", offset: HDR + 12, ty: "int32", note: "has-bit 3" },
+            EField {
+                name: "r",
+                offset: HDR,
+                ty: "int32",
+                note: "has-bit 0",
+            },
+            EField {
+                name: "g",
+                offset: HDR + 4,
+                ty: "int32",
+                note: "has-bit 1",
+            },
+            EField {
+                name: "b",
+                offset: HDR + 8,
+                ty: "int32",
+                note: "has-bit 2",
+            },
+            EField {
+                name: "a",
+                offset: HDR + 12,
+                ty: "int32",
+                note: "has-bit 3",
+            },
         ],
         functions: &[],
     },
@@ -151,12 +251,42 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "embedded in CSVCMsg_CmdKeyValues / game event lists",
         fields: &[
-            EField { name: "name",       offset: HDR,      ty: "string_t*", note: "has-bit 0 — string" },
-            EField { name: "xuid",       offset: HDR + 8,  ty: "uint64",    note: "has-bit 1 — fixed64" },
-            EField { name: "steamid",    offset: HDR + 16, ty: "uint64",    note: "has-bit 2 — fixed64" },
-            EField { name: "userid",     offset: HDR + 24, ty: "int32",     note: "has-bit 3 — int32" },
-            EField { name: "fakeplayer", offset: HDR + 28, ty: "bool",      note: "has-bit 4 — bool" },
-            EField { name: "ishltv",     offset: HDR + 29, ty: "bool",      note: "has-bit 5 — bool" },
+            EField {
+                name: "name",
+                offset: HDR,
+                ty: "string_t*",
+                note: "has-bit 0 — string",
+            },
+            EField {
+                name: "xuid",
+                offset: HDR + 8,
+                ty: "uint64",
+                note: "has-bit 1 — fixed64",
+            },
+            EField {
+                name: "steamid",
+                offset: HDR + 16,
+                ty: "uint64",
+                note: "has-bit 2 — fixed64",
+            },
+            EField {
+                name: "userid",
+                offset: HDR + 24,
+                ty: "int32",
+                note: "has-bit 3 — int32",
+            },
+            EField {
+                name: "fakeplayer",
+                offset: HDR + 28,
+                ty: "bool",
+                note: "has-bit 4 — bool",
+            },
+            EField {
+                name: "ishltv",
+                offset: HDR + 29,
+                ty: "bool",
+                note: "has-bit 5 — bool",
+            },
         ],
         functions: &[],
     },
@@ -167,12 +297,14 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         desc: "Base entity message — carries a target_entity handle.",
         instance_pattern: None,
         instance_note: "base of entity-targeted protobuf messages",
-        fields: &[
-            EField { name: "target_entity", offset: HDR, ty: "uint32", note: "has-bit 0 — uint32" },
-        ],
+        fields: &[EField {
+            name: "target_entity",
+            offset: HDR,
+            ty: "uint32",
+            note: "has-bit 0 — uint32",
+        }],
         functions: &[],
     },
-
     // ─────────────────────────────────────────────────────────────
     //  B. CMsg_CVars + CMsg_CVars.CVar (SetConVar payload)
     // ─────────────────────────────────────────────────────────────
@@ -183,9 +315,12 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         desc: "Container of console-variable key/value pairs. Carried by CNETMsg_SetConVar.",
         instance_pattern: None,
         instance_note: "CNETMsg_SetConVar.convars → +0x18",
-        fields: &[
-            EField { name: "cvars", offset: HDR, ty: "RepeatedPtrField<CMsg_CVars.CVar>", note: "has-bit 0" },
-        ],
+        fields: &[EField {
+            name: "cvars",
+            offset: HDR,
+            ty: "RepeatedPtrField<CMsg_CVars.CVar>",
+            note: "has-bit 0",
+        }],
         functions: &[],
     },
     EStruct {
@@ -195,12 +330,14 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         desc: "Single console variable name/value pair inside CMsg_CVars.cvars. No has-bits (proto3 sub-message).",
         instance_pattern: None,
         instance_note: "element of CMsg_CVars.cvars",
-        fields: &[
-            EField { name: "name", offset: 0x10, ty: "string_t*", note: "string — no has-bit" },
-        ],
+        fields: &[EField {
+            name: "name",
+            offset: 0x10,
+            ty: "string_t*",
+            note: "string — no has-bit",
+        }],
         functions: &[],
     },
-
     // ═══════════════════════════════════════════════════════════════
     //  C. CNETMsg_* — Network-layer messages (client → server, server → client)
     // ═══════════════════════════════════════════════════════════════
@@ -221,9 +358,12 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         desc: "Split-screen user notification. Tells which local slot a subsequent message applies to.",
         instance_pattern: None,
         instance_note: "sent when splitscreen context changes",
-        fields: &[
-            EField { name: "slot", offset: HDR, ty: "int32", note: "has-bit 0 — slot index" },
-        ],
+        fields: &[EField {
+            name: "slot",
+            offset: HDR,
+            ty: "int32",
+            note: "has-bit 0 — slot index",
+        }],
         functions: &[],
     },
     EStruct {
@@ -234,16 +374,66 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "received every server tick",
         fields: &[
-            EField { name: "tick",                                offset: HDR,      ty: "uint32", note: "has-bit 1 — server tick" },
-            EField { name: "host_computationtime",                offset: HDR + 8,  ty: "uint32", note: "has-bit 2" },
-            EField { name: "host_computationtime_std_deviation",  offset: HDR + 12, ty: "uint32", note: "has-bit 3" },
-            EField { name: "legacy_host_loss",                    offset: HDR + 16, ty: "uint32", note: "has-bit 4" },
-            EField { name: "host_unfiltered_frametime",           offset: HDR + 20, ty: "uint32", note: "has-bit 5" },
-            EField { name: "hltv_replay_flags",                   offset: HDR + 24, ty: "uint32", note: "has-bit 6" },
-            EField { name: "expected_long_tick",                  offset: HDR + 28, ty: "uint32", note: "has-bit 7" },
-            EField { name: "expected_long_tick_reason",           offset: HDR,      ty: "string_t*", note: "has-bit 0 — string" },
-            EField { name: "host_frame_dropped_pct_x10",         offset: HDR + 32, ty: "uint32", note: "has-bit 8" },
-            EField { name: "host_frame_irregular_arrival_pct_x10", offset: HDR + 36, ty: "uint32", note: "has-bit 9" },
+            EField {
+                name: "tick",
+                offset: HDR,
+                ty: "uint32",
+                note: "has-bit 1 — server tick",
+            },
+            EField {
+                name: "host_computationtime",
+                offset: HDR + 8,
+                ty: "uint32",
+                note: "has-bit 2",
+            },
+            EField {
+                name: "host_computationtime_std_deviation",
+                offset: HDR + 12,
+                ty: "uint32",
+                note: "has-bit 3",
+            },
+            EField {
+                name: "legacy_host_loss",
+                offset: HDR + 16,
+                ty: "uint32",
+                note: "has-bit 4",
+            },
+            EField {
+                name: "host_unfiltered_frametime",
+                offset: HDR + 20,
+                ty: "uint32",
+                note: "has-bit 5",
+            },
+            EField {
+                name: "hltv_replay_flags",
+                offset: HDR + 24,
+                ty: "uint32",
+                note: "has-bit 6",
+            },
+            EField {
+                name: "expected_long_tick",
+                offset: HDR + 28,
+                ty: "uint32",
+                note: "has-bit 7",
+            },
+            EField {
+                name: "expected_long_tick_reason",
+                offset: HDR,
+                ty: "string_t*",
+                note: "has-bit 0 — string",
+            },
+            EField {
+                name: "host_frame_dropped_pct_x10",
+                offset: HDR + 32,
+                ty: "uint32",
+                note: "has-bit 8",
+            },
+            EField {
+                name: "host_frame_irregular_arrival_pct_x10",
+                offset: HDR + 36,
+                ty: "uint32",
+                note: "has-bit 9",
+            },
         ],
         functions: &[],
     },
@@ -255,8 +445,18 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "client sends when executing +forward, say, etc.",
         fields: &[
-            EField { name: "command",         offset: HDR,      ty: "string_t*", note: "has-bit 0 — string" },
-            EField { name: "prediction_sync", offset: HDR + 8,  ty: "uint32",    note: "has-bit 1" },
+            EField {
+                name: "command",
+                offset: HDR,
+                ty: "string_t*",
+                note: "has-bit 0 — string",
+            },
+            EField {
+                name: "prediction_sync",
+                offset: HDR + 8,
+                ty: "uint32",
+                note: "has-bit 1",
+            },
         ],
         functions: &[],
     },
@@ -267,9 +467,12 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         desc: "Console-variable replication message. Wraps a CMsg_CVars carrying all convar changes.",
         instance_pattern: None,
         instance_note: "carries CMsg_CVars",
-        fields: &[
-            EField { name: "convars", offset: HDR, ty: "CMsg_CVars*", note: "has-bit 0 — message" },
-        ],
+        fields: &[EField {
+            name: "convars",
+            offset: HDR,
+            ty: "CMsg_CVars*",
+            note: "has-bit 0 — message",
+        }],
         functions: &[],
     },
     EStruct {
@@ -280,12 +483,42 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "server sends on connection state changes",
         fields: &[
-            EField { name: "players_networkids", offset: HDR,      ty: "RepeatedPtrField<string_t>", note: "repeated string — no has-bit" },
-            EField { name: "map_name",           offset: HDR + 24, ty: "string_t*", note: "has-bit 0 — string" },
-            EField { name: "addons",             offset: HDR + 32, ty: "string_t*", note: "has-bit 1 — string" },
-            EField { name: "signon_state",       offset: HDR + 40, ty: "int32",     note: "has-bit 2 — enum SignonState_t (0=NONE..6=FULL)" },
-            EField { name: "spawn_count",        offset: HDR + 44, ty: "uint32",    note: "has-bit 3" },
-            EField { name: "num_server_players", offset: HDR + 48, ty: "uint32",    note: "has-bit 4" },
+            EField {
+                name: "players_networkids",
+                offset: HDR,
+                ty: "RepeatedPtrField<string_t>",
+                note: "repeated string — no has-bit",
+            },
+            EField {
+                name: "map_name",
+                offset: HDR + 24,
+                ty: "string_t*",
+                note: "has-bit 0 — string",
+            },
+            EField {
+                name: "addons",
+                offset: HDR + 32,
+                ty: "string_t*",
+                note: "has-bit 1 — string",
+            },
+            EField {
+                name: "signon_state",
+                offset: HDR + 40,
+                ty: "int32",
+                note: "has-bit 2 — enum SignonState_t (0=NONE..6=FULL)",
+            },
+            EField {
+                name: "spawn_count",
+                offset: HDR + 44,
+                ty: "uint32",
+                note: "has-bit 3",
+            },
+            EField {
+                name: "num_server_players",
+                offset: HDR + 48,
+                ty: "uint32",
+                note: "has-bit 4",
+            },
         ],
         functions: &[],
     },
@@ -297,26 +530,126 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "server sends during map load",
         fields: &[
-            EField { name: "worldname",              offset: HDR,       ty: "string_t*",  note: "has-bit 0 — string" },
-            EField { name: "entitylumpname",         offset: HDR + 8,   ty: "string_t*",  note: "has-bit 1 — string" },
-            EField { name: "entityfiltername",       offset: HDR + 16,  ty: "string_t*",  note: "has-bit 2 — string" },
-            EField { name: "spawngroupmanifest",     offset: HDR + 24,  ty: "string_t*",  note: "has-bit 3 — bytes" },
-            EField { name: "localnamefixup",         offset: HDR + 32,  ty: "string_t*",  note: "has-bit 4 — string" },
-            EField { name: "parentnamefixup",        offset: HDR + 40,  ty: "string_t*",  note: "has-bit 5 — string" },
-            EField { name: "savegamefilename",       offset: HDR + 48,  ty: "string_t*",  note: "has-bit 6 — string" },
-            EField { name: "worldgroupname",         offset: HDR + 56,  ty: "string_t*",  note: "has-bit 7 — string" },
-            EField { name: "world_offset_pos",       offset: HDR + 64,  ty: "CMsgVector*", note: "has-bit 8 — message" },
-            EField { name: "world_offset_angle",     offset: HDR + 72,  ty: "CMsgQAngle*", note: "has-bit 9 — message" },
-            EField { name: "spawngrouphandle",       offset: HDR + 80,  ty: "uint32",     note: "has-bit 10" },
-            EField { name: "spawngroupownerhandle",  offset: HDR + 84,  ty: "uint32",     note: "has-bit 11" },
-            EField { name: "flags",                  offset: HDR + 88,  ty: "uint32",     note: "has-bit 12 — SpawnGroupFlags_t" },
-            EField { name: "tickcount",              offset: HDR + 92,  ty: "int32",      note: "has-bit 13" },
-            EField { name: "manifestloadpriority",   offset: HDR + 96,  ty: "int32",      note: "has-bit 14" },
-            EField { name: "worldgroupid",           offset: HDR + 100, ty: "uint32",     note: "has-bit 15" },
-            EField { name: "manifestincomplete",     offset: HDR + 104, ty: "bool",       note: "has-bit 16" },
-            EField { name: "leveltransition",        offset: HDR + 105, ty: "bool",       note: "has-bit 17" },
-            EField { name: "creationsequence",       offset: HDR + 108, ty: "uint32",     note: "has-bit 18" },
-            EField { name: "spawngroupparenthandle", offset: HDR + 112, ty: "uint32",     note: "has-bit 19" },
+            EField {
+                name: "worldname",
+                offset: HDR,
+                ty: "string_t*",
+                note: "has-bit 0 — string",
+            },
+            EField {
+                name: "entitylumpname",
+                offset: HDR + 8,
+                ty: "string_t*",
+                note: "has-bit 1 — string",
+            },
+            EField {
+                name: "entityfiltername",
+                offset: HDR + 16,
+                ty: "string_t*",
+                note: "has-bit 2 — string",
+            },
+            EField {
+                name: "spawngroupmanifest",
+                offset: HDR + 24,
+                ty: "string_t*",
+                note: "has-bit 3 — bytes",
+            },
+            EField {
+                name: "localnamefixup",
+                offset: HDR + 32,
+                ty: "string_t*",
+                note: "has-bit 4 — string",
+            },
+            EField {
+                name: "parentnamefixup",
+                offset: HDR + 40,
+                ty: "string_t*",
+                note: "has-bit 5 — string",
+            },
+            EField {
+                name: "savegamefilename",
+                offset: HDR + 48,
+                ty: "string_t*",
+                note: "has-bit 6 — string",
+            },
+            EField {
+                name: "worldgroupname",
+                offset: HDR + 56,
+                ty: "string_t*",
+                note: "has-bit 7 — string",
+            },
+            EField {
+                name: "world_offset_pos",
+                offset: HDR + 64,
+                ty: "CMsgVector*",
+                note: "has-bit 8 — message",
+            },
+            EField {
+                name: "world_offset_angle",
+                offset: HDR + 72,
+                ty: "CMsgQAngle*",
+                note: "has-bit 9 — message",
+            },
+            EField {
+                name: "spawngrouphandle",
+                offset: HDR + 80,
+                ty: "uint32",
+                note: "has-bit 10",
+            },
+            EField {
+                name: "spawngroupownerhandle",
+                offset: HDR + 84,
+                ty: "uint32",
+                note: "has-bit 11",
+            },
+            EField {
+                name: "flags",
+                offset: HDR + 88,
+                ty: "uint32",
+                note: "has-bit 12 — SpawnGroupFlags_t",
+            },
+            EField {
+                name: "tickcount",
+                offset: HDR + 92,
+                ty: "int32",
+                note: "has-bit 13",
+            },
+            EField {
+                name: "manifestloadpriority",
+                offset: HDR + 96,
+                ty: "int32",
+                note: "has-bit 14",
+            },
+            EField {
+                name: "worldgroupid",
+                offset: HDR + 100,
+                ty: "uint32",
+                note: "has-bit 15",
+            },
+            EField {
+                name: "manifestincomplete",
+                offset: HDR + 104,
+                ty: "bool",
+                note: "has-bit 16",
+            },
+            EField {
+                name: "leveltransition",
+                offset: HDR + 105,
+                ty: "bool",
+                note: "has-bit 17",
+            },
+            EField {
+                name: "creationsequence",
+                offset: HDR + 108,
+                ty: "uint32",
+                note: "has-bit 18",
+            },
+            EField {
+                name: "spawngroupparenthandle",
+                offset: HDR + 112,
+                ty: "uint32",
+                note: "has-bit 19",
+            },
         ],
         functions: &[],
     },
@@ -328,9 +661,24 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "server sends during streaming",
         fields: &[
-            EField { name: "spawngroupmanifest", offset: HDR,      ty: "string_t*", note: "has-bit 0 — bytes" },
-            EField { name: "spawngrouphandle",   offset: HDR + 8,  ty: "uint32",    note: "has-bit 1" },
-            EField { name: "manifestincomplete", offset: HDR + 12, ty: "bool",      note: "has-bit 2" },
+            EField {
+                name: "spawngroupmanifest",
+                offset: HDR,
+                ty: "string_t*",
+                note: "has-bit 0 — bytes",
+            },
+            EField {
+                name: "spawngrouphandle",
+                offset: HDR + 8,
+                ty: "uint32",
+                note: "has-bit 1",
+            },
+            EField {
+                name: "manifestincomplete",
+                offset: HDR + 12,
+                ty: "bool",
+                note: "has-bit 2",
+            },
         ],
         functions: &[],
     },
@@ -342,9 +690,24 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "server sends after load",
         fields: &[
-            EField { name: "spawngrouphandle",  offset: HDR,      ty: "uint32", note: "has-bit 0" },
-            EField { name: "tickcount",         offset: HDR + 4,  ty: "int32",  note: "has-bit 1" },
-            EField { name: "creationsequence",  offset: HDR + 8,  ty: "uint32", note: "has-bit 2" },
+            EField {
+                name: "spawngrouphandle",
+                offset: HDR,
+                ty: "uint32",
+                note: "has-bit 0",
+            },
+            EField {
+                name: "tickcount",
+                offset: HDR + 4,
+                ty: "int32",
+                note: "has-bit 1",
+            },
+            EField {
+                name: "creationsequence",
+                offset: HDR + 8,
+                ty: "uint32",
+                note: "has-bit 2",
+            },
         ],
         functions: &[],
     },
@@ -356,9 +719,24 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "server sends on group unload",
         fields: &[
-            EField { name: "spawngrouphandle", offset: HDR,      ty: "uint32", note: "has-bit 0" },
-            EField { name: "flags",            offset: HDR + 4,  ty: "uint32", note: "has-bit 1" },
-            EField { name: "tickcount",        offset: HDR + 8,  ty: "int32",  note: "has-bit 2" },
+            EField {
+                name: "spawngrouphandle",
+                offset: HDR,
+                ty: "uint32",
+                note: "has-bit 0",
+            },
+            EField {
+                name: "flags",
+                offset: HDR + 4,
+                ty: "uint32",
+                note: "has-bit 1",
+            },
+            EField {
+                name: "tickcount",
+                offset: HDR + 8,
+                ty: "int32",
+                note: "has-bit 2",
+            },
         ],
         functions: &[],
     },
@@ -369,9 +747,12 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         desc: "Spawn-group load completion acknowledgment.",
         instance_pattern: None,
         instance_note: "server sends when load finishes",
-        fields: &[
-            EField { name: "spawngrouphandle", offset: HDR, ty: "uint32", note: "has-bit 0" },
-        ],
+        fields: &[EField {
+            name: "spawngrouphandle",
+            offset: HDR,
+            ty: "uint32",
+            note: "has-bit 0",
+        }],
         functions: &[],
     },
     EStruct {
@@ -382,18 +763,57 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "server sends for debug rendering",
         fields: &[
-            EField { name: "vectors",    offset: HDR,       ty: "RepeatedPtrField<CMsgVector>", note: "repeated message — no has-bit" },
-            EField { name: "colors",     offset: HDR + 24,  ty: "RepeatedPtrField<CMsgRGBA>",   note: "repeated message — no has-bit" },
-            EField { name: "dimensions", offset: HDR + 48,  ty: "RepeatedField<float>",         note: "repeated float — no has-bit" },
-            EField { name: "times",      offset: HDR + 72,  ty: "RepeatedField<float>",         note: "repeated float — no has-bit" },
-            EField { name: "bools",      offset: HDR + 96,  ty: "RepeatedField<bool>",          note: "repeated bool — no has-bit" },
-            EField { name: "uint64s",    offset: HDR + 120, ty: "RepeatedField<uint64>",        note: "repeated uint64 — no has-bit" },
-            EField { name: "strings",    offset: HDR + 144, ty: "RepeatedPtrField<string_t>",   note: "repeated string — no has-bit" },
-            EField { name: "etype",      offset: HDR + 168, ty: "int32",                        note: "has-bit 0" },
+            EField {
+                name: "vectors",
+                offset: HDR,
+                ty: "RepeatedPtrField<CMsgVector>",
+                note: "repeated message — no has-bit",
+            },
+            EField {
+                name: "colors",
+                offset: HDR + 24,
+                ty: "RepeatedPtrField<CMsgRGBA>",
+                note: "repeated message — no has-bit",
+            },
+            EField {
+                name: "dimensions",
+                offset: HDR + 48,
+                ty: "RepeatedField<float>",
+                note: "repeated float — no has-bit",
+            },
+            EField {
+                name: "times",
+                offset: HDR + 72,
+                ty: "RepeatedField<float>",
+                note: "repeated float — no has-bit",
+            },
+            EField {
+                name: "bools",
+                offset: HDR + 96,
+                ty: "RepeatedField<bool>",
+                note: "repeated bool — no has-bit",
+            },
+            EField {
+                name: "uint64s",
+                offset: HDR + 120,
+                ty: "RepeatedField<uint64>",
+                note: "repeated uint64 — no has-bit",
+            },
+            EField {
+                name: "strings",
+                offset: HDR + 144,
+                ty: "RepeatedPtrField<string_t>",
+                note: "repeated string — no has-bit",
+            },
+            EField {
+                name: "etype",
+                offset: HDR + 168,
+                ty: "int32",
+                note: "has-bit 0",
+            },
         ],
         functions: &[],
     },
-
     // ═══════════════════════════════════════════════════════════════
     //  D. CSVCMsg_* — Server-to-client game messages
     // ═══════════════════════════════════════════════════════════════
@@ -405,9 +825,24 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "server sends for game events (player_death, round_start, ...)",
         fields: &[
-            EField { name: "eventid",    offset: HDR,      ty: "int32",  note: "has-bit 0" },
-            EField { name: "event_name", offset: HDR + 8,  ty: "string_t*", note: "has-bit 1 — string" },
-            EField { name: "keys",       offset: HDR + 16, ty: "RepeatedPtrField<CSVCMsg_GameEvent_key_t>", note: "has-bit 2 — repeated message" },
+            EField {
+                name: "eventid",
+                offset: HDR,
+                ty: "int32",
+                note: "has-bit 0",
+            },
+            EField {
+                name: "event_name",
+                offset: HDR + 8,
+                ty: "string_t*",
+                note: "has-bit 1 — string",
+            },
+            EField {
+                name: "keys",
+                offset: HDR + 16,
+                ty: "RepeatedPtrField<CSVCMsg_GameEvent_key_t>",
+                note: "has-bit 2 — repeated message",
+            },
         ],
         functions: &[],
     },
@@ -419,13 +854,48 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "element of CSVCMsg_GameEvent.keys",
         fields: &[
-            EField { name: "type",       offset: HDR + 32, ty: "int32",      note: "has-bit 0 — value type tag" },
-            EField { name: "val_string", offset: HDR + 40, ty: "string_t*", note: "has-bit 1 — string" },
-            EField { name: "val_float",  offset: 0x18,     ty: "float",     note: "no has-bit — float value" },
-            EField { name: "val_long",   offset: 0x00,     ty: "int32",     note: "has-bit 16 — int32 value (union start)" },
-            EField { name: "val_short",  offset: 0x01,     ty: "int32",     note: "has-bit 8 — short value" },
-            EField { name: "val_bool",   offset: 0x10,     ty: "bool",      note: "no has-bit" },
-            EField { name: "val_uint64", offset: 0x08,     ty: "uint64",    note: "no has-bit" },
+            EField {
+                name: "type",
+                offset: HDR + 32,
+                ty: "int32",
+                note: "has-bit 0 — value type tag",
+            },
+            EField {
+                name: "val_string",
+                offset: HDR + 40,
+                ty: "string_t*",
+                note: "has-bit 1 — string",
+            },
+            EField {
+                name: "val_float",
+                offset: 0x18,
+                ty: "float",
+                note: "no has-bit — float value",
+            },
+            EField {
+                name: "val_long",
+                offset: 0x00,
+                ty: "int32",
+                note: "has-bit 16 — int32 value (union start)",
+            },
+            EField {
+                name: "val_short",
+                offset: 0x01,
+                ty: "int32",
+                note: "has-bit 8 — short value",
+            },
+            EField {
+                name: "val_bool",
+                offset: 0x10,
+                ty: "bool",
+                note: "no has-bit",
+            },
+            EField {
+                name: "val_uint64",
+                offset: 0x08,
+                ty: "uint64",
+                note: "no has-bit",
+            },
         ],
         functions: &[],
     },
@@ -436,9 +906,12 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         desc: "Batch of game events with per-event tick stamps.",
         instance_pattern: None,
         instance_note: "used in snapshot batching",
-        fields: &[
-            EField { name: "events", offset: HDR + 8, ty: "RepeatedPtrField<CSVCMsgList_GameEvents.event_t>", note: "has-bit 1 — repeated message" },
-        ],
+        fields: &[EField {
+            name: "events",
+            offset: HDR + 8,
+            ty: "RepeatedPtrField<CSVCMsgList_GameEvents.event_t>",
+            note: "has-bit 1 — repeated message",
+        }],
         functions: &[],
     },
     EStruct {
@@ -449,33 +922,126 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "server sends during connection setup",
         fields: &[
-            EField { name: "hostname",          offset: HDR,       ty: "string_t*", note: "has-bit 0 — string" },
-            EField { name: "savegamename",      offset: HDR + 8,   ty: "string_t*", note: "has-bit 1 — string" },
-            EField { name: "s1_mapname",        offset: HDR + 16,  ty: "string_t*", note: "has-bit 2 — string" },
-            EField { name: "gamemode",          offset: HDR + 24,  ty: "string_t*", note: "has-bit 3 — string" },
-            EField { name: "server_ip_address", offset: HDR + 32,  ty: "string_t*", note: "has-bit 4 — string" },
-            EField { name: "data",              offset: HDR + 40,  ty: "string_t*", note: "has-bit 5 — bytes" },
-            EField { name: "landmarkname",      offset: HDR + 48,  ty: "string_t*", note: "has-bit 6 — string" },
-            EField { name: "no_steam_server",   offset: HDR + 56,  ty: "bool",      note: "has-bit 7" },
-            EField { name: "is_multiplayer",    offset: HDR + 64,  ty: "bool",      note: "has-bit 8" },
-            EField { name: "is_loadsavegame",   offset: HDR + 65,  ty: "bool",      note: "has-bit 9" },
-            EField { name: "is_background_map", offset: HDR + 66,  ty: "bool",      note: "has-bit 10" },
-            EField { name: "is_headless",       offset: HDR + 67,  ty: "bool",      note: "has-bit 11" },
-            EField { name: "min_client_limit",  offset: HDR + 68,  ty: "uint32",    note: "has-bit 12" },
-            EField { name: "max_client_limit",  offset: HDR + 72,  ty: "uint32",    note: "has-bit 13" },
-            EField { name: "max_clients",       offset: HDR + 76,  ty: "uint32",    note: "has-bit 14" },
-            EField { name: "tick_interval",     offset: HDR + 80,  ty: "uint32",    note: "has-bit 15 — fixed32" },
-            EField { name: "is_localonly",      offset: HDR + 84,  ty: "bool",      note: "has-bit 16" },
-            EField { name: "is_transition",     offset: HDR + 85,  ty: "bool",      note: "has-bit 17" },
-            EField { name: "previouslevel",     offset: HDR + 86,  ty: "string_t*", note: "has-bit 18 — string" },
+            EField {
+                name: "hostname",
+                offset: HDR,
+                ty: "string_t*",
+                note: "has-bit 0 — string",
+            },
+            EField {
+                name: "savegamename",
+                offset: HDR + 8,
+                ty: "string_t*",
+                note: "has-bit 1 — string",
+            },
+            EField {
+                name: "s1_mapname",
+                offset: HDR + 16,
+                ty: "string_t*",
+                note: "has-bit 2 — string",
+            },
+            EField {
+                name: "gamemode",
+                offset: HDR + 24,
+                ty: "string_t*",
+                note: "has-bit 3 — string",
+            },
+            EField {
+                name: "server_ip_address",
+                offset: HDR + 32,
+                ty: "string_t*",
+                note: "has-bit 4 — string",
+            },
+            EField {
+                name: "data",
+                offset: HDR + 40,
+                ty: "string_t*",
+                note: "has-bit 5 — bytes",
+            },
+            EField {
+                name: "landmarkname",
+                offset: HDR + 48,
+                ty: "string_t*",
+                note: "has-bit 6 — string",
+            },
+            EField {
+                name: "no_steam_server",
+                offset: HDR + 56,
+                ty: "bool",
+                note: "has-bit 7",
+            },
+            EField {
+                name: "is_multiplayer",
+                offset: HDR + 64,
+                ty: "bool",
+                note: "has-bit 8",
+            },
+            EField {
+                name: "is_loadsavegame",
+                offset: HDR + 65,
+                ty: "bool",
+                note: "has-bit 9",
+            },
+            EField {
+                name: "is_background_map",
+                offset: HDR + 66,
+                ty: "bool",
+                note: "has-bit 10",
+            },
+            EField {
+                name: "is_headless",
+                offset: HDR + 67,
+                ty: "bool",
+                note: "has-bit 11",
+            },
+            EField {
+                name: "min_client_limit",
+                offset: HDR + 68,
+                ty: "uint32",
+                note: "has-bit 12",
+            },
+            EField {
+                name: "max_client_limit",
+                offset: HDR + 72,
+                ty: "uint32",
+                note: "has-bit 13",
+            },
+            EField {
+                name: "max_clients",
+                offset: HDR + 76,
+                ty: "uint32",
+                note: "has-bit 14",
+            },
+            EField {
+                name: "tick_interval",
+                offset: HDR + 80,
+                ty: "uint32",
+                note: "has-bit 15 — fixed32",
+            },
+            EField {
+                name: "is_localonly",
+                offset: HDR + 84,
+                ty: "bool",
+                note: "has-bit 16",
+            },
+            EField {
+                name: "is_transition",
+                offset: HDR + 85,
+                ty: "bool",
+                note: "has-bit 17",
+            },
+            EField {
+                name: "previouslevel",
+                offset: HDR + 86,
+                ty: "string_t*",
+                note: "has-bit 18 — string",
+            },
         ],
         functions: &[],
     },
-
     // ═══════════════════════════════════════════════════════════════
     //  E. User-command protobuf chain (the core input pipeline)
     // ═══════════════════════════════════════════════════════════════
-
     EStruct {
         name: "CInButtonStatePB",
         size: Some(0x30),
@@ -484,9 +1050,24 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "CBaseUserCmdPB.buttons_pb (+0x38) — POINTER to heap CInButtonStatePB (alloc 0x30), NOT inline",
         fields: &[
-            EField { name: "buttonstate1", offset: HDR,      ty: "uint64", note: "has-bit 0 — currently down mask" },
-            EField { name: "buttonstate2", offset: HDR + 8,  ty: "uint64", note: "has-bit 1 — queued-down mask" },
-            EField { name: "buttonstate3", offset: HDR + 16, ty: "uint64", note: "has-bit 2 — queued-change mask" },
+            EField {
+                name: "buttonstate1",
+                offset: HDR,
+                ty: "uint64",
+                note: "has-bit 0 — currently down mask",
+            },
+            EField {
+                name: "buttonstate2",
+                offset: HDR + 8,
+                ty: "uint64",
+                note: "has-bit 1 — queued-down mask",
+            },
+            EField {
+                name: "buttonstate3",
+                offset: HDR + 16,
+                ty: "uint64",
+                note: "has-bit 2 — queued-change mask",
+            },
         ],
         functions: &[],
     },
@@ -498,13 +1079,48 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "element of CBaseUserCmdPB.subtick_moves (+0x18) — sizeof 0x38",
         fields: &[
-            EField { name: "button",              offset: HDR,      ty: "uint64", note: "has-bit 0 — button whose edge" },
-            EField { name: "pressed",             offset: HDR + 8,  ty: "bool",   note: "has-bit 1 — true=press, false=release" },
-            EField { name: "when",                offset: HDR + 12, ty: "float",  note: "has-bit 2 — fractional server time" },
-            EField { name: "analog_forward_delta", offset: HDR + 16, ty: "float",  note: "has-bit 3 — analog forward delta" },
-            EField { name: "analog_left_delta",   offset: HDR + 20, ty: "float",  note: "has-bit 4 — analog left delta" },
-            EField { name: "pitch_delta",         offset: HDR + 24, ty: "float",  note: "has-bit 5" },
-            EField { name: "yaw_delta",           offset: HDR + 28, ty: "float",  note: "has-bit 6" },
+            EField {
+                name: "button",
+                offset: HDR,
+                ty: "uint64",
+                note: "has-bit 0 — button whose edge",
+            },
+            EField {
+                name: "pressed",
+                offset: HDR + 8,
+                ty: "bool",
+                note: "has-bit 1 — true=press, false=release",
+            },
+            EField {
+                name: "when",
+                offset: HDR + 12,
+                ty: "float",
+                note: "has-bit 2 — fractional server time",
+            },
+            EField {
+                name: "analog_forward_delta",
+                offset: HDR + 16,
+                ty: "float",
+                note: "has-bit 3 — analog forward delta",
+            },
+            EField {
+                name: "analog_left_delta",
+                offset: HDR + 20,
+                ty: "float",
+                note: "has-bit 4 — analog left delta",
+            },
+            EField {
+                name: "pitch_delta",
+                offset: HDR + 24,
+                ty: "float",
+                note: "has-bit 5",
+            },
+            EField {
+                name: "yaw_delta",
+                offset: HDR + 28,
+                ty: "float",
+                note: "has-bit 6",
+            },
         ],
         functions: &[],
     },
@@ -515,9 +1131,12 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         desc: "Execution notes attached to CBaseUserCmdPB when the command is ignored or filtered.",
         instance_pattern: None,
         instance_note: "CBaseUserCmdPB.execution_notes (+0x48)",
-        fields: &[
-            EField { name: "ignored_reason", offset: HDR, ty: "string_t*", note: "has-bit 0 — string" },
-        ],
+        fields: &[EField {
+            name: "ignored_reason",
+            offset: HDR,
+            ty: "string_t*",
+            note: "has-bit 0 — string",
+        }],
         functions: &[],
     },
     EStruct {
@@ -528,25 +1147,120 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "CUserCmdBasePB.base (+0x18), CSGOUserCmdPB.base (+0x30)",
         fields: &[
-            EField { name: "subtick_moves",                  offset: HDR,      ty: "RepeatedPtrField<CSubtickMoveStep>", note: "no has-bit — repeated message" },
-            EField { name: "move_crc",                       offset: HDR + 24, ty: "string_t*",                       note: "has-bit 0 — bytes" },
-            EField { name: "buttons_pb",                     offset: HDR + 32, ty: "CInButtonStatePB*",               note: "has-bit 1 — POINTER (alloc 0x30, vftable 0x181B24F18) — NOT inline" },
-            EField { name: "viewangles",                     offset: HDR + 40, ty: "CMsgQAngle*",                     note: "has-bit 2 — message (copy via sub_1806796C0)" },
-            EField { name: "execution_notes",               offset: HDR + 48, ty: "CBaseUserCmdExecutionNotes*",     note: "has-bit 3 — message" },
-            EField { name: "legacy_command_number",         offset: HDR + 56, ty: "int32",                           note: "has-bit 4" },
-            EField { name: "client_tick",                    offset: HDR + 60, ty: "int32",                           note: "has-bit 5" },
-            EField { name: "forwardmove",                    offset: HDR + 64, ty: "float",                           note: "has-bit 6 (CreateMove sub_180B649E0: movss [rax+58h])" },
-            EField { name: "leftmove",                      offset: HDR + 68, ty: "float",                           note: "has-bit 7 — side move; field is named leftmove" },
-            EField { name: "upmove",                        offset: HDR + 72, ty: "float",                           note: "has-bit 8" },
-            EField { name: "impulse",                       offset: HDR + 76, ty: "int32",                           note: "has-bit 9 (movzx byte from 0x182554A50)" },
-            EField { name: "weaponselect",                  offset: HDR + 80, ty: "int32",                           note: "has-bit 10" },
-            EField { name: "random_seed",                   offset: HDR + 84, ty: "int32",                           note: "has-bit 11 (written after MD5_PseudoRandom)" },
-            EField { name: "mousedx",                       offset: HDR + 88, ty: "int32",                           note: "has-bit 12" },
-            EField { name: "mousedy",                       offset: HDR + 92, ty: "int32",                           note: "has-bit 13" },
-            EField { name: "pawn_entity_handle",            offset: HDR + 96, ty: "uint32",                          note: "has-bit 14" },
-            EField { name: "consumed_server_angle_changes", offset: HDR + 100, ty: "uint32",                         note: "has-bit 15" },
-            EField { name: "cmd_flags",                     offset: HDR + 104, ty: "int32",                          note: "has-bit 16" },
-            EField { name: "prediction_offset_ticks_x256",  offset: HDR + 108, ty: "uint32",                         note: "has-bit 17 (bit-packed store)" },
+            EField {
+                name: "subtick_moves",
+                offset: HDR,
+                ty: "RepeatedPtrField<CSubtickMoveStep>",
+                note: "no has-bit — repeated message",
+            },
+            EField {
+                name: "move_crc",
+                offset: HDR + 24,
+                ty: "string_t*",
+                note: "has-bit 0 — bytes",
+            },
+            EField {
+                name: "buttons_pb",
+                offset: HDR + 32,
+                ty: "CInButtonStatePB*",
+                note: "has-bit 1 — POINTER (alloc 0x30, vftable 0x181B24F18) — NOT inline",
+            },
+            EField {
+                name: "viewangles",
+                offset: HDR + 40,
+                ty: "CMsgQAngle*",
+                note: "has-bit 2 — message (copy via sub_1806796C0)",
+            },
+            EField {
+                name: "execution_notes",
+                offset: HDR + 48,
+                ty: "CBaseUserCmdExecutionNotes*",
+                note: "has-bit 3 — message",
+            },
+            EField {
+                name: "legacy_command_number",
+                offset: HDR + 56,
+                ty: "int32",
+                note: "has-bit 4",
+            },
+            EField {
+                name: "client_tick",
+                offset: HDR + 60,
+                ty: "int32",
+                note: "has-bit 5",
+            },
+            EField {
+                name: "forwardmove",
+                offset: HDR + 64,
+                ty: "float",
+                note: "has-bit 6 (CreateMove sub_180B649E0: movss [rax+58h])",
+            },
+            EField {
+                name: "leftmove",
+                offset: HDR + 68,
+                ty: "float",
+                note: "has-bit 7 — side move; field is named leftmove",
+            },
+            EField {
+                name: "upmove",
+                offset: HDR + 72,
+                ty: "float",
+                note: "has-bit 8",
+            },
+            EField {
+                name: "impulse",
+                offset: HDR + 76,
+                ty: "int32",
+                note: "has-bit 9 (movzx byte from 0x182554A50)",
+            },
+            EField {
+                name: "weaponselect",
+                offset: HDR + 80,
+                ty: "int32",
+                note: "has-bit 10",
+            },
+            EField {
+                name: "random_seed",
+                offset: HDR + 84,
+                ty: "int32",
+                note: "has-bit 11 (written after MD5_PseudoRandom)",
+            },
+            EField {
+                name: "mousedx",
+                offset: HDR + 88,
+                ty: "int32",
+                note: "has-bit 12",
+            },
+            EField {
+                name: "mousedy",
+                offset: HDR + 92,
+                ty: "int32",
+                note: "has-bit 13",
+            },
+            EField {
+                name: "pawn_entity_handle",
+                offset: HDR + 96,
+                ty: "uint32",
+                note: "has-bit 14",
+            },
+            EField {
+                name: "consumed_server_angle_changes",
+                offset: HDR + 100,
+                ty: "uint32",
+                note: "has-bit 15",
+            },
+            EField {
+                name: "cmd_flags",
+                offset: HDR + 104,
+                ty: "int32",
+                note: "has-bit 16",
+            },
+            EField {
+                name: "prediction_offset_ticks_x256",
+                offset: HDR + 108,
+                ty: "uint32",
+                note: "has-bit 17 (bit-packed store)",
+            },
         ],
         functions: &[],
     },
@@ -557,9 +1271,12 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         desc: "Wrapper that holds a pointer to CBaseUserCmdPB. The outermost user-command envelope before CSGOUserCmdPB adds CS2-specific fields.",
         instance_pattern: None,
         instance_note: "protobuf envelope — sizeof 0x20",
-        fields: &[
-            EField { name: "base", offset: HDR, ty: "CBaseUserCmdPB*", note: "has-bit 0 — message pointer" },
-        ],
+        fields: &[EField {
+            name: "base",
+            offset: HDR,
+            ty: "CBaseUserCmdPB*",
+            note: "has-bit 0 — message pointer",
+        }],
         functions: &[],
     },
     EStruct {
@@ -570,9 +1287,24 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "embedded in CSGOInputHistoryEntryPB.sv_interp0/1, player_interp",
         fields: &[
-            EField { name: "frac",     offset: HDR,      ty: "float", note: "has-bit 0" },
-            EField { name: "src_tick", offset: HDR + 4,  ty: "int32", note: "has-bit 1" },
-            EField { name: "dst_tick", offset: HDR + 8,  ty: "int32", note: "has-bit 2" },
+            EField {
+                name: "frac",
+                offset: HDR,
+                ty: "float",
+                note: "has-bit 0",
+            },
+            EField {
+                name: "src_tick",
+                offset: HDR + 4,
+                ty: "int32",
+                note: "has-bit 1",
+            },
+            EField {
+                name: "dst_tick",
+                offset: HDR + 8,
+                ty: "int32",
+                note: "has-bit 2",
+            },
         ],
         functions: &[],
     },
@@ -583,9 +1315,12 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         desc: "Client-side interpolation info. Carries only the interpolation fraction (no tick pair — client derives ticks from render state).",
         instance_pattern: None,
         instance_note: "embedded in CSGOInputHistoryEntryPB.cl_interp",
-        fields: &[
-            EField { name: "frac", offset: HDR, ty: "float", note: "has-bit 0" },
-        ],
+        fields: &[EField {
+            name: "frac",
+            offset: HDR,
+            ty: "float",
+            note: "has-bit 0",
+        }],
         functions: &[],
     },
     EStruct {
@@ -596,21 +1331,96 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "element of CSGOUserCmdPB.input_history — arena-backed RepeatedPtrField",
         fields: &[
-            EField { name: "view_angles",         offset: HDR,       ty: "CMsgQAngle*",              note: "has-bit 0 — message" },
-            EField { name: "cl_interp",           offset: HDR + 8,   ty: "CSGOInterpolationInfoPB_CL*", note: "has-bit 1 — message" },
-            EField { name: "sv_interp0",          offset: HDR + 16,  ty: "CSGOInterpolationInfoPB*",  note: "has-bit 2 — message" },
-            EField { name: "sv_interp1",          offset: HDR + 24,  ty: "CSGOInterpolationInfoPB*",  note: "has-bit 3 — message" },
-            EField { name: "player_interp",       offset: HDR + 32,  ty: "CSGOInterpolationInfoPB*",  note: "has-bit 4 — message" },
-            EField { name: "shoot_position",      offset: HDR + 40,  ty: "CMsgVector*",              note: "has-bit 5 — message (origin for aimbot)" },
-            EField { name: "target_head_pos_check", offset: HDR + 48, ty: "CMsgVector*",              note: "has-bit 6 — message (head pos check)" },
-            EField { name: "target_abs_pos_check", offset: HDR + 56, ty: "CMsgVector*",              note: "has-bit 7 — message (abs pos check)" },
-            EField { name: "target_abs_ang_check", offset: HDR + 64, ty: "CMsgQAngle*",              note: "has-bit 8 — message (abs ang check)" },
-            EField { name: "render_tick_count",    offset: HDR + 72, ty: "int32",                    note: "has-bit 9" },
-            EField { name: "render_tick_fraction", offset: HDR + 76, ty: "float",                    note: "has-bit 10" },
-            EField { name: "player_tick_count",    offset: HDR + 80, ty: "int32",                    note: "has-bit 11" },
-            EField { name: "player_tick_fraction", offset: HDR + 84, ty: "float",                    note: "has-bit 12" },
-            EField { name: "frame_number",         offset: HDR + 88, ty: "int32",                    note: "has-bit 13" },
-            EField { name: "target_ent_index",     offset: HDR + 92, ty: "int32",                    note: "has-bit 14" },
+            EField {
+                name: "view_angles",
+                offset: HDR,
+                ty: "CMsgQAngle*",
+                note: "has-bit 0 — message",
+            },
+            EField {
+                name: "cl_interp",
+                offset: HDR + 8,
+                ty: "CSGOInterpolationInfoPB_CL*",
+                note: "has-bit 1 — message",
+            },
+            EField {
+                name: "sv_interp0",
+                offset: HDR + 16,
+                ty: "CSGOInterpolationInfoPB*",
+                note: "has-bit 2 — message",
+            },
+            EField {
+                name: "sv_interp1",
+                offset: HDR + 24,
+                ty: "CSGOInterpolationInfoPB*",
+                note: "has-bit 3 — message",
+            },
+            EField {
+                name: "player_interp",
+                offset: HDR + 32,
+                ty: "CSGOInterpolationInfoPB*",
+                note: "has-bit 4 — message",
+            },
+            EField {
+                name: "shoot_position",
+                offset: HDR + 40,
+                ty: "CMsgVector*",
+                note: "has-bit 5 — message (origin for aimbot)",
+            },
+            EField {
+                name: "target_head_pos_check",
+                offset: HDR + 48,
+                ty: "CMsgVector*",
+                note: "has-bit 6 — message (head pos check)",
+            },
+            EField {
+                name: "target_abs_pos_check",
+                offset: HDR + 56,
+                ty: "CMsgVector*",
+                note: "has-bit 7 — message (abs pos check)",
+            },
+            EField {
+                name: "target_abs_ang_check",
+                offset: HDR + 64,
+                ty: "CMsgQAngle*",
+                note: "has-bit 8 — message (abs ang check)",
+            },
+            EField {
+                name: "render_tick_count",
+                offset: HDR + 72,
+                ty: "int32",
+                note: "has-bit 9",
+            },
+            EField {
+                name: "render_tick_fraction",
+                offset: HDR + 76,
+                ty: "float",
+                note: "has-bit 10",
+            },
+            EField {
+                name: "player_tick_count",
+                offset: HDR + 80,
+                ty: "int32",
+                note: "has-bit 11",
+            },
+            EField {
+                name: "player_tick_fraction",
+                offset: HDR + 84,
+                ty: "float",
+                note: "has-bit 12",
+            },
+            EField {
+                name: "frame_number",
+                offset: HDR + 88,
+                ty: "int32",
+                note: "has-bit 13",
+            },
+            EField {
+                name: "target_ent_index",
+                offset: HDR + 92,
+                ty: "int32",
+                note: "has-bit 14",
+            },
         ],
         functions: &[],
     },
@@ -622,22 +1432,60 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "embedded in CUserCmd at +0x70 via the protobuf path",
         fields: &[
-            EField { name: "input_history",                offset: HDR,      ty: "RepeatedPtrField<CSGOInputHistoryEntryPB>", note: "no has-bit — repeated message" },
-            EField { name: "base",                         offset: HDR + 24, ty: "CBaseUserCmdPB*", note: "has-bit 0 — message pointer" },
-            EField { name: "left_hand_desired",            offset: HDR + 32, ty: "bool",   note: "has-bit 1" },
-            EField { name: "is_predicting_body_shot_fx",   offset: HDR + 33, ty: "bool",   note: "has-bit 2" },
-            EField { name: "is_predicting_head_shot_fx",   offset: HDR + 34, ty: "bool",   note: "has-bit 3" },
-            EField { name: "is_predicting_kill_ragdolls",  offset: HDR + 35, ty: "bool",   note: "has-bit 4" },
-            EField { name: "attack1_start_history_index",  offset: HDR + 36, ty: "int32",  note: "has-bit 5" },
-            EField { name: "attack2_start_history_index",  offset: HDR + 40, ty: "int32",  note: "has-bit 6" },
+            EField {
+                name: "input_history",
+                offset: HDR,
+                ty: "RepeatedPtrField<CSGOInputHistoryEntryPB>",
+                note: "no has-bit — repeated message",
+            },
+            EField {
+                name: "base",
+                offset: HDR + 24,
+                ty: "CBaseUserCmdPB*",
+                note: "has-bit 0 — message pointer",
+            },
+            EField {
+                name: "left_hand_desired",
+                offset: HDR + 32,
+                ty: "bool",
+                note: "has-bit 1",
+            },
+            EField {
+                name: "is_predicting_body_shot_fx",
+                offset: HDR + 33,
+                ty: "bool",
+                note: "has-bit 2",
+            },
+            EField {
+                name: "is_predicting_head_shot_fx",
+                offset: HDR + 34,
+                ty: "bool",
+                note: "has-bit 3",
+            },
+            EField {
+                name: "is_predicting_kill_ragdolls",
+                offset: HDR + 35,
+                ty: "bool",
+                note: "has-bit 4",
+            },
+            EField {
+                name: "attack1_start_history_index",
+                offset: HDR + 36,
+                ty: "int32",
+                note: "has-bit 5",
+            },
+            EField {
+                name: "attack2_start_history_index",
+                offset: HDR + 40,
+                ty: "int32",
+                note: "has-bit 6",
+            },
         ],
         functions: &[],
     },
-
     // ═══════════════════════════════════════════════════════════════
     //  F. Non-protobuf engine structs (hand-reversed, offsets drift)
     // ═══════════════════════════════════════════════════════════════
-
     EStruct {
         name: "CCSGOInput",
         size: None,
@@ -646,28 +1494,109 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: Some("pCSGOInput"),
         instance_note: "(CCSGOInput*)(client.dll + 0x23BA790) — static object embedded at this RVA; the init routine (sub_1800EA030) constructs it in place and its vtable is written to qword_1823BA790",
         fields: &[
-            EField { name: "vtable",                offset: 0x000, ty: "void**",    note: "CCSGOInput vftable" },
-            EField { name: "m_pButtons",            offset: 0x020, ty: "kbutton*[]", note: "registered in_* commands (in_forward, in_jump, ...)" },
-            EField { name: "m_flForwardMove",       offset: 0x260, ty: "float",      note: "forward move for current cmd" },
-            EField { name: "m_flLeftMove",          offset: 0x264, ty: "float",      note: "left move for current cmd" },
-            EField { name: "m_flMouseDX",           offset: 0x26C, ty: "int32",      note: "accumulated raw mouse delta X" },
-            EField { name: "m_angSubtickMoveAngle", offset: 0x270, ty: "QAngle",     note: "per-subtick move-direction source" },
-            EField { name: "m_angViewHistory",      offset: 0x288, ty: "QAngle",     note: "previous / interpolated view-angle history" },
-            EField { name: "m_angViewAngles",       offset: 0x688, ty: "QAngle",     note: "current command view angles — pitch 0x688 / yaw 0x68C / roll 0x690; mouse delta is added into yaw here each frame" },
-            EField { name: "m_mouseAccumHistory",   offset: 0x6F8, ty: "struct",     note: "input-delta smoothing sub-object {int count; void* samples; ...}" },
-            EField { name: "m_nTargetEntityIndex", offset: 0x5D8, ty: "int32",      note: "target entity index for this input frame" },
-            EField { name: "m_nCommandNumber",      offset: 0xB50, ty: "int",        note: "command / sequence number (add 0x18*slot for splitscreen)" },
-            EField { name: "m_pUserCmds",           offset: 0xB58, ty: "CUserCmd*",  note: "ring buffer base, 1088-byte entries (add 0x18*slot for splitscreen)" },
+            EField {
+                name: "vtable",
+                offset: 0x000,
+                ty: "void**",
+                note: "CCSGOInput vftable",
+            },
+            EField {
+                name: "m_pButtons",
+                offset: 0x020,
+                ty: "kbutton*[]",
+                note: "registered in_* commands (in_forward, in_jump, ...)",
+            },
+            EField {
+                name: "m_flForwardMove",
+                offset: 0x260,
+                ty: "float",
+                note: "forward move for current cmd",
+            },
+            EField {
+                name: "m_flLeftMove",
+                offset: 0x264,
+                ty: "float",
+                note: "left move for current cmd",
+            },
+            EField {
+                name: "m_flMouseDX",
+                offset: 0x26C,
+                ty: "int32",
+                note: "accumulated raw mouse delta X",
+            },
+            EField {
+                name: "m_angSubtickMoveAngle",
+                offset: 0x270,
+                ty: "QAngle",
+                note: "per-subtick move-direction source",
+            },
+            EField {
+                name: "m_angViewHistory",
+                offset: 0x288,
+                ty: "QAngle",
+                note: "previous / interpolated view-angle history",
+            },
+            EField {
+                name: "m_angViewAngles",
+                offset: 0x688,
+                ty: "QAngle",
+                note: "current command view angles — pitch 0x688 / yaw 0x68C / roll 0x690; mouse delta is added into yaw here each frame",
+            },
+            EField {
+                name: "m_mouseAccumHistory",
+                offset: 0x6F8,
+                ty: "struct",
+                note: "input-delta smoothing sub-object {int count; void* samples; ...}",
+            },
+            EField {
+                name: "m_nTargetEntityIndex",
+                offset: 0x5D8,
+                ty: "int32",
+                note: "target entity index for this input frame",
+            },
+            EField {
+                name: "m_nCommandNumber",
+                offset: 0xB50,
+                ty: "int",
+                note: "command / sequence number (add 0x18*slot for splitscreen)",
+            },
+            EField {
+                name: "m_pUserCmds",
+                offset: 0xB58,
+                ty: "CUserCmd*",
+                note: "ring buffer base, 1088-byte entries (add 0x18*slot for splitscreen)",
+            },
         ],
         // vtable slots (relative to *off_181AFE570): 5=CreateMove, 23=MouseInputEnabled, 76=EnableCursor
         functions: &[
-            EFunc { name: "CreateMove", pattern: Some("CreateMove") },
-            EFunc { name: "CreateMove_vtable5", pattern: None },
-            EFunc { name: "MouseInputEnabled_vtable23", pattern: None },
-            EFunc { name: "EnableCursor_vtable76", pattern: None },
-            EFunc { name: "GetViewAngles", pattern: Some("GetViewAngles") },
-            EFunc { name: "SetViewAngles", pattern: Some("SetViewAngles") },
-            EFunc { name: "GetUserCmd", pattern: None },
+            EFunc {
+                name: "CreateMove",
+                pattern: Some("CreateMove"),
+            },
+            EFunc {
+                name: "CreateMove_vtable5",
+                pattern: None,
+            },
+            EFunc {
+                name: "MouseInputEnabled_vtable23",
+                pattern: None,
+            },
+            EFunc {
+                name: "EnableCursor_vtable76",
+                pattern: None,
+            },
+            EFunc {
+                name: "GetViewAngles",
+                pattern: Some("GetViewAngles"),
+            },
+            EFunc {
+                name: "SetViewAngles",
+                pattern: Some("SetViewAngles"),
+            },
+            EFunc {
+                name: "GetUserCmd",
+                pattern: None,
+            },
         ],
     },
     EStruct {
@@ -678,14 +1607,54 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "CCSGOInput.m_pUserCmds[i]  (base at CCSGOInput+0xB58, stride 1088)",
         fields: &[
-            EField { name: "m_nButtons",             offset: 0x000, ty: "uint64", note: "pressed (down) button mask" },
-            EField { name: "m_nButtonsQueuedDown",   offset: 0x008, ty: "uint64", note: "bits forced DOWN this cmd (subtick)" },
-            EField { name: "m_nButtonsQueuedChange", offset: 0x010, ty: "uint64", note: "bits that CHANGED this cmd (subtick gate)" },
-            EField { name: "m_angViewAngles",        offset: 0x018, ty: "QAngle", note: "clamped view angle for this cmd — pitch 0x18 / yaw 0x1C / roll 0x20" },
-            EField { name: "m_nSubtickCount",        offset: 0x02C, ty: "int",    note: "subtick move-step count" },
-            EField { name: "m_pSubtickData",         offset: 0x030, ty: "void*",  note: "subtick move-step data" },
-            EField { name: "m_flMouseDX",            offset: 0x430, ty: "float",  note: "raw mouse-delta X (accumulated)" },
-            EField { name: "m_flMouseDY",            offset: 0x434, ty: "float",  note: "raw mouse-delta Y" },
+            EField {
+                name: "m_nButtons",
+                offset: 0x000,
+                ty: "uint64",
+                note: "pressed (down) button mask",
+            },
+            EField {
+                name: "m_nButtonsQueuedDown",
+                offset: 0x008,
+                ty: "uint64",
+                note: "bits forced DOWN this cmd (subtick)",
+            },
+            EField {
+                name: "m_nButtonsQueuedChange",
+                offset: 0x010,
+                ty: "uint64",
+                note: "bits that CHANGED this cmd (subtick gate)",
+            },
+            EField {
+                name: "m_angViewAngles",
+                offset: 0x018,
+                ty: "QAngle",
+                note: "clamped view angle for this cmd — pitch 0x18 / yaw 0x1C / roll 0x20",
+            },
+            EField {
+                name: "m_nSubtickCount",
+                offset: 0x02C,
+                ty: "int",
+                note: "subtick move-step count",
+            },
+            EField {
+                name: "m_pSubtickData",
+                offset: 0x030,
+                ty: "void*",
+                note: "subtick move-step data",
+            },
+            EField {
+                name: "m_flMouseDX",
+                offset: 0x430,
+                ty: "float",
+                note: "raw mouse-delta X (accumulated)",
+            },
+            EField {
+                name: "m_flMouseDY",
+                offset: 0x434,
+                ty: "float",
+                note: "raw mouse-delta Y",
+            },
         ],
         functions: &[],
     },
@@ -697,11 +1666,29 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "received by OverrideView (client.dll + 0xC987F0) in rdx",
         fields: &[
-            EField { name: "m_flFov",         offset: 0x498, ty: "float",  note: "field of view" },
-            EField { name: "m_vecOrigin",     offset: 0x4A0, ty: "Vector", note: "world eye origin — x 0x4A0 / y 0x4A4 / z 0x4A8" },
-            EField { name: "m_angViewAngles", offset: 0x4B8, ty: "QAngle", note: "view angles — pitch 0x4B8 / yaw 0x4BC / roll 0x4C0" },
+            EField {
+                name: "m_flFov",
+                offset: 0x498,
+                ty: "float",
+                note: "field of view",
+            },
+            EField {
+                name: "m_vecOrigin",
+                offset: 0x4A0,
+                ty: "Vector",
+                note: "world eye origin — x 0x4A0 / y 0x4A4 / z 0x4A8",
+            },
+            EField {
+                name: "m_angViewAngles",
+                offset: 0x4B8,
+                ty: "QAngle",
+                note: "view angles — pitch 0x4B8 / yaw 0x4BC / roll 0x4C0",
+            },
         ],
-        functions: &[EFunc { name: "OverrideView", pattern: Some("OverrideView") }],
+        functions: &[EFunc {
+            name: "OverrideView",
+            pattern: Some("OverrideView"),
+        }],
     },
     EStruct {
         name: "CNetworkGameClient",
@@ -711,19 +1698,66 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: Some("pNetworkGameClient"),
         instance_note: "(CNetworkGameClient*)(engine2.dll + 0x90D490) — resolved by the dwNetworkGameClient signature; also reachable via NetworkSystemService",
         fields: &[
-            EField { name: "m_pLocalPlayer",      offset: 0x0F8, ty: "CPlayerSlot", note: "local player slot index" },
-            EField { name: "m_bIsBackgroundMap",  offset: 0x171, ty: "bool",        note: "true while in a background (community) map" },
-            EField { name: "m_nSignOnState",      offset: 0x230, ty: "int",         note: "CSignOnState — 0 none, 1 challenge, 2 connected, 3 new, 4 prespawn, 5 spawn, 6 full" },
-            EField { name: "m_nMaxClients",       offset: 0x240, ty: "int",         note: "server max player count" },
-            EField { name: "m_nServerTickCount",  offset: 0x24C, ty: "int",         note: "server-side current tick (same as deltaTick field base)" },
-            EField { name: "m_nDeltaTick",        offset: 0x24C, ty: "int",         note: "delta/base tick for incoming snapshots" },
-            EField { name: "m_nClientTickCount",  offset: 0x378, ty: "int",         note: "client-side predicted tick" },
+            EField {
+                name: "m_pLocalPlayer",
+                offset: 0x0F8,
+                ty: "CPlayerSlot",
+                note: "local player slot index",
+            },
+            EField {
+                name: "m_bIsBackgroundMap",
+                offset: 0x171,
+                ty: "bool",
+                note: "true while in a background (community) map",
+            },
+            EField {
+                name: "m_nSignOnState",
+                offset: 0x230,
+                ty: "int",
+                note: "CSignOnState — 0 none, 1 challenge, 2 connected, 3 new, 4 prespawn, 5 spawn, 6 full",
+            },
+            EField {
+                name: "m_nMaxClients",
+                offset: 0x240,
+                ty: "int",
+                note: "server max player count",
+            },
+            EField {
+                name: "m_nServerTickCount",
+                offset: 0x24C,
+                ty: "int",
+                note: "server-side current tick (same as deltaTick field base)",
+            },
+            EField {
+                name: "m_nDeltaTick",
+                offset: 0x24C,
+                ty: "int",
+                note: "delta/base tick for incoming snapshots",
+            },
+            EField {
+                name: "m_nClientTickCount",
+                offset: 0x378,
+                ty: "int",
+                note: "client-side predicted tick",
+            },
         ],
         functions: &[
-            EFunc { name: "ClientSidePredict", pattern: Some("ClientSidePredict") },
-            EFunc { name: "ProcessTick", pattern: Some("CNetworkGameClient_ProcessTick") },
-            EFunc { name: "SetSignonState", pattern: Some("Engine_NetworkGameClient_SetSignonState") },
-            EFunc { name: "SendMoveInternal", pattern: None },
+            EFunc {
+                name: "ClientSidePredict",
+                pattern: Some("ClientSidePredict"),
+            },
+            EFunc {
+                name: "ProcessTick",
+                pattern: Some("CNetworkGameClient_ProcessTick"),
+            },
+            EFunc {
+                name: "SetSignonState",
+                pattern: Some("Engine_NetworkGameClient_SetSignonState"),
+            },
+            EFunc {
+                name: "SendMoveInternal",
+                pattern: None,
+            },
         ],
     },
     EStruct {
@@ -734,15 +1768,53 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: Some("pCvarRegistry"),
         instance_note: "(ICvar*)(tier0.dll + 0x3A44F0) — the VEngineCvar007 interface object; Find() walks registry entries",
         fields: &[
-            EField { name: "szName",             offset: 0x000, ty: "const char*", note: "convar name" },
-            EField { name: "m_pDefaultValue",    offset: 0x008, ty: "CVValue_t*",  note: "default value pointer" },
-            EField { name: "szDescription",      offset: 0x020, ty: "const char*", note: "description string" },
-            EField { name: "nType",              offset: 0x028, ty: "EConVarType", note: "EConVarType enum (short)" },
-            EField { name: "nRegistered",        offset: 0x02C, ty: "uint32",      note: "registration sequence" },
-            EField { name: "nFlags",             offset: 0x030, ty: "uint32",      note: "FCVAR_* flags (FCVAR_HIDDEN bit 4, FCVAR_CHEAT bit 14)" },
-            EField { name: "value",              offset: 0x058, ty: "CVValue_t",   note: "current value union — read float at 0x58 for numeric convars" },
+            EField {
+                name: "szName",
+                offset: 0x000,
+                ty: "const char*",
+                note: "convar name",
+            },
+            EField {
+                name: "m_pDefaultValue",
+                offset: 0x008,
+                ty: "CVValue_t*",
+                note: "default value pointer",
+            },
+            EField {
+                name: "szDescription",
+                offset: 0x020,
+                ty: "const char*",
+                note: "description string",
+            },
+            EField {
+                name: "nType",
+                offset: 0x028,
+                ty: "EConVarType",
+                note: "EConVarType enum (short)",
+            },
+            EField {
+                name: "nRegistered",
+                offset: 0x02C,
+                ty: "uint32",
+                note: "registration sequence",
+            },
+            EField {
+                name: "nFlags",
+                offset: 0x030,
+                ty: "uint32",
+                note: "FCVAR_* flags (FCVAR_HIDDEN bit 4, FCVAR_CHEAT bit 14)",
+            },
+            EField {
+                name: "value",
+                offset: 0x058,
+                ty: "CVValue_t",
+                note: "current value union — read float at 0x58 for numeric convars",
+            },
         ],
-        functions: &[EFunc { name: "Find", pattern: None }],
+        functions: &[EFunc {
+            name: "Find",
+            pattern: None,
+        }],
     },
     EStruct {
         name: "CCSPlayer_MovementServices",
@@ -752,26 +1824,126 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "CBasePlayerPawn.m_pMovementServices (schema CPlayerPawnComponent + 0x38 m_pOuter)",
         fields: &[
-            EField { name: "m_pOuter",                  offset: 0x038, ty: "CBasePlayerPawn*", note: "owning pawn" },
-            EField { name: "m_nImpulse",                offset: 0x048, ty: "uint32", note: "impulse command" },
-            EField { name: "m_nButtons",                offset: 0x050, ty: "CInButtonState", note: "down/pressed/released button masks" },
-            EField { name: "m_nQueuedButtonDownMask",   offset: 0x070, ty: "uint64", note: "queued subtick button-down mask" },
-            EField { name: "m_nQueuedButtonChangeMask", offset: 0x078, ty: "uint64", note: "queued subtick button-change mask" },
-            EField { name: "m_nButtonDoublePressed",    offset: 0x080, ty: "uint64", note: "double-press mask" },
-            EField { name: "m_nLastCommandNumberProcessed", offset: 0x190, ty: "uint32", note: "last processed command number" },
-            EField { name: "m_flCmdForwardMove",        offset: 0x1B0, ty: "float", note: "forward move for current cmd" },
-            EField { name: "m_flCmdLeftMove",           offset: 0x1B4, ty: "float", note: "left move for current cmd" },
-            EField { name: "m_vecLastMovementImpulses", offset: 0x1E0, ty: "Vector", note: "last movement impulse" },
-            EField { name: "m_AnimationState",          offset: 0x310, ty: "CCSPlayerAnimationState*", note: "animation state pointer" },
-            EField { name: "m_bDucked",                 offset: 0x408, ty: "bool", note: "ducking" },
-            EField { name: "m_flDuckAmount",            offset: 0x40C, ty: "float", note: "duck progress" },
-            EField { name: "m_flDuckSpeed",             offset: 0x410, ty: "float", note: "duck speed" },
-            EField { name: "m_flStamina",               offset: 0x69C, ty: "float", note: "stamina" },
-            EField { name: "m_nLastJumpTick",           offset: 0x708, ty: "uint32", note: "last jump tick" },
-            EField { name: "m_flLastJumpFrac",          offset: 0x70C, ty: "float", note: "last jump fraction" },
-            EField { name: "m_vecForward",              offset: 0x65C, ty: "Vector", note: "forward vector" },
-            EField { name: "m_vecLeft",                 offset: 0x668, ty: "Vector", note: "left vector" },
-            EField { name: "m_vecUp",                   offset: 0x674, ty: "Vector", note: "up vector" },
+            EField {
+                name: "m_pOuter",
+                offset: 0x038,
+                ty: "CBasePlayerPawn*",
+                note: "owning pawn",
+            },
+            EField {
+                name: "m_nImpulse",
+                offset: 0x048,
+                ty: "uint32",
+                note: "impulse command",
+            },
+            EField {
+                name: "m_nButtons",
+                offset: 0x050,
+                ty: "CInButtonState",
+                note: "down/pressed/released button masks",
+            },
+            EField {
+                name: "m_nQueuedButtonDownMask",
+                offset: 0x070,
+                ty: "uint64",
+                note: "queued subtick button-down mask",
+            },
+            EField {
+                name: "m_nQueuedButtonChangeMask",
+                offset: 0x078,
+                ty: "uint64",
+                note: "queued subtick button-change mask",
+            },
+            EField {
+                name: "m_nButtonDoublePressed",
+                offset: 0x080,
+                ty: "uint64",
+                note: "double-press mask",
+            },
+            EField {
+                name: "m_nLastCommandNumberProcessed",
+                offset: 0x190,
+                ty: "uint32",
+                note: "last processed command number",
+            },
+            EField {
+                name: "m_flCmdForwardMove",
+                offset: 0x1B0,
+                ty: "float",
+                note: "forward move for current cmd",
+            },
+            EField {
+                name: "m_flCmdLeftMove",
+                offset: 0x1B4,
+                ty: "float",
+                note: "left move for current cmd",
+            },
+            EField {
+                name: "m_vecLastMovementImpulses",
+                offset: 0x1E0,
+                ty: "Vector",
+                note: "last movement impulse",
+            },
+            EField {
+                name: "m_AnimationState",
+                offset: 0x310,
+                ty: "CCSPlayerAnimationState*",
+                note: "animation state pointer",
+            },
+            EField {
+                name: "m_bDucked",
+                offset: 0x408,
+                ty: "bool",
+                note: "ducking",
+            },
+            EField {
+                name: "m_flDuckAmount",
+                offset: 0x40C,
+                ty: "float",
+                note: "duck progress",
+            },
+            EField {
+                name: "m_flDuckSpeed",
+                offset: 0x410,
+                ty: "float",
+                note: "duck speed",
+            },
+            EField {
+                name: "m_flStamina",
+                offset: 0x69C,
+                ty: "float",
+                note: "stamina",
+            },
+            EField {
+                name: "m_nLastJumpTick",
+                offset: 0x708,
+                ty: "uint32",
+                note: "last jump tick",
+            },
+            EField {
+                name: "m_flLastJumpFrac",
+                offset: 0x70C,
+                ty: "float",
+                note: "last jump fraction",
+            },
+            EField {
+                name: "m_vecForward",
+                offset: 0x65C,
+                ty: "Vector",
+                note: "forward vector",
+            },
+            EField {
+                name: "m_vecLeft",
+                offset: 0x668,
+                ty: "Vector",
+                note: "left vector",
+            },
+            EField {
+                name: "m_vecUp",
+                offset: 0x674,
+                ty: "Vector",
+                note: "up vector",
+            },
         ],
         functions: &[],
     },
@@ -783,10 +1955,30 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "embedded in CUserCmd at +0x70 (after the CSGOUserCmdPB) and in CCSPlayer_MovementServices.m_nButtons",
         fields: &[
-            EField { name: "vtable",         offset: 0x000, ty: "void**",  note: "CInButtonState vftable" },
-            EField { name: "m_button_state", offset: 0x008, ty: "uint64",  note: "currently down mask (IN_ATTACK=1, IN_JUMP=2, IN_DUCK=4, ...)" },
-            EField { name: "m_button_state2", offset: 0x010, ty: "uint64",  note: "queued-down mask (pressed this command)" },
-            EField { name: "m_button_state3", offset: 0x018, ty: "uint64",  note: "queued-change mask (edge transitions, subtick gate)" },
+            EField {
+                name: "vtable",
+                offset: 0x000,
+                ty: "void**",
+                note: "CInButtonState vftable",
+            },
+            EField {
+                name: "m_button_state",
+                offset: 0x008,
+                ty: "uint64",
+                note: "currently down mask (IN_ATTACK=1, IN_JUMP=2, IN_DUCK=4, ...)",
+            },
+            EField {
+                name: "m_button_state2",
+                offset: 0x010,
+                ty: "uint64",
+                note: "queued-down mask (pressed this command)",
+            },
+            EField {
+                name: "m_button_state3",
+                offset: 0x018,
+                ty: "uint64",
+                note: "queued-change mask (edge transitions, subtick gate)",
+            },
         ],
         functions: &[],
     },
@@ -797,10 +1989,16 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         desc: "Economy item system singleton. Reached from CCSource2Client the same way skinchangers do; obscures the global item definition & paint-kit schemas.",
         instance_pattern: None,
         instance_note: "CCSource2Client::GetEconItemSystem() — vtable slot 128 in the blegacyatt SDK",
-        fields: &[
-            EField { name: "m_ptrItemSchema", offset: 0x008, ty: "CEconItemSchema*", note: "GetEconItemSchema(): reads the schema pointer at +0x8" },
-        ],
-        functions: &[EFunc { name: "GetEconItemSchema", pattern: None }],
+        fields: &[EField {
+            name: "m_ptrItemSchema",
+            offset: 0x008,
+            ty: "CEconItemSchema*",
+            note: "GetEconItemSchema(): reads the schema pointer at +0x8",
+        }],
+        functions: &[EFunc {
+            name: "GetEconItemSchema",
+            pattern: None,
+        }],
     },
     EStruct {
         name: "CEconItemSchema",
@@ -810,9 +2008,24 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "CEconItemSystem::GetEconItemSchema() return; maps are CUtlMap red-black trees",
         fields: &[
-            EField { name: "m_sortItemDefMap", offset: 0x0F8, ty: "CUtlMap<defidx,CEconItemDefinition*>", note: "get_sorted_item_definition_map() — all item definitions" },
-            EField { name: "m_paintKits",    offset: 0x2F0, ty: "CUtlMap<int,CPaintKit*>", note: "get_paint_kits() — every paint kit / finish" },
-            EField { name: "m_musicKits",    offset: 0x4D0, ty: "CUtlMap<int,CMusicKit*>", note: "get_music_kits()" },
+            EField {
+                name: "m_sortItemDefMap",
+                offset: 0x0F8,
+                ty: "CUtlMap<defidx,CEconItemDefinition*>",
+                note: "get_sorted_item_definition_map() — all item definitions",
+            },
+            EField {
+                name: "m_paintKits",
+                offset: 0x2F0,
+                ty: "CUtlMap<int,CPaintKit*>",
+                note: "get_paint_kits() — every paint kit / finish",
+            },
+            EField {
+                name: "m_musicKits",
+                offset: 0x4D0,
+                ty: "CUtlMap<int,CMusicKit*>",
+                note: "get_music_kits()",
+            },
         ],
         functions: &[],
     },
@@ -824,17 +2037,72 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "node value in CEconItemSchema.m_sortItemDefMap",
         fields: &[
-            EField { name: "m_pKvItem",      offset: 0x008, ty: "void*",    note: "keyvalues item block" },
-            EField { name: "m_iDefinitionIndex", offset: 0x010, ty: "uint16", note: "definition index — >=500 knife range (CSGO_Type_Knife), 5028/5029 default gloves" },
-            EField { name: "m_iItemRarity",  offset: 0x037, ty: "uint8",   note: "item rarity (0=default, 5=gold ...)" },
-            EField { name: "m_szItemBaseName", offset: 0x0A0, ty: "char*", note: "localized base-name token" },
-            EField { name: "m_szItemType",   offset: 0x0B0, ty: "char*",    note: "item type token (#CSGO_Type_Knife, #Type_Hands, #Type_CustomPlayer, weapon classes)" },
-            EField { name: "m_szItemDesc",   offset: 0x0C0, ty: "char*",    note: "item description" },
-            EField { name: "m_pModelName",   offset: 0x148, ty: "const char*", note: "get_model_name() — model path used for T/CT agent + knife/glove classification" },
-            EField { name: "m_pSimpleWeaponName", offset: 0x230, ty: "const char*", note: "get_simple_weapon_name() — e.g. weapon_ak47" },
-            EField { name: "m_pWeaponName",  offset: 0x248, ty: "const char*", note: "get_weapon_name()" },
-            EField { name: "m_pItemName",    offset: 0x260, ty: "const char*", note: "get_item_name() — stem used to match paint kits via default_generated/<stem>_<kit>_light_png.vtex_c" },
-            EField { name: "m_pViewModel",   offset: 0x348, ty: "const char*", note: "get_view_model()" },
+            EField {
+                name: "m_pKvItem",
+                offset: 0x008,
+                ty: "void*",
+                note: "keyvalues item block",
+            },
+            EField {
+                name: "m_iDefinitionIndex",
+                offset: 0x010,
+                ty: "uint16",
+                note: "definition index — >=500 knife range (CSGO_Type_Knife), 5028/5029 default gloves",
+            },
+            EField {
+                name: "m_iItemRarity",
+                offset: 0x037,
+                ty: "uint8",
+                note: "item rarity (0=default, 5=gold ...)",
+            },
+            EField {
+                name: "m_szItemBaseName",
+                offset: 0x0A0,
+                ty: "char*",
+                note: "localized base-name token",
+            },
+            EField {
+                name: "m_szItemType",
+                offset: 0x0B0,
+                ty: "char*",
+                note: "item type token (#CSGO_Type_Knife, #Type_Hands, #Type_CustomPlayer, weapon classes)",
+            },
+            EField {
+                name: "m_szItemDesc",
+                offset: 0x0C0,
+                ty: "char*",
+                note: "item description",
+            },
+            EField {
+                name: "m_pModelName",
+                offset: 0x148,
+                ty: "const char*",
+                note: "get_model_name() — model path used for T/CT agent + knife/glove classification",
+            },
+            EField {
+                name: "m_pSimpleWeaponName",
+                offset: 0x230,
+                ty: "const char*",
+                note: "get_simple_weapon_name() — e.g. weapon_ak47",
+            },
+            EField {
+                name: "m_pWeaponName",
+                offset: 0x248,
+                ty: "const char*",
+                note: "get_weapon_name()",
+            },
+            EField {
+                name: "m_pItemName",
+                offset: 0x260,
+                ty: "const char*",
+                note: "get_item_name() — stem used to match paint kits via default_generated/<stem>_<kit>_light_png.vtex_c",
+            },
+            EField {
+                name: "m_pViewModel",
+                offset: 0x348,
+                ty: "const char*",
+                note: "get_view_model()",
+            },
         ],
         functions: &[],
     },
@@ -846,11 +2114,36 @@ pub const ENGINE_STRUCTS: &[EStruct] = &[
         instance_pattern: None,
         instance_note: "node value in CEconItemSchema.m_paintKits",
         fields: &[
-            EField { name: "m_id",           offset: 0x000, ty: "int",       note: "paint kit id" },
-            EField { name: "m_name",         offset: 0x008, ty: "const char*", note: "finish name token" },
-            EField { name: "m_descriptionString", offset: 0x010, ty: "const char*", note: "legacy description string" },
-            EField { name: "m_descriptionTag", offset: 0x018, ty: "const char*", note: "description localization tag (used for display name)" },
-            EField { name: "m_rarity",       offset: 0x048, ty: "int",       note: "rarity for phase suffix / sort (emerald/ruby/etc.)" },
+            EField {
+                name: "m_id",
+                offset: 0x000,
+                ty: "int",
+                note: "paint kit id",
+            },
+            EField {
+                name: "m_name",
+                offset: 0x008,
+                ty: "const char*",
+                note: "finish name token",
+            },
+            EField {
+                name: "m_descriptionString",
+                offset: 0x010,
+                ty: "const char*",
+                note: "legacy description string",
+            },
+            EField {
+                name: "m_descriptionTag",
+                offset: 0x018,
+                ty: "const char*",
+                note: "description localization tag (used for display name)",
+            },
+            EField {
+                name: "m_rarity",
+                offset: 0x048,
+                ty: "int",
+                note: "rarity for phase suffix / sort (emerald/ruby/etc.)",
+            },
         ],
         functions: &[],
     },
@@ -936,9 +2229,14 @@ pub fn render_header(
     out.push_str("// Reverse-engineered from ");
     out.push_str(s.module);
     out.push_str("; offsets drift between builds — re-verify after a CS2 update.\n");
-    out.push_str(&format!("#pragma once\n#include <cstddef>\n#include <cstdint>\n\nnamespace {} {{\n", s.name));
+    out.push_str(&format!(
+        "#pragma once\n#include <cstddef>\n#include <cstdint>\n\nnamespace {} {{\n",
+        s.name
+    ));
     if let Some(size) = s.size {
-        out.push_str(&format!("\ninline constexpr std::size_t kSize = 0x{size:X};\n"));
+        out.push_str(&format!(
+            "\ninline constexpr std::size_t kSize = 0x{size:X};\n"
+        ));
     }
 
     out.push_str(&format!("\n// instance:  {}\n", s.instance_note));
@@ -976,7 +2274,10 @@ pub fn render_header(
     for f in s.fields {
         out.push_str(&format!(
             "inline constexpr std::ptrdiff_t {:<w$} = 0x{:<4X}; // {} — {}\n",
-            f.name, f.offset, f.ty, f.note,
+            f.name,
+            f.offset,
+            f.ty,
+            f.note,
             w = w
         ));
     }
@@ -1060,7 +2361,10 @@ mod tests {
 
         let empty = struct_json(&[], "CCSGOInput");
         assert_eq!(empty["instance_rva"], serde_json::Value::Null);
-        assert_eq!(function_json(&empty, "CreateMove")["rva"], serde_json::Value::Null);
+        assert_eq!(
+            function_json(&empty, "CreateMove")["rva"],
+            serde_json::Value::Null
+        );
     }
 
     #[test]
@@ -1080,16 +2384,19 @@ mod tests {
 
         let resolved = render_header(s, Some(14184), &[hit("pCSGOInput", Some(0x23BA790))]);
         assert!(resolved.contains("kInstance_rva = 0x23BA790; // pattern pCSGOInput"));
-        assert!(resolved.contains(
-            "// kGetViewAngles_rva: pattern GetViewAngles did not resolve in this dump"
-        ));
-        assert!(resolved
-            .contains("// kCreateMove_vtable5_rva unresolved (no pattern in database)"));
+        assert!(
+            resolved.contains(
+                "// kGetViewAngles_rva: pattern GetViewAngles did not resolve in this dump"
+            )
+        );
+        assert!(
+            resolved.contains("// kCreateMove_vtable5_rva unresolved (no pattern in database)")
+        );
 
         let missed = render_header(s, Some(14184), &[]);
-        assert!(missed.contains(
-            "// kInstance_rva: pattern pCSGOInput did not resolve in this dump"
-        ));
+        assert!(
+            missed.contains("// kInstance_rva: pattern pCSGOInput did not resolve in this dump")
+        );
 
         // Hand-verified size lands in the header too.
         let usercmd = ENGINE_STRUCTS

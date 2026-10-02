@@ -1,0 +1,64 @@
+{
+ "fns": {
+  "AddListener": {
+   "old_start": "0x1809ca6e0",
+   "old_size": 284,
+   "err": "no unique position-independent anchor found"
+  },
+  "RegisterEvent": {
+   "old_start": "0x1809ff380",
+   "old_size": 2830,
+   "new_start_rva": "0x9ff380",
+   "mismatches": 0,
+   "unexplained": 0,
+   "unexplained_offs": [],
+   "anchor_off": 0,
+   "exact": true
+  },
+  "UnserializeEvent": {
+   "old_start": "0x180a1eb00",
+   "old_size": 1764,
+   "new_start_rva": "0xa1eb00",
+   "mismatches": 0,
+   "unexplained": 0,
+   "unexplained_offs": [],
+   "anchor_off": 0,
+   "exact": true
+  },
+  "Serialize": {
+   "old_start": "0x180a0f0c0",
+   "old_size": 1700,
+   "new_start_rva": "0xa0f0c0",
+   "mismatches": 4,
+   "unexplained": 0,
+   "unexplained_offs": [],
+   "anchor_off": 0,
+   "exact": false
+  },
+  "VectorGrow": {
+   "old_start": "0x1809cc440",
+   "old_size": 286,
+   "new_start_rva": "0x9cc440",
+   "mismatches": 0,
+   "unexplained": 0,
+   "unexplained_offs": [],
+   "anchor_off": 144,
+   "exact": true
+  },
+  "FireEvent": {
+   "old_start": "0x1809ca360",
+   "old_size": 894,
+   "new_start_rva": "0x9ca360",
+   "mismatches": 0,
+   "unexplained": 0,
+   "unexplained_offs": [],
+   "anchor_off": 0,
+   "exact": true
+  },
+  "NameLookup": {
+   "old_start": "0x180394af0",
+   "old_size": 398,
+   "err": "no unique position-independent anchor found"
+  }
+ }
+}

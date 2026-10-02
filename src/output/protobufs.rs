@@ -22,16 +22,91 @@ fn module_ns(module: &str) -> String {
 }
 
 const CPP_KEYWORDS: &[&str] = &[
-    "alignas", "alignof", "and", "and_eq", "asm", "auto", "bitand", "bitor", "bool", "break",
-    "case", "catch", "char", "char16_t", "char32_t", "class", "compl", "const", "constexpr",
-    "const_cast", "continue", "decltype", "default", "delete", "do", "double", "dynamic_cast",
-    "else", "enum", "explicit", "export", "extern", "false", "float", "for", "friend", "goto",
-    "if", "inline", "int", "long", "mutable", "namespace", "new", "noexcept", "not", "not_eq",
-    "nullptr", "operator", "or", "or_eq", "private", "protected", "public", "register",
-    "reinterpret_cast", "requires", "return", "short", "signed", "sizeof", "static",
-    "static_assert", "static_cast", "struct", "switch", "template", "this", "thread_local",
-    "throw", "true", "try", "typedef", "typeid", "typename", "union", "unsigned", "using",
-    "virtual", "void", "volatile", "wchar_t", "while", "xor", "xor_eq",
+    "alignas",
+    "alignof",
+    "and",
+    "and_eq",
+    "asm",
+    "auto",
+    "bitand",
+    "bitor",
+    "bool",
+    "break",
+    "case",
+    "catch",
+    "char",
+    "char16_t",
+    "char32_t",
+    "class",
+    "compl",
+    "const",
+    "constexpr",
+    "const_cast",
+    "continue",
+    "decltype",
+    "default",
+    "delete",
+    "do",
+    "double",
+    "dynamic_cast",
+    "else",
+    "enum",
+    "explicit",
+    "export",
+    "extern",
+    "false",
+    "float",
+    "for",
+    "friend",
+    "goto",
+    "if",
+    "inline",
+    "int",
+    "long",
+    "mutable",
+    "namespace",
+    "new",
+    "noexcept",
+    "not",
+    "not_eq",
+    "nullptr",
+    "operator",
+    "or",
+    "or_eq",
+    "private",
+    "protected",
+    "public",
+    "register",
+    "reinterpret_cast",
+    "requires",
+    "return",
+    "short",
+    "signed",
+    "sizeof",
+    "static",
+    "static_assert",
+    "static_cast",
+    "struct",
+    "switch",
+    "template",
+    "this",
+    "thread_local",
+    "throw",
+    "true",
+    "try",
+    "typedef",
+    "typeid",
+    "typename",
+    "union",
+    "unsigned",
+    "using",
+    "virtual",
+    "void",
+    "volatile",
+    "wchar_t",
+    "while",
+    "xor",
+    "xor_eq",
 ];
 
 fn sanitize(raw: &str) -> String {
@@ -46,7 +121,11 @@ fn sanitize(raw: &str) -> String {
     if s.is_empty() {
         s.push('_');
     }
-    if s.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) {
+    if s.chars()
+        .next()
+        .map(|c| c.is_ascii_digit())
+        .unwrap_or(false)
+    {
         s.insert(0, '_');
     }
     if CPP_KEYWORDS.contains(&s.as_str()) {
@@ -120,9 +199,13 @@ fn repeated_elem(f: &ProtoField, reg: &Registry, cur_ns: &str) -> (String, bool)
         5 | 15 | 17 => ("int32_t".into(), false),
         7 | 13 => ("uint32_t".into(), false),
         8 => ("bool".into(), false),
-        14 => ("int32_t".into(), false), // enum
+        14 => ("int32_t".into(), false),         // enum
         9 | 12 => ("pb::string_t".into(), true), // string/bytes
-        10 | 11 => (reg.resolve(&f.type_name, cur_ns).unwrap_or_else(|| "void".into()), true),
+        10 | 11 => (
+            reg.resolve(&f.type_name, cur_ns)
+                .unwrap_or_else(|| "void".into()),
+            true,
+        ),
         _ => ("void".into(), true),
     }
 }
@@ -130,10 +213,25 @@ fn repeated_elem(f: &ProtoField, reg: &Registry, cur_ns: &str) -> (String, bool)
 /// Human-readable proto type for the trailing comment.
 fn proto_ty(f: &ProtoField) -> String {
     let base = match f.ty {
-        1 => "double", 2 => "float", 3 => "int64", 4 => "uint64", 5 => "int32",
-        6 => "fixed64", 7 => "fixed32", 8 => "bool", 9 => "string", 10 => "group",
-        11 => "message", 12 => "bytes", 13 => "uint32", 14 => "enum", 15 => "sfixed32",
-        16 => "sfixed64", 17 => "sint32", 18 => "sint64", _ => "?",
+        1 => "double",
+        2 => "float",
+        3 => "int64",
+        4 => "uint64",
+        5 => "int32",
+        6 => "fixed64",
+        7 => "fixed32",
+        8 => "bool",
+        9 => "string",
+        10 => "group",
+        11 => "message",
+        12 => "bytes",
+        13 => "uint32",
+        14 => "enum",
+        15 => "sfixed32",
+        16 => "sfixed64",
+        17 => "sint32",
+        18 => "sint64",
+        _ => "?",
     };
     let rep = if f.label == 3 { "repeated " } else { "" };
     let tn = if f.type_name.is_empty() {
@@ -152,7 +250,11 @@ fn member_type(f: &ProtoField, reg: &Registry, cur_ns: &str, slot: u32) -> Optio
         // repeated: RepeatedField<T> (scalar) / RepeatedPtrField<T> (msg/string), 0x18.
         if slot >= 0x18 {
             let (elem, ptr) = repeated_elem(f, reg, cur_ns);
-            let cont = if ptr { "RepeatedPtrField" } else { "RepeatedField" };
+            let cont = if ptr {
+                "RepeatedPtrField"
+            } else {
+                "RepeatedField"
+            };
             return Some((format!("pb::{cont}<{elem}>"), 0x18));
         }
         return None;
@@ -163,7 +265,9 @@ fn member_type(f: &ProtoField, reg: &Registry, cur_ns: &str, slot: u32) -> Optio
     match f.ty {
         9 | 12 => (slot >= 8).then(|| ("pb::string_t*".to_string(), 8)), // string/bytes
         10 | 11 => (slot >= 8).then(|| {
-            let t = reg.resolve(&f.type_name, cur_ns).unwrap_or_else(|| "void".into());
+            let t = reg
+                .resolve(&f.type_name, cur_ns)
+                .unwrap_or_else(|| "void".into());
             (format!("{t}*"), 8)
         }),
         _ => None,
@@ -218,7 +322,14 @@ fn struct_block(m: &ProtoMessage, cur_ns: &str, reg: &Registry) -> String {
                 .unwrap_or_else(|| "no has-bit".to_string());
             match member_type(f, reg, cur_ns, slot) {
                 Some((ty, sz)) => {
-                    writeln!(s, "    {ty} {fname}; // #{} {}, {}", f.number, proto_ty(f), hbit).ok();
+                    writeln!(
+                        s,
+                        "    {ty} {fname}; // #{} {}, {}",
+                        f.number,
+                        proto_ty(f),
+                        hbit
+                    )
+                    .ok();
                     if slot > sz {
                         writeln!(s, "    uint8_t _pad_{:x}[{:#x}];", off + sz, slot - sz).ok();
                     }
@@ -227,12 +338,16 @@ fn struct_block(m: &ProtoMessage, cur_ns: &str, reg: &Registry) -> String {
                     writeln!(
                         s,
                         "    uint8_t {fname}[{slot:#x}]; // #{} {}, {}",
-                        f.number, proto_ty(f), hbit
+                        f.number,
+                        proto_ty(f),
+                        hbit
                     )
                     .ok();
                 }
             }
-            asserts.push(format!("static_assert(offsetof({name}, {fname}) == {off:#x});"));
+            asserts.push(format!(
+                "static_assert(offsetof({name}, {fname}) == {off:#x});"
+            ));
             cursor = off + slot;
         }
         if cursor < size {
@@ -240,7 +355,11 @@ fn struct_block(m: &ProtoMessage, cur_ns: &str, reg: &Registry) -> String {
         }
     }
 
-    writeln!(s, "    static constexpr std::ptrdiff_t kSizeOf = {size:#x};").ok();
+    writeln!(
+        s,
+        "    static constexpr std::ptrdiff_t kSizeOf = {size:#x};"
+    )
+    .ok();
     if let Some(o) = m.has_bits_offset {
         writeln!(s, "    static constexpr std::ptrdiff_t kHasBits = {o:#x};").ok();
     }
@@ -277,7 +396,11 @@ pub fn render_hpp(map: &ProtobufMap, build_number: Option<u32>) -> String {
     s.push_str("//   *(uint32_t*)((char*)msg + Msg::kHasBits) & (1u << i)\n");
     s.push_str("#pragma once\n\n#include <cstddef>\n#include <cstdint>\n\n");
     if let Some(bn) = build_number {
-        writeln!(s, "namespace pb {{ inline constexpr std::uint32_t CS2_BUILD = {bn}; }}\n").ok();
+        writeln!(
+            s,
+            "namespace pb {{ inline constexpr std::uint32_t CS2_BUILD = {bn}; }}\n"
+        )
+        .ok();
     }
     s.push_str(base_decls());
 

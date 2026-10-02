@@ -75,8 +75,19 @@ pub fn render_hpp(dump: &ConVarsDump, build: Option<u32>) -> String {
         .max()
         .unwrap_or(0)
         .min(56);
-    let type_w = dump.convars.iter().map(|c| c.type_name.len()).max().unwrap_or(0);
-    let val_w = dump.convars.iter().map(|c| c.value.len()).max().unwrap_or(0).min(20);
+    let type_w = dump
+        .convars
+        .iter()
+        .map(|c| c.type_name.len())
+        .max()
+        .unwrap_or(0);
+    let val_w = dump
+        .convars
+        .iter()
+        .map(|c| c.value.len())
+        .max()
+        .unwrap_or(0)
+        .min(20);
 
     s.push_str("// === ConVars ===\n");
     s.push_str("// name | type | value | flags | description\n");

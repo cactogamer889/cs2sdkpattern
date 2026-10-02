@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-10-02T20:00:45.526134600-03:00",
+  "generated_at": "2026-10-02T20:33:39.487902400-03:00",
   "build": 14188,
   "symbols": [
     {
@@ -870848,14 +870848,14 @@
       ]
     },
     {
-      "id": "cs2:vtable_method:filesystem_stdio_dll:method_14:2",
+      "id": "cs2:vtable_method:filesystem_stdio_dll:filesystem_close",
       "kind": "v_table_method",
       "engine": "cs2",
-      "name": "method_14",
-      "normalized_name": "method_14",
+      "name": "filesystem_close",
+      "normalized_name": "filesystem_close",
       "namespace": "VFileSystem017",
       "module": "filesystem_stdio.dll",
-      "status": "unresolved",
+      "status": "derived",
       "address": {
         "rva": 362160
       },
@@ -1160862,14 +1160862,15 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 1989014407
+        "rva": 26000000
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "8B 02 39 01 75 ? 48 8B 42 10",
+        "pattern_synth": "8B 02 39 01 75 1D 48 8B 42 10 48 39 41 10 75 13",
         "prototype": "__int64 __fastcall HandleEntityList(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, int a6, int a7)",
-        "resolve": "rel32"
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -1160890,7 +1160891,7 @@
       "module": "client.dll",
       "status": "derived",
       "address": {
-        "rva": 1989014407
+        "rva": 26000000
       },
       "sources": [
         {
@@ -1163730,14 +1163731,15 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 18446744071623294376
+        "rva": 5067040
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 83 EC 58 83 F9 01 0F 85 C1 01 00 00 48 89 5C 24 ??",
+        "pattern_synth": "48 83 EC 58 83 F9 01 0F 85 ? ? ? ? 48 89 5C 24 60 48 8D 05 07 6A 5E",
         "prototype": "void __fastcall WeaponUpdateMesh(__int64 a1, char a2)",
-        "resolve": "rel32"
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -1163758,7 +1163760,7 @@
       "module": "client.dll",
       "status": "derived",
       "address": {
-        "rva": 18446744071623294376
+        "rva": 5067040
       },
       "sources": [
         {
@@ -1169983,7 +1169985,7 @@
       "module": "networksystem.dll",
       "status": "verified",
       "address": {
-        "rva": 1097044446
+        "rva": 2578496
       },
       "attributes": {
         "found": true,
@@ -1172973,7 +1172975,7 @@
       "module": "soundsystem.dll",
       "status": "verified",
       "address": {
-        "rva": 18446744071620499435
+        "rva": 6084392
       },
       "attributes": {
         "found": true,
@@ -1174771,12 +1174773,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 159397484
+        "rva": 5206512
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 8B 54 CA 08 8D 41 01 89 47 08 EB 16 48 8B 0F E8 ?? ?? ?? ?? 48 8B D0 48 8B CF",
+        "pattern_synth": "48 89 5C 24 10 57 48 83 EC 20 33 DB 48 8B F9 48 85 C9 75 2D B9 38 00 00 00 E8 E2 A4",
         "resolve": "rel32"
       },
       "sources": [
@@ -1174993,12 +1174996,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 871906039
+        "rva": 11424080
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 8B D9 45 33 C0 48 8B 0D ?? ?? ?? ?? BA 01 00 00 00 E8 ?? ?? ?? ?? 8B 0B",
+        "pattern_synth": "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 41 8B D8 48",
         "resolve": "rel32"
       },
       "sources": [
@@ -1175020,7 +1175024,7 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 362403759
+        "rva": 29636064
       },
       "attributes": {
         "found": true,
@@ -1175130,13 +1175134,14 @@
       "module": "filesystem_stdio.dll",
       "status": "verified",
       "address": {
-        "rva": 271178558
+        "rva": 362160
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 89 54 24 10 53 55 57 48 81 EC A0 00 00 00 48 8D 05 ?? ?? ?? ?? 48 C7 44 24 48 94 0D 00 00 48 89 44 24 40 4C 8D 44 24",
-        "resolve": "rel32"
+        "pattern_synth": "48 89 54 24 10 53 55 57 48 81 EC A0 00 00 00 48",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -1175157,13 +1175162,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 285989118
+        "rva": 15170672
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 89 5C 24 10 57 48 83 EC ? 48 8B 1D ? ? ? ? 48 8B F9 48 85 DB 0F 84 ? ? ? ? 48 8B 41 38 48 8D 0D ? ? ? ?",
-        "resolve": "rel32"
+        "pattern_synth": "48 89 5C 24 10 57 48 83 EC 60 48 8B 1D E7 92 75",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -1175821,13 +1175827,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 18446744073319286008
+        "rva": 9705584
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 83 EC 28 E8 ?? ?? ?? ?? 8B 80 10 59 00 00",
-        "resolve": "rel32"
+        "pattern_synth": "48 83 EC 28 E8 ? ? ? ? 8B 80 10 59 00 00 48",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -1175848,12 +1175855,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 1941828271
+        "rva": 11996480
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "8B 0D ?? ?? ?? ?? 8B D3 E8 ?? ?? ?? ?? F2 0F 10 00",
+        "pattern_synth": "4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3 8B",
         "resolve": "rel32"
       },
       "sources": [
@@ -1176012,12 +1176020,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 1223776825
+        "rva": 15173760
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "85 C0 75 09 48 8D 4E E0 E8 ?? ?? ?? ?? 48 8B 5C 24 40",
+        "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 71 60 33",
         "resolve": "rel32"
       },
       "sources": [
@@ -1176039,12 +1176048,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 18446744072707793450
+        "rva": 15368960
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "49 8B E3 5F C3 48 8B CB E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ??",
+        "pattern_synth": "4C 8B DC 55 57 48 83 EC 48 48 63 41 68 48 8B F9",
         "resolve": "rel32"
       },
       "sources": [
@@ -1176094,12 +1176104,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 18446744071763328024
+        "rva": 12233168
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 8B EA 48 8B F9 E8 ?? ?? ?? ?? 45 33 F6 84 C0",
+        "pattern_synth": "0F B6 41 51 C3 CC CC CC CC CC CC CC CC CC CC CC",
         "resolve": "rel32"
       },
       "sources": [
@@ -1176233,12 +1176244,13 @@
       "module": "tier0.dll",
       "status": "verified",
       "address": {
-        "rva": 18446744071718989220
+        "rva": 1198304
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "44 24 28 48 89 7C 24 20 E8 ?? ?? ?? ?? 0F B6 D8 8B 4C 24 44",
+        "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC 50 4D 8B F9",
         "resolve": "rel32"
       },
       "sources": [
@@ -1177318,13 +1177330,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 18446744072806137903
+        "rva": 10598272
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 83 EC 28 48 85 C9 0F 84 A7 00 00 00 48 8B 51 10 8B 42 30 0F BA E0 0B 73 07 C1 E8 06 24 01 EB 26",
-        "resolve": "riprel"
+        "pattern_synth": "48 83 EC 28 48 85 C9 0F 84 ? ? ? ? 48 8B 51",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -1177651,12 +1177664,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 18446744073650697131
+        "rva": 9848224
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 8D 15 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B D7 48 8B CB",
+        "pattern_synth": "40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D D5",
         "resolve": "rel32"
       },
       "sources": [
@@ -1177762,13 +1177776,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 150018912
+        "rva": 9802256
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 60 49 C7 43 C0 69 01 00 00 48 8D 05 ?? ?? ?? ??",
-        "resolve": "riprel"
+        "pattern_synth": "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 60 49 C7 43 C0 69 01 00 00",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -1178180,12 +1178195,13 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 299990011
+        "rva": 13777264
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "28 F3 44 0F 11 44 24 20 E8 ?? ?? ?? ?? 48 8D 85 B0 00 00 00",
+        "pattern_synth": "48 8B C4 48 89 58 18 48 89 68 20 89 50 10 56 57",
         "resolve": "rel32"
       },
       "sources": [
@@ -1707336,7 +1707352,7 @@
     },
     {
       "from": "cs2:vtable:filesystem_stdio_dll:vfilesystem017",
-      "to": "cs2:vtable_method:filesystem_stdio_dll:method_14:2",
+      "to": "cs2:vtable_method:filesystem_stdio_dll:filesystem_close",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1889990,13 +1890006,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 138039
+      "bytes": 138592
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 1373975
+      "bytes": 1374349
     },
     {
       "path": "buttons.hpp",
@@ -1890020,7 +1890036,7 @@
       "path": "convars/convars.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 1671048
+      "bytes": 1671034
     },
     {
       "path": "cs2-sdk.log",
@@ -1890326,7 +1890342,7 @@
       "path": "entities/entities.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 44004
+      "bytes": 27637
     },
     {
       "path": "gameevents/gameevents.json",
@@ -1890344,13 +1890360,13 @@
       "path": "interfaces/interfaces.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 447676
+      "bytes": 447684
     },
     {
       "path": "interfaces/vtables.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 33507047
+      "bytes": 33506935
     },
     {
       "path": "macros.hpp",
@@ -1890362,7 +1890378,7 @@
       "path": "offsets/offsets.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 15587
+      "bytes": 15441
     },
     {
       "path": "offsets/offsets.json",
@@ -1890374,7 +1890390,7 @@
       "path": "offsets/offsets_all.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 37592
+      "bytes": 37276
     },
     {
       "path": "protobufs/protobufs.hpp",
@@ -1890512,7 +1890528,7 @@
       "path": "weapons/weapons.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 11198
+      "bytes": 11911
     }
   ]
 }

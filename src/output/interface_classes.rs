@@ -40,7 +40,6 @@ pub struct IfaceClass {
     pub manual: bool,
 }
 
-
 struct Curated {
     ret: &'static str,
     name: &'static str,
@@ -49,20 +48,34 @@ struct Curated {
 
 fn curated(module: &str, class: &str, index: usize) -> Option<Curated> {
     match (module, class, index) {
-        ("inputsystem.dll", "CInputSystem",      76) => Some(Curated { ret: "void",  name: "SetRelativeMouseMode", params: &["bool"] }),
-        ("panorama.dll",    "CPanoramaUIEngine", 13) => Some(Curated { ret: "void*", name: "GetUIEngine",          params: &[]       }),
-        ("engine2.dll",     "CEnginePVSManager",  6) => Some(Curated { ret: "void",  name: "SetPvsEnabled",        params: &["bool"] }),
+        ("inputsystem.dll", "CInputSystem", 76) => Some(Curated {
+            ret: "void",
+            name: "SetRelativeMouseMode",
+            params: &["bool"],
+        }),
+        ("panorama.dll", "CPanoramaUIEngine", 13) => Some(Curated {
+            ret: "void*",
+            name: "GetUIEngine",
+            params: &[],
+        }),
+        ("engine2.dll", "CEnginePVSManager", 6) => Some(Curated {
+            ret: "void",
+            name: "SetPvsEnabled",
+            params: &["bool"],
+        }),
         _ => None,
     }
 }
-
 
 fn module_ns(module: &str) -> String {
     slugify(module.trim_end_matches(".dll"))
 }
 
 fn class_ns(c: &IfaceClass) -> String {
-    c.rtti_class.as_deref().map(sanitize_ident).unwrap_or_else(|| type_ident(&c.iface_name))
+    c.rtti_class
+        .as_deref()
+        .map(sanitize_ident)
+        .unwrap_or_else(|| type_ident(&c.iface_name))
 }
 
 pub fn render_hpp(
@@ -90,17 +103,27 @@ pub fn render_hpp(
     s.push_str("#include <cstddef>\n#include <cstdint>\n\n");
 
     if let Some(bn) = build_number {
-        writeln!(s, "namespace ifc {{ inline constexpr std::uint32_t CS2_BUILD = {bn}; }}\n").ok();
+        writeln!(
+            s,
+            "namespace ifc {{ inline constexpr std::uint32_t CS2_BUILD = {bn}; }}\n"
+        )
+        .ok();
     }
 
     // --- ifc::module::Class structs ----------------------------------------
     let mut sorted: Vec<&IfaceClass> = classes.iter().collect();
-    sorted.sort_by(|a, b| (a.module.as_str(), a.iface_name.as_str()).cmp(&(b.module.as_str(), b.iface_name.as_str())));
+    sorted.sort_by(|a, b| {
+        (a.module.as_str(), a.iface_name.as_str()).cmp(&(b.module.as_str(), b.iface_name.as_str()))
+    });
 
-    let mut grouped: BTreeMap<String, BTreeMap<String, (&IfaceClass, Vec<String>)>> = BTreeMap::new();
+    let mut grouped: BTreeMap<String, BTreeMap<String, (&IfaceClass, Vec<String>)>> =
+        BTreeMap::new();
     for c in &sorted {
-        let entry = grouped.entry(c.module.clone()).or_default()
-            .entry(class_ns(c)).or_insert_with(|| (*c, Vec::new()));
+        let entry = grouped
+            .entry(c.module.clone())
+            .or_default()
+            .entry(class_ns(c))
+            .or_insert_with(|| (*c, Vec::new()));
         if !c.manual {
             entry.1.push(c.iface_name.clone());
         }
@@ -111,23 +134,41 @@ pub fn render_hpp(
         let mns = module_ns(module);
         writeln!(s, "    namespace {} {{", mns).ok();
         for (cns, (rep, ifaces)) in ns_map {
-            writeln!(s, "        // {} (iface: {}) | {} methods", cns, ifaces.join(", "), rep.methods.len()).ok();
+            writeln!(
+                s,
+                "        // {} (iface: {}) | {} methods",
+                cns,
+                ifaces.join(", "),
+                rep.methods.len()
+            )
+            .ok();
             writeln!(s, "        struct {} {{", cns).ok();
             writeln!(s, "            template <typename Fn>").ok();
             writeln!(s, "            Fn vfunc(std::size_t slot) {{").ok();
             writeln!(s, "                return reinterpret_cast<Fn>((*reinterpret_cast<void***>(this))[slot]);").ok();
             writeln!(s, "            }}").ok();
             for m in &rep.methods {
-                let slot_name = m.name.as_deref()
+                let slot_name = m
+                    .name
+                    .as_deref()
                     .map(sanitize_ident)
                     .unwrap_or_else(|| format!("Method{}", m.index));
-                writeln!(s, "            static constexpr std::size_t k{}Slot = {};", slot_name, m.index).ok();
+                writeln!(
+                    s,
+                    "            static constexpr std::size_t k{}Slot = {};",
+                    slot_name, m.index
+                )
+                .ok();
             }
             for m in &rep.methods {
                 if let Some(cur) = curated(module, cns, m.index) {
-                    let params = cur.params.iter().enumerate()
+                    let params = cur
+                        .params
+                        .iter()
+                        .enumerate()
                         .map(|(i, t)| format!("{} a{}", t, i))
-                        .collect::<Vec<_>>().join(", ");
+                        .collect::<Vec<_>>()
+                        .join(", ");
                     let call_args = (0..cur.params.len())
                         .map(|index| format!("a{index}"))
                         .collect::<Vec<_>>()
@@ -167,7 +208,10 @@ mod tests {
                 module: "client.dll".into(),
                 iface_name: "Source2Client002".into(),
                 rtti_class: Some("CSource2Client".into()),
-                methods: vec![Method { index: 3, name: None }],
+                methods: vec![Method {
+                    index: 3,
+                    name: None,
+                }],
                 manual: false,
             }],
             Some(1),

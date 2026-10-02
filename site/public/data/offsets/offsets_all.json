@@ -1,5 +1,5 @@
 {
-  "count": 222,
+  "count": 220,
   "modules": {
     "animationsystem.dll": [
       {
@@ -156,7 +156,7 @@
         "hpp_name": "dynamic_light_manager",
         "kind": "signature",
         "name": "dynamic_light_manager",
-        "rva": "0x1599D7AF"
+        "rva": "0x1C435E0"
       },
       {
         "deref": false,
@@ -462,12 +462,6 @@
         "rva": "0x2566910"
       },
       {
-        "hpp_name": "remove_entity",
-        "kind": "signature",
-        "name": "remove_entity",
-        "rva": "0xFFFFFFFFCA27002F"
-      },
-      {
         "hpp_name": "render_game_system_storage",
         "kind": "signature",
         "name": "render_game_system_storage",
@@ -484,12 +478,6 @@
         "kind": "signature",
         "name": "SetSceneObjectAttributeFloat4",
         "rva": "0x16AB80"
-      },
-      {
-        "hpp_name": "simulation_player",
-        "kind": "signature",
-        "name": "simulation_player",
-        "rva": "0x8F11B60"
       },
       {
         "deref": false,
@@ -1127,7 +1115,7 @@
         "hpp_name": "pNetworkSystem",
         "kind": "signature",
         "name": "pNetworkSystem",
-        "rva": "0x416391DE"
+        "rva": "0x275840"
       },
       {
         "deref": false,
@@ -1375,7 +1363,7 @@
         "hpp_name": "pSoundChannels",
         "kind": "signature",
         "name": "pSoundChannels",
-        "rva": "0xFFFFFFFF837B97EB"
+        "rva": "0x5CD728"
       },
       {
         "hpp_name": "pSoundSystem",

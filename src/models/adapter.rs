@@ -89,9 +89,15 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                     live_source(module, inputs.build),
                     Some(entry.rva as u64),
                 );
-                item.attributes.insert("needs_deref".into(), json!(entry.needs_deref));
+                item.attributes
+                    .insert("needs_deref".into(), json!(entry.needs_deref));
                 let id = builder.push(item);
-                builder.relation(&module_id, &id, RelationKind::Contains, live_source(module, inputs.build));
+                builder.relation(
+                    &module_id,
+                    &id,
+                    RelationKind::Contains,
+                    live_source(module, inputs.build),
+                );
             }
         }
 
@@ -106,7 +112,12 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                     live_source(module, inputs.build),
                     Some(*rva as u64),
                 ));
-                builder.relation(&module_id, &id, RelationKind::Contains, live_source(module, inputs.build));
+                builder.relation(
+                    &module_id,
+                    &id,
+                    RelationKind::Contains,
+                    live_source(module, inputs.build),
+                );
             }
         }
 
@@ -123,10 +134,17 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                     None,
                 );
                 class_symbol.address.size = Some(class.size as u64);
-                class_symbol.attributes.insert("alignment".into(), json!(class.alignment));
+                class_symbol
+                    .attributes
+                    .insert("alignment".into(), json!(class.alignment));
                 let class_id = builder.push(class_symbol);
                 class_ids.insert(class.name.as_str(), class_id.clone());
-                builder.relation(&module_id, &class_id, RelationKind::Contains, live_source(module, inputs.build));
+                builder.relation(
+                    &module_id,
+                    &class_id,
+                    RelationKind::Contains,
+                    live_source(module, inputs.build),
+                );
                 for field in &class.fields {
                     let mut field_symbol = symbol(
                         SymbolKind::Field,
@@ -137,11 +155,22 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                         None,
                     );
                     field_symbol.namespace = class.name.clone();
-                    field_symbol.attributes.insert("type".into(), json!(field.type_name));
-                    field_symbol.attributes.insert("offset".into(), json!(field.offset));
-                    field_symbol.attributes.insert("metadata".into(), json!(field.metadata));
+                    field_symbol
+                        .attributes
+                        .insert("type".into(), json!(field.type_name));
+                    field_symbol
+                        .attributes
+                        .insert("offset".into(), json!(field.offset));
+                    field_symbol
+                        .attributes
+                        .insert("metadata".into(), json!(field.metadata));
                     let field_id = builder.push(field_symbol);
-                    builder.relation(&class_id, &field_id, RelationKind::Contains, live_source(module, inputs.build));
+                    builder.relation(
+                        &class_id,
+                        &field_id,
+                        RelationKind::Contains,
+                        live_source(module, inputs.build),
+                    );
                 }
             }
             for class in classes {
@@ -149,7 +178,12 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                     && let (Some(child_id), Some(parent_id)) =
                         (class_ids.get(class.name.as_str()), class_ids.get(parent))
                 {
-                    builder.relation(child_id, parent_id, RelationKind::Inherits, live_source(module, inputs.build));
+                    builder.relation(
+                        child_id,
+                        parent_id,
+                        RelationKind::Inherits,
+                        live_source(module, inputs.build),
+                    );
                 }
             }
             for en in enums {
@@ -161,10 +195,17 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                     live_source(module, inputs.build),
                     None,
                 );
-                enum_symbol.attributes.insert("alignment".into(), json!(en.alignment));
+                enum_symbol
+                    .attributes
+                    .insert("alignment".into(), json!(en.alignment));
                 enum_symbol.attributes.insert("size".into(), json!(en.size));
                 let enum_id = builder.push(enum_symbol);
-                builder.relation(&module_id, &enum_id, RelationKind::Contains, live_source(module, inputs.build));
+                builder.relation(
+                    &module_id,
+                    &enum_id,
+                    RelationKind::Contains,
+                    live_source(module, inputs.build),
+                );
                 for member in &en.members {
                     let mut member_symbol = symbol(
                         SymbolKind::EnumMember,
@@ -175,10 +216,19 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                         None,
                     );
                     member_symbol.namespace = en.name.clone();
-                    member_symbol.attributes.insert("value".into(), json!(member.value));
-                    member_symbol.attributes.insert("metadata".into(), json!(member.metadata));
+                    member_symbol
+                        .attributes
+                        .insert("value".into(), json!(member.value));
+                    member_symbol
+                        .attributes
+                        .insert("metadata".into(), json!(member.metadata));
                     let member_id = builder.push(member_symbol);
-                    builder.relation(&enum_id, &member_id, RelationKind::Contains, live_source(module, inputs.build));
+                    builder.relation(
+                        &enum_id,
+                        &member_id,
+                        RelationKind::Contains,
+                        live_source(module, inputs.build),
+                    );
                 }
             }
         }
@@ -195,16 +245,25 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                     Some(table.vtable_rva),
                 );
                 if let Some(rtti) = &table.rtti_class {
-                    table_symbol.attributes.insert("rtti_class".into(), json!(rtti));
+                    table_symbol
+                        .attributes
+                        .insert("rtti_class".into(), json!(rtti));
                 }
-                table_symbol.attributes.insert("method_count".into(), json!(table.methods.len()));
+                table_symbol
+                    .attributes
+                    .insert("method_count".into(), json!(table.methods.len()));
                 if table.synthetic {
                     table_symbol
                         .attributes
                         .insert("synthetic".into(), json!(true));
                 }
                 let table_id = builder.push(table_symbol);
-                builder.relation(&module_id, &table_id, RelationKind::Contains, live_source(module, inputs.build));
+                builder.relation(
+                    &module_id,
+                    &table_id,
+                    RelationKind::Contains,
+                    live_source(module, inputs.build),
+                );
                 // RTTI-swept tables are recorded at table level only: emitting
                 // 400k method symbols+relations blew snapshot.json to 480MB
                 // (over GitHub's push limit). The live-walked interfaces keep
@@ -213,19 +272,31 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                     continue;
                 }
                 for (slot, method) in table.methods.iter().enumerate() {
-                    let method_name = method.name.clone().unwrap_or_else(|| format!("method_{slot}"));
+                    let method_name = method
+                        .name
+                        .clone()
+                        .unwrap_or_else(|| format!("method_{slot}"));
                     let mut method_symbol = symbol(
                         SymbolKind::VTableMethod,
                         &method_name,
                         &method.module,
-                        if method.name.is_some() { EvidenceStatus::Derived } else { EvidenceStatus::Unresolved },
+                        if method.name.is_some() {
+                            EvidenceStatus::Derived
+                        } else {
+                            EvidenceStatus::Unresolved
+                        },
                         live_source(&method.module, inputs.build),
                         Some(method.rva),
                     );
                     method_symbol.namespace = name.clone();
                     method_symbol.attributes.insert("slot".into(), json!(slot));
                     let method_id = builder.push(method_symbol);
-                    builder.relation(&table_id, &method_id, RelationKind::Contains, live_source(module, inputs.build));
+                    builder.relation(
+                        &table_id,
+                        &method_id,
+                        RelationKind::Contains,
+                        live_source(module, inputs.build),
+                    );
                 }
             }
         }
@@ -240,9 +311,16 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                 live_source("client.dll", inputs.build),
                 None,
             );
-            button.attributes.insert("address".into(), json!(*address as u64));
+            button
+                .attributes
+                .insert("address".into(), json!(*address as u64));
             let id = builder.push(button);
-            builder.relation(&client_id, &id, RelationKind::Contains, live_source("client.dll", inputs.build));
+            builder.relation(
+                &client_id,
+                &id,
+                RelationKind::Contains,
+                live_source("client.dll", inputs.build),
+            );
         }
     }
 
@@ -253,7 +331,11 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                 SymbolKind::Pattern,
                 &hit.name,
                 &hit.module,
-                if hit.found { EvidenceStatus::Verified } else { EvidenceStatus::Unresolved },
+                if hit.found {
+                    EvidenceStatus::Verified
+                } else {
+                    EvidenceStatus::Unresolved
+                },
                 SourceRef {
                     id: format!("pattern-db:{}:{}", hit.module, normalize(&hit.name)),
                     kind: SourceKind::Curated,
@@ -266,15 +348,25 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                 },
                 hit.rva,
             );
-            pattern.attributes.insert("pattern".into(), json!(hit.pattern));
-            pattern.attributes.insert("resolve".into(), json!(hit.resolve));
-            pattern.attributes.insert("matches".into(), json!(hit.matches));
+            pattern
+                .attributes
+                .insert("pattern".into(), json!(hit.pattern));
+            pattern
+                .attributes
+                .insert("resolve".into(), json!(hit.resolve));
+            pattern
+                .attributes
+                .insert("matches".into(), json!(hit.matches));
             pattern.attributes.insert("found".into(), json!(hit.found));
             if let Some(prototype) = &hit.prototype {
-                pattern.attributes.insert("prototype".into(), json!(prototype));
+                pattern
+                    .attributes
+                    .insert("prototype".into(), json!(prototype));
             }
             if let Some(synth) = &hit.pattern_synth {
-                pattern.attributes.insert("pattern_synth".into(), json!(synth));
+                pattern
+                    .attributes
+                    .insert("pattern_synth".into(), json!(synth));
             }
             if let Some(error) = &hit.error {
                 pattern.evidence.push(Diagnostic {
@@ -285,7 +377,12 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                 });
             }
             let pattern_id = builder.push(pattern);
-            builder.relation(&module_id, &pattern_id, RelationKind::Contains, live_source(&hit.module, inputs.build));
+            builder.relation(
+                &module_id,
+                &pattern_id,
+                RelationKind::Contains,
+                live_source(&hit.module, inputs.build),
+            );
             if hit.found && hit.prototype.is_some() {
                 let function_id = builder.push(symbol(
                     SymbolKind::Function,
@@ -295,7 +392,12 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                     live_source(&hit.module, inputs.build),
                     hit.rva,
                 ));
-                builder.relation(&function_id, &pattern_id, RelationKind::ResolvedByPattern, live_source(&hit.module, inputs.build));
+                builder.relation(
+                    &function_id,
+                    &pattern_id,
+                    RelationKind::ResolvedByPattern,
+                    live_source(&hit.module, inputs.build),
+                );
             }
         }
     }
@@ -313,10 +415,17 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
             );
             message_symbol.address.size = Some(message.size as u64);
             if let Some(offset) = message.has_bits_offset {
-                message_symbol.attributes.insert("has_bits_offset".into(), json!(offset));
+                message_symbol
+                    .attributes
+                    .insert("has_bits_offset".into(), json!(offset));
             }
             let message_id = builder.push(message_symbol);
-            builder.relation(&module_id, &message_id, RelationKind::Contains, live_source(module, inputs.build));
+            builder.relation(
+                &module_id,
+                &message_id,
+                RelationKind::Contains,
+                live_source(module, inputs.build),
+            );
             for field in &message.fields {
                 let mut field_symbol = symbol(
                     SymbolKind::ProtobufField,
@@ -327,15 +436,30 @@ pub fn build_snapshot(inputs: SnapshotInputs<'_>) -> SdkSnapshot {
                     None,
                 );
                 field_symbol.namespace = message.name.clone();
-                field_symbol.attributes.insert("number".into(), json!(field.number));
-                field_symbol.attributes.insert("offset".into(), json!(field.offset));
-                field_symbol.attributes.insert("label".into(), json!(field.label));
-                field_symbol.attributes.insert("protobuf_type".into(), json!(field.ty));
+                field_symbol
+                    .attributes
+                    .insert("number".into(), json!(field.number));
+                field_symbol
+                    .attributes
+                    .insert("offset".into(), json!(field.offset));
+                field_symbol
+                    .attributes
+                    .insert("label".into(), json!(field.label));
+                field_symbol
+                    .attributes
+                    .insert("protobuf_type".into(), json!(field.ty));
                 if !field.type_name.is_empty() {
-                    field_symbol.attributes.insert("type_name".into(), json!(field.type_name));
+                    field_symbol
+                        .attributes
+                        .insert("type_name".into(), json!(field.type_name));
                 }
                 let field_id = builder.push(field_symbol);
-                builder.relation(&message_id, &field_id, RelationKind::Contains, live_source(module, inputs.build));
+                builder.relation(
+                    &message_id,
+                    &field_id,
+                    RelationKind::Contains,
+                    live_source(module, inputs.build),
+                );
             }
         }
     }
@@ -389,7 +513,11 @@ fn stage_reports(inputs: &SnapshotInputs<'_>, snapshot: &SdkSnapshot) -> Vec<Sta
     );
     stages.push(StageReport {
         name: "protobufs".into(),
-        status: if inputs.protobufs.is_empty() { StageStatus::Partial } else { StageStatus::Passed },
+        status: if inputs.protobufs.is_empty() {
+            StageStatus::Partial
+        } else {
+            StageStatus::Passed
+        },
         counts: proto_counts,
         diagnostics: Vec::new(),
     });
@@ -419,7 +547,11 @@ fn symbol(
         namespace: String::new(),
         module: module.to_string(),
         status,
-        address: SymbolAddress { rva, va: None, size: None },
+        address: SymbolAddress {
+            rva,
+            va: None,
+            size: None,
+        },
         attributes: BTreeMap::new(),
         sources: vec![source],
         evidence: Vec::new(),
@@ -442,7 +574,13 @@ fn live_source(module: &str, build: Option<u32>) -> SourceRef {
 fn normalize(value: &str) -> String {
     value
         .chars()
-        .map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' })
+        .map(|c| {
+            if c.is_ascii_alphanumeric() {
+                c.to_ascii_lowercase()
+            } else {
+                '_'
+            }
+        })
         .collect::<String>()
         .trim_matches('_')
         .to_string()

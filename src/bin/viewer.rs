@@ -107,7 +107,11 @@ fn main() -> Result<()> {
     };
 
     // Local HTTP server for live data. Headless (Docker/tunnel) binds 0.0.0.0.
-    let bind_addr = if headless { ("0.0.0.0", port) } else { ("127.0.0.1", port) };
+    let bind_addr = if headless {
+        ("0.0.0.0", port)
+    } else {
+        ("127.0.0.1", port)
+    };
     let listener = TcpListener::bind(bind_addr).context("failed to bind local server")?;
     let addr = listener.local_addr()?;
     let serve_root = root.clone();
@@ -159,9 +163,7 @@ fn main() -> Result<()> {
         WebViewBuilder::new()
             .with_url(&url)
             .with_new_window_req_handler(|url| {
-                let _ = std::process::Command::new("xdg-open")
-                    .arg(&url)
-                    .spawn();
+                let _ = std::process::Command::new("xdg-open").arg(&url).spawn();
                 true
             })
             .build_gtk(vbox)

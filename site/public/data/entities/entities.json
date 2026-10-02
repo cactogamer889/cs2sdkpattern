@@ -6,18 +6,6 @@
       "count": 23
     },
     {
-      "classname": "c_cs_observer_for_precache",
-      "count": 10
-    },
-    {
-      "classname": "c_cs_player_for_precache",
-      "count": 10
-    },
-    {
-      "classname": "cs_player_controller",
-      "count": 10
-    },
-    {
       "classname": "team_intro_counterterrorist",
       "count": 10
     },
@@ -39,30 +27,14 @@
     },
     {
       "classname": "prop_dynamic",
-      "count": 8
-    },
-    {
-      "classname": "weapon_knife",
-      "count": 7
-    },
-    {
-      "classname": "weapon_hkp2000",
-      "count": 5
+      "count": 9
     },
     {
       "classname": "cs_minimap_boundary",
       "count": 4
     },
     {
-      "classname": "weapon_glock",
-      "count": 4
-    },
-    {
       "classname": "vote_controller",
-      "count": 3
-    },
-    {
-      "classname": "weapon_xm1014",
       "count": 3
     },
     {
@@ -82,27 +54,23 @@
       "count": 2
     },
     {
-      "classname": "weapon_deagle",
-      "count": 2
-    },
-    {
-      "classname": "weapon_mp9",
-      "count": 2
-    },
-    {
-      "classname": "weapon_p250",
-      "count": 2
-    },
-    {
       "classname": "C_EnvWind",
       "count": 1
     },
     {
-      "classname": "baseanimgraph",
+      "classname": "c_cs_observer_for_precache",
+      "count": 1
+    },
+    {
+      "classname": "c_cs_player_for_precache",
       "count": 1
     },
     {
       "classname": "cs_gamerules",
+      "count": 1
+    },
+    {
+      "classname": "cs_player_controller",
       "count": 1
     },
     {
@@ -134,47 +102,11 @@
       "count": 1
     },
     {
-      "classname": "weapon_ak47",
-      "count": 1
-    },
-    {
-      "classname": "weapon_aug",
-      "count": 1
-    },
-    {
-      "classname": "weapon_c4",
-      "count": 1
-    },
-    {
-      "classname": "weapon_decoy",
-      "count": 1
-    },
-    {
-      "classname": "weapon_fiveseven",
-      "count": 1
-    },
-    {
-      "classname": "weapon_hegrenade",
-      "count": 1
-    },
-    {
-      "classname": "weapon_mac10",
-      "count": 1
-    },
-    {
-      "classname": "weapon_molotov",
-      "count": 1
-    },
-    {
-      "classname": "weapon_nova",
-      "count": 1
-    },
-    {
       "classname": "worldent",
       "count": 1
     }
   ],
-  "class_count": 43,
+  "class_count": 26,
   "entities": [
     {
       "classname": "worldent",
@@ -200,124 +132,7 @@
         0.0,
         0.0
       ],
-      "team": 3
-    },
-    {
-      "classname": "cs_player_controller",
-      "health": 0,
-      "index": 2,
-      "kind": "controller",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 2
-    },
-    {
-      "classname": "cs_player_controller",
-      "health": 0,
-      "index": 3,
-      "kind": "controller",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 2
-    },
-    {
-      "classname": "cs_player_controller",
-      "health": 0,
-      "index": 4,
-      "kind": "controller",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 3
-    },
-    {
-      "classname": "cs_player_controller",
-      "health": 0,
-      "index": 5,
-      "kind": "controller",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 3
-    },
-    {
-      "classname": "cs_player_controller",
-      "health": 0,
-      "index": 6,
-      "kind": "controller",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 2
-    },
-    {
-      "classname": "cs_player_controller",
-      "health": 0,
-      "index": 7,
-      "kind": "controller",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 2
-    },
-    {
-      "classname": "cs_player_controller",
-      "health": 0,
-      "index": 8,
-      "kind": "controller",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 3
-    },
-    {
-      "classname": "cs_player_controller",
-      "health": 0,
-      "index": 9,
-      "kind": "controller",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 3
-    },
-    {
-      "classname": "cs_player_controller",
-      "health": 0,
-      "index": 10,
-      "kind": "controller",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 2
+      "team": 0
     },
     {
       "classname": "cs_player_manager",
@@ -411,9 +226,113 @@
       "team": 0
     },
     {
-      "classname": "prop_dynamic",
+      "classname": "basemodelentity",
       "health": 0,
       "index": 90,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -2550.0,
+        162.5,
+        -110.875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 202,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -275.0,
+        387.5,
+        -31.53125
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 230,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        12.5,
+        812.5,
+        -82.71875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "end_of_match_lineup_end",
+      "health": 0,
+      "index": 232,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -280.03125,
+        -1916.65625,
+        -166.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 233,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        512.5,
+        -1625.0,
+        -206.71875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "post_processing_volume",
+      "health": 0,
+      "index": 241,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        440.78125,
+        -2635.0625,
+        -12.59375
+      ],
+      "team": 0
+    },
+    {
+      "classname": "prop_dynamic",
+      "health": 0,
+      "index": 242,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -1744.0,
+        -696.0,
+        -52.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "info_particle_system",
+      "health": 0,
+      "index": 243,
+      "kind": "world",
+      "max_health": 0,
+      "origin": [
+        -2901.15625,
+        912.0,
+        -88.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "prop_dynamic",
+      "health": 0,
+      "index": 244,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -426,371 +345,46 @@
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 179,
+      "index": 249,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        1262.5,
-        462.5,
-        -208.8125
+        -475.0,
+        412.5,
+        -106.71875
       ],
       "team": 0
-    },
-    {
-      "classname": "weapon_hegrenade",
-      "health": 0,
-      "index": 182,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -128.52455139160156,
-        -2320.242919921875,
-        -127.96875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "weapon_decoy",
-      "health": 0,
-      "index": 192,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        1250.9500732421875,
-        -330.4012756347656,
-        -123.96875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "cs_minimap_boundary",
-      "health": 0,
-      "index": 197,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        1524.125,
-        -241.28125,
-        120.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "cs_minimap_boundary",
-      "health": 0,
-      "index": 204,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -2824.0,
-        -1849.6875,
-        -313.53125
-      ],
-      "team": 0
-    },
-    {
-      "classname": "baseanimgraph",
-      "health": 0,
-      "index": 208,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -126.1875,
-        -2073.625,
-        -164.8125
-      ],
-      "team": 0
-    },
-    {
-      "classname": "prop_dynamic",
-      "health": 0,
-      "index": 219,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1919.0,
-        -269.84375,
-        -72.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "prop_dynamic",
-      "health": 0,
-      "index": 222,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -2252.0,
-        -528.0,
-        -8.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "weapon_c4",
-      "health": 0,
-      "index": 223,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -2118.1513671875,
-        131.0544891357422,
-        -119.96875
-      ],
-      "team": 2
     },
     {
       "classname": "basemodelentity",
-      "health": 0,
-      "index": 224,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -2300.0,
-        687.5,
-        11.4375
-      ],
-      "team": 0
-    },
-    {
-      "classname": "prop_dynamic",
-      "health": 0,
-      "index": 230,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        464.0,
-        880.0,
-        -100.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "weapon_xm1014",
-      "health": 0,
-      "index": 231,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -195.59375,
-        -1881.71875,
-        -167.15625
-      ],
-      "team": 2
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 233,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -662.5,
-        -1612.5,
-        -118.71875
-      ],
-      "team": 0
-    },
-    {
-      "classname": "point_entity",
-      "health": 0,
-      "index": 239,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -440.0,
-        -2150.0,
-        -164.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "cs_minimap_boundary",
-      "health": 0,
-      "index": 241,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -978.0625,
-        1136.90625,
-        80.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "weapon_glock",
-      "health": 0,
-      "index": 243,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        1129.65625,
-        -77.125,
-        -164.0
-      ],
-      "team": 2
-    },
-    {
-      "classname": "weapon_glock",
-      "health": 0,
-      "index": 245,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        1138.4375,
-        -240.5625,
-        -164.21875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "weapon_mac10",
-      "health": 0,
-      "index": 247,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -1219.0137939453125,
-        -1157.65576171875,
-        -127.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "weapon_knife",
-      "health": 0,
-      "index": 248,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -128.52455139160156,
-        -2320.242919921875,
-        -127.96875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 250,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -275.0,
-        387.5,
-        -31.53125
-      ],
-      "team": 0
-    },
-    {
-      "classname": "info_particle_system",
-      "health": 0,
-      "index": 253,
-      "kind": "world",
-      "max_health": 0,
-      "origin": [
-        -2232.0,
-        1028.0,
-        -80.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "weapon_molotov",
       "health": 0,
       "index": 254,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -1209.0928955078125,
-        -942.6891479492188,
-        -127.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 257,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -162.5,
-        -887.5,
-        -112.75
-      ],
-      "team": 0
-    },
-    {
-      "classname": "weapon_knife",
-      "health": 0,
-      "index": 258,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -1656.0,
-        -1976.0,
-        -227.45831298828125
-      ],
-      "team": 3
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 262,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -675.0,
-        -1225.0,
+        -1012.5,
+        -100.0,
         -114.71875
       ],
       "team": 0
     },
     {
-      "classname": "weapon_hkp2000",
+      "classname": "end_of_match_lineup_start",
       "health": 0,
-      "index": 269,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -1793.09375,
-        -1977.28125,
-        -264.03125
-      ],
-      "team": 3
-    },
-    {
-      "classname": "weapon_hkp2000",
-      "health": 0,
-      "index": 273,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -1722.375,
-        -1914.5,
-        -267.53125
-      ],
-      "team": 3
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 274,
+      "index": 256,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        475.0,
-        -900.0,
-        -107.03125
+        -331.65625,
+        -1661.8125,
+        -166.0
       ],
       "team": 0
     },
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 280,
+      "index": 257,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -801,28 +395,93 @@
       "team": 0
     },
     {
-      "classname": "weapon_fiveseven",
+      "classname": "basemodelentity",
       "health": 0,
-      "index": 281,
-      "kind": "weapon",
+      "index": 259,
+      "kind": "generic",
       "max_health": 0,
       "origin": [
-        57.681854248046875,
-        -1570.9813232421875,
-        -134.0704803466797
+        -462.5,
+        -1575.0,
+        13.28125
       ],
-      "team": 3
+      "team": 0
     },
     {
-      "classname": "post_processing_volume",
+      "classname": "prop_dynamic",
+      "health": 0,
+      "index": 266,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -1919.0,
+        -269.84375,
+        -72.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 268,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -662.5,
+        -1612.5,
+        -118.71875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "prop_dynamic",
+      "health": 0,
+      "index": 273,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -2252.0,
+        -528.0,
+        -8.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "info_particle_system",
+      "health": 0,
+      "index": 274,
+      "kind": "world",
+      "max_health": 0,
+      "origin": [
+        -2232.0,
+        1028.0,
+        -80.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "prop_dynamic",
+      "health": 0,
+      "index": 277,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -1336.0,
+        -974.0,
+        -132.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
       "health": 0,
       "index": 284,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        440.78125,
-        -2635.0625,
-        -12.59375
+        -125.0,
+        -425.0,
+        -121.28125
       ],
       "team": 0
     },
@@ -833,9 +492,9 @@
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -125.0,
-        -425.0,
-        -121.28125
+        1187.5,
+        -762.5,
+        -190.75
       ],
       "team": 0
     },
@@ -866,28 +525,15 @@
       "team": 0
     },
     {
-      "classname": "weapon_p250",
-      "health": 0,
-      "index": 318,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -1209.0928955078125,
-        -942.6891479492188,
-        -127.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "prop_dynamic",
+      "classname": "cs_minimap_boundary",
       "health": 0,
       "index": 321,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -1744.0,
-        -696.0,
-        -52.0
+        -2824.0,
+        -1849.6875,
+        -313.53125
       ],
       "team": 0
     },
@@ -1022,126 +668,35 @@
       "team": 0
     },
     {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 332,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -475.0,
-        412.5,
-        -106.71875
-      ],
-      "team": 0
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 335,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -2325.0,
-        -400.0,
-        -114.71875
-      ],
-      "team": 0
-    },
-    {
-      "classname": "weapon_nova",
-      "health": 0,
-      "index": 337,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -187.71875,
-        -2201.09375,
-        -167.125
-      ],
-      "team": 2
-    },
-    {
-      "classname": "end_of_match_lineup_start",
-      "health": 0,
-      "index": 338,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -331.65625,
-        -1661.8125,
-        -166.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "weapon_knife",
-      "health": 0,
-      "index": 340,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -2118.1513671875,
-        131.0544891357422,
-        -119.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "end_of_match_lineup_end",
+      "classname": "env_player_visibility",
       "health": 0,
       "index": 341,
-      "kind": "generic",
+      "kind": "world",
       "max_health": 0,
       "origin": [
-        -280.03125,
-        -1916.65625,
-        -166.0
+        320.0,
+        -2551.625,
+        -56.0
       ],
       "team": 0
     },
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 342,
+      "index": 344,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        512.5,
-        -1625.0,
-        -206.71875
+        -2300.0,
+        687.5,
+        11.4375
       ],
       "team": 0
-    },
-    {
-      "classname": "prop_dynamic",
-      "health": 0,
-      "index": 347,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1336.0,
-        -974.0,
-        -132.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "weapon_xm1014",
-      "health": 0,
-      "index": 349,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -1209.0928955078125,
-        -942.6891479492188,
-        -127.96875
-      ],
-      "team": 2
     },
     {
       "classname": "cs_minimap_boundary",
       "health": 0,
-      "index": 350,
+      "index": 346,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -1154,38 +709,12 @@
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 354,
+      "index": 352,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        1187.5,
-        -762.5,
-        -190.75
-      ],
-      "team": 0
-    },
-    {
-      "classname": "weapon_knife",
-      "health": 0,
-      "index": 355,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -1219.0137939453125,
-        -1157.65576171875,
-        -127.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 356,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -850.0,
-        -1537.5,
+        -2325.0,
+        -400.0,
         -114.71875
       ],
       "team": 0
@@ -1193,91 +722,13 @@
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 357,
+      "index": 370,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        1075.0,
-        475.0,
-        -207.4375
-      ],
-      "team": 0
-    },
-    {
-      "classname": "weapon_knife",
-      "health": 0,
-      "index": 358,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        1250.9500732421875,
-        -330.4012756347656,
-        -123.96875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "weapon_hkp2000",
-      "health": 0,
-      "index": 359,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -1656.0,
-        -1976.0,
-        -227.45831298828125
-      ],
-      "team": 3
-    },
-    {
-      "classname": "weapon_glock",
-      "health": 0,
-      "index": 360,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        1218.4375,
-        -291.5625,
-        -164.21875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 363,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        37.5,
-        -2012.5,
-        15.28125
-      ],
-      "team": 0
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 365,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -462.5,
-        -1575.0,
-        13.28125
-      ],
-      "team": 0
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 371,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1512.5,
-        -787.5,
-        -114.71875
+        1262.5,
+        462.5,
+        -208.8125
       ],
       "team": 0
     },
@@ -1633,19 +1084,6 @@
       "team": 0
     },
     {
-      "classname": "weapon_xm1014",
-      "health": 0,
-      "index": 400,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -128.52455139160156,
-        -2320.242919921875,
-        -127.96875
-      ],
-      "team": 3
-    },
-    {
       "classname": "team_intro_terrorist",
       "health": 0,
       "index": 402,
@@ -1847,11 +1285,11 @@
       "kind": "generic",
       "max_health": 100,
       "origin": [
-        -1656.0,
-        -1976.0,
-        -267.45831298828125
+        1210.77099609375,
+        -980.1740112304688,
+        -260.9678955078125
       ],
-      "team": 3
+      "team": 0
     },
     {
       "classname": "c_cs_observer_for_precache",
@@ -1860,16 +1298,120 @@
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -1592.8421630859375,
-        -846.4677734375,
-        -165.96875
+        -321.5631103515625,
+        -1915.453857421875,
+        -180.18798828125
       ],
       "team": 3
     },
     {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 422,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        37.5,
+        -2012.5,
+        15.28125
+      ],
+      "team": 0
+    },
+    {
+      "classname": "prop_dynamic",
+      "health": 0,
+      "index": 427,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        464.0,
+        880.0,
+        -100.0
+      ],
+      "team": 0
+    },
+    {
       "classname": "point_entity",
       "health": 0,
-      "index": 419,
+      "index": 430,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -440.0,
+        -2150.0,
+        -164.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 436,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -850.0,
+        -1537.5,
+        -114.71875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "cs_minimap_boundary",
+      "health": 0,
+      "index": 452,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        1524.125,
+        -241.28125,
+        120.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 455,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -675.0,
+        -1225.0,
+        -114.71875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 467,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        1075.0,
+        475.0,
+        -207.4375
+      ],
+      "team": 0
+    },
+    {
+      "classname": "prop_dynamic",
+      "health": 0,
+      "index": 472,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -1172.0,
+        -432.0,
+        -24.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "point_entity",
+      "health": 0,
+      "index": 478,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -1880,399 +1422,48 @@
       "team": 0
     },
     {
-      "classname": "weapon_aug",
+      "classname": "cs_minimap_boundary",
       "health": 0,
-      "index": 420,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        57.681854248046875,
-        -1570.9813232421875,
-        -134.0704803466797
-      ],
-      "team": 3
-    },
-    {
-      "classname": "c_cs_player_for_precache",
-      "health": 36,
-      "index": 422,
-      "kind": "generic",
-      "max_health": 100,
-      "origin": [
-        -1219.0137939453125,
-        -1157.65576171875,
-        -167.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "c_cs_observer_for_precache",
-      "health": 0,
-      "index": 423,
+      "index": 479,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -802.2597045898438,
-        -661.6083984375,
-        -266.236572265625
-      ],
-      "team": 2
-    },
-    {
-      "classname": "weapon_p250",
-      "health": 0,
-      "index": 424,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -1219.0137939453125,
-        -1157.65576171875,
-        -127.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "prop_dynamic",
-      "health": 0,
-      "index": 425,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1255.0,
-        737.0,
+        -978.0625,
+        1136.90625,
         80.0
       ],
       "team": 0
     },
     {
-      "classname": "c_cs_player_for_precache",
-      "health": 100,
-      "index": 427,
-      "kind": "generic",
-      "max_health": 100,
-      "origin": [
-        -1209.0928955078125,
-        -942.6891479492188,
-        -167.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "c_cs_observer_for_precache",
-      "health": 0,
-      "index": 428,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        961.510498046875,
-        443.88507080078125,
-        -255.71905517578125
-      ],
-      "team": 2
-    },
-    {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 430,
+      "index": 480,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -1012.5,
-        -100.0,
+        -1512.5,
+        -787.5,
         -114.71875
       ],
       "team": 0
     },
     {
-      "classname": "c_cs_player_for_precache",
-      "health": 0,
-      "index": 432,
-      "kind": "generic",
-      "max_health": 100,
-      "origin": [
-        -107.2794189453125,
-        -2134.783935546875,
-        -167.96875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "c_cs_observer_for_precache",
-      "health": 0,
-      "index": 433,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -802.2597045898438,
-        -661.6083984375,
-        -266.236572265625
-      ],
-      "team": 3
-    },
-    {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 435,
+      "index": 486,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        1325.0,
-        -1362.5,
-        -114.71875
-      ],
-      "team": 0
-    },
-    {
-      "classname": "c_cs_player_for_precache",
-      "health": 100,
-      "index": 437,
-      "kind": "generic",
-      "max_health": 100,
-      "origin": [
-        1250.9500732421875,
-        -330.4012756347656,
-        -163.96875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "c_cs_observer_for_precache",
-      "health": 0,
-      "index": 438,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1482.70947265625,
-        -2181.223388671875,
-        -246.4207763671875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "c_cs_player_for_precache",
-      "health": 100,
-      "index": 442,
-      "kind": "generic",
-      "max_health": 100,
-      "origin": [
-        -2118.1513671875,
-        131.0544891357422,
-        -159.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "c_cs_observer_for_precache",
-      "health": 0,
-      "index": 443,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1592.8421630859375,
-        -846.4677734375,
-        -165.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "c_cs_player_for_precache",
-      "health": 0,
-      "index": 447,
-      "kind": "generic",
-      "max_health": 100,
-      "origin": [
-        -168.429931640625,
-        -1904.6219482421875,
-        -167.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "c_cs_observer_for_precache",
-      "health": 0,
-      "index": 448,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1592.8421630859375,
-        -846.4677734375,
-        -165.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "weapon_mp9",
-      "health": 0,
-      "index": 449,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        1250.9500732421875,
-        -330.4012756347656,
-        -123.96875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "c_cs_player_for_precache",
-      "health": 100,
-      "index": 452,
-      "kind": "generic",
-      "max_health": 100,
-      "origin": [
-        57.681854248046875,
-        -1570.9813232421875,
-        -174.0704803466797
-      ],
-      "team": 3
-    },
-    {
-      "classname": "c_cs_observer_for_precache",
-      "health": 0,
-      "index": 453,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1482.70947265625,
-        -2181.223388671875,
-        -246.4207763671875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "c_cs_player_for_precache",
-      "health": 100,
-      "index": 457,
-      "kind": "generic",
-      "max_health": 100,
-      "origin": [
-        -128.52455139160156,
-        -2320.242919921875,
-        -167.96875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "c_cs_observer_for_precache",
-      "health": 0,
-      "index": 458,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1592.8421630859375,
-        -846.4677734375,
-        -165.96875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "weapon_glock",
-      "health": 0,
-      "index": 460,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        1214.4375,
-        -24.71875,
-        -167.34375
-      ],
-      "team": 2
-    },
-    {
-      "classname": "c_cs_player_for_precache",
-      "health": 0,
-      "index": 462,
-      "kind": "generic",
-      "max_health": 100,
-      "origin": [
-        -188.38067626953125,
-        -2205.87353515625,
-        -167.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "c_cs_observer_for_precache",
-      "health": 0,
-      "index": 463,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1592.8421630859375,
-        -846.4677734375,
-        -165.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "weapon_deagle",
-      "health": 0,
-      "index": 467,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -2118.1513671875,
-        131.0544891357422,
-        -119.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "weapon_knife",
-      "health": 0,
-      "index": 475,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -1209.0928955078125,
-        -942.6891479492188,
-        -127.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "weapon_hkp2000",
-      "health": 0,
-      "index": 481,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -1782.4375,
-        -1817.125,
-        -266.1875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "weapon_knife",
-      "health": 0,
-      "index": 482,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        57.681854248046875,
-        -1570.9813232421875,
-        -134.0704803466797
-      ],
-      "team": 3
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 483,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -2550.0,
-        162.5,
-        -110.875
+        475.0,
+        -900.0,
+        -107.03125
       ],
       "team": 0
     },
     {
       "classname": "prop_dynamic",
       "health": 0,
-      "index": 484,
+      "index": 489,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -2283,87 +1474,9 @@
       "team": 0
     },
     {
-      "classname": "weapon_hkp2000",
-      "health": 0,
-      "index": 485,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -128.52455139160156,
-        -2320.242919921875,
-        -127.96875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "info_particle_system",
-      "health": 0,
-      "index": 488,
-      "kind": "world",
-      "max_health": 0,
-      "origin": [
-        -2901.15625,
-        912.0,
-        -88.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "weapon_deagle",
-      "health": 0,
-      "index": 490,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        1250.9500732421875,
-        -330.4012756347656,
-        -123.96875
-      ],
-      "team": 3
-    },
-    {
-      "classname": "weapon_ak47",
-      "health": 0,
-      "index": 493,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -2118.1513671875,
-        131.0544891357422,
-        -119.96875
-      ],
-      "team": 2
-    },
-    {
-      "classname": "weapon_mp9",
-      "health": 0,
-      "index": 494,
-      "kind": "weapon",
-      "max_health": 0,
-      "origin": [
-        -83.4375,
-        -2123.46875,
-        -166.90625
-      ],
-      "team": 3
-    },
-    {
-      "classname": "env_player_visibility",
-      "health": 0,
-      "index": 495,
-      "kind": "world",
-      "max_health": 0,
-      "origin": [
-        320.0,
-        -2551.625,
-        -56.0
-      ],
-      "team": 0
-    },
-    {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 504,
+      "index": 491,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -2374,19 +1487,45 @@
       "team": 0
     },
     {
-      "classname": "basemodelentity",
+      "classname": "prop_dynamic",
       "health": 0,
-      "index": 508,
+      "index": 496,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        12.5,
-        812.5,
-        -82.71875
+        -1255.0,
+        737.0,
+        80.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 500,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        1325.0,
+        -1362.5,
+        -114.71875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 501,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -162.5,
+        -887.5,
+        -112.75
       ],
       "team": 0
     }
   ],
-  "entity_count": 170,
+  "entity_count": 109,
   "note": "Live snapshot of the CGameEntitySystem at dump time."
 }

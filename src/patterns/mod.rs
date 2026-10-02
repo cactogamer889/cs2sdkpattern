@@ -520,6 +520,20 @@ fn resolve(
             let disp = i32::from_le_bytes(mc.image[idx..idx + 4].try_into().unwrap()) as i64;
             let target_va = match_va as i64 + rel_off as i64 + 4 + disp + sig.extra_off;
             let target_rva = (target_va - mc.base as i64) as u64;
+            // A resolved target outside this module's image is a wrong rel_off /
+            // needle shape (disp read from non-disp bytes), never a real address.
+            // Fail loudly instead of publishing garbage.
+            if target_va < mc.base as i64 || target_rva as usize >= mc.image.len() {
+                return (
+                    0,
+                    0,
+                    Some(format!(
+                        "resolved target {:#x} out of image (len {:#x}) — bad rel_off/needle",
+                        target_va,
+                        mc.image.len()
+                    )),
+                );
+            }
             (target_rva, target_va as u64, None)
         }
     }

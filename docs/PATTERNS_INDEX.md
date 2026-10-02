@@ -165,9 +165,10 @@ pattern can be re-derived from bytes instead of starting blind.
 - evidence: added 14183: external sig, n=1 @0x17A52C0 (CPanel2D panel-event setter handler, panel2d.cpp)
 
 ### button_state_alloc
-- found · rva `0x980366C` · va `0x7FF952BC366C` · resolve `REL32_1` · extra `0x-80`
+- found · rva `0x4F71F0` · va `0x7FF9498B71F0` · resolve `REL32_17` · extra `0x0`
 - aliases: subtick_move_alloc
 - needle: `48 8B 54 CA 08 8D 41 01 89 47 08 EB 16 48 8B 0F E8 ?? ?? ?? ?? 48 8B D0 48 8B CF`
+- evidence: 2/10: E8 @16 -> callee fn 0x4F7170 (pdata); legacy -128 belonged to wrong disp.
 
 ### C_BaseEntity_ComputeHitboxSurroundingBox
 - found · rva `0x935A70` · va `0x7FF949CF5A70` · resolve `NONE` · extra `0x0`
@@ -839,14 +840,16 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 40 49 8B E9 49 8B F8`
 
 ### dynamic_light_alloc
-- found · rva `0x33F83AF7` · va `0x7FF97D343AF7` · resolve `REL32_1` · extra `0x0`
+- found · rva `0xAE5150` · va `0x7FF949EA5150` · resolve `REL32_19` · extra `0x0`
 - needle: `48 8B D9 45 33 C0 48 8B 0D ?? ?? ?? ?? BA 01 00 00 00 E8 ?? ?? ?? ?? 8B 0B`
+- evidence: 2/10: E8 @18 -> callee fn 0xAE5150 (pdata).
 
 ### dynamic_light_manager
-- found · rva `0x1599D7AF` · va `0x7FF95ED5D7AF` · resolve `RIPREL_3` · extra `0x0`
+- found · rva `0x1C435E0` · va `0x7FF94B0035E0` · resolve `RIPREL_7` · extra `0x0`
 - needle: `48 83 EC 28 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 05 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 05 ?? ?? ?? ?? 48 83 C4 28 C3 CC CC CC CC CC CC CC CC 48 83 EC 28 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 C7 05 ?? ?? ?? ?? 00 00 00 00 48 89 05 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 89 0D ?? ?? ?? ?? 48 83 C4 28 48 FF A0 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC 48 8B 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC CC CC CC 48 8B`
 - evidence: 14184: all rip disps masked + smart-grown n=1; needle starts at the lea rdx (fn 0xC9090+4,
 - evidence: RIPREL_3 -> "CDynamicLightManager" str 0x1C43EA8, xref from 0xC9094 = game-system registrant).
+- evidence: 2/10: lea rdx @4 disp idx 7 -> &"CDynamicLightManager" (matches registrar comment).
 
 ### dynamic_light_time
 - found · rva `0x75E000` · va `0x7FF949B1E000` · resolve `NONE` · extra `0x0`
@@ -904,8 +907,9 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `48 89 5C 24 08 57 48 81 EC 00 01 00 00 FF 81 48 0C 00 00 48 8D 44 24 28`
 
 ### find_hud_element
-- found · rva `0x110BD8FE` · va `0x7FF95A47D8FE` · resolve `REL32_1` · extra `0x0`
+- found · rva `0xE77C70` · va `0x7FF94A237C70` · resolve `NONE` · extra `0x0`
 - needle: `48 89 5C 24 10 57 48 83 EC ? 48 8B 1D ? ? ? ? 48 8B F9 48 85 DB 0F 84 ? ? ? ? 48 8B 41 38 48 8D 0D ? ? ? ?`
+- evidence: 2/10: legacy REL32_1 read prologue bytes; hit IS fn start (pdata).
 
 ### FindHudElement
 - found · rva `0xE7BFF9` · va `0x7FF94A23BFF9` · resolve `NONE` · extra `0x0`
@@ -1094,12 +1098,14 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `40 53 48 83 EC 20 8B DA E8 ?? ?? ?? ?? 4C 8B C0`
 
 ### get_usercmd_base
-- found · rva `0xFFFFFFFFE8BD04F8` · va `0x7FF931F904F8` · resolve `REL32_1` · extra `0x0`
+- found · rva `0x941870` · va `0x7FF949D01870` · resolve `NONE` · extra `0x0`
 - needle: `48 83 EC 28 E8 ?? ?? ?? ?? 8B 80 10 59 00 00`
+- evidence: 2/10: legacy REL32_1 read prologue bytes (83 EC 28 E8); hit IS fn start.
 
 ### get_view_angles
-- found · rva `0x73BDF2AF` · va `0x7FF9BCF9F2AF` · resolve `REL32_1` · extra `0x0`
+- found · rva `0xB70D40` · va `0x7FF949F30D40` · resolve `REL32_9` · extra `0x0`
 - needle: `8B 0D ?? ?? ?? ?? 8B D3 E8 ?? ?? ?? ?? F2 0F 10 00`
+- evidence: 2/10: E8 @8 -> call target impl (site mid-fn).
 
 ### get_viewmodel_offsets
 - found · rva `0x8CEE50` · va `0x7FF949C8EE50` · resolve `NONE` · extra `0x0`
@@ -1574,9 +1580,10 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `48 8B C4 44 89 48 ? 48 89 50 ? 48 89 48 ? 55 57`
 
 ### HandleEntityList
-- found · rva `0x768DF387` · va `0x7FF9BFC9F387` · resolve `REL32_1` · extra `0x0`
+- found · rva `0x18CBA80` · va `0x7FF94AC8BA80` · resolve `NONE` · extra `0x0`
 - prototype: `__int64 __fastcall sub_1801C3700(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, int a6, int a7)`
 - needle: `8B 02 39 01 75 ? 48 8B 42 10`
+- evidence: 2/10: legacy REL32_1 read code bytes (8B 02 39 01) as disp -> garbage; site reported (no E8/rip insn in needle).
 
 ### HandleTeamIntro
 - found · rva `0x76C1D0` · va `0x7FF949B2C1D0` · resolve `NONE` · extra `0x0`
@@ -1596,12 +1603,14 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `48 8B 05 ?? ?? ?? ?? 48 85 C0 74 71`
 
 ### hud_death_notice_clear
-- found · rva `0x48F15A39` · va `0x7FF9922D5A39` · resolve `REL32_1` · extra `0x0`
+- found · rva `0xE78880` · va `0x7FF94A238880` · resolve `REL32_9` · extra `0x0`
 - needle: `85 C0 75 09 48 8D 4E E0 E8 ?? ?? ?? ?? 48 8B 5C 24 40`
+- evidence: 2/10: E8 @8 -> callee fn 0xE78880 (pdata).
 
 ### hud_weapon_selection_update
-- found · rva `0xFFFFFFFFC44A622A` · va `0x7FF90D86622A` · resolve `REL32_1` · extra `0x0`
+- found · rva `0xEA8300` · va `0x7FF94A268300` · resolve `REL32_9` · extra `0x0`
 - needle: `49 8B E3 5F C3 48 8B CB E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ??`
+- evidence: 2/10: wrapper pdata 0xEA7E59 has twin E8s; first callee retained (n=1).
 
 ### HudChatPrintf
 - found · rva `0x11A2840` · va `0x7FF94A562840` · resolve `REL32_1` · extra `0x0`
@@ -1700,8 +1709,9 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `4C 8B DC 55 57 48 83 EC ? 48 63 41`
 
 ### is_glowing
-- found · rva `0xFFFFFFFF8BFEFC18` · va `0x7FF8D53AFC18` · resolve `REL32_1` · extra `0x0`
+- found · rva `0xBAA9D0` · va `0x7FF949F6A9D0` · resolve `REL32_7` · extra `0x0`
 - needle: `48 8B EA 48 8B F9 E8 ?? ?? ?? ?? 45 33 F6 84 C0`
+- evidence: 2/10: E8 @6 -> callee leaf fn 0xBAA9D0 (no pdata: leaf w/o unwind).
 
 ### IsDemoOrHltv
 - found · rva `0xFCB980` · va `0x7FF94A38B980` · resolve `NONE` · extra `0x0`
@@ -2230,8 +2240,9 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `48 83 EC ? E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 8B 10`
 
 ### remove_entity
-- found · rva `0xFFFFFFFFCA27002F` · va `0x7FF91363002F` · resolve `RIPREL_3` · extra `0x80`
+- found · rva `0xA1B780` · va `0x7FF949DDB780` · resolve `NONE` · extra `0x0`
 - needle: `48 83 EC 28 48 85 C9 0F 84 A7 00 00 00 48 8B 51 10 8B 42 30 0F BA E0 0B 73 07 C1 E8 06 24 01 EB 26`
+- evidence: 2/10: hit IS fn start; legacy RIPREL_3 read prologue bytes (extra +128 dropped).
 
 ### RemoveLegs
 - found · rva `0xE40B0` · va `0x7FF9494A40B0` · resolve `NONE` · extra `0x0`
@@ -2327,8 +2338,9 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `48 89 15 ?? ?? ?? ?? 48 89 42`
 
 ### set_player_model
-- found · rva `0xFFFFFFFFFC7DF3AB` · va `0x7FF945B9F3AB` · resolve `REL32_1` · extra `0x0`
+- found · rva `0x9645A0` · va `0x7FF949D245A0` · resolve `REL32_11` · extra `0x0`
 - needle: `48 8D 15 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B D7 48 8B CB`
+- evidence: 2/10: lea rdx,str then E8 @10 -> callee fn 0x9645A0 (pdata).
 
 ### set_shader_param
 - found · rva `0x16A960` · va `0x7FF94952A960` · resolve `REL32_1` · extra `0x0`
@@ -2537,8 +2549,9 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `48 8B C4 48 81 EC ? ? ? ? 8B 0D`
 
 ### simulation_player
-- found · rva `0x8F11B60` · va `0x7FF9522D1B60` · resolve `RIPREL_3` · extra `0x0`
+- found · rva `0x959210` · va `0x7FF949D19210` · resolve `NONE` · extra `0x0`
 - needle: `4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 60 49 C7 43 C0 69 01 00 00 48 8D 05 ?? ?? ?? ??`
+- evidence: 2/10: hit IS fn start; legacy RIPREL_3 read prologue bytes.
 
 ### SOCreated", // Tightened: 87→1 match with prologue+suffix in build 14176
 - found · rva `0x843190` · va `0x7FF949C03190` · resolve `NONE` · extra `0x0`
@@ -2825,8 +2838,9 @@ pattern can be re-derived from bytes instead of starting blind.
 - evidence: n=1 @0x8EAB60: xref trace string "PreWalkMove" @0x181C0ED30; per-slice clamp (len²>bound² -> scale xyz) INLINED at 0x8EB125 (appendix GroundSliceClamp)
 
 ### weapon_calculate_spread
-- found · rva `0x11E17BFB` · va `0x7FF95B1D7BFB` · resolve `REL32_1` · extra `0x0`
+- found · rva `0xD23970` · va `0x7FF94A0E3970` · resolve `REL32_9` · extra `0x0`
 - needle: `28 F3 44 0F 11 44 24 20 E8 ?? ?? ?? ?? 48 8D 85 B0 00 00 00`
+- evidence: 2/10: E8 @8 -> callee fn 0xD23970 (pdata).
 
 ### weapon_get_model_path
 - found · rva `0x118C620` · va `0x7FF94A54C620` · resolve `NONE` · extra `0x0`
@@ -2883,9 +2897,10 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 56 41 57 48 83 EC 20 44 0F B6 F2 48 8B F9`
 
 ### WeaponUpdateMesh
-- found · rva `0xFFFFFFFF83A63DA8` · va `0x7FF8CCE23DA8` · resolve `REL32_1` · extra `0x0`
+- found · rva `0x4D5120` · va `0x7FF949895120` · resolve `NONE` · extra `0x0`
 - prototype: `void __fastcall sub_181424D60(__int64 a1, char a2)`
 - needle: `48 83 EC 58 83 F9 01 0F 85 C1 01 00 00 48 89 5C 24 ??`
+- evidence: 2/10: legacy REL32_1 read prologue bytes as disp; hit IS fn start (pdata).
 
 ### WeaponUpdateSkin
 - found · rva `0xE5DBF0` · va `0x7FF94A21DBF0` · resolve `NONE` · extra `0x0`
@@ -3212,8 +3227,9 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 40 8B 44 24 78 41 8B F9 8B 5C 24 70 49 8B F0 89 44 24 30 48 8B EA`
 
 ### filesystem_close
-- found · rva `0x1029DB3E` · va `0x7FF997CDDB3E` · resolve `REL32_1` · extra `0x0`
+- found · rva `0x586B0` · va `0x7FF987A986B0` · resolve `NONE` · extra `0x0`
 - needle: `48 89 54 24 10 53 55 57 48 81 EC A0 00 00 00 48 8D 05 ?? ?? ?? ?? 48 C7 44 24 48 94 0D 00 00 48 89 44 24 40 4C 8D 44 24`
+- evidence: 2/10: legacy REL32_1 read prologue bytes; hit IS fn start.
 
 ### service_read
 - found · rva `0x1AECA0` · va `0x7FF987BEECA0` · resolve `RIPREL_7` · extra `0x0`
@@ -3338,8 +3354,9 @@ pattern can be re-derived from bytes instead of starting blind.
 - evidence: `lea rbx,[rcx+0x8000]` disp moved to 0x8FD8, prologue tail re-verified byte-exact.
 
 ### pNetworkSystem
-- found · rva `0x416391DE` · va `0x7FF9A61591DE` · resolve `RIPREL_3` · extra `0x0`
+- found · rva `0x275840` · va `0x7FF964D95840` · resolve `RIPREL_31` · extra `0x0`
 - needle: `40 55 53 57 41 54 41 55 41 57 48 8D AC 24 98 FC FF FF 48 81 EC 68 04 00 00 4C 8B E9 48 8D 0D ?? ?? ?? ??`
+- evidence: 2/10: disp is the final lea rcx (idx 31), not idx 3 -> global .data ptr.
 
 ## panorama.dll (4)
 
@@ -3897,8 +3914,9 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `48 8B C4 48 89 58 08 57 48 81 EC ? ? ? ? 33 FF 48 8B D9`
 
 ### pSoundChannels
-- found · rva `0xFFFFFFFF837B97EB` · va `0x7FF8DCE397EB` · resolve `RIPREL` · extra `0x0`
+- found · rva `0x5CD728` · va `0x7FF959C4D728` · resolve `RIPREL_35` · extra `0x0`
 - needle: `40 53 55 56 48 83 EC ? 80 B9 C0 04 00 00 ? 49 8B E8 8B F2 48 8B D9 75 17 C6 81 C0 04 00 00 ? 48 8B 05 ? ? ? ? 8B 49 30`
+- evidence: 2/10: disp of 48 8B 05 is at idx 35, not inline rel_off 2 -> global ptr.
 
 ### pSoundSystem
 - found · rva `0x535350` · va `0x7FF959BB5350` · resolve `RIPREL_3` · extra `0x0`
@@ -3945,8 +3963,9 @@ pattern can be re-derived from bytes instead of starting blind.
 - needle: `40 57 41 57 48 83 EC 38 4C 8B 01 44 8B FA 49 8B C0 48 8B F9 48 C1 E8 02`
 
 ### kv3_load
-- found · rva `0xFFFFFFFF895A6DA4` · va `0x7FF90D9C6DA4` · resolve `REL32_1` · extra `0x0`
+- found · rva `0x1248E0` · va `0x7FF9845448E0` · resolve `REL32_9` · extra `0x0`
 - needle: `44 24 28 48 89 7C 24 20 E8 ?? ?? ?? ?? 0F B6 D8 8B 4C 24 44`
+- evidence: 2/10: E8 @8 -> callee fn 0x1248E0 (tier0 pdata).
 
 ### Kv3Destroy
 - found · rva `0x21B620` · va `0x7FF98463B620` · resolve `NONE` · extra `0x0`

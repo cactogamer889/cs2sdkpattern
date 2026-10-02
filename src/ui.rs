@@ -76,7 +76,9 @@ pub fn init(no_sound: bool) {
 /// When true, every resolved pattern is printed (`found` lines). Default is
 /// quiet mode: only errors / warnings / the summary are shown.
 pub fn set_verbose(v: bool) {
-    unsafe { VERBOSE = v; }
+    unsafe {
+        VERBOSE = v;
+    }
 }
 
 fn verbose() -> bool {
@@ -164,7 +166,10 @@ fn flush() {
 
 pub fn banner() {
     println!();
-    println!("    {FG_CYAN}{BOLD}Cactous Dumper{RESET} {DIM}{FG_GRAY}v{}{RESET} {DIM}— CS2 SDK generator{RESET}", env!("CARGO_PKG_VERSION"));
+    println!(
+        "    {FG_CYAN}{BOLD}Cactous Dumper{RESET} {DIM}{FG_GRAY}v{}{RESET} {DIM}— CS2 SDK generator{RESET}",
+        env!("CARGO_PKG_VERSION")
+    );
     println!();
     log_line("");
     log_line(&format!(
@@ -197,9 +202,7 @@ pub fn section(title: &str) {
 }
 
 pub fn kv(key: &str, value: &str) {
-    println!(
-        "    {FG_GRAY}{BULLET}{RESET} {FG_SOFT}{key:<18}{RESET} {FG_WHITE}{value}{RESET}"
-    );
+    println!("    {FG_GRAY}{BULLET}{RESET} {FG_SOFT}{key:<18}{RESET} {FG_WHITE}{value}{RESET}");
     log_line(&format!("    {BULLET} {key:<18} {value}"));
 }
 
@@ -273,7 +276,9 @@ pub fn found(name: &str, addr: u64, detail: &str) {
         "    {FG_GREEN}{CHECK}{RESET} {FG_WHITE}{name:<44}{RESET} {FG_CYAN}{ARROW}{RESET} \
          {FG_YELLOW}0x{addr:016X}{RESET} {DIM}{FG_GRAY}{detail}{RESET}"
     );
-    log_line(&format!("    {CHECK} {name:<44} {ARROW} 0x{addr:016X} {detail}"));
+    log_line(&format!(
+        "    {CHECK} {name:<44} {ARROW} 0x{addr:016X} {detail}"
+    ));
 }
 
 pub fn ambiguous(name: &str, matches: u32, module: &str) {

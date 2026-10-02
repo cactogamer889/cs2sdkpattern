@@ -182,8 +182,12 @@ fn feature_pair_score(f: &FeatureInfo, v: &FeatureInfo) -> f64 {
         0.0
     };
 
-    let combined =
-        name_score * 0.30 + name_boost + sym_jaccard * 0.15 + sym_evidence + sum_score * 0.15 + group_bonus;
+    let combined = name_score * 0.30
+        + name_boost
+        + sym_jaccard * 0.15
+        + sym_evidence
+        + sum_score * 0.15
+        + group_bonus;
     combined.min(1.0)
 }
 
@@ -235,7 +239,12 @@ fn build_feature_pairs(csgo_feats: &[FeatureInfo], vel_feats: &[FeatureInfo]) ->
         alts.into_iter()
             .take(3)
             .map(|(idx, s)| FeatureAlternative {
-                side: if is_velocity_side { "velocity" } else { "fatality" }.into(),
+                side: if is_velocity_side {
+                    "velocity"
+                } else {
+                    "fatality"
+                }
+                .into(),
                 name: if is_velocity_side {
                     vel_feats[idx].name.clone()
                 } else {
@@ -369,7 +378,9 @@ fn extract_features(root: &Path) -> Vec<FeatureInfo> {
     let mut out = Vec::new();
     for group in ["features", "hooks"] {
         let dir = root.join(group);
-        let Ok(entries) = fs::read_dir(&dir) else { continue };
+        let Ok(entries) = fs::read_dir(&dir) else {
+            continue;
+        };
         let mut files: Vec<_> = entries
             .flatten()
             .map(|e| e.path())
@@ -382,13 +393,16 @@ fn extract_features(root: &Path) -> Vec<FeatureInfo> {
                 .and_then(|n| n.to_str())
                 .unwrap_or("")
                 .to_string();
-            let Ok(text) = fs::read_to_string(&path) else { continue };
+            let Ok(text) = fs::read_to_string(&path) else {
+                continue;
+            };
             let get = |pat: &str, cap: usize| -> Vec<String> {
                 let mut v: Vec<String> = text
                     .split_whitespace()
                     .filter_map(|t| {
                         if t.contains(pat) {
-                            let s = t.trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '_');
+                            let s =
+                                t.trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '_');
                             Some(s.to_string())
                         } else {
                             None
@@ -507,7 +521,9 @@ fn extract_velocity_features(root: &Path) -> Vec<FeatureInfo> {
     cpps.sort();
 
     for path in &cpps {
-        let Ok(text) = fs::read_to_string(path) else { continue };
+        let Ok(text) = fs::read_to_string(path) else {
+            continue;
+        };
         let relative = path
             .strip_prefix(&core)
             .unwrap_or(path)
@@ -521,7 +537,13 @@ fn extract_velocity_features(root: &Path) -> Vec<FeatureInfo> {
         //   systems/impl/input.cpp         -> category=systems
         let (category, is_hooks) = if relative.starts_with("features/") {
             let rest = &relative["features/".len()..];
-            (rest.split('/').next().unwrap_or("uncategorized").to_string(), false)
+            (
+                rest.split('/')
+                    .next()
+                    .unwrap_or("uncategorized")
+                    .to_string(),
+                false,
+            )
         } else if relative.starts_with("hooks/") {
             ("hooks".to_string(), true)
         } else if relative.starts_with("systems/") {
@@ -623,8 +645,12 @@ fn extract_velocity_features(root: &Path) -> Vec<FeatureInfo> {
         let summary = if is_hooks {
             format!(
                 "Hook do velocity: intercepta funções do jogo via assinaturas de memória ({} hook{} registrado{}, {} pattern{} usada{}).",
-                hook_names.len(), plural(hook_names.len()), plural(hook_names.len()),
-                patterns.len(), plural(patterns.len()), plural(patterns.len())
+                hook_names.len(),
+                plural(hook_names.len()),
+                plural(hook_names.len()),
+                patterns.len(),
+                plural(patterns.len()),
+                plural(patterns.len())
             )
         } else {
             match velocity_feature_summary(&name) {
@@ -641,7 +667,11 @@ fn extract_velocity_features(root: &Path) -> Vec<FeatureInfo> {
 
         out.push(FeatureInfo {
             group: "velocity".to_string(),
-            name: if is_hooks { format!("hook_{name}") } else { name },
+            name: if is_hooks {
+                format!("hook_{name}")
+            } else {
+                name
+            },
             category,
             summary: summary.to_string(),
             signatures: patterns,
@@ -654,11 +684,7 @@ fn extract_velocity_features(root: &Path) -> Vec<FeatureInfo> {
 }
 
 fn plural(n: usize) -> &'static str {
-    if n == 1 {
-        ""
-    } else {
-        "s"
-    }
+    if n == 1 { "" } else { "s" }
 }
 
 /// Known one-liners for velocity features; None falls back to an
@@ -715,70 +741,146 @@ fn velocity_feature_summary(name: &str) -> Option<&'static str> {
 fn feature_summary(group: &str, name: &str) -> &'static str {
     // Fatality feature/hook one-liners. Everything not listed falls back
     // to a generic note so the catalog always renders something useful.
-    let key = if group == "hooks" { format!("hook::{name}") } else { format!("feat::{name}") };
+    let key = if group == "hooks" {
+        format!("hook::{name}")
+    } else {
+        format!("feat::{name}")
+    };
     match key.as_str() {
-        "feat::aimbot" => "Ragebot: seleciona alvos, resolve hitboxes e decide quando disparar com base na constatação dos alvos, a arma da vez e a janela de lag/legit.",
-        "feat::aimbot_helpers" => "Ajudantes compartilhados do ragebot: scans de alvos, autostop e heurística de priorização.",
-        "feat::animations" => "Animações locais corrigidas/forçadas (visual do player que os outros veem), incluindo snapping, layers e model bones.",
-        "feat::antiaim" => "Anti-aim: controla yaw/pitch e passes de animação para dificultar o hit dos inimigos.",
-        "feat::autostrafer" => "Autostrafer no ar: redireciona o mouse para maximizar velocidade em bunnyhop.",
+        "feat::aimbot" => {
+            "Ragebot: seleciona alvos, resolve hitboxes e decide quando disparar com base na constatação dos alvos, a arma da vez e a janela de lag/legit."
+        }
+        "feat::aimbot_helpers" => {
+            "Ajudantes compartilhados do ragebot: scans de alvos, autostop e heurística de priorização."
+        }
+        "feat::animations" => {
+            "Animações locais corrigidas/forçadas (visual do player que os outros veem), incluindo snapping, layers e model bones."
+        }
+        "feat::antiaim" => {
+            "Anti-aim: controla yaw/pitch e passes de animação para dificultar o hit dos inimigos."
+        }
+        "feat::autostrafer" => {
+            "Autostrafer no ar: redireciona o mouse para maximizar velocidade em bunnyhop."
+        }
         "feat::beams" => "Beams/efeitos simulados (traçadores custom de balas, explosões, etc.).",
-        "feat::bone_setup" => "Cálculo de bones/poses do player para criação fiel do alvo (espelhado de matrizes).",
-        "feat::chams" => "Chams: cor sólida/fresnel/normal nos materiais dos players, com suporte a material custom.",
+        "feat::bone_setup" => {
+            "Cálculo de bones/poses do player para criação fiel do alvo (espelhado de matrizes)."
+        }
+        "feat::chams" => {
+            "Chams: cor sólida/fresnel/normal nos materiais dos players, com suporte a material custom."
+        }
         "feat::console_log" => "Log no console do jogo: mensagens informativas do cheat.",
-        "feat::entity_rendering" => "Renderização de entidades adicionais (radar custom, mundo) via material system.",
-        "feat::flashlight" => "Lanterna custom (flashlight) seguindo a câmera/arma, com luz direcional.",
-        "feat::freestanding" => "Freestanding: vira o antiaim para o lado detectado como assistível pelos inimigos.",
+        "feat::entity_rendering" => {
+            "Renderização de entidades adicionais (radar custom, mundo) via material system."
+        }
+        "feat::flashlight" => {
+            "Lanterna custom (flashlight) seguindo a câmera/arma, com luz direcional."
+        }
+        "feat::freestanding" => {
+            "Freestanding: vira o antiaim para o lado detectado como assistível pelos inimigos."
+        }
         "feat::glow" => "Glow em players/entidades (caixa brilhante) via glow object manager.",
-        "feat::grenade_pred" => "Predição de granadas: desenha trajetória/impacto de HE, flash, smoke e molotov.",
+        "feat::grenade_pred" => {
+            "Predição de granadas: desenha trajetória/impacto de HE, flash, smoke e molotov."
+        }
         "feat::hitmarker" => "Hitmarker na tela quando acerta o inimigo (com som opcional).",
-        "feat::hitscan" => "Hitscan (HvH): dispara em múltiplos alvos numa mesma execução de shoot.",
-        "feat::inventorychanger" => "Inventory changer: skin/agente/nametag/vagas via econ na conta local.",
+        "feat::hitscan" => {
+            "Hitscan (HvH): dispara em múltiplos alvos numa mesma execução de shoot."
+        }
+        "feat::inventorychanger" => {
+            "Inventory changer: skin/agente/nametag/vagas via econ na conta local."
+        }
         "feat::knifebot" => "Knifebot: tenta facar inimigos quando em alcance ideal (backstab).",
-        "feat::lag_compensation" => "Lag compensation: armazena snapshots e resolve o melhor momento de tiro num alvo.",
-        "feat::legit" => "Legit assist: aim assist sutil, triggers e anti-recoil para uso em servidores comuns.",
-        "feat::misc" => "Misc: reveal ranks, set clantag, killfeed control, deathnotice limit, smoke clearing e checksum.",
+        "feat::lag_compensation" => {
+            "Lag compensation: armazena snapshots e resolve o melhor momento de tiro num alvo."
+        }
+        "feat::legit" => {
+            "Legit assist: aim assist sutil, triggers e anti-recoil para uso em servidores comuns."
+        }
+        "feat::misc" => {
+            "Misc: reveal ranks, set clantag, killfeed control, deathnotice limit, smoke clearing e checksum."
+        }
         "feat::mt" => "Multi-threading: infraestrutura de threadpool usada pelo scan de alvos.",
-        "feat::player_log" => "Log de players vistos (nome, hp, keystrokes) para uso interno no menu.",
+        "feat::player_log" => {
+            "Log de players vistos (nome, hp, keystrokes) para uso interno no menu."
+        }
         "feat::playerperf" => "Perf de players: coleta de métricas de latência/frames por jogador.",
-        "feat::prediction" => "Prediction engine: simula o movimento local (tickbase, latency, commands) para decidir tiros.",
+        "feat::prediction" => {
+            "Prediction engine: simula o movimento local (tickbase, latency, commands) para decidir tiros."
+        }
         "feat::resolver" => "Resolver: estima o side/do antiaim inimigo e ajusta o tiro (resolve).",
         "feat::shared_data" => "Dados compartilhados entre features (voicedata/constructor).",
-        "feat::skinchanger" => "Skin changer: modelos, skins, agents, gloves e statrak customizados.",
+        "feat::skinchanger" => {
+            "Skin changer: modelos, skins, agents, gloves e statrak customizados."
+        }
         "feat::sound_esp" => "Sound ESP: indica visualmente sons de passos/tiros/armas inimigas.",
         "feat::thirdperson" => "Third-person: câmera atrás do player (with camera-offset).",
         "feat::tickbase" => "Tickbase manipulation: reorder/shift dos comandos para o ragebot.",
-        "feat::visuals" => "Visuals: ESP box/health/name/ammo, chams de parede, glow & mais no mundo.",
-        "feat::wall_penetration" => "Autowall: trail da bala, dano através de paredes e cálculo de penetração.",
-        "hook::con_vars" => "Hook de cvar: intercepta leitura/escrita de cvars para esconder o cheat.",
-        "hook::create_move" => "CreateMove/CL_Move: cria e despacha usercmds (entrada, subtick, escala de mouse).",
-        "hook::do_post_screen_space_effects" => "Pós-processamento de tela: onde o glow/grain custom é aplicado.",
+        "feat::visuals" => {
+            "Visuals: ESP box/health/name/ammo, chams de parede, glow & mais no mundo."
+        }
+        "feat::wall_penetration" => {
+            "Autowall: trail da bala, dano através de paredes e cálculo de penetração."
+        }
+        "hook::con_vars" => {
+            "Hook de cvar: intercepta leitura/escrita de cvars para esconder o cheat."
+        }
+        "hook::create_move" => {
+            "CreateMove/CL_Move: cria e despacha usercmds (entrada, subtick, escala de mouse)."
+        }
+        "hook::do_post_screen_space_effects" => {
+            "Pós-processamento de tela: onde o glow/grain custom é aplicado."
+        }
         "hook::draw_model_execute" => "DrawModelExecute: chams e hides de modelo por material.",
-        "hook::emit_sound" => "EmitSound: omite/permite sons (som de steps, passos) para sound ESP.",
-        "hook::estimate_abs_velocity" => "EstimateAbsVelocity: vel absoluta precisa para predição/autostrafer.",
+        "hook::emit_sound" => {
+            "EmitSound: omite/permite sons (som de steps, passos) para sound ESP."
+        }
+        "hook::estimate_abs_velocity" => {
+            "EstimateAbsVelocity: vel absoluta precisa para predição/autostrafer."
+        }
         "hook::find_material" => "FindMaterial: intercepta material lookups (usado pelos chams).",
-        "hook::frame_stage_notify" => "FrameStageNotify: hooks por estágio de frame (update, render).",
+        "hook::frame_stage_notify" => {
+            "FrameStageNotify: hooks por estágio de frame (update, render)."
+        }
         "hook::is_box_visible" => "IsBoxVisible: otimiza visibilidade de caixas (freestanding).",
         "hook::is_connected" => "IsConnected: controla estado de conexão/inventário.",
-        "hook::level_init_post_entity" => "LevelInit post-entity: reinicializa caches ao trocar de mapa.",
+        "hook::level_init_post_entity" => {
+            "LevelInit post-entity: reinicializa caches ao trocar de mapa."
+        }
         "hook::level_shutdown" => "LevelShutdown: limpa estado quando sai do mapa.",
         "hook::lua" => "Lua engine hook: registra a VM Lua do cheat e executa scripts.",
         "hook::misc" => "Hooks miscelâneos: NTQueryVirtualMemory, handles e particle draw.",
-        "hook::net_props" => "NetProps: escrita otimizada de propriedades de rede (layers de animação).",
+        "hook::net_props" => {
+            "NetProps: escrita otimizada de propriedades de rede (layers de animação)."
+        }
         "hook::override_view" => "OverrideView: aplica fov/view model offsets e trace de olhar.",
         "hook::packet_start" => "PacketStart: intercepta inicio de pacote/snapshot de rede.",
-        "hook::paint_traverse" => "PaintTraverse: onde o menu e o HUD custom são desenhados (via panel).",
-        "hook::physics_simulate" => "PhysicsSimulate: simulação física por command (predição de gravidade).",
-        "hook::player" => "Hooks de player: animstate/abs angles, calc view, eye pos e fire events.",
+        "hook::paint_traverse" => {
+            "PaintTraverse: onde o menu e o HUD custom são desenhados (via panel)."
+        }
+        "hook::physics_simulate" => {
+            "PhysicsSimulate: simulação física por command (predição de gravidade)."
+        }
+        "hook::player" => {
+            "Hooks de player: animstate/abs angles, calc view, eye pos e fire events."
+        }
         "hook::present" => "Present (DX): renderiza o quadro final (overlay/menu).",
-        "hook::process_input" => "ProcessInput: processa input do mouse/réticulo/hud (scope, reticle).",
+        "hook::process_input" => {
+            "ProcessInput: processa input do mouse/réticulo/hud (scope, reticle)."
+        }
         "hook::render_view" => "RenderView: aplica pós-processamento e tweaks de câmera.",
         "hook::reset" => "Reset (DX): re-cria buffers quando a resolução muda.",
-        "hook::run_command" => "RunCommand: executa comandos de input/prediction no client do player.",
+        "hook::run_command" => {
+            "RunCommand: executa comandos de input/prediction no client do player."
+        }
         "hook::scene_end" => "SceneEnd: última passada de render 3D (chams/esp do mundo).",
         "hook::sequence" => "Sequence (CStudioHdr): controla efeitos e modelos de animação.",
-        "hook::setup_bones_calls" => "SetupBones: força/controla a montagem de bones para o alvo visual.",
-        "hook::wnd_proc" => "WndProc: captura teclado/mouse para o menu (sem perder input no jogo).",
+        "hook::setup_bones_calls" => {
+            "SetupBones: força/controla a montagem de bones para o alvo visual."
+        }
+        "hook::wnd_proc" => {
+            "WndProc: captura teclado/mouse para o menu (sem perder input no jogo)."
+        }
         _ => "Feature/hook do fatality (sem resumo específico ainda).",
     }
 }
@@ -1260,8 +1362,13 @@ fn update_class_ctx(trimmed: &str, class_ctx: &mut Option<String>, vtable_slot: 
         }
         return;
     }
-    if let Some(rest) = trimmed.strip_prefix("class ").or_else(|| trimmed.strip_prefix("struct ")) {
-        let name = rest.split(|c: char| c.is_whitespace() || c == ':' || c == '{').next();
+    if let Some(rest) = trimmed
+        .strip_prefix("class ")
+        .or_else(|| trimmed.strip_prefix("struct "))
+    {
+        let name = rest
+            .split(|c: char| c.is_whitespace() || c == ':' || c == '{')
+            .next();
         if let Some(name) = name
             && !name.is_empty()
             && name != "__declspec"
@@ -1634,41 +1741,185 @@ fn known_vtable_equivalent(
     let rules: &[(&str, &str, &str, &str, u8)] = &[
         // IEngineClient (blegacyatt slots: MaxClients=34, IsInGame=35, IsConnected=36,
         //   LocalPlayer=49, LevelName=56, LevelNameShort=57, ProductVersionString=84)
-        ("IEngineClient", "GetMaxClients", "Source2EngineToClient001", "method_34", 90),
-        ("IEngineClient", "IsInGame", "Source2EngineToClient001", "IsInGame", 98),
-        ("IEngineClient", "IsConnected", "Source2EngineToClient001", "Engine_IsConnected", 96),
-        ("IEngineClient", "GetLocalPlayer", "Source2EngineToClient001", "method_49", 86),
-        ("IEngineClient", "GetLevelName", "Source2EngineToClient001", "GetLevelName", 98),
-        ("IEngineClient", "GetLevelNameShort", "Source2EngineToClient001", "GetLevelNameShort", 98),
-        ("IEngineClient", "GetScreenAspectRatio", "Source2EngineToClient001", "GetScreenAspectRatio", 98),
-        ("IEngineClient", "GetProductVersionString", "Source2EngineToClient001", "method_84", 82),
-        ("IEngineClient", "ClientCmd", "Source2EngineToClient001", "engine_client_cmd", 92),
-        ("IEngineClient", "ClientCmd_Unrestricted", "Source2EngineToClient001", "engine_client_cmd", 88),
-        ("IEngineClient", "ExecuteClientCmd", "Source2EngineToClient001", "engine_client_cmd", 88),
+        (
+            "IEngineClient",
+            "GetMaxClients",
+            "Source2EngineToClient001",
+            "method_34",
+            90,
+        ),
+        (
+            "IEngineClient",
+            "IsInGame",
+            "Source2EngineToClient001",
+            "IsInGame",
+            98,
+        ),
+        (
+            "IEngineClient",
+            "IsConnected",
+            "Source2EngineToClient001",
+            "Engine_IsConnected",
+            96,
+        ),
+        (
+            "IEngineClient",
+            "GetLocalPlayer",
+            "Source2EngineToClient001",
+            "method_49",
+            86,
+        ),
+        (
+            "IEngineClient",
+            "GetLevelName",
+            "Source2EngineToClient001",
+            "GetLevelName",
+            98,
+        ),
+        (
+            "IEngineClient",
+            "GetLevelNameShort",
+            "Source2EngineToClient001",
+            "GetLevelNameShort",
+            98,
+        ),
+        (
+            "IEngineClient",
+            "GetScreenAspectRatio",
+            "Source2EngineToClient001",
+            "GetScreenAspectRatio",
+            98,
+        ),
+        (
+            "IEngineClient",
+            "GetProductVersionString",
+            "Source2EngineToClient001",
+            "method_84",
+            82,
+        ),
+        (
+            "IEngineClient",
+            "ClientCmd",
+            "Source2EngineToClient001",
+            "engine_client_cmd",
+            92,
+        ),
+        (
+            "IEngineClient",
+            "ClientCmd_Unrestricted",
+            "Source2EngineToClient001",
+            "engine_client_cmd",
+            88,
+        ),
+        (
+            "IEngineClient",
+            "ExecuteClientCmd",
+            "Source2EngineToClient001",
+            "engine_client_cmd",
+            88,
+        ),
         // ISchemaSystem (blegacyatt slots: find_declared_class=2, find_type_scope_for_module=13)
-        ("ISchemaSystem", "FindDeclaredClass", "SchemaSystem_001", "method_2", 84),
-        ("ISchemaSystem", "FindTypeScopeForModule", "SchemaSystem_001", "RegisterModuleAndBuiltins", 82),
+        (
+            "ISchemaSystem",
+            "FindDeclaredClass",
+            "SchemaSystem_001",
+            "method_2",
+            84,
+        ),
+        (
+            "ISchemaSystem",
+            "FindTypeScopeForModule",
+            "SchemaSystem_001",
+            "RegisterModuleAndBuiltins",
+            82,
+        ),
         // INetworkClientService (blegacyatt: GetNetworkGameClient=23, FullUpdate=28, IsConnected=12)
-        ("INetworkClientService", "GetNetworkGameClient", "NetworkClientService_001", "method_23", 90),
+        (
+            "INetworkClientService",
+            "GetNetworkGameClient",
+            "NetworkClientService_001",
+            "method_23",
+            90,
+        ),
         // CNetworkGameClient (blegacyatt: IsConnected=12, FullUpdate=28)
-        ("CNetworkGameClient", "IsConnected", "NetworkClientService_001", "method_12", 86),
+        (
+            "CNetworkGameClient",
+            "IsConnected",
+            "NetworkClientService_001",
+            "method_12",
+            86,
+        ),
         // IMaterialSystem (blegacyatt slots: FindOrCreateFromResource=14, CreateMaterial=29, SetCreateDataByMaterial=37)
-        ("IMaterialSystem", "CreateMaterial", "VMaterialSystem2_001", "material_create", 96),
-        ("IMaterialSystem", "FindOrCreateFromResource", "VMaterialSystem2_001", "method_14", 84),
-        ("IMaterialSystem", "SetCreateDataByMaterial", "VMaterialSystem2_001", "method_37", 84),
-        ("IMaterialSystem", "FrameUpdate", "VMaterialSystem2_001", "FrameUpdate", 96),
+        (
+            "IMaterialSystem",
+            "CreateMaterial",
+            "VMaterialSystem2_001",
+            "material_create",
+            96,
+        ),
+        (
+            "IMaterialSystem",
+            "FindOrCreateFromResource",
+            "VMaterialSystem2_001",
+            "method_14",
+            84,
+        ),
+        (
+            "IMaterialSystem",
+            "SetCreateDataByMaterial",
+            "VMaterialSystem2_001",
+            "method_37",
+            84,
+        ),
+        (
+            "IMaterialSystem",
+            "FrameUpdate",
+            "VMaterialSystem2_001",
+            "FrameUpdate",
+            96,
+        ),
         // IResourceSystem (blegacyatt slot: QueryInterface=2)
-        ("IResourceSystem", "QueryInterface", "ResourceSystem013", "method_2", 84),
+        (
+            "IResourceSystem",
+            "QueryInterface",
+            "ResourceSystem013",
+            "method_2",
+            84,
+        ),
         // ILocalize (blegacyatt slot: find_safe=18)
         ("ILocalize", "FindSafe", "Localize_001", "method_18", 84),
         // IPrediction
-        ("IPrediction", "Update", "Source2ClientPrediction001", "Update", 96),
+        (
+            "IPrediction",
+            "Update",
+            "Source2ClientPrediction001",
+            "Update",
+            96,
+        ),
         // IInputSystem
-        ("IInputSystem", "AttachToWindow", "InputSystemVersion001", "AttachToWindow", 98),
+        (
+            "IInputSystem",
+            "AttachToWindow",
+            "InputSystemVersion001",
+            "AttachToWindow",
+            98,
+        ),
         // INetworkStringTableContainer
-        ("INetworkStringTableContainer", "CreateStringTable", "Source2EngineToClientStringTable001", "CreateStringTable", 98),
+        (
+            "INetworkStringTableContainer",
+            "CreateStringTable",
+            "Source2EngineToClientStringTable001",
+            "CreateStringTable",
+            98,
+        ),
         // ISource2Client (blegacyatt slot: GetDebugOverlay=163)
-        ("ISource2Client", "GetDebugOverlay", "Source2Client002", "method_163", 82),
+        (
+            "ISource2Client",
+            "GetDebugOverlay",
+            "Source2Client002",
+            "method_163",
+            82,
+        ),
     ];
     rules
         .iter()
@@ -1703,7 +1954,11 @@ fn known_equivalent(category: &str, left: &str, right: &str) -> Option<u8> {
             ("cvar", "vengine cvar007", 95),
             ("model info", "game model info001", 92),
             ("material system", "vmaterial system2 001", 92),
-            ("string tables", "source2engine to client string table001", 92),
+            (
+                "string tables",
+                "source2engine to client string table001",
+                92,
+            ),
             ("input", "input system version001", 82),
             ("surface props", "vphysics2 interface 001", 80),
             ("view render", "render service 001", 80),
@@ -1727,17 +1982,33 @@ fn known_equivalent(category: &str, left: &str, right: &str) -> Option<u8> {
             ("set abs origin", "set abs origin pawn", 95),
             ("physics run think", "physics run think pawn", 92),
             ("find element", "find hud element", 92),
-            ("invalidate physics recursive", "perform batched invalidate physics recursive", 92),
+            (
+                "invalidate physics recursive",
+                "perform batched invalidate physics recursive",
+                92,
+            ),
             ("get econ item view", "c econ item view get static data", 82),
             ("set merged mdl", "set player model", 78),
-            ("allocate and merge bones", "calculate world space bones", 78),
+            (
+                "allocate and merge bones",
+                "calculate world space bones",
+                78,
+            ),
             ("ui engine compile", "cpanorama uiengine run script", 76),
-            ("ui engine run compiled script", "cpanorama uiengine run script", 82),
+            (
+                "ui engine run compiled script",
+                "cpanorama uiengine run script",
+                82,
+            ),
             ("lookup sequence", "should update sequences", 65),
             ("clear hud weapon icon", "clear hudweapon icon", 98),
             ("disable post processing", "update post processing", 95),
             ("post process params", "post process query", 86),
-            ("ret to post network data received", "post network data received", 98),
+            (
+                "ret to post network data received",
+                "post network data received",
+                98,
+            ),
             ("ret to trace ray", "trace ray", 96),
             ("ret to draw crosshair", "draw crosshair", 94),
             ("ret to scope arc", "draw scope overlay", 90),
@@ -1746,17 +2017,41 @@ fn known_equivalent(category: &str, left: &str, right: &str) -> Option<u8> {
             ("ret to enable inventory", "unlock inventory", 88),
             ("clear deathnotices", "hud death notice clear", 94),
             ("deathnotice check", "hud death notice clear", 82),
-            ("get player viewmodel arm config for player model", "get player model", 82),
-            ("trace to studio csgo hitgroups priority", "trace handle bullet pen", 84),
-            ("ret hitbox to world transforms", "get transforms for hitbox list", 90),
+            (
+                "get player viewmodel arm config for player model",
+                "get player model",
+                82,
+            ),
+            (
+                "trace to studio csgo hitgroups priority",
+                "trace handle bullet pen",
+                84,
+            ),
+            (
+                "ret hitbox to world transforms",
+                "get transforms for hitbox list",
+                90,
+            ),
             ("get sequence flags", "should update sequences", 72),
             ("equip glove", "glove apply per tick", 86),
             ("ret to add viewmodel stattrak", "add stattrak entity", 84),
             ("load named sky", "update skybox", 92),
-            ("ret hitbox to world transforms", "get transforms for hitbox list", 96),
-            ("get player viewmodel arm config for player model", "get player model", 88),
+            (
+                "ret hitbox to world transforms",
+                "get transforms for hitbox list",
+                96,
+            ),
+            (
+                "get player viewmodel arm config for player model",
+                "get player model",
+                88,
+            ),
             ("ret to add viewmodel stattrak", "add stattrak entity", 90),
-            ("trace to studio csgo hitgroups priority", "trace handle bullet pen", 92),
+            (
+                "trace to studio csgo hitgroups priority",
+                "trace handle bullet pen",
+                92,
+            ),
             ("ret to setup velocity", "get player interp", 72),
             ("client side addons mask", "set player model", 68),
         ],
@@ -1910,7 +2205,8 @@ mod tests {
 
     #[test]
     fn refresh_regenerates_comparison() {
-        let project_root = Path::new(r"D:\projetos\abandonados\cheats\CHEATS\RAGE\cs2-universal-offsets");
+        let project_root =
+            Path::new(r"D:\projetos\abandonados\cheats\CHEATS\RAGE\cs2-universal-offsets");
         let include = project_root.join("include");
         if !include.join("manifest.json").is_file() {
             eprintln!("skipping: include/manifest.json missing");
@@ -1941,7 +2237,10 @@ mod tests {
         }
         let features = extract_features(root);
         assert!(!features.is_empty(), "no features extracted");
-        let aimbot = features.iter().find(|f| f.name == "aimbot").expect("aimbot feature");
+        let aimbot = features
+            .iter()
+            .find(|f| f.name == "aimbot")
+            .expect("aimbot feature");
         assert!(aimbot.group == "features");
         assert!(features.iter().any(|f| f.group == "hooks"));
         let named = features
@@ -1965,6 +2264,9 @@ mod tests {
         }
         eprintln!("fatality vtables total: {vtabs}; IEngineClient virtuals: {engine_ctxs}");
         assert!(vtabs > 117, "vtables not expanded (only {vtabs})");
-        assert!(engine_ctxs > 100, "IEngineClient virtuals not captured ({engine_ctxs})");
+        assert!(
+            engine_ctxs > 100,
+            "IEngineClient virtuals not captured ({engine_ctxs})"
+        );
     }
 }

@@ -3219,7 +3219,7 @@ namespace ifc {
             static constexpr std::size_t kMethod11Slot = 11;
             static constexpr std::size_t kMethod12Slot = 12;
             static constexpr std::size_t kMethod13Slot = 13;
-            static constexpr std::size_t kMethod14Slot = 14;
+            static constexpr std::size_t kfilesystem_closeSlot = 14;
             static constexpr std::size_t kMethod15Slot = 15;
             static constexpr std::size_t kMethod16Slot = 16;
             static constexpr std::size_t kMethod17Slot = 17;

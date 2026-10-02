@@ -18,6 +18,13 @@ const RIPREL_2: ResolveKind = ResolveKind::RipRel { rel_off: 2 };
 const RIPREL_7: ResolveKind = ResolveKind::RipRel { rel_off: 7 };
 const RIPREL_17: ResolveKind = ResolveKind::RipRel { rel_off: 17 };
 const RIPREL_14: ResolveKind = ResolveKind::RipRel { rel_off: 14 };
+const REL32_7: ResolveKind = ResolveKind::Rel32 { rel_off: 7 };
+const REL32_9: ResolveKind = ResolveKind::Rel32 { rel_off: 9 };
+const REL32_11: ResolveKind = ResolveKind::Rel32 { rel_off: 11 };
+const REL32_17: ResolveKind = ResolveKind::Rel32 { rel_off: 17 };
+const REL32_19: ResolveKind = ResolveKind::Rel32 { rel_off: 19 };
+const RIPREL_31: ResolveKind = ResolveKind::RipRel { rel_off: 31 };
+const RIPREL_35: ResolveKind = ResolveKind::RipRel { rel_off: 35 };
 
 pub static CS2_PATTERNS: &[Pattern] = &[
     // ============================================================================
@@ -1440,11 +1447,12 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "__int64 sub_180B0ACD0()",
     },
-    Pattern {
+            // 2/10: legacy REL32_1 read code bytes (8B 02 39 01) as disp -> garbage; site reported (no E8/rip insn in needle).
+Pattern {
         name: "HandleEntityList",
         module: "client.dll",
         needle: "8B 02 39 01 75 ? 48 8B 42 10",
-        resolve: REL32_1,
+        resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall sub_1801C3700(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, int a6, int a7)",
     },
@@ -2043,11 +2051,12 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "char __fastcall sub_1807E97B0(__int64 a1)",
     },
-    Pattern {
+            // 2/10: legacy REL32_1 read prologue bytes as disp; hit IS fn start (pdata).
+Pattern {
         name: "WeaponUpdateMesh",
         module: "client.dll",
         needle: "48 83 EC 58 83 F9 01 0F 85 C1 01 00 00 48 89 5C 24 ??",
-        resolve: REL32_1,
+        resolve: NONE,
         extra_off: 0,
         prototype: "void __fastcall sub_181424D60(__int64 a1, char a2)",
     },
@@ -3339,11 +3348,12 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: disp is the final lea rcx (idx 31), not idx 3 -> global .data ptr.
+Pattern {
         name: "pNetworkSystem",
         module: "networksystem.dll",
         needle: "40 55 53 57 41 54 41 55 41 57 48 8D AC 24 98 FC FF FF 48 81 EC 68 04 00 00 4C 8B E9 48 8D 0D ?? ?? ?? ??",
-        resolve: RIPREL_3,
+        resolve: RIPREL_31,
         extra_off: 0,
         prototype: "",
     },
@@ -4099,11 +4109,12 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "_UNKNOWN **__fastcall sub_180349840(__int64 a1, __int64 a2, int a3, int a4)",
     },
-    Pattern {
+            // 2/10: disp of 48 8B 05 is at idx 35, not inline rel_off 2 -> global ptr.
+Pattern {
         name: "pSoundChannels",
         module: "soundsystem.dll",
         needle: "40 53 55 56 48 83 EC ? 80 B9 C0 04 00 00 ? 49 8B E8 8B F2 48 8B D9 75 17 C6 81 C0 04 00 00 ? 48 8B 05 ? ? ? ? 8B 49 30",
-        resolve: ResolveKind::RipRel { rel_off: 2 },
+        resolve: RIPREL_35,
         extra_off: 0,
         prototype: "",
     },
@@ -4427,12 +4438,13 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "void __fastcall sub_1807C5CA0(__int64 a1, char a2)",
     },
-    Pattern {
+            // 2/10: E8 @16 -> callee fn 0x4F7170 (pdata); legacy -128 belonged to wrong disp.
+Pattern {
         name: "button_state_alloc",
         module: "client.dll",
         needle: "48 8B 54 CA 08 8D 41 01 89 47 08 EB 16 48 8B 0F E8 ?? ?? ?? ?? 48 8B D0 48 8B CF",
-        resolve: REL32_1,
-        extra_off: -128,
+        resolve: REL32_17,
+        extra_off: 0,
         prototype: "",
     },
     Pattern {
@@ -4491,21 +4503,23 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: E8 @18 -> callee fn 0xAE5150 (pdata).
+Pattern {
         name: "dynamic_light_alloc",
         module: "client.dll",
         needle: "48 8B D9 45 33 C0 48 8B 0D ?? ?? ?? ?? BA 01 00 00 00 E8 ?? ?? ?? ?? 8B 0B",
-        resolve: REL32_1,
+        resolve: REL32_19,
         extra_off: 0,
         prototype: "",
     },
     // 14184: all rip disps masked + smart-grown n=1; needle starts at the lea rdx (fn 0xC9090+4,
     // RIPREL_3 -> "CDynamicLightManager" str 0x1C43EA8, xref from 0xC9094 = game-system registrant).
-    Pattern {
+            // 2/10: lea rdx @4 disp idx 7 -> &"CDynamicLightManager" (matches registrar comment).
+Pattern {
         name: "dynamic_light_manager",
         module: "client.dll",
         needle: "48 83 EC 28 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 05 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 05 ?? ?? ?? ?? 48 83 C4 28 C3 CC CC CC CC CC CC CC CC 48 83 EC 28 48 8D 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 C7 05 ?? ?? ?? ?? 00 00 00 00 48 89 05 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 48 89 0D ?? ?? ?? ?? 48 83 C4 28 48 FF A0 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC 48 8B 15 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC CC CC CC 48 8B",
-        resolve: RIPREL_3,
+        resolve: RIPREL_7,
         extra_off: 0,
         prototype: "",
     },
@@ -4533,19 +4547,21 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: legacy REL32_1 read prologue bytes; hit IS fn start.
+Pattern {
         name: "filesystem_close",
         module: "filesystem_stdio.dll",
         needle: "48 89 54 24 10 53 55 57 48 81 EC A0 00 00 00 48 8D 05 ?? ?? ?? ?? 48 C7 44 24 48 94 0D 00 00 48 89 44 24 40 4C 8D 44 24",
-        resolve: REL32_1,
+        resolve: NONE,
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: legacy REL32_1 read prologue bytes; hit IS fn start (pdata).
+Pattern {
         name: "find_hud_element",
         module: "client.dll",
         needle: "48 89 5C 24 10 57 48 83 EC ? 48 8B 1D ? ? ? ? 48 8B F9 48 85 DB 0F 84 ? ? ? ? 48 8B 41 38 48 8D 0D ? ? ? ?",
-        resolve: REL32_1,
+        resolve: NONE,
         extra_off: 0,
         prototype: "",
     },
@@ -4733,19 +4749,21 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: legacy REL32_1 read prologue bytes (83 EC 28 E8); hit IS fn start.
+Pattern {
         name: "get_usercmd_base",
         module: "client.dll",
         needle: "48 83 EC 28 E8 ?? ?? ?? ?? 8B 80 10 59 00 00",
-        resolve: REL32_1,
+        resolve: NONE,
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: E8 @8 -> call target impl (site mid-fn).
+Pattern {
         name: "get_view_angles",
         module: "client.dll",
         needle: "8B 0D ?? ?? ?? ?? 8B D3 E8 ?? ?? ?? ?? F2 0F 10 00",
-        resolve: REL32_1,
+        resolve: REL32_9,
         extra_off: 0,
         prototype: "",
     },
@@ -4789,19 +4807,21 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: E8 @8 -> callee fn 0xE78880 (pdata).
+Pattern {
         name: "hud_death_notice_clear",
         module: "client.dll",
         needle: "85 C0 75 09 48 8D 4E E0 E8 ?? ?? ?? ?? 48 8B 5C 24 40",
-        resolve: REL32_1,
+        resolve: REL32_9,
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: wrapper pdata 0xEA7E59 has twin E8s; first callee retained (n=1).
+Pattern {
         name: "hud_weapon_selection_update",
         module: "client.dll",
         needle: "49 8B E3 5F C3 48 8B CB E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ??",
-        resolve: REL32_1,
+        resolve: REL32_9,
         extra_off: 0,
         prototype: "",
     },
@@ -4813,11 +4833,12 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: E8 @6 -> callee leaf fn 0xBAA9D0 (no pdata: leaf w/o unwind).
+Pattern {
         name: "is_glowing",
         module: "client.dll",
         needle: "48 8B EA 48 8B F9 E8 ?? ?? ?? ?? 45 33 F6 84 C0",
-        resolve: REL32_1,
+        resolve: REL32_7,
         extra_off: 0,
         prototype: "",
     },
@@ -4853,11 +4874,12 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: E8 @8 -> callee fn 0x1248E0 (tier0 pdata).
+Pattern {
         name: "kv3_load",
         module: "tier0.dll",
         needle: "44 24 28 48 89 7C 24 20 E8 ?? ?? ?? ?? 0F B6 D8 8B 4C 24 44",
-        resolve: REL32_1,
+        resolve: REL32_9,
         extra_off: 0,
         prototype: "",
     },
@@ -5155,12 +5177,13 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: hit IS fn start; legacy RIPREL_3 read prologue bytes (extra +128 dropped).
+Pattern {
         name: "remove_entity",
         module: "client.dll",
         needle: "48 83 EC 28 48 85 C9 0F 84 A7 00 00 00 48 8B 51 10 8B 42 30 0F BA E0 0B 73 07 C1 E8 06 24 01 EB 26",
-        resolve: RIPREL_3,
-        extra_off: 128,
+        resolve: NONE,
+        extra_off: 0,
         prototype: "",
     },
     Pattern {
@@ -5251,11 +5274,12 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: lea rdx,str then E8 @10 -> callee fn 0x9645A0 (pdata).
+Pattern {
         name: "set_player_model",
         module: "client.dll",
         needle: "48 8D 15 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B D7 48 8B CB",
-        resolve: REL32_1,
+        resolve: REL32_11,
         extra_off: 0,
         prototype: "",
     },
@@ -5283,11 +5307,12 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: hit IS fn start; legacy RIPREL_3 read prologue bytes.
+Pattern {
         name: "simulation_player",
         module: "client.dll",
         needle: "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 60 49 C7 43 C0 69 01 00 00 48 8D 05 ?? ?? ?? ??",
-        resolve: RIPREL_3,
+        resolve: NONE,
         extra_off: 0,
         prototype: "",
     },
@@ -5403,11 +5428,12 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
+            // 2/10: E8 @8 -> callee fn 0xD23970 (pdata).
+Pattern {
         name: "weapon_calculate_spread",
         module: "client.dll",
         needle: "28 F3 44 0F 11 44 24 20 E8 ?? ?? ?? ?? 48 8D 85 B0 00 00 00",
-        resolve: REL32_1,
+        resolve: REL32_9,
         extra_off: 0,
         prototype: "",
     },

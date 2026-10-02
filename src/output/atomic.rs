@@ -10,7 +10,9 @@ pub fn write(path: &Path, data: impl AsRef<[u8]>) -> io::Result<()> {
     let file_name = path
         .file_name()
         .and_then(|name| name.to_str())
-        .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "artifact path has no filename"))?;
+        .ok_or_else(|| {
+            io::Error::new(io::ErrorKind::InvalidInput, "artifact path has no filename")
+        })?;
     let temporary = path.with_file_name(format!(".{file_name}.tmp-{}", std::process::id()));
     fs::write(&temporary, data)?;
 

@@ -20806,7 +20806,7 @@
       "name": "cl_showpos",
       "type": "int32",
       "type_id": 3,
-      "value": "0"
+      "value": "1"
     },
     {
       "address": "0x3DE9E368890",
@@ -32068,7 +32068,7 @@
       "name": "mp_backup_round_file_last",
       "type": "string",
       "type_id": 9,
-      "value": "backup_round08.txt"
+      "value": "backup_round14.txt"
     },
     {
       "address": "0x3DE9E433160",
@@ -51646,7 +51646,7 @@
       "name": "snd_duckerattacktime",
       "type": "float32",
       "type_id": 7,
-      "value": "0.5"
+      "value": "0"
     },
     {
       "address": "0x3DDF9F2A410",
@@ -51658,7 +51658,7 @@
       "name": "snd_duckerreleasetime",
       "type": "float32",
       "type_id": 7,
-      "value": "2.5"
+      "value": "0"
     },
     {
       "address": "0x3DDF9F2A478",
@@ -51670,7 +51670,7 @@
       "name": "snd_duckerthreshold",
       "type": "float32",
       "type_id": 7,
-      "value": "0.15"
+      "value": "0"
     },
     {
       "address": "0x3DDF9F2A340",
@@ -56130,7 +56130,7 @@
       "name": "steamworks_sessionid_client",
       "type": "string",
       "type_id": 9,
-      "value": "8949371241940"
+      "value": "8949371741221"
     },
     {
       "address": "0x3DE9E41F0B8",
@@ -56145,7 +56145,7 @@
       "name": "steamworks_sessionid_server",
       "type": "string",
       "type_id": 9,
-      "value": "8949371247293"
+      "value": "8949371744266"
     },
     {
       "address": "0x3DE81AF5E98",
@@ -56565,7 +56565,7 @@
       "name": "sv_autobunnyhopping",
       "type": "bool",
       "type_id": 0,
-      "value": "false"
+      "value": "true"
     },
     {
       "address": "0x3DE9E41C218",
@@ -57686,7 +57686,7 @@
       "name": "sv_enablebunnyhopping",
       "type": "bool",
       "type_id": 0,
-      "value": "false"
+      "value": "true"
     },
     {
       "address": "0x3DE9E430888",
@@ -58083,7 +58083,7 @@
       "name": "sv_full_alltalk",
       "type": "bool",
       "type_id": 0,
-      "value": "false"
+      "value": "true"
     },
     {
       "address": "0x3DE9E4371D8",
@@ -58759,7 +58759,7 @@
       "name": "sv_legacy_jump",
       "type": "bool",
       "type_id": 0,
-      "value": "false"
+      "value": "true"
     },
     {
       "address": "0x3DE9E438F18",
@@ -61052,7 +61052,7 @@
       "name": "sv_staminajumpcost",
       "type": "float32",
       "type_id": 7,
-      "value": "0.08"
+      "value": "0.02"
     },
     {
       "address": "0x3DE9E41CA40",
@@ -61067,7 +61067,7 @@
       "name": "sv_staminalandcost",
       "type": "float32",
       "type_id": 7,
-      "value": "0.05"
+      "value": "0.02"
     },
     {
       "address": "0x3DE9E41CC60",
@@ -61082,7 +61082,7 @@
       "name": "sv_staminamax",
       "type": "float32",
       "type_id": 7,
-      "value": "80"
+      "value": "0"
     },
     {
       "address": "0x3DE9E41CBF0",
@@ -61524,7 +61524,7 @@
       "name": "sv_timebetweenducks",
       "type": "float32",
       "type_id": 7,
-      "value": "0.4"
+      "value": "0"
     },
     {
       "address": "0x3DDF82DC298",
