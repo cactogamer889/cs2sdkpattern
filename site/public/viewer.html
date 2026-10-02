@@ -1108,23 +1108,7 @@ function fuzzyMatch(q, hay) {
   for (let j = 0; j < nh.length && i < nq.length; j++) if (nh[j] === nq[i]) i++;
   return i === nq.length;
 }
-function mq(...parts) { return !state.q || fuzzyField(state.q, parts); }
-/* token-wise fuzzy: every query word must fuzzy-match letters inside ONE name
-   ("mbody component" -> m_CBodyComponent; no loose subsequence across a huge
-   concatenated haystack) */
-function fuzzyField(q, parts) {
-  const toks = String(q ?? '').toLowerCase().trim().split(/[^a-z0-9]+/).filter(Boolean);
-  if (!toks.length) return true;
-  const nh = (Array.isArray(parts) ? parts.join(' ') : String(parts ?? ''))
-    .toLowerCase().replace(/[^a-z0-9]/g, '');
-  if (!nh) return false;
-  return toks.every(t => {
-    if (nh.includes(t)) return true;
-    let i = 0;
-    for (const ch of nh) { if (i < t.length && ch === t[i]) i++; }
-    return i === t.length;
-  });
-}
+function mq(...parts) { return !state.q || fuzzyMatch(state.q, parts.join(' ')); }
 
 /* ---------- pattern name rotation (aliases: 1/N slot, cycles with a small slide) ---------- */
 function nameRotHtml(p) {
@@ -1945,14 +1929,12 @@ function renderClasses() {
   const cards = [];
   for (const [mod, data] of Object.entries(mods)) {
     for (const c of (data.classes || [])) {
-      // per-field match: a class counts only if the query hits its name/module
-      // or a SINGLE field's name+type (letters, token-wise) — never spanning fields
-      const fhits = q ? (c.fields || []).filter(f => fuzzyField(q, `${f.name} ${f.type}`)) : [];
-      if (q && !fhits.length && !fuzzyField(q, `${c.name} ${mod}`)) continue;
-      cards.push({ mod, c, _fh: fhits.length ? 0 : 1 }); // field hits first
+      // field search is scoped to this result set: class name, field name, field type
+      const fhay = (c.fields || []).map(f => `${f.name} ${f.type}`).join(' ');
+      if (!mq(c.name, mod, fhay)) continue;
+      cards.push({ mod, c });
     }
   }
-  cards.sort((a, b) => a._fh - b._fh);
   const p = paged(cards);
   $body.innerHTML = `
     <div class="toolbar">
@@ -1969,7 +1951,7 @@ function renderClasses() {
       const chain = classChain(c, mod);
       let fields = c.fields || [];
       if (q) {
-        const hitFields = fields.filter(f => fuzzyField(q, `${f.name} ${f.type}`));
+        const hitFields = fields.filter(f => fuzzyMatch(q, `${f.name} ${f.type}`));
         if (hitFields.length) fields = hitFields;
       }
       const crumb = `<span class="crumb">${esc(c.name)}${chain.map(h => ` <span class="dim">→</span> ${h.mod

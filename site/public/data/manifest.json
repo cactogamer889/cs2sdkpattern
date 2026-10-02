@@ -1,6 +1,6 @@
 {
   "build_number": 14188,
-  "generated_at": "2026-09-30T22:50:47.490814300-03:00",
+  "generated_at": "2026-10-02T20:00:45.526134600-03:00",
   "modules": [
     "client.dll",
     "engine2.dll",
@@ -29,14 +29,14 @@
     "total": 849
   },
   "signatures_ok": false,
-  "snapshot_relations": 47075,
+  "snapshot_relations": 47079,
   "snapshot_schema_version": 1,
-  "snapshot_symbols": 46632,
+  "snapshot_symbols": 46636,
   "stages": [
     {
       "counts": {
-        "relations": 47075,
-        "symbols": 46632
+        "relations": 47079,
+        "symbols": 46636
       },
       "name": "analysis",
       "status": "passed"

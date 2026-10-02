@@ -1552,7 +1552,7 @@
         {
           "name": "CreateMove",
           "pattern": "CreateMove",
-          "rva": "0xCFA230"
+          "rva": "0xCFA140"
         },
         {
           "name": "CreateMove_vtable5",
@@ -1572,12 +1572,12 @@
         {
           "name": "GetViewAngles",
           "pattern": "GetViewAngles",
-          "rva": "0xB70E30"
+          "rva": "0xB70D40"
         },
         {
           "name": "SetViewAngles",
           "pattern": "SetViewAngles",
-          "rva": "0xB80C90"
+          "rva": "0xB80BA0"
         },
         {
           "name": "GetUserCmd",
@@ -1678,7 +1678,7 @@
         {
           "name": "OverrideView",
           "pattern": "OverrideView",
-          "rva": "0xD02910"
+          "rva": "0xD02820"
         }
       ],
       "instance": "received by OverrideView (client.dll + 0xC987F0) in rdx",

@@ -8,7 +8,7 @@
 namespace CViewSetup {
 
 // instance:  received by OverrideView (client.dll + 0xC987F0) in rdx
-inline constexpr std::ptrdiff_t kOverrideView_rva = 0xD02910; // pattern OverrideView
+inline constexpr std::ptrdiff_t kOverrideView_rva = 0xD02820; // pattern OverrideView
 
 // --- fields ---
 inline constexpr std::ptrdiff_t m_flFov         = 0x498 ; // float — field of view

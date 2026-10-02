@@ -9,12 +9,12 @@ namespace CCSGOInput {
 
 // instance:  (CCSGOInput*)(client.dll + 0x23BA790) — static object embedded at this RVA; the init routine (sub_1800EA030) constructs it in place and its vtable is written to qword_1823BA790
 inline constexpr std::ptrdiff_t kInstance_rva = 0x2238320; // pattern pCSGOInput
-inline constexpr std::ptrdiff_t kCreateMove_rva = 0xCFA230; // pattern CreateMove
+inline constexpr std::ptrdiff_t kCreateMove_rva = 0xCFA140; // pattern CreateMove
 // kCreateMove_vtable5_rva unresolved (no pattern in database)
 // kMouseInputEnabled_vtable23_rva unresolved (no pattern in database)
 // kEnableCursor_vtable76_rva unresolved (no pattern in database)
-inline constexpr std::ptrdiff_t kGetViewAngles_rva = 0xB70E30; // pattern GetViewAngles
-inline constexpr std::ptrdiff_t kSetViewAngles_rva = 0xB80C90; // pattern SetViewAngles
+inline constexpr std::ptrdiff_t kGetViewAngles_rva = 0xB70D40; // pattern GetViewAngles
+inline constexpr std::ptrdiff_t kSetViewAngles_rva = 0xB80BA0; // pattern SetViewAngles
 // kGetUserCmd_rva unresolved (no pattern in database)
 
 // --- fields ---

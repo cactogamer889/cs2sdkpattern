@@ -48,25 +48,25 @@
         "hpp_name": "csgo_input",
         "kind": "signature",
         "name": "csgo_input",
-        "rva": "0x2576160"
+        "rva": "0x2576150"
       },
       {
         "hpp_name": "CSGOInput",
         "kind": "global",
         "name": "dwCSGOInput",
-        "rva": "0x2576160"
+        "rva": "0x2576150"
       },
       {
         "hpp_name": "EntityList",
         "kind": "global",
         "name": "dwEntityList",
-        "rva": "0x2715828"
+        "rva": "0x2715818"
       },
       {
         "hpp_name": "GameEntitySystem",
         "kind": "global",
         "name": "dwGameEntitySystem",
-        "rva": "0x2715828"
+        "rva": "0x2715818"
       },
       {
         "hpp_name": "GameEntitySystem_highestEntityIndex",
@@ -132,7 +132,7 @@
         "hpp_name": "ViewAngles",
         "kind": "global",
         "name": "dwViewAngles",
-        "rva": "0x25767E8"
+        "rva": "0x25767D8"
       },
       {
         "hpp_name": "ViewMatrix",
@@ -175,19 +175,19 @@
         "hpp_name": "game_entity_system",
         "kind": "signature",
         "name": "game_entity_system",
-        "rva": "0x2715828"
+        "rva": "0x2715818"
       },
       {
         "hpp_name": "game_event_get_controller",
         "kind": "signature",
         "name": "game_event_get_controller",
-        "rva": "0x1C2E840"
+        "rva": "0x1C2E860"
       },
       {
         "hpp_name": "game_event_get_pawn",
         "kind": "signature",
         "name": "game_event_get_pawn",
-        "rva": "0x1C2E848"
+        "rva": "0x1C2E868"
       },
       {
         "hpp_name": "game_event_manager",
@@ -242,13 +242,13 @@
         "hpp_name": "handle_view_angles",
         "kind": "signature",
         "name": "handle_view_angles",
-        "rva": "0x1C9AD78"
+        "rva": "0x1C9AD98"
       },
       {
         "hpp_name": "hud",
         "kind": "signature",
         "name": "hud",
-        "rva": "0x25D0F78"
+        "rva": "0x25D0F68"
       },
       {
         "deref": false,
@@ -261,7 +261,7 @@
         "hpp_name": "level_initialization",
         "kind": "signature",
         "name": "level_initialization",
-        "rva": "0x1C65620"
+        "rva": "0x1C65640"
       },
       {
         "hpp_name": "local_player_controller",
@@ -273,13 +273,13 @@
         "hpp_name": "ManageGlowSceneObject",
         "kind": "signature",
         "name": "ManageGlowSceneObject",
-        "rva": "0xB77EB0"
+        "rva": "0xB77DC0"
       },
       {
         "hpp_name": "material_manager",
         "kind": "signature",
         "name": "material_manager",
-        "rva": "0x2797EB0"
+        "rva": "0x2797E90"
       },
       {
         "hpp_name": "particle_manager",
@@ -291,7 +291,7 @@
         "hpp_name": "pClientMode",
         "kind": "signature",
         "name": "pClientMode",
-        "rva": "0x2573EC0"
+        "rva": "0x2573EB0"
       },
       {
         "hpp_name": "pCSGOInput",
@@ -303,13 +303,13 @@
         "hpp_name": "pCvar",
         "kind": "signature",
         "name": "pCvar",
-        "rva": "0x2797C58"
+        "rva": "0x2797C38"
       },
       {
         "hpp_name": "pEntityList",
         "kind": "signature",
         "name": "pEntityList",
-        "rva": "0x2715828"
+        "rva": "0x2715818"
       },
       {
         "hpp_name": "pEntitySystem",
@@ -321,13 +321,13 @@
         "hpp_name": "pGameEntitySystem",
         "kind": "signature",
         "name": "pGameEntitySystem",
-        "rva": "0x2715828"
+        "rva": "0x2715818"
       },
       {
         "hpp_name": "pGameEventManager",
         "kind": "signature",
         "name": "pGameEventManager",
-        "rva": "0x2797D60"
+        "rva": "0x2797D40"
       },
       {
         "hpp_name": "pGameRules",
@@ -363,7 +363,7 @@
         "hpp_name": "pHudPanel",
         "kind": "signature",
         "name": "pHudPanel",
-        "rva": "0x25D0F78"
+        "rva": "0x25D0F68"
       },
       {
         "hpp_name": "planted_c4",
@@ -411,19 +411,19 @@
         "hpp_name": "pResourceSystem",
         "kind": "signature",
         "name": "pResourceSystem",
-        "rva": "0x2797D30"
+        "rva": "0x2797D10"
       },
       {
         "hpp_name": "process_input_event",
         "kind": "signature",
         "name": "process_input_event",
-        "rva": "0x1C5E040"
+        "rva": "0x1C5E060"
       },
       {
         "hpp_name": "pUiEngine",
         "kind": "signature",
         "name": "pUiEngine",
-        "rva": "0x272EE60"
+        "rva": "0x272EE40"
       },
       {
         "hpp_name": "pViewMatrix",
@@ -477,7 +477,7 @@
         "hpp_name": "SetItemItemIdFunction",
         "kind": "signature",
         "name": "SetItemItemIdFunction",
-        "rva": "0xE5AA30"
+        "rva": "0xE5AA00"
       },
       {
         "hpp_name": "SetSceneObjectAttributeFloat4",
@@ -523,13 +523,13 @@
         "hpp_name": "TransformScale3dVMT",
         "kind": "signature",
         "name": "TransformScale3dVMT",
-        "rva": "0x1CBAE00"
+        "rva": "0x1CBAE20"
       },
       {
         "hpp_name": "TransformTranslate3dVMT",
         "kind": "signature",
         "name": "TransformTranslate3dVMT",
-        "rva": "0x1CBADC0"
+        "rva": "0x1CBADE0"
       },
       {
         "hpp_name": "view_matrix",

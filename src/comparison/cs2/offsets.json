@@ -582,7 +582,7 @@
   {
     "name": "dwCSGOInput",
     "normalized": "csgoinput",
-    "value": "0x2576160",
+    "value": "0x2576150",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -912,7 +912,7 @@
   {
     "name": "dwEntityList",
     "normalized": "entity list",
-    "value": "0x2715828",
+    "value": "0x2715818",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -2192,7 +2192,7 @@
   {
     "name": "dwGameEntitySystem",
     "normalized": "game entity system",
-    "value": "0x2715828",
+    "value": "0x2715818",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",
@@ -159042,7 +159042,7 @@
   {
     "name": "dwViewAngles",
     "normalized": "view angles",
-    "value": "0x25767E8",
+    "value": "0x25767D8",
     "module": "client.dll",
     "context": "",
     "source": "offsets/offsets.json",

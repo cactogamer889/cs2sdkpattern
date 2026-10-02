@@ -71872,7 +71872,7 @@
   {
     "name": "dwCSGOInput",
     "normalized": "csgoinput",
-    "value": "0x2576160",
+    "value": "0x2576150",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 interface)",
     "source": "offsets/offsets.json",
@@ -81062,7 +81062,7 @@
   {
     "name": "dwEntityList",
     "normalized": "entity list",
-    "value": "0x2715828",
+    "value": "0x2715818",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 interface)",
     "source": "offsets/offsets.json",
@@ -83932,7 +83932,7 @@
   {
     "name": "pHudPanel",
     "normalized": "p hud panel",
-    "value": "39653240",
+    "value": "39653224",
     "module": "client.dll",
     "context": "Source2 global (replaces Source1 HUD interface)",
     "source": "patterns/patterns.json",

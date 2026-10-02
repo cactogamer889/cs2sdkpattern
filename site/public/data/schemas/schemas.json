@@ -56796,6 +56796,26 @@
           }
         ],
         "name": "CompMatPropertyMutatorConditionType_t"
+      },
+      {
+        "alignment": 0,
+        "members": [],
+        "name": "�˪��\u0003"
+      },
+      {
+        "alignment": 0,
+        "members": [],
+        "name": "�\f���\u0003"
+      },
+      {
+        "alignment": 0,
+        "members": [],
+        "name": " ����\u0003"
+      },
+      {
+        "alignment": 0,
+        "members": [],
+        "name": "�����\u0003"
       }
     ]
   },
