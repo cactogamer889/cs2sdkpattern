@@ -93,7 +93,13 @@ fn read_interfaces(
                 if needs_deref { " [deref]" } else { "" },
             );
 
-            result.insert(name, InterfaceEntry { rva: instance_rva, needs_deref });
+            result.insert(
+                name,
+                InterfaceEntry {
+                    rva: instance_rva,
+                    needs_deref,
+                },
+            );
         }
 
         reg_ptr = reg.next;

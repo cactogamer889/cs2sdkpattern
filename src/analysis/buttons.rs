@@ -45,7 +45,10 @@ pub fn bind_names<P: Process + MemoryView>(process: &mut P) -> Result<BindNames>
     }
 
     if out.is_empty() {
-        bail!("input-event name table looks empty (RVA {:#X})", NAME_TABLE_RVA);
+        bail!(
+            "input-event name table looks empty (RVA {:#X})",
+            NAME_TABLE_RVA
+        );
     }
 
     debug!("found {} input-event bind names", out.len());

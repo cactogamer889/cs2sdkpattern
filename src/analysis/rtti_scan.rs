@@ -30,7 +30,7 @@
 
 use std::collections::HashSet;
 
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use log::{debug, warn};
 use memflow::prelude::v1::*;
 
@@ -40,14 +40,39 @@ use super::vtables::{VTableInfo, VTableMap, VTableMethod};
 /// Game modules worth scanning; missing ones are skipped silently
 /// (CS2 doesn't ship every DLL in every state).
 const GAME_MODULES: &[&str] = &[
-    "client.dll", "server.dll", "engine2.dll", "scenesystem.dll", "materialsystem2.dll",
-    "soundsystem.dll", "particles.dll", "networksystem.dll", "rendersystemdx11.dll",
-    "rendersystemvulkan.dll", "rendersystemempty.dll", "tier0.dll", "filesystem_stdio.dll",
-    "resourcesystem.dll", "animationsystem.dll", "inputsystem.dll", "schemasystem.dll",
-    "panorama.dll", "panoramauiclient.dll", "worldrenderer.dll", "vphysics2.dll",
-    "matchmaking.dll", "meshsystem.dll", "navsystem.dll", "pulse_system.dll",
-    "host.dll", "vscript.dll", "physicsbuilder.dll", "visbuilder.dll",
-    "scenefilecache.dll", "localize.dll", "phonon.dll", "steamaudio.dll",
+    "client.dll",
+    "server.dll",
+    "engine2.dll",
+    "scenesystem.dll",
+    "materialsystem2.dll",
+    "soundsystem.dll",
+    "particles.dll",
+    "networksystem.dll",
+    "rendersystemdx11.dll",
+    "rendersystemvulkan.dll",
+    "rendersystemempty.dll",
+    "tier0.dll",
+    "filesystem_stdio.dll",
+    "resourcesystem.dll",
+    "animationsystem.dll",
+    "inputsystem.dll",
+    "schemasystem.dll",
+    "panorama.dll",
+    "panoramauiclient.dll",
+    "worldrenderer.dll",
+    "vphysics2.dll",
+    "matchmaking.dll",
+    "meshsystem.dll",
+    "navsystem.dll",
+    "pulse_system.dll",
+    "host.dll",
+    "vscript.dll",
+    "physicsbuilder.dll",
+    "visbuilder.dll",
+    "scenefilecache.dll",
+    "localize.dll",
+    "phonon.dll",
+    "steamaudio.dll",
 ];
 
 const MAX_SLOTS: usize = 512;
@@ -82,7 +107,12 @@ fn parse_sections(image: &[u8]) -> Result<Vec<Section>> {
         let va = u32::from_le_bytes(image[o + 12..o + 16].try_into()?) as u64;
         let chars = u32::from_le_bytes(image[o + 36..o + 40].try_into()?);
         let is_data = name.starts_with(b".data") || name.starts_with(b".rdata");
-        out.push(Section { va, size: vsz, exec: chars & 0x2000_0000 != 0, rtti_bearing: is_data });
+        out.push(Section {
+            va,
+            size: vsz,
+            exec: chars & 0x2000_0000 != 0,
+            rtti_bearing: is_data,
+        });
     }
     Ok(out)
 }
@@ -137,7 +167,10 @@ fn scan_image(
             let end = (s.va + s.size) as usize;
             if start < image.len() {
                 let end = end.min(image.len());
-                Some(Blob { rva: s.va, bytes: &image[start..end] })
+                Some(Blob {
+                    rva: s.va,
+                    bytes: &image[start..end],
+                })
             } else {
                 None
             }
@@ -155,7 +188,10 @@ fn scan_image(
             let tag = &b.bytes[i..i + 4];
             if tag == b".?AV" || tag == b".?AU" || tag == b".?AW" {
                 let tail = &b.bytes[i..];
-                let end = tail.iter().position(|&c| c == 0).unwrap_or_else(|| tail.len().min(MAX_NAME));
+                let end = tail
+                    .iter()
+                    .position(|&c| c == 0)
+                    .unwrap_or_else(|| tail.len().min(MAX_NAME));
                 if end > 4 && end < MAX_NAME {
                     if let Ok(mangled) = std::str::from_utf8(&tail[..end]) {
                         if mangled.ends_with("@@") {
@@ -186,8 +222,12 @@ fn scan_image(
     let mut found = 0usize;
     for (name_rva, class) in names {
         // 2) TypeDescriptor -> COL: td_rva must sit at COL+12, sig==1, self matches.
-        let Some(td_rva) = name_rva.checked_sub(0x10) else { continue };
-        let Some((csi, coff)) = find_u32(&blobs, td_rva as u32) else { continue };
+        let Some(td_rva) = name_rva.checked_sub(0x10) else {
+            continue;
+        };
+        let Some((csi, coff)) = find_u32(&blobs, td_rva as u32) else {
+            continue;
+        };
         if coff < 12 {
             continue;
         }
@@ -204,7 +244,9 @@ fn scan_image(
 
         // 3) vtable[-1] holds the COL's absolute VA.
         let col_va = base + col_rva;
-        let Some((vt_si, vt_off)) = find_u64(&blobs, col_va) else { continue };
+        let Some((vt_si, vt_off)) = find_u64(&blobs, col_va) else {
+            continue;
+        };
         if vt_off < 8 {
             continue;
         }
@@ -221,7 +263,9 @@ fn scan_image(
             let ptr = u64::from_le_bytes(slot_bytes[off..off + 8].try_into().unwrap());
             let rva = ptr.wrapping_sub(base);
             let in_exec = rva < size
-                && secs.iter().any(|s| s.exec && rva >= s.va && rva < s.va + s.size);
+                && secs
+                    .iter()
+                    .any(|s| s.exec && rva >= s.va && rva < s.va + s.size);
             if !in_exec {
                 break;
             }
@@ -273,7 +317,9 @@ fn scan_image(
 pub fn augment<P: Process + MemoryView>(process: &mut P, map: &mut VTableMap) -> usize {
     let mut total = 0usize;
     for &m in GAME_MODULES {
-        let Ok(info) = process.module_by_name(m) else { continue };
+        let Ok(info) = process.module_by_name(m) else {
+            continue;
+        };
         let image = match process.read_raw(info.base, info.size as usize) {
             Ok(img) => img,
             Err(e) => {

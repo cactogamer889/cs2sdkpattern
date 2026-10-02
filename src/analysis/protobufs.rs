@@ -26,7 +26,12 @@ pub struct ProtoField {
     pub type_name: String,
 }
 
-const MODULES: &[&str] = &["client.dll", "engine2.dll", "networksystem.dll", "server.dll"];
+const MODULES: &[&str] = &[
+    "client.dll",
+    "engine2.dll",
+    "networksystem.dll",
+    "server.dll",
+];
 const HEADER_ENTRIES: i64 = 6;
 
 pub fn protobufs<P: Process + MemoryView>(process: &mut P) -> Result<ProtobufMap> {
@@ -52,13 +57,16 @@ pub fn protobufs<P: Process + MemoryView>(process: &mut P) -> Result<ProtobufMap
 }
 
 fn rd_u32(buf: &[u8], rva: usize) -> Option<u32> {
-    buf.get(rva..rva + 4).map(|b| u32::from_le_bytes(b.try_into().unwrap()))
+    buf.get(rva..rva + 4)
+        .map(|b| u32::from_le_bytes(b.try_into().unwrap()))
 }
 fn rd_i32(buf: &[u8], rva: usize) -> Option<i32> {
-    buf.get(rva..rva + 4).map(|b| i32::from_le_bytes(b.try_into().unwrap()))
+    buf.get(rva..rva + 4)
+        .map(|b| i32::from_le_bytes(b.try_into().unwrap()))
 }
 fn rd_u64(buf: &[u8], rva: usize) -> Option<u64> {
-    buf.get(rva..rva + 8).map(|b| u64::from_le_bytes(b.try_into().unwrap()))
+    buf.get(rva..rva + 8)
+        .map(|b| u64::from_le_bytes(b.try_into().unwrap()))
 }
 
 fn va_to_rva(va: u64, base: u64, len: usize) -> Option<usize> {
@@ -81,7 +89,9 @@ fn scan_module(buf: &[u8], base: u64) -> Vec<ProtoMessage> {
                     && name_len < 128
                     && name_end <= buf.len()
                     && buf[name_start..name_end].ends_with(b".proto")
-                    && buf[name_start..name_end].iter().all(|&c| c.is_ascii_graphic())
+                    && buf[name_start..name_end]
+                        .iter()
+                        .all(|&c| c.is_ascii_graphic())
                 {
                     blob_vas.insert(base + i as u64, ());
                 }
@@ -120,26 +130,36 @@ fn parse_descriptor_table(buf: &[u8], base: u64, t: usize) -> Option<Vec<ProtoMe
     let schemas_va = rd_u64(buf, t + 0x30)?;
     let offsets_va = rd_u64(buf, t + 0x40)?;
 
-    if !(1..=4096).contains(&num_messages) { return None; }
+    if !(1..=4096).contains(&num_messages) {
+        return None;
+    }
     let desc_rva = va_to_rva(desc_va, base, buf.len())?;
     let _ = va_to_rva(filename_va, base, buf.len())?;
     let schemas_rva = va_to_rva(schemas_va, base, buf.len())?;
     let offsets_rva = va_to_rva(offsets_va, base, buf.len())?;
-    if desc_size < 4 || desc_rva + desc_size > buf.len() { return None; }
+    if desc_size < 4 || desc_rva + desc_size > buf.len() {
+        return None;
+    }
 
     let descriptor = &buf[desc_rva..desc_rva + desc_size];
     let mut proto_messages = Vec::new();
     parse_file_descriptor(descriptor, &mut proto_messages);
-    if proto_messages.is_empty() { return None; }
+    if proto_messages.is_empty() {
+        return None;
+    }
 
     let mut out = Vec::new();
     for (idx, pm) in proto_messages.iter().enumerate() {
-        if idx as i32 >= num_messages { break; }
+        if idx as i32 >= num_messages {
+            break;
+        }
         let s = schemas_rva + idx * 16;
         let offsets_index = rd_i32(buf, s)? as i64;
         let has_bit_index = rd_i32(buf, s + 4)? as i64;
         let object_size = rd_u32(buf, s + 12)?;
-        if offsets_index < 0 { continue; }
+        if offsets_index < 0 {
+            continue;
+        }
 
         let oi = offsets_index as usize;
         let has_bits_offset = rd_u32(buf, offsets_rva + oi * 4).filter(|&v| v != u32::MAX);
@@ -150,7 +170,9 @@ fn parse_descriptor_table(buf: &[u8], base: u64, t: usize) -> Option<Vec<ProtoMe
             let has_bit = if has_bit_index >= 0 {
                 rd_u32(buf, offsets_rva + (has_bit_index as usize + j) * 4)
                     .filter(|&v| v != u32::MAX)
-            } else { None };
+            } else {
+                None
+            };
             fields.push(ProtoField {
                 name: f.name.clone(),
                 number: f.number,
@@ -175,9 +197,18 @@ fn parse_descriptor_table(buf: &[u8], base: u64, t: usize) -> Option<Vec<ProtoMe
 // ---- minimal protobuf wire reader for descriptor.proto ---------------------
 
 #[derive(Default)]
-struct PField { name: String, number: i64, label: i64, ty: i64, type_name: String }
+struct PField {
+    name: String,
+    number: i64,
+    label: i64,
+    ty: i64,
+    type_name: String,
+}
 #[derive(Default)]
-struct PMessage { name: String, fields: Vec<PField> }
+struct PMessage {
+    name: String,
+    fields: Vec<PField>,
+}
 
 fn read_varint(buf: &[u8], mut pos: usize) -> Option<(u64, usize)> {
     let start = pos;
@@ -187,9 +218,13 @@ fn read_varint(buf: &[u8], mut pos: usize) -> Option<(u64, usize)> {
         let b = *buf.get(pos)?;
         val |= ((b & 0x7F) as u64) << shift;
         pos += 1;
-        if b & 0x80 == 0 { break; }
+        if b & 0x80 == 0 {
+            break;
+        }
         shift += 7;
-        if shift >= 64 { return None; }
+        if shift >= 64 {
+            return None;
+        }
     }
     Some((val, pos - start))
 }
@@ -197,15 +232,39 @@ fn read_varint(buf: &[u8], mut pos: usize) -> Option<(u64, usize)> {
 fn for_each_field<F: FnMut(u64, u64, &[u8])>(buf: &[u8], mut f: F) {
     let mut pos = 0;
     while pos < buf.len() {
-        let (tag, n) = match read_varint(buf, pos) { Some(v) => v, None => break };
+        let (tag, n) = match read_varint(buf, pos) {
+            Some(v) => v,
+            None => break,
+        };
         pos += n;
         let field = tag >> 3;
         let wire = tag & 7;
         match wire {
-            0 => { let (_, n2) = match read_varint(buf, pos) { Some(v) => v, None => break }; f(field, wire, &buf[pos..pos+n2]); pos += n2; }
-            1 => { f(field, wire, &buf[pos..(pos+8).min(buf.len())]); pos += 8; }
-            2 => { let (len, n2) = match read_varint(buf, pos) { Some(v) => v, None => break }; let end = pos.saturating_add(len as usize).min(buf.len()); f(field, wire, &buf[pos..end]); pos = end; }
-            5 => { f(field, wire, &buf[pos..(pos+4).min(buf.len())]); pos += 4; }
+            0 => {
+                let (_, n2) = match read_varint(buf, pos) {
+                    Some(v) => v,
+                    None => break,
+                };
+                f(field, wire, &buf[pos..pos + n2]);
+                pos += n2;
+            }
+            1 => {
+                f(field, wire, &buf[pos..(pos + 8).min(buf.len())]);
+                pos += 8;
+            }
+            2 => {
+                let (len, n2) = match read_varint(buf, pos) {
+                    Some(v) => v,
+                    None => break,
+                };
+                let end = pos.saturating_add(len as usize).min(buf.len());
+                f(field, wire, &buf[pos..end]);
+                pos = end;
+            }
+            5 => {
+                f(field, wire, &buf[pos..(pos + 4).min(buf.len())]);
+                pos += 4;
+            }
             _ => break,
         }
     }
@@ -217,7 +276,9 @@ fn varint_of(payload: &[u8]) -> i64 {
 
 fn parse_file_descriptor(buf: &[u8], out: &mut Vec<PMessage>) {
     for_each_field(buf, |field, wire, payload| {
-        if field == 4 && wire == 2 { parse_descriptor_proto(payload, "", out); }
+        if field == 4 && wire == 2 {
+            parse_descriptor_proto(payload, "", out);
+        }
     });
 }
 
@@ -231,9 +292,18 @@ fn parse_descriptor_proto(buf: &[u8], prefix: &str, out: &mut Vec<PMessage>) {
         (3, 2) => nested.push(payload.to_vec()),
         _ => {}
     });
-    let full = if prefix.is_empty() { name } else { format!("{prefix}_{name}") };
-    out.push(PMessage { name: full.clone(), fields });
-    for n in nested { parse_descriptor_proto(&n, &full, out); }
+    let full = if prefix.is_empty() {
+        name
+    } else {
+        format!("{prefix}_{name}")
+    };
+    out.push(PMessage {
+        name: full.clone(),
+        fields,
+    });
+    for n in nested {
+        parse_descriptor_proto(&n, &full, out);
+    }
 }
 
 fn parse_field_descriptor(buf: &[u8]) -> PField {

@@ -208,7 +208,11 @@ fn dump_one<P: MemoryView>(
     for chunk in raw.chunks_exact(8) {
         let p = u64::from_le_bytes(chunk.try_into().unwrap());
         match classify(p, modules) {
-            Some((module, rva)) => methods.push(VTableMethod { module, rva, name: None }),
+            Some((module, rva)) => methods.push(VTableMethod {
+                module,
+                rva,
+                name: None,
+            }),
             None => break,
         }
     }

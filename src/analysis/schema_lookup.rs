@@ -33,9 +33,7 @@ pub fn field_or(map: Option<&SchemaMap>, class: &str, name: &str, fallback: u64)
     match field(map, class, name) {
         Some(offset) => offset,
         None => {
-            log::warn!(
-                "schema lookup missed {class}::{name} - using last-known 0x{fallback:X}"
-            );
+            log::warn!("schema lookup missed {class}::{name} - using last-known 0x{fallback:X}");
             fallback
         }
     }
@@ -79,17 +77,18 @@ mod tests {
             (
                 vec![
                     class("C_BaseEntity", None, &[("m_iHealth", 100)]),
-                    class("C_CSPlayerPawn", Some("C_BaseEntity"), &[("m_iTeamNum", 200)]),
+                    class(
+                        "C_CSPlayerPawn",
+                        Some("C_BaseEntity"),
+                        &[("m_iTeamNum", 200)],
+                    ),
                 ],
                 Vec::new(),
             ),
         )]);
 
         assert_eq!(field(Some(&map), "C_BaseEntity", "m_iHealth"), Some(100));
-        assert_eq!(
-            field(Some(&map), "C_CSPlayerPawn", "m_iTeamNum"),
-            Some(200)
-        );
+        assert_eq!(field(Some(&map), "C_CSPlayerPawn", "m_iTeamNum"), Some(200));
         assert_eq!(field(Some(&map), "C_CSPlayerPawn", "missing"), None);
         assert_eq!(field(None, "C_BaseEntity", "m_iHealth"), None);
     }

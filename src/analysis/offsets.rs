@@ -327,12 +327,10 @@ mod tests {
 
         let offset = value.get(module_name)?.get(offset_name)?;
 
-        offset
-            .as_u64()
-            .or_else(|| {
-                offset
-                    .as_str()
-                    .and_then(|s| u64::from_str_radix(s.trim_start_matches("0x"), 16).ok())
-            })
+        offset.as_u64().or_else(|| {
+            offset
+                .as_str()
+                .and_then(|s| u64::from_str_radix(s.trim_start_matches("0x"), 16).ok())
+        })
     }
 }

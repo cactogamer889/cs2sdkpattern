@@ -190,7 +190,9 @@ fn build_field_offsets(schemas: &SchemaMap) -> Result<FieldOffsets> {
         .map(|field| field.type_name.clone());
     let name_storage = match name_type.as_deref() {
         None => {
-            warn!("schema lookup missed {VDATA_CLASS}::m_szName - assuming last-known type CGlobalSymbol");
+            warn!(
+                "schema lookup missed {VDATA_CLASS}::m_szName - assuming last-known type CGlobalSymbol"
+            );
             VDataNameStorage::Symbol
         }
         Some("CGlobalSymbol") => VDataNameStorage::Symbol,
@@ -432,8 +434,7 @@ mod tests {
     #[test]
     fn build_field_offsets_degrades_with_last_known_fallbacks() {
         let empty = SchemaMap::new();
-        let offsets =
-            build_field_offsets(&empty).expect("empty schema must not fail the walk");
+        let offsets = build_field_offsets(&empty).expect("empty schema must not fail the walk");
         // LAST-KNOWN (14184) defaults for both VData classes.
         assert_eq!(offsets.values["m_nPrice"], 0x70C);
         assert_eq!(offsets.values["m_iMaxClip1"], 0x4D0);
@@ -457,7 +458,10 @@ mod tests {
                         ],
                     ),
                     class(BASE_VDATA_CLASS, &[("m_iMaxClip1", "int32", 0x4E0)]),
-                    class("C_BaseEntity", &[("m_nSubclassID", "CUtlStringToken", 0x400)]),
+                    class(
+                        "C_BaseEntity",
+                        &[("m_nSubclassID", "CUtlStringToken", 0x400)],
+                    ),
                 ],
                 Vec::new(),
             ),

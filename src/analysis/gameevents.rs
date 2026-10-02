@@ -116,7 +116,10 @@ fn walk_once<P: Process + MemoryView>(
         // Event name via the info-vector, indexed by the descriptor's name-index.
         let name_idx = rd_u32(process, desc + D_NAME_IDX);
         let name = if info_base != 0 && name_idx < info_size {
-            let np = rd_u64(process, info_base + INFO_STRIDE * name_idx as u64 + INFO_NAME);
+            let np = rd_u64(
+                process,
+                info_base + INFO_STRIDE * name_idx as u64 + INFO_NAME,
+            );
             rd_cstr(process, np)
         } else {
             String::new()
@@ -177,17 +180,29 @@ fn type_name(t: u32) -> &'static str {
 }
 
 fn rd_u64<P: MemoryView>(process: &mut P, va: u64) -> u64 {
-    process.read::<u64>(Address::from(va)).data_part().unwrap_or(0)
+    process
+        .read::<u64>(Address::from(va))
+        .data_part()
+        .unwrap_or(0)
 }
 fn rd_u32<P: MemoryView>(process: &mut P, va: u64) -> u32 {
-    process.read::<u32>(Address::from(va)).data_part().unwrap_or(0)
+    process
+        .read::<u32>(Address::from(va))
+        .data_part()
+        .unwrap_or(0)
 }
 fn rd_u8<P: MemoryView>(process: &mut P, va: u64) -> u8 {
-    process.read::<u8>(Address::from(va)).data_part().unwrap_or(0)
+    process
+        .read::<u8>(Address::from(va))
+        .data_part()
+        .unwrap_or(0)
 }
 fn rd_cstr<P: MemoryView>(process: &mut P, ptr: u64) -> String {
     if ptr == 0 {
         return String::new();
     }
-    process.read_utf8_lossy(Address::from(ptr), 128).data_part().unwrap_or_default()
+    process
+        .read_utf8_lossy(Address::from(ptr), 128)
+        .data_part()
+        .unwrap_or_default()
 }

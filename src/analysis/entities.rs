@@ -64,8 +64,7 @@ pub fn walk<P: Process + MemoryView>(
     );
     let off_max_health =
         schema_lookup::field_or(schemas, "C_BaseEntity", "m_iMaxHealth", DEFAULT_MAX_HEALTH);
-    let off_health =
-        schema_lookup::field_or(schemas, "C_BaseEntity", "m_iHealth", DEFAULT_HEALTH);
+    let off_health = schema_lookup::field_or(schemas, "C_BaseEntity", "m_iHealth", DEFAULT_HEALTH);
     let off_team = schema_lookup::field_or(schemas, "C_BaseEntity", "m_iTeamNum", DEFAULT_TEAM);
     let scene_abs_origin = schema_lookup::field_or(
         schemas,
@@ -82,7 +81,10 @@ pub fn walk<P: Process + MemoryView>(
     let mut out = Vec::new();
     for idx in 0..MAX_ENTITY_INDEX {
         let i = idx & HANDLE_INDEX_MASK;
-        let chunk = rd_u64(process, list + CHUNK_ARRAY_BASE + CHUNK_PTR_STRIDE * (i >> 9) as u64);
+        let chunk = rd_u64(
+            process,
+            list + CHUNK_ARRAY_BASE + CHUNK_PTR_STRIDE * (i >> 9) as u64,
+        );
         if chunk == 0 {
             continue;
         }
@@ -100,7 +102,9 @@ pub fn walk<P: Process + MemoryView>(
         // Universal C_BaseEntity fields — sanity-gated so logic/non-spatial
         // entities that don't actually have these don't emit garbage.
         let health_raw = rd_i32(process, inst + off_health);
-        let health = (-16384..=1_000_000).contains(&health_raw).then_some(health_raw);
+        let health = (-16384..=1_000_000)
+            .contains(&health_raw)
+            .then_some(health_raw);
         let max_raw = rd_i32(process, inst + off_max_health);
         let max_health = (0..=1_000_000).contains(&max_raw).then_some(max_raw);
         let team_raw = rd_u8(process, inst + off_team);
@@ -134,22 +138,37 @@ pub fn walk<P: Process + MemoryView>(
 }
 
 fn rd_u64<P: MemoryView>(process: &mut P, va: u64) -> u64 {
-    process.read::<u64>(Address::from(va)).data_part().unwrap_or(0)
+    process
+        .read::<u64>(Address::from(va))
+        .data_part()
+        .unwrap_or(0)
 }
 fn rd_i32<P: MemoryView>(process: &mut P, va: u64) -> i32 {
-    process.read::<i32>(Address::from(va)).data_part().unwrap_or(i32::MIN)
+    process
+        .read::<i32>(Address::from(va))
+        .data_part()
+        .unwrap_or(i32::MIN)
 }
 fn rd_u8<P: MemoryView>(process: &mut P, va: u64) -> u8 {
-    process.read::<u8>(Address::from(va)).data_part().unwrap_or(0xFF)
+    process
+        .read::<u8>(Address::from(va))
+        .data_part()
+        .unwrap_or(0xFF)
 }
 fn rd_f32<P: MemoryView>(process: &mut P, va: u64) -> f32 {
-    process.read::<f32>(Address::from(va)).data_part().unwrap_or(f32::NAN)
+    process
+        .read::<f32>(Address::from(va))
+        .data_part()
+        .unwrap_or(f32::NAN)
 }
 fn rd_cstr<P: MemoryView>(process: &mut P, ptr: u64) -> String {
     if ptr == 0 {
         return String::new();
     }
-    process.read_utf8_lossy(Address::from(ptr), 64).data_part().unwrap_or_default()
+    process
+        .read_utf8_lossy(Address::from(ptr), 64)
+        .data_part()
+        .unwrap_or_default()
 }
 
 /// Coarse entity-kind classifier behind the additive `kind` key in

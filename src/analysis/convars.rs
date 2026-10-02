@@ -266,7 +266,13 @@ fn decode_value<P: MemoryView>(process: &mut P, va: u64, type_id: u16) -> String
         9 => rd_cstr_at(process, va), // string: char* at +0x58
         10 => {
             let c = rd_u32(process, va);
-            format!("{} {} {} {}", c & 0xFF, (c >> 8) & 0xFF, (c >> 16) & 0xFF, (c >> 24) & 0xFF)
+            format!(
+                "{} {} {} {}",
+                c & 0xFF,
+                (c >> 8) & 0xFF,
+                (c >> 16) & 0xFF,
+                (c >> 24) & 0xFF
+            )
         }
         11 => read_vec(process, va, 2),
         12 | 14 => read_vec(process, va, 3),
@@ -299,15 +305,24 @@ fn decode_flags(flags: u32) -> Vec<&'static str> {
 // --- small read helpers (best-effort, never panic) -------------------------
 
 fn rd_u64<P: MemoryView>(process: &mut P, va: u64) -> u64 {
-    process.read::<u64>(Address::from(va)).data_part().unwrap_or(0)
+    process
+        .read::<u64>(Address::from(va))
+        .data_part()
+        .unwrap_or(0)
 }
 
 fn rd_u32<P: MemoryView>(process: &mut P, va: u64) -> u32 {
-    process.read::<u32>(Address::from(va)).data_part().unwrap_or(0)
+    process
+        .read::<u32>(Address::from(va))
+        .data_part()
+        .unwrap_or(0)
 }
 
 fn rd_u16<P: MemoryView>(process: &mut P, va: u64) -> u16 {
-    process.read::<u16>(Address::from(va)).data_part().unwrap_or(LIST_END)
+    process
+        .read::<u16>(Address::from(va))
+        .data_part()
+        .unwrap_or(LIST_END)
 }
 
 fn rd_cstr<P: MemoryView>(process: &mut P, ptr: u64) -> String {
