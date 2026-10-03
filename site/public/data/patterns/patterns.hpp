@@ -36,7 +36,7 @@ namespace pattern {
         inline constexpr std::string_view AnimGraphRebuild = "40 55 56 48 83 EC 28 4C 89 74 24 58 48 8B F1 80";
         inline constexpr std::string_view AnimLayerWorker = "4C 89 44 24 18 53 56 57 48 81 EC 10 01 00 00 F3";
         inline constexpr std::string_view AnimSecondarySkelSet = "C6 41 54 01 48 81 C1 58 04 00 00 E9 ? ? ? ?";
-        // Pattern: AnimTickUpdate; aliases: AnimSystem_Tick
+        // Pattern: AnimTickUpdate; aliases: AnimSystem_Tick, InvalidatePhysicsRecursive
         inline constexpr std::string_view AnimTickUpdate = "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41";
         inline constexpr std::string_view ApplyAnimGraphPose = "40 57 41 55 41 56 48 83 EC 30 48 8B FA 4C 8B F1";
         inline constexpr std::string_view ApplyEconCustomization = "48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8B D9 E8 ? ? ? ? 48 8B CB E8 ? ? ? ? 48 85 C0 74";
@@ -421,6 +421,8 @@ namespace pattern {
         inline constexpr std::string_view InsertSubtickMoveStep = "48 83 EC 58 0F 57 C0 4C 8B C1 0F 2E C8 7A 06 0F";
         // Pattern: InterpolateShootPosition; aliases: get_interpolated_shoot_position
         inline constexpr std::string_view InterpolateShootPosition = "40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 1D";
+        // Pattern: InvalidatePhysicsRecursive; aliases: AnimTickUpdate
+        inline constexpr std::string_view InvalidatePhysicsRecursive = "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41";
         inline constexpr std::string_view IsDemoOrHltv = "48 83 EC 28 48 8B 0D ? ? ? ? 48 8B 01 FF 90 50 01 00 00 84 C0 75 0D";
         inline constexpr std::string_view IsFakePlayer = "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 ? ? ? ? FF 48 8B C8 E8 F3 83 D8";
         inline constexpr std::string_view IsLatched = "0F B6 81 20 02 00 00 C3 CC CC CC CC CC CC CC CC";

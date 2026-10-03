@@ -176,10 +176,6 @@
   {
    "our_name": "IsManifestLoaded",
    "alias": "ManifestLoaded"
-  },
-  {
-   "our_name": "AnimTickUpdate",
-   "alias": "InvalidatePhysicsRecursive"
   }
  ]
 }

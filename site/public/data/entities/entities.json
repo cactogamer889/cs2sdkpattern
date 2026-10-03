@@ -59,74 +59,9 @@
       "team": 0
     },
     {
-      "classname": "vote_controller",
-      "health": 0,
-      "index": 199,
-      "kind": "controller",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "c_cs_player_for_precache",
-      "health": 100,
-      "index": 225,
-      "kind": "generic",
-      "max_health": 100,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "vote_controller",
-      "health": 0,
-      "index": 235,
-      "kind": "controller",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "c_cs_observer_for_precache",
-      "health": 0,
-      "index": 348,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "vote_controller",
-      "health": 0,
-      "index": 369,
-      "kind": "controller",
-      "max_health": 0,
-      "origin": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "team": 0
-    },
-    {
       "classname": "cs_player_manager",
       "health": 0,
-      "index": 465,
+      "index": 6,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -139,7 +74,72 @@
     {
       "classname": "cs_gamerules",
       "health": 0,
-      "index": 486,
+      "index": 7,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "vote_controller",
+      "health": 0,
+      "index": 8,
+      "kind": "controller",
+      "max_health": 0,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "vote_controller",
+      "health": 0,
+      "index": 9,
+      "kind": "controller",
+      "max_health": 0,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "vote_controller",
+      "health": 0,
+      "index": 10,
+      "kind": "controller",
+      "max_health": 0,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "c_cs_player_for_precache",
+      "health": 100,
+      "index": 11,
+      "kind": "generic",
+      "max_health": 100,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "c_cs_observer_for_precache",
+      "health": 0,
+      "index": 12,
       "kind": "generic",
       "max_health": 0,
       "origin": [
