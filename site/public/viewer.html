@@ -1522,12 +1522,12 @@ function renderSignatures() {
   const q = state.q.toLowerCase();
   list = list.filter(p => mq(p.name, p.module, p.pattern, (p.aliases || []).join(' ')));
   setTitle('Patterns', state.item ? `module: ${state.item}` : 'all modules');
-  document.getElementById('page-sub').textContent += ` · ${list.length} of ${patternsList.length} patterns`;
+  document.getElementById('page-sub').textContent += ` · ${list.length} of ${patternsList.length} rows (${P.found} signatures scanned)`;
   const resolves = ['all', ...new Set(patternsList.map(p => p.resolve))];
   const p = paged(list);
   $body.innerHTML = `
     <div class="toolbar">
-      <div class="count"><b>${list.length.toLocaleString()}</b> of ${patternsList.length.toLocaleString()} patterns</div>
+      <div class="count"><b>${list.length.toLocaleString()}</b> of ${patternsList.length.toLocaleString()} rows · <span class="dim">${P.found} signatures scanned (${P.found - patternsList.length} alias rows folded)</span></div>
       <div class="filters"><span class="f-lbl">resolve</span>
         ${resolves.map(r => `<button class="pill ${state.resolve === r ? 'on' : ''}" data-resolve="${r}">${r}</button>`).join('')}
       </div>
@@ -1620,7 +1620,7 @@ function renderOverview() {
   const coverage = totalPatterns ? Math.round(foundPatterns / totalPatterns * 100) : 0;
   const STATS = [
     { key: 'health', label: 'Outdated', num: missing.length, ok: missing.length === 0, small: ` / ${errLines} err`, color: missing.length === 0 ? 'var(--green)' : 'var(--red)' },
-    { key: 'patterns', label: 'Patterns', num: `${P.found}`, small: `/ ${P.total_scanned}`, ok: true, color: 'var(--accent)' },
+    { key: 'patterns', label: 'Patterns', num: `${P.found}`, small: `/ ${P.total_scanned}`, ok: true, color: 'var(--accent)', sub: `${P.patterns.length} unique rows · ${P.found - P.patterns.length} alias rows folded` },
     { key: 'interfaces', label: 'Interfaces', num: countInterfaces(), ok: countInterfaces() > 0, color: 'var(--accent2)' },
     { key: 'classes', label: 'Classes', num: countClasses(), ok: countClasses() > 0, color: '#fb7185' },
     { key: 'convars', label: 'ConVars', num: CV.convar_count || 0, ok: (CV.convar_count || 0) > 0, sub: `${CV.command_count || 0} commands`, color: 'var(--cyan)' },
@@ -3052,7 +3052,7 @@ function renderDownload() {
   setTitle('Download', '');
   // Available files from the dump
   const files = [
-    { name: 'Patterns', file: '/data/patterns/patterns.json', dataKey: 'patterns', group: 'Patterns', desc: `${P.found || 0} patterns across all modules`, icon: '🔍' },
+    { name: 'Patterns', file: '/data/patterns/patterns.json', dataKey: 'patterns', group: 'Patterns', desc: `${P.found || 0} signatures → ${P.patterns?.length || 0} unique rows`, icon: '🔍' },
     { name: 'Engine Structs', file: '/data/engine/engine_structs.json', dataKey: 'engine', group: 'Engine structs', desc: `${EG.struct_count || (EG.structs || []).length} non-schema engine struct layouts`, icon: '🔧' },
     { name: 'Offsets', file: '/data/offsets/offsets.json', dataKey: 'offsets', group: 'Offsets & SDK headers', desc: `${countOffsetEntries()} verified live offsets`, icon: '📐' },
     { name: 'Schemas', file: '/data/schemas/schemas.json', dataKey: 'schemas', group: 'Offsets & SDK headers', desc: 'Schema class and enum definitions', icon: '📋' },
