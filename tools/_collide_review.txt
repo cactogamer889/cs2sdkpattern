@@ -90,573 +90,9 @@
   collides with primary CEconItemView_UpdateSubclass (code)
   own resolve=raw needle=4C 8B DC 53 48 81 EC ? ? ? ? 48 8B 41 10 48 8B D9 8B 50 30 C1 EA 04
   primary resolve=raw needle=4C 8B DC 53 48 81 EC ? ? ? ? 48 8B 41 10 48 8B D9 8B 50 30 C1 EA 04 F6 C2 01 0F 85
-### TraceShape (code) client.dll 0xa19ef0
-  collides with primary CGameTrace_TraceShape_Client (code)
-  own resolve=raw needle=48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 F0 DB FF FF
-  primary resolve=raw needle=48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 ? ? ? ? B8
-### trace_ray (code) client.dll 0xa19ef0
-  collides with primary CGameTrace_TraceShape_Client (code)
-  own resolve=raw needle=48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 F0 DB FF FF B8 10 25 00 00 E8 ? ? ? ? 48 2B E0 48 8D 05 ? ? ? ?
-  primary resolve=raw needle=48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 ? ? ? ? B8
-### TraceShape_Client_Long (code) client.dll 0xa19ef0
-  collides with primary CGameTrace_TraceShape_Client (code)
-  own resolve=raw needle=48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 ? ? ? ? B8 ? ? ? ? E8
-  primary resolve=raw needle=48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 ? ? ? ? B8
-### CInputPtrGlobal (data) client.dll 0x2238320
-  collides with primary pCSGOInput (data)
-  own resolve=riprel needle=48 8B 0D ? ? ? ? 4C 8D 47 14
-  primary resolve=riprel needle=48 8B 0D ? ? ? ? 4C 8B C6 8B 10 E8
-### inventory_update_weapon_rows (code) client.dll 0xea8300
-  collides with primary ClearHUDWeaponIcon (code)
-  own resolve=raw needle=4C 8B DC 55 57 48 83 EC ? 48 63 41
-  primary resolve=rel32 needle=E8 ? ? ? ? 8B F8 C6 84 24 ? ? ? ? ?
-### DispatchSpawn_caller (code) client.dll 0x15e89e0
-  collides with primary Client_DispatchSpawn (code)
-  own resolve=raw needle=4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1 48 85 ED 0F 84 72 01 00 00
-  primary resolve=raw needle=4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1 48 85 ED 0F 84 72 01 00 00 49 89 5B 08 49 8D 4B
-### ConCommand_firstperson (code) client.dll 0xb63df0
-  collides with primary ThirdPersonOffHandler (code)
-  own resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 ? ? ? ? 83 7C 24 30 00 75 ? 48 8B 05 ? ? ? ? C6 80 29 02 00 00 00 C7 80 A8 06 00 00 00
-  primary resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 83 7C 24 ? 00 75 ? 48 8B 05 ? ? ? ? C6 80 29 02 00 00 00 C7 80
-### thirdperson_off_handler (code) client.dll 0xb63df0
-  collides with primary ThirdPersonOffHandler (code)
-  own resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 83 7C 24 ? 00 75 ? 48 8B 05 ? ? ? ? C6 80 29 02 00 00 00 C7 80 A8 06 00 00 00 00 00 00
-  primary resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 83 7C 24 ? 00 75 ? 48 8B 05 ? ? ? ? C6 80 29 02 00 00 00 C7 80
-### ConCommand_thirdperson (code) client.dll 0xb63ed0
-  collides with primary ThirdPersonOnHandler (code)
-  own resolve=raw needle=48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 10 03 00 00 83 7C 24 ? 00 0F 85 ? ? ? ? 4C 8B 05 ? ? ? ? 41 8B 80 50 0B 00 00
-  primary resolve=raw needle=48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 10 03 00 00 83 7C 24 ? 00 0F 85 ? ? ? ? 4C 8B 05 ? ? ? ? 41 8B 80 50 0B
-### thirdperson_on_handler (code) client.dll 0xb63ed0
-  collides with primary ThirdPersonOnHandler (code)
-  own resolve=raw needle=48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 83 7C 24 ? 00 0F 85 ? ? ? ? 4C 8B 05 ? ? ? ? 41 8B 80 50 0B 00 00
-  primary resolve=raw needle=48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 10 03 00 00 83 7C 24 ? 00 0F 85 ? ? ? ? 4C 8B 05 ? ? ? ? 41 8B 80 50 0B
-### WriteSubtickFromEntry (code) client.dll 0xcfa140
-  collides with primary CreateMove (code)
-  own resolve=raw needle=48 89 5C 24 ? 55 57 41 56 48 8D 6C 24 ? 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02
-  primary resolve=raw needle=48 89 5C 24 18 55 57 41 56 48 8D 6C 24 ?? 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10
-### ValidateInput (code) client.dll 0xcfa140
-  collides with primary CreateMove (code)
-  own resolve=raw needle=48 89 5C 24 18 55 57 41 56 48 8D 6C 24 C9 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10 48 8B DA 89 42 60 0F BA
-  primary resolve=raw needle=48 89 5C 24 18 55 57 41 56 48 8D 6C 24 ?? 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10
-### WriteSubtick (code) client.dll 0xcfa140
-  collides with primary CreateMove (code)
-  own resolve=raw needle=48 89 5C 24 18 55 57 41 56 48 8D 6C 24 C9
-  primary resolve=raw needle=48 89 5C 24 18 55 57 41 56 48 8D 6C 24 ?? 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10
-### CreateNewSubtickMoveStep (code) client.dll 0x4f71f0
-  collides with primary button_state_alloc (code)
-  own resolve=rel32 needle=E8 ? ? ? ? 48 8B D0 48 8B CE E8 ? ? ? ? 48 8B C8
-  primary resolve=rel32 needle=48 8B 54 CA 08 8D 41 01 89 47 08 EB 16 48 8B 0F E8 ?? ?? ?? ?? 48 8B D0 48 8B CF
-### CreateSubtickMoveStep (code) client.dll 0x4f71f0
-  collides with primary button_state_alloc (code)
-  own resolve=rel32 needle=E8 ? ? ? ? 48 8B D0 49 8D 4E ? E8 ? ? ? ? 4C 8B C8 4C 8D 43 ? 49 8B D1 48 8B CE E8 ? ? ? ? 48 8B D8 48 85 C0 0F 84 ? ? ? ? 48 3B 06 0F 83 ? ? ? ? 0F B7 00 66 C7 45 ? ? ? 66 3B 45 ? 74 ? E9 ? ? ? ? 40 80 FF ? 0F 85 ? ? ? ? 41 83 4E
-  primary resolve=rel32 needle=48 8B 54 CA 08 8D 41 01 89 47 08 EB 16 48 8B 0F E8 ?? ?? ?? ?? 48 8B D0 48 8B CF
-### AutoMakeUserCmd (code) client.dll 0x944680
-  collides with primary GetCUserCmdBySequenceNumber (code)
-  own resolve=rel32 needle=E8 ? ? ? ? 48 89 44 24 40 48 8D 4D F0
-  primary resolve=raw needle=40 53 48 83 EC ? 8B DA E8 ? ? ? ? 4C 8B C0
-### GetControllerCmd (code) client.dll 0x944680
-  collides with primary GetCUserCmdBySequenceNumber (code)
-  own resolve=raw needle=40 53 48 83 EC 20 8B DA E8 ? ? ? ? 4C
-  primary resolve=raw needle=40 53 48 83 EC ? 8B DA E8 ? ? ? ? 4C 8B C0
-### get_usercmd (code) client.dll 0x944680
-  collides with primary GetCUserCmdBySequenceNumber (code)
-  own resolve=raw needle=40 53 48 83 EC 20 8B DA E8 ?? ?? ?? ?? 4C 8B C0
-  primary resolve=raw needle=40 53 48 83 EC ? 8B DA E8 ? ? ? ? 4C 8B C0
-### C_CSWeaponBaseGun_GetInaccuracy (code) client.dll 0x80c9b0
-  collides with primary CCSWeaponBase_GetInaccuracy (code)
-  own resolve=raw needle=48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00 44 0F 29 84 24 80 00 00 00
-  primary resolve=raw needle=48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 44
-### C_CSWeaponBaseGun_GetSpread (code) client.dll 0x80c9b0
-  collides with primary CCSWeaponBase_GetInaccuracy (code)
-  own resolve=raw needle=48 89 5C 24 10 55 56 57 48 81 EC ? ? ? ? 44 0F 29 84 24 80 00 00 00 49 8B F0 48 8B EA 48 8B F9 E8 ? ? ? ? 48 8B
-  primary resolve=raw needle=48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 44
-### get_inaccuracy (code) client.dll 0x80c9b0
-  collides with primary CCSWeaponBase_GetInaccuracy (code)
-  own resolve=raw needle=48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00
-  primary resolve=raw needle=48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 44
-### GetInaccuracy (code) client.dll 0x80c9b0
-  collides with primary CCSWeaponBase_GetInaccuracy (code)
-  own resolve=raw needle=48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 44 0F 29 84 24
-  primary resolve=raw needle=48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 44
-### DrawLegs (code) client.dll 0x11d5240
-  collides with primary FirstPersonLegs (code)
-  own resolve=raw needle=4c 8b dc 55 53 56 57 41 57 49 8d ab ?? ?? ff ff 48 81 ec ?? ?? 00 00 8b 42 24 4d 8b f9 f2 0f 10 42 1c 49 8b f8
-  primary resolve=raw needle=4C 8B DC 55 53 56 57 41 57 49 8D AB 78 FB FF FF 48 81 EC 60 05 00 00 8B 42 24 4D 8B F9 F2 0F 10 42 1C 49 8B F8 89 44 24
-### draw_legs (code) client.dll 0x11d5240
-  collides with primary FirstPersonLegs (code)
-  own resolve=raw needle=4C 8B DC 55 53 56 57 41 57 49 8D AB ?? FB FF FF
-  primary resolve=raw needle=4C 8B DC 55 53 56 57 41 57 49 8D AB 78 FB FF FF 48 81 EC 60 05 00 00 8B 42 24 4D 8B F9 F2 0F 10 42 1C 49 8B F8 89 44 24
-### GetBaseEntity (code) client.dll 0x9f6b60
-  collides with primary GetEntityByIndex (code)
-  own resolve=raw needle=4C 8D 49 ? 81 FA
-  primary resolve=raw needle=4C 8D 49 10 81 FA FE 7F 00 00 77 47 8B CA C1 F9
-### weapon_set_mesh_group_mask (code) client.dll 0xac3f90
-  collides with primary SetMeshGroupMask (code)
-  own resolve=raw needle=48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC ?? 48 8D 99 ?? ?? ?? ?? 48 8B 71
-  primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8D 99 ? ? ? ? 48 8B 71
-### utl_vector_push (code) client.dll 0x122fcd0
-  collides with primary ProtobufAddToRepeatedPtrElement (code)
-  own resolve=rel32 needle=E8 ?? ?? ?? ?? 4C 8B D0 45 8B 4A 10
-  primary resolve=raw needle=48 89 5C 24 ? 57 48 83 EC ? 48 8B D9 48 8B FA 48 8B 49 ? 48 85 C9 74 ? 8B 01
-### CNetChan_SendNetMessage (code) networksystem.dll 0xc3630
-  collides with primary NetSystem_CNetChan_SendNetMessage (code)
-  own resolve=raw needle=48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0
-  primary resolve=raw needle=48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0 48 8D 99 D8 8F 00 00 4C 8B F2
-### TraceCreate (code) client.dll 0x883340
-  collides with primary CreateTrace (code)
-  own resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? F2 0F 10 02 4D 8D 71 08
-  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? ? ? ? ? 4D 8D 71
-### trace_bullet_data_init (code) client.dll 0x883340
-  collides with primary CreateTrace (code)
-  own resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? F2 0F 10 02 4D 8D 71 08 F2 0F 11 81 F8 1C 00 00 49 8B F1 8B
-  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? ? ? ? ? 4D 8D 71
-### trace_to_exit (code) client.dll 0x883340
-  collides with primary CreateTrace (code)
-  own resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 F2 0F 10 02
-  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? ? ? ? ? 4D 8D 71
-### get_transforms_for_hitbox_list (code) client.dll 0xab0960
-  collides with primary CSkeletonInstance_GetTransformsForHitboxList (code)
-  own resolve=raw needle=48 89 5C 24 ?? 55 56 57 41 54 41 55 48 81 EC ?? ?? ?? ?? 49 63 30 4D 8B E0 48 8B EA 48 8B D9 85 F6
-  primary resolve=raw needle=48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC D0 00 00 00 49 63 30 4D 8B E0 48 8B EA 48 8B D9
-### Shutdown (code) client.dll 0xb81990
-  collides with primary CSource2Client_Shutdown (code)
-  own resolve=raw needle=48 8B C4 48 81 EC ? ? ? ? 8B 0D
-  primary resolve=raw needle=48 8B C4 48 81 EC ? ? ? ? 8B 0D ? ? ? ? BA 02 00 00 00 48 89 58 08 48 89 70 F0 48 89 78 E8
-### particle_destroy_effect (code) client.dll 0x9d6210
-  collides with primary DestroyParticle (code)
-  own resolve=raw needle=83 FA FF 0F 84 ?? ?? ?? ?? 41 54
-  primary resolve=raw needle=83 FA ? 0F 84 ? ? ? ? 41 54
-### draw_overhead (code) client.dll 0xb004a0
-  collides with primary DrawOverHead (code)
-  own resolve=raw needle=40 53 48 83 EC ?? 48 8B D9 83 FA ?? 75 ??
-  primary resolve=raw needle=40 53 48 83 EC ? 48 8B D9 83 FA ? 75 ? 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 8B 10
-### DrawOverhead (code) client.dll 0xb004a0
-  collides with primary DrawOverHead (code)
-  own resolve=raw needle=40 53 48 83 EC ? 48 8B D9 83 FA ? 75
-  primary resolve=raw needle=40 53 48 83 EC ? 48 8B D9 83 FA ? 75 ? 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 8B 10
-### GetSoCache (code) client.dll 0x19b5f80
-  collides with primary FindSOCache (code)
-  own resolve=raw needle=48 89 5C 24 ? 57 48 83 EC ? 4C 8B 52
-  primary resolve=raw needle=48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B D9 8B 0A
-### client_set_signon_state (code) client.dll 0xb6d440
-  collides with primary FrameStageNotify (code)
-  own resolve=raw needle=48 89 5C 24 18 48 89 6C 24 20 57 48 83 EC 40 48
-  primary resolve=raw needle=48 89 5C 24 18 48 89 6C 24 20 57 48 83 EC 40 48 8B F9
-### LookupBone (code) client.dll 0x952b20
-  collides with primary GetBonePositionByName (code)
-  own resolve=rel32 needle=E8 ? ? ? ? 48 8B 8D ? ? ? ? B3
-  primary resolve=raw needle=40 53 48 83 EC ? 48 8B 89 ? ? ? ? 48 8B DA 48 8B 01 FF 50 ? 48 8B C8
-### C_BaseEntity_GetBoneIdByName (code) client.dll 0x952b20
-  collides with primary GetBonePositionByName (code)
-  own resolve=rel32 needle=E8 ? ? ? ? 48 8B CF 85 C0 78 ? 44 8B C0
-  primary resolve=raw needle=40 53 48 83 EC ? 48 8B 89 ? ? ? ? 48 8B DA 48 8B 01 FF 50 ? 48 8B C8
-### CGCClientSystem_GetInstance (code) client.dll 0x11106e0
-  collides with primary GetClientSystem (code)
-  own resolve=rel32 needle=E8 ? ? ? ? 48 8B C8 E8 ? ? ? ? 8B D8 85 C0 74 34 E8
-  primary resolve=raw needle=48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B FA
-### item_system (code) client.dll 0x1198700
-  collides with primary GetEconItemSystem (code)
-  own resolve=raw needle=48 83 EC 28 48 8B 05 ? ? ? ? 48 85 C0 0F 85 81
-  primary resolve=raw needle=48 83 EC 28 48 8B 05 ?? ?? ?? ?? 48 85 C0 0F 85 81
-### CCSInventoryManager_Get (code) client.dll 0x83f5a0
-  collides with primary GetInventoryManager (code)
-  own resolve=rel32 needle=E8 ? ? ? ? 48 8B D8 E8 ? ? ? ? 8B 70
-  primary resolve=rel32 needle=E8 ? ? ? ? 48 8B D3 48 8B C8 4C 8B 00 41 FF 90 10 02 00 00 48 8B 0D ? ? ? ? 48 85 C9
-### GetLocalControllerById (code) client.dll 0x96aad0
-  collides with primary GetLocalPawn (code)
-  own resolve=raw needle=48 83 EC 28 83 F9 FF 75 ? 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 8B 08 48 63 C1 4C 8D 05
-  primary resolve=raw needle=48 83 EC ? 83 F9 ? 75 ? 48 8B 0D ? ? ? ? 48 8D 54 24 ? ? ? ? FF 90 ? ? ? ? ? ? 48 63 C1 4C 8D 05
-### get_interp_amount (code) client.dll 0x93f7d0
-  collides with primary GetPlayerInterp (code)
-  own resolve=rel32 needle=E8 ?? ?? ?? ?? 41 8B 96 68 03 00 00
-  primary resolve=raw needle=40 53 48 83 EC ? 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1
-### get_player_interp (code) client.dll 0x93f7d0
-  collides with primary GetPlayerInterp (code)
-  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08
-  primary resolve=raw needle=40 53 48 83 EC ? 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1
-### get_view_angles (code) client.dll 0xb70d40
-  collides with primary GetViewAngles (code)
-  own resolve=rel32 needle=8B 0D ?? ?? ?? ?? 8B D3 E8 ?? ?? ?? ?? F2 0F 10 00
-  primary resolve=raw needle=4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3
-### ccsgoinput_get_sample (code) client.dll 0xb70d40
-  collides with primary GetViewAngles (code)
-  own resolve=raw needle=4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3 8B
-  primary resolve=raw needle=4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3
-### TraceInitFilter (code) client.dll 0x352680
-  collides with primary InitFilter (code)
-  own resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F B6 41 ? 33 FF 24
-  primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F B6 41 ? 33 FF 24 C9 C7 41 ?
-### trace_filter_init (code) client.dll 0x352680
-  collides with primary InitFilter (code)
-  own resolve=raw needle=48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC ?? 0F B6 41 ?? 33 FF 24
-  primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F B6 41 ? 33 FF 24 C9 C7 41 ?
-### LevelShutdown (code) client.dll 0xb984f0
-  collides with primary LevelShutdown (code)
-  own resolve=raw needle=48 83 EC ? 48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 45 33 C9 45 33 C0 ? ? ? FF 50 ? 48 85 C0 74 ? 48 8B 0D ? ? ? ? 48 8B D0 ? ? ? 41 FF 50 ? 48 83 C4
-  primary resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 45 33 C9 45 33 C0 48 8B 01 FF 50 30 48 85 C0 74 11 48 8B 0D ? ? ? ? 48 8B D0 4C 8B 01 41 FF 50 40 48 83 C4 28 E9
-### UpdateOnRemove (code) client.dll 0x15dd700
-  collides with primary OnRemoveEntity (code)
-  own resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05 ? ? ? ? 01 48 8B 49
-  primary resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05 ?? ?? ?? ?? 01 48 8B 49 28 48 85 C9 74 08 48 8B D3 E8 ?? ?? ?? ?? 4C 8B 43 18 33 F6 4D 85 C0 74 61 48 8B 0D ?? ?? ?? ?? 48 8D 15 ??
-### pGameEntitySystem (data) client.dll 0x2715818
-  collides with primary pEntityList (data)
-  own resolve=riprel needle=48 8B 1D ? ? ? ? 48 89 1D ? ? ? ?
-  primary resolve=riprel needle=48 89 0D ? ? ? ? E9 ? ? ? ? CC
-### game_entity_system (data) client.dll 0x2715818
-  collides with primary pEntityList (data)
-  own resolve=riprel needle=48 8B 0D ?? ?? ?? ?? EB 02 8B C6
-  primary resolve=riprel needle=48 89 0D ? ? ? ? E9 ? ? ? ? CC
-### prediction_state (data) client.dll 0x2546bc0
-  collides with primary pEntitySystem (data)
-  own resolve=riprel needle=48 8B 0D ?? ?? ?? ?? 33 D2 8B 5B 38
-  primary resolve=riprel needle=48 89 ? ? ? ? ? 4C 63 ? ? ? ? ? 44 3B ? ? ? ? ? 0F
-### pGetBBox (data) client.dll 0x255ce50
-  collides with primary pGameRules (data)
-  own resolve=riprel needle=48 8B 0D ? ? ? ? 48 85 C9 74 ? ? ? ? 48 FF A0 ? ? ? ? 48 8D 05
-  primary resolve=riprel needle=48 8B 1D ? ? ? ? 48 8D 54 24 ? 0F 28 D0 48 8D 4C 24 ?
-### game_rules (data) client.dll 0x255ce50
-  collides with primary pGameRules (data)
-  own resolve=riprel needle=48 8B 0D ?? ?? ?? ?? 4C 89 70 10
-  primary resolve=riprel needle=48 8B 1D ? ? ? ? 48 8D 54 24 ? 0F 28 D0 48 8D 4C 24 ?
-### pGameTraceManager (data) client.dll 0x2223148
-  collides with primary pVPhys2World (data)
-  own resolve=riprel needle=48 8B 0D ? ? ? ? 48 8B D0 C7 44 24 ? 04 00 00 00 48 C7 44 24 ? 01 30 1C 00
-  primary resolve=riprel needle=4C 8B 25 ? ? ? ? 24
-### game_trace_manager (data) client.dll 0x2223148
-  collides with primary pVPhys2World (data)
-  own resolve=riprel needle=48 8B 0D ?? ?? ?? ?? 48 8D 34 52
-  primary resolve=riprel needle=4C 8B 25 ? ? ? ? 24
-### pGlobalVariables (data) client.dll 0x222be98
-  collides with primary global_vars (data)
-  own resolve=riprel needle=48 89 15 ? ? ? ? 48 89 42
-  primary resolve=riprel needle=48 8B 05 ?? ?? ?? ?? 44 8B 40 44
-### hud (data) client.dll 0x25d0f68
-  collides with primary pHudPanel (data)
-  own resolve=riprel needle=48 8B 05 ?? ?? ?? ?? 48 85 C0 74 71
-  primary resolve=riprel needle=48 89 35 ? ? ? ? E8 ? ? ? ? 48 85
-### PhysicsRunThink_Controller (code) client.dll 0x960de0
-  collides with primary PhysicsRunThink_Ctrl (code)
-  own resolve=raw needle=48 89 5C 24 20 57 48 81 EC D0 06 00 00 48 8B 01
-  primary resolve=raw needle=48 89 5C 24 ? 57 48 81 EC ? ? ? ? ? ? ? 48 8B F9 FF 90
-### local_player_controller (data) client.dll 0x2538008
-  collides with primary pLocalPlayerController (data)
-  own resolve=riprel needle=48 39 1D ?? ?? ?? ?? 75 04 B0 01
-  primary resolve=riprel needle=48 8B 05 ? ? ? ? 41 89 BE
-### particle_manager (data) client.dll 0x22232f8
-  collides with primary pParticleManager (data)
-  own resolve=riprel needle=48 8B 35 ?? ?? ?? ?? 44 89 6C 24 ??
-  primary resolve=riprel needle=48 8B 0D ? ? ? ? 41 B8 ? ? ? ? F3 0F 11 74 24 ? 48 C7 44 24 ? ? ? ? ?
-### prediction_process_movement (code) client.dll 0xa70c40
-  collides with primary ProcessMovement (code)
-  own resolve=raw needle=48 8B C4 53 55 56 57 41 54 41 55 41 56 41 57 48 81 EC B8 00 00 00
-  primary resolve=rel32 needle=E8 ? ? ? ? 48 8B 06 48 8B CE FF 90 ? ? ? ? 48 85 DB
-### view_matrix (data) client.dll 0x2566910
-  collides with primary pViewMatrix (data)
-  own resolve=riprel needle=48 8D 0D ?? ?? ?? ?? 48 C1 E0 06
-  primary resolve=riprel needle=48 8D 0D ? ? ? ? 48 C1 E0 06
-### RegenerateWeaponSkin (code) client.dll 0x803160
-  collides with primary C_CSWeaponBase_UpdateCompositeMaterialSet (code)
-  own resolve=raw needle=40 55 56 41 57 48 8D 6C 24 B9 48 81 EC D0 00 00 00 48 8B 05
-  primary resolve=raw needle=40 55 56 41 57 48 8D 6C 24 B9 48 81 EC D0
-### C_CSWeaponBase_UpdateCompositeMaterial (code) client.dll 0x14e4760
-  collides with primary WeaponUpdateCompositeMaterial (code)
-  own resolve=rel32 needle=E8 ? ? ? ? 48 8D 8B ? ? ? ? 48 89 BC 24
-  primary resolve=raw needle=48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 56 41 57 48 83 EC 20 44 0F B6 F2 48 8B F9
-### econ_item_view_set_attribute (code) client.dll 0x119dc00
-  collides with primary EconItemViewSetAttribute (code)
-  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00
-  primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00 E8 ? ? ? ? 48 8B CB 48 83 C4 20 5B E9 ? ? ? ?
-### econ_item_view_remove_attribute (code) client.dll 0x119be40
-  collides with primary EconItemViewRemoveAttribute (code)
-  own resolve=raw needle=40 53 48 83 EC 20 48 63 81 ?? ?? ?? ?? 44 0F B7 CA
-  primary resolve=raw needle=40 53 48 83 EC 20 48 63 81 ? ? ? ? 44 0F B7 CA
-### econ_item_view_invalidate_description (code) client.dll 0x1199730
-  collides with primary EconItemViewInvalidateDescription (code)
-  own resolve=raw needle=48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8D B9 ?? ?? ?? ?? 48 8B F1
-  primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 8D B9 ? ? ? ? 48 8B F1
-### weapon_get_model_path (code) client.dll 0x118c620
-  collides with primary WeaponGetModelPath (code)
-  own resolve=raw needle=48 89 5C 24 10 56 48 83 EC 20 48 8B 1D ?? ?? ?? ??
-  primary resolve=raw needle=48 89 5C 24 10 56 48 83 EC 20 48 8B 1D ? ? ? ?
-### weapon_get_viewmodel (code) client.dll 0xb062b0
-  collides with primary WeaponGetViewModel (code)
-  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 83 BB 88 03 00 00 00
-  primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 83 BB 88 03 00 00 00
-### weapon_update_accuracy (code) client.dll 0x8283f0
-  collides with primary WeaponUpdateAccuracy (code)
-  own resolve=raw needle=40 57 41 56 48 83 EC 68 48 8B F9 E8 ?? ?? ?? ?? 4C 8B F0 48 85 C0
-  primary resolve=raw needle=40 57 41 56 48 83 EC 68 48 8B F9 E8 ? ? ? ? 4C 8B F0 48 85 C0
-### SetLocalPlayerReady (code) client.dll 0xfef0f0
-  collides with primary SetPlayerReady (code)
-  own resolve=raw needle=40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF
-  primary resolve=raw needle=40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF 15 ? ? ? ? 85 C0 75 14 BA
-### KickPlayer (code) client.dll 0xfef0f0
-  collides with primary SetPlayerReady (code)
-  own resolve=raw needle=40 53 48 83 EC 20 48 8B DA 48 8D 15 ?? ?? ?? ?? 48 8B CB FF 15 ?? ?? ?? ?? 85 C0 75 14 BA 02 00
-  primary resolve=raw needle=40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF 15 ? ? ? ? 85 C0 75 14 BA
-### get_usercmd_base (code) client.dll 0x941870
-  collides with primary SetupCmd (code)
-  own resolve=raw needle=48 83 EC 28 E8 ?? ?? ?? ?? 8B 80 10 59 00 00
-  primary resolve=raw needle=48 83 EC 28 E8 ? ? ? ? 8B 80
-### SetViewAngles (code) client.dll 0xb80ba0
-  collides with primary SetViewAngle (code)
-  own resolve=raw needle=85 D2 75 ? 48 63 81
-  primary resolve=raw needle=85 D2 75 3D 48 63 81 ? ? ? ?
-### ccsgoinput_store_sample (code) client.dll 0xb80ba0
-  collides with primary SetViewAngle (code)
-  own resolve=raw needle=85 D2 75 3D 48 63 81 50 0B 00 00 F2 41 0F 10 00
-  primary resolve=raw needle=85 D2 75 3D 48 63 81 ? ? ? ?
-### SetViewAngles (code) client.dll 0xb80ba0
-  collides with primary SetViewAngle (code)
-  own resolve=raw needle=85 D2 75 ? 48 63 81
-  primary resolve=raw needle=85 D2 75 3D 48 63 81 ? ? ? ?
-### trace_bullet (code) client.dll 0x885970
-  collides with primary TestSurfaces (code)
-  own resolve=raw needle=40 53 57 41 56 48 83 EC 50 8B 84 24
-  primary resolve=raw needle=40 53 57 41 56 48 83 EC 50 8B
-### GetTraceInfo_v2 (code) client.dll 0x885a90
-  collides with primary TraceGetInfo (code)
-  own resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24
-  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24 ? 48 8B CA 49 8B F9
-### trace_bullet_update (code) client.dll 0x885a90
-  collides with primary TraceGetInfo (code)
-  own resolve=rel32 needle=E8 ? ? ? ? F3 44 0F 10 5D 74
-  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24 ? 48 8B CA 49 8B F9
-### GetTraceInfo (code) client.dll 0x885a90
-  collides with primary TraceGetInfo (code)
-  own resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24
-  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24 ? 48 8B CA 49 8B F9
-### TraceHandleBulletPen (code) client.dll 0x8a1a70
-  collides with primary HandleBulletPenetration_v2 (code)
-  own resolve=raw needle=48 8B C4 44 89 48 20 48 89 50 10 48 89 48 08 55 57 41 57
-  primary resolve=raw needle=48 8B C4 44 89 48 ? 48 89 50 ? 48 89 48 ? 55 57
-### trace_penetrate (code) client.dll 0x8a1a70
-  collides with primary HandleBulletPenetration_v2 (code)
-  own resolve=raw needle=48 8B C4 44 89 48 20 48 89 50 10 48
-  primary resolve=raw needle=48 8B C4 44 89 48 ? 48 89 50 ? 48 89 48 ? 55 57
-### InitTraceData (code) client.dll 0x87f060
-  collides with primary TraceInitData (code)
-  own resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8D 79 ? 33 F6 C7 47
-  primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 8D 79 ? 33 F6 C7 47
-### TraceInitInfo (code) client.dll 0x17761d0
-  collides with primary InitTraceInfo (code)
-  own resolve=raw needle=40 55 41 55 41 57 48 83 EC 30
-  primary resolve=raw needle=40 55 41 55 41 57 48 83 EC
-### get_invalid_hitbox (code) client.dll 0x17761d0
-  collides with primary InitTraceInfo (code)
-  own resolve=raw needle=40 55 41 55 41 57 48 83 EC 30 4C 8B 3D ? ? ? ?
-  primary resolve=raw needle=40 55 41 55 41 57 48 83 EC
-### GetTournamentTeamNameById (code) client.dll 0xfb7c90
-  collides with primary GetTournamentTeamNameByID (code)
-  own resolve=raw needle=48 89 5C 24 08 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 05 41 8B F8 A8 01 0F 84 82 00 00 00 48 8B 05 ? ? ? ? 48
-  primary resolve=raw needle=48 89 5C 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? 41 8B F8 A8 ? 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 75 ? 48 63 05 ? ? ? ? 85 C0 7E ? 4C 8B 15 ? ? ? ? 4C 8B C8 48 8B CB 49 8D 52 ? 66 0F 1F 44 00 ? ? ? ? 41 8B 40 ? C1 E8
-### GetTournamentTeamFlagById (code) client.dll 0xfb7b10
-  collides with primary GetTournamentTeamFlagByID (code)
-  own resolve=raw needle=48 89 5C 24 08 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 05 41 8B F8 A8 01 0F 84 81 00 00 00 48 8B 05 ? ? ? ? 48
-  primary resolve=raw needle=48 89 5C 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? 41 8B F8 A8 ? 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 75 ? 48 63 05 ? ? ? ? 85 C0 7E ? 4C 8B 15 ? ? ? ? 4C 8B C8 48 8B CB 49 8D 52 ? 66 0F 1F 44 00 ? ? ? ? 41 8B 40 ? ? ? A8
-### is_glowing (code) client.dll 0xbaa9d0
-  collides with primary GlowManagerShouldGlow (code)
-  own resolve=rel32 needle=48 8B EA 48 8B F9 E8 ?? ?? ?? ?? 45 33 F6 84 C0
-  primary resolve=rel32 needle=E8 ? ? ? ? 45 33 F6 84 C0 0F 84
-### ClientSidePredict (code) engine2.dll 0x655e0
-  collides with primary RunPrediction (code)
-  own resolve=raw needle=40 55 41 56 48 83 EC 68 80 B9 00 01 00 00 00 8B EA 4C 8B F1
-  primary resolve=raw needle=40 55 41 56 48 83 EC ? 80 B9
-### Engine_NetworkGameClient_SetSignonState (code) engine2.dll 0x60310
-  collides with primary CHLTVClient_SetSignonState (code)
-  own resolve=raw needle=44 89 44 24 18 89 54 24 10 55 53
-  primary resolve=raw needle=44 89 44 24 18 89 54 24 10 55 53 56 57 41 55 41 56 41 57 48 8D 6C 24 D9 48 81 EC ? ? ? ? 44 8B B1 30 02 00 00 33 DB
-### Engine_RegisterConCommand (code) engine2.dll 0x406260
-  collides with primary Cvar_RegisterConCommand (code)
-  own resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15
-  primary resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 ? ? ? ? 48 8B D9 65 48
-### CRenderingWorldSession_OnLoopActivate (code) engine2.dll 0x23f502
-  collides with primary DisablePvsAccessor (code)
-  own resolve=raw needle=48 8D 0D ? ? ? ? 33 ? FF 50
-  primary resolve=raw needle=48 8D 0D ? ? ? ? 33 D2 FF 50
-### GetLevelName (code) engine2.dll 0x75fc0
-  collides with primary Engine_GetLevelName (code)
-  own resolve=raw needle=48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D ? ? ? ? ? 48 83 C4 28 C3 48 8B ? ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B 89 10 02 00 00 48 8D ? ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 28 C3 48 8D ? ? ? ? ? 48 83 C4 28 C3
-  primary resolve=raw needle=48 83 EC ? E8 ? ? ? ? 84 C0 74 ? 48 8D 05 ? ? ? ? 48 83 C4 ? C3 48 8B 0D ? ? ? ? 48 85 C9 74 ? 83 B9 ? ? ? ? ? 7C ? 48 8B 89 ? ? ? ? 48 8D 05 ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 ? C3 48 8D 05 ? ? ? ? 48 83 C4 ? C3 ? ? ? ? ? ? ? ? ? ? ? ? 48 83 EC
-### Connect (code) engine2.dll 0x7edd0
-  collides with primary Engine_NetworkGameClient_Connect (code)
-  own resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 44 89 81
-  primary resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 44 89 81 3C 02 00 00 49 8B E9 44 8B
-### GetAspectRatio (code) engine2.dll 0x76490
-  collides with primary GetScreenAspectRatio (code)
-  own resolve=raw needle=48 83 EC ? 48 8D 0D ? ? ? ? E8 ? ? ? ? 0F 57 C9
-  primary resolve=raw needle=48 83 EC 28 48 8D 0D ? ? ? ? E8 ? ? ? ? 0F 57 C9
-### pInputSystemSvc (data) inputsystem.dll 0x46bc0
-  collides with primary pInputSystem (data)
-  own resolve=riprel needle=48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 40 53 48 83 EC 20 33 DB
-  primary resolve=riprel needle=48 89 05 ? ? ? ? 33 C0
-### CSceneSkyBoxObject_DrawSkyboxArray (code) scenesystem.dll 0x154fb0
-  collides with primary DrawSkyboxArray (code)
-  own resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55 41 56 49 8D AB 58 FC FF FF 48 81 EC 98 04 00 00
-  primary resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55
-### draw_skybox_array (code) scenesystem.dll 0x154fb0
-  collides with primary DrawSkyboxArray (code)
-  own resolve=raw needle=45 85 C9 0F 8E ?? ?? ?? ?? 4C 8B DC
-  primary resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55
-### SkyboxDrawArray (code) scenesystem.dll 0x154fb0
-  collides with primary DrawSkyboxArray (code)
-  own resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC
-  primary resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55
-### draw_scene_object_array (code) scenesystem.dll 0x3c5a0
-  collides with primary DrawAggregateSceneObjectArray (code)
-  own resolve=raw needle=48 8B C4 48 89 50 ?? 48 89 48 ?? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 0F 29 70 ??
-  primary resolve=raw needle=48 8B C4 48 89 50 ? 48 89 48 ? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 0F 29 70
-### UpdateLightObject (code) scenesystem.dll 0x19f300
-  collides with primary light_scene_object (code)
-  own resolve=raw needle=48 89 54 24 ? 55 57 41 56 48 83 EC
-  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 44 0F 28 5C 24 60
-### CCSPlayerPawnBase_SwitchTeam (code) server.dll 0xa95bc0
-  collides with primary CCSPlayerController_SwitchTeam (code)
-  own resolve=raw needle=40 53 57 48 81 EC 88 00 00 00 48 8B D9 8B FA 8B CA
-  primary resolve=raw needle=40 53 57 48 81 EC ? ? ? ? 48 8B D9 8B FA
-### GiveNamedItem (code) server.dll 0xab19f0
-  collides with primary CCSPlayerPawn_GiveNamedItem (code)
-  own resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 44 89 44 24
-  primary resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 20 44 89 44 24 18 55 41 54 41 55 41 56 41 57 48 8D 6C 24 ? 48 81 EC
-### CCSPlayer_ItemServices_GiveNamedItem (code) server.dll 0xab19f0
-  collides with primary CCSPlayerPawn_GiveNamedItem (code)
-  own resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 44 89 44 24
-  primary resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 20 44 89 44 24 18 55 41 54 41 55 41 56 41 57 48 8D 6C 24 ? 48 81 EC
-### UTIL_CreateEntityByName (code) server.dll 0xbe8790
-  collides with primary CreateEntityByName (code)
-  own resolve=raw needle=48 83 EC ? C6 44 24 ? ? 4C 8B C1
-  primary resolve=raw needle=48 83 EC 48 C6 44 24 30 00
-### kv3_load (code) tier0.dll 0x1248e0
-  collides with primary LoadKeyValues (code)
-  own resolve=rel32 needle=44 24 28 48 89 7C 24 20 E8 ?? ?? ?? ?? 0F B6 D8 8B 4C 24 44
-  primary resolve=rel32 needle=E8 ? ? ? ? 8B 4C 24 34 0F B6 D8
-### GetLocalController (code) client.dll 0x96aa90
-  collides with primary CGameEntitySystem_GetLocalPlayerController (code)
-  own resolve=raw needle=48 83 EC 28 83 F9 FF 75 17 48 8B 0D ?? ?? ?? ?? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 8B 08 48 63 C1 48 8D 0D ?? ?? ?? ?? 48 8B 04 C1 48 83 C4 28 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 83 EC 28 83
-  primary resolve=rel32 needle=E8 ? ? ? ? 48 8B E8 48 85 C0 74 ? 33 DB 39 1D
-### game_event_get_int (code) client.dll 0xaf0940
-  collides with primary IGameEvent_GetInt64 (code)
-  own resolve=rel32 needle=E8 ?? ?? ?? ?? 3D 00 80 00 00
-  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B 01 41 8B F0
-### PointerToGetSpreadFunction (code) client.dll 0x7cd590
-  collides with primary get_spread (code)
-  own resolve=raw needle=48 63 91 00 1A 00 00 48 8B 81 88 03 00 00 85 D2 78 10 48 83 FA 02 73 0A F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC
-  primary resolve=raw needle=48 63 91 00 1A 00 00 48 8B 81 88 03 00 00 85 D2 78 ? 48 83 FA 02 73 ? F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC
-### InterpolateShootPosition (code) client.dll 0x903c20
-  collides with primary get_interpolated_shoot_position (code)
-  own resolve=rel32 needle=E8 ? ? ? ? 41 8B 86 ? ? ? ? C1 E8 ? A8 ? 0F 85
-  primary resolve=raw needle=40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 ? ? ? ? 49 8B F0 48 8B EA 4C 8B F1
-### particle_set_control_point (code) client.dll 0xa11e40
-  collides with primary SetParticleData (code)
-  own resolve=raw needle=48 83 EC 58 F3 41 0F 10 51 04 F3 41 0F 10 09 F3 41 0F 10 59 08
-  primary resolve=raw needle=48 83 EC 58 F3 41 0F 10 51 04 F3 41 0F 10 09 F3 41 0F 10 59 08 4C 8D 4C 24 30
-### RenderSmoke (code) client.dll 0xd1fe90
-  collides with primary render_smoke (code)
-  own resolve=raw needle=48 89 54 24 10 55 57 41 54 48 8D AC 24 40 F9 FF FF 48 81 EC C0 07 00 00 48 8B 05 ?? ?? ?? ?? 4C 8B E2 48 8B BD 08 07 00 00 80 78 58 00 74 1D 48 8D 8F F0 01 00 00
-  primary resolve=raw needle=48 89 54 24 10 55 57 41 54 48 8D AC 24 ? ? ? ? 48 81 EC C0 07 00 00 48 8B 05 ? ? ? ? 4C
-### CvarGetNextIndex (code) tier0.dll 0x6ca00
-  collides with primary cvar_find_next (code)
-  own resolve=raw needle=40 53 55 56 41 56 41 57 48 83 EC ? 49 8B D8 48 8D B1 ? ? ? ? 4C 8B F2 48 8B E9 FF 15 ? ? ? ? 8B D0 39 46 ? 75 ? 66 FF 46 ? EB ? 8B 06 90 85 C0 75 ? B9 ? ? ? ? F0 0F B1 0E 75 ? 66 C7 46 ? ? ? 89 56 ? EB ? 48 8B CE E8 ? ? ? ? 41 BF ? ? ? ? 48 89 7C 24 ? 4C 89 6C 24 ? 66 41 3B DF 74 ? 41 BD ? ? ? ? 66 44 85 6D
-  primary resolve=raw needle=40 53 55 56 41 56 41 57 48 83 EC 30 49 8B D8
-### ParticleManagerGetter (code) client.dll 0x9e36e0
-  collides with primary Client_GetParticleManager (code)
-  own resolve=rel32 needle=E8 ? ? ? ? 4C 8B A6 ? ? ? ? 4C 8B F8 48 85 C0 0F 85
-  primary resolve=raw needle=48 8B 05 ? ? ? ? C3 ? ? ? ? ? ? ? ? 48 89 5C 24 ? 57 B8
-### InvalidatePhysicsRecursive (code) client.dll 0x35ac10
-  collides with primary AnimTickUpdate (code)
-  own resolve=raw needle=89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41 57 48 8D AC 24 90 B3 FC FF
-  primary resolve=raw needle=89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41 57 48 8D AC 24 ?? ?? ?? ?? B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 4C 8B E9
-### SpawnNameTagModule (code) client.dll 0x801ba0
-  collides with primary AddNametagEntity (code)
-  own resolve=raw needle=40 55 53 56 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B DA 48 8B F1 48 85 C9 75
-  primary resolve=raw needle=40 55 53 56 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B DA
-### particle_create_effect (code) client.dll 0x7c90f0
-  collides with primary CacheParticleEffect (code)
-  own resolve=raw needle=4C 8B DC 53 48 81 EC 90 00 00 00 F2 0F 10 05
-  primary resolve=raw needle=4C 8B DC 53 48 81 EC ? ? ? ? F2 0F 10 05
-### WeaponGetEntityIndex (code) client.dll 0x15dc6b0
-  collides with primary CalculateInterpolation (code)
-  own resolve=rel32 needle=E8 ? ? ? ? 44 8B 85 A0 01 00 00 48 8D 15 ? ? ? ? 4C 8B CF 48 8D 4D 28
-  primary resolve=rel32 needle=E8 ? ? ? ? 8B 45 ? 3B 45 60 75 04 32 D2 EB 09 BA 01 00 00 00 41 0F 4C D5 C0 EA 07 84 D2 0F 85 87
-### GetEntityIndexFromController (code) client.dll 0x15dc6b0
-  collides with primary CalculateInterpolation (code)
-  own resolve=rel32 needle=E8 ? ? ? ? 8B 8D ? ? ? ? 8D 51
-  primary resolve=rel32 needle=E8 ? ? ? ? 8B 45 ? 3B 45 60 75 04 32 D2 EB 09 BA 01 00 00 00 41 0F 4C D5 C0 EA 07 84 D2 0F 85 87
-### GetCUserCmdTick (code) client.dll 0x15dc6b0
-  collides with primary CalculateInterpolation (code)
-  own resolve=raw needle=48 83 EC ? 4C 8B 0D ? ? ? ? 4C 8B DA
-  primary resolve=rel32 needle=E8 ? ? ? ? 8B 45 ? 3B 45 60 75 04 32 D2 EB 09 BA 01 00 00 00 41 0F 4C D5 C0 EA 07 84 D2 0F 85 87
-### game_scene_node_set_mesh_group (code) client.dll 0xaa0d60
-  collides with primary CalculateWorldSpaceBones (code)
-  own resolve=rel32 needle=E8 ?? ?? ?? ?? 8B 85 2C 85 01 00
-  primary resolve=raw needle=48 89 4C 24 ? 55 53 56 57 41 54 41 55 41 56 41 57 B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 48 8D 6C 24 ? 48 8B 81
-### get_viewmodel_offsets (code) client.dll 0x8cee50
-  collides with primary CalcViewmodel (code)
-  own resolve=raw needle=40 55 53 56 41 56 41 57 48 8B EC 48 83 EC 20 4D
-  primary resolve=raw needle=40 55 53 56 41 56 41 57 48 8B EC
-### GetViewModelOffsets (code) client.dll 0xd0eb70
-  collides with primary CalcViewmodelView (code)
-  own resolve=raw needle=40 53 48 83 EC 60 48 8B 41 08 49 8B D8 8B 48 30 48 C1 E9 0C F6 C1 01 0F 85 48 01 00 00 41 B8 07 00 00 00
-  primary resolve=raw needle=40 53 48 83 EC 60 48 8B 41 08 49 8B D8 8B 48 30 48 C1 E9 0C F6 C1 01 0F 85 48 01 00 00 41 B8 07
-### SetModel (code) client.dll 0x9645a0
-  collides with primary CBaseEntity_ChangeModel (code)
-  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D ? ? ? ? 48 8D 54 24 40 48 8B 01 FF 50 60 48 8B 54 24 40 48 8B CB E8 ? ? ? ?
-  primary resolve=raw needle=40 53 48 83 EC ? 48 8B D9 4C 8B C2 48 8B 0D ? ? ? ? 48 8D 54 24
-### set_player_model (code) client.dll 0x9645a0
-  collides with primary CBaseEntity_ChangeModel (code)
-  own resolve=rel32 needle=48 8D 15 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B D7 48 8B CB
-  primary resolve=raw needle=40 53 48 83 EC ? 48 8B D9 4C 8B C2 48 8B 0D ? ? ? ? 48 8D 54 24
-### CBaseModelEntity_SetBodyGroup (code) client.dll 0x963270
-  collides with primary SetBodyGroup (code)
-  own resolve=raw needle=85 D2 0F 88 ? ? ? ? 55 56 57 48 83 EC ? 41 8B E8 4C 89 B4 24 ? ? ? ? 8B FA 48 8B F1 E8 ? ? ? ?
-  primary resolve=raw needle=85 D2 0F 88 ? ? ? ? 55 56 57 48 83 EC 60 41
-### SetBodygroup (code) client.dll 0x963270
-  collides with primary SetBodyGroup (code)
-  own resolve=raw needle=85 D2 0F 88 ? ? ? ? 55 56 57
-  primary resolve=raw needle=85 D2 0F 88 ? ? ? ? 55 56 57 48 83 EC 60 41
-### set_bodygroup (code) client.dll 0x963270
-  collides with primary SetBodyGroup (code)
-  own resolve=raw needle=85 D2 0F 88 ?? ?? ?? ?? 55 56 57
-  primary resolve=raw needle=85 D2 0F 88 ? ? ? ? 55 56 57 48 83 EC 60 41
-### init_particle_path_buffer (code) client.dll 0x19793e0
-  collides with primary CBufferStringInit (code)
-  own resolve=raw needle=48 89 5C 24 ?? 57 48 83 EC ?? 8B 41 ?? 48 8D 79
-  primary resolve=raw needle=48 89 5C 24 ? 57 48 83 EC ? 8B 41 ? 48 8D 79
-### MovementServices_RunCommand (code) client.dll 0xa726c0
-  collides with primary CCSPlayer_RunCommand_Context (code)
-  own resolve=raw needle=48 8B C4 48 81 EC C8 00 00 00 48 89 58 10 48 89
-  primary resolve=raw needle=48 8B C4 48 81 EC C8 00 00 00 48 89 58 10 48 89 68 18 48 8B EA 48 89 70 20 48 8B F1 48 89 78 F8
-### NoSpread1 (code) client.dll 0xd230b0
-  collides with primary ComputeRandomSeed (code)
-  own resolve=raw needle=48 89 5C 24 08 57 48 81 EC F0 00
-  primary resolve=raw needle=48 89 5C 24 ? 57 48 81 EC ? ? ? ? ? ? ? ? 48 8D 8C 24
-### SpreadSeedGen (code) client.dll 0xd230b0
-  collides with primary ComputeRandomSeed (code)
-  own resolve=raw needle=48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10 0A 48 8D 8C 24 10 01 00 00 41 8B D8 48 8B FA E8
-  primary resolve=raw needle=48 89 5C 24 ? 57 48 81 EC ? ? ? ? ? ? ? ? 48 8D 8C 24
-### get_tick_view_angles (code) client.dll 0xd230b0
-  collides with primary ComputeRandomSeed (code)
-  own resolve=raw needle=48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10 0A 48 8D 8C 24 10 01 00 00 41 8B D8 48 8B FA E8 ?? ?? ?? ?? F3 0F 10 4F 04
-  primary resolve=raw needle=48 89 5C 24 ? 57 48 81 EC ? ? ? ? ? ? ? ? 48 8D 8C 24
-### spread_seed_gen (code) client.dll 0xd230b0
-  collides with primary ComputeRandomSeed (code)
-  own resolve=raw needle=48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10
-  primary resolve=raw needle=48 89 5C 24 ? 57 48 81 EC ? ? ? ? ? ? ? ? 48 8D 8C 24
-### CreateEconItem (code) client.dll 0x10d5140
-  collides with primary CEconItemCreateInstance (code)
-  own resolve=raw needle=48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85
-  primary resolve=raw needle=48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85 C0
-### CreateSOSubclassEconItem (code) client.dll 0x10d5140
-  collides with primary CEconItemCreateInstance (code)
-  own resolve=raw needle=48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85
-  primary resolve=raw needle=48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85 C0
-### CreateSharedObjectSubclassEconItem (code) client.dll 0x10d5140
-  collides with primary CEconItemCreateInstance (code)
-  own resolve=raw needle=48 83 EC ? B9 ? ? ? ? E8 ? ? ? ? 48 85 C0 74 ? 48 8D 0D ? ? ? ? C7 40
-  primary resolve=raw needle=48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85 C0
-### UpdateSubClass (code) client.dll 0x208c20
+### C_BaseEntity_UpdateSubclass (code) client.dll 0x208c20
   collides with primary CEconItemView_UpdateSubclass (code)
-  own resolve=raw needle=4C 8B DC 53 48 81 EC ? ? ? ? 48 8B 41 10 48 8B D9 8B 50 30 C1 EA 04
+  own resolve=raw needle=4C 8B DC 53 48 81 EC ? ? ? ? 48 8B 41 10
   primary resolve=raw needle=4C 8B DC 53 48 81 EC ? ? ? ? 48 8B 41 10 48 8B D9 8B 50 30 C1 EA 04 F6 C2 01 0F 85
 ### TraceShape (code) client.dll 0xa19ef0
   collides with primary CGameTrace_TraceShape_Client (code)
@@ -766,10 +202,10 @@
   collides with primary ProtobufAddToRepeatedPtrElement (code)
   own resolve=rel32 needle=E8 ?? ?? ?? ?? 4C 8B D0 45 8B 4A 10
   primary resolve=raw needle=48 89 5C 24 ? 57 48 83 EC ? 48 8B D9 48 8B FA 48 8B 49 ? 48 85 C9 74 ? 8B 01
-### CNetChan_SendNetMessage (code) networksystem.dll 0xc3630
-  collides with primary NetSystem_CNetChan_SendNetMessage (code)
-  own resolve=raw needle=48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0
-  primary resolve=raw needle=48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0 48 8D 99 D8 8F 00 00 4C 8B F2
+### NetSystem_CNetChan_SendNetMessage (code) networksystem.dll 0xc3630
+  collides with primary CNetChan_SendNetMessage (code)
+  own resolve=raw needle=48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0 48 8D 99 D8 8F 00 00 4C 8B F2
+  primary resolve=raw needle=48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0
 ### TraceCreate (code) client.dll 0x883340
   collides with primary CreateTrace (code)
   own resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? F2 0F 10 02 4D 8D 71 08
@@ -785,6 +221,10 @@
 ### get_transforms_for_hitbox_list (code) client.dll 0xab0960
   collides with primary CSkeletonInstance_GetTransformsForHitboxList (code)
   own resolve=raw needle=48 89 5C 24 ?? 55 56 57 41 54 41 55 48 81 EC ?? ?? ?? ?? 49 63 30 4D 8B E0 48 8B EA 48 8B D9 85 F6
+  primary resolve=raw needle=48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC D0 00 00 00 49 63 30 4D 8B E0 48 8B EA 48 8B D9
+### GetTransformsForHitboxList (code) client.dll 0xab0960
+  collides with primary CSkeletonInstance_GetTransformsForHitboxList (code)
+  own resolve=raw needle=48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC ? ? ? ? 49 63 30 4D 8B E0 48 8B EA 48 8B D9 85 F6
   primary resolve=raw needle=48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC D0 00 00 00 49 63 30 4D 8B E0 48 8B EA 48 8B D9
 ### Shutdown (code) client.dll 0xb81990
   collides with primary CSource2Client_Shutdown (code)
@@ -862,6 +302,10 @@
   collides with primary LevelShutdown (code)
   own resolve=raw needle=48 83 EC ? 48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 45 33 C9 45 33 C0 ? ? ? FF 50 ? 48 85 C0 74 ? 48 8B 0D ? ? ? ? 48 8B D0 ? ? ? 41 FF 50 ? 48 83 C4
   primary resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 45 33 C9 45 33 C0 48 8B 01 FF 50 30 48 85 C0 74 11 48 8B 0D ? ? ? ? 48 8B D0 4C 8B 01 41 FF 50 40 48 83 C4 28 E9
+### ClientModeShared_LevelShutdown (code) client.dll 0xb984f0
+  collides with primary LevelShutdown (code)
+  own resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 45 33 C9 45 33 C0 48 8B 01 FF 50 30 48 85 C0 74 ? 48 8B 0D ? ? ? ? 48 8B D0 4C 8B 01 41 FF 50 40 48 83 C4 28
+  primary resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 45 33 C9 45 33 C0 48 8B 01 FF 50 30 48 85 C0 74 11 48 8B 0D ? ? ? ? 48 8B D0 4C 8B 01 41 FF 50 40 48 83 C4 28 E9
 ### UpdateOnRemove (code) client.dll 0x15dd700
   collides with primary OnRemoveEntity (code)
   own resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05 ? ? ? ? 01 48 8B 49
@@ -934,6 +378,10 @@
   collides with primary EconItemViewSetAttribute (code)
   own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00
   primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00 E8 ? ? ? ? 48 8B CB 48 83 C4 20 5B E9 ? ? ? ?
+### C_EconItemView_SetAttribute (code) client.dll 0x119dc00
+  collides with primary EconItemViewSetAttribute (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 48 81 C1 ? ? ? ? E8 ? ? ? ? 48 8B CB 48 83 C4 20
+  primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00 E8 ? ? ? ? 48 8B CB 48 83 C4 20 5B E9 ? ? ? ?
 ### econ_item_view_remove_attribute (code) client.dll 0x119be40
   collides with primary EconItemViewRemoveAttribute (code)
   own resolve=raw needle=40 53 48 83 EC 20 48 63 81 ?? ?? ?? ?? 44 0F B7 CA
@@ -942,17 +390,33 @@
   collides with primary EconItemViewInvalidateDescription (code)
   own resolve=raw needle=48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8D B9 ?? ?? ?? ?? 48 8B F1
   primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 8D B9 ? ? ? ? 48 8B F1
+### C_EconItemView_InvalidateDescription (code) client.dll 0x1199730
+  collides with primary EconItemViewInvalidateDescription (code)
+  own resolve=raw needle=48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8D B9
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 8D B9 ? ? ? ? 48 8B F1
 ### weapon_get_model_path (code) client.dll 0x118c620
   collides with primary WeaponGetModelPath (code)
   own resolve=raw needle=48 89 5C 24 10 56 48 83 EC 20 48 8B 1D ?? ?? ?? ??
+  primary resolve=raw needle=48 89 5C 24 10 56 48 83 EC 20 48 8B 1D ? ? ? ?
+### C_CSWeaponBase_GetModelPath (code) client.dll 0x118c620
+  collides with primary WeaponGetModelPath (code)
+  own resolve=raw needle=48 89 5C 24 10 56 48 83 EC 20 48 8B 1D
   primary resolve=raw needle=48 89 5C 24 10 56 48 83 EC 20 48 8B 1D ? ? ? ?
 ### weapon_get_viewmodel (code) client.dll 0xb062b0
   collides with primary WeaponGetViewModel (code)
   own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 83 BB 88 03 00 00 00
   primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 83 BB 88 03 00 00 00
+### C_CSWeaponBase_GetViewModel (code) client.dll 0xb062b0
+  collides with primary WeaponGetViewModel (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 83 BB ? ? ? ? 00 74 ? 48 8B 03
+  primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 83 BB 88 03 00 00 00
 ### weapon_update_accuracy (code) client.dll 0x8283f0
   collides with primary WeaponUpdateAccuracy (code)
   own resolve=raw needle=40 57 41 56 48 83 EC 68 48 8B F9 E8 ?? ?? ?? ?? 4C 8B F0 48 85 C0
+  primary resolve=raw needle=40 57 41 56 48 83 EC 68 48 8B F9 E8 ? ? ? ? 4C 8B F0 48 85 C0
+### C_CSWeaponBase_UpdateAccuracyPenalty (code) client.dll 0x8283f0
+  collides with primary WeaponUpdateAccuracy (code)
+  own resolve=raw needle=40 57 41 56 48 83 EC 68 48 8B F9
   primary resolve=raw needle=40 57 41 56 48 83 EC 68 48 8B F9 E8 ? ? ? ? 4C 8B F0 48 85 C0
 ### SetLocalPlayerReady (code) client.dll 0xfef0f0
   collides with primary SetPlayerReady (code)
@@ -1022,9 +486,17 @@
   collides with primary GetTournamentTeamFlagByID (code)
   own resolve=raw needle=48 89 5C 24 08 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 05 41 8B F8 A8 01 0F 84 81 00 00 00 48 8B 05 ? ? ? ? 48
   primary resolve=raw needle=48 89 5C 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? 41 8B F8 A8 ? 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 75 ? 48 63 05 ? ? ? ? 85 C0 7E ? 4C 8B 15 ? ? ? ? 4C 8B C8 48 8B CB 49 8D 52 ? 66 0F 1F 44 00 ? ? ? ? 41 8B 40 ? ? ? A8
+### ProcessInputEvent (code) client.dll 0xb7c120
+  collides with primary CCSGOInput_ProcessInput (code)
+  own resolve=raw needle=85 D2 0F 85 ? ? ? ? 48 8B C4 55
+  primary resolve=raw needle=85 D2 0F 85 14 05 00 00 48 8B C4 55 53 41 57 48 8D 68 A1 48 81 EC D0 00 00 00 0F 29 78 B8
 ### is_glowing (code) client.dll 0xbaa9d0
   collides with primary GlowManagerShouldGlow (code)
   own resolve=rel32 needle=48 8B EA 48 8B F9 E8 ?? ?? ?? ?? 45 33 F6 84 C0
+  primary resolve=rel32 needle=E8 ? ? ? ? 45 33 F6 84 C0 0F 84
+### IsGlowing (code) client.dll 0xbaa9d0
+  collides with primary GlowManagerShouldGlow (code)
+  own resolve=raw needle=0F B6 41 51 C3 CC CC CC CC CC
   primary resolve=rel32 needle=E8 ? ? ? ? 45 33 F6 84 C0 0F 84
 ### ClientSidePredict (code) engine2.dll 0x655e0
   collides with primary RunPrediction (code)
@@ -1058,6 +530,26 @@
   collides with primary pInputSystem (data)
   own resolve=riprel needle=48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 40 53 48 83 EC 20 33 DB
   primary resolve=riprel needle=48 89 05 ? ? ? ? 33 C0
+### GetVertexShaderInputSignature (code) materialsystem2.dll 0xc450
+  collides with primary CMaterial2_GetVertexShaderInputSignature (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 30 4C 8B 1D
+  primary resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 ?? 30 4C 8B 1D ?? ?? ?? ?? 4C 8B F1 41 F6 83 30
+### LoadShadersAndSetupModes (code) materialsystem2.dll 0xfd00
+  collides with primary CMaterial2_LoadShadersAndSetupModes (code)
+  own resolve=raw needle=44 89 44 24 18 48 89 54 24 10 53
+  primary resolve=raw needle=44 89 44 24 18 48 89 54 24 10 53 56 41 55 48 81 EC 90 00 00 00 4C 8B E9
+### ApplyMaterialVarsForBatch (code) materialsystem2.dll 0x17b10
+  collides with primary CMaterialLayer_ApplyMaterialVarsForBatch (code)
+  own resolve=raw needle=4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 53
+  primary resolve=raw needle=4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 53 55 56 57 41 56 48 81 EC A0 00 00 00
+### ProcessMessages (code) networksystem.dll 0xc0eb0
+  collides with primary CNetChan_ProcessMessages (code)
+  own resolve=raw needle=40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC ? ? ? ? 48 8B F9
+  primary resolve=raw needle=40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC D8 00 00 00 48 8B F9
+### RunScript (code) panorama.dll 0xb4510
+  collides with primary CPanoramaUIEngine_RunScript (code)
+  own resolve=raw needle=4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 55 53 56 57 41 54 41 56
+  primary resolve=raw needle=4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 55 53 56 57 41 54 41 56 41 57 48 8D 6C 24 90 48 81 EC 70 01 00 00
 ### CSceneSkyBoxObject_DrawSkyboxArray (code) scenesystem.dll 0x154fb0
   collides with primary DrawSkyboxArray (code)
   own resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55 41 56 49 8D AB 58 FC FF FF 48 81 EC 98 04 00 00
@@ -1070,6 +562,14 @@
   collides with primary DrawSkyboxArray (code)
   own resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC
   primary resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55
+### InitGfxObjects (code) scenesystem.dll 0xc07e0
+  collides with primary CSceneSystem_InitGfxObjects (code)
+  own resolve=raw needle=40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B 05
+  primary resolve=raw needle=40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 A8 FE FF FF 48 81 EC 58 02 00 00
+### RenderViewLayer_Dispatch (code) scenesystem.dll 0xf4ce0
+  collides with primary CSceneSystem_RenderViewLayer_Dispatch (code)
+  own resolve=raw needle=48 8B C4 48 89 48 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8
+  primary resolve=raw needle=48 8B C4 48 89 48 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 A8 FE FF FF 48 81 EC 18 02 00 00
 ### draw_scene_object_array (code) scenesystem.dll 0x3c5a0
   collides with primary DrawAggregateSceneObjectArray (code)
   own resolve=raw needle=48 8B C4 48 89 50 ?? 48 89 48 ?? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 0F 29 70 ??
@@ -1078,9 +578,17 @@
   collides with primary light_scene_object (code)
   own resolve=raw needle=48 89 54 24 ? 55 57 41 56 48 83 EC
   primary resolve=rel32 needle=E8 ?? ?? ?? ?? 44 0F 28 5C 24 60
+### SetGravityScale (code) server.dll 0x3e41f0
+  collides with primary CBaseEntity_SetGravityScale (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 8B 96 ? ? ? ? 48 8B CE 48 8B 06
+  primary resolve=raw needle=48 89 5C 24 08 57 48 83 EC 30 F3 0F 10 81 FC 03 00 00 48 8B F9 0F 29 74 24 20 0F 28 F1 0F 2E C6 7A 02 74 27
 ### CCSPlayerPawnBase_SwitchTeam (code) server.dll 0xa95bc0
   collides with primary CCSPlayerController_SwitchTeam (code)
   own resolve=raw needle=40 53 57 48 81 EC 88 00 00 00 48 8B D9 8B FA 8B CA
+  primary resolve=raw needle=40 53 57 48 81 EC ? ? ? ? 48 8B D9 8B FA
+### SwitchTeam (code) server.dll 0xa95bc0
+  collides with primary CCSPlayerController_SwitchTeam (code)
+  own resolve=raw needle=40 53 57 48 81 EC ? ? ? ? 48 8B D9 8B FA 8B CA E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ?
   primary resolve=raw needle=40 53 57 48 81 EC ? ? ? ? 48 8B D9 8B FA
 ### GiveNamedItem (code) server.dll 0xab19f0
   collides with primary CCSPlayerPawn_GiveNamedItem (code)
@@ -1110,18 +618,166 @@
   collides with primary get_spread (code)
   own resolve=raw needle=48 63 91 00 1A 00 00 48 8B 81 88 03 00 00 85 D2 78 10 48 83 FA 02 73 0A F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC
   primary resolve=raw needle=48 63 91 00 1A 00 00 48 8B 81 88 03 00 00 85 D2 78 ? 48 83 FA 02 73 ? F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC
+### RenderThread_ExecuteCommandStream (code) rendersystemdx11.dll 0x5e860
+  collides with primary cmd_interpreter (code)
+  own resolve=raw needle=44 88 44 24 18 55 53 56 57 41 54
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 41 83 BD C0 00 00 00 00
+### pCSGOInputInstance (data) client.dll 0x2576150
+  collides with primary csgo_input (data)
+  own resolve=riprel needle=48 89 05 ? ? ? ? 0F 57 C0 0F 11 05
+  primary resolve=riprel needle=84 C0 74 0C 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??
+### CDynamicLightManager_Alloc (code) client.dll 0xae5150
+  collides with primary dynamic_light_alloc (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 41 8B D8
+  primary resolve=rel32 needle=48 8B D9 45 33 C0 48 8B 0D ?? ?? ?? ?? BA 01 00 00 00 E8 ?? ?? ?? ?? 8B 0B
+### GetGameTimeOrCurrent (code) client.dll 0x75e000
+  collides with primary dynamic_light_time (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 85 D2 74 ? 48 8B 05 ? ? ? ? F3 0F 10 48 30
+  primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 85 D2 74 1A 48 8B 05 ?? ?? ?? ?? F3 0F 10 48 30
+### pFrameInputRing (data) engine2.dll 0x91d000
+  collides with primary frame_input_ring_base (data)
+  own resolve=riprel needle=48 8D 05 ? ? ? ? 0F 10 04 C8
+  primary resolve=riprel needle=48 8D 05 ?? ?? ?? ?? 0F 10 04 C8
+### pFrameInputRingIndex (data) engine2.dll 0x91ccec
+  collides with primary frame_input_ring_idx (data)
+  own resolve=riprel needle=48 63 15 ? ? ? ? 83 FA 0A
+  primary resolve=riprel needle=48 63 15 ?? ?? ?? ?? 83 FA 0A 7D 61
+### GetFloat (code) client.dll 0xba8e40
+  collides with primary game_event_get_float (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B 01 48 8B DA
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 0F 28 D8 89 5C 24 20
+### SetSkeleton (code) client.dll 0xaa0470
+  collides with primary game_scene_node_set_skeleton (code)
+  own resolve=raw needle=40 55 56 57 41 54 41 55 41 56 41 57 B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 48 8D 6C 24 30
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 40 84 ED 74 17
+### C_CSPlayerPawn_GetAimPunch (code) client.dll 0x8533c0
+  collides with primary get_aim_punch (code)
+  own resolve=raw needle=48 89 5C 24 08 55 56 57 48 8D 6C 24 B9
+  primary resolve=rel32 needle=48 8D 54 24 20 E8 ? ? ? ? F3 0F 10 15 ? ? ? ? F3 0F 10 44 24 20 F3 0F 10 4C 24 28
+### GetBoneIndex (code) client.dll 0x176f810
+  collides with primary get_bone_index (code)
+  own resolve=raw needle=44 8B 42 08 48 8B 12 E9
+  primary resolve=raw needle=44 8B 42 ?? 48 8B 12 E9
+### GetGlowColor (code) client.dll 0xba9000
+  collides with primary get_glow_color (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B F2 48 8B F9 48 8B 54 24 28
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? F3 0F 10 BE ?? ?? ?? ?? 48 8B CF
 ### InterpolateShootPosition (code) client.dll 0x903c20
   collides with primary get_interpolated_shoot_position (code)
   own resolve=rel32 needle=E8 ? ? ? ? 41 8B 86 ? ? ? ? C1 E8 ? A8 ? 0F 85
   primary resolve=raw needle=40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 ? ? ? ? 49 8B F0 48 8B EA 4C 8B F1
+### C_CSPlayerPawn_GetInterpolatedShootPosition (code) client.dll 0x903c20
+  collides with primary get_interpolated_shoot_position (code)
+  own resolve=raw needle=40 55 56 41 56 48 81 EC ? ? ? ? 48 8B 05
+  primary resolve=raw needle=40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 ? ? ? ? 49 8B F0 48 8B EA 4C 8B F1
+### GetNetChannelInfo (code) engine2.dll 0x760a0
+  collides with primary get_net_channel (code)
+  own resolve=raw needle=4C 8B 05 ? ? ? ? 4D 85 C0 74 ? 48 63 CA
+  primary resolve=raw needle=4C 8B 05 ?? ?? ?? ?? 4D 85 C0 74 10
+### GetWorldGroupHandle (code) client.dll 0x3b9a40
+  collides with primary get_world_group_handle (code)
+  own resolve=raw needle=40 55 48 8B EC 48 83 EC 60 85 D2
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 41 8B 5F 10
+### CCSGOInputHistoryEntryPB_New (code) client.dll 0x7b18d0
+  collides with primary history_field_alloc (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 48 8B D0 48 8D 4E 28
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 48 8B D0 48 8D 4E 28
+### HudDeathNotice_ClearNotices (code) client.dll 0xe78880
+  collides with primary hud_death_notice_clear (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 71 60
+  primary resolve=rel32 needle=85 C0 75 09 48 8D 4E E0 E8 ?? ?? ?? ?? 48 8B 5C 24 40
+### pSceneLightDataQueue (data) scenesystem.dll 0x921a28
+  collides with primary light_data_queue (data)
+  own resolve=riprel needle=48 8B 05 ? ? ? ? 4C 63 D3
+  primary resolve=riprel needle=48 8B 05 ?? ?? ?? ?? 48 C1 E1 04
+### pMaterialManager (data) client.dll 0x2797e90
+  collides with primary material_manager (data)
+  own resolve=riprel needle=48 8B 0D ? ? ? ? 80 65 07 EF
+  primary resolve=riprel needle=48 8B 0D ?? ?? ?? ?? 80 A5 E7 00 00 00 EF
 ### particle_set_control_point (code) client.dll 0xa11e40
   collides with primary SetParticleData (code)
   own resolve=raw needle=48 83 EC 58 F3 41 0F 10 51 04 F3 41 0F 10 09 F3 41 0F 10 59 08
   primary resolve=raw needle=48 83 EC 58 F3 41 0F 10 51 04 F3 41 0F 10 09 F3 41 0F 10 59 08 4C 8D 4C 24 30
+### Particles_SetControlPoint (code) client.dll 0xa11e40
+  collides with primary SetParticleData (code)
+  own resolve=raw needle=48 83 EC 58 F3 41 0F 10 51 04
+  primary resolve=raw needle=48 83 EC 58 F3 41 0F 10 51 04 F3 41 0F 10 09 F3 41 0F 10 59 08 4C 8D 4C 24 30
+### Particles_SetControlPointEntity (code) client.dll 0xa11f10
+  collides with primary particle_set_entity_binding (code)
+  own resolve=raw needle=41 54 41 55 41 57 48 81 EC ? ? ? ? 4D 8B F9 45 8B E0
+  primary resolve=raw needle=41 54 41 55 41 57 48 81 EC 90 00 00 00 4D 8B F9
+### Particles_SetControlPointTransform (code) client.dll 0xa12430
+  collides with primary particle_set_transform (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 48 8B F9 49 8B E9
+  primary resolve=raw needle=48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 40 48 8B F9 49 8B E9
+### MovementServices_SetupMove (code) client.dll 0xa535b0
+  collides with primary TickbaseWrite (code)
+  own resolve=raw needle=80 21 FE 44 08 09 41 0F B6 C1
+  primary resolve=raw needle=80 21 FE 44 08 09 41 0F B6 C1 83 F0 01 44 89 81 D8 00 00 00 44 2B C0 C7 81 DC 00 00 00 00 00 00 00
+### C_BaseEntity_PostNetworkDataReceived (code) client.dll 0xbe8620
+  collides with primary PostNetworkDataReceived (code)
+  own resolve=raw needle=48 89 5C 24 10 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B F1
+  primary resolve=raw needle=48 89 5C 24 10 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 00 FD FF FF
+### pPredictionPlayer (data) client.dll 0x2551a68
+  collides with primary prediction_player (data)
+  own resolve=riprel needle=4C 89 35 ? ? ? ? 83 FD 03
+  primary resolve=riprel needle=48 8B 47 38 48 8D 0D ? ? ? ? 48 89 05 ? ? ? ? 48 8D 15 ? ? ? ? 83 FD 03
+### ResetPawnState (code) client.dll 0x2040b0
+  collides with primary prediction_reset_pawn (code)
+  own resolve=raw needle=48 8B 11 48 85 D2 74 ? 80 6A 01 01
+  primary resolve=raw needle=48 8B 11 48 85 D2 74 ?? 80 6A ?? ?? 75 ?? 48 8B 05 ?? ?? ?? ?? 8B 40 44 89 42 18
+### pPredictionRandomSeed (data) client.dll 0x21bf2b0
+  collides with primary prediction_seed (data)
+  own resolve=riprel needle=8B 3D ? ? ? ? 48 8B 03 48 8B CB
+  primary resolve=riprel needle=8B 3D ?? ?? ?? ?? 48 8B 03 48 8B CB
+### SetPredictionPlayer (code) client.dll 0x2028d0
+  collides with primary prediction_set_pawn (code)
+  own resolve=raw needle=48 89 5C 24 08 57 48 83 EC 20 48 C7 01 ? ? ? ? 48 8B FA 48 8B D9 48 85 D2 74 ? 48 8B 02
+  primary resolve=raw needle=48 89 5C 24 ?? 57 48 83 EC 20 48 C7 01 00 00 00 00 48 8B FA 48 8B D9 48 85 D2 74 ?? 48 8B 02
+### SetPredictionState (code) client.dll 0x15bf4d0
+  collides with primary prediction_set_state (code)
+  own resolve=raw needle=8B 81 ? ? ? ? 84 D2 74 ? FF C0 89 81 ? ? ? ? C3 83 E8 01 89 81 ? ? ? ? 75 ? 80 B9 ? ? ? ? 00
+  primary resolve=raw needle=8B 81 ?? ?? ?? ?? 84 D2 74 ?? FF C0 89 81 ?? ?? ?? ?? C3 83 E8 01 89 81 ?? ?? ?? ?? 75 ?? 80 B9
+### ReadFrameInput (code) client.dll 0xd04f30
+  collides with primary read_frame_input (code)
+  own resolve=raw needle=40 53 57 48 81 EC ? ? ? ? 80 B9 ? ? ? ? 00 8B DA
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 4D 8B C5 8B D3
+### pRenderGameSystem (data) client.dll 0x23b8358
+  collides with primary render_game_system_storage (data)
+  own resolve=riprel needle=48 8B 0D ? ? ? ? 0F B6 9F
+  primary resolve=riprel needle=48 8B 0D ?? ?? ?? ?? 41 8B D6 E8 ?? ?? ?? ?? 41 8B 5F
 ### RenderSmoke (code) client.dll 0xd1fe90
   collides with primary render_smoke (code)
   own resolve=raw needle=48 89 54 24 10 55 57 41 54 48 8D AC 24 40 F9 FF FF 48 81 EC C0 07 00 00 48 8B 05 ?? ?? ?? ?? 4C 8B E2 48 8B BD 08 07 00 00 80 78 58 00 74 1D 48 8D 8F F0 01 00 00
   primary resolve=raw needle=48 89 54 24 10 55 57 41 54 48 8D AC 24 ? ? ? ? 48 81 EC C0 07 00 00 48 8B 05 ? ? ? ? 4C
+### RenderSmokeVolumes (code) client.dll 0xd1fe90
+  collides with primary render_smoke (code)
+  own resolve=raw needle=48 89 54 24 10 55 57 41 54 48 8D AC 24
+  primary resolve=raw needle=48 89 54 24 10 55 57 41 54 48 8D AC 24 ? ? ? ? 48 81 EC C0 07 00 00 48 8B 05 ? ? ? ? 4C
+### SerializeMoveCrc (code) client.dll 0x122f780
+  collides with primary serialize_move_crc (code)
+  own resolve=raw needle=48 89 5C 24 20 55 56 57 48 83 EC 30 49 8B C0
+  primary resolve=raw needle=48 89 5C 24 ?? 55 56 57 48 83 EC 30 49 8B C0 48 8B FA 48 8B F1 48 8B 09 F6 C1 03
+### SetPostProcessVector (code) engine2.dll 0x246b20
+  collides with primary set_postprocess_vec (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 66 0F 6E CA 49 8B F8 66 0F 70 C9 00 8B F2 48 8B D9 45 33 C9 48 8B C1 66 66 0F 1F 84 00 00 00 00 00 66 0F 6F C1 4C 8D 15 ? ? ? ? 66 0F 76 00 0F 50 C8 85 C9 75 ? 41 FF C1 48 83 C0 10 41 83 F9 02
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 44 0F 28 94 24
+### SetShaderParamInt (code) client.dll 0x16a750
+  collides with primary set_shader_param_i (code)
+  own resolve=raw needle=48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 66 0F 6E CA 41 8B F0
+  primary resolve=raw needle=48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 66 0F 6E CA 41 8B F0
+### SceneSystem_SortPrimitives (code) scenesystem.dll 0xed4c0
+  collides with primary sort_primitives (code)
+  own resolve=raw needle=45 85 C9 0F 84 ? ? ? ? 55
+  primary resolve=raw needle=45 85 C9 0F 84 ?? ?? ?? ?? 55 56 57 48 83 EC 30
+### C_CSWeaponBase_GetRecoilOffset (code) client.dll 0x7cd820
+  collides with primary weapon_get_recoil_offset (code)
+  own resolve=raw needle=44 89 44 24 18 55 57 41 55 41 56
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 48 8D 44 24 3C
+### pWeaponRecoilTable (data) client.dll 0x2215728
+  collides with primary weapon_recoil_data (data)
+  own resolve=riprel needle=4C 8D 05 ? ? ? ? 66 89 3B
+  primary resolve=riprel needle=48 8D 0D ?? ?? ?? ?? 48 8D 84 24 ?? ?? ?? ?? 41 B8 01 00 00 00
 ### CvarGetNextIndex (code) tier0.dll 0x6ca00
   collides with primary cvar_find_next (code)
   own resolve=raw needle=40 53 55 56 41 56 41 57 48 83 EC ? 49 8B D8 48 8D B1 ? ? ? ? 4C 8B F2 48 8B E9 FF 15 ? ? ? ? 8B D0 39 46 ? 75 ? 66 FF 46 ? EB ? 8B 06 90 85 C0 75 ? B9 ? ? ? ? F0 0F B1 0E 75 ? 66 C7 46 ? ? ? 89 56 ? EB ? 48 8B CE E8 ? ? ? ? 41 BF ? ? ? ? 48 89 7C 24 ? 4C 89 6C 24 ? 66 41 3B DF 74 ? 41 BD ? ? ? ? 66 44 85 6D
@@ -1130,7 +786,847 @@
   collides with primary Client_GetParticleManager (code)
   own resolve=rel32 needle=E8 ? ? ? ? 4C 8B A6 ? ? ? ? 4C 8B F8 48 85 C0 0F 85
   primary resolve=raw needle=48 8B 05 ? ? ? ? C3 ? ? ? ? ? ? ? ? 48 89 5C 24 ? 57 B8
+### Matchmaking_GetSearchTime (code) client.dll 0xfb7840
+  collides with primary StopMatchmaking (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 FF 15 ? ? ? ? 2B 43 1C
+  primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 FF 15 ?? ?? ?? ?? 2B 43 1C 8B C8 48 B8 77 BE 9F 1A 2F DD 24 06
+### ExecuteClientCmd (code) engine2.dll 0x758d0
+  collides with primary Engine_RunCommand (code)
+  own resolve=raw needle=48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC ? ? ? ? 0F 29 70 D8 41 0F B6 E9
+  primary resolve=raw needle=48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 41 56 41 57 48 81 EC ? ? ? ? 0F 29 70 ? 41 0F B6 E9
+### CSceneAnimatableObject_GeneratePrimitives (code) scenesystem.dll 0x7d7c0
+  collides with primary GeneratePrimitives_Static (code)
+  own resolve=raw needle=48 8B C4 48 89 58 20 4C 89 40 18 48 89 50 10
+  primary resolve=raw needle=48 8B C4 48 89 58 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 44 0F 29 40
+### GeneratePrimitives (code) scenesystem.dll 0x78170
+  collides with primary GeneratePrimitives_Animated (code)
+  own resolve=raw needle=48 8B C4 48 89 58 08 48 89 50 10 55 56 57 41 54 41 55 41 56 41 57 48 81 EC
+  primary resolve=raw needle=48 8B C4 48 89 58 08 48 89 50 10 55 56 57 41 54 41 55 41 56 41 57 48 81 EC ? ? ? ? 44 0F 29 40 ? 33 F6
+### ClientModeShared_LevelInit (code) client.dll 0xb983f0
+  collides with primary LevelInit (code)
+  own resolve=raw needle=48 89 74 24 10 57 48 83 EC 30 48 8B 0D ? ? ? ? 48 8B FA
+  primary resolve=raw needle=48 89 74 24 ? 57 48 83 EC ? 48 8B 0D ? ? ? ? 48 8B FA
 ### InvalidatePhysicsRecursive (code) client.dll 0x35ac10
   collides with primary AnimTickUpdate (code)
   own resolve=raw needle=89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41 57 48 8D AC 24 90 B3 FC FF
   primary resolve=raw needle=89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41 57 48 8D AC 24 ?? ?? ?? ?? B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 4C 8B E9
+### ShouldDrawCrosshair (code) client.dll 0x82a300
+  collides with primary RenderCrosshair (code)
+  own resolve=raw needle=48 89 5C 24 08 57 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 85
+  primary resolve=raw needle=48 89 5C 24 08 57 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 85 C0 0F 84
+### SpawnNameTagModule (code) client.dll 0x801ba0
+  collides with primary AddNametagEntity (code)
+  own resolve=raw needle=40 55 53 56 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B DA 48 8B F1 48 85 C9 75
+  primary resolve=raw needle=40 55 53 56 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B DA
+### particle_create_effect (code) client.dll 0x7c90f0
+  collides with primary CacheParticleEffect (code)
+  own resolve=raw needle=4C 8B DC 53 48 81 EC 90 00 00 00 F2 0F 10 05
+  primary resolve=raw needle=4C 8B DC 53 48 81 EC ? ? ? ? F2 0F 10 05
+### WeaponGetEntityIndex (code) client.dll 0x15dc6b0
+  collides with primary CalculateInterpolation (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 44 8B 85 A0 01 00 00 48 8D 15 ? ? ? ? 4C 8B CF 48 8D 4D 28
+  primary resolve=rel32 needle=E8 ? ? ? ? 8B 45 ? 3B 45 60 75 04 32 D2 EB 09 BA 01 00 00 00 41 0F 4C D5 C0 EA 07 84 D2 0F 85 87
+### GetEntityIndexFromController (code) client.dll 0x15dc6b0
+  collides with primary CalculateInterpolation (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 8B 8D ? ? ? ? 8D 51
+  primary resolve=rel32 needle=E8 ? ? ? ? 8B 45 ? 3B 45 60 75 04 32 D2 EB 09 BA 01 00 00 00 41 0F 4C D5 C0 EA 07 84 D2 0F 85 87
+### GetCUserCmdTick (code) client.dll 0x15dc6b0
+  collides with primary CalculateInterpolation (code)
+  own resolve=raw needle=48 83 EC ? 4C 8B 0D ? ? ? ? 4C 8B DA
+  primary resolve=rel32 needle=E8 ? ? ? ? 8B 45 ? 3B 45 60 75 04 32 D2 EB 09 BA 01 00 00 00 41 0F 4C D5 C0 EA 07 84 D2 0F 85 87
+### game_scene_node_set_mesh_group (code) client.dll 0xaa0d60
+  collides with primary CalculateWorldSpaceBones (code)
+  own resolve=rel32 needle=E8 ?? ?? ?? ?? 8B 85 2C 85 01 00
+  primary resolve=raw needle=48 89 4C 24 ? 55 53 56 57 41 54 41 55 41 56 41 57 B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 48 8D 6C 24 ? 48 8B 81
+### get_viewmodel_offsets (code) client.dll 0x8cee50
+  collides with primary CalcViewmodel (code)
+  own resolve=raw needle=40 55 53 56 41 56 41 57 48 8B EC 48 83 EC 20 4D
+  primary resolve=raw needle=40 55 53 56 41 56 41 57 48 8B EC
+### GetViewModelOffsets (code) client.dll 0xd0eb70
+  collides with primary CalcViewmodelView (code)
+  own resolve=raw needle=40 53 48 83 EC 60 48 8B 41 08 49 8B D8 8B 48 30 48 C1 E9 0C F6 C1 01 0F 85 48 01 00 00 41 B8 07 00 00 00
+  primary resolve=raw needle=40 53 48 83 EC 60 48 8B 41 08 49 8B D8 8B 48 30 48 C1 E9 0C F6 C1 01 0F 85 48 01 00 00 41 B8 07
+### SetModel (code) client.dll 0x9645a0
+  collides with primary CBaseEntity_ChangeModel (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D ? ? ? ? 48 8D 54 24 40 48 8B 01 FF 50 60 48 8B 54 24 40 48 8B CB E8 ? ? ? ?
+  primary resolve=raw needle=40 53 48 83 EC ? 48 8B D9 4C 8B C2 48 8B 0D ? ? ? ? 48 8D 54 24
+### set_player_model (code) client.dll 0x9645a0
+  collides with primary CBaseEntity_ChangeModel (code)
+  own resolve=rel32 needle=48 8D 15 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B D7 48 8B CB
+  primary resolve=raw needle=40 53 48 83 EC ? 48 8B D9 4C 8B C2 48 8B 0D ? ? ? ? 48 8D 54 24
+### CBaseModelEntity_SetBodyGroup (code) client.dll 0x963270
+  collides with primary SetBodyGroup (code)
+  own resolve=raw needle=85 D2 0F 88 ? ? ? ? 55 56 57 48 83 EC ? 41 8B E8 4C 89 B4 24 ? ? ? ? 8B FA 48 8B F1 E8 ? ? ? ?
+  primary resolve=raw needle=85 D2 0F 88 ? ? ? ? 55 56 57 48 83 EC 60 41
+### SetBodygroup (code) client.dll 0x963270
+  collides with primary SetBodyGroup (code)
+  own resolve=raw needle=85 D2 0F 88 ? ? ? ? 55 56 57
+  primary resolve=raw needle=85 D2 0F 88 ? ? ? ? 55 56 57 48 83 EC 60 41
+### set_bodygroup (code) client.dll 0x963270
+  collides with primary SetBodyGroup (code)
+  own resolve=raw needle=85 D2 0F 88 ?? ?? ?? ?? 55 56 57
+  primary resolve=raw needle=85 D2 0F 88 ? ? ? ? 55 56 57 48 83 EC 60 41
+### init_particle_path_buffer (code) client.dll 0x19793e0
+  collides with primary CBufferStringInit (code)
+  own resolve=raw needle=48 89 5C 24 ?? 57 48 83 EC ?? 8B 41 ?? 48 8D 79
+  primary resolve=raw needle=48 89 5C 24 ? 57 48 83 EC ? 8B 41 ? 48 8D 79
+### MovementServices_RunCommand (code) client.dll 0xa726c0
+  collides with primary CCSPlayer_RunCommand_Context (code)
+  own resolve=raw needle=48 8B C4 48 81 EC C8 00 00 00 48 89 58 10 48 89
+  primary resolve=raw needle=48 8B C4 48 81 EC C8 00 00 00 48 89 58 10 48 89 68 18 48 8B EA 48 89 70 20 48 8B F1 48 89 78 F8
+### NoSpread1 (code) client.dll 0xd230b0
+  collides with primary ComputeRandomSeed (code)
+  own resolve=raw needle=48 89 5C 24 08 57 48 81 EC F0 00
+  primary resolve=raw needle=48 89 5C 24 ? 57 48 81 EC ? ? ? ? ? ? ? ? 48 8D 8C 24
+### SpreadSeedGen (code) client.dll 0xd230b0
+  collides with primary ComputeRandomSeed (code)
+  own resolve=raw needle=48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10 0A 48 8D 8C 24 10 01 00 00 41 8B D8 48 8B FA E8
+  primary resolve=raw needle=48 89 5C 24 ? 57 48 81 EC ? ? ? ? ? ? ? ? 48 8D 8C 24
+### get_tick_view_angles (code) client.dll 0xd230b0
+  collides with primary ComputeRandomSeed (code)
+  own resolve=raw needle=48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10 0A 48 8D 8C 24 10 01 00 00 41 8B D8 48 8B FA E8 ?? ?? ?? ?? F3 0F 10 4F 04
+  primary resolve=raw needle=48 89 5C 24 ? 57 48 81 EC ? ? ? ? ? ? ? ? 48 8D 8C 24
+### spread_seed_gen (code) client.dll 0xd230b0
+  collides with primary ComputeRandomSeed (code)
+  own resolve=raw needle=48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10
+  primary resolve=raw needle=48 89 5C 24 ? 57 48 81 EC ? ? ? ? ? ? ? ? 48 8D 8C 24
+### CreateEconItem (code) client.dll 0x10d5140
+  collides with primary CEconItemCreateInstance (code)
+  own resolve=raw needle=48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85
+  primary resolve=raw needle=48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85 C0
+### CreateSOSubclassEconItem (code) client.dll 0x10d5140
+  collides with primary CEconItemCreateInstance (code)
+  own resolve=raw needle=48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85
+  primary resolve=raw needle=48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85 C0
+### CreateSharedObjectSubclassEconItem (code) client.dll 0x10d5140
+  collides with primary CEconItemCreateInstance (code)
+  own resolve=raw needle=48 83 EC ? B9 ? ? ? ? E8 ? ? ? ? 48 85 C0 74 ? 48 8D 0D ? ? ? ? C7 40
+  primary resolve=raw needle=48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85 C0
+### UpdateSubClass (code) client.dll 0x208c20
+  collides with primary CEconItemView_UpdateSubclass (code)
+  own resolve=raw needle=4C 8B DC 53 48 81 EC ? ? ? ? 48 8B 41 10 48 8B D9 8B 50 30 C1 EA 04
+  primary resolve=raw needle=4C 8B DC 53 48 81 EC ? ? ? ? 48 8B 41 10 48 8B D9 8B 50 30 C1 EA 04 F6 C2 01 0F 85
+### C_BaseEntity_UpdateSubclass (code) client.dll 0x208c20
+  collides with primary CEconItemView_UpdateSubclass (code)
+  own resolve=raw needle=4C 8B DC 53 48 81 EC ? ? ? ? 48 8B 41 10
+  primary resolve=raw needle=4C 8B DC 53 48 81 EC ? ? ? ? 48 8B 41 10 48 8B D9 8B 50 30 C1 EA 04 F6 C2 01 0F 85
+### TraceShape (code) client.dll 0xa19ef0
+  collides with primary CGameTrace_TraceShape_Client (code)
+  own resolve=raw needle=48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 F0 DB FF FF
+  primary resolve=raw needle=48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 ? ? ? ? B8
+### trace_ray (code) client.dll 0xa19ef0
+  collides with primary CGameTrace_TraceShape_Client (code)
+  own resolve=raw needle=48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 F0 DB FF FF B8 10 25 00 00 E8 ? ? ? ? 48 2B E0 48 8D 05 ? ? ? ?
+  primary resolve=raw needle=48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 ? ? ? ? B8
+### TraceShape_Client_Long (code) client.dll 0xa19ef0
+  collides with primary CGameTrace_TraceShape_Client (code)
+  own resolve=raw needle=48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 ? ? ? ? B8 ? ? ? ? E8
+  primary resolve=raw needle=48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 ? ? ? ? B8
+### CInputPtrGlobal (data) client.dll 0x2238320
+  collides with primary pCSGOInput (data)
+  own resolve=riprel needle=48 8B 0D ? ? ? ? 4C 8D 47 14
+  primary resolve=riprel needle=48 8B 0D ? ? ? ? 4C 8B C6 8B 10 E8
+### inventory_update_weapon_rows (code) client.dll 0xea8300
+  collides with primary ClearHUDWeaponIcon (code)
+  own resolve=raw needle=4C 8B DC 55 57 48 83 EC ? 48 63 41
+  primary resolve=rel32 needle=E8 ? ? ? ? 8B F8 C6 84 24 ? ? ? ? ?
+### DispatchSpawn_caller (code) client.dll 0x15e89e0
+  collides with primary Client_DispatchSpawn (code)
+  own resolve=raw needle=4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1 48 85 ED 0F 84 72 01 00 00
+  primary resolve=raw needle=4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1 48 85 ED 0F 84 72 01 00 00 49 89 5B 08 49 8D 4B
+### ConCommand_firstperson (code) client.dll 0xb63df0
+  collides with primary ThirdPersonOffHandler (code)
+  own resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 ? ? ? ? 83 7C 24 30 00 75 ? 48 8B 05 ? ? ? ? C6 80 29 02 00 00 00 C7 80 A8 06 00 00 00
+  primary resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 83 7C 24 ? 00 75 ? 48 8B 05 ? ? ? ? C6 80 29 02 00 00 00 C7 80
+### thirdperson_off_handler (code) client.dll 0xb63df0
+  collides with primary ThirdPersonOffHandler (code)
+  own resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 83 7C 24 ? 00 75 ? 48 8B 05 ? ? ? ? C6 80 29 02 00 00 00 C7 80 A8 06 00 00 00 00 00 00
+  primary resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 83 7C 24 ? 00 75 ? 48 8B 05 ? ? ? ? C6 80 29 02 00 00 00 C7 80
+### ConCommand_thirdperson (code) client.dll 0xb63ed0
+  collides with primary ThirdPersonOnHandler (code)
+  own resolve=raw needle=48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 10 03 00 00 83 7C 24 ? 00 0F 85 ? ? ? ? 4C 8B 05 ? ? ? ? 41 8B 80 50 0B 00 00
+  primary resolve=raw needle=48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 10 03 00 00 83 7C 24 ? 00 0F 85 ? ? ? ? 4C 8B 05 ? ? ? ? 41 8B 80 50 0B
+### thirdperson_on_handler (code) client.dll 0xb63ed0
+  collides with primary ThirdPersonOnHandler (code)
+  own resolve=raw needle=48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 83 7C 24 ? 00 0F 85 ? ? ? ? 4C 8B 05 ? ? ? ? 41 8B 80 50 0B 00 00
+  primary resolve=raw needle=48 83 EC 38 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 10 03 00 00 83 7C 24 ? 00 0F 85 ? ? ? ? 4C 8B 05 ? ? ? ? 41 8B 80 50 0B
+### WriteSubtickFromEntry (code) client.dll 0xcfa140
+  collides with primary CreateMove (code)
+  own resolve=raw needle=48 89 5C 24 ? 55 57 41 56 48 8D 6C 24 ? 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02
+  primary resolve=raw needle=48 89 5C 24 18 55 57 41 56 48 8D 6C 24 ?? 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10
+### ValidateInput (code) client.dll 0xcfa140
+  collides with primary CreateMove (code)
+  own resolve=raw needle=48 89 5C 24 18 55 57 41 56 48 8D 6C 24 C9 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10 48 8B DA 89 42 60 0F BA
+  primary resolve=raw needle=48 89 5C 24 18 55 57 41 56 48 8D 6C 24 ?? 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10
+### WriteSubtick (code) client.dll 0xcfa140
+  collides with primary CreateMove (code)
+  own resolve=raw needle=48 89 5C 24 18 55 57 41 56 48 8D 6C 24 C9
+  primary resolve=raw needle=48 89 5C 24 18 55 57 41 56 48 8D 6C 24 ?? 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10
+### CreateNewSubtickMoveStep (code) client.dll 0x4f71f0
+  collides with primary button_state_alloc (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 48 8B D0 48 8B CE E8 ? ? ? ? 48 8B C8
+  primary resolve=rel32 needle=48 8B 54 CA 08 8D 41 01 89 47 08 EB 16 48 8B 0F E8 ?? ?? ?? ?? 48 8B D0 48 8B CF
+### CreateSubtickMoveStep (code) client.dll 0x4f71f0
+  collides with primary button_state_alloc (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 48 8B D0 49 8D 4E ? E8 ? ? ? ? 4C 8B C8 4C 8D 43 ? 49 8B D1 48 8B CE E8 ? ? ? ? 48 8B D8 48 85 C0 0F 84 ? ? ? ? 48 3B 06 0F 83 ? ? ? ? 0F B7 00 66 C7 45 ? ? ? 66 3B 45 ? 74 ? E9 ? ? ? ? 40 80 FF ? 0F 85 ? ? ? ? 41 83 4E
+  primary resolve=rel32 needle=48 8B 54 CA 08 8D 41 01 89 47 08 EB 16 48 8B 0F E8 ?? ?? ?? ?? 48 8B D0 48 8B CF
+### AutoMakeUserCmd (code) client.dll 0x944680
+  collides with primary GetCUserCmdBySequenceNumber (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 48 89 44 24 40 48 8D 4D F0
+  primary resolve=raw needle=40 53 48 83 EC ? 8B DA E8 ? ? ? ? 4C 8B C0
+### GetControllerCmd (code) client.dll 0x944680
+  collides with primary GetCUserCmdBySequenceNumber (code)
+  own resolve=raw needle=40 53 48 83 EC 20 8B DA E8 ? ? ? ? 4C
+  primary resolve=raw needle=40 53 48 83 EC ? 8B DA E8 ? ? ? ? 4C 8B C0
+### get_usercmd (code) client.dll 0x944680
+  collides with primary GetCUserCmdBySequenceNumber (code)
+  own resolve=raw needle=40 53 48 83 EC 20 8B DA E8 ?? ?? ?? ?? 4C 8B C0
+  primary resolve=raw needle=40 53 48 83 EC ? 8B DA E8 ? ? ? ? 4C 8B C0
+### C_CSWeaponBaseGun_GetInaccuracy (code) client.dll 0x80c9b0
+  collides with primary CCSWeaponBase_GetInaccuracy (code)
+  own resolve=raw needle=48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00 44 0F 29 84 24 80 00 00 00
+  primary resolve=raw needle=48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 44
+### C_CSWeaponBaseGun_GetSpread (code) client.dll 0x80c9b0
+  collides with primary CCSWeaponBase_GetInaccuracy (code)
+  own resolve=raw needle=48 89 5C 24 10 55 56 57 48 81 EC ? ? ? ? 44 0F 29 84 24 80 00 00 00 49 8B F0 48 8B EA 48 8B F9 E8 ? ? ? ? 48 8B
+  primary resolve=raw needle=48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 44
+### get_inaccuracy (code) client.dll 0x80c9b0
+  collides with primary CCSWeaponBase_GetInaccuracy (code)
+  own resolve=raw needle=48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00
+  primary resolve=raw needle=48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 44
+### GetInaccuracy (code) client.dll 0x80c9b0
+  collides with primary CCSWeaponBase_GetInaccuracy (code)
+  own resolve=raw needle=48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 44 0F 29 84 24
+  primary resolve=raw needle=48 89 5C 24 ? 55 56 57 48 81 EC ? ? ? ? 44
+### DrawLegs (code) client.dll 0x11d5240
+  collides with primary FirstPersonLegs (code)
+  own resolve=raw needle=4c 8b dc 55 53 56 57 41 57 49 8d ab ?? ?? ff ff 48 81 ec ?? ?? 00 00 8b 42 24 4d 8b f9 f2 0f 10 42 1c 49 8b f8
+  primary resolve=raw needle=4C 8B DC 55 53 56 57 41 57 49 8D AB 78 FB FF FF 48 81 EC 60 05 00 00 8B 42 24 4D 8B F9 F2 0F 10 42 1C 49 8B F8 89 44 24
+### draw_legs (code) client.dll 0x11d5240
+  collides with primary FirstPersonLegs (code)
+  own resolve=raw needle=4C 8B DC 55 53 56 57 41 57 49 8D AB ?? FB FF FF
+  primary resolve=raw needle=4C 8B DC 55 53 56 57 41 57 49 8D AB 78 FB FF FF 48 81 EC 60 05 00 00 8B 42 24 4D 8B F9 F2 0F 10 42 1C 49 8B F8 89 44 24
+### GetBaseEntity (code) client.dll 0x9f6b60
+  collides with primary GetEntityByIndex (code)
+  own resolve=raw needle=4C 8D 49 ? 81 FA
+  primary resolve=raw needle=4C 8D 49 10 81 FA FE 7F 00 00 77 47 8B CA C1 F9
+### weapon_set_mesh_group_mask (code) client.dll 0xac3f90
+  collides with primary SetMeshGroupMask (code)
+  own resolve=raw needle=48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC ?? 48 8D 99 ?? ?? ?? ?? 48 8B 71
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8D 99 ? ? ? ? 48 8B 71
+### utl_vector_push (code) client.dll 0x122fcd0
+  collides with primary ProtobufAddToRepeatedPtrElement (code)
+  own resolve=rel32 needle=E8 ?? ?? ?? ?? 4C 8B D0 45 8B 4A 10
+  primary resolve=raw needle=48 89 5C 24 ? 57 48 83 EC ? 48 8B D9 48 8B FA 48 8B 49 ? 48 85 C9 74 ? 8B 01
+### NetSystem_CNetChan_SendNetMessage (code) networksystem.dll 0xc3630
+  collides with primary CNetChan_SendNetMessage (code)
+  own resolve=raw needle=48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0 48 8D 99 D8 8F 00 00 4C 8B F2
+  primary resolve=raw needle=48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0
+### TraceCreate (code) client.dll 0x883340
+  collides with primary CreateTrace (code)
+  own resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? F2 0F 10 02 4D 8D 71 08
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? ? ? ? ? 4D 8D 71
+### trace_bullet_data_init (code) client.dll 0x883340
+  collides with primary CreateTrace (code)
+  own resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? F2 0F 10 02 4D 8D 71 08 F2 0F 11 81 F8 1C 00 00 49 8B F1 8B
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? ? ? ? ? 4D 8D 71
+### trace_to_exit (code) client.dll 0x883340
+  collides with primary CreateTrace (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 F2 0F 10 02
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 56 41 57 48 83 EC ? ? ? ? ? 4D 8D 71
+### get_transforms_for_hitbox_list (code) client.dll 0xab0960
+  collides with primary CSkeletonInstance_GetTransformsForHitboxList (code)
+  own resolve=raw needle=48 89 5C 24 ?? 55 56 57 41 54 41 55 48 81 EC ?? ?? ?? ?? 49 63 30 4D 8B E0 48 8B EA 48 8B D9 85 F6
+  primary resolve=raw needle=48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC D0 00 00 00 49 63 30 4D 8B E0 48 8B EA 48 8B D9
+### GetTransformsForHitboxList (code) client.dll 0xab0960
+  collides with primary CSkeletonInstance_GetTransformsForHitboxList (code)
+  own resolve=raw needle=48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC ? ? ? ? 49 63 30 4D 8B E0 48 8B EA 48 8B D9 85 F6
+  primary resolve=raw needle=48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC D0 00 00 00 49 63 30 4D 8B E0 48 8B EA 48 8B D9
+### Shutdown (code) client.dll 0xb81990
+  collides with primary CSource2Client_Shutdown (code)
+  own resolve=raw needle=48 8B C4 48 81 EC ? ? ? ? 8B 0D
+  primary resolve=raw needle=48 8B C4 48 81 EC ? ? ? ? 8B 0D ? ? ? ? BA 02 00 00 00 48 89 58 08 48 89 70 F0 48 89 78 E8
+### particle_destroy_effect (code) client.dll 0x9d6210
+  collides with primary DestroyParticle (code)
+  own resolve=raw needle=83 FA FF 0F 84 ?? ?? ?? ?? 41 54
+  primary resolve=raw needle=83 FA ? 0F 84 ? ? ? ? 41 54
+### draw_overhead (code) client.dll 0xb004a0
+  collides with primary DrawOverHead (code)
+  own resolve=raw needle=40 53 48 83 EC ?? 48 8B D9 83 FA ?? 75 ??
+  primary resolve=raw needle=40 53 48 83 EC ? 48 8B D9 83 FA ? 75 ? 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 8B 10
+### DrawOverhead (code) client.dll 0xb004a0
+  collides with primary DrawOverHead (code)
+  own resolve=raw needle=40 53 48 83 EC ? 48 8B D9 83 FA ? 75
+  primary resolve=raw needle=40 53 48 83 EC ? 48 8B D9 83 FA ? 75 ? 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 8B 10
+### GetSoCache (code) client.dll 0x19b5f80
+  collides with primary FindSOCache (code)
+  own resolve=raw needle=48 89 5C 24 ? 57 48 83 EC ? 4C 8B 52
+  primary resolve=raw needle=48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B D9 8B 0A
+### client_set_signon_state (code) client.dll 0xb6d440
+  collides with primary FrameStageNotify (code)
+  own resolve=raw needle=48 89 5C 24 18 48 89 6C 24 20 57 48 83 EC 40 48
+  primary resolve=raw needle=48 89 5C 24 18 48 89 6C 24 20 57 48 83 EC 40 48 8B F9
+### LookupBone (code) client.dll 0x952b20
+  collides with primary GetBonePositionByName (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 48 8B 8D ? ? ? ? B3
+  primary resolve=raw needle=40 53 48 83 EC ? 48 8B 89 ? ? ? ? 48 8B DA 48 8B 01 FF 50 ? 48 8B C8
+### C_BaseEntity_GetBoneIdByName (code) client.dll 0x952b20
+  collides with primary GetBonePositionByName (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 48 8B CF 85 C0 78 ? 44 8B C0
+  primary resolve=raw needle=40 53 48 83 EC ? 48 8B 89 ? ? ? ? 48 8B DA 48 8B 01 FF 50 ? 48 8B C8
+### CGCClientSystem_GetInstance (code) client.dll 0x11106e0
+  collides with primary GetClientSystem (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 48 8B C8 E8 ? ? ? ? 8B D8 85 C0 74 34 E8
+  primary resolve=raw needle=48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B FA
+### item_system (code) client.dll 0x1198700
+  collides with primary GetEconItemSystem (code)
+  own resolve=raw needle=48 83 EC 28 48 8B 05 ? ? ? ? 48 85 C0 0F 85 81
+  primary resolve=raw needle=48 83 EC 28 48 8B 05 ?? ?? ?? ?? 48 85 C0 0F 85 81
+### CCSInventoryManager_Get (code) client.dll 0x83f5a0
+  collides with primary GetInventoryManager (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 48 8B D8 E8 ? ? ? ? 8B 70
+  primary resolve=rel32 needle=E8 ? ? ? ? 48 8B D3 48 8B C8 4C 8B 00 41 FF 90 10 02 00 00 48 8B 0D ? ? ? ? 48 85 C9
+### GetLocalControllerById (code) client.dll 0x96aad0
+  collides with primary GetLocalPawn (code)
+  own resolve=raw needle=48 83 EC 28 83 F9 FF 75 ? 48 8B 0D ? ? ? ? 48 8D 54 24 ? 48 8B 01 FF 90 ? ? ? ? 8B 08 48 63 C1 4C 8D 05
+  primary resolve=raw needle=48 83 EC ? 83 F9 ? 75 ? 48 8B 0D ? ? ? ? 48 8D 54 24 ? ? ? ? FF 90 ? ? ? ? ? ? 48 63 C1 4C 8D 05
+### get_interp_amount (code) client.dll 0x93f7d0
+  collides with primary GetPlayerInterp (code)
+  own resolve=rel32 needle=E8 ?? ?? ?? ?? 41 8B 96 68 03 00 00
+  primary resolve=raw needle=40 53 48 83 EC ? 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1
+### get_player_interp (code) client.dll 0x93f7d0
+  collides with primary GetPlayerInterp (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08
+  primary resolve=raw needle=40 53 48 83 EC ? 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1
+### get_view_angles (code) client.dll 0xb70d40
+  collides with primary GetViewAngles (code)
+  own resolve=rel32 needle=8B 0D ?? ?? ?? ?? 8B D3 E8 ?? ?? ?? ?? F2 0F 10 00
+  primary resolve=raw needle=4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3
+### ccsgoinput_get_sample (code) client.dll 0xb70d40
+  collides with primary GetViewAngles (code)
+  own resolve=raw needle=4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3 8B
+  primary resolve=raw needle=4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3
+### TraceInitFilter (code) client.dll 0x352680
+  collides with primary InitFilter (code)
+  own resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F B6 41 ? 33 FF 24
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F B6 41 ? 33 FF 24 C9 C7 41 ?
+### trace_filter_init (code) client.dll 0x352680
+  collides with primary InitFilter (code)
+  own resolve=raw needle=48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC ?? 0F B6 41 ?? 33 FF 24
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 0F B6 41 ? 33 FF 24 C9 C7 41 ?
+### LevelShutdown (code) client.dll 0xb984f0
+  collides with primary LevelShutdown (code)
+  own resolve=raw needle=48 83 EC ? 48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 45 33 C9 45 33 C0 ? ? ? FF 50 ? 48 85 C0 74 ? 48 8B 0D ? ? ? ? 48 8B D0 ? ? ? 41 FF 50 ? 48 83 C4
+  primary resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 45 33 C9 45 33 C0 48 8B 01 FF 50 30 48 85 C0 74 11 48 8B 0D ? ? ? ? 48 8B D0 4C 8B 01 41 FF 50 40 48 83 C4 28 E9
+### ClientModeShared_LevelShutdown (code) client.dll 0xb984f0
+  collides with primary LevelShutdown (code)
+  own resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 45 33 C9 45 33 C0 48 8B 01 FF 50 30 48 85 C0 74 ? 48 8B 0D ? ? ? ? 48 8B D0 4C 8B 01 41 FF 50 40 48 83 C4 28
+  primary resolve=raw needle=48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 45 33 C9 45 33 C0 48 8B 01 FF 50 30 48 85 C0 74 11 48 8B 0D ? ? ? ? 48 8B D0 4C 8B 01 41 FF 50 40 48 83 C4 28 E9
+### UpdateOnRemove (code) client.dll 0x15dd700
+  collides with primary OnRemoveEntity (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05 ? ? ? ? 01 48 8B 49
+  primary resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05 ?? ?? ?? ?? 01 48 8B 49 28 48 85 C9 74 08 48 8B D3 E8 ?? ?? ?? ?? 4C 8B 43 18 33 F6 4D 85 C0 74 61 48 8B 0D ?? ?? ?? ?? 48 8D 15 ??
+### pGameEntitySystem (data) client.dll 0x2715818
+  collides with primary pEntityList (data)
+  own resolve=riprel needle=48 8B 1D ? ? ? ? 48 89 1D ? ? ? ?
+  primary resolve=riprel needle=48 89 0D ? ? ? ? E9 ? ? ? ? CC
+### game_entity_system (data) client.dll 0x2715818
+  collides with primary pEntityList (data)
+  own resolve=riprel needle=48 8B 0D ?? ?? ?? ?? EB 02 8B C6
+  primary resolve=riprel needle=48 89 0D ? ? ? ? E9 ? ? ? ? CC
+### prediction_state (data) client.dll 0x2546bc0
+  collides with primary pEntitySystem (data)
+  own resolve=riprel needle=48 8B 0D ?? ?? ?? ?? 33 D2 8B 5B 38
+  primary resolve=riprel needle=48 89 ? ? ? ? ? 4C 63 ? ? ? ? ? 44 3B ? ? ? ? ? 0F
+### pGetBBox (data) client.dll 0x255ce50
+  collides with primary pGameRules (data)
+  own resolve=riprel needle=48 8B 0D ? ? ? ? 48 85 C9 74 ? ? ? ? 48 FF A0 ? ? ? ? 48 8D 05
+  primary resolve=riprel needle=48 8B 1D ? ? ? ? 48 8D 54 24 ? 0F 28 D0 48 8D 4C 24 ?
+### game_rules (data) client.dll 0x255ce50
+  collides with primary pGameRules (data)
+  own resolve=riprel needle=48 8B 0D ?? ?? ?? ?? 4C 89 70 10
+  primary resolve=riprel needle=48 8B 1D ? ? ? ? 48 8D 54 24 ? 0F 28 D0 48 8D 4C 24 ?
+### pGameTraceManager (data) client.dll 0x2223148
+  collides with primary pVPhys2World (data)
+  own resolve=riprel needle=48 8B 0D ? ? ? ? 48 8B D0 C7 44 24 ? 04 00 00 00 48 C7 44 24 ? 01 30 1C 00
+  primary resolve=riprel needle=4C 8B 25 ? ? ? ? 24
+### game_trace_manager (data) client.dll 0x2223148
+  collides with primary pVPhys2World (data)
+  own resolve=riprel needle=48 8B 0D ?? ?? ?? ?? 48 8D 34 52
+  primary resolve=riprel needle=4C 8B 25 ? ? ? ? 24
+### pGlobalVariables (data) client.dll 0x222be98
+  collides with primary global_vars (data)
+  own resolve=riprel needle=48 89 15 ? ? ? ? 48 89 42
+  primary resolve=riprel needle=48 8B 05 ?? ?? ?? ?? 44 8B 40 44
+### hud (data) client.dll 0x25d0f68
+  collides with primary pHudPanel (data)
+  own resolve=riprel needle=48 8B 05 ?? ?? ?? ?? 48 85 C0 74 71
+  primary resolve=riprel needle=48 89 35 ? ? ? ? E8 ? ? ? ? 48 85
+### PhysicsRunThink_Controller (code) client.dll 0x960de0
+  collides with primary PhysicsRunThink_Ctrl (code)
+  own resolve=raw needle=48 89 5C 24 20 57 48 81 EC D0 06 00 00 48 8B 01
+  primary resolve=raw needle=48 89 5C 24 ? 57 48 81 EC ? ? ? ? ? ? ? 48 8B F9 FF 90
+### local_player_controller (data) client.dll 0x2538008
+  collides with primary pLocalPlayerController (data)
+  own resolve=riprel needle=48 39 1D ?? ?? ?? ?? 75 04 B0 01
+  primary resolve=riprel needle=48 8B 05 ? ? ? ? 41 89 BE
+### particle_manager (data) client.dll 0x22232f8
+  collides with primary pParticleManager (data)
+  own resolve=riprel needle=48 8B 35 ?? ?? ?? ?? 44 89 6C 24 ??
+  primary resolve=riprel needle=48 8B 0D ? ? ? ? 41 B8 ? ? ? ? F3 0F 11 74 24 ? 48 C7 44 24 ? ? ? ? ?
+### prediction_process_movement (code) client.dll 0xa70c40
+  collides with primary ProcessMovement (code)
+  own resolve=raw needle=48 8B C4 53 55 56 57 41 54 41 55 41 56 41 57 48 81 EC B8 00 00 00
+  primary resolve=rel32 needle=E8 ? ? ? ? 48 8B 06 48 8B CE FF 90 ? ? ? ? 48 85 DB
+### view_matrix (data) client.dll 0x2566910
+  collides with primary pViewMatrix (data)
+  own resolve=riprel needle=48 8D 0D ?? ?? ?? ?? 48 C1 E0 06
+  primary resolve=riprel needle=48 8D 0D ? ? ? ? 48 C1 E0 06
+### RegenerateWeaponSkin (code) client.dll 0x803160
+  collides with primary C_CSWeaponBase_UpdateCompositeMaterialSet (code)
+  own resolve=raw needle=40 55 56 41 57 48 8D 6C 24 B9 48 81 EC D0 00 00 00 48 8B 05
+  primary resolve=raw needle=40 55 56 41 57 48 8D 6C 24 B9 48 81 EC D0
+### C_CSWeaponBase_UpdateCompositeMaterial (code) client.dll 0x14e4760
+  collides with primary WeaponUpdateCompositeMaterial (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 48 8D 8B ? ? ? ? 48 89 BC 24
+  primary resolve=raw needle=48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 56 41 57 48 83 EC 20 44 0F B6 F2 48 8B F9
+### econ_item_view_set_attribute (code) client.dll 0x119dc00
+  collides with primary EconItemViewSetAttribute (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00
+  primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00 E8 ? ? ? ? 48 8B CB 48 83 C4 20 5B E9 ? ? ? ?
+### C_EconItemView_SetAttribute (code) client.dll 0x119dc00
+  collides with primary EconItemViewSetAttribute (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 48 81 C1 ? ? ? ? E8 ? ? ? ? 48 8B CB 48 83 C4 20
+  primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00 E8 ? ? ? ? 48 8B CB 48 83 C4 20 5B E9 ? ? ? ?
+### econ_item_view_remove_attribute (code) client.dll 0x119be40
+  collides with primary EconItemViewRemoveAttribute (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 63 81 ?? ?? ?? ?? 44 0F B7 CA
+  primary resolve=raw needle=40 53 48 83 EC 20 48 63 81 ? ? ? ? 44 0F B7 CA
+### econ_item_view_invalidate_description (code) client.dll 0x1199730
+  collides with primary EconItemViewInvalidateDescription (code)
+  own resolve=raw needle=48 89 5C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 48 8D B9 ?? ?? ?? ?? 48 8B F1
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 8D B9 ? ? ? ? 48 8B F1
+### C_EconItemView_InvalidateDescription (code) client.dll 0x1199730
+  collides with primary EconItemViewInvalidateDescription (code)
+  own resolve=raw needle=48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8D B9
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 8D B9 ? ? ? ? 48 8B F1
+### weapon_get_model_path (code) client.dll 0x118c620
+  collides with primary WeaponGetModelPath (code)
+  own resolve=raw needle=48 89 5C 24 10 56 48 83 EC 20 48 8B 1D ?? ?? ?? ??
+  primary resolve=raw needle=48 89 5C 24 10 56 48 83 EC 20 48 8B 1D ? ? ? ?
+### C_CSWeaponBase_GetModelPath (code) client.dll 0x118c620
+  collides with primary WeaponGetModelPath (code)
+  own resolve=raw needle=48 89 5C 24 10 56 48 83 EC 20 48 8B 1D
+  primary resolve=raw needle=48 89 5C 24 10 56 48 83 EC 20 48 8B 1D ? ? ? ?
+### weapon_get_viewmodel (code) client.dll 0xb062b0
+  collides with primary WeaponGetViewModel (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 E8 ?? ?? ?? ?? 48 83 BB 88 03 00 00 00
+  primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 83 BB 88 03 00 00 00
+### C_CSWeaponBase_GetViewModel (code) client.dll 0xb062b0
+  collides with primary WeaponGetViewModel (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 83 BB ? ? ? ? 00 74 ? 48 8B 03
+  primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 83 BB 88 03 00 00 00
+### weapon_update_accuracy (code) client.dll 0x8283f0
+  collides with primary WeaponUpdateAccuracy (code)
+  own resolve=raw needle=40 57 41 56 48 83 EC 68 48 8B F9 E8 ?? ?? ?? ?? 4C 8B F0 48 85 C0
+  primary resolve=raw needle=40 57 41 56 48 83 EC 68 48 8B F9 E8 ? ? ? ? 4C 8B F0 48 85 C0
+### C_CSWeaponBase_UpdateAccuracyPenalty (code) client.dll 0x8283f0
+  collides with primary WeaponUpdateAccuracy (code)
+  own resolve=raw needle=40 57 41 56 48 83 EC 68 48 8B F9
+  primary resolve=raw needle=40 57 41 56 48 83 EC 68 48 8B F9 E8 ? ? ? ? 4C 8B F0 48 85 C0
+### SetLocalPlayerReady (code) client.dll 0xfef0f0
+  collides with primary SetPlayerReady (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF
+  primary resolve=raw needle=40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF 15 ? ? ? ? 85 C0 75 14 BA
+### KickPlayer (code) client.dll 0xfef0f0
+  collides with primary SetPlayerReady (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B DA 48 8D 15 ?? ?? ?? ?? 48 8B CB FF 15 ?? ?? ?? ?? 85 C0 75 14 BA 02 00
+  primary resolve=raw needle=40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF 15 ? ? ? ? 85 C0 75 14 BA
+### get_usercmd_base (code) client.dll 0x941870
+  collides with primary SetupCmd (code)
+  own resolve=raw needle=48 83 EC 28 E8 ?? ?? ?? ?? 8B 80 10 59 00 00
+  primary resolve=raw needle=48 83 EC 28 E8 ? ? ? ? 8B 80
+### SetViewAngles (code) client.dll 0xb80ba0
+  collides with primary SetViewAngle (code)
+  own resolve=raw needle=85 D2 75 ? 48 63 81
+  primary resolve=raw needle=85 D2 75 3D 48 63 81 ? ? ? ?
+### ccsgoinput_store_sample (code) client.dll 0xb80ba0
+  collides with primary SetViewAngle (code)
+  own resolve=raw needle=85 D2 75 3D 48 63 81 50 0B 00 00 F2 41 0F 10 00
+  primary resolve=raw needle=85 D2 75 3D 48 63 81 ? ? ? ?
+### SetViewAngles (code) client.dll 0xb80ba0
+  collides with primary SetViewAngle (code)
+  own resolve=raw needle=85 D2 75 ? 48 63 81
+  primary resolve=raw needle=85 D2 75 3D 48 63 81 ? ? ? ?
+### trace_bullet (code) client.dll 0x885970
+  collides with primary TestSurfaces (code)
+  own resolve=raw needle=40 53 57 41 56 48 83 EC 50 8B 84 24
+  primary resolve=raw needle=40 53 57 41 56 48 83 EC 50 8B
+### GetTraceInfo_v2 (code) client.dll 0x885a90
+  collides with primary TraceGetInfo (code)
+  own resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24 ? 48 8B CA 49 8B F9
+### trace_bullet_update (code) client.dll 0x885a90
+  collides with primary TraceGetInfo (code)
+  own resolve=rel32 needle=E8 ? ? ? ? F3 44 0F 10 5D 74
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24 ? 48 8B CA 49 8B F9
+### GetTraceInfo (code) client.dll 0x885a90
+  collides with primary TraceGetInfo (code)
+  own resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 81 EC ? ? ? ? 48 8B E9 0F 29 74 24 ? 48 8B CA 49 8B F9
+### TraceHandleBulletPen (code) client.dll 0x8a1a70
+  collides with primary HandleBulletPenetration_v2 (code)
+  own resolve=raw needle=48 8B C4 44 89 48 20 48 89 50 10 48 89 48 08 55 57 41 57
+  primary resolve=raw needle=48 8B C4 44 89 48 ? 48 89 50 ? 48 89 48 ? 55 57
+### trace_penetrate (code) client.dll 0x8a1a70
+  collides with primary HandleBulletPenetration_v2 (code)
+  own resolve=raw needle=48 8B C4 44 89 48 20 48 89 50 10 48
+  primary resolve=raw needle=48 8B C4 44 89 48 ? 48 89 50 ? 48 89 48 ? 55 57
+### InitTraceData (code) client.dll 0x87f060
+  collides with primary TraceInitData (code)
+  own resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8D 79 ? 33 F6 C7 47
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 8D 79 ? 33 F6 C7 47
+### TraceInitInfo (code) client.dll 0x17761d0
+  collides with primary InitTraceInfo (code)
+  own resolve=raw needle=40 55 41 55 41 57 48 83 EC 30
+  primary resolve=raw needle=40 55 41 55 41 57 48 83 EC
+### get_invalid_hitbox (code) client.dll 0x17761d0
+  collides with primary InitTraceInfo (code)
+  own resolve=raw needle=40 55 41 55 41 57 48 83 EC 30 4C 8B 3D ? ? ? ?
+  primary resolve=raw needle=40 55 41 55 41 57 48 83 EC
+### GetTournamentTeamNameById (code) client.dll 0xfb7c90
+  collides with primary GetTournamentTeamNameByID (code)
+  own resolve=raw needle=48 89 5C 24 08 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 05 41 8B F8 A8 01 0F 84 82 00 00 00 48 8B 05 ? ? ? ? 48
+  primary resolve=raw needle=48 89 5C 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? 41 8B F8 A8 ? 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 75 ? 48 63 05 ? ? ? ? 85 C0 7E ? 4C 8B 15 ? ? ? ? 4C 8B C8 48 8B CB 49 8D 52 ? 66 0F 1F 44 00 ? ? ? ? 41 8B 40 ? C1 E8
+### GetTournamentTeamFlagById (code) client.dll 0xfb7b10
+  collides with primary GetTournamentTeamFlagByID (code)
+  own resolve=raw needle=48 89 5C 24 08 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 05 41 8B F8 A8 01 0F 84 81 00 00 00 48 8B 05 ? ? ? ? 48
+  primary resolve=raw needle=48 89 5C 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? 41 8B F8 A8 ? 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 75 ? 48 63 05 ? ? ? ? 85 C0 7E ? 4C 8B 15 ? ? ? ? 4C 8B C8 48 8B CB 49 8D 52 ? 66 0F 1F 44 00 ? ? ? ? 41 8B 40 ? ? ? A8
+### ProcessInputEvent (code) client.dll 0xb7c120
+  collides with primary CCSGOInput_ProcessInput (code)
+  own resolve=raw needle=85 D2 0F 85 ? ? ? ? 48 8B C4 55
+  primary resolve=raw needle=85 D2 0F 85 14 05 00 00 48 8B C4 55 53 41 57 48 8D 68 A1 48 81 EC D0 00 00 00 0F 29 78 B8
+### is_glowing (code) client.dll 0xbaa9d0
+  collides with primary GlowManagerShouldGlow (code)
+  own resolve=rel32 needle=48 8B EA 48 8B F9 E8 ?? ?? ?? ?? 45 33 F6 84 C0
+  primary resolve=rel32 needle=E8 ? ? ? ? 45 33 F6 84 C0 0F 84
+### IsGlowing (code) client.dll 0xbaa9d0
+  collides with primary GlowManagerShouldGlow (code)
+  own resolve=raw needle=0F B6 41 51 C3 CC CC CC CC CC
+  primary resolve=rel32 needle=E8 ? ? ? ? 45 33 F6 84 C0 0F 84
+### ClientSidePredict (code) engine2.dll 0x655e0
+  collides with primary RunPrediction (code)
+  own resolve=raw needle=40 55 41 56 48 83 EC 68 80 B9 00 01 00 00 00 8B EA 4C 8B F1
+  primary resolve=raw needle=40 55 41 56 48 83 EC ? 80 B9
+### Engine_NetworkGameClient_SetSignonState (code) engine2.dll 0x60310
+  collides with primary CHLTVClient_SetSignonState (code)
+  own resolve=raw needle=44 89 44 24 18 89 54 24 10 55 53
+  primary resolve=raw needle=44 89 44 24 18 89 54 24 10 55 53 56 57 41 55 41 56 41 57 48 8D 6C 24 D9 48 81 EC ? ? ? ? 44 8B B1 30 02 00 00 33 DB
+### Engine_RegisterConCommand (code) engine2.dll 0x406260
+  collides with primary Cvar_RegisterConCommand (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15
+  primary resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 ? ? ? ? 48 8B D9 65 48
+### CRenderingWorldSession_OnLoopActivate (code) engine2.dll 0x23f502
+  collides with primary DisablePvsAccessor (code)
+  own resolve=raw needle=48 8D 0D ? ? ? ? 33 ? FF 50
+  primary resolve=raw needle=48 8D 0D ? ? ? ? 33 D2 FF 50
+### GetLevelName (code) engine2.dll 0x75fc0
+  collides with primary Engine_GetLevelName (code)
+  own resolve=raw needle=48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D ? ? ? ? ? 48 83 C4 28 C3 48 8B ? ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B 89 10 02 00 00 48 8D ? ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 28 C3 48 8D ? ? ? ? ? 48 83 C4 28 C3
+  primary resolve=raw needle=48 83 EC ? E8 ? ? ? ? 84 C0 74 ? 48 8D 05 ? ? ? ? 48 83 C4 ? C3 48 8B 0D ? ? ? ? 48 85 C9 74 ? 83 B9 ? ? ? ? ? 7C ? 48 8B 89 ? ? ? ? 48 8D 05 ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 ? C3 48 8D 05 ? ? ? ? 48 83 C4 ? C3 ? ? ? ? ? ? ? ? ? ? ? ? 48 83 EC
+### Connect (code) engine2.dll 0x7edd0
+  collides with primary Engine_NetworkGameClient_Connect (code)
+  own resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 44 89 81
+  primary resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 44 89 81 3C 02 00 00 49 8B E9 44 8B
+### GetAspectRatio (code) engine2.dll 0x76490
+  collides with primary GetScreenAspectRatio (code)
+  own resolve=raw needle=48 83 EC ? 48 8D 0D ? ? ? ? E8 ? ? ? ? 0F 57 C9
+  primary resolve=raw needle=48 83 EC 28 48 8D 0D ? ? ? ? E8 ? ? ? ? 0F 57 C9
+### pInputSystemSvc (data) inputsystem.dll 0x46bc0
+  collides with primary pInputSystem (data)
+  own resolve=riprel needle=48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 40 53 48 83 EC 20 33 DB
+  primary resolve=riprel needle=48 89 05 ? ? ? ? 33 C0
+### GetVertexShaderInputSignature (code) materialsystem2.dll 0xc450
+  collides with primary CMaterial2_GetVertexShaderInputSignature (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 30 4C 8B 1D
+  primary resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 ?? 30 4C 8B 1D ?? ?? ?? ?? 4C 8B F1 41 F6 83 30
+### LoadShadersAndSetupModes (code) materialsystem2.dll 0xfd00
+  collides with primary CMaterial2_LoadShadersAndSetupModes (code)
+  own resolve=raw needle=44 89 44 24 18 48 89 54 24 10 53
+  primary resolve=raw needle=44 89 44 24 18 48 89 54 24 10 53 56 41 55 48 81 EC 90 00 00 00 4C 8B E9
+### ApplyMaterialVarsForBatch (code) materialsystem2.dll 0x17b10
+  collides with primary CMaterialLayer_ApplyMaterialVarsForBatch (code)
+  own resolve=raw needle=4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 53
+  primary resolve=raw needle=4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 53 55 56 57 41 56 48 81 EC A0 00 00 00
+### ProcessMessages (code) networksystem.dll 0xc0eb0
+  collides with primary CNetChan_ProcessMessages (code)
+  own resolve=raw needle=40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC ? ? ? ? 48 8B F9
+  primary resolve=raw needle=40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC D8 00 00 00 48 8B F9
+### RunScript (code) panorama.dll 0xb4510
+  collides with primary CPanoramaUIEngine_RunScript (code)
+  own resolve=raw needle=4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 55 53 56 57 41 54 41 56
+  primary resolve=raw needle=4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 55 53 56 57 41 54 41 56 41 57 48 8D 6C 24 90 48 81 EC 70 01 00 00
+### CSceneSkyBoxObject_DrawSkyboxArray (code) scenesystem.dll 0x154fb0
+  collides with primary DrawSkyboxArray (code)
+  own resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55 41 56 49 8D AB 58 FC FF FF 48 81 EC 98 04 00 00
+  primary resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55
+### draw_skybox_array (code) scenesystem.dll 0x154fb0
+  collides with primary DrawSkyboxArray (code)
+  own resolve=raw needle=45 85 C9 0F 8E ?? ?? ?? ?? 4C 8B DC
+  primary resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55
+### SkyboxDrawArray (code) scenesystem.dll 0x154fb0
+  collides with primary DrawSkyboxArray (code)
+  own resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC
+  primary resolve=raw needle=45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55
+### InitGfxObjects (code) scenesystem.dll 0xc07e0
+  collides with primary CSceneSystem_InitGfxObjects (code)
+  own resolve=raw needle=40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B 05
+  primary resolve=raw needle=40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 A8 FE FF FF 48 81 EC 58 02 00 00
+### RenderViewLayer_Dispatch (code) scenesystem.dll 0xf4ce0
+  collides with primary CSceneSystem_RenderViewLayer_Dispatch (code)
+  own resolve=raw needle=48 8B C4 48 89 48 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8
+  primary resolve=raw needle=48 8B C4 48 89 48 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 A8 FE FF FF 48 81 EC 18 02 00 00
+### draw_scene_object_array (code) scenesystem.dll 0x3c5a0
+  collides with primary DrawAggregateSceneObjectArray (code)
+  own resolve=raw needle=48 8B C4 48 89 50 ?? 48 89 48 ?? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ?? ?? ?? ?? 48 81 EC ?? ?? ?? ?? 0F 29 70 ??
+  primary resolve=raw needle=48 8B C4 48 89 50 ? 48 89 48 ? 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 0F 29 70
+### UpdateLightObject (code) scenesystem.dll 0x19f300
+  collides with primary light_scene_object (code)
+  own resolve=raw needle=48 89 54 24 ? 55 57 41 56 48 83 EC
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 44 0F 28 5C 24 60
+### SetGravityScale (code) server.dll 0x3e41f0
+  collides with primary CBaseEntity_SetGravityScale (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 8B 96 ? ? ? ? 48 8B CE 48 8B 06
+  primary resolve=raw needle=48 89 5C 24 08 57 48 83 EC 30 F3 0F 10 81 FC 03 00 00 48 8B F9 0F 29 74 24 20 0F 28 F1 0F 2E C6 7A 02 74 27
+### CCSPlayerPawnBase_SwitchTeam (code) server.dll 0xa95bc0
+  collides with primary CCSPlayerController_SwitchTeam (code)
+  own resolve=raw needle=40 53 57 48 81 EC 88 00 00 00 48 8B D9 8B FA 8B CA
+  primary resolve=raw needle=40 53 57 48 81 EC ? ? ? ? 48 8B D9 8B FA
+### SwitchTeam (code) server.dll 0xa95bc0
+  collides with primary CCSPlayerController_SwitchTeam (code)
+  own resolve=raw needle=40 53 57 48 81 EC ? ? ? ? 48 8B D9 8B FA 8B CA E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ?
+  primary resolve=raw needle=40 53 57 48 81 EC ? ? ? ? 48 8B D9 8B FA
+### GiveNamedItem (code) server.dll 0xab19f0
+  collides with primary CCSPlayerPawn_GiveNamedItem (code)
+  own resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 44 89 44 24
+  primary resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 20 44 89 44 24 18 55 41 54 41 55 41 56 41 57 48 8D 6C 24 ? 48 81 EC
+### CCSPlayer_ItemServices_GiveNamedItem (code) server.dll 0xab19f0
+  collides with primary CCSPlayerPawn_GiveNamedItem (code)
+  own resolve=raw needle=48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 44 89 44 24
+  primary resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 20 44 89 44 24 18 55 41 54 41 55 41 56 41 57 48 8D 6C 24 ? 48 81 EC
+### UTIL_CreateEntityByName (code) server.dll 0xbe8790
+  collides with primary CreateEntityByName (code)
+  own resolve=raw needle=48 83 EC ? C6 44 24 ? ? 4C 8B C1
+  primary resolve=raw needle=48 83 EC 48 C6 44 24 30 00
+### kv3_load (code) tier0.dll 0x1248e0
+  collides with primary LoadKeyValues (code)
+  own resolve=rel32 needle=44 24 28 48 89 7C 24 20 E8 ?? ?? ?? ?? 0F B6 D8 8B 4C 24 44
+  primary resolve=rel32 needle=E8 ? ? ? ? 8B 4C 24 34 0F B6 D8
+### GetLocalController (code) client.dll 0x96aa90
+  collides with primary CGameEntitySystem_GetLocalPlayerController (code)
+  own resolve=raw needle=48 83 EC 28 83 F9 FF 75 17 48 8B 0D ?? ?? ?? ?? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 8B 08 48 63 C1 48 8D 0D ?? ?? ?? ?? 48 8B 04 C1 48 83 C4 28 C3 CC CC CC CC CC CC CC CC CC CC CC CC CC 48 83 EC 28 83
+  primary resolve=rel32 needle=E8 ? ? ? ? 48 8B E8 48 85 C0 74 ? 33 DB 39 1D
+### game_event_get_int (code) client.dll 0xaf0940
+  collides with primary IGameEvent_GetInt64 (code)
+  own resolve=rel32 needle=E8 ?? ?? ?? ?? 3D 00 80 00 00
+  primary resolve=raw needle=48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B 01 41 8B F0
+### PointerToGetSpreadFunction (code) client.dll 0x7cd590
+  collides with primary get_spread (code)
+  own resolve=raw needle=48 63 91 00 1A 00 00 48 8B 81 88 03 00 00 85 D2 78 10 48 83 FA 02 73 0A F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC
+  primary resolve=raw needle=48 63 91 00 1A 00 00 48 8B 81 88 03 00 00 85 D2 78 ? 48 83 FA 02 73 ? F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC
+### RenderThread_ExecuteCommandStream (code) rendersystemdx11.dll 0x5e860
+  collides with primary cmd_interpreter (code)
+  own resolve=raw needle=44 88 44 24 18 55 53 56 57 41 54
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 41 83 BD C0 00 00 00 00
+### pCSGOInputInstance (data) client.dll 0x2576150
+  collides with primary csgo_input (data)
+  own resolve=riprel needle=48 89 05 ? ? ? ? 0F 57 C0 0F 11 05
+  primary resolve=riprel needle=84 C0 74 0C 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ??
+### CDynamicLightManager_Alloc (code) client.dll 0xae5150
+  collides with primary dynamic_light_alloc (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 41 8B D8
+  primary resolve=rel32 needle=48 8B D9 45 33 C0 48 8B 0D ?? ?? ?? ?? BA 01 00 00 00 E8 ?? ?? ?? ?? 8B 0B
+### GetGameTimeOrCurrent (code) client.dll 0x75e000
+  collides with primary dynamic_light_time (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 85 D2 74 ? 48 8B 05 ? ? ? ? F3 0F 10 48 30
+  primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 85 D2 74 1A 48 8B 05 ?? ?? ?? ?? F3 0F 10 48 30
+### pFrameInputRing (data) engine2.dll 0x91d000
+  collides with primary frame_input_ring_base (data)
+  own resolve=riprel needle=48 8D 05 ? ? ? ? 0F 10 04 C8
+  primary resolve=riprel needle=48 8D 05 ?? ?? ?? ?? 0F 10 04 C8
+### pFrameInputRingIndex (data) engine2.dll 0x91ccec
+  collides with primary frame_input_ring_idx (data)
+  own resolve=riprel needle=48 63 15 ? ? ? ? 83 FA 0A
+  primary resolve=riprel needle=48 63 15 ?? ?? ?? ?? 83 FA 0A 7D 61
+### GetFloat (code) client.dll 0xba8e40
+  collides with primary game_event_get_float (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B 01 48 8B DA
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 0F 28 D8 89 5C 24 20
+### SetSkeleton (code) client.dll 0xaa0470
+  collides with primary game_scene_node_set_skeleton (code)
+  own resolve=raw needle=40 55 56 57 41 54 41 55 41 56 41 57 B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 48 8D 6C 24 30
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 40 84 ED 74 17
+### C_CSPlayerPawn_GetAimPunch (code) client.dll 0x8533c0
+  collides with primary get_aim_punch (code)
+  own resolve=raw needle=48 89 5C 24 08 55 56 57 48 8D 6C 24 B9
+  primary resolve=rel32 needle=48 8D 54 24 20 E8 ? ? ? ? F3 0F 10 15 ? ? ? ? F3 0F 10 44 24 20 F3 0F 10 4C 24 28
+### GetBoneIndex (code) client.dll 0x176f810
+  collides with primary get_bone_index (code)
+  own resolve=raw needle=44 8B 42 08 48 8B 12 E9
+  primary resolve=raw needle=44 8B 42 ?? 48 8B 12 E9
+### GetGlowColor (code) client.dll 0xba9000
+  collides with primary get_glow_color (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B F2 48 8B F9 48 8B 54 24 28
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? F3 0F 10 BE ?? ?? ?? ?? 48 8B CF
+### InterpolateShootPosition (code) client.dll 0x903c20
+  collides with primary get_interpolated_shoot_position (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 41 8B 86 ? ? ? ? C1 E8 ? A8 ? 0F 85
+  primary resolve=raw needle=40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 ? ? ? ? 49 8B F0 48 8B EA 4C 8B F1
+### C_CSPlayerPawn_GetInterpolatedShootPosition (code) client.dll 0x903c20
+  collides with primary get_interpolated_shoot_position (code)
+  own resolve=raw needle=40 55 56 41 56 48 81 EC ? ? ? ? 48 8B 05
+  primary resolve=raw needle=40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 ? ? ? ? 49 8B F0 48 8B EA 4C 8B F1
+### GetNetChannelInfo (code) engine2.dll 0x760a0
+  collides with primary get_net_channel (code)
+  own resolve=raw needle=4C 8B 05 ? ? ? ? 4D 85 C0 74 ? 48 63 CA
+  primary resolve=raw needle=4C 8B 05 ?? ?? ?? ?? 4D 85 C0 74 10
+### GetWorldGroupHandle (code) client.dll 0x3b9a40
+  collides with primary get_world_group_handle (code)
+  own resolve=raw needle=40 55 48 8B EC 48 83 EC 60 85 D2
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 41 8B 5F 10
+### CCSGOInputHistoryEntryPB_New (code) client.dll 0x7b18d0
+  collides with primary history_field_alloc (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 48 8B D0 48 8D 4E 28
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 48 8B D0 48 8D 4E 28
+### HudDeathNotice_ClearNotices (code) client.dll 0xe78880
+  collides with primary hud_death_notice_clear (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 71 60
+  primary resolve=rel32 needle=85 C0 75 09 48 8D 4E E0 E8 ?? ?? ?? ?? 48 8B 5C 24 40
+### pSceneLightDataQueue (data) scenesystem.dll 0x921a28
+  collides with primary light_data_queue (data)
+  own resolve=riprel needle=48 8B 05 ? ? ? ? 4C 63 D3
+  primary resolve=riprel needle=48 8B 05 ?? ?? ?? ?? 48 C1 E1 04
+### pMaterialManager (data) client.dll 0x2797e90
+  collides with primary material_manager (data)
+  own resolve=riprel needle=48 8B 0D ? ? ? ? 80 65 07 EF
+  primary resolve=riprel needle=48 8B 0D ?? ?? ?? ?? 80 A5 E7 00 00 00 EF
+### particle_set_control_point (code) client.dll 0xa11e40
+  collides with primary SetParticleData (code)
+  own resolve=raw needle=48 83 EC 58 F3 41 0F 10 51 04 F3 41 0F 10 09 F3 41 0F 10 59 08
+  primary resolve=raw needle=48 83 EC 58 F3 41 0F 10 51 04 F3 41 0F 10 09 F3 41 0F 10 59 08 4C 8D 4C 24 30
+### Particles_SetControlPoint (code) client.dll 0xa11e40
+  collides with primary SetParticleData (code)
+  own resolve=raw needle=48 83 EC 58 F3 41 0F 10 51 04
+  primary resolve=raw needle=48 83 EC 58 F3 41 0F 10 51 04 F3 41 0F 10 09 F3 41 0F 10 59 08 4C 8D 4C 24 30
+### Particles_SetControlPointEntity (code) client.dll 0xa11f10
+  collides with primary particle_set_entity_binding (code)
+  own resolve=raw needle=41 54 41 55 41 57 48 81 EC ? ? ? ? 4D 8B F9 45 8B E0
+  primary resolve=raw needle=41 54 41 55 41 57 48 81 EC 90 00 00 00 4D 8B F9
+### Particles_SetControlPointTransform (code) client.dll 0xa12430
+  collides with primary particle_set_transform (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 48 8B F9 49 8B E9
+  primary resolve=raw needle=48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 40 48 8B F9 49 8B E9
+### MovementServices_SetupMove (code) client.dll 0xa535b0
+  collides with primary TickbaseWrite (code)
+  own resolve=raw needle=80 21 FE 44 08 09 41 0F B6 C1
+  primary resolve=raw needle=80 21 FE 44 08 09 41 0F B6 C1 83 F0 01 44 89 81 D8 00 00 00 44 2B C0 C7 81 DC 00 00 00 00 00 00 00
+### C_BaseEntity_PostNetworkDataReceived (code) client.dll 0xbe8620
+  collides with primary PostNetworkDataReceived (code)
+  own resolve=raw needle=48 89 5C 24 10 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B F1
+  primary resolve=raw needle=48 89 5C 24 10 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 00 FD FF FF
+### pPredictionPlayer (data) client.dll 0x2551a68
+  collides with primary prediction_player (data)
+  own resolve=riprel needle=4C 89 35 ? ? ? ? 83 FD 03
+  primary resolve=riprel needle=48 8B 47 38 48 8D 0D ? ? ? ? 48 89 05 ? ? ? ? 48 8D 15 ? ? ? ? 83 FD 03
+### ResetPawnState (code) client.dll 0x2040b0
+  collides with primary prediction_reset_pawn (code)
+  own resolve=raw needle=48 8B 11 48 85 D2 74 ? 80 6A 01 01
+  primary resolve=raw needle=48 8B 11 48 85 D2 74 ?? 80 6A ?? ?? 75 ?? 48 8B 05 ?? ?? ?? ?? 8B 40 44 89 42 18
+### pPredictionRandomSeed (data) client.dll 0x21bf2b0
+  collides with primary prediction_seed (data)
+  own resolve=riprel needle=8B 3D ? ? ? ? 48 8B 03 48 8B CB
+  primary resolve=riprel needle=8B 3D ?? ?? ?? ?? 48 8B 03 48 8B CB
+### SetPredictionPlayer (code) client.dll 0x2028d0
+  collides with primary prediction_set_pawn (code)
+  own resolve=raw needle=48 89 5C 24 08 57 48 83 EC 20 48 C7 01 ? ? ? ? 48 8B FA 48 8B D9 48 85 D2 74 ? 48 8B 02
+  primary resolve=raw needle=48 89 5C 24 ?? 57 48 83 EC 20 48 C7 01 00 00 00 00 48 8B FA 48 8B D9 48 85 D2 74 ?? 48 8B 02
+### SetPredictionState (code) client.dll 0x15bf4d0
+  collides with primary prediction_set_state (code)
+  own resolve=raw needle=8B 81 ? ? ? ? 84 D2 74 ? FF C0 89 81 ? ? ? ? C3 83 E8 01 89 81 ? ? ? ? 75 ? 80 B9 ? ? ? ? 00
+  primary resolve=raw needle=8B 81 ?? ?? ?? ?? 84 D2 74 ?? FF C0 89 81 ?? ?? ?? ?? C3 83 E8 01 89 81 ?? ?? ?? ?? 75 ?? 80 B9
+### ReadFrameInput (code) client.dll 0xd04f30
+  collides with primary read_frame_input (code)
+  own resolve=raw needle=40 53 57 48 81 EC ? ? ? ? 80 B9 ? ? ? ? 00 8B DA
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 4D 8B C5 8B D3
+### pRenderGameSystem (data) client.dll 0x23b8358
+  collides with primary render_game_system_storage (data)
+  own resolve=riprel needle=48 8B 0D ? ? ? ? 0F B6 9F
+  primary resolve=riprel needle=48 8B 0D ?? ?? ?? ?? 41 8B D6 E8 ?? ?? ?? ?? 41 8B 5F
+### RenderSmoke (code) client.dll 0xd1fe90
+  collides with primary render_smoke (code)
+  own resolve=raw needle=48 89 54 24 10 55 57 41 54 48 8D AC 24 40 F9 FF FF 48 81 EC C0 07 00 00 48 8B 05 ?? ?? ?? ?? 4C 8B E2 48 8B BD 08 07 00 00 80 78 58 00 74 1D 48 8D 8F F0 01 00 00
+  primary resolve=raw needle=48 89 54 24 10 55 57 41 54 48 8D AC 24 ? ? ? ? 48 81 EC C0 07 00 00 48 8B 05 ? ? ? ? 4C
+### RenderSmokeVolumes (code) client.dll 0xd1fe90
+  collides with primary render_smoke (code)
+  own resolve=raw needle=48 89 54 24 10 55 57 41 54 48 8D AC 24
+  primary resolve=raw needle=48 89 54 24 10 55 57 41 54 48 8D AC 24 ? ? ? ? 48 81 EC C0 07 00 00 48 8B 05 ? ? ? ? 4C
+### SerializeMoveCrc (code) client.dll 0x122f780
+  collides with primary serialize_move_crc (code)
+  own resolve=raw needle=48 89 5C 24 20 55 56 57 48 83 EC 30 49 8B C0
+  primary resolve=raw needle=48 89 5C 24 ?? 55 56 57 48 83 EC 30 49 8B C0 48 8B FA 48 8B F1 48 8B 09 F6 C1 03
+### SetPostProcessVector (code) engine2.dll 0x246b20
+  collides with primary set_postprocess_vec (code)
+  own resolve=raw needle=48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 66 0F 6E CA 49 8B F8 66 0F 70 C9 00 8B F2 48 8B D9 45 33 C9 48 8B C1 66 66 0F 1F 84 00 00 00 00 00 66 0F 6F C1 4C 8D 15 ? ? ? ? 66 0F 76 00 0F 50 C8 85 C9 75 ? 41 FF C1 48 83 C0 10 41 83 F9 02
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 44 0F 28 94 24
+### SetShaderParamInt (code) client.dll 0x16a750
+  collides with primary set_shader_param_i (code)
+  own resolve=raw needle=48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 66 0F 6E CA 41 8B F0
+  primary resolve=raw needle=48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC 20 66 0F 6E CA 41 8B F0
+### SceneSystem_SortPrimitives (code) scenesystem.dll 0xed4c0
+  collides with primary sort_primitives (code)
+  own resolve=raw needle=45 85 C9 0F 84 ? ? ? ? 55
+  primary resolve=raw needle=45 85 C9 0F 84 ?? ?? ?? ?? 55 56 57 48 83 EC 30
+### C_CSWeaponBase_GetRecoilOffset (code) client.dll 0x7cd820
+  collides with primary weapon_get_recoil_offset (code)
+  own resolve=raw needle=44 89 44 24 18 55 57 41 55 41 56
+  primary resolve=rel32 needle=E8 ?? ?? ?? ?? 48 8D 44 24 3C
+### pWeaponRecoilTable (data) client.dll 0x2215728
+  collides with primary weapon_recoil_data (data)
+  own resolve=riprel needle=4C 8D 05 ? ? ? ? 66 89 3B
+  primary resolve=riprel needle=48 8D 0D ?? ?? ?? ?? 48 8D 84 24 ?? ?? ?? ?? 41 B8 01 00 00 00
+### CvarGetNextIndex (code) tier0.dll 0x6ca00
+  collides with primary cvar_find_next (code)
+  own resolve=raw needle=40 53 55 56 41 56 41 57 48 83 EC ? 49 8B D8 48 8D B1 ? ? ? ? 4C 8B F2 48 8B E9 FF 15 ? ? ? ? 8B D0 39 46 ? 75 ? 66 FF 46 ? EB ? 8B 06 90 85 C0 75 ? B9 ? ? ? ? F0 0F B1 0E 75 ? 66 C7 46 ? ? ? 89 56 ? EB ? 48 8B CE E8 ? ? ? ? 41 BF ? ? ? ? 48 89 7C 24 ? 4C 89 6C 24 ? 66 41 3B DF 74 ? 41 BD ? ? ? ? 66 44 85 6D
+  primary resolve=raw needle=40 53 55 56 41 56 41 57 48 83 EC 30 49 8B D8
+### ParticleManagerGetter (code) client.dll 0x9e36e0
+  collides with primary Client_GetParticleManager (code)
+  own resolve=rel32 needle=E8 ? ? ? ? 4C 8B A6 ? ? ? ? 4C 8B F8 48 85 C0 0F 85
+  primary resolve=raw needle=48 8B 05 ? ? ? ? C3 ? ? ? ? ? ? ? ? 48 89 5C 24 ? 57 B8
+### Matchmaking_GetSearchTime (code) client.dll 0xfb7840
+  collides with primary StopMatchmaking (code)
+  own resolve=raw needle=40 53 48 83 EC 20 48 8B D9 FF 15 ? ? ? ? 2B 43 1C
+  primary resolve=raw needle=40 53 48 83 EC 20 48 8B D9 FF 15 ?? ?? ?? ?? 2B 43 1C 8B C8 48 B8 77 BE 9F 1A 2F DD 24 06
+### ExecuteClientCmd (code) engine2.dll 0x758d0
+  collides with primary Engine_RunCommand (code)
+  own resolve=raw needle=48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC ? ? ? ? 0F 29 70 D8 41 0F B6 E9
+  primary resolve=raw needle=48 8B C4 48 89 58 ? 48 89 68 ? 48 89 70 ? 57 41 56 41 57 48 81 EC ? ? ? ? 0F 29 70 ? 41 0F B6 E9
+### CSceneAnimatableObject_GeneratePrimitives (code) scenesystem.dll 0x7d7c0
+  collides with primary GeneratePrimitives_Static (code)
+  own resolve=raw needle=48 8B C4 48 89 58 20 4C 89 40 18 48 89 50 10
+  primary resolve=raw needle=48 8B C4 48 89 58 20 4C 89 40 18 48 89 50 10 48 89 48 08 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 44 0F 29 40
+### GeneratePrimitives (code) scenesystem.dll 0x78170
+  collides with primary GeneratePrimitives_Animated (code)
+  own resolve=raw needle=48 8B C4 48 89 58 08 48 89 50 10 55 56 57 41 54 41 55 41 56 41 57 48 81 EC
+  primary resolve=raw needle=48 8B C4 48 89 58 08 48 89 50 10 55 56 57 41 54 41 55 41 56 41 57 48 81 EC ? ? ? ? 44 0F 29 40 ? 33 F6
+### ClientModeShared_LevelInit (code) client.dll 0xb983f0
+  collides with primary LevelInit (code)
+  own resolve=raw needle=48 89 74 24 10 57 48 83 EC 30 48 8B 0D ? ? ? ? 48 8B FA
+  primary resolve=raw needle=48 89 74 24 ? 57 48 83 EC ? 48 8B 0D ? ? ? ? 48 8B FA
+### InvalidatePhysicsRecursive (code) client.dll 0x35ac10
+  collides with primary AnimTickUpdate (code)
+  own resolve=raw needle=89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41 57 48 8D AC 24 90 B3 FC FF
+  primary resolve=raw needle=89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41 57 48 8D AC 24 ?? ?? ?? ?? B8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 2B E0 4C 8B E9
+### ShouldDrawCrosshair (code) client.dll 0x82a300
+  collides with primary RenderCrosshair (code)
+  own resolve=raw needle=48 89 5C 24 08 57 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 85
+  primary resolve=raw needle=48 89 5C 24 08 57 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 85 C0 0F 84

@@ -1,5 +1,5 @@
 {
-  "count": 220,
+  "count": 237,
   "modules": {
     "animationsystem.dll": [
       {
@@ -300,10 +300,34 @@
         "rva": "0x2238320"
       },
       {
+        "hpp_name": "pCSGOInputInstance",
+        "kind": "signature",
+        "name": "pCSGOInputInstance",
+        "rva": "0x2576150"
+      },
+      {
+        "hpp_name": "pCSInventoryManager",
+        "kind": "signature",
+        "name": "pCSInventoryManager",
+        "rva": "0x24D3A60"
+      },
+      {
         "hpp_name": "pCvar",
         "kind": "signature",
         "name": "pCvar",
         "rva": "0x2797C38"
+      },
+      {
+        "hpp_name": "pDynamicLightManager",
+        "kind": "signature",
+        "name": "pDynamicLightManager",
+        "rva": "0x2555338"
+      },
+      {
+        "hpp_name": "pEconItemSystem",
+        "kind": "signature",
+        "name": "pEconItemSystem",
+        "rva": "0x25EF0B0"
       },
       {
         "hpp_name": "pEntityList",
@@ -366,6 +390,18 @@
         "rva": "0x25D0F68"
       },
       {
+        "hpp_name": "pInterpolationPhase",
+        "kind": "signature",
+        "name": "pInterpolationPhase",
+        "rva": "0x21BB0A8"
+      },
+      {
+        "hpp_name": "pInventoryCategoryTree",
+        "kind": "signature",
+        "name": "pInventoryCategoryTree",
+        "rva": "0x25EDE20"
+      },
+      {
         "hpp_name": "planted_c4",
         "kind": "signature",
         "name": "planted_c4",
@@ -378,6 +414,24 @@
         "rva": "0x2538008"
       },
       {
+        "hpp_name": "pMatchFramework",
+        "kind": "signature",
+        "name": "pMatchFramework",
+        "rva": "0x2797D50"
+      },
+      {
+        "hpp_name": "pMatchmakingReservation",
+        "kind": "signature",
+        "name": "pMatchmakingReservation",
+        "rva": "0x25774C8"
+      },
+      {
+        "hpp_name": "pMaterialManager",
+        "kind": "signature",
+        "name": "pMaterialManager",
+        "rva": "0x2797E90"
+      },
+      {
         "hpp_name": "pParticleManager",
         "kind": "signature",
         "name": "pParticleManager",
@@ -388,6 +442,18 @@
         "kind": "signature",
         "name": "pPrediction",
         "rva": "0x25605A0"
+      },
+      {
+        "hpp_name": "pPredictionPlayer",
+        "kind": "signature",
+        "name": "pPredictionPlayer",
+        "rva": "0x2551A68"
+      },
+      {
+        "hpp_name": "pPredictionRandomSeed",
+        "kind": "signature",
+        "name": "pPredictionRandomSeed",
+        "rva": "0x21BF2B0"
       },
       {
         "hpp_name": "prediction_player",
@@ -408,6 +474,12 @@
         "rva": "0x2546BC0"
       },
       {
+        "hpp_name": "pRenderGameSystem",
+        "kind": "signature",
+        "name": "pRenderGameSystem",
+        "rva": "0x23B8358"
+      },
+      {
         "hpp_name": "pResourceSystem",
         "kind": "signature",
         "name": "pResourceSystem",
@@ -424,6 +496,12 @@
         "kind": "signature",
         "name": "pUiEngine",
         "rva": "0x272EE40"
+      },
+      {
+        "hpp_name": "pUIInventory",
+        "kind": "signature",
+        "name": "pUIInventory",
+        "rva": "0x2526588"
       },
       {
         "hpp_name": "pViewMatrix",
@@ -454,6 +532,12 @@
         "kind": "signature",
         "name": "pWeaponC4",
         "rva": "0x24C4A90"
+      },
+      {
+        "hpp_name": "pWeaponRecoilTable",
+        "kind": "signature",
+        "name": "pWeaponRecoilTable",
+        "rva": "0x2215728"
       },
       {
         "hpp_name": "pWorldToProjectionMatrix",
@@ -763,6 +847,18 @@
         "kind": "signature",
         "name": "pBuildNumber",
         "rva": "0x61CFE8"
+      },
+      {
+        "hpp_name": "pFrameInputRing",
+        "kind": "signature",
+        "name": "pFrameInputRing",
+        "rva": "0x91D000"
+      },
+      {
+        "hpp_name": "pFrameInputRingIndex",
+        "kind": "signature",
+        "name": "pFrameInputRingIndex",
+        "rva": "0x91CCEC"
       },
       {
         "hpp_name": "pNetworkGameClient",
@@ -1235,6 +1331,12 @@
         "hpp_name": "light_data_queue",
         "kind": "signature",
         "name": "light_data_queue",
+        "rva": "0x921A28"
+      },
+      {
+        "hpp_name": "pSceneLightDataQueue",
+        "kind": "signature",
+        "name": "pSceneLightDataQueue",
         "rva": "0x921A28"
       },
       {

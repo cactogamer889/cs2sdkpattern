@@ -65,8 +65,12 @@ namespace offsets {
         constexpr std::ptrdiff_t local_player_controller = 0x2538008;
         constexpr std::ptrdiff_t material_manager = 0x2797E90;
         constexpr std::ptrdiff_t pCSGOInput = 0x2238320;
+        constexpr std::ptrdiff_t pCSGOInputInstance = 0x2576150;
+        constexpr std::ptrdiff_t pCSInventoryManager = 0x24D3A60;
         constexpr std::ptrdiff_t pClientMode = 0x2573EB0;
         constexpr std::ptrdiff_t pCvar = 0x2797C38;
+        constexpr std::ptrdiff_t pDynamicLightManager = 0x2555338;
+        constexpr std::ptrdiff_t pEconItemSystem = 0x25EF0B0;
         constexpr std::ptrdiff_t pEntityList = 0x2715818;
         constexpr std::ptrdiff_t pEntitySystem = 0x2546BC0;
         constexpr std::ptrdiff_t pGameEntitySystem = 0x2715818;
@@ -77,16 +81,26 @@ namespace offsets {
         constexpr std::ptrdiff_t pGlobalVariables = 0x222BE98;
         constexpr std::ptrdiff_t pGlowManager = 0x255CE60;
         constexpr std::ptrdiff_t pHudPanel = 0x25D0F68;
+        constexpr std::ptrdiff_t pInterpolationPhase = 0x21BB0A8;
+        constexpr std::ptrdiff_t pInventoryCategoryTree = 0x25EDE20;
         constexpr std::ptrdiff_t pLocalPlayerController = 0x2538008;
+        constexpr std::ptrdiff_t pMatchFramework = 0x2797D50;
+        constexpr std::ptrdiff_t pMatchmakingReservation = 0x25774C8;
+        constexpr std::ptrdiff_t pMaterialManager = 0x2797E90;
         constexpr std::ptrdiff_t pParticleManager = 0x22232F8;
         constexpr std::ptrdiff_t pPrediction = 0x25605A0;
+        constexpr std::ptrdiff_t pPredictionPlayer = 0x2551A68;
+        constexpr std::ptrdiff_t pPredictionRandomSeed = 0x21BF2B0;
+        constexpr std::ptrdiff_t pRenderGameSystem = 0x23B8358;
         constexpr std::ptrdiff_t pResourceSystem = 0x2797D10;
+        constexpr std::ptrdiff_t pUIInventory = 0x2526588;
         constexpr std::ptrdiff_t pUiEngine = 0x272EE40;
         constexpr std::ptrdiff_t pVPhys2World = 0x2223148;
         constexpr std::ptrdiff_t pViewMatrix = 0x2566910;
         constexpr std::ptrdiff_t pViewRender = 0x2565D20;
         constexpr std::ptrdiff_t pViewToProjectionMatrix = 0x25668D0;
         constexpr std::ptrdiff_t pWeaponC4 = 0x24C4A90;
+        constexpr std::ptrdiff_t pWeaponRecoilTable = 0x2215728;
         constexpr std::ptrdiff_t pWorldToProjectionMatrix = 0x2566910;
         constexpr std::ptrdiff_t particle_manager = 0x22232F8;
         constexpr std::ptrdiff_t planted_c4 = 0x24C88D0;
@@ -147,6 +161,8 @@ namespace offsets {
         constexpr std::ptrdiff_t frame_input_ring_base = 0x91D000;
         constexpr std::ptrdiff_t frame_input_ring_idx = 0x91CCEC;
         constexpr std::ptrdiff_t pBuildNumber = 0x61CFE8;
+        constexpr std::ptrdiff_t pFrameInputRing = 0x91D000;
+        constexpr std::ptrdiff_t pFrameInputRingIndex = 0x91CCEC;
         constexpr std::ptrdiff_t pNetworkGameClient = 0x91AFC0;
         constexpr std::ptrdiff_t pPVSManager = 0x6236A0;
         constexpr std::ptrdiff_t pWindowHeight = 0x91F334;
@@ -239,6 +255,7 @@ namespace offsets {
         constexpr std::ptrdiff_t SceneUtils_001 = 0x676760;
         constexpr std::ptrdiff_t draw_scene_object = 0x5E4670;
         constexpr std::ptrdiff_t light_data_queue = 0x921A28;
+        constexpr std::ptrdiff_t pSceneLightDataQueue = 0x921A28;
     }
     namespace schemasystem {
         constexpr std::ptrdiff_t SchemaSystem_001 = 0x76710;

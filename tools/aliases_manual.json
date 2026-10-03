@@ -1,181 +1,541 @@
 {
- "_comment": "Manual alias decisions for harvest rows the auto-resolver dropped (ambiguous or no name match). Rows: our_name (must match a Pattern.name exactly) <- alias (search term). No cheat-source citations, bare names only.",
- "aliases": [
-  {
-   "our_name": "DrawOverHead",
-   "alias": "draw_overhead"
-  },
-  {
-   "our_name": "DrawOverhead",
-   "alias": "draw_overhead"
-  },
-  {
-   "our_name": "C_CSWeaponBaseGun_GetInaccuracy",
-   "alias": "get_inaccuracy"
-  },
-  {
-   "our_name": "GetInaccuracy",
-   "alias": "get_inaccuracy"
-  },
-  {
-   "our_name": "HandleBulletPenetration",
-   "alias": "handle_bullet_penetration"
-  },
-  {
-   "our_name": "HandleBulletPenetration_v2",
-   "alias": "handle_bullet_penetration"
-  },
-  {
-   "our_name": "HandleBulletPenetration",
-   "alias": "oHandleBulletPenetration"
-  },
-  {
-   "our_name": "HandleBulletPenetration_v2",
-   "alias": "oHandleBulletPenetration"
-  },
-  {
-   "our_name": "C_BaseEntity_ProcessInterpolatedList",
-   "alias": "process_interpolated_list"
-  },
-  {
-   "our_name": "ProcessInterpolatedList",
-   "alias": "process_interpolated_list"
-  },
-  {
-   "our_name": "SetBodyGroup",
-   "alias": "set_bodygroup"
-  },
-  {
-   "our_name": "SetBodygroup",
-   "alias": "set_bodygroup"
-  },
-  {
-   "our_name": "SetBodygroup",
-   "alias": "SetBodyGroup"
-  },
-  {
-   "our_name": "SetViewAngle",
-   "alias": "set_view_angles"
-  },
-  {
-   "our_name": "SetViewAngles",
-   "alias": "set_view_angles"
-  },
-  {
-   "our_name": "global_vars",
-   "alias": "GlobalVars"
-  },
-  {
-   "our_name": "UpdateGlobalVars",
-   "alias": "GlobalVars"
-  },
-  {
-   "our_name": "global_vars",
-   "alias": "I::GlobalVars"
-  },
-  {
-   "our_name": "pCSGOInput",
-   "alias": "csgo_input"
-  },
-  {
-   "our_name": "CCSGOInput_ProcessInput",
-   "alias": "csgo_input"
-  },
-  {
-   "our_name": "ccsgoinput_store_sample",
-   "alias": "csgo_input"
-  },
-  {
-   "our_name": "ccsgoinput_get_sample",
-   "alias": "csgo_input"
-  },
-  {
-   "our_name": "CNmClip_GetPose",
-   "alias": "ClipGetPose"
-  },
-  {
-   "our_name": "Kv3SetString",
-   "alias": "KvSetString"
-  },
-  {
-   "our_name": "CreateResourceManifest",
-   "alias": "ManifestCreate"
-  },
-  {
-   "our_name": "DestroyResourceManifest",
-   "alias": "ManifestDestroy"
-  },
-  {
-   "our_name": "AddSearchPath",
-   "alias": "FsAddSearchPath"
-  },
-  {
-   "our_name": "SetSequence",
-   "alias": "SetEntityAnimation"
-  },
-  {
-   "our_name": "pResourceSystem",
-   "alias": "ResSystemCall"
-  },
-  {
-   "our_name": "Kv3Dtor",
-   "alias": "KvDtor"
-  },
-  {
-   "our_name": "Kv3Find",
-   "alias": "KvFind"
-  },
-  {
-   "our_name": "GetSpawnGroup",
-   "alias": "SpawnGroupCall"
-  },
-  {
-   "our_name": "CCSPlayer_MovementServices_CheckJumpButton",
-   "alias": "LegacyJumpGate"
-  },
-  {
-   "our_name": "DoJump",
-   "alias": "LegacyJumpApply"
-  },
-  {
-   "our_name": "CAM_Think",
-   "alias": "CamThink"
-  },
-  {
-   "our_name": "GetSurfaceData",
-   "alias": "GameTraceGetSurfaceData"
-  },
-  {
-   "our_name": "CheckParameters",
-   "alias": "MovementSpeedReader"
-  },
-  {
-   "our_name": "CCSWeaponBase_GetInaccuracy",
-   "alias": "InaccuracyReader"
-  },
-  {
-   "our_name": "CBufferStringInit",
-   "alias": "ResNameSet"
-  },
-  {
-   "our_name": "Kv3Ctor",
-   "alias": "KvCtor"
-  },
-  {
-   "our_name": "QueueSpawnEntity",
-   "alias": "QueueSpawn"
-  },
-  {
-   "our_name": "ExecuteQueuedCreation",
-   "alias": "ExecQueued"
-  },
-  {
-   "our_name": "remove_entity",
-   "alias": "UtilRemove"
-  },
-  {
-   "our_name": "IsManifestLoaded",
-   "alias": "ManifestLoaded"
-  }
- ]
+  "_comment": "Manual alias decisions for harvest rows the auto-resolver dropped (ambiguous or no name match). Rows: our_name (must match a Pattern.name exactly) <- alias (search term). No cheat-source citations, bare names only.",
+  "aliases": [
+    {
+      "our_name": "DrawOverHead",
+      "alias": "draw_overhead"
+    },
+    {
+      "our_name": "DrawOverhead",
+      "alias": "draw_overhead"
+    },
+    {
+      "our_name": "C_CSWeaponBaseGun_GetInaccuracy",
+      "alias": "get_inaccuracy"
+    },
+    {
+      "our_name": "GetInaccuracy",
+      "alias": "get_inaccuracy"
+    },
+    {
+      "our_name": "HandleBulletPenetration",
+      "alias": "handle_bullet_penetration"
+    },
+    {
+      "our_name": "HandleBulletPenetration_v2",
+      "alias": "handle_bullet_penetration"
+    },
+    {
+      "our_name": "HandleBulletPenetration",
+      "alias": "oHandleBulletPenetration"
+    },
+    {
+      "our_name": "HandleBulletPenetration_v2",
+      "alias": "oHandleBulletPenetration"
+    },
+    {
+      "our_name": "C_BaseEntity_ProcessInterpolatedList",
+      "alias": "process_interpolated_list"
+    },
+    {
+      "our_name": "ProcessInterpolatedList",
+      "alias": "process_interpolated_list"
+    },
+    {
+      "our_name": "SetBodyGroup",
+      "alias": "set_bodygroup"
+    },
+    {
+      "our_name": "SetBodygroup",
+      "alias": "set_bodygroup"
+    },
+    {
+      "our_name": "SetBodygroup",
+      "alias": "SetBodyGroup"
+    },
+    {
+      "our_name": "SetViewAngle",
+      "alias": "set_view_angles"
+    },
+    {
+      "our_name": "SetViewAngles",
+      "alias": "set_view_angles"
+    },
+    {
+      "our_name": "global_vars",
+      "alias": "GlobalVars"
+    },
+    {
+      "our_name": "UpdateGlobalVars",
+      "alias": "GlobalVars"
+    },
+    {
+      "our_name": "global_vars",
+      "alias": "I::GlobalVars"
+    },
+    {
+      "our_name": "pCSGOInput",
+      "alias": "csgo_input"
+    },
+    {
+      "our_name": "CCSGOInput_ProcessInput",
+      "alias": "csgo_input"
+    },
+    {
+      "our_name": "ccsgoinput_store_sample",
+      "alias": "csgo_input"
+    },
+    {
+      "our_name": "ccsgoinput_get_sample",
+      "alias": "csgo_input"
+    },
+    {
+      "our_name": "CNmClip_GetPose",
+      "alias": "ClipGetPose"
+    },
+    {
+      "our_name": "Kv3SetString",
+      "alias": "KvSetString"
+    },
+    {
+      "our_name": "CreateResourceManifest",
+      "alias": "ManifestCreate"
+    },
+    {
+      "our_name": "DestroyResourceManifest",
+      "alias": "ManifestDestroy"
+    },
+    {
+      "our_name": "AddSearchPath",
+      "alias": "FsAddSearchPath"
+    },
+    {
+      "our_name": "SetSequence",
+      "alias": "SetEntityAnimation"
+    },
+    {
+      "our_name": "pResourceSystem",
+      "alias": "ResSystemCall"
+    },
+    {
+      "our_name": "Kv3Dtor",
+      "alias": "KvDtor"
+    },
+    {
+      "our_name": "Kv3Find",
+      "alias": "KvFind"
+    },
+    {
+      "our_name": "GetSpawnGroup",
+      "alias": "SpawnGroupCall"
+    },
+    {
+      "our_name": "CCSPlayer_MovementServices_CheckJumpButton",
+      "alias": "LegacyJumpGate"
+    },
+    {
+      "our_name": "DoJump",
+      "alias": "LegacyJumpApply"
+    },
+    {
+      "our_name": "CAM_Think",
+      "alias": "CamThink"
+    },
+    {
+      "our_name": "GetSurfaceData",
+      "alias": "GameTraceGetSurfaceData"
+    },
+    {
+      "our_name": "CheckParameters",
+      "alias": "MovementSpeedReader"
+    },
+    {
+      "our_name": "CCSWeaponBase_GetInaccuracy",
+      "alias": "InaccuracyReader"
+    },
+    {
+      "our_name": "CBufferStringInit",
+      "alias": "ResNameSet"
+    },
+    {
+      "our_name": "Kv3Ctor",
+      "alias": "KvCtor"
+    },
+    {
+      "our_name": "QueueSpawnEntity",
+      "alias": "QueueSpawn"
+    },
+    {
+      "our_name": "ExecuteQueuedCreation",
+      "alias": "ExecQueued"
+    },
+    {
+      "our_name": "remove_entity",
+      "alias": "UtilRemove"
+    },
+    {
+      "our_name": "IsManifestLoaded",
+      "alias": "ManifestLoaded"
+    },
+    {
+      "our_name": "AutowallInit",
+      "alias": "C_BaseModelEntity_UpdateOnRemove"
+    },
+    {
+      "our_name": "CAM_ThinkReturn",
+      "alias": "ThinkReturn"
+    },
+    {
+      "our_name": "CBaseEntity_TakeDamageOld",
+      "alias": "TakeDamageOld"
+    },
+    {
+      "our_name": "CCSGO_HudChat_OnSayText2",
+      "alias": "HudChat_OnSayText2"
+    },
+    {
+      "our_name": "CCSPlayer_MovementServices_CheckJumpButton",
+      "alias": "MovementServices_CheckJumpButton"
+    },
+    {
+      "our_name": "CCSPlayer_QueueForceSubtickMove",
+      "alias": "QueueForceSubtickMove"
+    },
+    {
+      "our_name": "CCSPlayer_RunCommand_Context",
+      "alias": "RunCommand_Context"
+    },
+    {
+      "our_name": "CCSPlayer_ThirdPersonReset",
+      "alias": "ThirdPersonReset"
+    },
+    {
+      "our_name": "CCSPlayerInventory_GetItemInLoadout",
+      "alias": "GetItemInLoadout"
+    },
+    {
+      "our_name": "CEconItemSchema_GetAttributeDefinitionByName",
+      "alias": "GetAttributeDefinitionByName"
+    },
+    {
+      "our_name": "CEconItemView_GetCustomPaintKitIndex",
+      "alias": "GetCustomPaintKitIndex"
+    },
+    {
+      "our_name": "CEntitySystem_QueuePostDataUpdates",
+      "alias": "QueuePostDataUpdates"
+    },
+    {
+      "our_name": "CGameSceneNode_BuildBoneMergeWork",
+      "alias": "BuildBoneMergeWork"
+    },
+    {
+      "our_name": "CGameSceneNode_PerformBatchedInvalidatePhysicsRecursive",
+      "alias": "PerformBatchedInvalidatePhysicsRecursive"
+    },
+    {
+      "our_name": "CGlowProperty_OnGlowTypeChanged",
+      "alias": "OnGlowTypeChanged"
+    },
+    {
+      "our_name": "CLoopModeGame_OnPostDataUpdate",
+      "alias": "OnPostDataUpdate"
+    },
+    {
+      "our_name": "CPlantedC4_StartDefuse",
+      "alias": "StartDefuse"
+    },
+    {
+      "our_name": "CreateParticleEffect",
+      "alias": "Particles_SetControlPointPosition"
+    },
+    {
+      "our_name": "CSkeletonInstance_OnBodyGroupChoiceChanged",
+      "alias": "OnBodyGroupChoiceChanged"
+    },
+    {
+      "our_name": "CSkeletonInstance_OnSkeletonModelChanged",
+      "alias": "OnSkeletonModelChanged"
+    },
+    {
+      "our_name": "CSkeletonInstance_PostDataUpdate",
+      "alias": "PostDataUpdate"
+    },
+    {
+      "our_name": "CSkeletonInstance_SetMaterialGroup",
+      "alias": "SetMaterialGroup"
+    },
+    {
+      "our_name": "CUserCmd_ParseSubtickDuration",
+      "alias": "ParseSubtickDuration"
+    },
+    {
+      "our_name": "CUserCmd_ParseSubtickFraction",
+      "alias": "ParseSubtickFraction"
+    },
+    {
+      "our_name": "CUtlVector_CompositeMaterialInput_AddToTail",
+      "alias": "CompositeMaterialInput_AddToTail"
+    },
+    {
+      "our_name": "DrawOverHead",
+      "alias": "IsRenderingEnabledForSlot"
+    },
+    {
+      "our_name": "DrawViewPunch2",
+      "alias": "CalcLocalPlayerView"
+    },
+    {
+      "our_name": "SetupCmd",
+      "alias": "GetUserCmdSequence"
+    },
+    {
+      "our_name": "UnlockInventory",
+      "alias": "IsInventoryUnlocked"
+    },
+    {
+      "our_name": "EconItemViewRemoveAttribute",
+      "alias": "C_EconItemView_RemoveAttribute"
+    },
+    {
+      "our_name": "CGameClient_ClientCommand",
+      "alias": "ClientCommand"
+    },
+    {
+      "our_name": "CGameEventSystem_PostEventAbstract",
+      "alias": "PostEventAbstract"
+    },
+    {
+      "our_name": "CHLTVClient_SendSnapshot",
+      "alias": "SendSnapshot"
+    },
+    {
+      "our_name": "CHostStateMgr_HostStateRequest_Start",
+      "alias": "HostStateRequest_Start"
+    },
+    {
+      "our_name": "CInputService_ProcessConVar",
+      "alias": "ProcessConVar"
+    },
+    {
+      "our_name": "CNetworkGameClient_InternalProcessPacketEntities",
+      "alias": "InternalProcessPacketEntities"
+    },
+    {
+      "our_name": "CNetworkGameClient_ProcessTick",
+      "alias": "ProcessTick"
+    },
+    {
+      "our_name": "CNetworkGameClientBase_ForceDemoRecordingFullUpdateAfterNextDeltaPacket",
+      "alias": "ForceDemoRecordingFullUpdateAfterNextDeltaPacket"
+    },
+    {
+      "our_name": "CNetworkStringTableContainer_CreateStringTable",
+      "alias": "CreateStringTable"
+    },
+    {
+      "our_name": "CNetworkStringTableContainer_WriteUpdateMessageAtTick",
+      "alias": "WriteUpdateMessageAtTick"
+    },
+    {
+      "our_name": "CInputSystem_AttachToWindow",
+      "alias": "AttachToWindow"
+    },
+    {
+      "our_name": "CMaterial2_GetMode",
+      "alias": "GetMode"
+    },
+    {
+      "our_name": "CMaterialLayer_BuildPassCommandData",
+      "alias": "BuildPassCommandData"
+    },
+    {
+      "our_name": "CMaterialSystem2_DynamicShaderCompile_ReloadAndSync",
+      "alias": "DynamicShaderCompile_ReloadAndSync"
+    },
+    {
+      "our_name": "prepare_scene_material",
+      "alias": "GetFloatParam"
+    },
+    {
+      "our_name": "CNetChan_SendNetMessage",
+      "alias": "SendNetMessage"
+    },
+    {
+      "our_name": "CNetworkSystem_RegisterNetMessageHandlerAbstract",
+      "alias": "RegisterNetMessageHandlerAbstract"
+    },
+    {
+      "our_name": "CUIEngine_DispatchEvent",
+      "alias": "DispatchEvent"
+    },
+    {
+      "our_name": "CUIEngine_RunFrame",
+      "alias": "RunFrame"
+    },
+    {
+      "our_name": "CParticleSystemMgr_CreateParticleCollection",
+      "alias": "CreateParticleCollection"
+    },
+    {
+      "our_name": "CParticleSystemMgr_FindParticleSystem",
+      "alias": "FindParticleSystem"
+    },
+    {
+      "our_name": "CSceneSystem_CreateStaticShape",
+      "alias": "CreateStaticShape"
+    },
+    {
+      "our_name": "CSceneSystem_DeleteObjectForReal",
+      "alias": "DeleteObjectForReal"
+    },
+    {
+      "our_name": "CSchemaSystem_InstallSchemaBindings",
+      "alias": "InstallSchemaBindings"
+    },
+    {
+      "our_name": "CSchemaSystem_RegisterModuleAndBuiltins",
+      "alias": "RegisterModuleAndBuiltins"
+    },
+    {
+      "our_name": "CSchemaSystem_VerifySchemaBindingConsistency",
+      "alias": "VerifySchemaBindingConsistency"
+    },
+    {
+      "our_name": "CAttributeList_SetOrAddAttributeValueByName",
+      "alias": "SetOrAddAttributeValueByName"
+    },
+    {
+      "our_name": "CBaseEntity_DispatchSpawn",
+      "alias": "DispatchSpawn"
+    },
+    {
+      "our_name": "CBaseEntity_EmitSoundFilter",
+      "alias": "EmitSoundFilter"
+    },
+    {
+      "our_name": "CBaseEntity_EmitSoundParams",
+      "alias": "EmitSoundParams"
+    },
+    {
+      "our_name": "CBaseEntity_SetMoveType",
+      "alias": "SetMoveType"
+    },
+    {
+      "our_name": "CBaseFilter_InputTestActivator",
+      "alias": "InputTestActivator"
+    },
+    {
+      "our_name": "CBasePlayerController_SetPawn",
+      "alias": "SetPawn"
+    },
+    {
+      "our_name": "CBasePlayerPawn_GetEyeAngles",
+      "alias": "GetEyeAngles"
+    },
+    {
+      "our_name": "CBasePlayerPawn_RemovePlayerItem",
+      "alias": "RemovePlayerItem"
+    },
+    {
+      "our_name": "CBaseTrigger_EndTouch",
+      "alias": "EndTouch"
+    },
+    {
+      "our_name": "CBaseTrigger_StartTouch",
+      "alias": "StartTouch"
+    },
+    {
+      "our_name": "CCSPlayer_WeaponServices_CanUse",
+      "alias": "WeaponServices_CanUse"
+    },
+    {
+      "our_name": "CCSPlayer_WeaponServices_EquipWeapon",
+      "alias": "WeaponServices_EquipWeapon"
+    },
+    {
+      "our_name": "CEntityIdentity_SetEntityName",
+      "alias": "SetEntityName"
+    },
+    {
+      "our_name": "CEntityIOOutput_FireOutputInternal",
+      "alias": "FireOutputInternal"
+    },
+    {
+      "our_name": "CGameEntitySystem_FindEntityByClassName",
+      "alias": "FindEntityByClassName"
+    },
+    {
+      "our_name": "CGameEntitySystem_FindEntityByName",
+      "alias": "FindEntityByName"
+    },
+    {
+      "our_name": "CGamePlayerEquip_InputTriggerForActivatedPlayer",
+      "alias": "InputTriggerForActivatedPlayer"
+    },
+    {
+      "our_name": "CGamePlayerEquip_InputTriggerForAllPlayers",
+      "alias": "InputTriggerForAllPlayers"
+    },
+    {
+      "our_name": "CTriggerGravity_GravityTouch",
+      "alias": "GravityTouch"
+    },
+    {
+      "our_name": "IGameSystem_InitAllSystems_pFirst",
+      "alias": "InitAllSystems_pFirst"
+    },
+    {
+      "our_name": "IGameSystem_LoopDestroyAllSystems_s_GameSystems",
+      "alias": "LoopDestroyAllSystems_s_GameSystems"
+    },
+    {
+      "our_name": "IGameSystem_LoopPostInitAllSystems_pEventDispatcher",
+      "alias": "LoopPostInitAllSystems_pEventDispatcher"
+    },
+    {
+      "our_name": "CSosOperatorSystem_StartSoundEvent",
+      "alias": "StartSoundEvent"
+    },
+    {
+      "our_name": "UtlBuffer",
+      "alias": "CBufferString_Purge"
+    },
+    {
+      "our_name": "CGameEntitySystem_GetLocalPlayerController",
+      "alias": "GetLocalPlayerController"
+    },
+    {
+      "our_name": "CEconItemSchema_GetAttributeDefinitionInterface",
+      "alias": "GetAttributeDefinitionInterface"
+    },
+    {
+      "our_name": "IGameEvent_GetName",
+      "alias": "GetName"
+    },
+    {
+      "our_name": "IGameEvent_GetInt64",
+      "alias": "GetInt64"
+    },
+    {
+      "our_name": "IGameEvent_GetPlayerController",
+      "alias": "GetPlayerController"
+    },
+    {
+      "our_name": "IGameEvent_GetString",
+      "alias": "GetString"
+    },
+    {
+      "our_name": "IGameEvent_SetString",
+      "alias": "SetString"
+    },
+    {
+      "our_name": "GetCUserCmdTick",
+      "alias": "GetEntityIndex"
+    },
+    {
+      "our_name": "CEconItem_SerializeToProtoBufItem",
+      "alias": "SerializeToProtoBufItem"
+    }
+  ]
 }

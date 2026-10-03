@@ -7139,6 +7139,1033 @@ Pattern {
         prototype: "",
         // n=1 @0x35AC10 (client.dll) — distinct name, own row per user (NOT an AnimTickUpdate alias); both needles n=1 at 0x35AC10 (concrete vs wildcard-prologue), kept separate deliberately
     },
+    // ==== attached patterns.json cross-ref (2026-10-02, 114 verified on disk 14188) ====
+    Pattern {
+        name: "AddInputHistoryEntry",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 40 4C 8B 51 38",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall AddInputHistoryEntry(__int64 a1, __int64 a2, unsigned __int8 a3, __int64 a4, int a5, __int64 a6)",
+        // verified disk 14188: raw=0xCDEC40 final=0xCDEC40 n=1
+    },
+    Pattern {
+        name: "AddKeychainEntity",
+        module: "client.dll",
+        needle: "44 88 44 24 18 48 89 54 24 10 48 89 4C 24 08 55",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "char __fastcall AddKeychainEntity(__int64 *a1, __int64 *a2, char a3)",
+        // verified disk 14188: raw=0x800AE0 final=0x800AE0 n=1
+    },
+    Pattern {
+        name: "BuildTemplateMaterialFromFile",
+        module: "client.dll",
+        needle: "48 89 4C 24 08 55 53 41 55 41 56 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B F1",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "CKeyValues_Data *__fastcall BuildTemplateMaterialFromFile(const char *a1)",
+        // verified disk 14188: raw=0x14C9240 final=0x14C9240 n=1
+    },
+    Pattern {
+        name: "CCSGOInputHistoryEntryPB_New",
+        module: "client.dll",
+        needle: "E8 ? ? ? ? 48 8B D0 48 8D 4E 28",
+        resolve: REL32_1,
+        extra_off: 0,
+        prototype: "__int64 __fastcall CCSGOInputHistoryEntryPB_New(__int64 a1)",
+        // verified disk 14188: raw=0xCDEC90 final=0x7B18D0 n=1
+    },
+    Pattern {
+        name: "CDynamicLightManager_Alloc",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 41 8B D8",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall CDynamicLightManager_Alloc(__int64 a1, unsigned int a2, int a3)",
+        // verified disk 14188: raw=0xAE5150 final=0xAE5150 n=1
+    },
+    Pattern {
+        name: "CInButtonStatePB_New",
+        module: "client.dll",
+        needle: "E8 ? ? ? ? 49 89 45 38 44 8B CB",
+        resolve: REL32_1,
+        extra_off: 0,
+        prototype: "_QWORD *__fastcall CInButtonStatePB_New(__int64 a1)",
+        // verified disk 14188: raw=0x4F8D8F final=0x4F7170 n=1
+    },
+    Pattern {
+        name: "C_BaseEntity_PostNetworkDataReceived",
+        module: "client.dll",
+        needle: "48 89 5C 24 10 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B F1",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall C_BaseEntity_PostNetworkDataReceived(__int64 a1)",
+        // verified disk 14188: raw=0xBE8620 final=0xBE8620 n=1
+    },
+    Pattern {
+        name: "C_BaseEntity_UpdateSubclass",
+        module: "client.dll",
+        needle: "4C 8B DC 53 48 81 EC ? ? ? ? 48 8B 41 10",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall C_BaseEntity_UpdateSubclass(_QWORD *a1)",
+        // verified disk 14188: raw=0x208C20 final=0x208C20 n=1
+    },
+    Pattern {
+        name: "C_BaseModelEntity_SetBodygroupByName",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 41 8B F8 48 8B F2 48 8B D9 E8",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall C_BaseModelEntity_SetBodygroupByName(__int64 a1, __int64 a2, int a3)",
+        // verified disk 14188: raw=0x9634C0 final=0x9634C0 n=1
+    },
+    Pattern {
+        name: "C_CSPlayerPawn_GetAimPunch",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 55 56 57 48 8D 6C 24 B9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall C_CSPlayerPawn_GetAimPunch(__int64 a1, __int64 a2)",
+        // verified disk 14188: raw=0x8533C0 final=0x8533C0 n=1
+    },
+    Pattern {
+        name: "C_CSPlayerPawn_GetAimPunchAtTick",
+        module: "client.dll",
+        needle: "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 70 48 8B D9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall C_CSPlayerPawn_GetAimPunchAtTick(__int64 a1, __int64 a2, __int64 a3, int a4)",
+        // verified disk 14188: raw=0x852BD0 final=0x852BD0 n=1
+    },
+    Pattern {
+        name: "C_CSPlayerPawn_GetInterpolatedShootPosition",
+        module: "client.dll",
+        needle: "40 55 56 41 56 48 81 EC ? ? ? ? 48 8B 05",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "float *__fastcall C_CSPlayerPawn_GetInterpolatedShootPosition(__int64 a1, float *a2, float *a3)",
+        // verified disk 14188: raw=0x903C20 final=0x903C20 n=1
+    },
+    Pattern {
+        name: "C_CSWeaponBase_GetModelPath",
+        module: "client.dll",
+        needle: "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall C_CSWeaponBase_GetModelPath(__int64 a1)",
+        // verified disk 14188: raw=0x118C620 final=0x118C620 n=1
+    },
+    Pattern {
+        name: "C_CSWeaponBase_GetRecoilOffset",
+        module: "client.dll",
+        needle: "44 89 44 24 18 55 57 41 55 41 56",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "_DWORD *__fastcall C_CSWeaponBase_GetRecoilOffset(__int64 a1, __int64 a2, int a3, char a4, _DWORD *a5, _DWORD *a6)",
+        // verified disk 14188: raw=0x7CD820 final=0x7CD820 n=1
+    },
+    Pattern {
+        name: "C_CSWeaponBase_GetViewModel",
+        module: "client.dll",
+        needle: "40 53 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 83 BB ? ? ? ? 00 74 ? 48 8B 03",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall C_CSWeaponBase_GetViewModel(_QWORD *a1)",
+        // verified disk 14188: raw=0xB062B0 final=0xB062B0 n=1
+    },
+    Pattern {
+        name: "C_CSWeaponBase_ReloadCustomEconVisuals",
+        module: "client.dll",
+        needle: "48 89 5C 24 20 55 48 8D 6C 24 A9 48 81 EC ? ? ? ? 80 B9 ? ? ? ? 00",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall C_CSWeaponBase_ReloadCustomEconVisuals(__int64 a1)",
+        // verified disk 14188: raw=0x805940 final=0x805940 n=1
+    },
+    Pattern {
+        name: "C_CSWeaponBase_UpdateAccuracyPenalty",
+        module: "client.dll",
+        needle: "40 57 41 56 48 83 EC 68 48 8B F9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "_DWORD *__fastcall C_CSWeaponBase_UpdateAccuracyPenalty(unsigned int *a1)",
+        // verified disk 14188: raw=0x8283F0 final=0x8283F0 n=1
+    },
+    Pattern {
+        name: "C_EconItemView_GetCustomName",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 57 48 83 EC 20 48 83 B9 ? ? ? ? 00 0F B6 FA",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall C_EconItemView_GetCustomName(__int64 a1, unsigned __int8 a2)",
+        // verified disk 14188: raw=0x118B330 final=0x118B330 n=1
+    },
+    Pattern {
+        name: "C_EconItemView_InvalidateDescription",
+        module: "client.dll",
+        needle: "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8D B9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall C_EconItemView_InvalidateDescription(__int64 a1)",
+        // verified disk 14188: raw=0x1199730 final=0x1199730 n=1
+    },
+    Pattern {
+        name: "C_EconItemView_SetAttribute",
+        module: "client.dll",
+        needle: "40 53 48 83 EC 20 48 8B D9 48 81 C1 ? ? ? ? E8 ? ? ? ? 48 8B CB 48 83 C4 20",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall C_EconItemView_SetAttribute(__int64 a1)",
+        // verified disk 14188: raw=0x119DC00 final=0x119DC00 n=1
+    },
+    Pattern {
+        name: "C_Inferno_SynchronizeDrawables",
+        module: "client.dll",
+        needle: "48 8B C4 53 55 57 41 57 48 81 EC",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall C_Inferno_SynchronizeDrawables(__int64 a1)",
+        // verified disk 14188: raw=0xD4EE60 final=0xD4EE60 n=1
+    },
+    Pattern {
+        name: "ClientModeShared_LevelInit",
+        module: "client.dll",
+        needle: "48 89 74 24 10 57 48 83 EC 30 48 8B 0D ? ? ? ? 48 8B FA",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall ClientModeShared_LevelInit(__int64 a1, __int64 a2)",
+        // verified disk 14188: raw=0xB983F0 final=0xB983F0 n=1
+    },
+    Pattern {
+        name: "ClientModeShared_LevelShutdown",
+        module: "client.dll",
+        needle: "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 45 33 C9 45 33 C0 48 8B 01 FF 50 30 48 85 C0 74 ? 48 8B 0D ? ? ? ? 48 8B D0 4C 8B 01 41 FF 50 40 48 83 C4 28",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 ClientModeShared_LevelShutdown()",
+        // verified disk 14188: raw=0xB984F0 final=0xB984F0 n=1
+    },
+    Pattern {
+        name: "CreateEconItemView",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 40 0F B7 FA",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall CreateEconItemView(__int64 a1, unsigned __int16 a2, unsigned int a3, unsigned __int8 a4, char a5)",
+        // verified disk 14188: raw=0x114FED0 final=0x114FED0 n=1
+    },
+    Pattern {
+        name: "GetBoneIndex",
+        module: "client.dll",
+        needle: "44 8B 42 08 48 8B 12 E9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall GetBoneIndex(__int64 a1, __int64 a2)",
+        // verified disk 14188: raw=0x176F810 final=0x176F810 n=1
+    },
+    Pattern {
+        name: "GetFloat",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B 01 48 8B DA",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall GetFloat(__int64 a1, _BYTE *a2)",
+        // verified disk 14188: raw=0xBA8E40 final=0xBA8E40 n=1
+    },
+    Pattern {
+        name: "GetGameTimeOrCurrent",
+        module: "client.dll",
+        needle: "40 53 48 83 EC 20 48 8B D9 85 D2 74 ? 48 8B 05 ? ? ? ? F3 0F 10 48 30",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "_DWORD *__fastcall GetGameTimeOrCurrent(_DWORD *a1, int a2)",
+        // verified disk 14188: raw=0x75E000 final=0x75E000 n=1
+    },
+    Pattern {
+        name: "GetGlowColor",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B F2 48 8B F9 48 8B 54 24 28",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall GetGlowColor(__int64 a1, float *a2)",
+        // verified disk 14188: raw=0xBA9000 final=0xBA9000 n=1
+    },
+    Pattern {
+        name: "GetItemDefinitionByIndex",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 89 54 24 38",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall GetItemDefinitionByIndex(__int64 a1, int a2, char a3)",
+        // verified disk 14188: raw=0x112C8A0 final=0x112C8A0 n=1
+    },
+    Pattern {
+        name: "GetItemSchema",
+        module: "client.dll",
+        needle: "E8 ? ? ? ? 45 33 E4 41 BD",
+        resolve: REL32_1,
+        extra_off: 0,
+        prototype: "__int64 GetItemSchema()",
+        // verified disk 14188: raw=0x7B6D8B final=0x118B3F0 n=1
+    },
+    Pattern {
+        name: "GetItems",
+        module: "client.dll",
+        needle: "48 85 C9 0F 84 ? ? ? ? 57 41 57",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall GetItems(__int64 a1, int *a2)",
+        // verified disk 14188: raw=0xFE3D20 final=0xFE3D20 n=1
+    },
+    Pattern {
+        name: "GetLootListByName",
+        module: "client.dll",
+        needle: "48 89 5C 24 10 57 48 83 EC 20 48 8B D9 48 89 54 24 30",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall GetLootListByName(__int64 a1, __int64 a2, int *a3)",
+        // verified disk 14188: raw=0x112E270 final=0x112E270 n=1
+    },
+    Pattern {
+        name: "GetPersonaLevel",
+        module: "client.dll",
+        needle: "48 83 EC 28 8B 05 ? ? ? ? C1 E8 0D",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 GetPersonaLevel()",
+        // verified disk 14188: raw=0x106CD90 final=0x106CD90 n=1
+    },
+    Pattern {
+        name: "GetPlayerPawn",
+        module: "client.dll",
+        needle: "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D 6C 24 B0 48 81 EC ? ? ? ? 33 C0",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall GetPlayerPawn(__int64 *a1, const char **a2)",
+        // verified disk 14188: raw=0x9E82F0 final=0x9E82F0 n=1
+    },
+    Pattern {
+        name: "GetTransformsForHitboxList",
+        module: "client.dll",
+        needle: "48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC ? ? ? ? 49 63 30 4D 8B E0 48 8B EA 48 8B D9 85 F6",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "char __fastcall GetTransformsForHitboxList(__int64 a1, __int64 a2, int *a3)",
+        // verified disk 14188: raw=0xAB0960 final=0xAB0960 n=1
+    },
+    Pattern {
+        name: "GetWorldGroupHandle",
+        module: "client.dll",
+        needle: "40 55 48 8B EC 48 83 EC 60 85 D2",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall GetWorldGroupHandle(__int64 a1, unsigned int a2)",
+        // verified disk 14188: raw=0x3B9A40 final=0x3B9A40 n=1
+    },
+    Pattern {
+        name: "GetWorldGroupId",
+        module: "client.dll",
+        needle: "48 8B 41 30 48 85 C0 74 ? 48 8B 40 10",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "_DWORD *__fastcall GetWorldGroupId(__int64 a1, _DWORD *a2)",
+        // verified disk 14188: raw=0x9E98C0 final=0x9E98C0 n=1
+    },
+    Pattern {
+        name: "HudDeathNotice_ClearNotices",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 71 60",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall HudDeathNotice_ClearNotices(__int64 a1)",
+        // verified disk 14188: raw=0xE78880 final=0xE78880 n=1
+    },
+    Pattern {
+        name: "HudVoiceStatus_SetVoiceData",
+        module: "client.dll",
+        needle: "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 56 41 57 48 8D AC 24 ? ? ? ? B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 45 33 FF",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall HudVoiceStatus_SetVoiceData(__int64 a1, const char *a2, unsigned int a3, _BYTE *a4)",
+        // verified disk 14188: raw=0xEBC160 final=0xEBC160 n=1
+    },
+    Pattern {
+        name: "InventoryCategoryTree_AddItem",
+        module: "client.dll",
+        needle: "48 89 5C 24 10 48 89 6C 24 20 48 89 4C 24 08",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "char __fastcall InventoryCategoryTree_AddItem(__int64 a1, __int64 a2)",
+        // verified disk 14188: raw=0x83EA30 final=0x83EA30 n=1
+    },
+    Pattern {
+        name: "InventoryCategoryTree_RemoveItem",
+        module: "client.dll",
+        needle: "48 89 6C 24 20 56 48 83 EC 20 48 8B 05",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "int __fastcall InventoryCategoryTree_RemoveItem(__int64 a1, __int64 a2)",
+        // verified disk 14188: raw=0x842060 final=0x842060 n=1
+    },
+    Pattern {
+        name: "InventoryUI_IsFilteredOut",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 50 65 48 8B 04 25",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "bool __fastcall InventoryUI_IsFilteredOut(__int64 a1, unsigned int *a2)",
+        // verified disk 14188: raw=0xF7D760 final=0xF7D760 n=1
+    },
+    Pattern {
+        name: "InventoryUI_RebuildDisplayList",
+        module: "client.dll",
+        needle: "48 89 54 24 10 53 55 56 57 41 54 41 55 41 56 48 83 EC 30",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall InventoryUI_RebuildDisplayList(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
+        // verified disk 14188: raw=0xFEE690 final=0xFEE690 n=1
+    },
+    Pattern {
+        name: "IsGlowing",
+        module: "client.dll",
+        needle: "0F B6 41 51 C3 CC CC CC CC CC",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall IsGlowing(__int64 a1)",
+        // verified disk 14188: raw=0xBAA9D0 final=0xBAA9D0 n=1
+    },
+    Pattern {
+        name: "IsPlayerMuted",
+        module: "client.dll",
+        needle: "40 53 48 83 EC 20 48 8B 0D ? ? ? ? 48 8B DA 48 8B 01 FF 90 ? ? ? ? 84 C0",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "char __fastcall IsPlayerMuted(__int64 a1, __int64 a2)",
+        // verified disk 14188: raw=0xFCCED0 final=0xFCCED0 n=1
+    },
+    Pattern {
+        name: "IsReportCategoryEnabled",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B CA 49 8B E8",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "bool __fastcall IsReportCategoryEnabled(__int64 a1, __int64 a2, __int64 a3)",
+        // verified disk 14188: raw=0xFCCBB0 final=0xFCCBB0 n=1
+    },
+    Pattern {
+        name: "Matchmaking_BuildPingSample",
+        module: "client.dll",
+        needle: "48 8B C4 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 ? ? ? ? 48 81 EC ? ? ? ? 45 33 FF",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall Matchmaking_BuildPingSample(__int64 a1)",
+        // verified disk 14188: raw=0xD0AB60 final=0xD0AB60 n=1
+    },
+    Pattern {
+        name: "Matchmaking_GetSearchTime",
+        module: "client.dll",
+        needle: "40 53 48 83 EC 20 48 8B D9 FF 15 ? ? ? ? 2B 43 1C",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall Matchmaking_GetSearchTime(__int64 a1)",
+        // verified disk 14188: raw=0xFB7840 final=0xFB7840 n=1
+    },
+    Pattern {
+        name: "Matchmaking_StopSearch",
+        module: "client.dll",
+        needle: "48 8B 41 10 48 8D 15 ? ? ? ? 48 83 C1 10",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall Matchmaking_StopSearch(__int64 a1)",
+        // verified disk 14188: raw=0xFF58A0 final=0xFF58A0 n=1
+    },
+    Pattern {
+        name: "MovementServices_SetupMove",
+        module: "client.dll",
+        needle: "80 21 FE 44 08 09 41 0F B6 C1",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall MovementServices_SetupMove(__int64 a1, __int64 a2, int a3, unsigned __int8 a4)",
+        // verified disk 14188: raw=0xA535B0 final=0xA535B0 n=1
+    },
+    Pattern {
+        name: "OnVoteResult",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 81 EC ? ? ? ? 65 48 8B 04 25",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall OnVoteResult(__int64 a1, int a2, const char *a3, int a4, __int64 a5)",
+        // verified disk 14188: raw=0xED1450 final=0xED1450 n=1
+    },
+    Pattern {
+        name: "Particles_SetControlPoint",
+        module: "client.dll",
+        needle: "48 83 EC 58 F3 41 0F 10 51 04",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall Particles_SetControlPoint(int a1, int a2, int a3, unsigned int *a4, int a5)",
+        // verified disk 14188: raw=0xA11E40 final=0xA11E40 n=1
+    },
+    Pattern {
+        name: "Particles_SetControlPointEntity",
+        module: "client.dll",
+        needle: "41 54 41 55 41 57 48 81 EC ? ? ? ? 4D 8B F9 45 8B E0",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "char __fastcall Particles_SetControlPointEntity(__int64 a1, __int64 a2, int a3, __int64 a4, int a5, _BYTE *a6, __int64 a7, char a8, __int64 a9)",
+        // verified disk 14188: raw=0xA11F10 final=0xA11F10 n=1
+    },
+    Pattern {
+        name: "Particles_SetControlPointTransform",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 48 8B F9 49 8B E9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "char __fastcall Particles_SetControlPointTransform(__int64 a1, int a2, unsigned int a3, __int64 a4, float a5)",
+        // verified disk 14188: raw=0xA12430 final=0xA12430 n=1
+    },
+    Pattern {
+        name: "PlayMusicSelection",
+        module: "client.dll",
+        needle: "40 55 53 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 63 DA",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall PlayMusicSelection(__int64 a1, int a2, unsigned __int16 a3)",
+        // verified disk 14188: raw=0x76DB20 final=0x76DB20 n=1
+    },
+    Pattern {
+        name: "ProcessInputEvent",
+        module: "client.dll",
+        needle: "85 D2 0F 85 ? ? ? ? 48 8B C4 55",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall ProcessInputEvent(__int64 *a1, int a2, float a3)",
+        // verified disk 14188: raw=0xB7C120 final=0xB7C120 n=1
+    },
+    Pattern {
+        name: "ReadFrameInput",
+        module: "client.dll",
+        needle: "40 53 57 48 81 EC ? ? ? ? 80 B9 ? ? ? ? 00 8B DA",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall ReadFrameInput(__int64 a1, unsigned int a2)",
+        // verified disk 14188: raw=0xD04F30 final=0xD04F30 n=1
+    },
+    Pattern {
+        name: "RenderSmokeVolumes",
+        module: "client.dll",
+        needle: "48 89 54 24 10 55 57 41 54 48 8D AC 24",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall RenderSmokeVolumes(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, unsigned int *a6)",
+        // verified disk 14188: raw=0xD1FE90 final=0xD1FE90 n=1
+    },
+    Pattern {
+        name: "RenderView",
+        module: "client.dll",
+        needle: "4C 8B DC 53 55 57 41 55 48 81 EC ? ? ? ? 48 8D 05",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall RenderView(__int64 a1)",
+        // verified disk 14188: raw=0xC17880 final=0xC17880 n=1
+    },
+    Pattern {
+        name: "ResetPawnState",
+        module: "client.dll",
+        needle: "48 8B 11 48 85 D2 74 ? 80 6A 01 01",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall ResetPawnState(__int64 *a1)",
+        // verified disk 14188: raw=0x2040B0 final=0x2040B0 n=1
+    },
+    Pattern {
+        name: "SerializeMoveCrc",
+        module: "client.dll",
+        needle: "48 89 5C 24 20 55 56 57 48 83 EC 30 49 8B C0",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "_QWORD *__fastcall SerializeMoveCrc(__int64 *a1, _QWORD *a2, __int64 a3)",
+        // verified disk 14188: raw=0x122F780 final=0x122F780 n=1
+    },
+    Pattern {
+        name: "SetItemInLoadout",
+        module: "client.dll",
+        needle: "48 8B C4 56 57 41 56 41 57 48 83 EC 48",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall SetItemInLoadout(__int64 a1, unsigned __int16 a2, unsigned __int16 a3, __int64 a4, __int16 a5, char a6)",
+        // verified disk 14188: raw=0x8436B0 final=0x8436B0 n=1
+    },
+    Pattern {
+        name: "SetItemSessionPropertyValue",
+        module: "client.dll",
+        needle: "48 85 D2 0F 84 ? ? ? ? 56 41 56",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall SetItemSessionPropertyValue(__int64 a1, __int64 a2, __int64 a3, const char *a4)",
+        // verified disk 14188: raw=0xFEEE20 final=0xFEEE20 n=1
+    },
+    Pattern {
+        name: "SetPredictionPlayer",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 57 48 83 EC 20 48 C7 01 ? ? ? ? 48 8B FA 48 8B D9 48 85 D2 74 ? 48 8B 02",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "_QWORD *__fastcall SetPredictionPlayer(_QWORD *a1, _QWORD *a2)",
+        // verified disk 14188: raw=0x2028D0 final=0x2028D0 n=1
+    },
+    Pattern {
+        name: "SetPredictionState",
+        module: "client.dll",
+        needle: "8B 81 ? ? ? ? 84 D2 74 ? FF C0 89 81 ? ? ? ? C3 83 E8 01 89 81 ? ? ? ? 75 ? 80 B9 ? ? ? ? 00",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall SetPredictionState(__int64 a1, char a2)",
+        // verified disk 14188: raw=0x15BF4D0 final=0x15BF4D0 n=1
+    },
+    Pattern {
+        name: "SetShaderParamInt",
+        module: "client.dll",
+        needle: "48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 66 0F 6E CA 41 8B F0",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__m128i *__fastcall SetShaderParamInt(__m128i *a1, unsigned int a2, __int32 a3)",
+        // verified disk 14188: raw=0x16A750 final=0x16A750 n=1
+    },
+    Pattern {
+        name: "SetSkeleton",
+        module: "client.dll",
+        needle: "40 55 56 57 41 54 41 55 41 56 41 57 B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 48 8D 6C 24 30",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall SetSkeleton(__int64 a1, int a2)",
+        // verified disk 14188: raw=0xAA0470 final=0xAA0470 n=1
+    },
+    Pattern {
+        name: "SetupFog",
+        module: "client.dll",
+        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 48 89 4C 24 08 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 63 02",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall SetupFog(__m128i *a1, int *a2)",
+        // verified disk 14188: raw=0x2834F0 final=0x2834F0 n=1
+    },
+    Pattern {
+        name: "ShouldDrawCrosshair",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 85",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "bool __fastcall ShouldDrawCrosshair(_QWORD *a1)",
+        // verified disk 14188: raw=0x82A300 final=0x82A300 n=1
+    },
+    Pattern {
+        name: "UpdateFovSensitivity",
+        module: "client.dll",
+        needle: "48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 30 48 8B B9 ? ? ? ? 48 8B F1",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall UpdateFovSensitivity(__int64 a1)",
+        // verified disk 14188: raw=0xB225B0 final=0xB225B0 n=1
+    },
+    Pattern {
+        name: "UpdatePlayerIdPanels",
+        module: "client.dll",
+        needle: "48 89 4C 24 08 55 53 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B D9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall UpdatePlayerIdPanels(__int64 a1)",
+        // verified disk 14188: raw=0xECE6E0 final=0xECE6E0 n=1
+    },
+    Pattern {
+        name: "UseTool",
+        module: "client.dll",
+        needle: "48 85 D2 0F 84 ? ? ? ? 53 41 57",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall UseTool(__int64 a1, __int64 a2, __int64 a3)",
+        // verified disk 14188: raw=0xFFBE70 final=0xFFBE70 n=1
+    },
+    Pattern {
+        name: "UseToolWithIntArg",
+        module: "client.dll",
+        needle: "48 85 D2 0F 84 ? ? ? ? 53 41 54 41 57",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall UseToolWithIntArg(__int64 a1, __int64 a2, __int64 a3, unsigned int a4)",
+        // verified disk 14188: raw=0xFFBFD0 final=0xFFBFD0 n=1
+    },
+    Pattern {
+        name: "pCSGOInputInstance",
+        module: "client.dll",
+        needle: "48 89 05 ? ? ? ? 0F 57 C0 0F 11 05",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0xEE5CA final=0x2576150 n=1
+    },
+    Pattern {
+        name: "pCSInventoryManager",
+        module: "client.dll",
+        needle: "48 8B 05 ? ? ? ? 4C 8B 80",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x83AA90 final=0x24D3A60 n=1
+    },
+    Pattern {
+        name: "pDynamicLightManager",
+        module: "client.dll",
+        needle: "48 8B 0D ? ? ? ? F7 DA E8",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0xAE6BEB final=0x2555338 n=1
+    },
+    Pattern {
+        name: "pEconItemSystem",
+        module: "client.dll",
+        needle: "48 8B 1D ? ? ? ? 4D 8B F5",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x1187085 final=0x25EF0B0 n=1
+    },
+    Pattern {
+        name: "pInterpolationPhase",
+        module: "client.dll",
+        needle: "48 8B 05 ? ? ? ? 41 3B C7",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x219B17 final=0x21BB0A8 n=1
+    },
+    Pattern {
+        name: "pInventoryCategoryTree",
+        module: "client.dll",
+        needle: "48 8B 15 ? ? ? ? 48 8B CD",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x10EC261 final=0x25EDE20 n=1
+    },
+    Pattern {
+        name: "pMatchFramework",
+        module: "client.dll",
+        needle: "48 8B 0D ? ? ? ? 48 89 7D B0",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x7711E3 final=0x2797D50 n=1
+    },
+    Pattern {
+        name: "pMatchmakingReservation",
+        module: "client.dll",
+        needle: "48 8B 0D ? ? ? ? 4C 89 3D",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0xCE14F5 final=0x25774C8 n=1
+    },
+    Pattern {
+        name: "pMaterialManager",
+        module: "client.dll",
+        needle: "48 8B 0D ? ? ? ? 80 65 07 EF",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x1C194E final=0x2797E90 n=1
+    },
+    Pattern {
+        name: "pPredictionPlayer",
+        module: "client.dll",
+        needle: "4C 89 35 ? ? ? ? 83 FD 03",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0xA710B8 final=0x2551A68 n=1
+    },
+    Pattern {
+        name: "pPredictionRandomSeed",
+        module: "client.dll",
+        needle: "8B 3D ? ? ? ? 48 8B 03 48 8B CB",
+        resolve: RIPREL_2,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x8231C9 final=0x21BF2B0 n=1
+    },
+    Pattern {
+        name: "pRenderGameSystem",
+        module: "client.dll",
+        needle: "48 8B 0D ? ? ? ? 0F B6 9F",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x1817DF final=0x23B8358 n=1
+    },
+    Pattern {
+        name: "pUIInventory",
+        module: "client.dll",
+        needle: "48 89 1D ? ? ? ? 48 85 FF",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x904FDF final=0x2526588 n=1
+    },
+    Pattern {
+        name: "pWeaponRecoilTable",
+        module: "client.dll",
+        needle: "4C 8D 05 ? ? ? ? 66 89 3B",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x7CBC20 final=0x2215728 n=1
+    },
+    Pattern {
+        name: "Engine_OnDisconnectReason",
+        module: "engine2.dll",
+        needle: "48 89 5C 24 10 55 56 57 41 56 41 57 48 83 EC 30",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall Engine_OnDisconnectReason(unsigned int a1, __int64 a2, __int64 *a3)",
+        // verified disk 14188: raw=0x105550 final=0x105550 n=1
+    },
+    Pattern {
+        name: "ExecuteClientCmd",
+        module: "engine2.dll",
+        needle: "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC ? ? ? ? 0F 29 70 D8 41 0F B6 E9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall ExecuteClientCmd(__int64 a1, unsigned int a2, const char *a3, char a4, __int64 a5, __int64 a6)",
+        // verified disk 14188: raw=0x758D0 final=0x758D0 n=1
+    },
+    Pattern {
+        name: "GetNetChannelInfo",
+        module: "engine2.dll",
+        needle: "4C 8B 05 ? ? ? ? 4D 85 C0 74 ? 48 63 CA",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall GetNetChannelInfo(__int64 a1, int a2)",
+        // verified disk 14188: raw=0x760A0 final=0x760A0 n=1
+    },
+    Pattern {
+        name: "SetPostProcessVector",
+        module: "engine2.dll",
+        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 66 0F 6E CA 49 8B F8 66 0F 70 C9 00 8B F2 48 8B D9 45 33 C9 48 8B C1 66 66 0F 1F 84 00 00 00 00 00 66 0F 6F C1 4C 8D 15 ? ? ? ? 66 0F 76 00 0F 50 C8 85 C9 75 ? 41 FF C1 48 83 C0 10 41 83 F9 02",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "unsigned __int64 __fastcall SetPostProcessVector(__m128i *a1, unsigned int a2, __m128i *a3)",
+        // verified disk 14188: raw=0x246B20 final=0x246B20 n=1
+    },
+    Pattern {
+        name: "SetSignonState",
+        module: "engine2.dll",
+        needle: "40 55 53 41 54 41 55 41 56 48 8D 6C 24 C9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "char __fastcall SetSignonState(__int64 *a1, unsigned int a2, int a3)",
+        // verified disk 14188: raw=0x123AF0 final=0x123AF0 n=1
+    },
+    Pattern {
+        name: "pFrameInputRing",
+        module: "engine2.dll",
+        needle: "48 8D 05 ? ? ? ? 0F 10 04 C8",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x75218 final=0x91D000 n=1
+    },
+    Pattern {
+        name: "pFrameInputRingIndex",
+        module: "engine2.dll",
+        needle: "48 63 15 ? ? ? ? 83 FA 0A",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x228BD3 final=0x91CCEC n=1
+    },
+    Pattern {
+        name: "ApplyMaterialVarsForBatch",
+        module: "materialsystem2.dll",
+        needle: "4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 53",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall ApplyMaterialVarsForBatch(__int64 a1, int a2, int a3, __int64 a4, __int64 a5, __int64 a6, int a7, int a8, int a9, int a10, int a11, __int64 a12)",
+        // verified disk 14188: raw=0x17B10 final=0x17B10 n=1
+    },
+    Pattern {
+        name: "CreateMaterialFromKV3",
+        module: "materialsystem2.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 81 EC ? ? ? ? 48 8B 05 ? ? ? ? 48 8B F2",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 *__fastcall CreateMaterialFromKV3(__int64 a1, __int64 *a2, __int64 a3, int a4, int a5, unsigned __int8 a6)",
+        // verified disk 14188: raw=0x3ADE0 final=0x3ADE0 n=1
+    },
+    Pattern {
+        name: "FindOrCreateStaticComboData_CacheGate",
+        module: "materialsystem2.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 81 EC ? ? ? ? 4C 8B B4 24",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "char __fastcall FindOrCreateStaticComboData_CacheGate(__int64 a1, _QWORD *a2, _DWORD *a3, int a4, int a5, _QWORD *a6)",
+        // verified disk 14188: raw=0xACC00 final=0xACC00 n=1
+    },
+    Pattern {
+        name: "GetVertexShaderInputSignature",
+        module: "materialsystem2.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 30 4C 8B 1D",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall GetVertexShaderInputSignature(__int64 a1)",
+        // verified disk 14188: raw=0xC450 final=0xC450 n=1
+    },
+    Pattern {
+        name: "LoadShadersAndSetupModes",
+        module: "materialsystem2.dll",
+        needle: "44 89 44 24 18 48 89 54 24 10 53",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall LoadShadersAndSetupModes(__int64 a1, __int64 a2, int a3)",
+        // verified disk 14188: raw=0xFD00 final=0xFD00 n=1
+    },
+    Pattern {
+        name: "ProcessMessages",
+        module: "networksystem.dll",
+        needle: "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC ? ? ? ? 48 8B F9",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall ProcessMessages(__int64 a1)",
+        // verified disk 14188: raw=0xC0EB0 final=0xC0EB0 n=1
+    },
+    Pattern {
+        name: "RunScript",
+        module: "panorama.dll",
+        needle: "4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 55 53 56 57 41 54 41 56",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall RunScript(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4, __int64 a5)",
+        // verified disk 14188: raw=0xB4510 final=0xB4510 n=1
+    },
+    Pattern {
+        name: "CreateSwapChain",
+        module: "rendersystemdx11.dll",
+        needle: "44 88 4C 24 20 55 53 57 41 54",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "bool __fastcall CreateSwapChain(__int64 a1, __int64 *a2, __int64 a3, char a4)",
+        // verified disk 14188: raw=0x3E3C0 final=0x3E3C0 n=1
+    },
+    Pattern {
+        name: "RenderThread_ExecuteCommandStream",
+        module: "rendersystemdx11.dll",
+        needle: "44 88 44 24 18 55 53 56 57 41 54",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall RenderThread_ExecuteCommandStream(__int64 a1, __int64 a2, unsigned __int8 a3)",
+        // verified disk 14188: raw=0x5E860 final=0x5E860 n=1
+    },
+    Pattern {
+        name: "CSceneAnimatableObject_GeneratePrimitives",
+        module: "scenesystem.dll",
+        needle: "48 8B C4 48 89 58 20 4C 89 40 18 48 89 50 10",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall GeneratePrimitives(_DWORD *a1, __int64 a2, __int64 a3, __int64 a4)",
+        // verified disk 14188: raw=0x7D7C0 final=0x7D7C0 n=1
+    },
+    Pattern {
+        name: "GeneratePrimitives",
+        module: "scenesystem.dll",
+        needle: "48 8B C4 48 89 58 08 48 89 50 10 55 56 57 41 54 41 55 41 56 41 57 48 81 EC",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall GeneratePrimitives(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
+        // verified disk 14188: raw=0x78170 final=0x78170 n=1
+    },
+    Pattern {
+        name: "InitGfxObjects",
+        module: "scenesystem.dll",
+        needle: "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B 05",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall InitGfxObjects(__int64 a1)",
+        // verified disk 14188: raw=0xC07E0 final=0xC07E0 n=1
+    },
+    Pattern {
+        name: "RenderViewLayer_Dispatch",
+        module: "scenesystem.dll",
+        needle: "48 8B C4 48 89 48 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall RenderViewLayer_Dispatch(__int64 a1, __int64 a2)",
+        // verified disk 14188: raw=0xF4CE0 final=0xF4CE0 n=1
+    },
+    Pattern {
+        name: "SceneSystem_SortPrimitives",
+        module: "scenesystem.dll",
+        needle: "45 85 C9 0F 84 ? ? ? ? 55",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall SceneSystem_SortPrimitives(__int64 a1, __int64 a2, __int64 a3, unsigned int a4)",
+        // verified disk 14188: raw=0xED4C0 final=0xED4C0 n=1
+    },
+    Pattern {
+        name: "pSceneLightDataQueue",
+        module: "scenesystem.dll",
+        needle: "48 8B 05 ? ? ? ? 4C 63 D3",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+        // verified disk 14188: raw=0x5C177 final=0x921A28 n=1
+    },
+    Pattern {
+        name: "AddEntityIOEvent",
+        module: "server.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 20 48 8B 6C 24 70",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall AddEntityIOEvent(__int64 a1, unsigned int a2, _QWORD *a3, __int64 a4, __int64 a5, __int64 a6, int a7, __int64 a8, __int64 a9)",
+        // verified disk 14188: raw=0x13792B0 final=0x13792B0 n=1
+    },
+    Pattern {
+        name: "ItemServices_CanAcquire",
+        module: "server.dll",
+        needle: "44 89 44 24 18 48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 55",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall ItemServices_CanAcquire(int *a1, __int64 a2, int a3, __int64 a4, __int64 a5)",
+        // verified disk 14188: raw=0x1510560 final=0x1510560 n=1
+    },
+    Pattern {
+        name: "PostThink",
+        module: "server.dll",
+        needle: "40 57 48 81 EC ? ? ? ? 80 3D ? ? ? ? 00 48 8B F9 0F 85 ? ? ? ? E8 ? ? ? ? 80 3D ? ? ? ? 00",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "void __fastcall PostThink(__int64 a1)",
+        // verified disk 14188: raw=0x25C280 final=0x25C280 n=1
+    },
+    Pattern {
+        name: "SetGravityScale",
+        module: "server.dll",
+        needle: "E8 ? ? ? ? 8B 96 ? ? ? ? 48 8B CE 48 8B 06",
+        resolve: REL32_1,
+        extra_off: 0,
+        prototype: "__int64 __fastcall SetGravityScale(__int64 a1, float a2)",
+        // verified disk 14188: raw=0x9F5BB0 final=0x3E41F0 n=1
+    },
+    Pattern {
+        name: "SwitchTeam",
+        module: "server.dll",
+        needle: "40 53 57 48 81 EC ? ? ? ? 48 8B D9 8B FA 8B CA E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ?",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "__int64 __fastcall SwitchTeam(__int64 a1, unsigned int a2)",
+        // verified disk 14188: raw=0xA95BC0 final=0xA95BC0 n=1
+    },
 ];
 
 // ==== PATTERN_ALIASES_BEGIN (generated by tools/gen_pattern_aliases.py) ====
