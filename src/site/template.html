@@ -912,6 +912,9 @@ function derive() {
   (P.missing_names || []).forEach(n => { const i = n.lastIndexOf('/'); if (i > 0) MISSING.set(n.slice(0, i), n.slice(i + 1)); else MISSING.set(n, ''); });
   (LG.match(/outdated pattern:\s*(\w+)/g) || []).forEach(m => { const name = m.split(':')[1].trim(); if (!MISSING.has(name)) MISSING.set(name, ''); });
   patternsList = (P.patterns || []).map(x => ({ ...x, err: MISSING.has(x.name) }));
+  // KPI must never exceed real rows (stale dump summaries reported 975/930)
+  P.found = Math.min(P.found || 0, patternsList.length);
+  P.total_scanned = Math.min(P.total_scanned || 0, patternsList.length + (P.missing_names || []).length);
   XG = null;
   WP_TYPES = null; ENT_ROWS = null; // weapon-type labels + parsed entity rows follow SC / EN
 }

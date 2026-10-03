@@ -358960,6 +358960,26 @@
     "raw": ""
   },
   {
+    "name": "C_BaseEntity_PostNetworkDataReceived",
+    "normalized": "c base entity post network data received",
+    "value": "15",
+    "module": "client.dll",
+    "context": "CPrediction",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_BaseEntity_PostNetworkDataReceived",
+    "normalized": "c base entity post network data received",
+    "value": "15",
+    "module": "client.dll",
+    "context": "Source2ClientPrediction001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "C_BaseEntity_StartParticleSystem",
     "normalized": "c base entity start particle system",
     "value": "40",
@@ -361993,16 +362013,6 @@
     "name": "C_BasePlayerPawn::vfunc_341",
     "normalized": "c base player pawn vfunc 341",
     "value": "341",
-    "module": "client.dll",
-    "context": "C_BasePlayerPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "C_BasePlayerPawn::vfunc_342",
-    "normalized": "c base player pawn vfunc 342",
-    "value": "342",
     "module": "client.dll",
     "context": "C_BasePlayerPawn",
     "source": "interfaces/vtables.json",
@@ -427640,16 +427650,6 @@
     "raw": ""
   },
   {
-    "name": "C_CSGO_PreviewPlayerAlias_csgo_player_previewmodel::vfunc_342",
-    "normalized": "c csgo preview player alias csgo player previewmodel vfunc 342",
-    "value": "342",
-    "module": "client.dll",
-    "context": "C_CSGO_PreviewPlayerAlias_csgo_player_previewmodel",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "C_CSGO_PreviewPlayerAlias_csgo_player_previewmodel::vfunc_343",
     "normalized": "c csgo preview player alias csgo player previewmodel vfunc 343",
     "value": "343",
@@ -431153,16 +431153,6 @@
     "name": "C_CSGO_PreviewPlayer::vfunc_341",
     "normalized": "c csgo preview player vfunc 341",
     "value": "341",
-    "module": "client.dll",
-    "context": "C_CSGO_PreviewPlayer",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "C_CSGO_PreviewPlayer::vfunc_342",
-    "normalized": "c csgo preview player vfunc 342",
-    "value": "342",
     "module": "client.dll",
     "context": "C_CSGO_PreviewPlayer",
     "source": "interfaces/vtables.json",
@@ -442763,16 +442753,6 @@
     "name": "C_CSGO_TeamPreviewModel::vfunc_341",
     "normalized": "c csgo team preview model vfunc 341",
     "value": "341",
-    "module": "client.dll",
-    "context": "C_CSGO_TeamPreviewModel",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "C_CSGO_TeamPreviewModel::vfunc_342",
-    "normalized": "c csgo team preview model vfunc 342",
-    "value": "342",
     "module": "client.dll",
     "context": "C_CSGO_TeamPreviewModel",
     "source": "interfaces/vtables.json",
@@ -463700,16 +463680,6 @@
     "raw": ""
   },
   {
-    "name": "C_CSObserverPawn::vfunc_342",
-    "normalized": "c csobserver pawn vfunc 342",
-    "value": "342",
-    "module": "client.dll",
-    "context": "C_CSObserverPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "C_CSObserverPawn::vfunc_343",
     "normalized": "c csobserver pawn vfunc 343",
     "value": "343",
@@ -469350,16 +469320,6 @@
     "raw": ""
   },
   {
-    "name": "C_CSPlayerPawnBase::vfunc_342",
-    "normalized": "c csplayer pawn base vfunc 342",
-    "value": "342",
-    "module": "client.dll",
-    "context": "C_CSPlayerPawnBase",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "C_CSPlayerPawnBase::vfunc_343",
     "normalized": "c csplayer pawn base vfunc 343",
     "value": "343",
@@ -473253,16 +473213,6 @@
     "name": "C_CSPlayerPawn::vfunc_341",
     "normalized": "c csplayer pawn vfunc 341",
     "value": "341",
-    "module": "client.dll",
-    "context": "C_CSPlayerPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "C_CSPlayerPawn::vfunc_342",
-    "normalized": "c csplayer pawn vfunc 342",
-    "value": "342",
     "module": "client.dll",
     "context": "C_CSPlayerPawn",
     "source": "interfaces/vtables.json",
@@ -486925,6 +486875,476 @@
     "value": "99",
     "module": "client.dll",
     "context": "C_CSWeaponBaseShotgun",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_AK47",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_BaseCSGrenade",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_C4",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_CSWeaponBaseGun",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_CSWeaponBaseShotgun",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_DEagle",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_DecoyGrenade",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_Flashbang",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_HEGrenade",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_IncendiaryGrenade",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_Item_Healthshot",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_Knife",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_MolotovGrenade",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_SmokeGrenade",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponAWP",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponAug",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponBizon",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponCZ75a",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponElite",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponFamas",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponFiveSeven",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponG3SG1",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponGalilAR",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponGlock",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponHKP2000",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponM249",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponM4A1",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponM4A1Silencer",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponMAC10",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponMP5SD",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponMP7",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponMP9",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponMag7",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponNOVA",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponNegev",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponP250",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponP90",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponRevolver",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponSCAR20",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponSG556",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponSSG08",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponSawedoff",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponTaser",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponTec9",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponUMP45",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponUSPSilencer",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
+    "normalized": "c csweapon base update accuracy penalty",
+    "value": "416",
+    "module": "client.dll",
+    "context": "C_WeaponXM1014",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -1375400,16 +1375820,6 @@
     "raw": ""
   },
   {
-    "name": "CCSGOInput_ProcessInput",
-    "normalized": "ccsgoinput process input",
-    "value": "4",
-    "module": "client.dll",
-    "context": "CClientInput",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "CCSGOInput::vfunc_0",
     "normalized": "ccsgoinput vfunc 0",
     "value": "0",
@@ -1792563,7 +1792973,7 @@
     "name": "CGameEvent::vfunc_17",
     "normalized": "cgame event vfunc 17",
     "value": "17",
-    "module": "client.dll",
+    "module": "server.dll",
     "context": "CGameEvent",
     "source": "interfaces/vtables.json",
     "line": 0,
@@ -1993760,6 +1994170,26 @@
     "raw": ""
   },
   {
+    "name": "ClientModeShared_LevelInit",
+    "normalized": "client mode shared level init",
+    "value": "24",
+    "module": "client.dll",
+    "context": "ClientModeShared",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ClientModeShared_LevelShutdown",
+    "normalized": "client mode shared level shutdown",
+    "value": "25",
+    "module": "client.dll",
+    "context": "ClientModeShared",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "ClientModeShared::vfunc_0",
     "normalized": "client mode shared vfunc 0",
     "value": "0",
@@ -2102203,16 +2102633,6 @@
     "name": "CMaterial2_GetMode",
     "normalized": "cmaterial2 get mode",
     "value": "5",
-    "module": "materialsystem2.dll",
-    "context": "CMaterial2",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CMaterial2_GetVertexShaderInputSignature",
-    "normalized": "cmaterial2 get vertex shader input signature",
-    "value": "19",
     "module": "materialsystem2.dll",
     "context": "CMaterial2",
     "source": "interfaces/vtables.json",
@@ -2512750,6 +2513170,16 @@
     "raw": ""
   },
   {
+    "name": "CreateMaterialFromKV3",
+    "normalized": "create material from kv3",
+    "value": "29",
+    "module": "materialsystem2.dll",
+    "context": "VMaterialSystem2_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "CreateResourceManifest",
     "normalized": "create resource manifest",
     "value": "27",
@@ -2902240,16 +2902670,6 @@
     "raw": ""
   },
   {
-    "name": "CViewRender::vfunc_6",
-    "normalized": "cview render vfunc 6",
-    "value": "6",
-    "module": "client.dll",
-    "context": "CViewRender",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "CViewRender::vfunc_7",
     "normalized": "cview render vfunc 7",
     "value": "7",
@@ -3095480,16 +3095900,6 @@
     "raw": ""
   },
   {
-    "name": "Engine_RunCommand",
-    "normalized": "engine run command",
-    "value": "51",
-    "module": "engine2.dll",
-    "context": "Source2EngineToClient001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "EngineServiceMgr001::method_0",
     "normalized": "engine service mgr001 method 0",
     "value": "0",
@@ -3097245,6 +3097655,16 @@
     "value": "7",
     "module": "client.dll",
     "context": "Etc::Block4x4Encoding_RGBA8_Transparent",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ExecuteClientCmd",
+    "normalized": "execute client cmd",
+    "value": "51",
+    "module": "engine2.dll",
+    "context": "Source2EngineToClient001",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3112480,11 +3112900,31 @@
     "raw": ""
   },
   {
-    "name": "get_net_channel",
-    "normalized": "get net channel",
+    "name": "GetNetChannelInfo",
+    "normalized": "get net channel info",
     "value": "41",
     "module": "engine2.dll",
     "context": "Source2EngineToClient001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GetPlayerPawn",
+    "normalized": "get player pawn",
+    "value": "17",
+    "module": "client.dll",
+    "context": "CGameEvent",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GetVertexShaderInputSignature",
+    "normalized": "get vertex shader input signature",
+    "value": "19",
+    "module": "materialsystem2.dll",
+    "context": "CMaterial2",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3140880,31 +3141320,11 @@
     "raw": ""
   },
   {
-    "name": "LevelInit",
-    "normalized": "level init",
-    "value": "24",
-    "module": "client.dll",
-    "context": "ClientModeShared",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "level_shutdown",
     "normalized": "level shutdown",
     "value": "12",
     "module": "client.dll",
     "context": "CBaseGameStats_Driver",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "LevelShutdown",
-    "normalized": "level shutdown",
-    "value": "25",
-    "module": "client.dll",
-    "context": "ClientModeShared",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3238630,26 +3239050,6 @@
     "raw": ""
   },
   {
-    "name": "PostNetworkDataReceived",
-    "normalized": "post network data received",
-    "value": "15",
-    "module": "client.dll",
-    "context": "CPrediction",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "PostNetworkDataReceived",
-    "normalized": "post network data received",
-    "value": "15",
-    "module": "client.dll",
-    "context": "Source2ClientPrediction001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "PostProcessingSystem_001::method_0",
     "normalized": "post processing system 001 method 0",
     "value": "0",
@@ -3239045,6 +3239445,16 @@
     "value": "32",
     "module": "materialsystem2.dll",
     "context": "CMaterial2",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "ProcessInputEvent",
+    "normalized": "process input event",
+    "value": "4",
+    "module": "client.dll",
+    "context": "CClientInput",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3244825,6 +3245235,16 @@
     "value": "9",
     "module": "rendersystemdx11.dll",
     "context": "RenderUtils_001",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "RenderView",
+    "normalized": "render view",
+    "value": "6",
+    "module": "client.dll",
+    "context": "CViewRender",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
@@ -3285420,6 +3285840,76 @@
     "raw": ""
   },
   {
+    "name": "UpdateFovSensitivity",
+    "normalized": "update fov sensitivity",
+    "value": "342",
+    "module": "client.dll",
+    "context": "C_BasePlayerPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "UpdateFovSensitivity",
+    "normalized": "update fov sensitivity",
+    "value": "342",
+    "module": "client.dll",
+    "context": "C_CSGO_PreviewPlayer",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "UpdateFovSensitivity",
+    "normalized": "update fov sensitivity",
+    "value": "342",
+    "module": "client.dll",
+    "context": "C_CSGO_PreviewPlayerAlias_csgo_player_previewmodel",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "UpdateFovSensitivity",
+    "normalized": "update fov sensitivity",
+    "value": "342",
+    "module": "client.dll",
+    "context": "C_CSGO_TeamPreviewModel",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "UpdateFovSensitivity",
+    "normalized": "update fov sensitivity",
+    "value": "342",
+    "module": "client.dll",
+    "context": "C_CSObserverPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "UpdateFovSensitivity",
+    "normalized": "update fov sensitivity",
+    "value": "342",
+    "module": "client.dll",
+    "context": "C_CSPlayerPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "UpdateFovSensitivity",
+    "normalized": "update fov sensitivity",
+    "value": "342",
+    "module": "client.dll",
+    "context": "C_CSPlayerPawnBase",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "UpdateGlobalVars",
     "normalized": "update global vars",
     "value": "11",
@@ -3288283,16 +3288773,6 @@
     "name": "VMaterialSystem2_001::method_28",
     "normalized": "vmaterial system2 001 method 28",
     "value": "28",
-    "module": "materialsystem2.dll",
-    "context": "VMaterialSystem2_001",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "VMaterialSystem2_001::method_29",
-    "normalized": "vmaterial system2 001 method 29",
-    "value": "29",
     "module": "materialsystem2.dll",
     "context": "VMaterialSystem2_001",
     "source": "interfaces/vtables.json",
@@ -3292945,476 +3293425,6 @@
     "value": "4",
     "module": "client.dll",
     "context": "WeaponPurchaseTracker_t",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_AK47",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_BaseCSGrenade",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_C4",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_CSWeaponBaseGun",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_CSWeaponBaseShotgun",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_DEagle",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_DecoyGrenade",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_Flashbang",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_HEGrenade",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_IncendiaryGrenade",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_Item_Healthshot",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_Knife",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_MolotovGrenade",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_SmokeGrenade",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponAWP",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponAug",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponBizon",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponCZ75a",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponElite",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponFamas",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponFiveSeven",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponG3SG1",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponGalilAR",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponGlock",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponHKP2000",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponM249",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponM4A1",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponM4A1Silencer",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponMAC10",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponMP5SD",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponMP7",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponMP9",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponMag7",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponNOVA",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponNegev",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponP250",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponP90",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponRevolver",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponSCAR20",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponSG556",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponSSG08",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponSawedoff",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponTaser",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponTec9",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponUMP45",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponUSPSilencer",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_update_accuracy",
-    "normalized": "weapon update accuracy",
-    "value": "416",
-    "module": "client.dll",
-    "context": "C_WeaponXM1014",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
