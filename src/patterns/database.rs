@@ -13,6 +13,7 @@ use super::{Pattern, ResolveKind};
 
 const NONE: ResolveKind = ResolveKind::None;
 const REL32_1: ResolveKind = ResolveKind::Rel32 { rel_off: 1 };
+const REL32_5: ResolveKind = ResolveKind::Rel32 { rel_off: 5 };
 const RIPREL_3: ResolveKind = ResolveKind::RipRel { rel_off: 3 };
 const RIPREL_2: ResolveKind = ResolveKind::RipRel { rel_off: 2 };
 const RIPREL_7: ResolveKind = ResolveKind::RipRel { rel_off: 7 };
@@ -4749,12 +4750,13 @@ Pattern {
         extra_off: 0,
         prototype: "",
     },
-            // 2/10: legacy REL32_1 read prologue bytes (83 EC 28 E8); hit IS fn start.
+            // 2/10: legacy REL32_1 read prologue bytes as disp; E8 @4 -> callee
+        // GetUserCmdManager 0x944710 (site fn is SetupCmd, distinct addr).
 Pattern {
         name: "get_usercmd_base",
         module: "client.dll",
         needle: "48 83 EC 28 E8 ?? ?? ?? ?? 8B 80 10 59 00 00",
-        resolve: NONE,
+        resolve: REL32_5,
         extra_off: 0,
         prototype: "",
     },
@@ -4816,12 +4818,13 @@ Pattern {
         extra_off: 0,
         prototype: "",
     },
-            // 2/10: wrapper pdata 0xEA7E59 has twin E8s; first callee retained (n=1).
+            // 2/10: wrapper (pdata 0xEA7E59) has twin E8s to ClearHUDWeaponIcon /
+        // inventory rows — neither matches this name; report site instead.
 Pattern {
         name: "hud_weapon_selection_update",
         module: "client.dll",
         needle: "49 8B E3 5F C3 48 8B CB E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ??",
-        resolve: REL32_9,
+        resolve: NONE,
         extra_off: 0,
         prototype: "",
     },

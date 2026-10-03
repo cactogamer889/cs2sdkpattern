@@ -1,0 +1,1896 @@
+[
+ {
+  "module": "client.dll",
+  "rva": "0x801ba0",
+  "primary": "AddNametagEntity",
+  "folded": [
+   "SpawnNameTagModule"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb05570",
+  "primary": "ProcessInterpolatedList",
+  "folded": [
+   "C_BaseEntity_ProcessInterpolatedList"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x7c90f0",
+  "primary": "CacheParticleEffect",
+  "folded": [
+   "particle_create_effect"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x15dc6b0",
+  "primary": "CalculateInterpolation",
+  "folded": [
+   "WeaponGetEntityIndex",
+   "GetEntityIndexFromController",
+   "GetCUserCmdTick"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xaa0d60",
+  "primary": "CalculateWorldSpaceBones",
+  "folded": [
+   "CSkeletonInstance_CalcWorldSpaceBones",
+   "game_scene_node_set_mesh_group"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x8cee50",
+  "primary": "CalcViewmodel",
+  "folded": [
+   "get_viewmodel_offsets"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xd0eb70",
+  "primary": "CalcViewmodelView",
+  "folded": [
+   "GetViewModelOffsets"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x9645a0",
+  "primary": "CBaseEntity_ChangeModel",
+  "folded": [
+   "SetModel",
+   "set_player_model",
+   "ChangeModel"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x963270",
+  "primary": "SetBodyGroup",
+  "folded": [
+   "CBaseModelEntity_SetBodyGroup",
+   "SetBodygroup",
+   "set_bodygroup"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x19793e0",
+  "primary": "init_particle_path_buffer",
+  "folded": [
+   "CBufferStringInit",
+   "init_particle_path_buffer_alt"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x83af80",
+  "primary": "CCSInventoryManager_EquipItemInLoadout",
+  "folded": [
+   "EquipItemInLoadout"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xa726c0",
+  "primary": "CCSPlayer_RunCommand_Context",
+  "folded": [
+   "MovementServices_RunCommand"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xd230b0",
+  "primary": "ComputeRandomSeed",
+  "folded": [
+   "NoSpread1",
+   "SpreadSeedGen",
+   "get_tick_view_angles",
+   "spread_seed_gen"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x10d5140",
+  "primary": "CEconItemCreateInstance",
+  "folded": [
+   "CreateEconItem",
+   "CreateSOSubclassEconItem",
+   "CreateSharedObjectSubclassEconItem"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x1129540",
+  "primary": "CEconItemSchema_GetAttributeDefinitionByName",
+  "folded": [
+   "GetAttributeDefByName"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xa17460",
+  "primary": "StartHierarchicalAttachment",
+  "folded": [
+   "CGameSceneNode_StartHierarchicalAttachment"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x9cf990",
+  "primary": "CGameSceneNode_BuildBoneMergeWork",
+  "folded": [
+   "BoneMerge"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x208c20",
+  "primary": "CEconItemView_UpdateSubclass",
+  "folded": [
+   "UpdateSubClass"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xa19ef0",
+  "primary": "CGameTrace_TraceShape_Client",
+  "folded": [
+   "TraceShape",
+   "trace_ray",
+   "TraceShape_Client_Long"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x2238320",
+  "primary": "pCSGOInput",
+  "folded": [
+   "CInputPtrGlobal"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xea8300",
+  "primary": "ClearHUDWeaponIcon",
+  "folded": [
+   "inventory_update_weapon_rows"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x15e89e0",
+  "primary": "Client_DispatchSpawn",
+  "folded": [
+   "DispatchSpawn_caller"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb63df0",
+  "primary": "ThirdPersonOffHandler",
+  "folded": [
+   "ConCommand_firstperson",
+   "thirdperson_off_handler"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb63ed0",
+  "primary": "ThirdPersonOnHandler",
+  "folded": [
+   "ConCommand_thirdperson",
+   "thirdperson_on_handler"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xcfa140",
+  "primary": "CreateMove",
+  "folded": [
+   "WriteSubtickFromEntry",
+   "ValidateInput",
+   "WriteSubtick"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x4f71f0",
+  "primary": "button_state_alloc",
+  "folded": [
+   "CreateNewSubtickMoveStep",
+   "CreateSubtickMoveStep"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x944680",
+  "primary": "GetCUserCmdBySequenceNumber",
+  "folded": [
+   "AutoMakeUserCmd",
+   "GetControllerCmd",
+   "get_usercmd"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x80c9b0",
+  "primary": "CCSWeaponBase_GetInaccuracy",
+  "folded": [
+   "C_CSWeaponBaseGun_GetInaccuracy",
+   "C_CSWeaponBaseGun_GetSpread",
+   "get_inaccuracy",
+   "GetInaccuracy"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x11d5240",
+  "primary": "FirstPersonLegs",
+  "folded": [
+   "DrawLegs",
+   "draw_legs"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x9f6b60",
+  "primary": "GetEntityByIndex",
+  "folded": [
+   "GetBaseEntity",
+   "GetEntityByIndex"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x76c1d0",
+  "primary": "HandleTeamIntro",
+  "folded": [
+   "DrawTeamIntro"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x11a2840",
+  "primary": "HudChatPrintf",
+  "folded": [
+   "SendChatMessage"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xac3f90",
+  "primary": "SetMeshGroupMask",
+  "folded": [
+   "weapon_set_mesh_group_mask"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x122fcd0",
+  "primary": "ProtobufAddToRepeatedPtrElement",
+  "folded": [
+   "RepeatedPtrField_AddAllocatedForParse",
+   "utl_vector_push"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x1213f0",
+  "primary": "Engine_HLTVClient_ExecuteStringCommand",
+  "folded": [
+   "CHLTVClient_ExecuteStringCommand"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x404fa0",
+  "primary": "Engine_RegisterConVar",
+  "folded": [
+   "Cvar_RegisterConVar"
+  ]
+ },
+ {
+  "module": "networksystem.dll",
+  "rva": "0xc3630",
+  "primary": "NetSystem_CNetChan_SendNetMessage",
+  "folded": [
+   "CNetChan_SendNetMessage"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x883340",
+  "primary": "CreateTrace",
+  "folded": [
+   "TraceCreate",
+   "trace_bullet_data_init",
+   "trace_to_exit"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xab0960",
+  "primary": "CSkeletonInstance_GetTransformsForHitboxList",
+  "folded": [
+   "get_transforms_for_hitbox_list"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb81990",
+  "primary": "CSource2Client_Shutdown",
+  "folded": [
+   "Shutdown"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x9d6210",
+  "primary": "DestroyParticle",
+  "folded": [
+   "particle_destroy_effect"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb004a0",
+  "primary": "DrawOverHead",
+  "folded": [
+   "draw_overhead",
+   "DrawOverhead"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x19b5f80",
+  "primary": "FindSOCache",
+  "folded": [
+   "GetSoCache"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb6d440",
+  "primary": "FrameStageNotify",
+  "folded": [
+   "frame_stage_notify",
+   "client_set_signon_state"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x952b20",
+  "primary": "GetBonePositionByName",
+  "folded": [
+   "LookupBone",
+   "C_BaseEntity_GetBoneIdByName"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x11106e0",
+  "primary": "GetClientSystem",
+  "folded": [
+   "CGCClientSystem_GetInstance"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x1198700",
+  "primary": "GetEconItemSystem",
+  "folded": [
+   "item_system"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x83f5a0",
+  "primary": "GetInventoryManager",
+  "folded": [
+   "CCSInventoryManager_Get"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x96aad0",
+  "primary": "GetLocalPawn",
+  "folded": [
+   "GetLocalControllerById"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x93f7d0",
+  "primary": "GetPlayerInterp",
+  "folded": [
+   "get_interp_amount",
+   "get_player_interp"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x944710",
+  "primary": "GetUserCmdManager",
+  "folded": [
+   "get_usercmd_base"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb70d40",
+  "primary": "GetViewAngles",
+  "folded": [
+   "get_view_angles",
+   "ccsgoinput_get_sample"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x352680",
+  "primary": "InitFilter",
+  "folded": [
+   "TraceInitFilter",
+   "trace_filter_init"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb984f0",
+  "primary": "LevelShutdown",
+  "folded": [
+   "LevelShutdown"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x15dd700",
+  "primary": "OnRemoveEntity",
+  "folded": [
+   "UpdateOnRemove"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x2715818",
+  "primary": "pEntityList",
+  "folded": [
+   "pGameEntitySystem",
+   "game_entity_system"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x2546bc0",
+  "primary": "pEntitySystem",
+  "folded": [
+   "prediction_state"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x255ce50",
+  "primary": "pGameRules",
+  "folded": [
+   "pGetBBox",
+   "game_rules"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x2223148",
+  "primary": "pVPhys2World",
+  "folded": [
+   "pGameTraceManager",
+   "game_trace_manager"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x222be98",
+  "primary": "global_vars",
+  "folded": [
+   "pGlobalVariables"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x25d0f68",
+  "primary": "pHudPanel",
+  "folded": [
+   "hud"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x960de0",
+  "primary": "PhysicsRunThink_Ctrl",
+  "folded": [
+   "PhysicsRunThink_Controller"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x2538008",
+  "primary": "pLocalPlayerController",
+  "folded": [
+   "local_player_controller"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x22232f8",
+  "primary": "pParticleManager",
+  "folded": [
+   "particle_manager"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xa70c40",
+  "primary": "ProcessMovement",
+  "folded": [
+   "prediction_process_movement"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x2566910",
+  "primary": "pViewMatrix",
+  "folded": [
+   "pWorldToProjectionMatrix",
+   "view_matrix"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x803160",
+  "primary": "C_CSWeaponBase_UpdateCompositeMaterialSet",
+  "folded": [
+   "RegenerateWeaponSkin"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x14e4760",
+  "primary": "WeaponUpdateCompositeMaterial",
+  "folded": [
+   "C_CSWeaponBase_UpdateCompositeMaterial"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x119dc00",
+  "primary": "EconItemViewSetAttribute",
+  "folded": [
+   "econ_item_view_set_attribute"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x119be40",
+  "primary": "EconItemViewRemoveAttribute",
+  "folded": [
+   "econ_item_view_remove_attribute"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x1199730",
+  "primary": "EconItemViewInvalidateDescription",
+  "folded": [
+   "econ_item_view_invalidate_description"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x118c620",
+  "primary": "WeaponGetModelPath",
+  "folded": [
+   "weapon_get_model_path"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb062b0",
+  "primary": "WeaponGetViewModel",
+  "folded": [
+   "weapon_get_viewmodel"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x8283f0",
+  "primary": "WeaponUpdateAccuracy",
+  "folded": [
+   "weapon_update_accuracy"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xfef0f0",
+  "primary": "SetPlayerReady",
+  "folded": [
+   "SetLocalPlayerReady",
+   "KickPlayer"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb80ba0",
+  "primary": "SetViewAngle",
+  "folded": [
+   "SetViewAngles",
+   "ccsgoinput_store_sample",
+   "SetViewAngles"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x885970",
+  "primary": "TestSurfaces",
+  "folded": [
+   "trace_bullet"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x885a90",
+  "primary": "TraceGetInfo",
+  "folded": [
+   "GetTraceInfo_v2",
+   "trace_bullet_update",
+   "GetTraceInfo"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x8a1a70",
+  "primary": "HandleBulletPenetration_v2",
+  "folded": [
+   "TraceHandleBulletPen",
+   "trace_penetrate",
+   "HandleBulletPenetration"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x87f060",
+  "primary": "TraceInitData",
+  "folded": [
+   "InitTraceData"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x17761d0",
+  "primary": "InitTraceInfo",
+  "folded": [
+   "TraceInitInfo",
+   "get_invalid_hitbox"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xfb7c90",
+  "primary": "GetTournamentTeamNameByID",
+  "folded": [
+   "GetTournamentTeamNameById"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xfb7b10",
+  "primary": "GetTournamentTeamFlagByID",
+  "folded": [
+   "GetTournamentTeamFlagById"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xbaa9d0",
+  "primary": "GlowManagerShouldGlow",
+  "folded": [
+   "is_glowing"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x655e0",
+  "primary": "RunPrediction",
+  "folded": [
+   "ClientSidePredict"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x60310",
+  "primary": "CHLTVClient_SetSignonState",
+  "folded": [
+   "Engine_NetworkGameClient_SetSignonState"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x406260",
+  "primary": "Cvar_RegisterConCommand",
+  "folded": [
+   "Engine_RegisterConCommand"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x23f502",
+  "primary": "DisablePvsAccessor",
+  "folded": [
+   "CRenderingWorldSession_OnLoopActivate"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x75fc0",
+  "primary": "Engine_GetLevelName",
+  "folded": [
+   "GetLevelName"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x7edd0",
+  "primary": "Engine_NetworkGameClient_Connect",
+  "folded": [
+   "Connect"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x76490",
+  "primary": "GetScreenAspectRatio",
+  "folded": [
+   "GetAspectRatio"
+  ]
+ },
+ {
+  "module": "inputsystem.dll",
+  "rva": "0x46bc0",
+  "primary": "pInputSystem",
+  "folded": [
+   "pInputSystemSvc"
+  ]
+ },
+ {
+  "module": "scenesystem.dll",
+  "rva": "0x154fb0",
+  "primary": "DrawSkyboxArray",
+  "folded": [
+   "CSceneSkyBoxObject_DrawSkyboxArray",
+   "draw_skybox_array",
+   "SkyboxDrawArray"
+  ]
+ },
+ {
+  "module": "scenesystem.dll",
+  "rva": "0x3c5a0",
+  "primary": "DrawAggregateSceneObjectArray",
+  "folded": [
+   "draw_scene_object_array"
+  ]
+ },
+ {
+  "module": "scenesystem.dll",
+  "rva": "0x55a90",
+  "primary": "DrawObject_legacy",
+  "folded": [
+   "animatable_scene_object_update"
+  ]
+ },
+ {
+  "module": "scenesystem.dll",
+  "rva": "0x19f300",
+  "primary": "light_scene_object",
+  "folded": [
+   "UpdateLightObject"
+  ]
+ },
+ {
+  "module": "server.dll",
+  "rva": "0xa95bc0",
+  "primary": "CCSPlayerController_SwitchTeam",
+  "folded": [
+   "CCSPlayerPawnBase_SwitchTeam"
+  ]
+ },
+ {
+  "module": "server.dll",
+  "rva": "0xab19f0",
+  "primary": "CCSPlayerPawn_GiveNamedItem",
+  "folded": [
+   "GiveNamedItem",
+   "CCSPlayer_ItemServices_GiveNamedItem"
+  ]
+ },
+ {
+  "module": "server.dll",
+  "rva": "0xbe8790",
+  "primary": "CreateEntityByName",
+  "folded": [
+   "UTIL_CreateEntityByName"
+  ]
+ },
+ {
+  "module": "tier0.dll",
+  "rva": "0x1248e0",
+  "primary": "LoadKeyValues",
+  "folded": [
+   "kv3_load"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x96aa90",
+  "primary": "CGameEntitySystem_GetLocalPlayerController",
+  "folded": [
+   "GetLocalController"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xaf0940",
+  "primary": "IGameEvent_GetInt64",
+  "folded": [
+   "game_event_get_int"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x7cd590",
+  "primary": "get_spread",
+  "folded": [
+   "PointerToGetSpreadFunction"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x903c20",
+  "primary": "get_interpolated_shoot_position",
+  "folded": [
+   "InterpolateShootPosition"
+  ]
+ },
+ {
+  "module": "tier0.dll",
+  "rva": "0x214e30",
+  "primary": "kv3_alloc",
+  "folded": [
+   "Kv3SetType"
+  ]
+ },
+ {
+  "module": "tier0.dll",
+  "rva": "0x21b620",
+  "primary": "kv3_destroy",
+  "folded": [
+   "Kv3Destroy"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xa11e40",
+  "primary": "SetParticleData",
+  "folded": [
+   "particle_set_control_point"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xd1fe90",
+  "primary": "render_smoke",
+  "folded": [
+   "RenderSmoke"
+  ]
+ },
+ {
+  "module": "tier0.dll",
+  "rva": "0x6ca00",
+  "primary": "cvar_find_next",
+  "folded": [
+   "CvarGetNextIndex"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x9e36e0",
+  "primary": "Client_GetParticleManager",
+  "folded": [
+   "ParticleManagerGetter"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb85a80",
+  "primary": "angle_writer",
+  "folded": [
+   "UpdateAimAngles"
+  ]
+ },
+ {
+  "module": "animationsystem.dll",
+  "rva": "0x474880",
+  "primary": "CBoneSetup_AccumulatePose",
+  "folded": [
+   "AccumulateSequence"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x801ba0",
+  "primary": "AddNametagEntity",
+  "folded": [
+   "SpawnNameTagModule"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb05570",
+  "primary": "ProcessInterpolatedList",
+  "folded": [
+   "C_BaseEntity_ProcessInterpolatedList"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x7c90f0",
+  "primary": "CacheParticleEffect",
+  "folded": [
+   "particle_create_effect"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x15dc6b0",
+  "primary": "CalculateInterpolation",
+  "folded": [
+   "WeaponGetEntityIndex",
+   "GetEntityIndexFromController",
+   "GetCUserCmdTick"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xaa0d60",
+  "primary": "CalculateWorldSpaceBones",
+  "folded": [
+   "CSkeletonInstance_CalcWorldSpaceBones",
+   "game_scene_node_set_mesh_group"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x8cee50",
+  "primary": "CalcViewmodel",
+  "folded": [
+   "get_viewmodel_offsets"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xd0eb70",
+  "primary": "CalcViewmodelView",
+  "folded": [
+   "GetViewModelOffsets"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x9645a0",
+  "primary": "CBaseEntity_ChangeModel",
+  "folded": [
+   "SetModel",
+   "set_player_model",
+   "ChangeModel"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x963270",
+  "primary": "SetBodyGroup",
+  "folded": [
+   "CBaseModelEntity_SetBodyGroup",
+   "SetBodygroup",
+   "set_bodygroup"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x19793e0",
+  "primary": "init_particle_path_buffer",
+  "folded": [
+   "CBufferStringInit",
+   "init_particle_path_buffer_alt"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x83af80",
+  "primary": "CCSInventoryManager_EquipItemInLoadout",
+  "folded": [
+   "EquipItemInLoadout"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xa726c0",
+  "primary": "CCSPlayer_RunCommand_Context",
+  "folded": [
+   "MovementServices_RunCommand"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xd230b0",
+  "primary": "ComputeRandomSeed",
+  "folded": [
+   "NoSpread1",
+   "SpreadSeedGen",
+   "get_tick_view_angles",
+   "spread_seed_gen"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x10d5140",
+  "primary": "CEconItemCreateInstance",
+  "folded": [
+   "CreateEconItem",
+   "CreateSOSubclassEconItem",
+   "CreateSharedObjectSubclassEconItem"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x1129540",
+  "primary": "CEconItemSchema_GetAttributeDefinitionByName",
+  "folded": [
+   "GetAttributeDefByName"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xa17460",
+  "primary": "StartHierarchicalAttachment",
+  "folded": [
+   "CGameSceneNode_StartHierarchicalAttachment"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x9cf990",
+  "primary": "CGameSceneNode_BuildBoneMergeWork",
+  "folded": [
+   "BoneMerge"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x208c20",
+  "primary": "CEconItemView_UpdateSubclass",
+  "folded": [
+   "UpdateSubClass"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xa19ef0",
+  "primary": "CGameTrace_TraceShape_Client",
+  "folded": [
+   "TraceShape",
+   "trace_ray",
+   "TraceShape_Client_Long"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x2238320",
+  "primary": "pCSGOInput",
+  "folded": [
+   "CInputPtrGlobal"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xea8300",
+  "primary": "ClearHUDWeaponIcon",
+  "folded": [
+   "inventory_update_weapon_rows"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x15e89e0",
+  "primary": "Client_DispatchSpawn",
+  "folded": [
+   "DispatchSpawn_caller"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb63df0",
+  "primary": "ThirdPersonOffHandler",
+  "folded": [
+   "ConCommand_firstperson",
+   "thirdperson_off_handler"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb63ed0",
+  "primary": "ThirdPersonOnHandler",
+  "folded": [
+   "ConCommand_thirdperson",
+   "thirdperson_on_handler"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xcfa140",
+  "primary": "CreateMove",
+  "folded": [
+   "WriteSubtickFromEntry",
+   "ValidateInput",
+   "WriteSubtick"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x4f71f0",
+  "primary": "button_state_alloc",
+  "folded": [
+   "CreateNewSubtickMoveStep",
+   "CreateSubtickMoveStep"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x944680",
+  "primary": "GetCUserCmdBySequenceNumber",
+  "folded": [
+   "AutoMakeUserCmd",
+   "GetControllerCmd",
+   "get_usercmd"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x80c9b0",
+  "primary": "CCSWeaponBase_GetInaccuracy",
+  "folded": [
+   "C_CSWeaponBaseGun_GetInaccuracy",
+   "C_CSWeaponBaseGun_GetSpread",
+   "get_inaccuracy",
+   "GetInaccuracy"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x11d5240",
+  "primary": "FirstPersonLegs",
+  "folded": [
+   "DrawLegs",
+   "draw_legs"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x9f6b60",
+  "primary": "GetEntityByIndex",
+  "folded": [
+   "GetBaseEntity",
+   "GetEntityByIndex"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x76c1d0",
+  "primary": "HandleTeamIntro",
+  "folded": [
+   "DrawTeamIntro"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x11a2840",
+  "primary": "HudChatPrintf",
+  "folded": [
+   "SendChatMessage"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xac3f90",
+  "primary": "SetMeshGroupMask",
+  "folded": [
+   "weapon_set_mesh_group_mask"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x122fcd0",
+  "primary": "ProtobufAddToRepeatedPtrElement",
+  "folded": [
+   "RepeatedPtrField_AddAllocatedForParse",
+   "utl_vector_push"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x1213f0",
+  "primary": "Engine_HLTVClient_ExecuteStringCommand",
+  "folded": [
+   "CHLTVClient_ExecuteStringCommand"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x404fa0",
+  "primary": "Engine_RegisterConVar",
+  "folded": [
+   "Cvar_RegisterConVar"
+  ]
+ },
+ {
+  "module": "networksystem.dll",
+  "rva": "0xc3630",
+  "primary": "NetSystem_CNetChan_SendNetMessage",
+  "folded": [
+   "CNetChan_SendNetMessage"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x883340",
+  "primary": "CreateTrace",
+  "folded": [
+   "TraceCreate",
+   "trace_bullet_data_init",
+   "trace_to_exit"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xab0960",
+  "primary": "CSkeletonInstance_GetTransformsForHitboxList",
+  "folded": [
+   "get_transforms_for_hitbox_list"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb81990",
+  "primary": "CSource2Client_Shutdown",
+  "folded": [
+   "Shutdown"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x9d6210",
+  "primary": "DestroyParticle",
+  "folded": [
+   "particle_destroy_effect"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb004a0",
+  "primary": "DrawOverHead",
+  "folded": [
+   "draw_overhead",
+   "DrawOverhead"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x19b5f80",
+  "primary": "FindSOCache",
+  "folded": [
+   "GetSoCache"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb6d440",
+  "primary": "FrameStageNotify",
+  "folded": [
+   "frame_stage_notify",
+   "client_set_signon_state"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x952b20",
+  "primary": "GetBonePositionByName",
+  "folded": [
+   "LookupBone",
+   "C_BaseEntity_GetBoneIdByName"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x11106e0",
+  "primary": "GetClientSystem",
+  "folded": [
+   "CGCClientSystem_GetInstance"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x1198700",
+  "primary": "GetEconItemSystem",
+  "folded": [
+   "item_system"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x83f5a0",
+  "primary": "GetInventoryManager",
+  "folded": [
+   "CCSInventoryManager_Get"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x96aad0",
+  "primary": "GetLocalPawn",
+  "folded": [
+   "GetLocalControllerById"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x93f7d0",
+  "primary": "GetPlayerInterp",
+  "folded": [
+   "get_interp_amount",
+   "get_player_interp"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x944710",
+  "primary": "GetUserCmdManager",
+  "folded": [
+   "get_usercmd_base"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb70d40",
+  "primary": "GetViewAngles",
+  "folded": [
+   "get_view_angles",
+   "ccsgoinput_get_sample"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x352680",
+  "primary": "InitFilter",
+  "folded": [
+   "TraceInitFilter",
+   "trace_filter_init"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb984f0",
+  "primary": "LevelShutdown",
+  "folded": [
+   "LevelShutdown"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x15dd700",
+  "primary": "OnRemoveEntity",
+  "folded": [
+   "UpdateOnRemove"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x2715818",
+  "primary": "pEntityList",
+  "folded": [
+   "pGameEntitySystem",
+   "game_entity_system"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x2546bc0",
+  "primary": "pEntitySystem",
+  "folded": [
+   "prediction_state"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x255ce50",
+  "primary": "pGameRules",
+  "folded": [
+   "pGetBBox",
+   "game_rules"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x2223148",
+  "primary": "pVPhys2World",
+  "folded": [
+   "pGameTraceManager",
+   "game_trace_manager"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x222be98",
+  "primary": "global_vars",
+  "folded": [
+   "pGlobalVariables"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x25d0f68",
+  "primary": "pHudPanel",
+  "folded": [
+   "hud"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x960de0",
+  "primary": "PhysicsRunThink_Ctrl",
+  "folded": [
+   "PhysicsRunThink_Controller"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x2538008",
+  "primary": "pLocalPlayerController",
+  "folded": [
+   "local_player_controller"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x22232f8",
+  "primary": "pParticleManager",
+  "folded": [
+   "particle_manager"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xa70c40",
+  "primary": "ProcessMovement",
+  "folded": [
+   "prediction_process_movement"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x2566910",
+  "primary": "pViewMatrix",
+  "folded": [
+   "pWorldToProjectionMatrix",
+   "view_matrix"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x803160",
+  "primary": "C_CSWeaponBase_UpdateCompositeMaterialSet",
+  "folded": [
+   "RegenerateWeaponSkin"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x14e4760",
+  "primary": "WeaponUpdateCompositeMaterial",
+  "folded": [
+   "C_CSWeaponBase_UpdateCompositeMaterial"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x119dc00",
+  "primary": "EconItemViewSetAttribute",
+  "folded": [
+   "econ_item_view_set_attribute"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x119be40",
+  "primary": "EconItemViewRemoveAttribute",
+  "folded": [
+   "econ_item_view_remove_attribute"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x1199730",
+  "primary": "EconItemViewInvalidateDescription",
+  "folded": [
+   "econ_item_view_invalidate_description"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x118c620",
+  "primary": "WeaponGetModelPath",
+  "folded": [
+   "weapon_get_model_path"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb062b0",
+  "primary": "WeaponGetViewModel",
+  "folded": [
+   "weapon_get_viewmodel"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x8283f0",
+  "primary": "WeaponUpdateAccuracy",
+  "folded": [
+   "weapon_update_accuracy"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xfef0f0",
+  "primary": "SetPlayerReady",
+  "folded": [
+   "SetLocalPlayerReady",
+   "KickPlayer"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb80ba0",
+  "primary": "SetViewAngle",
+  "folded": [
+   "SetViewAngles",
+   "ccsgoinput_store_sample",
+   "SetViewAngles"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x885970",
+  "primary": "TestSurfaces",
+  "folded": [
+   "trace_bullet"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x885a90",
+  "primary": "TraceGetInfo",
+  "folded": [
+   "GetTraceInfo_v2",
+   "trace_bullet_update",
+   "GetTraceInfo"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x8a1a70",
+  "primary": "HandleBulletPenetration_v2",
+  "folded": [
+   "TraceHandleBulletPen",
+   "trace_penetrate",
+   "HandleBulletPenetration"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x87f060",
+  "primary": "TraceInitData",
+  "folded": [
+   "InitTraceData"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x17761d0",
+  "primary": "InitTraceInfo",
+  "folded": [
+   "TraceInitInfo",
+   "get_invalid_hitbox"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xfb7c90",
+  "primary": "GetTournamentTeamNameByID",
+  "folded": [
+   "GetTournamentTeamNameById"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xfb7b10",
+  "primary": "GetTournamentTeamFlagByID",
+  "folded": [
+   "GetTournamentTeamFlagById"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xbaa9d0",
+  "primary": "GlowManagerShouldGlow",
+  "folded": [
+   "is_glowing"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x655e0",
+  "primary": "RunPrediction",
+  "folded": [
+   "ClientSidePredict"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x60310",
+  "primary": "CHLTVClient_SetSignonState",
+  "folded": [
+   "Engine_NetworkGameClient_SetSignonState"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x406260",
+  "primary": "Cvar_RegisterConCommand",
+  "folded": [
+   "Engine_RegisterConCommand"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x23f502",
+  "primary": "DisablePvsAccessor",
+  "folded": [
+   "CRenderingWorldSession_OnLoopActivate"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x75fc0",
+  "primary": "Engine_GetLevelName",
+  "folded": [
+   "GetLevelName"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x7edd0",
+  "primary": "Engine_NetworkGameClient_Connect",
+  "folded": [
+   "Connect"
+  ]
+ },
+ {
+  "module": "engine2.dll",
+  "rva": "0x76490",
+  "primary": "GetScreenAspectRatio",
+  "folded": [
+   "GetAspectRatio"
+  ]
+ },
+ {
+  "module": "inputsystem.dll",
+  "rva": "0x46bc0",
+  "primary": "pInputSystem",
+  "folded": [
+   "pInputSystemSvc"
+  ]
+ },
+ {
+  "module": "scenesystem.dll",
+  "rva": "0x154fb0",
+  "primary": "DrawSkyboxArray",
+  "folded": [
+   "CSceneSkyBoxObject_DrawSkyboxArray",
+   "draw_skybox_array",
+   "SkyboxDrawArray"
+  ]
+ },
+ {
+  "module": "scenesystem.dll",
+  "rva": "0x3c5a0",
+  "primary": "DrawAggregateSceneObjectArray",
+  "folded": [
+   "draw_scene_object_array"
+  ]
+ },
+ {
+  "module": "scenesystem.dll",
+  "rva": "0x55a90",
+  "primary": "DrawObject_legacy",
+  "folded": [
+   "animatable_scene_object_update"
+  ]
+ },
+ {
+  "module": "scenesystem.dll",
+  "rva": "0x19f300",
+  "primary": "light_scene_object",
+  "folded": [
+   "UpdateLightObject"
+  ]
+ },
+ {
+  "module": "server.dll",
+  "rva": "0xa95bc0",
+  "primary": "CCSPlayerController_SwitchTeam",
+  "folded": [
+   "CCSPlayerPawnBase_SwitchTeam"
+  ]
+ },
+ {
+  "module": "server.dll",
+  "rva": "0xab19f0",
+  "primary": "CCSPlayerPawn_GiveNamedItem",
+  "folded": [
+   "GiveNamedItem",
+   "CCSPlayer_ItemServices_GiveNamedItem"
+  ]
+ },
+ {
+  "module": "server.dll",
+  "rva": "0xbe8790",
+  "primary": "CreateEntityByName",
+  "folded": [
+   "UTIL_CreateEntityByName"
+  ]
+ },
+ {
+  "module": "tier0.dll",
+  "rva": "0x1248e0",
+  "primary": "LoadKeyValues",
+  "folded": [
+   "kv3_load"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x96aa90",
+  "primary": "CGameEntitySystem_GetLocalPlayerController",
+  "folded": [
+   "GetLocalController"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xaf0940",
+  "primary": "IGameEvent_GetInt64",
+  "folded": [
+   "game_event_get_int"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x7cd590",
+  "primary": "get_spread",
+  "folded": [
+   "PointerToGetSpreadFunction"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x903c20",
+  "primary": "get_interpolated_shoot_position",
+  "folded": [
+   "InterpolateShootPosition"
+  ]
+ },
+ {
+  "module": "tier0.dll",
+  "rva": "0x214e30",
+  "primary": "kv3_alloc",
+  "folded": [
+   "Kv3SetType"
+  ]
+ },
+ {
+  "module": "tier0.dll",
+  "rva": "0x21b620",
+  "primary": "kv3_destroy",
+  "folded": [
+   "Kv3Destroy"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xa11e40",
+  "primary": "SetParticleData",
+  "folded": [
+   "particle_set_control_point"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xd1fe90",
+  "primary": "render_smoke",
+  "folded": [
+   "RenderSmoke"
+  ]
+ },
+ {
+  "module": "tier0.dll",
+  "rva": "0x6ca00",
+  "primary": "cvar_find_next",
+  "folded": [
+   "CvarGetNextIndex"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0x9e36e0",
+  "primary": "Client_GetParticleManager",
+  "folded": [
+   "ParticleManagerGetter"
+  ]
+ },
+ {
+  "module": "client.dll",
+  "rva": "0xb85a80",
+  "primary": "angle_writer",
+  "folded": [
+   "UpdateAimAngles"
+  ]
+ },
+ {
+  "module": "animationsystem.dll",
+  "rva": "0x474880",
+  "primary": "CBoneSetup_AccumulatePose",
+  "folded": [
+   "AccumulateSequence"
+  ]
+ }
+]

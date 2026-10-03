@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-10-02T20:33:39.487902400-03:00",
+  "generated_at": "2026-10-02T21:06:39.687805100-03:00",
   "build": 14188,
   "symbols": [
     {
@@ -1175827,14 +1175827,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 9705584
+        "rva": 9717520
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 83 EC 28 E8 ?? ?? ?? ?? 8B 80 10 59 00 00",
-        "pattern_synth": "48 83 EC 28 E8 ? ? ? ? 8B 80 10 59 00 00 48",
-        "resolve": "raw"
+        "pattern_synth": "41 56 41 57 48 83 EC 48 48 8D 54 24 68 E8 8E 7F",
+        "resolve": "rel32"
       },
       "sources": [
         {
@@ -1176048,14 +1176048,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 15368960
+        "rva": 15367834
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "49 8B E3 5F C3 48 8B CB E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ??",
-        "pattern_synth": "4C 8B DC 55 57 48 83 EC 48 48 63 41 68 48 8B F9",
-        "resolve": "rel32"
+        "pattern_synth": "49 8B E3 5F C3 48 8B CB E8 ? ? ? ? 48 8B CB",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -1890006,13 +1890006,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 138592
+      "bytes": 138501
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 1374349
+      "bytes": 1374262
     },
     {
       "path": "buttons.hpp",
@@ -1890342,7 +1890342,7 @@
       "path": "entities/entities.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 27637
+      "bytes": 27616
     },
     {
       "path": "gameevents/gameevents.json",
@@ -1890528,7 +1890528,7 @@
       "path": "weapons/weapons.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 11911
+      "bytes": 9857
     }
   ]
 }

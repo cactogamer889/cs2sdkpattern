@@ -162,7 +162,7 @@ namespace pattern {
         inline constexpr std::string_view ChangeModel = "40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D D5";
         inline constexpr std::string_view ChangeTeammateColor = "48 83 EC 28 8B 0D ? ? ? ? 65 48 8B 04 25 58 00 00 00 BA 68 00 00 00 48 8B 04 C8 8B 04 02 39 05 13 21 66 01 7F 6E 48";
         inline constexpr std::string_view CheckParameters = "48 8B C4 55 53 56 57 41 56 41 57 48 8D 68 A1 48";
-        // Pattern: ClearHUDWeaponIcon; aliases: hud_weapon_selection_update, inventory_update_weapon_rows
+        // Pattern: ClearHUDWeaponIcon; aliases: inventory_update_weapon_rows
         inline constexpr std::string_view ClearHUDWeaponIcon = "4C 8B DC 55 57 48 83 EC 48 48 63 41 68 48 8B F9";
         inline constexpr std::string_view ClientModeCSNormal_OnEvent = "40 53 57 48 81 EC 78 02 00 00 48 8B CA 48 8B FA";
         // Pattern: Client_DispatchSpawn; aliases: DispatchSpawn_caller
@@ -369,6 +369,7 @@ namespace pattern {
         inline constexpr std::string_view GetTraceInfo = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 81 EC 80 00 00 00 48 8B E9 0F 29";
         // Pattern: GetTraceInfo_v2; aliases: GetTraceInfo, TraceGetInfo, trace_bullet_update
         inline constexpr std::string_view GetTraceInfo_v2 = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 81 EC 80 00 00 00 48 8B E9 0F 29";
+        // Pattern: GetUserCmdManager; aliases: get_usercmd_base
         inline constexpr std::string_view GetUserCmdManager = "41 56 41 57 48 83 EC 48 48 8D 54 24 68 E8 8E 7F";
         inline constexpr std::string_view GetViewAngles = "8B 0D ? ? ? ? 8B D3 E8 ? ? ? ? F2 0F 10 00 F2 0F 11";
         // Pattern: GetViewAngles; aliases: ccsgoinput_get_sample, get_view_angles, oGetViewAngles
@@ -718,8 +719,8 @@ namespace pattern {
         inline constexpr std::string_view get_transforms_for_hitbox_list = "48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC D0";
         // Pattern: get_usercmd; aliases: AutoMakeUserCmd, GetCUserCmdBySequenceNumber, GetControllerCmd
         inline constexpr std::string_view get_usercmd = "40 53 48 83 EC 20 8B DA E8 ? ? ? ? 4C 8B C0";
-        // Pattern: get_usercmd_base; aliases: SetupCmd
-        inline constexpr std::string_view get_usercmd_base = "48 83 EC 28 E8 ? ? ? ? 8B 80 10 59 00 00 48";
+        // Pattern: get_usercmd_base; aliases: GetUserCmdManager
+        inline constexpr std::string_view get_usercmd_base = "41 56 41 57 48 83 EC 48 48 8D 54 24 68 E8 8E 7F";
         // Pattern: get_view_angles; aliases: GetViewAngles, ccsgoinput_get_sample
         inline constexpr std::string_view get_view_angles = "4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3 8B";
         // Pattern: get_viewmodel_offsets; aliases: CalcViewmodel
@@ -732,14 +733,13 @@ namespace pattern {
         // Pattern: hud; aliases: pHudPanel
         inline constexpr std::string_view hud = "48 8B 05 ?? ?? ?? ?? 48 85 C0 74 71";
         inline constexpr std::string_view hud_death_notice_clear = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 71 60 33";
-        // Pattern: hud_weapon_selection_update; aliases: ClearHUDWeaponIcon, inventory_update_weapon_rows
-        inline constexpr std::string_view hud_weapon_selection_update = "4C 8B DC 55 57 48 83 EC 48 48 63 41 68 48 8B F9";
+        inline constexpr std::string_view hud_weapon_selection_update = "49 8B E3 5F C3 48 8B CB E8 ? ? ? ? 48 8B CB";
         // Pattern: init_particle_path_buffer; aliases: CBufferStringInit, init_particle_path_buffer_alt
         inline constexpr std::string_view init_particle_path_buffer = "48 89 5C 24 10 57 48 83 EC 30 8B 41 04 48 8D 79";
         // Pattern: init_particle_path_buffer_alt; aliases: CBufferStringInit, init_particle_path_buffer
         inline constexpr std::string_view init_particle_path_buffer_alt = "48 89 5C 24 10 57 48 83 EC 30 8B 41 04 48 8D 79";
         inline constexpr std::string_view inventory_destroy = "85 D2 0F 88 ? ? ? ? 48 89 5C 24 40 48 89 7C";
-        // Pattern: inventory_update_weapon_rows; aliases: ClearHUDWeaponIcon, hud_weapon_selection_update
+        // Pattern: inventory_update_weapon_rows; aliases: ClearHUDWeaponIcon
         inline constexpr std::string_view inventory_update_weapon_rows = "4C 8B DC 55 57 48 83 EC 48 48 63 41 68 48 8B F9";
         // Pattern: is_glowing; aliases: GlowManagerShouldGlow
         inline constexpr std::string_view is_glowing = "0F B6 41 51 C3 CC CC CC CC CC CC CC CC CC CC CC";

@@ -226,22 +226,87 @@
       "team": 0
     },
     {
-      "classname": "basemodelentity",
+      "classname": "info_particle_system",
       "health": 0,
-      "index": 90,
+      "index": 192,
+      "kind": "world",
+      "max_health": 0,
+      "origin": [
+        -2232.0,
+        1028.0,
+        -80.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "point_entity",
+      "health": 0,
+      "index": 211,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -2550.0,
-        162.5,
-        -110.875
+        -440.0,
+        -2150.0,
+        -164.0
       ],
       "team": 0
     },
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 202,
+      "index": 215,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        512.5,
+        -1625.0,
+        -206.71875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "point_entity",
+      "health": 0,
+      "index": 219,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -2048.0,
+        256.0,
+        -144.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "cs_minimap_boundary",
+      "health": 0,
+      "index": 222,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        1524.125,
+        -241.28125,
+        120.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 224,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        37.5,
+        -2012.5,
+        15.28125
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 232,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -254,215 +319,46 @@
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 230,
+      "index": 237,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        12.5,
-        812.5,
-        -82.71875
-      ],
-      "team": 0
-    },
-    {
-      "classname": "end_of_match_lineup_end",
-      "health": 0,
-      "index": 232,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -280.03125,
-        -1916.65625,
-        -166.0
+        475.0,
+        -900.0,
+        -107.03125
       ],
       "team": 0
     },
     {
       "classname": "basemodelentity",
-      "health": 0,
-      "index": 233,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        512.5,
-        -1625.0,
-        -206.71875
-      ],
-      "team": 0
-    },
-    {
-      "classname": "post_processing_volume",
-      "health": 0,
-      "index": 241,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        440.78125,
-        -2635.0625,
-        -12.59375
-      ],
-      "team": 0
-    },
-    {
-      "classname": "prop_dynamic",
-      "health": 0,
-      "index": 242,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1744.0,
-        -696.0,
-        -52.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "info_particle_system",
-      "health": 0,
-      "index": 243,
-      "kind": "world",
-      "max_health": 0,
-      "origin": [
-        -2901.15625,
-        912.0,
-        -88.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "prop_dynamic",
       "health": 0,
       "index": 244,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -1820.0,
-        645.25,
-        24.90625
+        -2300.0,
+        687.5,
+        11.4375
       ],
       "team": 0
     },
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 249,
+      "index": 252,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -475.0,
-        412.5,
-        -106.71875
-      ],
-      "team": 0
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 254,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1012.5,
-        -100.0,
+        1325.0,
+        -1362.5,
         -114.71875
       ],
       "team": 0
     },
     {
-      "classname": "end_of_match_lineup_start",
-      "health": 0,
-      "index": 256,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -331.65625,
-        -1661.8125,
-        -166.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 257,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -2012.5,
-        762.5,
-        5.28125
-      ],
-      "team": 0
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 259,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -462.5,
-        -1575.0,
-        13.28125
-      ],
-      "team": 0
-    },
-    {
       "classname": "prop_dynamic",
       "health": 0,
-      "index": 266,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1919.0,
-        -269.84375,
-        -72.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 268,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -662.5,
-        -1612.5,
-        -118.71875
-      ],
-      "team": 0
-    },
-    {
-      "classname": "prop_dynamic",
-      "health": 0,
-      "index": 273,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -2252.0,
-        -528.0,
-        -8.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "info_particle_system",
-      "health": 0,
-      "index": 274,
-      "kind": "world",
-      "max_health": 0,
-      "origin": [
-        -2232.0,
-        1028.0,
-        -80.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "prop_dynamic",
-      "health": 0,
-      "index": 277,
+      "index": 260,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -475,20 +371,85 @@
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 284,
+      "index": 261,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -125.0,
-        -425.0,
-        -121.28125
+        1075.0,
+        475.0,
+        -207.4375
       ],
       "team": 0
     },
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 314,
+      "index": 264,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        12.5,
+        812.5,
+        -82.71875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "prop_dynamic",
+      "health": 0,
+      "index": 265,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -2252.0,
+        -528.0,
+        -8.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 266,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -2012.5,
+        762.5,
+        5.28125
+      ],
+      "team": 0
+    },
+    {
+      "classname": "cs_minimap_boundary",
+      "health": 0,
+      "index": 273,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        463.5,
+        -2842.0,
+        -80.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 280,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -662.5,
+        -1612.5,
+        -118.71875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 283,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -521,19 +482,6 @@
         60.65625,
         -642.78125,
         -157.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "cs_minimap_boundary",
-      "health": 0,
-      "index": 321,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -2824.0,
-        -1849.6875,
-        -313.53125
       ],
       "team": 0
     },
@@ -668,41 +616,28 @@
       "team": 0
     },
     {
-      "classname": "env_player_visibility",
-      "health": 0,
-      "index": 341,
-      "kind": "world",
-      "max_health": 0,
-      "origin": [
-        320.0,
-        -2551.625,
-        -56.0
-      ],
-      "team": 0
-    },
-    {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 344,
+      "index": 340,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -2300.0,
-        687.5,
-        11.4375
+        -850.0,
+        -1537.5,
+        -114.71875
       ],
       "team": 0
     },
     {
-      "classname": "cs_minimap_boundary",
+      "classname": "prop_dynamic",
       "health": 0,
-      "index": 346,
+      "index": 347,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        463.5,
-        -2842.0,
-        -80.0
+        -1919.0,
+        -269.84375,
+        -72.0
       ],
       "team": 0
     },
@@ -713,22 +648,87 @@
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -2325.0,
-        -400.0,
-        -114.71875
+        -162.5,
+        -887.5,
+        -112.75
+      ],
+      "team": 0
+    },
+    {
+      "classname": "end_of_match_lineup_start",
+      "health": 0,
+      "index": 355,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -331.65625,
+        -1661.8125,
+        -166.0
       ],
       "team": 0
     },
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 370,
+      "index": 356,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        1262.5,
-        462.5,
-        -208.8125
+        -1512.5,
+        -787.5,
+        -114.71875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "prop_dynamic",
+      "health": 0,
+      "index": 360,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        464.0,
+        880.0,
+        -100.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "post_processing_volume",
+      "health": 0,
+      "index": 366,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        440.78125,
+        -2635.0625,
+        -12.59375
+      ],
+      "team": 0
+    },
+    {
+      "classname": "env_player_visibility",
+      "health": 0,
+      "index": 368,
+      "kind": "world",
+      "max_health": 0,
+      "origin": [
+        320.0,
+        -2551.625,
+        -56.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "prop_dynamic",
+      "health": 0,
+      "index": 371,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -1820.0,
+        645.25,
+        24.90625
       ],
       "team": 0
     },
@@ -1084,6 +1084,19 @@
       "team": 0
     },
     {
+      "classname": "prop_dynamic",
+      "health": 0,
+      "index": 400,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -1172.0,
+        -432.0,
+        -24.0
+      ],
+      "team": 0
+    },
+    {
       "classname": "team_intro_terrorist",
       "health": 0,
       "index": 402,
@@ -1280,16 +1293,16 @@
     },
     {
       "classname": "c_cs_player_for_precache",
-      "health": 100,
+      "health": 0,
       "index": 417,
       "kind": "generic",
       "max_health": 100,
       "origin": [
-        1210.77099609375,
-        -980.1740112304688,
-        -260.9678955078125
+        -1656.0,
+        -1976.0,
+        -267.45831298828125
       ],
-      "team": 0
+      "team": 3
     },
     {
       "classname": "c_cs_observer_for_precache",
@@ -1298,133 +1311,16 @@
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -321.5631103515625,
-        -1915.453857421875,
-        -180.18798828125
-      ],
-      "team": 3
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 422,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        37.5,
-        -2012.5,
-        15.28125
-      ],
-      "team": 0
-    },
-    {
-      "classname": "prop_dynamic",
-      "health": 0,
-      "index": 427,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        464.0,
-        880.0,
-        -100.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "point_entity",
-      "health": 0,
-      "index": 430,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -440.0,
-        -2150.0,
-        -164.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 436,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -850.0,
-        -1537.5,
-        -114.71875
+        -339.31884765625,
+        -1926.4610595703125,
+        -197.49072265625
       ],
       "team": 0
     },
     {
       "classname": "cs_minimap_boundary",
       "health": 0,
-      "index": 452,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        1524.125,
-        -241.28125,
-        120.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 455,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -675.0,
-        -1225.0,
-        -114.71875
-      ],
-      "team": 0
-    },
-    {
-      "classname": "basemodelentity",
-      "health": 0,
-      "index": 467,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        1075.0,
-        475.0,
-        -207.4375
-      ],
-      "team": 0
-    },
-    {
-      "classname": "prop_dynamic",
-      "health": 0,
-      "index": 472,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -1172.0,
-        -432.0,
-        -24.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "point_entity",
-      "health": 0,
-      "index": 478,
-      "kind": "generic",
-      "max_health": 0,
-      "origin": [
-        -2048.0,
-        256.0,
-        -144.0
-      ],
-      "team": 0
-    },
-    {
-      "classname": "cs_minimap_boundary",
-      "health": 0,
-      "index": 479,
+      "index": 420,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -1437,12 +1333,12 @@
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 480,
+      "index": 425,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -1512.5,
-        -787.5,
+        -675.0,
+        -1225.0,
         -114.71875
       ],
       "team": 0
@@ -1450,20 +1346,20 @@
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 486,
+      "index": 426,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        475.0,
-        -900.0,
-        -107.03125
+        -475.0,
+        412.5,
+        -106.71875
       ],
       "team": 0
     },
     {
       "classname": "prop_dynamic",
       "health": 0,
-      "index": 489,
+      "index": 428,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -1474,9 +1370,48 @@
       "team": 0
     },
     {
+      "classname": "cs_minimap_boundary",
+      "health": 0,
+      "index": 432,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -2824.0,
+        -1849.6875,
+        -313.53125
+      ],
+      "team": 0
+    },
+    {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 491,
+      "index": 433,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -462.5,
+        -1575.0,
+        13.28125
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 440,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -2325.0,
+        -400.0,
+        -114.71875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 469,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -1487,9 +1422,48 @@
       "team": 0
     },
     {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 472,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        1262.5,
+        462.5,
+        -208.8125
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 480,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -125.0,
+        -425.0,
+        -121.28125
+      ],
+      "team": 0
+    },
+    {
+      "classname": "basemodelentity",
+      "health": 0,
+      "index": 482,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -1012.5,
+        -100.0,
+        -114.71875
+      ],
+      "team": 0
+    },
+    {
       "classname": "prop_dynamic",
       "health": 0,
-      "index": 496,
+      "index": 484,
       "kind": "generic",
       "max_health": 0,
       "origin": [
@@ -1500,28 +1474,54 @@
       "team": 0
     },
     {
-      "classname": "basemodelentity",
+      "classname": "info_particle_system",
       "health": 0,
-      "index": 500,
-      "kind": "generic",
+      "index": 485,
+      "kind": "world",
       "max_health": 0,
       "origin": [
-        1325.0,
-        -1362.5,
-        -114.71875
+        -2901.15625,
+        912.0,
+        -88.0
       ],
       "team": 0
     },
     {
       "classname": "basemodelentity",
       "health": 0,
-      "index": 501,
+      "index": 492,
       "kind": "generic",
       "max_health": 0,
       "origin": [
-        -162.5,
-        -887.5,
-        -112.75
+        -2550.0,
+        162.5,
+        -110.875
+      ],
+      "team": 0
+    },
+    {
+      "classname": "end_of_match_lineup_end",
+      "health": 0,
+      "index": 497,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -280.03125,
+        -1916.65625,
+        -166.0
+      ],
+      "team": 0
+    },
+    {
+      "classname": "prop_dynamic",
+      "health": 0,
+      "index": 511,
+      "kind": "generic",
+      "max_health": 0,
+      "origin": [
+        -1744.0,
+        -696.0,
+        -52.0
       ],
       "team": 0
     }
