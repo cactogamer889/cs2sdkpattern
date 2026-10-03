@@ -5,32 +5,12 @@
    "alias": "GameTraceManager"
   },
   {
-   "our_name": "GetEntityByIndex",
-   "alias": "GetBaseEntity"
-  },
-  {
    "our_name": "pCSGOInput",
    "alias": "Input"
   },
   {
    "our_name": "CalculateInterpolation",
    "alias": "calculate_interpolation"
-  },
-  {
-   "our_name": "DrawAggregateSceneObjectArray",
-   "alias": "draw_scene_object_array"
-  },
-  {
-   "our_name": "EconItemViewInvalidateDescription",
-   "alias": "econ_item_view_invalidate_description"
-  },
-  {
-   "our_name": "EconItemViewRemoveAttribute",
-   "alias": "econ_item_view_remove_attribute"
-  },
-  {
-   "our_name": "Engine_RunCommand",
-   "alias": "engine_client_cmd"
   },
   {
    "our_name": "cvar_find_first",
@@ -45,48 +25,16 @@
    "alias": "func_t"
   },
   {
-   "our_name": "game_event_get_pawn",
-   "alias": "game_event_get_controller"
-  },
-  {
-   "our_name": "game_event_get_controller",
-   "alias": "game_event_get_pawn"
-  },
-  {
-   "our_name": "SetTraceData",
-   "alias": "game_scene_node_set_mesh_group"
-  },
-  {
    "our_name": "draw_scene_object",
    "alias": "generate_primitives"
-  },
-  {
-   "our_name": "GetLocalPawn",
-   "alias": "get_aim_punch"
   },
   {
    "our_name": "GetChatObject",
    "alias": "get_chat_object"
   },
   {
-   "our_name": "GetPlayerInterp",
-   "alias": "get_player_interp"
-  },
-  {
-   "our_name": "CSkeletonInstance_GetTransformsForHitboxList",
-   "alias": "get_transforms_for_hitbox_list"
-  },
-  {
-   "our_name": "SetupCmd",
-   "alias": "get_usercmd_base"
-  },
-  {
    "our_name": "GetViewAngles",
-   "alias": "get_view_angles"
-  },
-  {
-   "our_name": "CalcViewmodel",
-   "alias": "get_viewmodel_offsets"
+   "alias": "oGetViewAngles"
   },
   {
    "our_name": "DrawViewPunch2",
@@ -95,14 +43,6 @@
   {
    "our_name": "LevelInit",
    "alias": "hkLevelInit.Create"
-  },
-  {
-   "our_name": "Kv3SetType",
-   "alias": "kv3_alloc"
-  },
-  {
-   "our_name": "Kv3Destroy",
-   "alias": "kv3_destroy"
   },
   {
    "our_name": "murmur_hash2",
@@ -137,44 +77,8 @@
    "alias": "parse_report_hit"
   },
   {
-   "our_name": "CacheParticleEffect",
-   "alias": "particle_create_effect"
-  },
-  {
-   "our_name": "DestroyParticle",
-   "alias": "particle_destroy_effect"
-  },
-  {
-   "our_name": "SetParticleData",
-   "alias": "particle_set_control_point"
-  },
-  {
    "our_name": "button_state_alloc",
    "alias": "subtick_move_alloc"
-  },
-  {
-   "our_name": "GlobalLightUpdateState",
-   "alias": "thirdperson_update"
-  },
-  {
-   "our_name": "TestSurfaces",
-   "alias": "trace_bullet"
-  },
-  {
-   "our_name": "WeaponGetModelPath",
-   "alias": "weapon_get_model_path"
-  },
-  {
-   "our_name": "WeaponGetViewModel",
-   "alias": "weapon_get_viewmodel"
-  },
-  {
-   "our_name": "SetMeshGroupMask",
-   "alias": "weapon_set_mesh_group_mask"
-  },
-  {
-   "our_name": "WeaponUpdateAccuracy",
-   "alias": "weapon_update_accuracy"
   },
   {
    "our_name": "WeaponUpdateCompositeMaterial",
@@ -189,22 +93,6 @@
    "alias": "compute_random_seed"
   },
   {
-   "our_name": "DrawSkyboxArray",
-   "alias": "draw_skybox_array"
-  },
-  {
-   "our_name": "EconItemViewSetAttribute",
-   "alias": "econ_item_view_set_attribute"
-  },
-  {
-   "our_name": "FrameStageNotify",
-   "alias": "frame_stage_notify"
-  },
-  {
-   "our_name": "GetCUserCmdBySequenceNumber",
-   "alias": "get_usercmd"
-  },
-  {
    "our_name": "LevelShutdown",
    "alias": "hkLevelShutdown.Create"
   },
@@ -213,28 +101,8 @@
    "alias": "hud_chat_printf"
   },
   {
-   "our_name": "init_particle_path_buffer_alt",
-   "alias": "init_particle_path_buffer"
-  },
-  {
-   "our_name": "init_particle_path_buffer",
-   "alias": "init_particle_path_buffer_alt"
-  },
-  {
-   "our_name": "GetEconItemSystem",
-   "alias": "item_system"
-  },
-  {
-   "our_name": "LevelShutdown",
-   "alias": "level_shutdown"
-  },
-  {
    "our_name": "CreateTrace",
    "alias": "oCreateTrace"
-  },
-  {
-   "our_name": "GetViewAngles",
-   "alias": "oGetViewAngles"
   },
   {
    "our_name": "InitTraceInfo",
@@ -243,22 +111,6 @@
   {
    "our_name": "SetViewAngle",
    "alias": "oSetViewAngle"
-  },
-  {
-   "our_name": "SpreadSeedGen",
-   "alias": "spread_seed_gen"
-  },
-  {
-   "our_name": "ThirdPersonOffHandler",
-   "alias": "thirdperson_off_handler"
-  },
-  {
-   "our_name": "ThirdPersonOnHandler",
-   "alias": "thirdperson_on_handler"
-  },
-  {
-   "our_name": "pViewMatrix",
-   "alias": "view_matrix"
   }
  ],
  "stats": {

@@ -242,7 +242,7 @@
  {
   "name": "AutowallTraceData",
   "normalized": "autowall trace data",
-  "value": "12336",
+  "value": "10591616",
   "module": "client.dll",
   "context": "char __fastcall AutowallTraceData(__int64 *a1, int *a2, __int64 a3, __int64 a4, _BYTE *a5, int a6)",
   "source": "patterns/patterns.json",
@@ -422,7 +422,7 @@
  {
   "name": "C_CSWeaponBaseGun_GetSpread",
   "normalized": "c csweapon base gun get spread",
-  "value": "8440240",
+  "value": "8445088",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -512,7 +512,7 @@
  {
   "name": "CalcSpread",
   "normalized": "calc spread",
-  "value": "11475792",
+  "value": "13777264",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -602,7 +602,7 @@
  {
   "name": "CAnimatableSceneObjectDescRender",
   "normalized": "canimatable scene object desc render",
-  "value": "358608",
+  "value": "368576",
   "module": "scenesystem.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -1182,7 +1182,7 @@
  {
   "name": "CEntityIdentity_AcceptInput",
   "normalized": "centity identity accept input",
-  "value": "20623088",
+  "value": "20619056",
   "module": "server.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -1202,7 +1202,7 @@
  {
   "name": "CEntityInstance_AcceptInput",
   "normalized": "centity instance accept input",
-  "value": "20623712",
+  "value": "20605232",
   "module": "server.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -1972,7 +1972,7 @@
  {
   "name": "CreateEntityByClassName",
   "normalized": "create entity by class name",
-  "value": "24637078",
+  "value": "10306608",
   "module": "client.dll",
   "context": "__int64 __fastcall CreateEntityByClassName(__int64 a1, int a2, __int64 a3, __int64 a4)",
   "source": "patterns/patterns.json",
@@ -2012,7 +2012,7 @@
  {
   "name": "CreateMove",
   "normalized": "create move",
-  "value": "13607232",
+  "value": "11949856",
   "module": "client.dll",
   "context": "bool __fastcall CreateMove(void* pthis, int nSlot, float flInputSampleTime, bool bActive)",
   "source": "patterns/patterns.json",
@@ -2342,7 +2342,7 @@
  {
   "name": "CTakeDamageInfo",
   "normalized": "ctake damage info",
-  "value": "17479680",
+  "value": "3267888",
   "module": "server.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -2622,7 +2622,7 @@
  {
   "name": "DrawAggeregateObject",
   "normalized": "draw aggeregate object",
-  "value": "234160",
+  "value": "501056",
   "module": "scenesystem.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -2752,7 +2752,7 @@
  {
   "name": "DrawScopeOverlay",
   "normalized": "draw scope overlay",
-  "value": "18846672",
+  "value": "9312208",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -2942,7 +2942,7 @@
  {
   "name": "Engine_GetLevelNameShort",
   "normalized": "engine get level name short",
-  "value": "1311643",
+  "value": "483360",
   "module": "engine2.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -2982,7 +2982,7 @@
  {
   "name": "Engine_LoadGameInfo",
   "normalized": "engine load game info",
-  "value": "1645714",
+  "value": "1645296",
   "module": "engine2.dll",
   "context": "char __fastcall Engine_LoadGameInfo(__int64 a1, const char *a2)",
   "source": "patterns/patterns.json",
@@ -3212,7 +3212,7 @@
  {
   "name": "ForceButtonsDown",
   "normalized": "force buttons down",
-  "value": "10977232",
+  "value": "10906992",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -4202,7 +4202,7 @@
  {
   "name": "GetRemovedAimpunch",
   "normalized": "get removed aimpunch",
-  "value": "24637010",
+  "value": "9227376",
   "module": "client.dll",
   "context": "__int64 GetRemovedAimpunch()",
   "source": "patterns/patterns.json",
@@ -4542,7 +4542,7 @@
  {
   "name": "GetViewModelOffsets",
   "normalized": "get view model offsets",
-  "value": "13691760",
+  "value": "9236048",
   "module": "client.dll",
   "context": "void __fastcall GetViewModelOffsets(__int64 viewmodel, float *outOffsets, float *outFov)",
   "source": "patterns/patterns.json",
@@ -5462,7 +5462,7 @@
  {
   "name": "ModernSubtickJumpCheck",
   "normalized": "modern subtick jump check",
-  "value": "10901824",
+  "value": "9188816",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -5572,7 +5572,7 @@
  {
   "name": "NoClipOnChange",
   "normalized": "no clip on change",
-  "value": "1432480",
+  "value": "9788016",
   "module": "client.dll",
   "context": "__int64 __fastcall NoClipOnChange(__int64 a1)",
   "source": "patterns/patterns.json",
@@ -5602,7 +5602,7 @@
  {
   "name": "OnRemoveEntity",
   "normalized": "on remove entity",
-  "value": "22927104",
+  "value": "10454656",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -5702,7 +5702,7 @@
  {
   "name": "pEntitySystem",
   "normalized": "p entity system",
-  "value": "39087040",
+  "value": "37447664",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -5722,7 +5722,7 @@
  {
   "name": "pGameEventManager",
   "normalized": "p game event manager",
-  "value": "41516352",
+  "value": "39086512",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -5822,7 +5822,7 @@
  {
   "name": "pMainMenuPanel",
   "normalized": "p main menu panel",
-  "value": "12562258",
+  "value": "39601480",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -5842,7 +5842,7 @@
  {
   "name": "pNetworkSystem",
   "normalized": "p network system",
-  "value": "2578496",
+  "value": "2691488",
   "module": "networksystem.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -5862,7 +5862,7 @@
  {
   "name": "pPlantedC4s",
   "normalized": "p planted c4s",
-  "value": "9458192",
+  "value": "38570192",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -5902,7 +5902,7 @@
  {
   "name": "pSceneSystem",
   "normalized": "p scene system",
-  "value": "6206064",
+  "value": "9567008",
   "module": "scenesystem.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -5932,7 +5932,7 @@
  {
   "name": "pSoundChannels",
   "normalized": "p sound channels",
-  "value": "6084392",
+  "value": "6650984",
   "module": "soundsystem.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -6502,7 +6502,7 @@
  {
   "name": "ProcessMovement",
   "normalized": "process movement",
-  "value": "10947648",
+  "value": "10901824",
   "module": "client.dll",
   "context": "__int64 __fastcall ProcessMovement(__int64 a1, __int64 a2)",
   "source": "patterns/patterns.json",
@@ -6762,7 +6762,7 @@
  {
   "name": "SceneSystem_Thread_RenderSceneDrawList",
   "normalized": "scene system thread render scene draw list",
-  "value": "996832",
+  "value": "989760",
   "module": "scenesystem.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -6782,7 +6782,7 @@
  {
   "name": "SDL_EventHandler",
   "normalized": "sdl event handler",
-  "value": "20209",
+  "value": "20208",
   "module": "inputsystem.dll",
   "context": "void __fastcall SDL_EventHandler(__int64 a1, SDL_Event* event)",
   "source": "patterns/patterns.json",
@@ -6872,7 +6872,7 @@
  {
   "name": "SetAttribute",
   "normalized": "set attribute",
-  "value": "1485798",
+  "value": "1485152",
   "module": "client.dll",
   "context": "unsigned __int64 __fastcall SetAttribute(__m128i *a1, unsigned int a2, __int64 a3)",
   "source": "patterns/patterns.json",
@@ -6892,7 +6892,7 @@
  {
   "name": "SetBodyGroup_inv",
   "normalized": "set body group inv",
-  "value": "9744384",
+  "value": "15016880",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -7192,7 +7192,7 @@
  {
   "name": "SetTraceInit",
   "normalized": "set trace init",
-  "value": "11917792",
+  "value": "10067488",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -7322,7 +7322,7 @@
  {
   "name": "ShouldShowHudElements",
   "normalized": "should show hud elements",
-  "value": "16575248",
+  "value": "16712304",
   "module": "client.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -7442,7 +7442,7 @@
  {
   "name": "Spawner_PerTickOrchestrator",
   "normalized": "spawner per tick orchestrator",
-  "value": "8408608",
+  "value": "13007248",
   "module": "client.dll",
   "context": "char __fastcall Spawner_PerTickOrchestrator(_QWORD *a1)",
   "source": "patterns/patterns.json",
@@ -7632,7 +7632,7 @@
  {
   "name": "ToneMapUpdate",
   "normalized": "tone map update",
-  "value": "1588272",
+  "value": "1627200",
   "module": "scenesystem.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -8052,7 +8052,7 @@
  {
   "name": "UTIL_SayTextFilter",
   "normalized": "util say text filter",
-  "value": "900512",
+  "value": "16664848",
   "module": "server.dll",
   "context": "",
   "source": "patterns/patterns.json",
@@ -8062,7 +8062,7 @@
  {
   "name": "UTIL_SayText2Filter",
   "normalized": "util say text2filter",
-  "value": "900320",
+  "value": "16664240",
   "module": "server.dll",
   "context": "",
   "source": "patterns/patterns.json",

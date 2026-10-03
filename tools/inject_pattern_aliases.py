@@ -38,12 +38,17 @@ for path in targets:
         continue
     hits = data.get('patterns') or data.get('entries') or []
     key = 'patterns' if 'patterns' in data else 'entries'
+    # every published row name is an exclusive primary: an alias matching another
+    # row's name is ambiguous, so it is dropped instead of injected
+    name_set = {p['name'] for p in hits}
     applied = 0
     for p in hits:
-        if p['name'] in merged:
-            p['aliases'] = merged[p['name']]
+        keep = []
+        for a in list(p.get('aliases') or []) + merged.get(p['name'], []):
+            if a != p['name'] and a not in name_set and a not in keep:
+                keep.append(a)
+        if keep != (p.get('aliases') or []):
             applied += 1
-        else:
-            p['aliases'] = []  # sources are the full truth; scrub stale rows
+        p['aliases'] = keep
     json.dump(data, open(path, 'w', encoding='utf-8', newline='\n'), indent=2, ensure_ascii=False)
     print(f'{path}: {applied} aliased / {len(hits)} total ({key})')

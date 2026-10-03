@@ -29,12 +29,6 @@
  "CCSGOInput_ProcessInput": [
   "CCSGOInput::ProcessInput"
  ],
- "CCSPlayer_ProcessForceSubtickMoves": [
-  "ProcessForceSubtickMoves"
- ],
- "draw_flash_effect": [
-  "DrawFlashEffect"
- ],
  "render_scope": [
   "RenderScope"
  ],
@@ -95,9 +89,6 @@
  "IGameEvent_GetInt64": [
   "GameEvent_GetInt64"
  ],
- "set_info": [
-  "SetInfo"
- ],
  "pSceneSystem": [
   "SceneSystem_ptr"
  ],
@@ -131,9 +122,6 @@
  ],
  "prepare_scene_material": [
   "PrepareSceneMaterial"
- ],
- "CMaterialSystem2_CreateMaterial": [
-  "CreateMaterial"
  ],
  "engine_client_cmd": [
   "EngineClientCmd"
