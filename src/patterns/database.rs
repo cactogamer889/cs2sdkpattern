@@ -1010,14 +1010,6 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         prototype: "__int64 __fastcall sub_180B63B10(__int64 a1, int a2, int a3, __int64 a4)",
     },
     Pattern {
-        name: "FindHudElement",
-        module: "client.dll",
-        needle: "48 8D 15 ? ? ? ? 45 33 C0 B9 ? ? ? ? FF 15 ? ? ? ? EB ? 48 8B 15",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "_QWORD **__fastcall sub_180DC1D50(__int64 a1, unsigned __int8 a2)",
-    },
-    Pattern {
         name: "FindSOCache",
         module: "client.dll",
         needle: "48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B D9 8B 0A",
@@ -1295,14 +1287,6 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         prototype: "__int64 __fastcall sub_1808BDC90(__int64 a1)",
     },
     Pattern {
-        name: "GetViewAngles",
-        module: "client.dll",
-        needle: "4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "__int64 *__fastcall sub_180AD5CA0(__int64 a1, int a2)",
-    },
-    Pattern {
         // Per-frame viewmodel offset / FOV resolver. Pattern:
         //   void(this_viewmodel, float* outOffsets[3], float* outFov)
         // Reads cvars (viewmodel_fov / viewmodel_offset_*) or the pawn
@@ -1440,14 +1424,6 @@ Pattern {
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall sub_1808D0100(__int64 a1)",
-    },
-    Pattern {
-        name: "LevelShutdown",
-        module: "client.dll",
-        needle: "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 45 33 C9 45 33 C0 48 8B 01 FF 50 30 48 85 C0 74 11 48 8B 0D ? ? ? ? 48 8B D0 4C 8B 01 41 FF 50 40 48 83 C4 28 E9",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
     },
     Pattern {
         name: "LookupBone",
@@ -2363,14 +2339,6 @@ Pattern {
         name: "HandleBulletPenetration_v2",
         module: "client.dll",
         needle: "48 8B C4 44 89 48 ? 48 89 50 ? 48 89 48 ? 55 57",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    },
-    Pattern {
-        name: "GetMapBspName",
-        module: "client.dll",
-        needle: "48 8B 0D ?? ?? ?? ?? 48 8B 01 48 FF A0 70 01 00 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6730,15 +6698,6 @@ Pattern {
         prototype: "",
         // n=1 @0x15AEA30 (client.dll) — cs2-sdk needle diverged (build: [rsp+10]=rbp not rsi); repaired needle verified n=1, no collision
     },
-    Pattern {
-        name: "InvalidatePhysicsRecursive",
-        module: "client.dll",
-        needle: "89 54 24 10 48 89 4C 24 08 55 57 41 54 41 55 41 57 48 8D AC 24 90 B3 FC FF",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-        // n=1 @0x35AC10 (client.dll) — distinct name, own row per user (NOT an AnimTickUpdate alias); both needles n=1 at 0x35AC10 (concrete vs wildcard-prologue), kept separate deliberately
-    },
     // ==== attached patterns.json cross-ref (2026-10-02, 114 verified on disk 14188) ====
     Pattern {
         name: "AddInputHistoryEntry",
@@ -7899,7 +7858,7 @@ pub const PATTERN_ALIASES: &[(&str, &[&str])] = &[
     ("CAnimationSystem_FrameUpdate", &["rawFrameUpdate"]),
     ("CPanoramaUIEngine_RunScript", &["Panorama_RunScript"]),
     ("pUiEngine", &["Panorama_UiEnginePtr"]),
-    ("AnimTickUpdate", &["AnimSystem_Tick"]),
+    ("AnimTickUpdate", &["AnimSystem_Tick", "InvalidatePhysicsRecursive"]),
     ("CalculateInterpolation", &["calculate_interpolation"]),
     ("cvar_find_next", &["fnGetNextConvarIndex"]),
     ("RunPrediction", &["func_t"]),
