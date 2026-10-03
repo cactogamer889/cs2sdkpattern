@@ -606,7 +606,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "CreateMove",
         module: "client.dll",
-        needle: "48 89 5C 24 18 55 57 41 56 48 8D 6C 24 ?? 48 81 EC B0 00 00 00 8B 01 48 8B F9 81 4A 10 00 02 00 00 45 0F B6 F0 8B 4A 10",
+        needle: "48 8B C4 4C 89 40 ? 48 89 48 ? 55 53 57 41 55 48 8D A8",
         resolve: NONE,
         extra_off: 0,
         prototype: "double __fastcall sub_180C5E7F0(__int64 a1, unsigned int a2, __int64 a3)",
@@ -6047,14 +6047,6 @@ Pattern {
         name: "SetViewAngles",
         module: "client.dll",
         needle: "85 D2 75 ? 48 63 81",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    },
-    Pattern {
-        name: "LevelInit",
-        module: "client.dll",
-        needle: "48 89 74 24 ? 57 48 83 EC ? 48 8B 0D ? ? ? ? 48 8B FA",
         resolve: NONE,
         extra_off: 0,
         prototype: "",

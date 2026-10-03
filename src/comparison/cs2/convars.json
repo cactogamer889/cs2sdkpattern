@@ -7752,7 +7752,7 @@
   {
     "name": "cl_promoted_settings_acknowledged",
     "normalized": "cl promoted settings acknowledged",
-    "value": "1:1790980937494",
+    "value": "1:1790988420764",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -21492,7 +21492,7 @@
   {
     "name": "mp_backup_round_file_last",
     "normalized": "mp backup round file last",
-    "value": "backup_round02.txt",
+    "value": "backup_round11.txt",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -40192,7 +40192,7 @@
   {
     "name": "snd_music_mode",
     "normalized": "snd music mode",
-    "value": "2",
+    "value": "1",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -41792,7 +41792,7 @@
   {
     "name": "snd_soundmixer",
     "normalized": "snd soundmixer",
-    "value": "Default_Mix",
+    "value": "MainMenu_Mix",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -44162,7 +44162,7 @@
   {
     "name": "steamworks_sessionid_client",
     "normalized": "steamworks sessionid client",
-    "value": "8949372527968",
+    "value": "8949374440762",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -44172,7 +44172,7 @@
   {
     "name": "steamworks_sessionid_server",
     "normalized": "steamworks sessionid server",
-    "value": "8949372521638",
+    "value": "8949374447282",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -44382,7 +44382,7 @@
   {
     "name": "sv_airaccelerate",
     "normalized": "sv airaccelerate",
-    "value": "12",
+    "value": "40000",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -44592,7 +44592,7 @@
   {
     "name": "sv_autobunnyhopping",
     "normalized": "sv autobunnyhopping",
-    "value": "true",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -45432,7 +45432,7 @@
   {
     "name": "sv_enablebunnyhopping",
     "normalized": "sv enablebunnyhopping",
-    "value": "true",
+    "value": "false",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -46102,7 +46102,7 @@
   {
     "name": "sv_jump_impulse",
     "normalized": "sv jump impulse",
-    "value": "301.99338",
+    "value": "0.001",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -48062,7 +48062,7 @@
   {
     "name": "sv_staminajumpcost",
     "normalized": "sv staminajumpcost",
-    "value": "0.02",
+    "value": "0.08",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -48072,7 +48072,7 @@
   {
     "name": "sv_staminalandcost",
     "normalized": "sv staminalandcost",
-    "value": "0.02",
+    "value": "0.05",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",
@@ -48442,7 +48442,7 @@
   {
     "name": "sv_timebetweenducks",
     "normalized": "sv timebetweenducks",
-    "value": "0",
+    "value": "0.4",
     "module": "",
     "context": "convars",
     "source": "convars/convars.json",

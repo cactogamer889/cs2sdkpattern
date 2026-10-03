@@ -2270,6 +2270,16 @@
     "raw": ""
   },
   {
+    "name": "AnimControllerUpdate",
+    "normalized": "anim controller update",
+    "value": "13",
+    "module": "client.dll",
+    "context": "CBodyComponentBaseAnimGraph::NetworkVar_m_animationController",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "AnimGraph2SerializedPoseRecipeSlot_t::vfunc_0",
     "normalized": "anim graph2serialized pose recipe slot t vfunc 0",
     "value": "0",
@@ -1144453,7 +1144463,7 @@
     "name": "CBodyComponentBaseAnimGraph::NetworkVar_m_animationController::vfunc_13",
     "normalized": "cbody component base anim graph network var m animation controller vfunc 13",
     "value": "13",
-    "module": "client.dll",
+    "module": "server.dll",
     "context": "CBodyComponentBaseAnimGraph::NetworkVar_m_animationController",
     "source": "interfaces/vtables.json",
     "line": 0,
@@ -1413843,7 +1413853,7 @@
     "name": "CCSPlayer_MovementServices::vfunc_33",
     "normalized": "ccsplayer movement services vfunc 33",
     "value": "33",
-    "module": "client.dll",
+    "module": "server.dll",
     "context": "CCSPlayer_MovementServices",
     "source": "interfaces/vtables.json",
     "line": 0,
@@ -3145965,6 +3145975,16 @@
     "value": "3",
     "module": "server.dll",
     "context": "MoveToState",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "MovementServicesUpdate",
+    "normalized": "movement services update",
+    "value": "33",
+    "module": "client.dll",
+    "context": "CCSPlayer_MovementServices",
     "source": "interfaces/vtables.json",
     "line": 0,
     "raw": ""
