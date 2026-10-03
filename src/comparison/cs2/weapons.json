@@ -1,5 +1,15 @@
 [
   {
+    "name": "weapon_ak47",
+    "normalized": "weapon ak47",
+    "value": "36",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "weapon_c4",
     "normalized": "weapon c4",
     "value": "50",
@@ -13,6 +23,16 @@
     "name": "weapon_deagle",
     "normalized": "weapon deagle",
     "value": "53",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_famas",
+    "normalized": "weapon famas",
+    "value": "30",
     "module": "client.dll",
     "context": "damage",
     "source": "weapons/weapons.json",
@@ -70,19 +90,9 @@
     "raw": ""
   },
   {
-    "name": "weapon_mp9",
-    "normalized": "weapon mp9",
-    "value": "26",
-    "module": "client.dll",
-    "context": "damage",
-    "source": "weapons/weapons.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_nova",
-    "normalized": "weapon nova",
-    "value": "26",
+    "name": "weapon_mac10",
+    "normalized": "weapon mac10",
+    "value": "29",
     "module": "client.dll",
     "context": "damage",
     "source": "weapons/weapons.json",
@@ -110,29 +120,19 @@
     "raw": ""
   },
   {
-    "name": "weapon_sg556",
-    "normalized": "weapon sg556",
-    "value": "30",
-    "module": "client.dll",
-    "context": "damage",
-    "source": "weapons/weapons.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "weapon_smokegrenade",
-    "normalized": "weapon smokegrenade",
-    "value": "50",
-    "module": "client.dll",
-    "context": "damage",
-    "source": "weapons/weapons.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "weapon_ssg08",
     "normalized": "weapon ssg08",
     "value": "88",
+    "module": "client.dll",
+    "context": "damage",
+    "source": "weapons/weapons.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "weapon_xm1014",
+    "normalized": "weapon xm1014",
+    "value": "20",
     "module": "client.dll",
     "context": "damage",
     "source": "weapons/weapons.json",

@@ -292,7 +292,7 @@
   {
     "name": "button_state_alloc",
     "normalized": "button state alloc",
-    "value": "159397484",
+    "value": "5206512",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -2832,7 +2832,7 @@
   {
     "name": "dynamic_light_alloc",
     "normalized": "dynamic light alloc",
-    "value": "871906039",
+    "value": "11424080",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -2842,7 +2842,7 @@
   {
     "name": "dynamic_light_manager",
     "normalized": "dynamic light manager",
-    "value": "362403759",
+    "value": "29636064",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3122,8 +3122,18 @@
   {
     "name": "filesystem_close",
     "normalized": "filesystem close",
-    "value": "271178558",
+    "value": "362160",
     "module": "filesystem_stdio.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "find_hud_element",
+    "normalized": "find hud element",
+    "value": "15170672",
+    "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
@@ -3133,16 +3143,6 @@
     "name": "FindHudElement",
     "normalized": "find hud element",
     "value": "15196032",
-    "module": "client.dll",
-    "context": "",
-    "source": "patterns/patterns.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "find_hud_element",
-    "normalized": "find hud element",
-    "value": "285989118",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -3585,6 +3585,16 @@
     "value": "9775904",
     "module": "client.dll",
     "context": "__int64 __fastcall GetBonePositionByName(__int64 a1, __int64 a2)",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "GetBonePositionInPanelSpace",
+    "normalized": "get bone position in panel space",
+    "value": "14933840",
+    "module": "client.dll",
+    "context": "",
     "source": "patterns/patterns.json",
     "line": 0,
     "raw": ""
@@ -4130,6 +4140,16 @@
     "raw": ""
   },
   {
+    "name": "GetPlayerMVPs",
+    "normalized": "get player mvps",
+    "value": "16431728",
+    "module": "client.dll",
+    "context": "",
+    "source": "patterns/patterns.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "GetPlayerPing",
     "normalized": "get player ping",
     "value": "16433184",
@@ -4532,7 +4552,7 @@
   {
     "name": "get_usercmd_base",
     "normalized": "get usercmd base",
-    "value": "18446744073319286008",
+    "value": "9705584",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4552,7 +4572,7 @@
   {
     "name": "get_view_angles",
     "normalized": "get view angles",
-    "value": "1941828271",
+    "value": "11996480",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4702,7 +4722,7 @@
   {
     "name": "HandleEntityList",
     "normalized": "handle entity list",
-    "value": "1989014407",
+    "value": "26000000",
     "module": "client.dll",
     "context": "__int64 __fastcall HandleEntityList(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, int a6, int a7)",
     "source": "patterns/patterns.json",
@@ -4802,7 +4822,7 @@
   {
     "name": "hud_death_notice_clear",
     "normalized": "hud death notice clear",
-    "value": "1223776825",
+    "value": "15173760",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -4812,7 +4832,7 @@
   {
     "name": "hud_weapon_selection_update",
     "normalized": "hud weapon selection update",
-    "value": "18446744072707793450",
+    "value": "15368960",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5052,7 +5072,7 @@
   {
     "name": "is_glowing",
     "normalized": "is glowing",
-    "value": "18446744071763328024",
+    "value": "12233168",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5222,7 +5242,7 @@
   {
     "name": "kv3_load",
     "normalized": "kv3 load",
-    "value": "18446744071718989220",
+    "value": "1198304",
     "module": "tier0.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5872,7 +5892,7 @@
   {
     "name": "pNetworkSystem",
     "normalized": "p network system",
-    "value": "1097044446",
+    "value": "2578496",
     "module": "networksystem.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -5962,7 +5982,7 @@
   {
     "name": "pSoundChannels",
     "normalized": "p sound channels",
-    "value": "18446744071620499435",
+    "value": "6084392",
     "module": "soundsystem.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -6642,7 +6662,7 @@
   {
     "name": "remove_entity",
     "normalized": "remove entity",
-    "value": "18446744072806137903",
+    "value": "10598272",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -7132,7 +7152,7 @@
   {
     "name": "set_player_model",
     "normalized": "set player model",
-    "value": "18446744073650697131",
+    "value": "9848224",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -7432,7 +7452,7 @@
   {
     "name": "simulation_player",
     "normalized": "simulation player",
-    "value": "150018912",
+    "value": "9802256",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -8212,7 +8232,7 @@
   {
     "name": "weapon_calculate_spread",
     "normalized": "weapon calculate spread",
-    "value": "299990011",
+    "value": "13777264",
     "module": "client.dll",
     "context": "",
     "source": "patterns/patterns.json",
@@ -8332,7 +8352,7 @@
   {
     "name": "WeaponUpdateMesh",
     "normalized": "weapon update mesh",
-    "value": "18446744071623294376",
+    "value": "5067040",
     "module": "client.dll",
     "context": "void __fastcall WeaponUpdateMesh(__int64 a1, char a2)",
     "source": "patterns/patterns.json",

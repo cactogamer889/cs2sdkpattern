@@ -361730,16 +361730,6 @@
     "raw": ""
   },
   {
-    "name": "C_BasePlayerPawn::vfunc_318",
-    "normalized": "c base player pawn vfunc 318",
-    "value": "318",
-    "module": "client.dll",
-    "context": "C_BasePlayerPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "C_BasePlayerPawn::vfunc_319",
     "normalized": "c base player pawn vfunc 319",
     "value": "319",
@@ -427380,16 +427370,6 @@
     "raw": ""
   },
   {
-    "name": "C_CSGO_PreviewPlayerAlias_csgo_player_previewmodel::vfunc_318",
-    "normalized": "c csgo preview player alias csgo player previewmodel vfunc 318",
-    "value": "318",
-    "module": "client.dll",
-    "context": "C_CSGO_PreviewPlayerAlias_csgo_player_previewmodel",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "C_CSGO_PreviewPlayerAlias_csgo_player_previewmodel::vfunc_319",
     "normalized": "c csgo preview player alias csgo player previewmodel vfunc 319",
     "value": "319",
@@ -430903,16 +430883,6 @@
     "name": "C_CSGO_PreviewPlayer::vfunc_317",
     "normalized": "c csgo preview player vfunc 317",
     "value": "317",
-    "module": "client.dll",
-    "context": "C_CSGO_PreviewPlayer",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "C_CSGO_PreviewPlayer::vfunc_318",
-    "normalized": "c csgo preview player vfunc 318",
-    "value": "318",
     "module": "client.dll",
     "context": "C_CSGO_PreviewPlayer",
     "source": "interfaces/vtables.json",
@@ -442523,16 +442493,6 @@
     "name": "C_CSGO_TeamPreviewModel::vfunc_317",
     "normalized": "c csgo team preview model vfunc 317",
     "value": "317",
-    "module": "client.dll",
-    "context": "C_CSGO_TeamPreviewModel",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "C_CSGO_TeamPreviewModel::vfunc_318",
-    "normalized": "c csgo team preview model vfunc 318",
-    "value": "318",
     "module": "client.dll",
     "context": "C_CSGO_TeamPreviewModel",
     "source": "interfaces/vtables.json",
@@ -463470,16 +463430,6 @@
     "raw": ""
   },
   {
-    "name": "C_CSObserverPawn::vfunc_318",
-    "normalized": "c csobserver pawn vfunc 318",
-    "value": "318",
-    "module": "client.dll",
-    "context": "C_CSObserverPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "C_CSObserverPawn::vfunc_319",
     "normalized": "c csobserver pawn vfunc 319",
     "value": "319",
@@ -469130,16 +469080,6 @@
     "raw": ""
   },
   {
-    "name": "C_CSPlayerPawnBase::vfunc_318",
-    "normalized": "c csplayer pawn base vfunc 318",
-    "value": "318",
-    "module": "client.dll",
-    "context": "C_CSPlayerPawnBase",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
     "name": "C_CSPlayerPawnBase::vfunc_319",
     "normalized": "c csplayer pawn base vfunc 319",
     "value": "319",
@@ -473043,16 +472983,6 @@
     "name": "C_CSPlayerPawn::vfunc_317",
     "normalized": "c csplayer pawn vfunc 317",
     "value": "317",
-    "module": "client.dll",
-    "context": "C_CSPlayerPawn",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "C_CSPlayerPawn::vfunc_318",
-    "normalized": "c csplayer pawn vfunc 318",
-    "value": "318",
     "module": "client.dll",
     "context": "C_CSPlayerPawn",
     "source": "interfaces/vtables.json",
@@ -1635973,16 +1635903,6 @@
     "name": "CFileSystem_Stdio::vfunc_13",
     "normalized": "cfile system stdio vfunc 13",
     "value": "13",
-    "module": "filesystem_stdio.dll",
-    "context": "CFileSystem_Stdio",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "CFileSystem_Stdio::vfunc_14",
-    "normalized": "cfile system stdio vfunc 14",
-    "value": "14",
     "module": "filesystem_stdio.dll",
     "context": "CFileSystem_Stdio",
     "source": "interfaces/vtables.json",
@@ -3097770,6 +3097690,26 @@
     "raw": ""
   },
   {
+    "name": "filesystem_close",
+    "normalized": "filesystem close",
+    "value": "14",
+    "module": "filesystem_stdio.dll",
+    "context": "CFileSystem_Stdio",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "filesystem_close",
+    "normalized": "filesystem close",
+    "value": "14",
+    "module": "filesystem_stdio.dll",
+    "context": "VFileSystem017",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "FilterDamageType::vfunc_0",
     "normalized": "filter damage type vfunc 0",
     "value": "0",
@@ -3254990,6 +3254930,76 @@
     "raw": ""
   },
   {
+    "name": "simulation_player",
+    "normalized": "simulation player",
+    "value": "318",
+    "module": "client.dll",
+    "context": "C_BasePlayerPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "simulation_player",
+    "normalized": "simulation player",
+    "value": "318",
+    "module": "client.dll",
+    "context": "C_CSGO_PreviewPlayer",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "simulation_player",
+    "normalized": "simulation player",
+    "value": "318",
+    "module": "client.dll",
+    "context": "C_CSGO_PreviewPlayerAlias_csgo_player_previewmodel",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "simulation_player",
+    "normalized": "simulation player",
+    "value": "318",
+    "module": "client.dll",
+    "context": "C_CSGO_TeamPreviewModel",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "simulation_player",
+    "normalized": "simulation player",
+    "value": "318",
+    "module": "client.dll",
+    "context": "C_CSObserverPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "simulation_player",
+    "normalized": "simulation player",
+    "value": "318",
+    "module": "client.dll",
+    "context": "C_CSPlayerPawn",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
+    "name": "simulation_player",
+    "normalized": "simulation player",
+    "value": "318",
+    "module": "client.dll",
+    "context": "C_CSPlayerPawnBase",
+    "source": "interfaces/vtables.json",
+    "line": 0,
+    "raw": ""
+  },
+  {
     "name": "SinglePlayerSharedMemory001::method_0",
     "normalized": "single player shared memory001 method 0",
     "value": "0",
@@ -3287073,16 +3287083,6 @@
     "name": "VFileSystem017::method_139",
     "normalized": "vfile system017 method 139",
     "value": "139",
-    "module": "filesystem_stdio.dll",
-    "context": "VFileSystem017",
-    "source": "interfaces/vtables.json",
-    "line": 0,
-    "raw": ""
-  },
-  {
-    "name": "VFileSystem017::method_14",
-    "normalized": "vfile system017 method 14",
-    "value": "14",
     "module": "filesystem_stdio.dll",
     "context": "VFileSystem017",
     "source": "interfaces/vtables.json",
