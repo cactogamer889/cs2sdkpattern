@@ -609,7 +609,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_prediction_savedata_postentitypacketreceived           bool     false                 FCVAR_CLIENTDLL|FCVAR_RELEASE  // Experimental optimization.  If you are reading this in 2026, please delete this convar.
 // cl_predictioncopy_runs                                    bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_prefer_lefthanded                                      bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Left handed preference
-// cl_promoted_settings_acknowledged                         string   1:1790980937494       FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// cl_promoted_settings_acknowledged                         string   1:1790988420764       FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // cl_quickinventory_filename                                string   radial_quickinvento…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // cl_quickinventory_lastinv                                 bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // cl_quickinventory_line_update_speed                       float32  65                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
@@ -1565,7 +1565,7 @@ If the server is behind NAT, y
 // mp_backup_restore_load_autopause                          bool     true                  FCVAR_GAMEDLL|FCVAR_RELEASE  // Whether to automatically pause the match after restoring round data from backup
 // mp_backup_round_auto                                      bool     true                  FCVAR_GAMEDLL|FCVAR_RELEASE  // If enabled will keep in-memory backups to handle reconnecting players even if the backup files aren't written to disk
 // mp_backup_round_file                                      string   backup                FCVAR_GAMEDLL|FCVAR_RELEASE  // If set then server will save all played rounds information to files filename_date_time_team1_team2_mapname_roundnum_score1_score2.txt
-// mp_backup_round_file_last                                 string   backup_round09.txt    FCVAR_GAMEDLL|FCVAR_RELEASE  // Every time a backup file is written the value of this convar gets updated to hold the name of the backup file.
+// mp_backup_round_file_last                                 string   backup_round11.txt    FCVAR_GAMEDLL|FCVAR_RELEASE  // Every time a backup file is written the value of this convar gets updated to hold the name of the backup file.
 // mp_backup_round_file_pattern                              string   %prefix%_round%roun…  FCVAR_GAMEDLL|FCVAR_RELEASE  // If set then server will save all played rounds information to files named by this pattern, e.g.'%prefix%_%date%_%time%_%team1%_%team2%_%map%_round%round%_score_%score1%_%score2%.txt'
 // mp_bot_ai_bt                                              string                         FCVAR_GAMEDLL|FCVAR_RELEASE  // Use the specified behavior tree file to drive the bot behavior.
 // mp_buy_allow_grenades                                     bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Whether players can purchase grenades from the buy menu or not.
@@ -3108,7 +3108,7 @@ If the server is behind NAT, y
 // snd_mixahead                                              float32  0.001                 FCVAR_ARCHIVE
 // snd_mixer_master_dsp                                      float32  1                     FCVAR_CHEAT
 // snd_mixer_master_level                                    float32  1                     FCVAR_CHEAT
-// snd_music_mode                                            float32  2                     FCVAR_CLIENTDLL|FCVAR_RELEASE  // Selects which per-game-mode set of music volume convars is live
+// snd_music_mode                                            float32  1                     FCVAR_CLIENTDLL|FCVAR_RELEASE  // Selects which per-game-mode set of music volume convars is live
 // snd_music_settings_mode                                   int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // Which game mode's music volumes the audio settings screen is editing
 // snd_musicvolume                                           float32  1                     FCVAR_ARCHIVE  // Music volume
 // snd_mute_losefocus                                        bool     true                  FCVAR_ARCHIVE
@@ -3215,7 +3215,7 @@ If the server is behind NAT, y
 // snd_sos_tools_detailed_debugging                          bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_ARCHIVE
 // snd_sound_areas_debug                                     bool     false                 FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_CHEAT
 // snd_sound_areas_debug_interval                            float32  0.2                   FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_CHEAT
-// snd_soundmixer                                            string   Default_Mix           FCVAR_DEVELOPMENTONLY
+// snd_soundmixer                                            string   MainMenu_Mix          FCVAR_DEVELOPMENTONLY
 // snd_soundmixer_update_maximum_frame_rate                  int32    10                    FCVAR_CHEAT
 // snd_soundmixer_version                                    int32    2                     FCVAR_DEVELOPMENTONLY
 // snd_spatialize_lerp                                       float32  0                     FCVAR_ARCHIVE|FCVAR_RELEASE
@@ -3405,8 +3405,8 @@ If the server is behind NAT, y
 // stats_highlight_interval                                  float32  10                    FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Interval between hightlight screens in the transition stats panel
 // steam_controller_haptics                                  bool     true                  FCVAR_CLIENTDLL|FCVAR_RELEASE
 // steamaudio_customdata_dimensions_numrays                  int32    32768                 FCVAR_DEVELOPMENTONLY  // Number of rays to trace for estimating inside outside status of a probe.
-// steamworks_sessionid_client                               string   8949372527968         FCVAR_CLIENTDLL|FCVAR_USERINFO  // The client session ID for the new steamworks gamestats.
-// steamworks_sessionid_server                               string   8949372521638         FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED  // The server session ID for the new steamworks gamestats.
+// steamworks_sessionid_client                               string   8949374440762         FCVAR_CLIENTDLL|FCVAR_USERINFO  // The client session ID for the new steamworks gamestats.
+// steamworks_sessionid_server                               string   8949374447282         FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED  // The server session ID for the new steamworks gamestats.
 // sticky_tooltips                                           bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Don't ever hide tooltips. Helpful when debugging complicated tooltip layouts.
 // surf_speed_slow                                           float32  50                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Speed above which surf sounds are played.
 // suspicious_hit_odds_threshold                             float32  0.01                  FCVAR_GAMEDLL|FCVAR_RELEASE
@@ -3417,7 +3417,7 @@ If the server is behind NAT, y
 // sv_accelerate_use_weapon_speed                            bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // sv_ag2_record_entity_graph                                string                         FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL  // Automatically start AG2 recording when an entity with this name (wildcard) or id is created.
 // sv_air_max_wishspeed                                      float32  30                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
-// sv_airaccelerate                                          float32  12                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
+// sv_airaccelerate                                          float32  40000                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // sv_allchat                                                bool     true                  FCVAR_GAMEDLL|FCVAR_NOTIFY|FCVAR_RELEASE  // Players can receive all other players' text chat, no death restrictions
 // sv_allow_annotations_access_level                         int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // 0:off | 1: view-only | 2: edit.
 // sv_allow_approximate_spawns                               bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Test spawn points for occupancy. Fall back to placing players in the nearest empty space instead of overlapping.
@@ -3436,7 +3436,7 @@ If the server is behind NAT, y
 // sv_auto_cstrafe_success_threshold                         int32    1                     FCVAR_GAMEDLL|FCVAR_RELEASE  // The minimum number of successful counter-strafes within a best sequence that will trigger input automation detection. The number of successes that trigger input automation detection is interpolated between the success threshold and a 'perfect' sequence (al
 // sv_auto_cstrafe_upper_overlap_pct_threshold               float32  0                     FCVAR_GAMEDLL|FCVAR_RELEASE  // The percentage of overlapping attempts in the attempt window below which input automation detection is triggered when all counter-strafes in a sequence are successes.
 // sv_auto_full_alltalk_during_warmup_half_end               bool     true                  FCVAR_GAMEDLL|FCVAR_RELEASE  // When enabled will automatically turn on full all talk mode in warmup, at halftime and at the end of the match
-// sv_autobunnyhopping                                       bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Players automatically re-jump while holding jump button
+// sv_autobunnyhopping                                       bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Players automatically re-jump while holding jump button
 // sv_autobuyammo                                            bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // Enable automatic ammo purchase when inside buy zones during buy periods
 // sv_autoexec_mapname_cfg                                   bool     false                 FCVAR_GAMEDLL|FCVAR_RELEASE  // Execute a mapname cfg file on the server automatically in custom game modes that require it.
 // sv_autosave                                               bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_REPLICATED  // Set to 1 to autosave game on level transition. Does not affect autosave triggers.
@@ -3518,7 +3518,7 @@ If the server is behind NAT, y
 // sv_enable_alternate_baselines                             int32    1                     FCVAR_RELEASE  // Allow alternate baseline system, set to 2 for debugging spew.
 // sv_enable_donttransmit                                    bool     true                  FCVAR_DEVELOPMENTONLY  // When encoding entity deltas, instead of unreliably deducing explicit deletions, actually send list of existing but not networked entities (dont_transmit list) to each client.
 // sv_enable_removearrayelementsoutsidemetadatabounds        bool     false                 FCVAR_RELEASE
-// sv_enablebunnyhopping                                     bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Allow jump speed to exceed 1.1x max speed
+// sv_enablebunnyhopping                                     bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Allow jump speed to exceed 1.1x max speed
 // sv_endmatch_item_drop_interval                            float32  1                     FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED  // The time between drops on the end match scoreboard 
 // sv_endmatch_item_drop_interval_ancient                    float32  3.5                   FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED  // The time between drops on the end match scoreboard for ancient items 
 // sv_endmatch_item_drop_interval_legendary                  float32  2                     FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED  // The time between drops on the end match scoreboard for legendary items 
@@ -3546,7 +3546,7 @@ If the server is behind NAT, y
 // sv_freeze_camera_min_remaining                            int32    3                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
 // sv_freeze_camera_position                                 vector3  0 0 0                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
 // sv_friction                                               float32  5.2                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // World friction.
-// sv_full_alltalk                                           bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Any player (including Spectator team) can speak to any other player
+// sv_full_alltalk                                           bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Any player (including Spectator team) can speak to any other player
 // sv_game_mode_flags                                        int32    0                     FCVAR_GAMEDLL|FCVAR_RELEASE  // Dedicated server game mode flags to run
 // sv_gameinstructor_disable                                 bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Force all clients to disable their game instructors.
 // sv_gameinstructor_enable                                  bool     false                 FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Force all clients to enable their game instructors.
@@ -3580,7 +3580,7 @@ If the server is behind NAT, y
 // sv_infinite_ammo                                          int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_CHEAT|FCVAR_RELEASE  // Player's active weapon will never run out of ammo
 // sv_instancebaselines                                      bool     true                  FCVAR_DEVELOPMENTONLY  // Enable instanced baselines. Saves network overhead.
 // sv_invites_only_mainmenu                                  bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // If turned on, will ignore all invites when user is playing a match
-// sv_jump_impulse                                           float32  301.99338             FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Initial upward velocity for player jumps; sqrt(2*gravity*height).
+// sv_jump_impulse                                           float32  0.001                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Initial upward velocity for player jumps; sqrt(2*gravity*height).
 // sv_jump_precision_enable                                  bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Enable jump precision. Some game modes benefit from being able to turn this off.
 // sv_jump_spam_penalty_time                                 float32  0.015625              FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // For subtick jumps, if this much time or less has elapsed since the last time the user has pressed the jump key, pretend they hadn't. Lowering this makes bunnyhopping easier.
 // sv_kick_ban_duration                                      float32  15                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // How long should a kick ban from the server should last (in minutes)
@@ -3764,8 +3764,8 @@ If the server is behind NAT, y
 // sv_specaccelerate                                         float32  5                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_NOTIFY|FCVAR_REPLICATED
 // sv_specnoclip                                             bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_NOTIFY|FCVAR_REPLICATED
 // sv_specspeed                                              float32  1200                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_NOTIFY|FCVAR_REPLICATED
-// sv_staminajumpcost                                        float32  0.02                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // sv_legacy_jump only: Stamina penalty for jumping
-// sv_staminalandcost                                        float32  0.02                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // sv_legacy_jump only: Stamina penalty for landing
+// sv_staminajumpcost                                        float32  0.08                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // sv_legacy_jump only: Stamina penalty for jumping
+// sv_staminalandcost                                        float32  0.05                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // sv_legacy_jump only: Stamina penalty for landing
 // sv_staminamax                                             float32  0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Maximum stamina penalty
 // sv_staminarecoveryrate                                    float32  60                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Rate at which stamina recovers (units/sec)
 // sv_standable_normal                                       float32  0.7                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_CHEAT|FCVAR_RELEASE
@@ -3797,7 +3797,7 @@ If the server is behind NAT, y
 // sv_teamid_overhead_maxdist_spec                           int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // If >0, server will override cl_teamid_overhead_maxdist_spec
 // sv_temp_baseline_string_table_buffer_size                 int32    524288                FCVAR_DEVELOPMENTONLY  // Buffer size for writing string table baselines
 // sv_tick_parallel_with_client                              bool     false                 FCVAR_DEVELOPMENTONLY  // Runs the final server tick of the frame in parallel with client work
-// sv_timebetweenducks                                       float32  0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Minimum time before recognizing consecutive duck key
+// sv_timebetweenducks                                       float32  0.4                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Minimum time before recognizing consecutive duck key
 // sv_timeout                                                float32  20                    FCVAR_DEVELOPMENTONLY  // After this many seconds without a message from fully connected client, the client is dropped
 // sv_turbophysics                                           bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED  // Turns on turbo physics
 // sv_turning_inaccuracy_angle_min                           float32  4                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_CHEAT|FCVAR_RELEASE

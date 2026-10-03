@@ -3,7 +3,7 @@
 // module:        rendersystemdx11.dll
 // classes:       8
 // enums:         8
-// generated_at:  2026-10-03T00:06:40.976126300+00:00
+// generated_at:  2026-10-03T01:45:39.874064+00:00
 //
 // Use:
 //   auto* pawn = reinterpret_cast<C_CSPlayerPawn*>(addr);
@@ -101,36 +101,22 @@ namespace rendersystemdx11 {
         RENDER_SLOT_PER_INSTANCE = 0x1,
     };
 
-    // RsBlendStateDesc_t
+    // RsStencilStateDesc_t
     //   fields: 11
-    //   size: 0x20
-    class RsBlendStateDesc_t {
+    //   size: 0x6
+    class RsStencilStateDesc_t {
     public:
-        SCHEMA_FIELD(std::uint32_t                   , m_srcBlendBits                                  , 0x0) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_destBlendBits                                 , 0x4) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_srcBlendAlphaBits                             , 0x8) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_destBlendAlphaBits                            , 0xC) // uint32
-        SCHEMA_FIELD(std::uint32_t                   , m_renderTargetWriteMaskBits                     , 0x10) // uint32
-        // SKIPPED: m_blendOpBits (bitfield type not supported)
-        // SKIPPED: m_bAlphaToCoverageEnable (bitfield type not supported)
-        // SKIPPED: m_bIndependentBlendEnable (bitfield type not supported)
-        SCHEMA_FIELD(std::uint32_t                   , m_blendOpAlphaBits                              , 0x18) // uint32
-        SCHEMA_FIELD(std::uint8_t                    , m_blendEnableBits                               , 0x1C) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , m_srgbWriteEnableBits                           , 0x1D) // uint8
-    };
-
-    // RsRasterizerStateDesc_t
-    //   fields: 7
-    //   size: 0x10
-    class RsRasterizerStateDesc_t {
-    public:
-        SCHEMA_FIELD(RsFillMode_t                    , m_nFillMode                                     , 0x0) // RsFillMode_t
-        SCHEMA_FIELD(RsCullMode_t                    , m_nCullMode                                     , 0x1) // RsCullMode_t
-        SCHEMA_FIELD(bool                            , m_bDepthClipEnable                              , 0x2) // bool
-        SCHEMA_FIELD(bool                            , m_bMultisampleEnable                            , 0x3) // bool
-        SCHEMA_FIELD(std::int32_t                    , m_nDepthBias                                    , 0x4) // int32
-        SCHEMA_FIELD(float                           , m_flDepthBiasClamp                              , 0x8) // float32
-        SCHEMA_FIELD(float                           , m_flSlopeScaledDepthBias                        , 0xC) // float32
+        // SKIPPED: m_frontStencilFunc (bitfield type not supported)
+        // SKIPPED: m_backStencilFunc (bitfield type not supported)
+        // SKIPPED: m_bStencilEnable (bitfield type not supported)
+        // SKIPPED: m_frontStencilFailOp (bitfield type not supported)
+        // SKIPPED: m_frontStencilDepthFailOp (bitfield type not supported)
+        // SKIPPED: m_frontStencilPassOp (bitfield type not supported)
+        // SKIPPED: m_backStencilFailOp (bitfield type not supported)
+        // SKIPPED: m_backStencilDepthFailOp (bitfield type not supported)
+        // SKIPPED: m_backStencilPassOp (bitfield type not supported)
+        SCHEMA_FIELD(std::uint8_t                    , m_nStencilReadMask                              , 0x4) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , m_nStencilWriteMask                             , 0x5) // uint8
     };
 
     // RsDepthStencilStateDesc_t
@@ -142,28 +128,6 @@ namespace rendersystemdx11 {
         // SKIPPED: m_bDepthWriteEnable (bitfield type not supported)
         // SKIPPED: m_depthFunc (bitfield type not supported)
         SCHEMA_FIELD(RsStencilStateDesc_t            , m_stencilState                                  , 0x2) // RsStencilStateDesc_t
-    };
-
-    // VsInputSignature_t
-    //   fields: 2
-    //   size: 0x30
-    class VsInputSignature_t {
-    public:
-        SCHEMA_FIELD(CUtlVector<VsInputSignatureElement_t>, m_elems                                         , 0x0) // CUtlVector<VsInputSignatureElement_t>
-        SCHEMA_FIELD(CUtlVector<VsInputSignatureElement_t>, m_depth_elems                                   , 0x18) // CUtlVector<VsInputSignatureElement_t>
-    };
-
-    // RenderInputLayoutField_t
-    //   fields: 6
-    //   size: 0x4C
-    class RenderInputLayoutField_t {
-    public:
-        SCHEMA_FIELD(char                            , m_pSemanticName                                 , 0x0) // char[32]
-        SCHEMA_FIELD(std::int8_t                     , m_nSemanticIndex                                , 0x20) // int8
-        SCHEMA_FIELD(std::int16_t                    , m_nOffset                                       , 0x28) // int16
-        SCHEMA_FIELD(std::int8_t                     , m_nSlot                                         , 0x2A) // int8
-        SCHEMA_FIELD(RenderSlotType_t                , m_nSlotType                                     , 0x2B) // RenderSlotType_t
-        SCHEMA_FIELD(char                            , m_szShaderSemantic                              , 0x2C) // char[32]
     };
 
     // VsInputSignatureElement_t
@@ -185,22 +149,58 @@ namespace rendersystemdx11 {
         SCHEMA_FIELD(std::uint32_t                   , m_Value                                         , 0x0) // uint32
     };
 
-    // RsStencilStateDesc_t
-    //   fields: 11
-    //   size: 0x6
-    class RsStencilStateDesc_t {
+    // RsRasterizerStateDesc_t
+    //   fields: 7
+    //   size: 0x10
+    class RsRasterizerStateDesc_t {
     public:
-        // SKIPPED: m_frontStencilFunc (bitfield type not supported)
-        // SKIPPED: m_backStencilFunc (bitfield type not supported)
-        // SKIPPED: m_bStencilEnable (bitfield type not supported)
-        // SKIPPED: m_frontStencilFailOp (bitfield type not supported)
-        // SKIPPED: m_frontStencilDepthFailOp (bitfield type not supported)
-        // SKIPPED: m_frontStencilPassOp (bitfield type not supported)
-        // SKIPPED: m_backStencilFailOp (bitfield type not supported)
-        // SKIPPED: m_backStencilDepthFailOp (bitfield type not supported)
-        // SKIPPED: m_backStencilPassOp (bitfield type not supported)
-        SCHEMA_FIELD(std::uint8_t                    , m_nStencilReadMask                              , 0x4) // uint8
-        SCHEMA_FIELD(std::uint8_t                    , m_nStencilWriteMask                             , 0x5) // uint8
+        SCHEMA_FIELD(RsFillMode_t                    , m_nFillMode                                     , 0x0) // RsFillMode_t
+        SCHEMA_FIELD(RsCullMode_t                    , m_nCullMode                                     , 0x1) // RsCullMode_t
+        SCHEMA_FIELD(bool                            , m_bDepthClipEnable                              , 0x2) // bool
+        SCHEMA_FIELD(bool                            , m_bMultisampleEnable                            , 0x3) // bool
+        SCHEMA_FIELD(std::int32_t                    , m_nDepthBias                                    , 0x4) // int32
+        SCHEMA_FIELD(float                           , m_flDepthBiasClamp                              , 0x8) // float32
+        SCHEMA_FIELD(float                           , m_flSlopeScaledDepthBias                        , 0xC) // float32
+    };
+
+    // RenderInputLayoutField_t
+    //   fields: 6
+    //   size: 0x4C
+    class RenderInputLayoutField_t {
+    public:
+        SCHEMA_FIELD(char                            , m_pSemanticName                                 , 0x0) // char[32]
+        SCHEMA_FIELD(std::int8_t                     , m_nSemanticIndex                                , 0x20) // int8
+        SCHEMA_FIELD(std::int16_t                    , m_nOffset                                       , 0x28) // int16
+        SCHEMA_FIELD(std::int8_t                     , m_nSlot                                         , 0x2A) // int8
+        SCHEMA_FIELD(RenderSlotType_t                , m_nSlotType                                     , 0x2B) // RenderSlotType_t
+        SCHEMA_FIELD(char                            , m_szShaderSemantic                              , 0x2C) // char[32]
+    };
+
+    // VsInputSignature_t
+    //   fields: 2
+    //   size: 0x30
+    class VsInputSignature_t {
+    public:
+        SCHEMA_FIELD(CUtlVector<VsInputSignatureElement_t>, m_elems                                         , 0x0) // CUtlVector<VsInputSignatureElement_t>
+        SCHEMA_FIELD(CUtlVector<VsInputSignatureElement_t>, m_depth_elems                                   , 0x18) // CUtlVector<VsInputSignatureElement_t>
+    };
+
+    // RsBlendStateDesc_t
+    //   fields: 11
+    //   size: 0x20
+    class RsBlendStateDesc_t {
+    public:
+        SCHEMA_FIELD(std::uint32_t                   , m_srcBlendBits                                  , 0x0) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_destBlendBits                                 , 0x4) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_srcBlendAlphaBits                             , 0x8) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_destBlendAlphaBits                            , 0xC) // uint32
+        SCHEMA_FIELD(std::uint32_t                   , m_renderTargetWriteMaskBits                     , 0x10) // uint32
+        // SKIPPED: m_blendOpBits (bitfield type not supported)
+        // SKIPPED: m_bAlphaToCoverageEnable (bitfield type not supported)
+        // SKIPPED: m_bIndependentBlendEnable (bitfield type not supported)
+        SCHEMA_FIELD(std::uint32_t                   , m_blendOpAlphaBits                              , 0x18) // uint32
+        SCHEMA_FIELD(std::uint8_t                    , m_blendEnableBits                               , 0x1C) // uint8
+        SCHEMA_FIELD(std::uint8_t                    , m_srgbWriteEnableBits                           , 0x1D) // uint8
     };
 
 } // namespace rendersystemdx11

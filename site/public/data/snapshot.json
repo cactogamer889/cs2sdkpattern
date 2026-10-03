@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-10-02T21:06:39.687805100-03:00",
+  "generated_at": "2026-10-02T22:45:36.619108500-03:00",
   "build": 14188,
   "symbols": [
     {
@@ -216959,11 +216959,11 @@
       ]
     },
     {
-      "id": "cs2:enum:client_dll:",
+      "id": "cs2:enum:client_dll:x",
       "kind": "enum",
       "engine": "cs2",
-      "name": "�˪��\u0003",
-      "normalized_name": "",
+      "name": "�˔\u0001X\u0003",
+      "normalized_name": "x",
       "module": "client.dll",
       "status": "verified",
       "address": {},
@@ -216982,11 +216982,11 @@
       ]
     },
     {
-      "id": "cs2:enum:client_dll::2",
+      "id": "cs2:enum:client_dll:x:2",
       "kind": "enum",
       "engine": "cs2",
-      "name": "�\f���\u0003",
-      "normalized_name": "",
+      "name": "�\f�\u0001X\u0003",
+      "normalized_name": "x",
       "module": "client.dll",
       "status": "verified",
       "address": {},
@@ -217005,11 +217005,11 @@
       ]
     },
     {
-      "id": "cs2:enum:client_dll::3",
+      "id": "cs2:enum:client_dll:x:3",
       "kind": "enum",
       "engine": "cs2",
-      "name": " ����\u0003",
-      "normalized_name": "",
+      "name": " ��\u0001X\u0003",
+      "normalized_name": "x",
       "module": "client.dll",
       "status": "verified",
       "address": {},
@@ -217028,11 +217028,11 @@
       ]
     },
     {
-      "id": "cs2:enum:client_dll::4",
+      "id": "cs2:enum:client_dll:x:4",
       "kind": "enum",
       "engine": "cs2",
-      "name": "�����\u0003",
-      "normalized_name": "",
+      "name": "���\u0001X\u0003",
+      "normalized_name": "x",
       "module": "client.dll",
       "status": "verified",
       "address": {},
@@ -1175827,14 +1175827,14 @@
       "module": "client.dll",
       "status": "verified",
       "address": {
-        "rva": 9717520
+        "rva": 9705584
       },
       "attributes": {
         "found": true,
         "matches": 1,
         "pattern": "48 83 EC 28 E8 ?? ?? ?? ?? 8B 80 10 59 00 00",
-        "pattern_synth": "41 56 41 57 48 83 EC 48 48 8D 54 24 68 E8 8E 7F",
-        "resolve": "rel32"
+        "pattern_synth": "48 83 EC 28 E8 ? ? ? ? 8B 80 10 59 00 00 48",
+        "resolve": "raw"
       },
       "sources": [
         {
@@ -1183781,6 +1183781,314 @@
       "sources": [
         {
           "id": "pattern-db:panorama.dll:panoramarunscript",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:movementservicesupdate",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "MovementServicesUpdate",
+      "normalized_name": "movementservicesupdate",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9316144
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "40 57 41 57 48 81 EC B8 00 00 00 48 83 79 38 00",
+        "pattern_synth": "40 57 41 57 48 81 EC B8 00 00 00 48 83 79 38 00",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:movementservicesupdate",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:jumpfactora",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "JumpFactorA",
+      "normalized_name": "jumpfactora",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9176640
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 83 EC 28 48 8B 41 08 0F 57 C0 F3 0F 10 88 94 06 00 00",
+        "pattern_synth": "48 83 EC 28 48 8B 41 08 0F 57 C0 F3 0F 10 88 94",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:jumpfactora",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:jumpfactorb",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "JumpFactorB",
+      "normalized_name": "jumpfactorb",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9176752
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 8B C4 53 57 48 83 EC 78 F3 0F 10 49 30",
+        "pattern_synth": "48 8B C4 53 57 48 83 EC 78 F3 0F 10 49 30 48 8B",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:jumpfactorb",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:animflagsetcd",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "AnimFlagSetCD",
+      "normalized_name": "animflagsetcd",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9786624
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "C6 81 CD 00 00 00 01 C3",
+        "pattern_synth": "C6 81 CD 00 00 00 01 C3 CC CC CC CC CC CC CC CC",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:animflagsetcd",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:animflagsetce",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "AnimFlagSetCE",
+      "normalized_name": "animflagsetce",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9786640
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "C6 81 CE 00 00 00 01 C3",
+        "pattern_synth": "C6 81 CE 00 00 00 01 C3 CC CC CC CC CC CC CC CC",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:animflagsetce",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:lookupsequencebyname",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "LookupSequenceByName",
+      "normalized_name": "lookupsequencebyname",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9776000
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 89 30 03 00 00 49 8B E8 48 8B DA 48 8B 01 FF 50 68",
+        "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 89 30",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:lookupsequencebyname",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:animcontrollerupdate",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "AnimControllerUpdate",
+      "normalized_name": "animcontrollerupdate",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9635584
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 6C 24 18 56 41 54 41 55 41 56 41 57 48 83 EC 20 44 0F B6 B9 CE 00 00 00",
+        "pattern_synth": "48 89 6C 24 18 56 41 54 41 55 41 56 41 57 48 83 EC 20 44 0F",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:animcontrollerupdate",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:animsecondaryskelset",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "AnimSecondarySkelSet",
+      "normalized_name": "animsecondaryskelset",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9794624
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "C6 41 54 01 48 81 C1 58 04 00 00 E9 ? ? ? ?",
+        "pattern_synth": "C6 41 54 01 48 81 C1 58 04 00 00 E9 ? ? ? ?",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:animsecondaryskelset",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:ag2defset",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "AG2DefSet",
+      "normalized_name": "ag2defset",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9622672
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "C6 81 98 06 00 00 01 C3",
+        "pattern_synth": "C6 81 98 06 00 00 01 C3 CC CC CC CC CC CC CC CC",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:ag2defset",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:ag2poserecipe",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "AG2PoseRecipe",
+      "normalized_name": "ag2poserecipe",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 9624663
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "8B 50 44 89 91 94 06 00 00 C3",
+        "pattern_synth": "8B 50 44 89 91 94 06 00 00 C3 CC CC CC CC CC CC",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:ag2poserecipe",
+          "kind": "curated",
+          "engine": "cs2",
+          "path": "src/patterns/database.rs",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "id": "cs2:pattern:client_dll:createbyname",
+      "kind": "pattern",
+      "engine": "cs2",
+      "name": "CreateByName",
+      "normalized_name": "createbyname",
+      "module": "client.dll",
+      "status": "verified",
+      "address": {
+        "rva": 22735408
+      },
+      "attributes": {
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 50 49 8B F8 44 8B F2 33 DB",
+        "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 50 49 8B F8 44 8B F2",
+        "resolve": "raw"
+      },
+      "sources": [
+        {
+          "id": "pattern-db:client.dll:createbyname",
           "kind": "curated",
           "engine": "cs2",
           "path": "src/patterns/database.rs",
@@ -1315687,7 +1315995,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:enum:client_dll:",
+      "to": "cs2:enum:client_dll:x",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1315702,7 +1316010,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:enum:client_dll::2",
+      "to": "cs2:enum:client_dll:x:2",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1315717,7 +1316025,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:enum:client_dll::3",
+      "to": "cs2:enum:client_dll:x:3",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1315732,7 +1316040,7 @@
     },
     {
       "from": "cs2:module:client_dll:client_dll",
-      "to": "cs2:enum:client_dll::4",
+      "to": "cs2:enum:client_dll:x:4",
       "kind": "contains",
       "status": "derived",
       "sources": [
@@ -1889974,6 +1890282,171 @@
           "build": 14188
         }
       ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:movementservicesupdate",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:jumpfactora",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:jumpfactorb",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:animflagsetcd",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:animflagsetce",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:lookupsequencebyname",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:animcontrollerupdate",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:animsecondaryskelset",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:ag2defset",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:ag2poserecipe",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14188
+        }
+      ]
+    },
+    {
+      "from": "cs2:module:client_dll:client_dll",
+      "to": "cs2:pattern:client_dll:createbyname",
+      "kind": "contains",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:client_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "client.dll",
+          "build": 14188
+        }
+      ]
     }
   ],
   "stages": [
@@ -1889981,16 +1890454,16 @@
       "name": "analysis",
       "status": "passed",
       "counts": {
-        "relations": 47079,
-        "symbols": 46636
+        "relations": 47090,
+        "symbols": 46647
       }
     },
     {
       "name": "patterns",
       "status": "partial",
       "counts": {
-        "found": 849,
-        "total": 849
+        "found": 860,
+        "total": 860
       }
     },
     {
@@ -1890006,13 +1890479,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 138501
+      "bytes": 139723
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 1374262
+      "bytes": 1391879
     },
     {
       "path": "buttons.hpp",
@@ -1890036,7 +1890509,7 @@
       "path": "convars/convars.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 1671034
+      "bytes": 1671039
     },
     {
       "path": "cs2-sdk.log",
@@ -1890342,7 +1890815,7 @@
       "path": "entities/entities.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 27616
+      "bytes": 2665
     },
     {
       "path": "gameevents/gameevents.json",
@@ -1890366,7 +1890839,7 @@
       "path": "interfaces/vtables.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 33506935
+      "bytes": 33506870
     },
     {
       "path": "macros.hpp",
@@ -1890408,115 +1890881,115 @@
       "path": "schemas/animationsystem_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 547209
+      "bytes": 547206
     },
     {
       "path": "schemas/client_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 503291
+      "bytes": 503288
     },
     {
       "path": "schemas/engine2_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 21347
+      "bytes": 21344
     },
     {
       "path": "schemas/host_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 883
+      "bytes": 880
     },
     {
       "path": "schemas/materialsystem2_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 16099
+      "bytes": 16096
     },
     {
       "path": "schemas/networksystem_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 678
+      "bytes": 675
     },
     {
       "path": "schemas/panorama_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 1325
+      "bytes": 1322
     },
     {
       "path": "schemas/particles_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 591126
+      "bytes": 591123
     },
     {
       "path": "schemas/pulse_system_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 16178
+      "bytes": 16175
     },
     {
       "path": "schemas/rendersystemdx11_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 9139
+      "bytes": 9136
     },
     {
       "path": "schemas/resourcesystem_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 22545
+      "bytes": 22542
     },
     {
       "path": "schemas/scenesystem_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 8520
+      "bytes": 8517
     },
     {
       "path": "schemas/schemas.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 4209743
+      "bytes": 4209747
     },
     {
       "path": "schemas/schemasystem_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 5684
+      "bytes": 5681
     },
     {
       "path": "schemas/server_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 853113
+      "bytes": 853110
     },
     {
       "path": "schemas/soundsystem_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 137380
+      "bytes": 137377
     },
     {
       "path": "schemas/steamaudio_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 13939
+      "bytes": 13936
     },
     {
       "path": "schemas/vphysics2_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 97382
+      "bytes": 97379
     },
     {
       "path": "schemas/worldrenderer_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 29808
+      "bytes": 29805
     },
     {
       "path": "verified_features.json",

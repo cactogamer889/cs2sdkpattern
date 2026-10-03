@@ -88,6 +88,98 @@
   {
    "our_name": "ccsgoinput_get_sample",
    "alias": "csgo_input"
+  },
+  {
+   "our_name": "CNmClip_GetPose",
+   "alias": "ClipGetPose"
+  },
+  {
+   "our_name": "Kv3SetString",
+   "alias": "KvSetString"
+  },
+  {
+   "our_name": "CreateResourceManifest",
+   "alias": "ManifestCreate"
+  },
+  {
+   "our_name": "DestroyResourceManifest",
+   "alias": "ManifestDestroy"
+  },
+  {
+   "our_name": "AddSearchPath",
+   "alias": "FsAddSearchPath"
+  },
+  {
+   "our_name": "SetSequence",
+   "alias": "SetEntityAnimation"
+  },
+  {
+   "our_name": "pResourceSystem",
+   "alias": "ResSystemCall"
+  },
+  {
+   "our_name": "Kv3Dtor",
+   "alias": "KvDtor"
+  },
+  {
+   "our_name": "Kv3Find",
+   "alias": "KvFind"
+  },
+  {
+   "our_name": "GetSpawnGroup",
+   "alias": "SpawnGroupCall"
+  },
+  {
+   "our_name": "CCSPlayer_MovementServices_CheckJumpButton",
+   "alias": "LegacyJumpGate"
+  },
+  {
+   "our_name": "DoJump",
+   "alias": "LegacyJumpApply"
+  },
+  {
+   "our_name": "CAM_Think",
+   "alias": "CamThink"
+  },
+  {
+   "our_name": "GetSurfaceData",
+   "alias": "GameTraceGetSurfaceData"
+  },
+  {
+   "our_name": "CheckParameters",
+   "alias": "MovementSpeedReader"
+  },
+  {
+   "our_name": "CCSWeaponBase_GetInaccuracy",
+   "alias": "InaccuracyReader"
+  },
+  {
+   "our_name": "CBufferStringInit",
+   "alias": "ResNameSet"
+  },
+  {
+   "our_name": "Kv3Ctor",
+   "alias": "KvCtor"
+  },
+  {
+   "our_name": "QueueSpawnEntity",
+   "alias": "QueueSpawn"
+  },
+  {
+   "our_name": "ExecuteQueuedCreation",
+   "alias": "ExecQueued"
+  },
+  {
+   "our_name": "remove_entity",
+   "alias": "UtilRemove"
+  },
+  {
+   "our_name": "IsManifestLoaded",
+   "alias": "ManifestLoaded"
+  },
+  {
+   "our_name": "AnimTickUpdate",
+   "alias": "InvalidatePhysicsRecursive"
   }
  ]
 }

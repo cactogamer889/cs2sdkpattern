@@ -4750,13 +4750,15 @@ Pattern {
         extra_off: 0,
         prototype: "",
     },
-            // 2/10: legacy REL32_1 read prologue bytes as disp; E8 @4 -> callee
-        // GetUserCmdManager 0x944710 (site fn is SetupCmd, distinct addr).
+            // 3/10: collide-batch3 WRONG verdict — site fn 0x941870 IS get_usercmd_base
+        // (wrapper: call GetUserCmdManager; mov eax,[rax+0x5910]; ret = the base);
+        // alias maps get_usercmd_base->SetupCmd (same NONE target). Old REL32_5 landed
+        // on callee GetUserCmdManager 0x944710 = redundant with its own row.
 Pattern {
         name: "get_usercmd_base",
         module: "client.dll",
         needle: "48 83 EC 28 E8 ?? ?? ?? ?? 8B 80 10 59 00 00",
-        resolve: REL32_5,
+        resolve: NONE,
         extra_off: 0,
         prototype: "",
     },
@@ -7027,6 +7029,106 @@ Pattern {
         extra_off: 0,
         prototype: "",
         // n=1 @0xB2630 — panorama script runner (arg2 = script str; frame pin sub rsp,210h excludes sibling @0x123E80 which takes arg2 as int). uc model-preview post
+    },
+    // ==== new29 cross-ref (cs2-sdk names absent from db) — verified n=1 on disk 14188 ====
+    Pattern {
+        name: "MovementServicesUpdate",
+        module: "client.dll",
+        needle: "40 57 41 57 48 81 EC B8 00 00 00 48 83 79 38 00",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x8E2730 (client.dll) — cs2-sdk cross-ref; pdata begin, no collision in db
+    },
+    Pattern {
+        name: "JumpFactorA",
+        module: "client.dll",
+        needle: "48 83 EC 28 48 8B 41 08 0F 57 C0 F3 0F 10 88 94 06 00 00",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x8C0640 (client.dll) — cs2-sdk cross-ref; no collision in db
+    },
+    Pattern {
+        name: "JumpFactorB",
+        module: "client.dll",
+        needle: "48 8B C4 53 57 48 83 EC 78 F3 0F 10 49 30",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x8C06B0 (client.dll) — cs2-sdk cross-ref; no collision in db
+    },
+    Pattern {
+        name: "AnimFlagSetCD",
+        module: "client.dll",
+        needle: "C6 81 CD 00 00 00 01 C3",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x955500 (client.dll) — leaf gadget (mov byte [rcx+0CD],1; ret), cc padding before
+    },
+    Pattern {
+        name: "AnimFlagSetCE",
+        module: "client.dll",
+        needle: "C6 81 CE 00 00 00 01 C3",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x955510 (client.dll) — leaf gadget (mov byte [rcx+0CE],1; ret)
+    },
+    Pattern {
+        name: "LookupSequenceByName",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 89 30 03 00 00 49 8B E8 48 8B DA 48 8B 01 FF 50 68",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x952B80 (client.dll) — pdata begin, standard 3-save prologue, no collision
+    },
+    Pattern {
+        name: "AnimControllerUpdate",
+        module: "client.dll",
+        needle: "48 89 6C 24 18 56 41 54 41 55 41 56 41 57 48 83 EC 20 44 0F B6 B9 CE 00 00 00",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x930700 (client.dll) — pdata begin, no collision
+    },
+    Pattern {
+        name: "AnimSecondarySkelSet",
+        module: "client.dll",
+        needle: "C6 41 54 01 48 81 C1 58 04 00 00 E9 ? ? ? ?",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x957440 (client.dll) — leaf block in pdata gap; E9 target mid-fn so rel32 fails fn-start test -> NONE
+    },
+    Pattern {
+        name: "AG2DefSet",
+        module: "client.dll",
+        needle: "C6 81 98 06 00 00 01 C3",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x92D490 (client.dll) — leaf gadget (mov byte [rcx+698h],1; ret)
+    },
+    Pattern {
+        name: "AG2PoseRecipe",
+        module: "client.dll",
+        needle: "8B 50 44 89 91 94 06 00 00 C3",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x92DC57 (client.dll) — 2nd insn of leaf fn (fn starts 0x92DC50), forced NONE
+    },
+    Pattern {
+        name: "CreateByName",
+        module: "client.dll",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 50 49 8B F8 44 8B F2 33 DB",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+        // n=1 @0x15AEA30 (client.dll) — cs2-sdk needle diverged (build: [rsp+10]=rbp not rsi); repaired needle verified n=1, no collision
     },
 ];
 
