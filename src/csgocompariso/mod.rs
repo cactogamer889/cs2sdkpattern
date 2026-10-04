@@ -324,9 +324,7 @@ pub fn refresh(project_root: &Path, cs2_root: &Path) -> Result<PathBuf> {
     let csgo_root = rage_root.join("sources/CSGO/fatality-source-fixed");
     let comparison_root = project_root.join("src").join("comparison");
     let csgo_output = comparison_root.join("csgo");
-    let cs2_output = comparison_root.join("cs2");
     fs::create_dir_all(&csgo_output)?;
-    fs::create_dir_all(&cs2_output)?;
 
     let mut errors = Vec::new();
     let csgo = match extract_csgo(&csgo_root) {
@@ -338,7 +336,8 @@ pub fn refresh(project_root: &Path, cs2_root: &Path) -> Result<PathBuf> {
     };
     let cs2 = extract_cs2(cs2_root, &mut errors);
     write_snapshot(&csgo_output, &csgo)?;
-    write_snapshot(&cs2_output, &cs2)?;
+    // CS2 side is not snapshotted: the comparison consumes the release dump
+    // (target/release/include) directly, which is what gets published.
 
     let mut categories = BTreeMap::new();
     for category in CATEGORIES {
@@ -894,11 +893,6 @@ fn empty_snapshot() -> Snapshot {
 
 fn write_snapshot(root: &Path, snapshot: &Snapshot) -> Result<()> {
     for category in CATEGORIES {
-        // cs2/vtables.json is an 89 MB byte-for-byte duplicate of the dump the
-        // viewer already serves (include/interfaces/vtables.json) — skip it.
-        if root.ends_with("cs2") && *category == "vtables" {
-            continue;
-        }
         let records = snapshot
             .get(*category)
             .map(Vec::as_slice)

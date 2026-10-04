@@ -37,5 +37,5 @@ site_export/
 /_*.json
 /*.log
 
-# duplicated from target/release/include (89 MB) — never commit
-/src/comparison/cs2/vtables.json
+# cs2 snapshots are never written — comparison reads target/release/include directly
+/src/comparison/cs2/
