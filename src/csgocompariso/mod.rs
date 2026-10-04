@@ -894,6 +894,11 @@ fn empty_snapshot() -> Snapshot {
 
 fn write_snapshot(root: &Path, snapshot: &Snapshot) -> Result<()> {
     for category in CATEGORIES {
+        // cs2/vtables.json is an 89 MB byte-for-byte duplicate of the dump the
+        // viewer already serves (include/interfaces/vtables.json) — skip it.
+        if root.ends_with("cs2") && *category == "vtables" {
+            continue;
+        }
         let records = snapshot
             .get(*category)
             .map(Vec::as_slice)
