@@ -46,6 +46,31 @@ for (const d of dirs) {
   copyDir(path.join(SRC, d), path.join(DST, d));
 }
 
+// Dumper exe → /data/cactousdumper.exe (Download tab card)
+const exeSrc = path.resolve(ROOT, '..', 'target', 'release', 'cactousdumper.exe');
+if (fs.existsSync(exeSrc)) {
+  fs.copyFileSync(exeSrc, path.join(DST, 'cactousdumper.exe'));
+  console.log('[copy-data] cactousdumper.exe copied');
+}
+
+// Engine headers → single zip (no per-file download cards)
+const engDir = path.join(DST, 'engine');
+if (fs.existsSync(engDir)) {
+  try {
+    const { execFileSync } = require('child_process');
+    const zipPath = path.join(engDir, 'engine-headers.zip');
+    const headers = fs.readdirSync(engDir).filter(f => f.endsWith('.h'));
+    if (headers.length) {
+      execFileSync('powershell', ['-NoProfile', '-Command',
+        `Compress-Archive -Force -Path ${(headers.map(f => `'${path.join(engDir, f)}'`).join(','))} -DestinationPath '${zipPath}'`],
+        { stdio: 'ignore' });
+      console.log(`[copy-data] engine-headers.zip built (${headers.length} headers)`);
+    }
+  } catch (e) {
+    console.log('[copy-data] engine-headers.zip skipped:', e.message);
+  }
+}
+
 console.log(`[copy-data] ${jsonFiles.length} JSON files + ${dirs.length} dirs copied to public/data/`);
 
 // Also copy the viewer HTML

@@ -3057,6 +3057,7 @@ function renderDownload() {
   setTitle('Download', '');
   // Available files from the dump
   const files = [
+    { name: 'Cactous Dumper', file: '/data/cactousdumper.exe', probe: true, group: 'Dumper', desc: 'External CS2 dumper — attach & run while the game is open', icon: '🛠️' },
     { name: 'Patterns', file: '/data/patterns/patterns.json', dataKey: 'patterns', group: 'Patterns', desc: `${P.found || 0} signatures → ${P.patterns?.length || 0} unique rows`, icon: '🔍' },
     { name: 'Engine Structs', file: '/data/engine/engine_structs.json', dataKey: 'engine', group: 'Engine structs', desc: `${EG.struct_count || (EG.structs || []).length} non-schema engine struct layouts`, icon: '🔧' },
     { name: 'Offsets', file: '/data/offsets/offsets.json', dataKey: 'offsets', group: 'Offsets & SDK headers', desc: `${countOffsetEntries()} verified live offsets`, icon: '📐' },
@@ -3078,7 +3079,8 @@ function renderDownload() {
   // Header files are only enabled after a successful HEAD probe.
   const headers = [
     hdr('/data/patterns/patterns.hpp', 'Patterns', 'Pattern scan header (IDA byte format)', '📝'),
-    ...ENGINE_HDRS.map(u => hdr(u, 'Engine structs', 'Engine struct drop-in header', '📄')),
+    // All engine headers as one download — no per-file cards.
+    hdr('/data/engine/engine-headers.zip', 'Engine structs', `All ${ENGINE_HDRS.length} engine struct drop-in headers (zip)`, '📦'),
     ...SCHEMA_HDRS.map(u => hdr(u, 'Offsets & SDK headers', `Schema classes — ${u.split('/').pop().replace('_dll.hpp', '')}.dll`, '📝')),
     hdr('/data/offsets/offsets.hpp', 'Offsets & SDK headers', 'Resolved RVAs, cs2::offsets namespaces', '📝'),
     hdr('/data/impl/entity_system.hpp', 'Offsets & SDK headers', 'Entity-system helpers (CS2_GetEntityByIndex)', '📝'),
@@ -3088,7 +3090,7 @@ function renderDownload() {
   ].map(f => ({ ...f, available: false }));
   const snapshotFile = '/data/snapshot.json';
   const snapshotHtml = `<a class="pill" href="${esc(dataUrl(snapshotFile))}" data-download="${snapshotFile}" download="cs2-sdk-snapshot.json" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px">⬇ Download snapshot.json</a>`;
-  const GROUPS = ['Patterns', 'Engine structs', 'Offsets & SDK headers', 'Runtime data', 'Interfaces & protobufs'];
+  const GROUPS = ['Dumper', 'Patterns', 'Engine structs', 'Offsets & SDK headers', 'Runtime data', 'Interfaces & protobufs'];
   const all = [...files, ...headers];
   const incSnippet = [
     '#include "cs2.hpp"      // single-include SDK amalgamation',
