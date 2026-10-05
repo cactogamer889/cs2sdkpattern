@@ -1532,7 +1532,7 @@ function renderSignatures() {
   const p = paged(list);
   $body.innerHTML = `
     <div class="toolbar">
-      <div class="count"><b>${list.length.toLocaleString()}</b> of ${patternsList.length.toLocaleString()} rows · <span class="dim">${P.found} signatures scanned (${P.found - patternsList.length} alias rows folded)</span></div>
+      <div class="count"><b>${list.length.toLocaleString()}</b> of ${patternsList.length.toLocaleString()} rows · <span class="dim">${P.found} signatures scanned</span></div>
       <div class="filters"><span class="f-lbl">resolve</span>
         ${resolves.map(r => `<button class="pill ${state.resolve === r ? 'on' : ''}" data-resolve="${r}">${r}</button>`).join('')}
       </div>
@@ -1625,7 +1625,7 @@ function renderOverview() {
   const coverage = totalPatterns ? Math.round(foundPatterns / totalPatterns * 100) : 0;
   const STATS = [
     { key: 'health', label: 'Outdated', num: missing.length, ok: missing.length === 0, small: ` / ${errLines} err`, color: missing.length === 0 ? 'var(--green)' : 'var(--red)' },
-    { key: 'patterns', label: 'Patterns', num: `${P.found}`, small: `/ ${P.total_scanned}`, ok: true, color: 'var(--accent)', sub: `${P.patterns.length} unique rows · ${P.found - P.patterns.length} alias rows folded` },
+    { key: 'patterns', label: 'Patterns', num: `${P.found}`, small: `/ ${P.total_scanned}`, ok: true, color: 'var(--accent)', sub: `${P.patterns.length} rows` },
     { key: 'interfaces', label: 'Interfaces', num: countInterfaces(), ok: countInterfaces() > 0, color: 'var(--accent2)' },
     { key: 'classes', label: 'Classes', num: countClasses(), ok: countClasses() > 0, color: '#fb7185' },
     { key: 'convars', label: 'ConVars', num: CV.convar_count || 0, ok: (CV.convar_count || 0) > 0, sub: `${CV.command_count || 0} commands`, color: 'var(--cyan)' },

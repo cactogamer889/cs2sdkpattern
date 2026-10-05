@@ -35,7 +35,7 @@ if (fs.existsSync(DST)) fs.rmSync(DST, { recursive: true });
 fs.mkdirSync(DST, { recursive: true });
 
 // Copy all JSON files from root
-const jsonFiles = fs.readdirSync(SRC).filter(f => f.endsWith('.json'));
+const jsonFiles = fs.readdirSync(SRC).filter(f => f.endsWith('.json') || f.endsWith('.hpp'));
 for (const f of jsonFiles) {
   fs.copyFileSync(path.join(SRC, f), path.join(DST, f));
 }

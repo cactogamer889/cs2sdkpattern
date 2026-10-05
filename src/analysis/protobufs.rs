@@ -1,5 +1,5 @@
-use anyhow::{Context, Result};
-use log::{debug, warn};
+use anyhow::Result;
+use log::debug;
 use memflow::prelude::v1::*;
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -253,7 +253,7 @@ fn for_each_field<F: FnMut(u64, u64, &[u8])>(buf: &[u8], mut f: F) {
                 pos += 8;
             }
             2 => {
-                let (len, n2) = match read_varint(buf, pos) {
+                let (len, _) = match read_varint(buf, pos) {
                     Some(v) => v,
                     None => break,
                 };

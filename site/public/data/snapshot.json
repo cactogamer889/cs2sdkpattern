@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-10-03T00:17:59.310337300-03:00",
+  "generated_at": "2026-10-04T18:34:28.362919700-03:00",
   "build": 14188,
   "symbols": [
     {
@@ -1898874,13 +1898874,13 @@
       "path": "convars/convars.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 1671020
+      "bytes": 1671041
     },
     {
       "path": "cs2-sdk.log",
       "status": "passed",
       "build": 14188,
-      "bytes": 0
+      "bytes": 2485
     },
     {
       "path": "cs2.hpp",
@@ -1899180,7 +1899180,7 @@
       "path": "entities/entities.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 2654
+      "bytes": 41817
     },
     {
       "path": "gameevents/gameevents.json",
@@ -1899246,73 +1899246,73 @@
       "path": "schemas/animationsystem_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 547209
+      "bytes": 547206
     },
     {
       "path": "schemas/client_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 503291
+      "bytes": 503288
     },
     {
       "path": "schemas/engine2_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 21347
+      "bytes": 21344
     },
     {
       "path": "schemas/host_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 883
+      "bytes": 880
     },
     {
       "path": "schemas/materialsystem2_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 16099
+      "bytes": 16096
     },
     {
       "path": "schemas/networksystem_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 678
+      "bytes": 675
     },
     {
       "path": "schemas/panorama_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 1325
+      "bytes": 1322
     },
     {
       "path": "schemas/particles_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 591126
+      "bytes": 591123
     },
     {
       "path": "schemas/pulse_system_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 16178
+      "bytes": 16175
     },
     {
       "path": "schemas/rendersystemdx11_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 9139
+      "bytes": 9136
     },
     {
       "path": "schemas/resourcesystem_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 22545
+      "bytes": 22542
     },
     {
       "path": "schemas/scenesystem_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 8520
+      "bytes": 8517
     },
     {
       "path": "schemas/schemas.json",
@@ -1899324,37 +1899324,37 @@
       "path": "schemas/schemasystem_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 5684
+      "bytes": 5681
     },
     {
       "path": "schemas/server_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 853113
+      "bytes": 853110
     },
     {
       "path": "schemas/soundsystem_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 137380
+      "bytes": 137377
     },
     {
       "path": "schemas/steamaudio_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 13939
+      "bytes": 13936
     },
     {
       "path": "schemas/vphysics2_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 97382
+      "bytes": 97379
     },
     {
       "path": "schemas/worldrenderer_dll.hpp",
       "status": "passed",
       "build": 14188,
-      "bytes": 29808
+      "bytes": 29805
     },
     {
       "path": "verified_features.json",
@@ -1899366,7 +1899366,7 @@
       "path": "weapons/weapons.json",
       "status": "passed",
       "build": 14188,
-      "bytes": 9857
+      "bytes": 8471
     }
   ]
 }

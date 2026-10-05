@@ -48,8 +48,6 @@ pub struct EStruct {
 //  messages; proto3 messages have no has_bits.
 // ───────────────────────────────────────────────────────────────────
 
-/// Offset of the has_bits_ word inside any proto2 message.
-const HB: u32 = 0x10;
 /// Size of the common protobuf message header (metadata + arena pointer).
 const HDR: u32 = 0x18;
 

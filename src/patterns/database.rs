@@ -13,7 +13,6 @@ use super::{Pattern, ResolveKind};
 
 const NONE: ResolveKind = ResolveKind::None;
 const REL32_1: ResolveKind = ResolveKind::Rel32 { rel_off: 1 };
-const REL32_5: ResolveKind = ResolveKind::Rel32 { rel_off: 5 };
 const RIPREL_3: ResolveKind = ResolveKind::RipRel { rel_off: 3 };
 const RIPREL_2: ResolveKind = ResolveKind::RipRel { rel_off: 2 };
 const RIPREL_7: ResolveKind = ResolveKind::RipRel { rel_off: 7 };
@@ -24,8 +23,6 @@ const REL32_9: ResolveKind = ResolveKind::Rel32 { rel_off: 9 };
 const REL32_11: ResolveKind = ResolveKind::Rel32 { rel_off: 11 };
 const REL32_17: ResolveKind = ResolveKind::Rel32 { rel_off: 17 };
 const REL32_19: ResolveKind = ResolveKind::Rel32 { rel_off: 19 };
-const RIPREL_31: ResolveKind = ResolveKind::RipRel { rel_off: 31 };
-const RIPREL_35: ResolveKind = ResolveKind::RipRel { rel_off: 35 };
 
 pub static CS2_PATTERNS: &[Pattern] = &[
     // ============================================================================
@@ -1554,16 +1551,18 @@ Pattern {
         prototype: "",
     },
     // g_pGameEventManager (CGameEventManager*). Anchors the Game Events dumper.
-    // This CreateEvent-call idiom recurs at every fire site; all matches load
-    // the SAME global, so first-match riprel resolution is correct.
+    // CreateEvent/fire idiom: load GM + lea event-name str + "0x0D" arg.
+    // Build 14188: unique .text hit 0x161fa9 -> 0x2797d40 (14 code refs ==
+    // 14186 GM xref set). Old `48 39 05 …` needle matched once at 0xbe7c0
+    // and resolved to unrelated singleton 0x25469b0 -> walker count=0.
     Pattern {
         name: "pGameEventManager",
         module: "client.dll",
-        needle: "48 39 05 ? ? ? ? 48 89 0D",
+        needle: "48 8B 0D ? ? ? ? 48 8D 15 ? ? ? ? 41 B8 0D",
         resolve: ResolveKind::RipRel { rel_off: 3 },
         extra_off: 0,
         prototype: "",
-    }, // Tightened: added suffix bytes to disambiguate 50→1 match
+    },
     Pattern {
         name: "pGameEntitySystem",
         module: "client.dll",

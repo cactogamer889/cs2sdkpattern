@@ -345,7 +345,11 @@ pub fn refresh(project_root: &Path, cs2_root: &Path) -> Result<PathBuf> {
         let right = cs2.get(*category).map(Vec::as_slice).unwrap_or_default();
         categories.insert((*category).to_string(), compare(category, left, right));
     }
-    let mut feature_pairs = Vec::new();
+    let mut features = extract_features(&csgo_root);
+    let vel_root = rage_root.join("sources/CS2/velocity-fixed-main");
+    let vel = extract_velocity_features(&vel_root);
+    let feature_pairs = build_feature_pairs(&features, &vel);
+    features.extend(vel);
     let report = Report {
         generated_at: std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
@@ -355,14 +359,7 @@ pub fn refresh(project_root: &Path, cs2_root: &Path) -> Result<PathBuf> {
         cs2_root: cs2_root.display().to_string(),
         errors,
         categories,
-        features: {
-            let mut f = extract_features(&csgo_root);
-            let vel_root = rage_root.join("sources/CS2/velocity-fixed-main");
-            let vel = extract_velocity_features(&vel_root);
-            feature_pairs = build_feature_pairs(&f, &vel);
-            f.extend(vel);
-            f
-        },
+        features,
         feature_pairs,
     };
     let report_path = comparison_root.join("comparison.json");

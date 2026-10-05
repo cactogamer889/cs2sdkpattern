@@ -107,15 +107,31 @@ struct FieldOffsets {
 pub fn walk<P: Process + MemoryView>(
     process: &mut P,
     entity_system_global_va: u64,
+    update_subclass_va: Option<u64>,
     schemas: &SchemaMap,
 ) -> Result<Vec<Weapon>> {
     let field_off = build_field_offsets(schemas)?;
-    let list = rd_u64(process, entity_system_global_va);
-    if list == 0 {
-        bail!("entity system global is null");
-    }
 
     let mut by_name: BTreeMap<String, Weapon> = BTreeMap::new();
+
+    // Primary: the subclass registry — CEntitySubclassGameSystem parses EVERY
+    // weapon KV3 at DLL init into one global map, so all weapon scripts exist
+    // here whether or not a weapon entity is spawned in this session. This is
+    // what full coverage (all weapons, not just 4-12 in-world) rides on.
+    if let Some(va) = update_subclass_va {
+        for weapon in walk_registry(process, va, &field_off) {
+            by_name.entry(weapon.name.clone()).or_insert(weapon);
+        }
+    }
+
+    let list = rd_u64(process, entity_system_global_va);
+    if list == 0 {
+        if by_name.is_empty() {
+            bail!("entity system global is null");
+        }
+        return Ok(by_name.into_values().collect());
+    }
+
     let mut rejected = 0usize;
     for idx in 0..MAX_ENTITY_INDEX {
         let i = idx & HANDLE_INDEX_MASK;
@@ -231,13 +247,6 @@ fn read_weapon<P: MemoryView>(
     entity: u64,
     field_off: &FieldOffsets,
 ) -> Option<Weapon> {
-    let off = |name| {
-        *field_off
-            .values
-            .get(name)
-            .expect("weapon schema fields validated")
-    };
-
     // Schema-derived m_nSubclassID + 8 first, then last-known candidates —
     // each validated by the deref sanity gate before use (never garbage).
     for &vdata_ptr_offset in &field_off.vdata_ptr_offsets {
@@ -245,27 +254,137 @@ fn read_weapon<P: MemoryView>(
         if vdata < 0x1_0000 {
             continue;
         }
+        if let Some(weapon) = read_vdata(process, vdata, vdata_ptr_offset, designer_name, field_off)
+        {
+            return Some(weapon);
+        }
+    }
+    None
+}
 
-        let name_address = vdata + off("m_szName");
-        let vdata_name = match field_off.name_storage {
-            VDataNameStorage::Pointer => {
-                let name_ptr = rd_u64(process, name_address);
-                let value = rd_cstr(process, name_ptr);
-                if !is_valid_weapon_name(&value) {
-                    continue;
-                }
-                value
+/// Subclass registry — the singleton `CEntitySubclassGameSystem` map filled at
+/// DLL init by `ParseSubclass` (every weapon KV3, spawned or not). This is
+/// how full coverage is reached: spawned entities only ever hold 4-12 weapons.
+///
+/// Anchor: `C_BaseEntity_UpdateSubclass` prologue, first `48 8B 0D disp32`
+/// (`mov rcx, [rip+disp32]`) → global container pointer. Map header at
+/// container+0x68: count dword @+0x6C (& 0x7FFF_FFFF), elements @+0x70,
+/// entry stride 0x18, VData ptr @ entry+0x10, subclass name char* @
+/// VData+0x10 / +0x18 (both assigned in ParseSubclass).
+fn walk_registry<P: MemoryView>(
+    process: &mut P,
+    update_subclass_va: u64,
+    field_off: &FieldOffsets,
+) -> Vec<Weapon> {
+    const PROLOGUE_SCAN: u64 = 0x60;
+    const CONTAINER_MAP: u64 = 0x68;
+    const ENTRY_STRIDE: u64 = 0x18;
+    const MAX_SUBCLASSES: u32 = 4096; // expect ~50-300 entity subclasses
+
+    let mut out = Vec::new();
+
+    let prologue = match process.read_raw(Address::from(update_subclass_va), PROLOGUE_SCAN as _) {
+        Ok(bytes) => bytes,
+        Err(error) => {
+            warn!("weapons: registry prologue read failed: {}", error);
+            return out;
+        }
+    };
+    let global_va = prologue
+        .windows(7)
+        .position(|window| window[0] == 0x48 && window[1] == 0x8B && window[2] == 0x0D)
+        .map(|index| {
+            let disp = i32::from_le_bytes(prologue[index + 3..index + 7].try_into().unwrap());
+            update_subclass_va + index as u64 + 7 + disp as i64 as u64
+        });
+    let Some(global_va) = global_va else {
+        warn!("weapons: no rip-rel load in UpdateSubclass prologue");
+        return out;
+    };
+
+    let container = rd_u64(process, global_va);
+    if container < 0x1_0000 {
+        warn!("weapons: subclass registry container is null (va=0x{:X})", global_va);
+        return out;
+    }
+    let count = rd_u32(process, container + CONTAINER_MAP + 4) & 0x7FFF_FFFF;
+    let elems = rd_u64(process, container + CONTAINER_MAP + 8);
+    if count == 0 || count > MAX_SUBCLASSES || elems < 0x1_0000 {
+        warn!(
+            "weapons: subclass registry invalid (count={}, elems=0x{:X})",
+            count, elems
+        );
+        return out;
+    }
+
+    let mut skipped = 0usize;
+    for index in 0..count as u64 {
+        let entry = elems + ENTRY_STRIDE * index;
+        let vdata = rd_u64(process, entry + 0x10);
+        if vdata < 0x1_0000 {
+            continue;
+        }
+        // Subclass name: VData+0x10 primary, +0x18 fallback (both assigned
+        // in ParseSubclass @0x37CACC / @0x37CAC2).
+        let name_ptr = rd_u64(process, vdata + 0x10);
+        let mut name = rd_cstr(process, name_ptr);
+        if name.is_empty() {
+            let fallback_ptr = rd_u64(process, vdata + 0x18);
+            name = rd_cstr(process, fallback_ptr);
+        }
+        // Registry holds every entity subclass (props, etc.) — keep weapons.
+        if !is_valid_weapon_name(&name) {
+            skipped += 1;
+            continue;
+        }
+        match read_vdata(process, vdata, entry + 0x10, &name, field_off) {
+            Some(weapon) => out.push(weapon),
+            None => skipped += 1,
+        }
+    }
+    if out.is_empty() {
+        warn!("weapons: registry walk yielded 0 weapons ({} skipped)", skipped);
+    }
+    out
+}
+
+/// Read one `CCSWeaponBaseVData` at `vdata` and build a [`Weapon`].
+/// Shared by the entity walk and the subclass-registry walk.
+/// `vdata_ptr_offset` records where the pointer lived (entity field or map entry).
+fn read_vdata<P: MemoryView>(
+    process: &mut P,
+    vdata: u64,
+    vdata_ptr_offset: u64,
+    designer_name: &str,
+    field_off: &FieldOffsets,
+) -> Option<Weapon> {
+    let off = |name| {
+        *field_off
+            .values
+            .get(name)
+            .expect("weapon schema fields validated")
+    };
+
+    let name_address = vdata + off("m_szName");
+    let vdata_name = match field_off.name_storage {
+        VDataNameStorage::Pointer => {
+            let name_ptr = rd_u64(process, name_address);
+            let value = rd_cstr(process, name_ptr);
+            if !is_valid_weapon_name(&value) {
+                return None;
             }
-            VDataNameStorage::Symbol => {
-                // The live schema exposes a 32-bit symbol ID, not a pointer.
-                // It cannot be decoded portably here; designer name remains the
-                // observed fallback after structural validation.
-                if rd_u32(process, name_address) == 0 {
-                    continue;
-                }
-                String::new()
+            value
+        }
+        VDataNameStorage::Symbol => {
+            // The live schema exposes a 32-bit symbol ID, not a pointer.
+            // It cannot be decoded portably here; designer name remains the
+            // observed fallback after structural validation.
+            if rd_u32(process, name_address) == 0 {
+                return None;
             }
-        };
+            String::new()
+        }
+    };
 
         let weapon_type = rd_i32(process, vdata + off("m_WeaponType"));
         let damage = rd_i32(process, vdata + off("m_nDamage"));
@@ -307,14 +426,14 @@ fn read_weapon<P: MemoryView>(
             || !(0.0..=10.0).contains(&cycle_time)
             || !(1.0..=100_000.0).contains(&range)
         {
-            continue;
+            return None;
         }
 
         let Some(name) = weapon_identity(&vdata_name, designer_name) else {
-            continue;
+            return None;
         };
 
-        return Some(Weapon {
+        Some(Weapon {
             name,
             weapon_type,
             damage,
@@ -340,9 +459,7 @@ fn read_weapon<P: MemoryView>(
             recoil_magnitude,
             address: vdata,
             vdata_ptr_offset,
-        });
-    }
-    None
+        })
 }
 
 fn weapon_identity(vdata_name: &str, designer_name: &str) -> Option<String> {

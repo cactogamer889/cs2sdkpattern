@@ -21,7 +21,7 @@
 //         cs2-sdk.log                warn+ log
 //         schemas/<module>_dll.hpp   typed schema classes per module
 
-use std::fs::{self, File, OpenOptions};
+use std::fs::{self, OpenOptions};
 use std::path::{Path, PathBuf};
 use std::str::FromStr;
 
@@ -309,21 +309,26 @@ fn main() -> Result<()> {
                 }
             }
 
-            // Weapon VData — walk the entity list for weapon entities and
-            // read each one's CCSWeaponBaseVData values. Anchored on the
-            // `pEntitySystem` global. Coverage = weapons present in-session.
+            // Weapon VData — primary source is the subclass registry (all
+            // weapon scripts, loaded at DLL init), merged with any weapon
+            // entities live in this session.
             if let Some(hit) = report
                 .hits
                 .iter()
                 .find(|h| h.name == "pEntitySystem" && h.found)
                 && let Some(va) = hit.va
             {
+                let subclass_va = report
+                    .hits
+                    .iter()
+                    .find(|h| h.name == "C_BaseEntity_UpdateSubclass" && h.found)
+                    .and_then(|h| h.va);
                 let empty_schemas = SchemaMap::new();
                 let schemas = analysis_result
                     .as_ref()
                     .map(|r| &r.schemas)
                     .unwrap_or(&empty_schemas);
-                match analysis::weapons::walk(&mut process, va, schemas) {
+                match analysis::weapons::walk(&mut process, va, subclass_va, schemas) {
                     Ok(weapons) if !weapons.is_empty() => {
                         let wp_dir = out_dir.join("weapons");
                         if let Err(error) = fs::create_dir_all(&wp_dir) {
