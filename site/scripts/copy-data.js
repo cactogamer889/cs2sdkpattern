@@ -53,18 +53,27 @@ if (fs.existsSync(exeSrc)) {
   console.log('[copy-data] cactousdumper.exe copied');
 }
 
-// Engine headers → single zip (no per-file download cards)
+// Every header + engine structs → ONE zip (the site offers a single total download)
 const engDir = path.join(DST, 'engine');
 if (fs.existsSync(engDir)) {
   try {
     const { execFileSync } = require('child_process');
     const zipPath = path.join(engDir, 'engine-headers.zip');
-    const headers = fs.readdirSync(engDir).filter(f => f.endsWith('.h'));
-    if (headers.length) {
+    const collect = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap(d => {
+      const p = path.join(dir, d.name);
+      return d.isDirectory() ? collect(p) : [p];
+    });
+    const seen = new Set();
+    const inputs = [
+      ...collect(DST).filter(f => /\.(h|hpp)$/i.test(f)),
+      path.join(engDir, 'engine_structs.json'),
+    ].filter(f => fs.existsSync(f) && f !== zipPath && !seen.has(f) && seen.add(f));
+    if (inputs.length) {
+      // Compress-Archive stores leaf names — basenames are unique across the dump (verified)
       execFileSync('powershell', ['-NoProfile', '-Command',
-        `Compress-Archive -Force -Path ${(headers.map(f => `'${path.join(engDir, f)}'`).join(','))} -DestinationPath '${zipPath}'`],
+        `Compress-Archive -Force -Path ${inputs.map(f => `'${f}'`).join(',')} -DestinationPath '${zipPath}'`],
         { stdio: 'ignore' });
-      console.log(`[copy-data] engine-headers.zip built (${headers.length} headers)`);
+      console.log(`[copy-data] engine-headers.zip built (${inputs.length} files)`);
     }
   } catch (e) {
     console.log('[copy-data] engine-headers.zip skipped:', e.message);
