@@ -522,12 +522,20 @@ fn extract_type_idents(
     }
 }
 
-pub fn write_buttons(out_dir: &Path, buttons: &ButtonMap, bind_names: &[String]) -> Result<()> {
+pub fn write_buttons(
+    out_dir: &Path,
+    buttons: &ButtonMap,
+    bind_names: &[String],
+    hits: &[crate::patterns::PatternHit],
+) -> Result<()> {
     fs::create_dir_all(out_dir)?;
-    fs::write(out_dir.join("buttons.hpp"), buttons::render_hpp(buttons))?;
+    fs::write(
+        out_dir.join("buttons.hpp"),
+        buttons::render_hpp(buttons, bind_names),
+    )?;
     fs::write(
         out_dir.join("buttons.json"),
-        buttons::render_json(buttons, bind_names),
+        buttons::render_json(buttons, bind_names, hits),
     )?;
     Ok(())
 }

@@ -1,46 +1,212 @@
 {
   "client.dll": {
-    "attack": 35856336,
-    "attack2": 35856480,
-    "back": 35857056,
-    "duck": 35857776,
-    "forward": 35856912,
-    "jump": 35857632,
-    "left": 35857200,
-    "lookatweapon": 39288960,
-    "reload": 35856192,
-    "right": 35857344,
-    "showscores": 39288672,
-    "sprint": 35856048,
-    "turnleft": 35856624,
-    "turnright": 35856768,
-    "use": 35857488,
-    "zoom": 39288816
-  },
-  "input_elements": [
-    "sprint",
-    "reload",
-    "attack",
-    "attack2",
-    "turnleft",
-    "turnright",
-    "turnup",
-    "turndown",
-    "forward",
-    "back",
-    "left",
-    "right",
-    "moveup",
-    "movedown",
-    "klook",
-    "use",
-    "jump",
-    "duck",
-    "strafe",
-    "zoom",
-    "yaw",
-    "pitch",
-    "forwardback",
-    "rightleft"
-  ]
+    "attack": {
+      "accessor": "button_list_walker",
+      "index": 2,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35856336,
+      "target_va": 6481630000
+    },
+    "attack2": {
+      "accessor": "button_list_walker",
+      "index": 3,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35856480,
+      "target_va": 6481630000
+    },
+    "back": {
+      "accessor": "button_list_walker",
+      "index": 9,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35857056,
+      "target_va": 6481630000
+    },
+    "duck": {
+      "accessor": "button_list_walker",
+      "index": 17,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35857776,
+      "target_va": 6481630000
+    },
+    "forward": {
+      "accessor": "button_list_walker",
+      "index": 8,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35856912,
+      "target_va": 6481630000
+    },
+    "forwardback": {
+      "accessor": "input_event_name_table",
+      "index": 22,
+      "pattern": "48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37",
+      "resolve": "riprel",
+      "rva": null,
+      "target_va": 6472437360
+    },
+    "jump": {
+      "accessor": "button_list_walker",
+      "index": 16,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35857632,
+      "target_va": 6481630000
+    },
+    "klook": {
+      "accessor": "input_event_name_table",
+      "index": 14,
+      "pattern": "48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37",
+      "resolve": "riprel",
+      "rva": null,
+      "target_va": 6472437360
+    },
+    "left": {
+      "accessor": "button_list_walker",
+      "index": 10,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35857200,
+      "target_va": 6481630000
+    },
+    "lookatweapon": {
+      "accessor": "button_list_walker",
+      "index": null,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 39288960,
+      "target_va": 6481630000
+    },
+    "movedown": {
+      "accessor": "input_event_name_table",
+      "index": 13,
+      "pattern": "48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37",
+      "resolve": "riprel",
+      "rva": null,
+      "target_va": 6472437360
+    },
+    "moveup": {
+      "accessor": "input_event_name_table",
+      "index": 12,
+      "pattern": "48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37",
+      "resolve": "riprel",
+      "rva": null,
+      "target_va": 6472437360
+    },
+    "pitch": {
+      "accessor": "input_event_name_table",
+      "index": 21,
+      "pattern": "48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37",
+      "resolve": "riprel",
+      "rva": null,
+      "target_va": 6472437360
+    },
+    "reload": {
+      "accessor": "button_list_walker",
+      "index": 1,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35856192,
+      "target_va": 6481630000
+    },
+    "right": {
+      "accessor": "button_list_walker",
+      "index": 11,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35857344,
+      "target_va": 6481630000
+    },
+    "rightleft": {
+      "accessor": "input_event_name_table",
+      "index": 23,
+      "pattern": "48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37",
+      "resolve": "riprel",
+      "rva": null,
+      "target_va": 6472437360
+    },
+    "showscores": {
+      "accessor": "button_list_walker",
+      "index": null,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 39288672,
+      "target_va": 6481630000
+    },
+    "sprint": {
+      "accessor": "button_list_walker",
+      "index": 0,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35856048,
+      "target_va": 6481630000
+    },
+    "strafe": {
+      "accessor": "input_event_name_table",
+      "index": 18,
+      "pattern": "48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37",
+      "resolve": "riprel",
+      "rva": null,
+      "target_va": 6472437360
+    },
+    "turndown": {
+      "accessor": "input_event_name_table",
+      "index": 7,
+      "pattern": "48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37",
+      "resolve": "riprel",
+      "rva": null,
+      "target_va": 6472437360
+    },
+    "turnleft": {
+      "accessor": "button_list_walker",
+      "index": 4,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35856624,
+      "target_va": 6481630000
+    },
+    "turnright": {
+      "accessor": "button_list_walker",
+      "index": 5,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35856768,
+      "target_va": 6481630000
+    },
+    "turnup": {
+      "accessor": "input_event_name_table",
+      "index": 6,
+      "pattern": "48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37",
+      "resolve": "riprel",
+      "rva": null,
+      "target_va": 6472437360
+    },
+    "use": {
+      "accessor": "button_list_walker",
+      "index": 15,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 35857488,
+      "target_va": 6481630000
+    },
+    "yaw": {
+      "accessor": "input_event_name_table",
+      "index": 20,
+      "pattern": "48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37",
+      "resolve": "riprel",
+      "rva": null,
+      "target_va": 6472437360
+    },
+    "zoom": {
+      "accessor": "button_list_walker",
+      "index": 19,
+      "pattern": "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+      "resolve": "riprel",
+      "rva": 39288816,
+      "target_va": 6481630000
+    }
+  }
 }

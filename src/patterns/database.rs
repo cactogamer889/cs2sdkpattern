@@ -1030,6 +1030,33 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
+    // Input-event KeyButton linked-list walker (sub_180B7253B): loads the
+    // static list head, walks node->next (+0x88) and indexes each node's
+    // state dword (+0x30).  RIPREL resolves to the head global; verified
+    // byte-exact on current client.dll (python, 2026-10-06, n=1 @0xB72559,
+    // head RVA 0x255D330).  This is the state accessor every KeyButton row
+    // in buttons.json points at.
+    Pattern {
+        name: "button_list_walker",
+        module: "client.dll",
+        needle: "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+    },
+    // Input-event name table reference (sub_180D044xx, the V_stricmp_fast
+    // `-`-prefix loop that validates +/-input-event names): lea rdi,[rip+..]
+    // -> the 24-qword name-pointer table.  RIPREL resolves to the table;
+    // verified byte-exact on current client.dll (python, 2026-10-06,
+    // n=1 @0xD04513, table RVA 0x1C98E70).
+    Pattern {
+        name: "input_event_name_table",
+        module: "client.dll",
+        needle: "48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+    },
     Pattern {
         name: "FrameStageNotify",
         module: "client.dll",

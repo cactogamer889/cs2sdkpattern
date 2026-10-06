@@ -258,7 +258,8 @@ fn main() -> Result<()> {
             if let Some(result) = analysis_result.as_ref()
                 && !result.buttons.is_empty()
             {
-                if let Err(e) = output::write_buttons(&out_dir, &result.buttons, &result.bind_names)
+                if let Err(e) =
+                    output::write_buttons(&out_dir, &result.buttons, &result.bind_names, &report.hits)
                 {
                     {
                         sigs_ok = false;
@@ -465,6 +466,18 @@ fn main() -> Result<()> {
 
         if let Some(sig) = sig_report.as_ref() {
             analysis::recover_names(&mut result.vtables, &sig.hits);
+        }
+
+        // Registered interfaces: name slots from evidence inside the binary
+        // (slot cross-reference + unique `Class::M` scope literals).
+        let iface_stats = analysis::iface_names::recover(&mut process, &mut result.vtables);
+        if iface_stats.total() > 0 {
+            ui::ok(&format!(
+                "interface method names recovered: {} ({} slot cross-refs, {} unique scope strings)",
+                iface_stats.total(),
+                iface_stats.cross_ref,
+                iface_stats.scope_string
+            ));
         }
 
         if !result.vtables.is_empty() {

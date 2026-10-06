@@ -924,7 +924,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const escAttr = esc;
 const hex = v => v == null || v === '' ? '' : '0x' + Number(v).toString(16).toUpperCase();
 
-let DATA = null, P, O, PB, BT, M, LG, CV, GE, VT, SC, EN, FE, WP, EG, CMP, MISSING, patternsList;
+let DATA = null, P, O, PB, BT, M, LG, CV, GE, VT, SC, EN, FE, WP, EG, FN, CMP, MISSING, patternsList;
 let XG = null;
 
 const ENDPOINTS = {
@@ -935,6 +935,7 @@ const ENDPOINTS = {
   vtables: '/data/interfaces/vtables.json', schemas: '/data/schemas/schemas.json',
   entities: '/data/entities/entities.json',
   weapons: '/data/weapons/weapons.json', engine: '/data/engine/engine_structs.json',
+  functions: '/data/functions.json',
   comparison: '/data/comparison.json',
 };
 
@@ -988,7 +989,7 @@ function derive() {
   P = DATA.patterns || {}; O = DATA.offsets || {}; PB = DATA.protobufs || {}; BT = DATA.buttons || {};
   M = DATA.manifest || {}; LG = DATA.log || ''; CV = DATA.convars || {}; GE = DATA.gameevents || {};
   VT = VT_RAW || DATA.vtables || { modules: {} }; SC = DATA.schemas || {}; EN = DATA.entities || {};
-  WP = DATA.weapons; EG = DATA.engine || {}; CMP = DATA.comparison || { categories: {}, errors: [] };
+  WP = DATA.weapons; EG = DATA.engine || {}; FN = DATA.functions || {}; CMP = DATA.comparison || { categories: {}, errors: [] };
 
   MISSING = new Map();
   (P.missing_names || []).forEach(n => { const i = n.lastIndexOf('/'); if (i > 0) MISSING.set(n.slice(0, i), n.slice(i + 1)); else MISSING.set(n, ''); });
@@ -1105,6 +1106,7 @@ const TABS = [
   { id: 'offsets', label: 'Offsets' },
   { id: 'buttons', label: 'Buttons' },
   { id: 'vtables', label: 'Interfaces' },
+  { id: 'functions', label: 'Functions' },
   { id: 'classes', label: 'Classes' },
   { id: 'convars', label: 'ConVars' },
   { id: 'netmessages', label: 'Net Messages' },
@@ -1231,8 +1233,9 @@ function searchGroups() {
   for (const [m, v] of Object.entries(O || {})) for (const n of Object.keys(v || {})) add('offsets', `${n} ${m}`);
   (patternsList || []).forEach(pp => { if (pp.resolve === 'riprel') add('offsets', `${pp.name} ${pp.module}`); });
   for (const [m, v] of Object.entries(BT || {})) {
-    if (Array.isArray(v)) { for (const n of v) add('buttons', `${n} ${m}`); continue; }
-    for (const n of Object.keys(v || {})) add('buttons', `${n} ${m}`);
+    for (const [n, rec] of Object.entries(v || {})) {
+      add('buttons', `${n} ${m} ${rec && rec.pattern ? rec.pattern : ''} ${rec && rec.accessor ? rec.accessor : ''}`);
+    }
   }
   // vtables: index class/module names only — indexing all 412k method names would bloat the search index.
   for (const it of (VT_INDEX || [])) add('vtsec', it.hay);
@@ -1245,6 +1248,8 @@ function searchGroups() {
   (GE.events || []).forEach(ev => add('gameevents', `${ev.name} ${(ev.fields || []).map(f => f.name).join(' ')}`));
   entityRows().forEach(ent => add('entities', `${ent.classname} ${entityKind(ent.classname)} ${ent.index}`));
   (EG.structs || []).forEach(s => add('engine', `${s.name} ${s.module || ''} ${s.desc || ''} ${(s.fields || []).map(f => f.name).join(' ')}`));
+  (FN.functions || []).forEach(f => add('functions', `${f.name} ${f.module} ${f.rva ?? ''}`));
+  functionRows().filter(f => f.kind === 'struct').forEach(f => add('functions', `${f.name} ${f.module} ${f.rva} struct`));
   for (const rep of Object.values(CMP?.categories || {})) for (const row of (rep.rows || [])) add('comparison', `${row.csgo?.name || ''} ${(row.candidates || []).map(c => c.name).join(' ')}`);
   XG = g;
   return g;
@@ -1269,7 +1274,8 @@ function tabCount(id) {
   switch (id) {
     case 'signatures': return P.patterns?.length || 0;
     case 'offsets': return offsetsAllRows().length;
-    case 'buttons': return Object.values(BT || {}).reduce((n, values) => n + (Array.isArray(values) ? values.length : Object.keys(values || {}).length), 0);
+    case 'buttons': return Object.values(BT || {}).reduce((n, values) => n + Object.keys(values || {}).length, 0);
+    case 'functions': return (FN.functions || []).length;
     case 'vtables': return countInterfaces();
     case 'classes': return countClasses();
     case 'convars': return (CV.convar_count || 0) + (CV.command_count || 0);
@@ -1325,6 +1331,11 @@ function itemsForTab(tab) {
         out.push({ id: `${it.mod}::${it.cls}`, label: it.cls, meta: `${it.slots} slots · ${it.mod}`, module: it.mod, iface: it.cls });
       }
       return out.sort((a, b) => a.label.localeCompare(b.label));
+    }
+    case 'functions': {
+      const per = new Map();
+      for (const f of (FN.functions || [])) per.set(f.module, (per.get(f.module) || 0) + 1);
+      return [...per.entries()].map(([m, n]) => ({ id: m, label: m, meta: n }));
     }
     case 'classes': {
       const out = [];
@@ -1390,7 +1401,7 @@ function setTitle(t, sub) {
 
 function renderMain() {
   const fns = {
-    overview: renderOverview, signatures: renderSignatures, offsets: renderOffsets, buttons: renderButtons, vtables: renderVtables,
+    overview: renderOverview, signatures: renderSignatures, offsets: renderOffsets, buttons: renderButtons, vtables: renderVtables, functions: renderFunctions,
     classes: renderClasses, convars: renderConVars, netmessages: renderNetMessages,
     vtsec: renderVTablesSection,
     weapons: renderWeapons, gameevents: renderGameEvents, entities: renderEntities,
@@ -1400,6 +1411,38 @@ function renderMain() {
   };
   (fns[state.tab] || renderOverview)();
   observeReveals();
+}
+
+/* ---------- functions: named sub_XXXXXX functions + curated struct functions ---------- */
+function functionRows() {
+  const rows = [];
+  for (const f of (FN.functions || [])) rows.push({ ...f, kind: 'named' });
+  for (const s of (EG.structs || [])) for (const fn of (s.functions || [])) {
+    if (fn.rva == null) continue; // unresolved struct functions stay in Engine, not here
+    rows.push({ name: `${s.name}.${fn.name}`, module: s.module, rva: fn.rva, kind: 'struct', struct: s.name });
+  }
+  return rows;
+}
+function renderFunctions() {
+  const all = functionRows();
+  let list = state.item ? all.filter(f => f.module === state.item) : all;
+  const q = state.q.toLowerCase();
+  list = list.filter(f => mq(f.name, f.module, f.rva, f.kind));
+  setTitle('Functions', state.item ? `module: ${state.item}` : 'named sub_ functions + resolved struct functions');
+  const named = all.filter(f => f.kind === 'named').length;
+  const p = paged(list.sort((a, b) => a.name.localeCompare(b.name)));
+  $body.innerHTML = `
+    <div class="toolbar"><div class="count"><b>${list.length.toLocaleString()}</b> functions</div><span class="chip">${named.toLocaleString()} named sub_</span><span class="dim">source: functions.json + engine structs · build ${esc(M.build_number || '?')}</span></div>
+    <table class="list"><thead><tr><th>Name</th><th style="width:130px">Kind</th><th style="width:150px">Module</th><th style="width:130px">RVA</th><th style="width:130px">VA</th><th style="width:90px"></th></tr></thead><tbody>
+    ${p.rows.map((f, i) => `<tr style="--i:${i}">
+      <td class="name mono">${esc(f.name)}</td>
+      <td><span class="badge-r ${f.kind === 'named' ? 'raw' : 'rel32'}">${esc(f.kind)}</span></td>
+      <td class="mod"><span class="modtag">${esc(f.module)}</span></td>
+      <td class="rva">${hex(f.rva)}</td>
+      <td class="addr">0x${(0x180000000 + Number(f.rva)).toString(16).toUpperCase()}</td>
+      <td>${copyBtn(hex(f.rva), 'copy rva')}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No functions. Functions.json is emitted by the dumper from the pattern pass — re-run the dump.</td></tr>'}
+    </tbody></table>${pagerHTML(p)}`;
+  bindPager($body);
 }
 
 /* ---------- offsets / buttons ---------- */
@@ -1505,31 +1548,37 @@ function renderOffsets() {
 }
 
 function renderButtons() {
-  const q = state.q.toLowerCase();
+  // ONE canonical list: every input-event name appears exactly once, keyed by
+  // name. `rva` is the KeyButton state offset (null when the name is a
+  // stateless input event), `pattern` the accessor's IDA byte signature.
   let rows = [];
   for (const [module, values] of Object.entries(BT || {})) {
     if (state.item && state.item !== module) continue;
-    if (Array.isArray(values)) {
-      // stateless input-event names (no per-button state field)
-      for (const name of values) if (mq(name, module)) rows.push({ name, module, value: null });
-      continue;
-    }
-    for (const [name, value] of Object.entries(values || {})) {
-      if (mq(name, module, value)) rows.push({ name, module, value });
+    for (const [name, rec] of Object.entries(values || {})) {
+      const r = rec && typeof rec === 'object' ? rec : { rva: rec };
+      if (mq(name, module, r.rva, r.pattern)) rows.push({ name, module, rec: r });
     }
   }
   rows.sort((a, b) => a.name.localeCompare(b.name));
+  const withState = rows.filter(r => r.rec.rva != null).length;
   setTitle('Buttons', `${rows.length} input buttons · build ${M.build_number || '?'}`);
   const p = paged(rows);
   $body.innerHTML = `
-    <div class="toolbar"><div class="count"><b>${rows.length.toLocaleString()}</b> buttons</div><span class="chip">verified live scan</span><span class="dim">source: analysis/buttons.rs · build ${esc(M.build_number || '?')}</span></div>
-    <table class="list"><thead><tr><th>Name</th><th style="width:170px">Module</th><th style="width:150px">RVA</th><th style="width:130px">Decimal</th><th style="width:90px"></th></tr></thead><tbody>
-    ${p.rows.map(row => `<tr>
+    <div class="toolbar"><div class="count"><b>${rows.length.toLocaleString()}</b> buttons</div><span class="chip">${withState} with state</span><span class="chip">${rows.length - withState} stateless</span><span class="dim">source: analysis/buttons.rs · build ${esc(M.build_number || '?')}</span></div>
+    <table class="list"><thead><tr><th>Name</th><th style="width:140px">Module</th><th style="width:130px">State RVA</th><th style="width:60px">Index</th><th>Signature (IDA byte pattern)</th><th style="width:80px"></th></tr></thead><tbody>
+    ${p.rows.map(row => {
+      const r = row.rec;
+      const sig = r.pattern
+        ? `<span class="mono" style="font-size:11px;word-break:break-all">${esc(r.pattern)}</span><div class="dim" style="font-size:11px">${esc(r.resolve || '')}${r.target_va == null ? '' : ' &rarr; ' + esc(hexValue(r.target_va))}</div>`
+        : '<span class="dim">no signature</span>';
+      return `<tr>
       <td class="name">${esc(row.name)}</td>
       <td class="mod"><span class="modtag">${esc(row.module)}</span></td>
-      <td class="addr">${row.value == null ? '<span class="dim">—</span>' : esc(hexValue(row.value))}</td>
-      <td class="dim mono" style="font-size:11.5px">${row.value == null ? '<span class="dim">no state</span>' : Number(row.value).toLocaleString()}</td>
-      <td>${row.value == null ? '' : copyBtn(hexValue(row.value), 'copy rva')}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No buttons.</td></tr>'}
+      <td class="addr">${r.rva == null ? '<span class="dim">no state</span>' : esc(hexValue(r.rva))}</td>
+      <td class="dim mono" style="font-size:11.5px">${r.index == null ? '' : Number(r.index)}</td>
+      <td>${sig}<div class="dim" style="font-size:11px">${esc(r.accessor || '')}</div></td>
+      <td>${r.rva == null ? '' : copyBtn(hexValue(r.rva), 'copy rva')}</td></tr>`;
+    }).join('') || '<tr><td colspan="6" class="empty">No buttons.</td></tr>'}
     </tbody></table>${pagerHTML(p)}`;
   bindPager($body);
 }
