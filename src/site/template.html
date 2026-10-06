@@ -282,6 +282,10 @@
   table.list td.mod { font-family: var(--mono); font-size: 11.5px; color: var(--yellow); white-space: nowrap; }
   table.list td.rva { font-family: var(--mono); font-size: 12px; color: var(--accent); white-space: nowrap; }
   table.list td.pat { font-family: var(--mono); font-size: 11.5px; color: var(--green); word-break: break-all; }
+  /* full needle: clamped to 2 lines, click to expand (never truncated in the copy) */
+  .pat-txt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; cursor: zoom-in; }
+  .pat-txt.open { -webkit-line-clamp: unset; overflow: visible; cursor: zoom-out; }
+  .pat-txt:hover { color: var(--ink); }
 
   .badge-r {
     display: inline-block; font-size: 9.5px; font-weight: 700; text-transform: uppercase;
@@ -299,6 +303,12 @@
     transition: color .1s, border-color .1s, background .1s;
   }
   .btn-copy:hover { color: var(--ink); border-color: var(--accent-line); background: var(--accent-soft); }
+  .copy-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .copy-row .btn-copy { animation: fadeIn .28s ease both; }
+  .copy-row .btn-copy:nth-child(1) { animation-delay: .02s; }
+  .copy-row .btn-copy:nth-child(2) { animation-delay: .06s; }
+  .copy-row .btn-copy:nth-child(3) { animation-delay: .10s; }
+  .copy-row .btn-copy:nth-child(4) { animation-delay: .14s; }
 
   /* overview stats */
   .ov-wrap { padding: 20px; }
@@ -636,6 +646,13 @@
     pointer-events: none;
   }
   .ov-hero-title { font-size: 24px; letter-spacing: -.02em; color: var(--ink); }
+  /* 3D signature globe (pure canvas, no deps) */
+  .ov-3d-wrap { position: relative; width: 170px; height: 170px; margin: 0 auto; }
+  .ov-3d-wrap canvas { width: 100%; height: 100%; display: block; }
+  /* number inside the globe: sits on top, globe stains the glass behind it */
+  .ov-3d-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 700; font-size: 34px; color: var(--ink); text-shadow: 0 0 16px rgba(239,68,68,.45), 0 2px 8px rgba(0,0,0,.6); pointer-events: none; }
+  .ov-3d-num span { font-size: 15px; color: var(--accent); margin-left: 2px; }
+  .ov-3d-cap { font-size: 10px; color: var(--ink-faint); text-align: center; letter-spacing: .06em; text-transform: uppercase; margin: 2px 0 10px; }
   .ov-hero-kpis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .ov-hero-kpis .kpi {
     font-size: 11px; color: var(--ink-dim); padding: 4px 11px; border-radius: 999px;
@@ -809,6 +826,45 @@ html { scroll-behavior: smooth; }
 .to-top:hover { background: var(--accent-soft); box-shadow: 0 8px 24px rgba(239,68,68,.25); }
 /* vtables toolbar helpers */
 .vt-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ---------- polish pass 2: 3D tilt, card lift, staggered rows, focus ---------- */
+/* interactive cards get a pointer-tracked 3D tilt (JS sets --rx/--ry) */
+.tilt {
+  transform: perspective(760px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform .18s cubic-bezier(.2,.7,.3,1), box-shadow .2s, border-color .2s;
+  will-change: transform;
+}
+.tilt:hover { box-shadow: 0 10px 30px rgba(0,0,0,.4), 0 0 0 1px var(--accent-line) inset; }
+[data-theme="light"] .tilt:hover { box-shadow: 0 10px 26px rgba(0,0,0,.13), 0 0 0 1px var(--accent-line) inset; }
+.tilt > * { transform: translateZ(14px); }
+
+/* cards lift slightly on hover */
+.stat, .qs-card, .dl-card, .detail-panel, .engine-card {
+  transition: transform .16s cubic-bezier(.2,.7,.3,1), border-color .16s, background .16s, box-shadow .16s;
+}
+.detail-panel:hover { border-color: var(--accent-line); }
+.engine-card:hover { border-color: var(--accent-line); }
+
+/* staggered entrance for list rows (--i set per row) */
+.list tbody tr { animation: fadeIn .3s ease both; animation-delay: calc(var(--i, 0) * 9ms); }
+
+/* section titles get an accent tick */
+.section-title::before {
+  content: ''; width: 3px; height: 14px; border-radius: 2px;
+  background: linear-gradient(var(--accent), var(--accent2)); flex-shrink: 0;
+}
+
+/* accent sweep across the hero */
+.ov-hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,77,94,.07) 50%, transparent 70%);
+  background-size: 260% 100%; animation: heroSweep 9s ease-in-out infinite;
+}
+@keyframes heroSweep { 0%, 100% { background-position: 130% 0; } 50% { background-position: -30% 0; } }
+
+/* accessible focus ring, keyboard only */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+button:focus:not(:focus-visible) { outline: none; }
 </style>
 </head>
 <body>
@@ -1524,22 +1580,53 @@ function idaGuideHTML(p) {
   </div>`;
 }
 
+const RESOLVE_HELP = {
+  raw: 'Raw match — the needle lands directly on the function start.',
+  riprel: 'RIP-relative — the needle lands on a `lea/mov` displacement; the target is recovered from the instruction.',
+  rel32: 'Relative branch — the needle lands on a `call/jmp rel32`; the destination is recovered from the displacement.',
+};
+// IDA needle -> C++ byte array with ?0x?? placeholders for wildcards.
+const cppBytes = pat => pat.trim().split(/\s+/)
+  .map(t => (t === '?' || t === '??') ? '?' : '0x' + t.toUpperCase())
+  .join(', ');
+
 function renderPatternDetail() {
   const p = findPattern(state.patternDetail);
   if (!p) { state.patternDetail = null; renderMain(); return; }
   setTitle(p.name, `${p.module} · resolve: ${p.resolve}`);
+  const toks = p.pattern.trim().split(/\s+/);
+  const wild = toks.filter(t => t === '?' || t === '??').length;
+  const va = p.rva != null ? '0x' + (0x180000000 + Number(p.rva)).toString(16).toUpperCase() : '—';
+  const synth = p.pattern_synth && p.pattern_synth !== p.pattern ? p.pattern_synth : null;
+  const rowJson = JSON.stringify({ name: p.name, module: p.module, resolve: p.resolve, rva: p.rva, va: p.va, pattern: p.pattern, prototype: p.prototype || '', aliases: p.aliases || [] }, null, 2);
   $body.innerHTML = `
     <div class="back-row"><button class="btn-back" data-pat-back>‹ back to patterns</button></div>
     <div class="detail-grid">
       <div class="detail-panel"><div class="lbl">RVA</div><div class="val addr">${hex(p.rva)} ${copyBtn(hex(p.rva))}</div></div>
-      <div class="detail-panel"><div class="lbl">VA (base 0x180000000)</div><div class="val addr">0x${(0x180000000 + Number(p.rva)).toString(16).toUpperCase()}</div></div>
-      <div class="detail-panel"><div class="lbl">Module</div><div class="val">${esc(p.module)}</div><div style="margin-top:8px"><span class="badge-r ${p.err ? 'error' : p.resolve}">${esc(p.resolve)}</span></div></div>
-      <div class="detail-panel"><div class="lbl">Prototype</div><div class="val" style="font-size:12px">${p.prototype ? esc(p.prototype) : '<span class="dim">—</span>'} ${p.prototype ? copyBtn(p.prototype) : ''}</div></div>
+      <div class="detail-panel"><div class="lbl">VA (base 0x180000000)</div><div class="val addr">${va} ${copyBtn(va)}</div></div>
+      <div class="detail-panel"><div class="lbl">Module</div><div class="val">${esc(p.module)}</div><div style="margin-top:8px"><span class="badge-r ${p.err ? 'error' : p.resolve}" title="${esc(RESOLVE_HELP[p.resolve] || '')}">${esc(p.resolve)}</span></div></div>
+      <div class="detail-panel"><div class="lbl">Needle</div><div class="val">${toks.length} bytes <span class="dim" style="font-size:11.5px">· ${wild} wildcard${wild === 1 ? '' : 's'}</span></div><div class="dim" style="font-size:11px;margin-top:6px;line-height:1.45">${esc(RESOLVE_HELP[p.resolve] || '')}</div></div>
+      <div class="detail-panel" style="grid-column:1/-1"><div class="lbl">Prototype</div><div class="val" style="font-size:12px">${p.prototype ? esc(p.prototype) : '<span class="dim">—</span>'} ${p.prototype ? copyBtn(p.prototype) : ''}</div></div>
       ${(p.aliases || []).length ? `<div class="detail-panel" style="grid-column:1/-1"><div class="lbl">Also known as · ${p.aliases.length + 1}/${p.aliases.length + 1} names</div><div class="val" style="font-size:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="chip" style="border-color:var(--accent-line);color:var(--accent)">${esc(p.name)}</span>${p.aliases.map((a, i) => `<span class="chip" title="alias ${i + 2}/${p.aliases.length + 1}">${esc(a)} <span style="color:var(--ink-faint);font-size:9.5px">${i + 2}/${p.aliases.length + 1}</span></span>`).join('')}</div></div>` : ''}
     </div>
-    <div class="back-row" style="padding-top:0"><div class="detail-panel" style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px">
-      <code class="mono" style="font-size:12px;word-break:break-all">${esc(p.pattern)}</code>${copyBtn(p.pattern, 'copy pattern')}
+    <div class="back-row" style="padding-top:0"><div class="detail-panel" style="flex:1">
+      <div class="lbl" style="display:flex;align-items:center;gap:8px">IDA pattern <span class="dim" style="text-transform:none;letter-spacing:0">· full ${toks.length}-byte needle</span></div>
+      <div class="code-box" style="align-items:flex-start"><code style="white-space:pre-wrap;word-break:break-all">${esc(p.pattern)}</code>${copyBtn(p.pattern, 'copy pattern')}</div>
+      <div class="copy-row">
+        ${copyBtn(p.pattern, 'IDA pattern')}
+        ${copyBtn(cppBytes(p.pattern), 'C++ bytes')}
+        ${copyBtn('0x' + Number(p.rva || 0).toString(16).toUpperCase(), 'RVA hex')}
+        ${copyBtn(rowJson, 'row JSON')}
+      </div>
     </div></div>
+    ${p.bytes ? `<div class="back-row" style="padding-top:0"><div class="detail-panel" style="flex:1">
+      <div class="lbl">Bytes at target</div>
+      <div class="code-box"><code style="white-space:pre-wrap;word-break:break-all">${esc(p.bytes)}</code>${copyBtn(p.bytes, 'copy bytes')}</div>
+    </div></div>` : ''}
+    ${synth ? `<div class="back-row" style="padding-top:0"><div class="detail-panel" style="flex:1">
+      <div class="lbl">Synthesized variant <span class="dim" style="text-transform:none;letter-spacing:0">· shorter, wildcard-free form</span></div>
+      <div class="code-box"><code style="white-space:pre-wrap;word-break:break-all">${esc(synth)}</code>${copyBtn(synth, 'copy synth')}</div>
+    </div></div>` : ''}
     ${idaGuideHTML(p)}`;
   $body.querySelector('[data-pat-back]').onclick = () => { state.patternDetail = null; state.page = 1; renderMain(); };
 }
@@ -1564,17 +1651,19 @@ function renderSignatures() {
     <table class="list">
       <thead><tr><th>Name</th><th style="width:150px">Module</th><th style="width:130px">RVA</th><th>Pattern</th><th style="width:70px"></th></tr></thead>
       <tbody>
-        ${p.rows.map(pp => `<tr class="pat-row" data-pat-row="${esc(pp.name)}" title="open detail + IDA guide">
+        ${p.rows.map((pp, i) => `<tr class="pat-row" style="--i:${i}" data-pat-row="${esc(pp.name)}" title="open detail + IDA guide">
           <td class="name"><span class="badge-r ${pp.err ? 'error' : pp.resolve}">${esc(pp.resolve)}</span><span style="color:var(--accent);cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px">${nameRotHtml(pp)}</span></td>
           <td class="mod">${esc(pp.module)}</td>
           <td class="rva">${hex(pp.rva)}</td>
-          <td class="pat">${esc(pp.pattern.slice(0, 60))}${pp.pattern.length > 60 ? '…' : ''}</td>
+          <td class="pat"><span class="pat-txt" data-pat-expand title="click to expand the full ${pp.pattern.split(' ').length}-byte needle">${esc(pp.pattern)}</span></td>
           <td>${copyBtn(pp.pattern, 'copy')}</td>
         </tr>`).join('') || '<tr><td colspan="5" class="empty">No patterns.</td></tr>'}
       </tbody>
     </table>${pagerHTML(p)}`;
   $body.querySelector('tbody').addEventListener('click', e => {
     if (e.target.closest('[data-copy]')) return;
+    const exp = e.target.closest('[data-pat-expand]');
+    if (exp) { e.stopPropagation(); exp.classList.toggle('open'); return; }
     const row = e.target.closest('[data-pat-row]');
     if (!row) return;
     state.patternDetail = row.dataset.patRow;
@@ -1639,6 +1728,124 @@ if (cmpMode) { state.comparisonMode = cmpMode.dataset.cmpMode; renderMain(); }
 })();
 
 /* ---------- overview ---------- */
+/* ---------- 3D signature globe (pure canvas, no dependencies) ---------- */
+const ov3d = { raf: 0, cv: null };
+function init3D() {
+  cancelAnimationFrame(ov3d.raf);
+  const cv = document.getElementById('ov3d');
+  if (!cv) return;
+  const rows = patternsList || [];
+  if (!rows.length) return;
+  ov3d.cv = cv;
+
+  const ctx = cv.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const size = 170;
+  cv.width = size * dpr;
+  cv.height = size * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // Every scanned pattern gets a slot on a Fibonacci sphere — deterministic,
+  // evenly spread, and it reads as one dot per signature.
+  const n = rows.length;
+  const pts = rows.map((p, i) => {
+    const y = 1 - (i / Math.max(1, n - 1)) * 2;
+    const r = Math.sqrt(Math.max(0, 1 - y * y));
+    const th = i * 2.399963229728653;
+    return { x: Math.cos(th) * r, y, z: Math.sin(th) * r, m: p.module, err: !!p.err };
+  });
+
+  const cs = getComputedStyle(document.body);
+  const v = k => (cs.getPropertyValue(k) || '').trim();
+  const pal = [v('--accent'), v('--accent2'), v('--purple'), v('--cyan'), v('--green'), v('--red')].filter(Boolean);
+  const gridCol = v('--line2') || 'rgba(255,255,255,.08)';
+  const modIdx = new Map();
+  pts.forEach(p => { if (!modIdx.has(p.m)) modIdx.set(p.m, modIdx.size); });
+  const colOf = p => p.err ? (v('--red') || '#ef4444') : (pal[modIdx.get(p.m) % pal.length] || '#ff4d5e');
+
+  // Faint wireframe globe: latitude rings + longitude arcs.
+  const R = 62, CX = size / 2, CY = size / 2, FOV = 3.1;
+  const ring = (latDeg, steps) => {
+    const lat = latDeg * Math.PI / 180, rr = Math.cos(lat), yy = Math.sin(lat);
+    const out = [];
+    for (let k = 0; k <= steps; k++) {
+      const a = k / steps * Math.PI * 2;
+      out.push([Math.cos(a) * rr, yy, Math.sin(a) * rr]);
+    }
+    return out;
+  };
+  const meridian = (lonDeg, steps) => {
+    const lon = lonDeg * Math.PI / 180, out = [];
+    for (let k = 0; k <= steps; k++) {
+      const a = k / steps * Math.PI * 2;
+      out.push([Math.cos(a) * Math.cos(lon), Math.sin(a), Math.cos(a) * Math.sin(lon)]);
+    }
+    return out;
+  };
+  const wires = [...[-50, -25, 0, 25, 50].map(d => ring(d, 72)), ...[0, 45, 90, 135].map(d => meridian(d, 72))];
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const draw = t => {
+    const a = reduce ? 0.6 : t / 5200;          // yaw
+    const tilt = 0.36 + (reduce ? 0 : Math.sin(t / 9000) * 0.08);
+    const cy = Math.cos(a), sy = Math.sin(a), cx = Math.cos(tilt), sx = Math.sin(tilt);
+    const proj = (p) => {
+      const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy;
+      const y1 = p[1] * cx - z1 * sx, z2 = p[1] * sx + z1 * cx;
+      const s = FOV / (FOV + z2);
+      return [CX + x1 * R * s, CY + y1 * R * s, z2, s];
+    };
+
+    ctx.clearRect(0, 0, size, size);
+    // soft core glow
+    const g = ctx.createRadialGradient(CX, CY, 0, CX, CY, R * 1.5);
+    g.addColorStop(0, (pal[0] || '#ff4d5e') + '22');
+    g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+
+    ctx.strokeStyle = gridCol;
+    ctx.lineWidth = 1;
+    for (const w of wires) {
+      ctx.beginPath();
+      let started = false;
+      for (const p of w) {
+        const q = proj(p);
+        if (q[3] <= 0) { started = false; continue; }
+        if (!started) { ctx.moveTo(q[0], q[1]); started = true; } else ctx.lineTo(q[0], q[1]);
+      }
+      ctx.globalAlpha = 0.5;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    for (const p of pts) {
+      const q = proj(p);
+      if (q[3] <= 0) continue;
+      const depth = (1 - q[2]) / 2;            // 1 = near, 0 = far
+      ctx.globalAlpha = 0.15 + depth * 0.85;
+      ctx.fillStyle = colOf(p);
+      const rad = 0.55 + depth * 1.05;
+      ctx.beginPath();
+      ctx.arc(q[0], q[1], rad, 0, 6.283185307179586);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  if (reduce) { draw(0); return; }
+  let start = 0;
+  const loop = ts => {
+    // A newer init3D owns the panel, or the panel is gone — stop this loop only.
+    if (ov3d.cv !== cv || !cv.isConnected) { if (ov3d.cv === cv) ov3d.cv = null; return; }
+    if (!start) start = ts;
+    if (!document.hidden) draw(ts - start);
+    ov3d.raf = requestAnimationFrame(loop);
+  };
+  ov3d.raf = requestAnimationFrame(loop);
+}
+
 function renderOverview() {
   setTitle('Overview', '');
   const missing = [...MISSING.entries()];
@@ -1679,15 +1886,8 @@ function renderOverview() {
           </div>
         </div>
         <div class="ov-hero-right">
-          <div class="ov-coverage-ring">
-            <svg viewBox="0 0 80 80" width="80" height="80">
-              <circle cx="40" cy="40" r="34" fill="none" stroke="var(--line)" stroke-width="6"/>
-              <circle cx="40" cy="40" r="34" fill="none" stroke="${coverage === 100 ? 'var(--green)' : 'var(--accent)'}" stroke-width="6" stroke-linecap="round"
-                stroke-dasharray="${2 * Math.PI * 34}" stroke-dashoffset="${2 * Math.PI * 34 * (1 - coverage / 100)}"
-                transform="rotate(-90 40 40)" style="transition:stroke-dashoffset .6s ease"/>
-            </svg>
-            <div class="ov-coverage-num">${coverage}%</div>
-          </div>
+          <div class="ov-3d-wrap"><canvas id="ov3d" aria-label="3D map of every scanned pattern, rotating"></canvas><div class="ov-3d-num">${coverage}<span>%</span></div></div>
+          <div class="ov-3d-cap">${totalPatterns} signatures · 3D</div>
           <div class="ov-coverage-label">${foundPatterns} / ${totalPatterns} patterns</div>
         </div>
       </div>
@@ -1739,6 +1939,7 @@ function renderOverview() {
       </div>
       <div class="cov" style="background:var(--panel3);border-radius:var(--radius-lg)"><div id="logview-preview" style="font-family:var(--mono);font-size:11px;line-height:1.6;padding:12px 16px;white-space:pre-wrap;color:var(--ink-dim);max-height:400px;overflow:auto">${esc(filterLog(LG))}</div></div>
     </div>`;
+  init3D();
 }
 
 /* ---------- interfaces (vtables) ---------- */
@@ -2658,14 +2859,19 @@ function engineCpp(s) {
 }
 /* resolve a struct function to its IDA pattern: fn.pattern when the dump ships one,
    otherwise a patterns.json lookup by (unqualified) function name. */
+const isBytePattern = v => /^\s*([0-9A-Fa-f?]{2})(\s+[0-9A-Fa-f?]{2})*\s*$/.test(String(v || ''));
 function enginePatternTxt(s, fn) {
-  if (fn.pattern) return { txt: fn.pattern, bytes: true };
+  // fn.pattern is a byte pattern for a few structs but a bare NAME for most — only
+  // treat it as a pattern when it actually parses as one.
+  if (fn.pattern && isBytePattern(fn.pattern)) return { txt: fn.pattern, bytes: true };
   const list = patternsList || [];
   const hit = list.find(p => p.name === fn.name)
     || list.find(p => p.name === `${s.name}_${fn.name}`)
     || list.find(p => p.name && p.name.endsWith('_' + fn.name));
-  const pat = hit && (hit.pattern_synth || hit.pattern);
-  return pat ? { txt: pat, bytes: true } : { txt: fn.name, bytes: false };
+  // The FULL IDA needle, never the shortened synthesized variant (pattern_synth).
+  if (hit && hit.pattern) return { txt: hit.pattern, bytes: true, synth: hit.pattern_synth || null };
+  if (hit && hit.pattern_synth) return { txt: hit.pattern_synth, bytes: true };
+  return { txt: fn.name, bytes: false };
 }
 function renderEngine() {
   const structs = EG.structs || [];
@@ -3167,6 +3373,7 @@ function countOffsetEntries() {
 
 /* ---------- polish: reveal-on-scroll + back-to-top ---------- */
 let RV_OBS = null;
+let TILT_FINE = null;
 function observeReveals() {
   if (RV_OBS) { RV_OBS.disconnect(); RV_OBS = null; }
   if (!('IntersectionObserver' in window)) return;
@@ -3180,6 +3387,42 @@ function observeReveals() {
     el.style.transitionDelay = (Math.min(i++, 14) * 28) + 'ms';
     RV_OBS.observe(el);
   });
+  mountTilt($body);
+}
+/* Pointer-tracked 3D tilt for cards: one handler, delegated; skips when the
+   user prefers reduced motion or is on a coarse pointer (touch). No libs. */
+function mountTilt(root) {
+  if (TILT_FINE === null && window.matchMedia)
+    TILT_FINE = matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!TILT_FINE) return;
+  const scope = root || document;
+  if (scope.__tiltBound) return;
+  scope.__tiltBound = true;
+  const MAX = 7; // degrees
+  scope.addEventListener('pointermove', e => {
+    const card = e.target.closest && e.target.closest('.stat, .qs-card, .dl-card, .detail-panel, .dl-feature');
+    if (scope.__tiltEl && scope.__tiltEl !== card) {
+      scope.__tiltEl.classList.remove('tilt');
+      scope.__tiltEl.style.removeProperty('--rx');
+      scope.__tiltEl.style.removeProperty('--ry');
+      scope.__tiltEl = null;
+    }
+    if (!card) return;
+    if (scope.__tiltEl !== card) { card.classList.add('tilt'); scope.__tiltEl = card; }
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+    const py = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+    card.style.setProperty('--ry', (px * MAX).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', (-py * MAX).toFixed(2) + 'deg');
+  }, { passive: true });
+  scope.addEventListener('pointerleave', () => {
+    if (scope.__tiltEl) {
+      scope.__tiltEl.classList.remove('tilt');
+      scope.__tiltEl.style.removeProperty('--rx');
+      scope.__tiltEl.style.removeProperty('--ry');
+      scope.__tiltEl = null;
+    }
+  }, true);
 }
 (function () {
   const b = document.createElement('button');
