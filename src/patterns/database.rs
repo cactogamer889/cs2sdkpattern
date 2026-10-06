@@ -782,12 +782,12 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    // 14184: body re-anchored n=1 @0xC3630 (local scan; no IDA for this module): published
-    // `lea rbx,[rcx+0x8000]` disp moved to 0x8FD8, prologue tail re-verified byte-exact.
+    // current DLLs (python scan, no IDA for this module): n=1 @0xC3780 —
+    // `lea r11,[rcx+0x9000]` disp moved 0x8FD8 -> 0x9000, tail re-verified byte-exact.
     Pattern {
         name: "NetSystem_CNetChan_SendNetMessage",
         module: "networksystem.dll",
-        needle: "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0 48 8D 99 D8 8F 00 00 4C 8B F2",
+        needle: "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0 48 8D 99 00 90 00 00 4C 8B F2",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -3143,7 +3143,10 @@ Pattern {
     Pattern {
         name: "CNetChan_ProcessMessages",
         module: "networksystem.dll",
-        needle: "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC D8 00 00 00 48 8B F9",
+        // current DLLs (python scan): 3 prologue matches; this slot confirmed as
+        // the true CNetChan::ProcessMessages via .rdata vtable membership @0x208110.
+        // n=1 @0x134D50 (cookie load disp masked; stack frame changed D8 -> A8).
+        needle: "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC A8 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 0F 4D 8B E9 49 8B F0 4C 8B F2",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5936,8 +5939,9 @@ Pattern {
     Pattern {
         name: "GetPlayerMVPs",
         module: "client.dll",
-        // verified (client.dll 7BE7125C): script-binding registrar names this fn "GetPlayerMVPs"; n=1 @0xFABC80
-        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ?? 48 8B 5C 24 30 B8 FF FF FF FF 48 8B 74 24 38 48 83 C4 20 5F C3 CC CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 50",
+        // current DLLs: script-binding registrar @0xFCEE88 names this fn "GetPlayerMVPs";
+        // n=1 @0xFABA80 (first import-call disp pinned: old F0 03 B0 masked generic dupes).
+        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 F0 03 B0 00 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ??",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6582,7 +6586,9 @@ Pattern {
     Pattern {
         name: "GetBonePositionInPanelSpace",
         module: "client.dll",
-        needle: "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? F3 0F 10 0D 3C 0C E9 00 48 8B F1 0F",
+        // current DLLs (python scan): n=1 @0xE3DF40 — prologue tail changed
+        // (stack frame 0xE9???? -> EC 50, float disp moved); needle extended to 48B tail.
+        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D ?? ?? ?? ?? 48 8B F1 0F 28 D1 48 8D 4C 24 60 49 8B E8 48 8B FA E8 5E C3",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -7583,11 +7589,12 @@ Pattern {
     Pattern {
         name: "ProcessMessages",
         module: "networksystem.dll",
-        needle: "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC ? ? ? ? 48 8B F9",
+        // alias of CNetChan_ProcessMessages (same body @0x134D50; python-verified n=1).
+        needle: "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC A8 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 0F 4D 8B E9 49 8B F0 4C 8B F2",
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall ProcessMessages(__int64 a1)",
-        // verified disk 14188: raw=0xC0EB0 final=0xC0EB0 n=1
+        // current DLLs: raw=0x134D50 (vtable slot @ns .rdata 0x208110)
     },
     Pattern {
         name: "RunScript",
