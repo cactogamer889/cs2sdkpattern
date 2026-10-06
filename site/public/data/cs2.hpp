@@ -8,7 +8,7 @@
 
 #pragma once
 
-inline constexpr unsigned int CS2_BUILD = 14188;
+inline constexpr unsigned int CS2_BUILD = 14189;
 
 #include "macros.hpp"
 

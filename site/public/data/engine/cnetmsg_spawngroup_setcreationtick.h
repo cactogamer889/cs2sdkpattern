@@ -1,4 +1,4 @@
-// cnetmsg_spawngroup_setcreationtick.h  ·  CS2 build 14188  ·  cs2-sdk.com
+// cnetmsg_spawngroup_setcreationtick.h  ·  CS2 build 14189  ·  cs2-sdk.com
 // Spawn-group creation tick assignment.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

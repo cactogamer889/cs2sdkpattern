@@ -1,60 +1,60 @@
 {
- "build_number": 14188,
- "generated_at": "2026-10-04T18:34:28.362919700-03:00",
- "modules": [
-  "client.dll",
-  "engine2.dll",
-  "server.dll",
-  "schemasystem.dll",
-  "animationsystem.dll",
-  "materialsystem2.dll",
-  "particles.dll",
-  "scenesystem.dll",
-  "soundsystem.dll",
-  "tier0.dll",
-  "vphysics2.dll",
-  "networksystem.dll",
-  "host.dll",
-  "panorama.dll",
-  "rendersystemdx11.dll",
-  "resourcesystem.dll",
-  "pulse_system.dll",
-  "inputsystem.dll",
-  "filesystem_stdio.dll"
- ],
- "offsets_ok": true,
- "process": "cs2.exe",
- "signature_counts": {
-  "found": 930,
-  "total": 930
- },
- "signatures_ok": false,
- "snapshot_relations": 47298,
- "snapshot_schema_version": 1,
- "snapshot_symbols": 46855,
- "stages": [
-  {
-   "counts": {
-    "relations": 47298,
-    "symbols": 46855
-   },
-   "name": "analysis",
-   "status": "passed"
-  },
-  {
-   "counts": {
-    "found": 930,
+  "build_number": 14189,
+  "generated_at": "2026-10-06T00:37:45.768177700-03:00",
+  "modules": [
+    "client.dll",
+    "engine2.dll",
+    "server.dll",
+    "schemasystem.dll",
+    "animationsystem.dll",
+    "materialsystem2.dll",
+    "particles.dll",
+    "scenesystem.dll",
+    "soundsystem.dll",
+    "tier0.dll",
+    "vphysics2.dll",
+    "networksystem.dll",
+    "host.dll",
+    "panorama.dll",
+    "rendersystemdx11.dll",
+    "resourcesystem.dll",
+    "pulse_system.dll",
+    "inputsystem.dll",
+    "filesystem_stdio.dll"
+  ],
+  "offsets_ok": true,
+  "process": "cs2.exe",
+  "signature_counts": {
+    "found": 925,
     "total": 930
-   },
-   "name": "patterns",
-   "status": "partial"
   },
-  {
-   "counts": {
-    "messages": 0
-   },
-   "name": "protobufs",
-   "status": "partial"
-  }
- ]
+  "signatures_ok": false,
+  "snapshot_relations": 47239,
+  "snapshot_schema_version": 1,
+  "snapshot_symbols": 46796,
+  "stages": [
+    {
+      "counts": {
+        "relations": 47239,
+        "symbols": 46796
+      },
+      "name": "analysis",
+      "status": "passed"
+    },
+    {
+      "counts": {
+        "found": 925,
+        "total": 930
+      },
+      "name": "patterns",
+      "status": "partial"
+    },
+    {
+      "counts": {
+        "messages": 0
+      },
+      "name": "protobufs",
+      "status": "partial"
+    }
+  ]
 }

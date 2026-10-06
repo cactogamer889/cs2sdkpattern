@@ -1,4 +1,4 @@
-// cnetmsg_spawngroup_load.h  ·  CS2 build 14188  ·  cs2-sdk.com
+// cnetmsg_spawngroup_load.h  ·  CS2 build 14189  ·  cs2-sdk.com
 // Spawn-group load message from server. Carries world name, entity filter, manifest, and world offset transform for loading a map or map segment.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

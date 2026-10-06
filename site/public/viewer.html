@@ -2703,12 +2703,7 @@ function renderEngine() {
     enginePersistOpen();
   }));
   bindPager($body);
-  /* probe the drop-in header so a struct without a checked-in .h never renders a live link */
-  $body.querySelectorAll('[data-hdr]').forEach(el => {
-    const base = el.dataset.hdr;
-    const file = '/data/engine/' + base;
-    revealDownload(el, file, `<a class="pill" href="${esc(dataUrl(file))}" download="${esc(base)}" style="text-decoration:none">⬇ ${esc(base)}</a>`);
-  });
+  // per-struct header downloads removed — one total zip (engine-headers.zip) in Downloads
 }
 function engineCard(s, isOpen) {
   const base = s.name.toLowerCase() + '.h';
@@ -2719,7 +2714,7 @@ function engineCard(s, isOpen) {
       <div class="card-body"${isOpen ? ' style="max-height:none"' : ''}>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line)">
           ${copyBtn(engineCpp(s), 'copy as C++')}
-          ${hasHdr ? `<span class="pill" data-hdr="${esc(base)}" aria-disabled="true" style="opacity:.45;cursor:wait;font-size:11px">⬇ header…</span>` : '<span class="dim" style="font-size:11px">no checked-in header</span>'}
+          ${hasHdr ? `<span class="dim" style="font-size:11px">header included in <span class="mono">engine-headers.zip</span></span>` : ''}
           ${s.instance_rva ? `<span class="dim" style="margin-left:auto;font-size:11px">instance <span class="addr">${esc(s.instance_rva)}</span></span>` : ''}
         </div>
         ${s.desc ? `<div class="dim" style="padding:8px 12px;font-size:11.5px;border-bottom:1px solid var(--line);line-height:1.5">${esc(s.desc)}</div>` : ''}
