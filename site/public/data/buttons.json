@@ -17,5 +17,30 @@
     "use": 35857488,
     "zoom": 39288816
   },
-  "input_elements": []
+  "input_elements": [
+    "sprint",
+    "reload",
+    "attack",
+    "attack2",
+    "turnleft",
+    "turnright",
+    "turnup",
+    "turndown",
+    "forward",
+    "back",
+    "left",
+    "right",
+    "moveup",
+    "movedown",
+    "klook",
+    "use",
+    "jump",
+    "duck",
+    "strafe",
+    "zoom",
+    "yaw",
+    "pitch",
+    "forwardback",
+    "rightleft"
+  ]
 }

@@ -318,6 +318,7 @@ namespace pattern {
         inline constexpr std::string_view GetBonePosition = "48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 4D 8B F1";
         // Pattern: GetBonePositionByName; aliases: C_BaseEntity_GetBoneIdByName, LookupBone
         inline constexpr std::string_view GetBonePositionByName = "40 53 48 83 EC 20 48 8B 89 30 03 00 00 48 8B DA 48 8B 01 FF 50 68 48 8B";
+        inline constexpr std::string_view GetBonePositionInPanelSpace = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D FC 2B E9 00";
         inline constexpr std::string_view GetCUserCmdArray = "48 89 4C 24 08 41 56 41 57 48 83 EC 48 4C 63 FA";
         // Pattern: GetCUserCmdBySequenceNumber; aliases: AutoMakeUserCmd, GetControllerCmd, get_usercmd
         inline constexpr std::string_view GetCUserCmdBySequenceNumber = "40 53 48 83 EC 20 8B DA E8 ? ? ? ? 4C 8B C0";
@@ -382,6 +383,7 @@ namespace pattern {
         // Pattern: GetPlayerInterp; aliases: get_interp_amount, get_player_interp
         inline constexpr std::string_view GetPlayerInterp = "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08";
         inline constexpr std::string_view GetPlayerKills = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 60 05 B0 00";
+        inline constexpr std::string_view GetPlayerMVPs = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 F0 03 B0 00";
         inline constexpr std::string_view GetPlayerModel = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 40 03 B0 00";
         inline constexpr std::string_view GetPlayerMoney = "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 ? ? ? ? FF 48 8B C8 E8 C3 81 DA";
         inline constexpr std::string_view GetPlayerPawn = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D 6C 24 B0 48 81 EC 50 01 00 00 33 C0 C7 44";
@@ -1159,12 +1161,18 @@ namespace pattern {
         inline constexpr std::string_view UpdateParameter = "48 89 7C 24 20 41 56 48 83 EC 20 8B 81 14 04 00";
     }
     namespace networksystem {
-        // Pattern: CNetChan_SendNetMessage; aliases: SendNetMessage
+        // Pattern: CNetChan_ProcessMessages; aliases: ProcessMessages
+        inline constexpr std::string_view CNetChan_ProcessMessages = "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC A8 00 00";
+        // Pattern: CNetChan_SendNetMessage; aliases: NetSystem_CNetChan_SendNetMessage, SendNetMessage
         inline constexpr std::string_view CNetChan_SendNetMessage = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F";
         inline constexpr std::string_view CNetworkSystem_Init = "40 55 53 57 41 54 41 55 41 57 48 8D AC 24 98 FC";
         // Pattern: CNetworkSystem_RegisterNetMessageHandlerAbstract; aliases: RegisterNetMessageHandlerAbstract
         inline constexpr std::string_view CNetworkSystem_RegisterNetMessageHandlerAbstract = "48 89 5C 24 10 48 89 6C 24 18 57 41 56 41 57 48 83 EC 50 4C";
         inline constexpr std::string_view NetSystem_CNetChan_ProcessMessages = "48 8B C4 44 88 40 18 48 89 50 10 55 53 48 8D A8";
+        // Pattern: NetSystem_CNetChan_SendNetMessage; aliases: CNetChan_SendNetMessage
+        inline constexpr std::string_view NetSystem_CNetChan_SendNetMessage = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F";
+        // Pattern: ProcessMessages; aliases: CNetChan_ProcessMessages
+        inline constexpr std::string_view ProcessMessages = "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC A8 00 00";
         inline constexpr std::string_view pNetworkSystem = "48 8D 0D ? ? ? ? 48 8B D7 E8 ? ? ? ? EB";
     }
     namespace panorama {

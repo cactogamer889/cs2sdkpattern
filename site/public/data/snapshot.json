@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "analyzer_version": "1.23.0",
-  "generated_at": "2026-10-06T00:37:45.768177700-03:00",
+  "generated_at": "2026-10-06T15:48:44.345837100-03:00",
   "build": 14189,
   "symbols": [
     {
@@ -1157300,12 +1157300,15 @@
       "name": "NetSystem_CNetChan_SendNetMessage",
       "normalized_name": "netsystem_cnetchan_sendnetmessage",
       "module": "networksystem.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 800640
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0 48 8D 99 D8 8F 00 00 4C 8B F2",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0 48 8D 99 00 90 00 00 4C 8B F2",
+        "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F",
         "resolve": "raw"
       },
       "sources": [
@@ -1157315,14 +1157318,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14189
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -1168885,12 +1168880,15 @@
       "name": "CNetChan_ProcessMessages",
       "normalized_name": "cnetchan_processmessages",
       "module": "networksystem.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 1264976
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC D8 00 00 00 48 8B F9",
+        "found": true,
+        "matches": 1,
+        "pattern": "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC A8 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 0F 4D 8B E9 49 8B F0 4C 8B F2",
+        "pattern_synth": "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC A8 00 00",
         "resolve": "raw"
       },
       "sources": [
@@ -1168900,14 +1168898,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14189
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -1179707,12 +1179697,15 @@
       "name": "GetPlayerMVPs",
       "normalized_name": "getplayermvps",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 16431744
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ?? 48 8B 5C 24 30 B8 FF FF FF FF 48 8B 74 24 38 48 83 C4 20 5F C3 CC CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 50",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 F0 03 B0 00 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ??",
+        "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 F0 03 B0 00",
         "resolve": "raw"
       },
       "sources": [
@@ -1179722,14 +1179715,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14189
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -1181869,12 +1181854,15 @@
       "name": "GetBonePositionInPanelSpace",
       "normalized_name": "getbonepositioninpanelspace",
       "module": "client.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 14933824
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? F3 0F 10 0D 3C 0C E9 00 48 8B F1 0F",
+        "found": true,
+        "matches": 1,
+        "pattern": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D ?? ?? ?? ?? 48 8B F1 0F 28 D1 48 8D 4C 24 60 49 8B E8 48 8B FA E8 5E C3",
+        "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D FC 2B E9 00",
         "resolve": "raw"
       },
       "sources": [
@@ -1181884,14 +1181872,6 @@
           "engine": "cs2",
           "path": "src/patterns/database.rs",
           "build": 14189
-        }
-      ],
-      "evidence": [
-        {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
         }
       ]
     },
@@ -1186793,12 +1186773,15 @@
       "name": "ProcessMessages",
       "normalized_name": "processmessages",
       "module": "networksystem.dll",
-      "status": "unresolved",
-      "address": {},
+      "status": "verified",
+      "address": {
+        "rva": 1264976
+      },
       "attributes": {
-        "found": false,
-        "matches": 0,
-        "pattern": "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC ? ? ? ? 48 8B F9",
+        "found": true,
+        "matches": 1,
+        "pattern": "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC A8 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 0F 4D 8B E9 49 8B F0 4C 8B F2",
+        "pattern_synth": "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC A8 00 00",
         "prototype": "__int64 __fastcall ProcessMessages(__int64 a1)",
         "resolve": "raw"
       },
@@ -1186810,13 +1186793,26 @@
           "path": "src/patterns/database.rs",
           "build": 14189
         }
-      ],
-      "evidence": [
+      ]
+    },
+    {
+      "id": "cs2:function:networksystem_dll:processmessages",
+      "kind": "function",
+      "engine": "cs2",
+      "name": "ProcessMessages",
+      "normalized_name": "processmessages",
+      "module": "networksystem.dll",
+      "status": "derived",
+      "address": {
+        "rva": 1264976
+      },
+      "sources": [
         {
-          "level": "error",
-          "category": "patterns",
-          "message": "pattern not found",
-          "source": "src/patterns/database.rs"
+          "id": "live:cs2:networksystem_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "networksystem.dll",
+          "build": 14189
         }
       ]
     },
@@ -1895823,6 +1895819,21 @@
       ]
     },
     {
+      "from": "cs2:function:networksystem_dll:processmessages",
+      "to": "cs2:pattern:networksystem_dll:processmessages",
+      "kind": "resolved_by_pattern",
+      "status": "derived",
+      "sources": [
+        {
+          "id": "live:cs2:networksystem_dll",
+          "kind": "live_process",
+          "engine": "cs2",
+          "path": "networksystem.dll",
+          "build": 14189
+        }
+      ]
+    },
+    {
       "from": "cs2:module:panorama_dll:panorama_dll",
       "to": "cs2:pattern:panorama_dll:runscript",
       "kind": "contains",
@@ -1896398,15 +1896409,15 @@
       "name": "analysis",
       "status": "passed",
       "counts": {
-        "relations": 47239,
-        "symbols": 46796
+        "relations": 47240,
+        "symbols": 46797
       }
     },
     {
       "name": "patterns",
       "status": "partial",
       "counts": {
-        "found": 925,
+        "found": 930,
         "total": 930
       }
     },
@@ -1896423,13 +1896434,13 @@
       "path": "Patterns/patterns.hpp",
       "status": "passed",
       "build": 14189,
-      "bytes": 158534
+      "bytes": 159511
     },
     {
       "path": "Patterns/patterns.json",
       "status": "passed",
       "build": 14189,
-      "bytes": 1505682
+      "bytes": 1513636
     },
     {
       "path": "buttons.hpp",
@@ -1896441,7 +1896452,7 @@
       "path": "buttons.json",
       "status": "passed",
       "build": 14189,
-      "bytes": 435
+      "bytes": 773
     },
     {
       "path": "convars/convars.hpp",
@@ -1896453,7 +1896464,7 @@
       "path": "convars/convars.json",
       "status": "passed",
       "build": 14189,
-      "bytes": 1672366
+      "bytes": 1672386
     },
     {
       "path": "cs2-sdk.log",
@@ -1896759,7 +1896770,7 @@
       "path": "entities/entities.json",
       "status": "passed",
       "build": 14189,
-      "bytes": 2654
+      "bytes": 38939
     },
     {
       "path": "gameevents/gameevents.json",
@@ -1896783,7 +1896794,7 @@
       "path": "interfaces/vtables.json",
       "status": "passed",
       "build": 14189,
-      "bytes": 33514102
+      "bytes": 33514050
     },
     {
       "path": "macros.hpp",
@@ -1896945,7 +1896956,7 @@
       "path": "weapons/weapons.json",
       "status": "passed",
       "build": 14189,
-      "bytes": 58973
+      "bytes": 59647
     }
   ]
 }
