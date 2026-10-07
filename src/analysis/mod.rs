@@ -17,6 +17,7 @@ mod buttons;
 pub mod convars;
 pub mod entities;
 pub mod gameevents;
+pub mod iface_names;
 mod interfaces;
 pub mod manual_iface;
 mod offsets;
