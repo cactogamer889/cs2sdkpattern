@@ -42,6 +42,7 @@ const DATA_ENDPOINTS: &[(&str, &str)] = &[
     ("entities/entities.json", "application/json"),
     ("weapons/weapons.json", "application/json"),
     ("engine/engine_structs.json", "application/json"),
+    ("functions.json", "application/json"),
 ];
 
 fn main() -> Result<()> {

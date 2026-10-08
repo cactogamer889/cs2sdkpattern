@@ -978,6 +978,7 @@ async function loadData() {
   const out = {};
   const entries = await Promise.all(Object.entries(ENDPOINTS).map(async ([key, url]) => {
     if (key === 'vtables') return [key, null]; // 31.8 MB — lazy-loaded once by ensureVTables()
+    if (key === 'functions') return [key, null]; // all-DLL function table — lazy via ensureFunctions()
     try { const r = await fetch(url); if (!r.ok) return [key, null]; const t = await r.text(); return [key, key === 'log' ? t : JSON.parse(t)]; }
     catch { return [key, null]; }
   }));
@@ -989,7 +990,8 @@ function derive() {
   P = DATA.patterns || {}; O = DATA.offsets || {}; PB = DATA.protobufs || {}; BT = DATA.buttons || {};
   M = DATA.manifest || {}; LG = DATA.log || ''; CV = DATA.convars || {}; GE = DATA.gameevents || {};
   VT = VT_RAW || DATA.vtables || { modules: {} }; SC = DATA.schemas || {}; EN = DATA.entities || {};
-  WP = DATA.weapons; EG = DATA.engine || {}; FN = DATA.functions || {}; CMP = DATA.comparison || { categories: {}, errors: [] };
+  WP = DATA.weapons; EG = DATA.engine || {}; CMP = DATA.comparison || { categories: {}, errors: [] };
+  FN = DATA.functions || FN_RAW || { modules: {} }; // all-functions table (lazy: ensureFunctions)
 
   MISSING = new Map();
   (P.missing_names || []).forEach(n => { const i = n.lastIndexOf('/'); if (i > 0) MISSING.set(n.slice(0, i), n.slice(i + 1)); else MISSING.set(n, ''); });
@@ -1004,6 +1006,7 @@ function derive() {
 
 /* ---------- vtables: one lazy fetch (31.8 MB) + one flat in-memory index ---------- */
 let VT_RAW = null, VT_P = null, VT_STATS = null, VT_INDEX = null, VT_ERR = false;
+let FN_RAW = null, FN_P = null, FN_ERR = false;
 
 function buildVtIndex() {
   VT = VT_RAW && typeof VT_RAW === 'object' ? VT_RAW : { modules: {} };
@@ -1061,6 +1064,33 @@ function ensureVTables() {
   return VT_P;
 }
 
+function ensureFunctions() {
+  if (FN_RAW || FN_ERR) { if (FN_RAW) FN = FN_RAW; return Promise.resolve(FN_RAW); }
+  if (!FN_P) {
+    FN_P = (async () => {
+      try {
+        const r = await fetch(ENDPOINTS.functions);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        FN_RAW = JSON.parse(await r.text());
+        FN = FN_RAW;
+        XG = null;
+        renderSideTabs(); renderItems();
+        if (state.tab === 'functions') renderMain();
+        return FN_RAW;
+      } catch {
+        FN_ERR = true; FN_P = null; return null;
+      }
+    })();
+  }
+  return FN_P;
+}
+function fnLoadingHTML() {
+  if (FN_ERR) return `<div class="empty">Could not load <span class="mono">/data/functions.json</span> — run <span class="mono">python tools/gen_functions.py</span>.</div>`;
+  ensureFunctions();
+  return `<div class="ov-wrap"><div class="sec-hero"><div class="sec-eyebrow">/data/functions.json</div><div class="sec-h1">Functions</div></div>
+    <div class="loading-ind"><span class="li-dot"></span> loading <b>~8 MB</b> functions.json — all PE function starts…</div></div>`;
+}
+
 let VT_MMAP = null;
 function vtMethodMap() {
   if (VT_MMAP) return VT_MMAP;
@@ -1097,6 +1127,7 @@ const ICONS = {
   entities: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
   engine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
   vtsec: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>',
+  functions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5c0 1.1.9 2 2 2h3"/><path d="M17 3h1a2 2 0 0 1 2 2v5c0 1.1-.9 2-2 2h-3"/><path d="m9 18 6-12"/></svg>',
   comparison: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>',
   download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
 };
@@ -1248,8 +1279,10 @@ function searchGroups() {
   (GE.events || []).forEach(ev => add('gameevents', `${ev.name} ${(ev.fields || []).map(f => f.name).join(' ')}`));
   entityRows().forEach(ent => add('entities', `${ent.classname} ${entityKind(ent.classname)} ${ent.index}`));
   (EG.structs || []).forEach(s => add('engine', `${s.name} ${s.module || ''} ${s.desc || ''} ${(s.fields || []).map(f => f.name).join(' ')}`));
-  (FN.functions || []).forEach(f => add('functions', `${f.name} ${f.module} ${f.rva ?? ''}`));
-  functionRows().filter(f => f.kind === 'struct').forEach(f => add('functions', `${f.name} ${f.module} ${f.rva} struct`));
+  Object.keys(FN.modules || {}).forEach(m => add('functions', m));
+  for (const [mname, m] of Object.entries(FN.modules || {})) {
+    for (const f of m.functions) if (f.n) add('functions', `${f.n} ${mname} ${f.r} ${hex(f.r)}`);
+  }
   for (const rep of Object.values(CMP?.categories || {})) for (const row of (rep.rows || [])) add('comparison', `${row.csgo?.name || ''} ${(row.candidates || []).map(c => c.name).join(' ')}`);
   XG = g;
   return g;
@@ -1275,7 +1308,7 @@ function tabCount(id) {
     case 'signatures': return P.patterns?.length || 0;
     case 'offsets': return offsetsAllRows().length;
     case 'buttons': return Object.values(BT || {}).reduce((n, values) => n + Object.keys(values || {}).length, 0);
-    case 'functions': return (FN.functions || []).length;
+    case 'functions': return FN_RAW ? (FN.total || 0) : 0;
     case 'vtables': return countInterfaces();
     case 'classes': return countClasses();
     case 'convars': return (CV.convar_count || 0) + (CV.command_count || 0);
@@ -1333,9 +1366,9 @@ function itemsForTab(tab) {
       return out.sort((a, b) => a.label.localeCompare(b.label));
     }
     case 'functions': {
-      const per = new Map();
-      for (const f of (FN.functions || [])) per.set(f.module, (per.get(f.module) || 0) + 1);
-      return [...per.entries()].map(([m, n]) => ({ id: m, label: m, meta: n }));
+      const mods = Object.entries(FN.modules || {});
+      if (!mods.length) { ensureFunctions(); return [{ id: '', label: 'functions.json', meta: 'loading…' }]; }
+      return mods.map(([m, d]) => ({ id: m, label: m, meta: d.count, module: m }));
     }
     case 'classes': {
       const out = [];
@@ -1369,6 +1402,7 @@ function setTab(tab) {
   document.getElementById('gsearch').value = '';
   renderSideTabs(); renderItems(); renderMain();
   if (tab === 'vtsec' || tab === 'vtables') ensureVTables();
+  if (tab === 'functions') ensureFunctions();
 }
 
 function renderItems() {
@@ -1413,37 +1447,58 @@ function renderMain() {
   observeReveals();
 }
 
-/* ---------- functions: named sub_XXXXXX functions + curated struct functions ---------- */
-function functionRows() {
-  const rows = [];
-  for (const f of (FN.functions || [])) rows.push({ ...f, kind: 'named' });
-  for (const s of (EG.structs || [])) for (const fn of (s.functions || [])) {
-    if (fn.rva == null) continue; // unresolved struct functions stay in Engine, not here
-    rows.push({ name: `${s.name}.${fn.name}`, module: s.module, rva: fn.rva, kind: 'struct', struct: s.name });
+/* ---------- functions: EVERY function start in the tracked DLLs (.pdata walk) ----------
+   Source: tools/gen_functions.py → /data/functions.json (PE exception dir, all modules).
+   Named rows carry the pattern-DB signature name; everything else keeps the IDA-style
+   sub_<VA> label. NOT vtables.json (own tab) and NOT engine structs (own tab). */
+function fnFlat(modFilter) {
+  const out = [];
+  if (!FN || !FN.modules) return out;
+  for (const [mname, m] of Object.entries(FN.modules)) {
+    if (modFilter && mname !== modFilter) continue;
+    for (const f of m.functions) out.push({ m: mname, base: m.base, f });
   }
-  return rows;
+  return out;
 }
 function renderFunctions() {
-  const all = functionRows();
-  let list = state.item ? all.filter(f => f.module === state.item) : all;
-  const q = state.q.toLowerCase();
-  list = list.filter(f => mq(f.name, f.module, f.rva, f.kind));
-  setTitle('Functions', state.item ? `module: ${state.item}` : 'named sub_ functions + resolved struct functions');
-  const named = all.filter(f => f.kind === 'named').length;
-  const p = paged(list.sort((a, b) => a.name.localeCompare(b.name)));
+  if (!FN || !FN.modules || !Object.keys(FN.modules).length) { setTitle('Functions', 'all PE function starts'); $body.innerHTML = fnLoadingHTML(); return; }
+  const all = fnFlat(null);
+  let list = state.item ? fnFlat(state.item) : all;
+  if (state.q) {
+    // substring filter (397k rows — fuzzy would hitch on every keystroke)
+    const q = state.q.toLowerCase();
+    list = list.filter(r => ((r.f.n || subName(r.base, r.f.r)) + ' ' + r.m + ' ' + r.f.r + ' 0x' + r.f.r.toString(16)).toLowerCase().includes(q));
+  }
+  setTitle('Functions', state.item ? `module: ${state.item}` : `${FN.total.toLocaleString()} function starts across ${Object.keys(FN.modules).length} DLLs`);
+  const named = FN.named_total || 0;
+  const p = paged(list);
   $body.innerHTML = `
-    <div class="toolbar"><div class="count"><b>${list.length.toLocaleString()}</b> functions</div><span class="chip">${named.toLocaleString()} named sub_</span><span class="dim">source: functions.json + engine structs · build ${esc(M.build_number || '?')}</span></div>
-    <table class="list"><thead><tr><th>Name</th><th style="width:130px">Kind</th><th style="width:150px">Module</th><th style="width:130px">RVA</th><th style="width:130px">VA</th><th style="width:90px"></th></tr></thead><tbody>
-    ${p.rows.map((f, i) => `<tr style="--i:${i}">
-      <td class="name mono">${esc(f.name)}</td>
-      <td><span class="badge-r ${f.kind === 'named' ? 'raw' : 'rel32'}">${esc(f.kind)}</span></td>
-      <td class="mod"><span class="modtag">${esc(f.module)}</span></td>
-      <td class="rva">${hex(f.rva)}</td>
-      <td class="addr">0x${(0x180000000 + Number(f.rva)).toString(16).toUpperCase()}</td>
-      <td>${copyBtn(hex(f.rva), 'copy rva')}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No functions. Functions.json is emitted by the dumper from the pattern pass — re-run the dump.</td></tr>'}
+    <div class="toolbar"><div class="count"><b>${(state.item && FN.modules[state.item] ? FN.modules[state.item].count : list.length).toLocaleString()}</b> functions</div><span class="chip">${named.toLocaleString()} named</span>
+    <input data-fn-search type="search" placeholder="filter name / sub_ / rva…" value="${esc(state.q)}" style="flex:1;max-width:340px;margin-left:auto">
+    <span class="dim">source: functions.json (.pdata) · build ${esc(FN.build_number || M.build_number || '?')}</span></div>
+    <table class="list"><thead><tr><th>Name</th><th style="width:130px">Kind</th><th style="width:150px">Module</th><th style="width:120px">RVA</th><th style="width:140px">VA</th><th style="width:90px">Size</th><th style="width:150px"></th></tr></thead><tbody>
+    ${p.rows.map((r, i) => {
+      const f = r.f;
+      const nm = f.n || subName(r.base, r.r || f.r);
+      return `<tr style="--i:${i}">
+      <td class="name mono" ${f.n ? 'title="pattern-DB signature"' : 'title="no pattern name yet — IDA-style sub_<VA>"'}>${esc(f.n || nm)}</td>
+      <td><span class="badge-r ${f.n ? 'rel32' : 'raw'}">${f.n ? 'named' : 'sub_'}</span></td>
+      <td class="mod"><span class="modtag">${esc(r.m)}</span></td>
+      <td class="rva">${hex(f.r)}</td>
+      <td class="addr">${hex(r.base + f.r)}</td>
+      <td class="dim">${f.s ? f.s + ' B' : '—'}</td>
+      <td>${copyBtn(hex(f.r), 'rva')}${f.n ? copyBtn(hex(r.base + f.r), 'va') : ''}</td></tr>`;
+    }).join('') || '<tr><td colspan="7" class="empty">No functions matched.</td></tr>'}
     </tbody></table>${pagerHTML(p)}`;
   bindPager($body);
+  const fi = $body.querySelector('[data-fn-search]');
+  if (fi) fi.addEventListener('input', () => {
+    state.q = fi.value; state.page = 1; renderFunctions();
+    const n = $body.querySelector('[data-fn-search]');
+    if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+  });
 }
+function subName(base, rva) { return 'sub_' + (base + rva).toString(16).toUpperCase(); }
 
 /* ---------- offsets / buttons ---------- */
 function hexValue(value) {
@@ -3142,7 +3197,7 @@ function renderComparison() {
     <table class="list"><thead><tr>
       ${key === 'vtables'
         ? `<th>Fatality class</th><th>Method</th><th style="width:64px">idx</th><th>Our class</th><th style="width:64px">slot</th><th style="width:140px">our rva</th><th style="width:150px">module</th><th style="width:90px">Status</th>`
-        : `<th>CSGO name</th><th style="width:130px">Number / value</th><th>CS2 suggestion</th><th style="width:130px">Number / value</th><th style="width:140px">Confidence</th><th style="width:90px">Status</th>`}
+        : `<th>CSGO name</th><th style="width:130px">Number / value</th><th>CS2 suggestion</th><th style="width:150px">RVA / VA</th><th style="width:140px">Confidence</th><th style="width:90px">Status</th>`}
     </tr></thead><tbody>
       ${(key === 'vtables'
         ? p.rows.map(row => { const b = row._best; return `<tr>
@@ -3155,21 +3210,50 @@ function renderComparison() {
             <td>${b ? `<span class="modtag">${esc(b.mod)}</span>` : ''}</td>
             <td><span class="status ${row.status}">${row.status}</span></td></tr>`; }).join('')
         : p.rows.map(row => { const candidate = row.candidates?.[0]; const originalIndex = baseRows.indexOf(row); return `<tr class="comparison-row ${state.comparisonSelected === originalIndex ? 'selected' : ''}" data-comparison-row="${originalIndex}">
-          <td class="name">${esc(row.csgo.name)}<div class="dim" style="font-size:10px">${esc(row.csgo.context || row.csgo.module)}</div></td><td class="rva">${esc(row.csgo.value || '—')}</td>
-          <td class="name">${esc(candidate?.name || '—')}<div class="dim" style="font-size:10px">${esc(candidate?.context || candidate?.module || '')}</div></td><td class="rva">${esc(candidate?.value || '—')}</td>
+          <td class="name">${esc(row.csgo.name)}<div class="dim" style="font-size:10px">${esc(row.csgo.context || row.csgo.module)}</div>${aliasCell(row.csgo)}</td><td class="rva">${esc(row.csgo.value || '—')}</td>
+          <td class="name">${esc(candidate?.name || '—')}<div class="dim" style="font-size:10px">${esc(candidate?.context || candidate?.module || '')}</div></td><td class="rva">${addrCell(candidate)}</td>
           <td>${candidate ? `<span class="conf-bar"><i style="width:${candidate.confidence}%"></i></span>${candidate.confidence}%` : '—'}</td><td><span class="status ${row.status}">${row.status}</span></td></tr>`; }).join(''))}
       ${p.rows.length ? '' : '<tr><td colspan="8" class="empty">No comparison records.</td></tr>'}
     </tbody></table>${pagerHTML(p)}`;
   bindPager($body);
 }
 
+// Address rendering for the comparison. The RVA is the only comparable number:
+// it is module-relative, so it survives a rebuild. The VA is the absolute
+// address the dumper saw — every module maps at its own base, so two VAs are
+// never comparable across builds and are shown for reference only.
+function addrHex(value) {
+  if (value == null || value === '') return '';
+  const n = Number(value);
+  return Number.isFinite(n) ? '0x' + n.toString(16).toUpperCase() : '';
+}
+function addrCell(rec) {
+  if (!rec) return '<span class="dim">—</span>';
+  const value = String(rec.value ?? '');
+  const rva = rec.rva != null ? addrHex(rec.rva) : '';
+  if (!rva) return `<span class="mono">${esc(value || '—')}</span>`;
+  const va = rec.va != null ? addrHex(rec.va) : '';
+  const redundant = value === String(rec.rva) || value.toUpperCase() === rva;
+  return `<span class="mono">${esc(rva)}</span>`
+    + (va ? `<div class="dim" style="font-size:10px">va ${esc(va)}</div>` : '')
+    + (rec.module ? `<div class="dim" style="font-size:10px">${esc(rec.module)}</div>` : '')
+    + (redundant || !value ? '' : `<div class="dim" style="font-size:10px">slot ${esc(value)}</div>`);
+}
+function aliasCell(rec) {
+  const aliases = (rec && rec.aliases) || [];
+  return aliases.length
+    ? `<div class="dim" style="font-size:10px">aliases: ${aliases.map(esc).join(', ')}</div>`
+    : '';
+}
+
 function comparisonDetail(row) {
-  const candidates = (row.candidates || []).map(candidate => `<tr><td class="mono">${esc(candidate.name)}</td><td>${candidate ? `<span class="conf-bar"><i style="width:${candidate.confidence}%"></i></span>` : ''}${candidate.confidence}%</td><td class="addr">${esc(candidate.value || '—')}</td><td class="comparison-source">${esc(candidate.source)}${candidate.line ? ':' + candidate.line : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No candidate reached the threshold.</td></tr>';
+  const candidates = (row.candidates || []).map(candidate => `<tr><td class="mono">${esc(candidate.name)}<div class="dim" style="font-size:10px">${esc(candidate.context || candidate.module || '')}</div></td><td>${candidate ? `<span class="conf-bar"><i style="width:${candidate.confidence}%"></i></span>` : ''}${candidate.confidence}%</td><td class="addr">${addrCell(candidate)}</td><td class="comparison-source">${esc(candidate.source)}${candidate.line ? ':' + candidate.line : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No candidate reached the threshold.</td></tr>';
   return `<div class="comparison-detail"><div class="comparison-detail-head">Review · advisory candidates, not confirmed equivalents</div>
     <div class="comparison-stack">
-      <div class="cmp-block"><div class="label" style="color:#f472b6">FATALITY · CSGO</div><div class="mono">${esc(row.csgo.name)} = ${esc(row.csgo.value || '—')}</div><div class="comparison-source">${esc(row.csgo.source)}:${row.csgo.line}<br>${esc(row.csgo.raw)}</div><div class="dim" style="margin-top:6px;font-size:11.5px">normalized: <span class="mono">${esc(row.csgo.normalized)}</span> · ${esc(row.csgo.context || row.csgo.module || 'no context')}</div></div>
+      <div class="cmp-block"><div class="label" style="color:#f472b6">FATALITY · CSGO</div><div class="mono">${esc(row.csgo.name)} = ${esc(row.csgo.value || '—')}</div>${aliasCell(row.csgo)}<div class="comparison-source">${esc(row.csgo.source)}:${row.csgo.line}<br>${esc(row.csgo.raw)}</div><div class="dim" style="margin-top:6px;font-size:11.5px">normalized: <span class="mono">${esc(row.csgo.normalized)}</span> · ${esc(row.csgo.context || row.csgo.module || 'no context')}</div></div>
       <div class="cmp-block"><div class="label" style="color:var(--accent2)">VELOCITY · CS2 CANDIDATES (${(row.candidates||[]).length})</div>
-        <table class="plain"><thead><tr><th>Candidate</th><th style="width:130px">Confidence</th><th style="width:120px">Value / index</th><th>Source</th></tr></thead><tbody>${candidates}</tbody></table>
+        <table class="plain"><thead><tr><th>Candidate</th><th style="width:130px">Confidence</th><th style="width:150px">RVA / VA</th><th>Source</th></tr></thead><tbody>${candidates}</tbody></table>
+        <div class="dim" style="margin-top:6px;font-size:11px">RVA is module-relative and is what the comparison matches on; the VA is the absolute address the dumper saw and differs per build.</div>
       </div>
     </div></div>`;
 }
