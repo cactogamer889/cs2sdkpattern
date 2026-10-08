@@ -55,11 +55,17 @@ pub struct Stats {
     pub cross_ref: usize,
     /// Slots named from a unique `Class::Method` scope literal.
     pub scope_string: usize,
+    /// Slots named by the overload-pair rule (every referrer of the literal
+    /// is a registered slot of the same table at adjacent indices).
+    pub pair: usize,
+    /// Slots named by multi-xref consensus (slot body carries one class_ok
+    /// method name; literal shared with ≤2 non-slot functions).
+    pub consensus: usize,
 }
 
 impl Stats {
     pub fn total(&self) -> usize {
-        self.cross_ref + self.scope_string
+        self.cross_ref + self.scope_string + self.pair + self.consensus
     }
 }
 
@@ -430,7 +436,205 @@ pub fn scan_module(image: &[u8], module: &str, map: &mut VTableMap, stats: &mut 
         stats.scope_string += 1;
         named += 1;
     }
+
+    // Membership for the pair / consensus rules: registered slots of this
+    // module by rva (table → index), every registered rva, and the RTTI
+    // classes of synthetic tables claiming an rva. Owned keys: these maps
+    // must outlive the mutable `map` writes below.
+    let mut reg: HashMap<u32, HashMap<String, usize>> = HashMap::new();
+    let mut any_reg: HashSet<u32> = HashSet::new();
+    let mut syn: HashMap<u32, HashSet<String>> = HashMap::new();
+    if let Some(ifaces) = map.get(module) {
+        for (iface, info) in ifaces {
+            for (idx, m) in info.methods.iter().enumerate() {
+                if info.synthetic {
+                    syn.entry(m.rva as u32)
+                        .or_default()
+                        .insert(info.rtti_class.clone().unwrap_or_default());
+                } else {
+                    reg.entry(m.rva as u32)
+                        .or_default()
+                        .insert(iface.clone(), idx);
+                    any_reg.insert(m.rva as u32);
+                }
+            }
+        }
+    }
+    // Distinct function starts referencing a candidate literal.
+    let ref_funcs = |tgt: u32| -> Vec<u32> {
+        let Some(sites) = hits.get(&tgt) else {
+            return Vec::new();
+        };
+        let mut funcs: Vec<u32> = sites
+            .iter()
+            .map(|&site| pe.func_of(site).map(|f| f.0).unwrap_or(u32::MAX))
+            .collect();
+        funcs.sort_unstable();
+        funcs.dedup();
+        funcs.retain(|&f| f != u32::MAX);
+        funcs
+    };
+
+    // Phase 4 — overload pair: every global referrer of the literal is a
+    // registered slot of this same table at adjacent indices, each a real
+    // body (≥100 bytes, no thunk), and this slot's index is among them.
+    for s in &slots {
+        if !slot_still_unnamed(map, s) {
+            continue;
+        }
+        let mut accept: Option<String> = None;
+        for (tgt, lit) in &s.strs {
+            if bad_lit(lit) {
+                continue;
+            }
+            let Some((c, meth)) = qual(lit) else {
+                continue;
+            };
+            if JUNK.contains(&meth) || meth.bytes().all(|b| !b.is_ascii_lowercase()) {
+                continue;
+            }
+            if !class_ok(&s.cls, c) {
+                continue;
+            }
+            let funcs = ref_funcs(*tgt);
+            if funcs.len() < 2 {
+                continue;
+            }
+            let mut idxs: Vec<usize> = Vec::new();
+            let mut ok = true;
+            for &f in &funcs {
+                let Some(&i) = reg.get(&f).and_then(|m| m.get(&s.iface)) else {
+                    ok = false;
+                    break;
+                };
+                match pe.func_of(f as u64) {
+                    Some((lo, hi)) if hi - lo >= 100 => idxs.push(i),
+                    _ => {
+                        ok = false;
+                        break;
+                    }
+                }
+            }
+            if !ok {
+                continue;
+            }
+            idxs.sort_unstable();
+            if idxs.last().map(|l| l - idxs[0] + 1) != Some(idxs.len()) {
+                continue;
+            }
+            if !idxs.contains(&s.idx) {
+                continue;
+            }
+            accept = Some(meth.to_string());
+            break;
+        }
+        if let Some(name) = accept {
+            map.get_mut(&s.table_mod)
+                .expect("table module")
+                .get_mut(&s.iface)
+                .expect("table")
+                .methods[s.idx]
+                .name = Some(name);
+            stats.pair += 1;
+            named += 1;
+        }
+    }
+
+    // Phase 5 — multi-xref consensus: the slot body carries exactly one
+    // class_ok method name; its literal is referenced by this slot plus ≤2
+    // functions that are not registered slots anywhere (each a real body);
+    // the scope class is the table's exact RTTI class or the class of a
+    // synthetic table this slot's rva also sits in.
+    for s in &slots {
+        if !slot_still_unnamed(map, s) {
+            continue;
+        }
+        let slot_rva = map[&s.table_mod][&s.iface].methods[s.idx].rva;
+        let Some((slot_start, _)) = pe.func_of(slot_rva) else {
+            continue;
+        };
+        let mut meths: HashSet<&str> = HashSet::new();
+        let mut cands: Vec<(u32, &str, &str)> = Vec::new();
+        for (tgt, lit) in &s.strs {
+            if bad_lit(lit) {
+                continue;
+            }
+            let Some((c, meth)) = qual(lit) else {
+                continue;
+            };
+            if JUNK.contains(&meth) || meth.bytes().all(|b| !b.is_ascii_lowercase()) {
+                continue;
+            }
+            if !class_ok(&s.cls, c) {
+                continue;
+            }
+            meths.insert(meth);
+            cands.push((*tgt, c, meth));
+        }
+        if meths.len() != 1 {
+            continue;
+        }
+        let mut accept: Option<String> = None;
+        for (tgt, c, meth) in &cands {
+            let funcs = ref_funcs(*tgt);
+            if funcs.len() < 2 || !funcs.contains(&slot_start) {
+                continue;
+            }
+            let others: Vec<u32> = funcs.iter().copied().filter(|&f| f != slot_start).collect();
+            if others.len() > 2 {
+                continue;
+            }
+            if others.iter().any(|&f| {
+                any_reg.contains(&f)
+                    || pe.func_of(f as u64)
+                        .map(|(lo, hi)| hi - lo < 100)
+                        .unwrap_or(true)
+            }) {
+                continue;
+            }
+            let exact = *c == s.cls;
+            if !exact
+                && !syn
+                    .get(&(slot_rva as u32))
+                    .map(|set| set.contains(*c))
+                    .unwrap_or(false)
+            {
+                continue;
+            }
+            accept = Some(meth.to_string());
+            break;
+        }
+        if let Some(name) = accept {
+            map.get_mut(&s.table_mod)
+                .expect("table module")
+                .get_mut(&s.iface)
+                .expect("table")
+                .methods[s.idx]
+                .name = Some(name);
+            stats.consensus += 1;
+            named += 1;
+        }
+    }
     named
+}
+
+/// `true` while `s`'s slot still has no real name (earlier phases may have
+/// named it already).
+fn slot_still_unnamed(map: &VTableMap, s: &Slot) -> bool {
+    !map[&s.table_mod][&s.iface].methods[s.idx]
+        .name
+        .as_deref()
+        .map(is_real)
+        .unwrap_or(false)
+}
+
+/// Literal a rule must skip: path/assert payload rather than a scope name.
+fn bad_lit(lit: &str) -> bool {
+    lit.len() > MAX_STR
+        || lit.starts_with("C:\\")
+        || lit.starts_with('/')
+        || lit.starts_with('%')
+        || lit.starts_with("Assertion")
 }
 
 /// Name the registered interfaces' slots in `map` against the live process.
@@ -583,6 +787,105 @@ mod tests {
             );
             checked += 1;
         }
+        if checked == 0 {
+            eprintln!("skipped: no local CS2 install");
+        }
+    }
+
+    /// End-to-end for the two new rules against the local DLLs: the overload
+    /// pair (filesystem `Size` at adjacent slots #17/#18) and multi-xref
+    /// consensus (schemasystem `#43` via its synthetic
+    /// `CSchemaSystemTypeScope` twin).
+    #[test]
+    fn recovers_pair_and_consensus_from_local_dlls() {
+        let mut checked = 0;
+
+        // Pair — filesystem_stdio.dll VFileSystem017 #17/#18 → Size.
+        let Some(fs_img) = ROOTS
+            .iter()
+            .map(|r| std::path::Path::new(r).join("filesystem_stdio.dll"))
+            .find_map(|p| std::fs::read(p).ok().and_then(|raw| file_to_mem_layout(&raw)))
+        else {
+            eprintln!("skipped: no local CS2 install");
+            return;
+        };
+        {
+            let mut methods: Vec<VTableMethod> = (0..19)
+                .map(|_| VTableMethod {
+                    module: "filesystem_stdio.dll".to_string(),
+                    rva: 0,
+                    name: None,
+                })
+                .collect();
+            methods[17].rva = 363616; // Size #17
+            methods[18].rva = 363424; // Size #18
+            let mut map = VTableMap::new();
+            map.entry("filesystem_stdio.dll".to_string()).or_default().insert(
+                "PairIface".to_string(),
+                VTableInfo {
+                    vtable_rva: 0,
+                    vtable_module: "filesystem_stdio.dll".to_string(),
+                    rtti_class: Some("CFileSystem_Stdio".to_string()),
+                    methods,
+                    synthetic: false,
+                },
+            );
+            let mut stats = Stats::default();
+            scan_module(&fs_img, "filesystem_stdio.dll", &mut map, &mut stats);
+            for idx in [17usize, 18] {
+                assert_eq!(
+                    map["filesystem_stdio.dll"]["PairIface"].methods[idx].name.as_deref(),
+                    Some("Size"),
+                    "pair slot #{idx}"
+                );
+            }
+            assert_eq!(stats.pair, 2, "pair stat");
+            checked += 1;
+        }
+
+        // Consensus — schemasystem.dll SchemaSystem_001 #43 →
+        // InsertNewClassBinding (scope class CSchemaSystemTypeScope matches
+        // via the synthetic twin table holding the same rva).
+        let Some(ss_img) = ROOTS
+            .iter()
+            .map(|r| std::path::Path::new(r).join("schemasystem.dll"))
+            .find_map(|p| std::fs::read(p).ok().and_then(|raw| file_to_mem_layout(&raw)))
+        else {
+            return;
+        };
+        {
+            const RVA43: u64 = 64720;
+            let registered = VTableInfo {
+                vtable_rva: 0,
+                vtable_module: "schemasystem.dll".to_string(),
+                rtti_class: Some("CSchemaSystem".to_string()),
+                methods: vec![VTableMethod {
+                    module: "schemasystem.dll".to_string(),
+                    rva: RVA43,
+                    name: None,
+                }],
+                synthetic: false,
+            };
+            let twin = VTableInfo {
+                rtti_class: Some("CSchemaSystemTypeScope".to_string()),
+                synthetic: true,
+                ..registered.clone()
+            };
+            let mut map = VTableMap::new();
+            let ifaces = map.entry("schemasystem.dll".to_string()).or_default();
+            ifaces.insert("ConsensusIface".to_string(), registered);
+            ifaces.insert("TwinIface".to_string(), twin);
+            let mut stats = Stats::default();
+            scan_module(&ss_img, "schemasystem.dll", &mut map, &mut stats);
+            assert_eq!(
+                map["schemasystem.dll"]["ConsensusIface"].methods[0].name.as_deref(),
+                Some("InsertNewClassBinding"),
+                "consensus slot"
+            );
+            assert_eq!(stats.consensus, 1, "consensus stat");
+            checked += 1;
+        }
+
         if checked == 0 {
             eprintln!("skipped: no local CS2 install");
         }

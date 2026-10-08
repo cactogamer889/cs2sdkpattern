@@ -473,10 +473,12 @@ fn main() -> Result<()> {
         let iface_stats = analysis::iface_names::recover(&mut process, &mut result.vtables);
         if iface_stats.total() > 0 {
             ui::ok(&format!(
-                "interface method names recovered: {} ({} slot cross-refs, {} unique scope strings)",
+                "interface method names recovered: {} ({} slot cross-refs, {} unique scope strings, {} overload pairs, {} xref consensus)",
                 iface_stats.total(),
                 iface_stats.cross_ref,
-                iface_stats.scope_string
+                iface_stats.scope_string,
+                iface_stats.pair,
+                iface_stats.consensus
             ));
         }
 
