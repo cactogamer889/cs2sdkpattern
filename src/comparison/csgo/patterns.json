@@ -2,16 +2,6 @@
   {
     "name": "sig_accumulate_interleaved_dispatch_layers",
     "normalized": "accumulate interleaved dispatch layers",
-    "value": "0x9e0ab026c9d786a7",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 158,
-    "raw": "constexpr uint64_t sig_accumulate_interleaved_dispatch_layers = 0x9e0ab026c9d786a7; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_accumulate_interleaved_dispatch_layers",
-    "normalized": "accumulate interleaved dispatch layers",
     "value": "accumulate_interleaved_dispatch_layers",
     "module": "",
     "context": "MFUNC",
@@ -42,16 +32,6 @@
   {
     "name": "sig_activity_mapping_reinitialize",
     "normalized": "activity mapping reinitialize",
-    "value": "0x6a268ae97cfcd679",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 161,
-    "raw": "constexpr uint64_t sig_activity_mapping_reinitialize = 0x6a268ae97cfcd679; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_activity_mapping_reinitialize",
-    "normalized": "activity mapping reinitialize",
     "value": "reinitialize",
     "module": "",
     "context": "MFUNC",
@@ -68,16 +48,6 @@
     "source": "misc\\offsets.h",
     "line": 207,
     "raw": "constexpr uint64_t sig_add_to_dirty_kd_tree = 0xa3ed8cb40064b085; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_allocate_and_merge_bones",
-    "normalized": "allocate and merge bones",
-    "value": "0xb21b578e0aaea1fb",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 154,
-    "raw": "constexpr uint64_t sig_allocate_and_merge_bones = 0xb21b578e0aaea1fb; //t.me/anonteam1337"
   },
   {
     "name": "sig_allocate_and_merge_bones",
@@ -128,16 +98,6 @@
     "source": "misc\\offsets.h",
     "line": 134,
     "raw": "constexpr uint64_t sig_anim_state = 0xe5eaa2bd622a212b; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_animstate_reset",
-    "normalized": "animstate reset",
-    "value": "0x7a080929481d0ba2",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 111,
-    "raw": "constexpr uint64_t sig_animstate_reset = 0x7a080929481d0ba2; //t.me/anonteam1337"
   },
   {
     "name": "sig_animstate_reset",
@@ -442,16 +402,6 @@
   {
     "name": "sig_emit_sound",
     "normalized": "emit sound",
-    "value": "0xdf27340985e23ba4",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 206,
-    "raw": "constexpr uint64_t sig_emit_sound = 0xdf27340985e23ba4; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_emit_sound",
-    "normalized": "emit sound",
     "value": "emit_sound",
     "module": "",
     "context": "MFUNC",
@@ -502,32 +452,12 @@
   {
     "name": "sig_find_element",
     "normalized": "find element",
-    "value": "0xd157c3edd38d6d89",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 65,
-    "raw": "constexpr uint64_t sig_find_element = 0xd157c3edd38d6d89; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_find_element",
-    "normalized": "find element",
     "value": "FindElement",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\interfaces\\CHud.h",
     "line": 6,
     "raw": "MFUNC( FindElement( const char* name ), void* ( __thiscall* )( void*, const char* ), make_offset( \"client.dll\", sig_find_element ) )( name )"
-  },
-  {
-    "name": "sig_find_mapping",
-    "normalized": "find mapping",
-    "value": "0x79ff80b3818739de",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 162,
-    "raw": "constexpr uint64_t sig_find_mapping = 0x79ff80b3818739de; //t.me/anonteam1337"
   },
   {
     "name": "sig_find_mapping",
@@ -582,32 +512,12 @@
   {
     "name": "sig_get_active_weapon_prefix",
     "normalized": "get active weapon prefix",
-    "value": "0x3c6f262f8862b3f0",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 145,
-    "raw": "constexpr uint64_t sig_get_active_weapon_prefix = 0x3c6f262f8862b3f0; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_get_active_weapon_prefix",
-    "normalized": "get active weapon prefix",
     "value": "get_active_weapon_prefix",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\CCSGOPlayerAnimState.h",
     "line": 36,
     "raw": "MFUNC( get_active_weapon_prefix() const, const char* ( __thiscall* )( const void* ), make_offset( \"client.dll\", sig_get_active_weapon_prefix ) )( );"
-  },
-  {
-    "name": "sig_get_any_sequence_anim_tag",
-    "normalized": "get any sequence anim tag",
-    "value": "0xe382250da638268c",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 157,
-    "raw": "constexpr uint64_t sig_get_any_sequence_anim_tag = 0xe382250da638268c; //t.me/anonteam1337"
   },
   {
     "name": "sig_get_any_sequence_anim_tag",
@@ -632,32 +542,12 @@
   {
     "name": "sig_get_econ_item_view",
     "normalized": "get econ item view",
-    "value": "0xde09f047f2c0b3c3",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 60,
-    "raw": "constexpr uint64_t sig_get_econ_item_view = 0xde09f047f2c0b3c3; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_get_econ_item_view",
-    "normalized": "get econ item view",
     "value": "get_econ_item_view",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\entity_classes.h",
     "line": 142,
     "raw": "MFUNC( get_econ_item_view(), C_EconItemView* ( __thiscall* )( void* ), make_offset( \"client.dll\", sig_get_econ_item_view ) )( )"
-  },
-  {
-    "name": "sig_get_follow_entity",
-    "normalized": "get follow entity",
-    "value": "0xba7e6a572cb1fd93",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 130,
-    "raw": "constexpr uint64_t sig_get_follow_entity = 0xba7e6a572cb1fd93; //t.me/anonteam1337"
   },
   {
     "name": "sig_get_follow_entity",
@@ -692,16 +582,6 @@
   {
     "name": "sig_get_layer_ideal_weight_from_sequence_cycle",
     "normalized": "get layer ideal weight from sequence cycle",
-    "value": "0x88f12f1cb5bcfe2e",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 146,
-    "raw": "constexpr uint64_t sig_get_layer_ideal_weight_from_sequence_cycle = 0x88f12f1cb5bcfe2e; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_get_layer_ideal_weight_from_sequence_cycle",
-    "normalized": "get layer ideal weight from sequence cycle",
     "value": "get_layer_ideal_weight_from_sequence_cycle",
     "module": "",
     "context": "MFUNC",
@@ -718,16 +598,6 @@
     "source": "misc\\offsets.h",
     "line": 208,
     "raw": "constexpr uint64_t sig_get_player_viewmodel_arm_config_for_player_model = 0xeaf555c797db5651; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_get_root_move_parent",
-    "normalized": "get root move parent",
-    "value": "0x20da1a15cd67abd0",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 148,
-    "raw": "constexpr uint64_t sig_get_root_move_parent = 0x20da1a15cd67abd0; //t.me/anonteam1337"
   },
   {
     "name": "sig_get_root_move_parent",
@@ -802,32 +672,12 @@
   {
     "name": "sig_ik_context_construct",
     "normalized": "ik context construct",
-    "value": "0xe1285122e4d32fe7",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 149,
-    "raw": "constexpr uint64_t sig_ik_context_construct = 0xe1285122e4d32fe7; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_ik_context_construct",
-    "normalized": "ik context construct",
     "value": "construct",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\entity_classes.h",
     "line": 248,
     "raw": "MFUNC( construct(), void* ( __thiscall* )( void* ), make_offset( \"client.dll\", sig_ik_context_construct ) )( )"
-  },
-  {
-    "name": "sig_ik_context_destruct",
-    "normalized": "ik context destruct",
-    "value": "0x11534a46a7661f25",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 150,
-    "raw": "constexpr uint64_t sig_ik_context_destruct = 0x11534a46a7661f25; //t.me/anonteam1337"
   },
   {
     "name": "sig_ik_context_destruct",
@@ -872,16 +722,6 @@
   {
     "name": "sig_index_model_sequences",
     "normalized": "index model sequences",
-    "value": "0x5702b8e6ad354621",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 163,
-    "raw": "constexpr uint64_t sig_index_model_sequences = 0x5702b8e6ad354621; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_index_model_sequences",
-    "normalized": "index model sequences",
     "value": "index_model_sequences",
     "module": "",
     "context": "MFUNC",
@@ -912,32 +752,12 @@
   {
     "name": "sig_invalidate_physics_recursive",
     "normalized": "invalidate physics recursive",
-    "value": "0xe8d207d9e93c6229",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 62,
-    "raw": "constexpr uint64_t sig_invalidate_physics_recursive = 0xe8d207d9e93c6229; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_invalidate_physics_recursive",
-    "normalized": "invalidate physics recursive",
     "value": "invalidate_physics_recursive",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\entity_classes.h",
     "line": 233,
     "raw": "MFUNC( invalidate_physics_recursive( int physbit ), void( __thiscall* )( void*, int ), make_offset( \"client.dll\", sig_invalidate_physics_recursive ) )( physbit )"
-  },
-  {
-    "name": "sig_is_breakable_entity",
-    "normalized": "is breakable entity",
-    "value": "0x3928934de0ad2a4c",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 63,
-    "raw": "constexpr uint64_t sig_is_breakable_entity = 0x3928934de0ad2a4c; //t.me/anonteam1337"
   },
   {
     "name": "sig_is_breakable_entity",
@@ -1102,16 +922,6 @@
   {
     "name": "sig_lookup_sequence",
     "normalized": "lookup sequence",
-    "value": "0x1c4a557c1afa7682",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 155,
-    "raw": "constexpr uint64_t sig_lookup_sequence = 0x1c4a557c1afa7682; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_lookup_sequence",
-    "normalized": "lookup sequence",
     "value": "lookup_sequence",
     "module": "",
     "context": "MFUNC",
@@ -1152,32 +962,12 @@
   {
     "name": "sig_modifier_table_add_string",
     "normalized": "modifier table add string",
-    "value": "0x8bfc485169ebedb",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 141,
-    "raw": "constexpr uint64_t sig_modifier_table_add_string = 0x8bfc485169ebedb; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_modifier_table_add_string",
-    "normalized": "modifier table add string",
     "value": "add_string",
     "module": "",
     "context": "MFUNC",
     "source": "features\\animations.cpp",
     "line": 627,
     "raw": "MFUNC( add_string( uint16_t* symbol, char* lookup ), uint16_t* ( __thiscall* )( void*, uint16_t*, char* ), make_offset( \"client.dll\", sig_modifier_table_add_string ) )( symbol, lookup );"
-  },
-  {
-    "name": "sig_modifier_table_find",
-    "normalized": "modifier table find",
-    "value": "0x9bffcda77c63d82a",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 140,
-    "raw": "constexpr uint64_t sig_modifier_table_find = 0x9bffcda77c63d82a; //t.me/anonteam1337"
   },
   {
     "name": "sig_modifier_table_find",
@@ -1262,32 +1052,12 @@
   {
     "name": "sig_physics_run_think",
     "normalized": "physics run think",
-    "value": "0xbe65f44bb17d2246",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 66,
-    "raw": "constexpr uint64_t sig_physics_run_think = 0xbe65f44bb17d2246; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_physics_run_think",
-    "normalized": "physics run think",
     "value": "physics_run_think",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\entity_classes.h",
     "line": 48,
     "raw": "MFUNC( physics_run_think(), bool( __thiscall* )( void*, int ), make_offset( \"client.dll\", sig_physics_run_think ) )( 0 )"
-  },
-  {
-    "name": "sig_post_build_transformations",
-    "normalized": "post build transformations",
-    "value": "0xa5d317be05c73e98",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 184,
-    "raw": "constexpr uint64_t sig_post_build_transformations = 0xa5d317be05c73e98; //t.me/anonteam1337"
   },
   {
     "name": "sig_post_build_transformations",
@@ -1582,16 +1352,6 @@
   {
     "name": "sig_send_matching_sequence",
     "normalized": "send matching sequence",
-    "value": "0x2ed0be876534ef26",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 136,
-    "raw": "constexpr uint64_t sig_send_matching_sequence = 0x2ed0be876534ef26; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_send_matching_sequence",
-    "normalized": "send matching sequence",
     "value": "send_matching_sequence",
     "module": "",
     "context": "MFUNC",
@@ -1612,16 +1372,6 @@
   {
     "name": "sig_sequence_hash_find_hash",
     "normalized": "sequence hash find hash",
-    "value": "0xfd495a1c92349968",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 160,
-    "raw": "constexpr uint64_t sig_sequence_hash_find_hash = 0xfd495a1c92349968; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_sequence_hash_find_hash",
-    "normalized": "sequence hash find hash",
     "value": "find_hash",
     "module": "",
     "context": "MFUNC",
@@ -1638,16 +1388,6 @@
     "source": "misc\\offsets.h",
     "line": 49,
     "raw": "constexpr uint64_t sig_set_abs_angles = 0xc3a1d32bd7bc089f; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_set_abs_origin",
-    "normalized": "set abs origin",
-    "value": "0xf5fed60f6dae2aec",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 50,
-    "raw": "constexpr uint64_t sig_set_abs_origin = 0xf5fed60f6dae2aec; //t.me/anonteam1337"
   },
   {
     "name": "sig_set_abs_origin",
@@ -1702,32 +1442,12 @@
   {
     "name": "sig_set_merged_mdl",
     "normalized": "set merged mdl",
-    "value": "0x46f1e57a0555d4da",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 194,
-    "raw": "constexpr uint64_t sig_set_merged_mdl = 0x46f1e57a0555d4da; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_set_merged_mdl",
-    "normalized": "set merged mdl",
     "value": "SetMergedMDL",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\CMergedMDL.h",
     "line": 71,
     "raw": "MFUNC( SetMergedMDL( const char* szModelPath, CCustomMaterialOwner* pCustomMaterialOwner = nullptr, void* pProxyData = nullptr ), void( __thiscall* )( void*, const char*, CCustomMaterialOwner*, void*, bool ), make_offset( \"client.dll\", sig_set_merged_mdl ) )( szModelPath, pCustomMaterialOwner, pProxyData, false );"
-  },
-  {
-    "name": "sig_setup_bones_attachment_queries",
-    "normalized": "setup bones attachment queries",
-    "value": "0x2ef716a05cc1838",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 195,
-    "raw": "constexpr uint64_t sig_setup_bones_attachment_queries = 0x2ef716a05cc1838; //t.me/anonteam1337"
   },
   {
     "name": "sig_setup_bones_attachment_queries",
@@ -1892,32 +1612,12 @@
   {
     "name": "sig_ui_engine_compile",
     "normalized": "ui engine compile",
-    "value": "0x22ba178e6144e703",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 248,
-    "raw": "constexpr uint64_t sig_ui_engine_compile = 0x22ba178e6144e703; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_ui_engine_compile",
-    "normalized": "ui engine compile",
     "value": "compile",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 115,
     "raw": "MFUNC( compile( ui_panel_t* panel, const char* script ), v8::local_t* ( __thiscall* )( void*, void*, const char*, const char* ), make_offset( \"panorama.dll\", sig_ui_engine_compile ) )( panel, script, XOR_STR( \"\" ) );"
-  },
-  {
-    "name": "sig_ui_engine_get_panel_context",
-    "normalized": "ui engine get panel context",
-    "value": "0x4c29beb51b80c9e2",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 247,
-    "raw": "constexpr uint64_t sig_ui_engine_get_panel_context = 0x4c29beb51b80c9e2; //t.me/anonteam1337"
   },
   {
     "name": "sig_ui_engine_get_panel_context",
@@ -1932,16 +1632,6 @@
   {
     "name": "sig_ui_engine_run_compiled_script",
     "normalized": "ui engine run compiled script",
-    "value": "0xd5dbbeedd9fc0bc3",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 249,
-    "raw": "constexpr uint64_t sig_ui_engine_run_compiled_script = 0xd5dbbeedd9fc0bc3; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_ui_engine_run_compiled_script",
-    "normalized": "ui engine run compiled script",
     "value": "run_compiled_script",
     "module": "",
     "context": "MFUNC",
@@ -1952,32 +1642,12 @@
   {
     "name": "sig_update_addon_models",
     "normalized": "update addon models",
-    "value": "0xd9be6e58a8500964",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 211,
-    "raw": "constexpr uint64_t sig_update_addon_models = 0xd9be6e58a8500964; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_update_addon_models",
-    "normalized": "update addon models",
     "value": "update_addon_models",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\entity_classes.h",
     "line": 511,
     "raw": "MFUNC( update_addon_models( const bool force ), int( __thiscall* )( void*, bool ), make_offset( \"client.dll\", sig_update_addon_models ) )( force )"
-  },
-  {
-    "name": "sig_update_anim_state",
-    "normalized": "update anim state",
-    "value": "0x36e25bd40f58fb9",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 51,
-    "raw": "constexpr uint64_t sig_update_anim_state = 0x36e25bd40f58fb9; //t.me/anonteam1337"
   },
   {
     "name": "sig_update_anim_state",
@@ -2002,16 +1672,6 @@
   {
     "name": "sig_update_layer_order_preset",
     "normalized": "update layer order preset",
-    "value": "0xd3928a0a815258ef",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 112,
-    "raw": "constexpr uint64_t sig_update_layer_order_preset = 0xd3928a0a815258ef; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_update_layer_order_preset",
-    "normalized": "update layer order preset",
     "value": "update_layer_order_preset",
     "module": "",
     "context": "MFUNC",
@@ -2032,32 +1692,12 @@
   {
     "name": "sig_v8_array_get",
     "normalized": "v8 array get",
-    "value": "0xd2f263411cd78c2f",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 229,
-    "raw": "constexpr uint64_t sig_v8_array_get = 0xd2f263411cd78c2f; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_array_get",
-    "normalized": "v8 array get",
     "value": "get",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 73,
     "raw": "MFUNC( get( void* r, int index ), local_t* ( __thiscall* )( void*, void*, int ), make_offset( \"v8.dll\", sig_v8_array_get ) )( r, index );"
-  },
-  {
-    "name": "sig_v8_array_length",
-    "normalized": "v8 array length",
-    "value": "0xa703567883cd3ecf",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 230,
-    "raw": "constexpr uint64_t sig_v8_array_length = 0xa703567883cd3ecf; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_array_length",
@@ -2072,32 +1712,12 @@
   {
     "name": "sig_v8_context_enter",
     "normalized": "v8 context enter",
-    "value": "0x9b878b80cf7325d3",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 225,
-    "raw": "constexpr uint64_t sig_v8_context_enter = 0x9b878b80cf7325d3; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_context_enter",
-    "normalized": "v8 context enter",
     "value": "enter",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 15,
     "raw": "MFUNC( enter(), void( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_context_enter ) )( );"
-  },
-  {
-    "name": "sig_v8_context_exit",
-    "normalized": "v8 context exit",
-    "value": "0xdcefdd2c64f6e320",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 226,
-    "raw": "constexpr uint64_t sig_v8_context_exit = 0xdcefdd2c64f6e320; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_context_exit",
@@ -2122,32 +1742,12 @@
   {
     "name": "sig_v8_handle_scope_ctor",
     "normalized": "v8 handle scope ctor",
-    "value": "0x6c0ada1422807960",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 222,
-    "raw": "constexpr uint64_t sig_v8_handle_scope_ctor = 0x6c0ada1422807960; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_handle_scope_ctor",
-    "normalized": "v8 handle scope ctor",
     "value": "enter",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 32,
     "raw": "MFUNC( enter( isolate_t* isolate ), void( __thiscall* )( void*, void* ), make_offset( \"v8.dll\", sig_v8_handle_scope_ctor ) )( isolate );"
-  },
-  {
-    "name": "sig_v8_handle_scope_dtor",
-    "normalized": "v8 handle scope dtor",
-    "value": "0x5bdb2735b13d980c",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 223,
-    "raw": "constexpr uint64_t sig_v8_handle_scope_dtor = 0x5bdb2735b13d980c; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_handle_scope_dtor",
@@ -2162,32 +1762,12 @@
   {
     "name": "sig_v8_isolate_enter",
     "normalized": "v8 isolate enter",
-    "value": "0x45f80fe26b4fa648",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 227,
-    "raw": "constexpr uint64_t sig_v8_isolate_enter = 0x45f80fe26b4fa648; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_isolate_enter",
-    "normalized": "v8 isolate enter",
     "value": "enter",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 8,
     "raw": "MFUNC( enter(), void( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_isolate_enter ) )( );"
-  },
-  {
-    "name": "sig_v8_isolate_exit",
-    "normalized": "v8 isolate exit",
-    "value": "0x6d19cc3d93a89d6c",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 228,
-    "raw": "constexpr uint64_t sig_v8_isolate_exit = 0x6d19cc3d93a89d6c; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_isolate_exit",
@@ -2202,32 +1782,12 @@
   {
     "name": "sig_v8_object_get",
     "normalized": "v8 object get",
-    "value": "0x7fc0da130bf67f24",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 231,
-    "raw": "constexpr uint64_t sig_v8_object_get = 0x7fc0da130bf67f24; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_object_get",
-    "normalized": "v8 object get",
     "value": "get",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 65,
     "raw": "MFUNC( get( void* r, value_t* k ), local_t* ( __thiscall* )( void*, void*, value_t* ), make_offset( \"v8.dll\", sig_v8_object_get ) )( r, k );"
-  },
-  {
-    "name": "sig_v8_object_get_property_names",
-    "normalized": "v8 object get property names",
-    "value": "0xe90245bd2236e62a",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 232,
-    "raw": "constexpr uint64_t sig_v8_object_get_property_names = 0xe90245bd2236e62a; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_object_get_property_names",
@@ -2242,32 +1802,12 @@
   {
     "name": "sig_v8_string_utf8_ctor",
     "normalized": "v8 string utf8 ctor",
-    "value": "0xfad7d6ef77bcdc5a",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 245,
-    "raw": "constexpr uint64_t sig_v8_string_utf8_ctor = 0xfad7d6ef77bcdc5a; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_string_utf8_ctor",
-    "normalized": "v8 string utf8 ctor",
     "value": "ctor",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 79,
     "raw": "MFUNC( ctor( value_t* val ), void( __thiscall* )( void*, void* ), make_offset( \"v8.dll\", sig_v8_string_utf8_ctor ) )( val );"
-  },
-  {
-    "name": "sig_v8_string_utf8_dtor",
-    "normalized": "v8 string utf8 dtor",
-    "value": "0x15cc74626ce6fc7",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 246,
-    "raw": "constexpr uint64_t sig_v8_string_utf8_dtor = 0x15cc74626ce6fc7; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_string_utf8_dtor",
@@ -2282,32 +1822,12 @@
   {
     "name": "sig_v8_try_catch_ctor",
     "normalized": "v8 try catch ctor",
-    "value": "0x56d1d749879ead0e",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 220,
-    "raw": "constexpr uint64_t sig_v8_try_catch_ctor = 0x56d1d749879ead0e; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_try_catch_ctor",
-    "normalized": "v8 try catch ctor",
     "value": "enter",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 22,
     "raw": "MFUNC( enter( isolate_t* isolate ), void( __thiscall* )( void*, void* ), make_offset( \"v8.dll\", sig_v8_try_catch_ctor ) )( isolate );"
-  },
-  {
-    "name": "sig_v8_try_catch_dtor",
-    "normalized": "v8 try catch dtor",
-    "value": "0x1b384287178dbf15",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 221,
-    "raw": "constexpr uint64_t sig_v8_try_catch_dtor = 0x1b384287178dbf15; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_try_catch_dtor",
@@ -2322,32 +1842,12 @@
   {
     "name": "sig_v8_value_boolean_value",
     "normalized": "v8 value boolean value",
-    "value": "0x7e415ee1e064c334",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 242,
-    "raw": "constexpr uint64_t sig_v8_value_boolean_value = 0x7e415ee1e064c334; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_value_boolean_value",
-    "normalized": "v8 value boolean value",
     "value": "boolean_value",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 57,
     "raw": "MFUNC( boolean_value(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_boolean_value ) )( );"
-  },
-  {
-    "name": "sig_v8_value_is_array",
-    "normalized": "v8 value is array",
-    "value": "0xae8c9cb172173fb2",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 240,
-    "raw": "constexpr uint64_t sig_v8_value_is_array = 0xae8c9cb172173fb2; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_value_is_array",
@@ -2362,32 +1862,12 @@
   {
     "name": "sig_v8_value_is_boolean",
     "normalized": "v8 value is boolean",
-    "value": "0xba1a8d48ca5d3d88",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 233,
-    "raw": "constexpr uint64_t sig_v8_value_is_boolean = 0xba1a8d48ca5d3d88; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_value_is_boolean",
-    "normalized": "v8 value is boolean",
     "value": "is_boolean",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 52,
     "raw": "MFUNC( is_boolean(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_boolean ) )( );"
-  },
-  {
-    "name": "sig_v8_value_is_boolean_object",
-    "normalized": "v8 value is boolean object",
-    "value": "0xd5572bd1d425607e",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 234,
-    "raw": "constexpr uint64_t sig_v8_value_is_boolean_object = 0xd5572bd1d425607e; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_value_is_boolean_object",
@@ -2402,32 +1882,12 @@
   {
     "name": "sig_v8_value_is_function",
     "normalized": "v8 value is function",
-    "value": "0x320bdf6913d3c0f6",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 241,
-    "raw": "constexpr uint64_t sig_v8_value_is_function = 0x320bdf6913d3c0f6; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_value_is_function",
-    "normalized": "v8 value is function",
     "value": "is_function",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 56,
     "raw": "MFUNC( is_function(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_function ) )( );"
-  },
-  {
-    "name": "sig_v8_value_is_number",
-    "normalized": "v8 value is number",
-    "value": "0xc177fa825ede9b2d",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 235,
-    "raw": "constexpr uint64_t sig_v8_value_is_number = 0xc177fa825ede9b2d; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_value_is_number",
@@ -2442,32 +1902,12 @@
   {
     "name": "sig_v8_value_is_number_object",
     "normalized": "v8 value is number object",
-    "value": "0xc696d67e88b00b34",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 236,
-    "raw": "constexpr uint64_t sig_v8_value_is_number_object = 0xc696d67e88b00b34; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_value_is_number_object",
-    "normalized": "v8 value is number object",
     "value": "is_number_object",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 55,
     "raw": "MFUNC( is_number_object(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_number_object ) )( );"
-  },
-  {
-    "name": "sig_v8_value_is_object",
-    "normalized": "v8 value is object",
-    "value": "0xdb10af33fb398a98",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 239,
-    "raw": "constexpr uint64_t sig_v8_value_is_object = 0xdb10af33fb398a98; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_value_is_object",
@@ -2482,32 +1922,12 @@
   {
     "name": "sig_v8_value_is_string",
     "normalized": "v8 value is string",
-    "value": "0xfb7c81faecee59bf",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 237,
-    "raw": "constexpr uint64_t sig_v8_value_is_string = 0xfb7c81faecee59bf; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_value_is_string",
-    "normalized": "v8 value is string",
     "value": "is_string",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 48,
     "raw": "MFUNC( is_string(), bool( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_is_string ) )( );"
-  },
-  {
-    "name": "sig_v8_value_is_string_object",
-    "normalized": "v8 value is string object",
-    "value": "0xa766d1be9c3ebd58",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 238,
-    "raw": "constexpr uint64_t sig_v8_value_is_string_object = 0xa766d1be9c3ebd58; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_value_is_string_object",
@@ -2522,32 +1942,12 @@
   {
     "name": "sig_v8_value_number_value",
     "normalized": "v8 value number value",
-    "value": "0xdc4039f8f61692dd",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 243,
-    "raw": "constexpr uint64_t sig_v8_value_number_value = 0xdc4039f8f61692dd; //t.me/anonteam1337"
-  },
-  {
-    "name": "sig_v8_value_number_value",
-    "normalized": "v8 value number value",
     "value": "number_value",
     "module": "",
     "context": "MFUNC",
     "source": "sdk\\panorama.h",
     "line": 58,
     "raw": "MFUNC( number_value(), double( __thiscall* )( void* ), make_offset( \"v8.dll\", sig_v8_value_number_value ) )( );"
-  },
-  {
-    "name": "sig_v8_value_to_object",
-    "normalized": "v8 value to object",
-    "value": "0x8276c837503ea52",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 244,
-    "raw": "constexpr uint64_t sig_v8_value_to_object = 0x8276c837503ea52; //t.me/anonteam1337"
   },
   {
     "name": "sig_v8_value_to_object",

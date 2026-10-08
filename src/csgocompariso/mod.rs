@@ -29,6 +29,17 @@ pub struct Record {
     pub source: String,
     pub line: usize,
     pub raw: String,
+    /// Module-relative address. The single unit addresses are compared in:
+    /// `va` is only kept for display, every cross-build comparison uses this.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rva: Option<u64>,
+    /// Absolute virtual address as the dumper saw it (module image base + rva).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub va: Option<u64>,
+    /// Other names the same entry is published under (dump aliases, or the
+    /// function name an MFUNC binding resolves a signature to).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub aliases: Vec<String>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -40,6 +51,12 @@ pub struct Candidate {
     pub confidence: u8,
     pub source: String,
     pub line: usize,
+    /// Module-relative address of the candidate (the comparison unit).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rva: Option<u64>,
+    /// Absolute VA as dumped — display only, never compared.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub va: Option<u64>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -1081,6 +1098,7 @@ fn extract_csgo(root: &Path) -> Result<Snapshot> {
         }
     }
     dedupe_snapshot(&mut snapshot);
+    merge_duplicate_records(&mut snapshot);
     Ok(snapshot)
 }
 
@@ -1102,29 +1120,76 @@ fn extract_cs2(root: &Path, errors: &mut Vec<String>) -> Snapshot {
     };
 
     let patterns = read("patterns/patterns.json");
+    // One image base per module. The dumper reports an absolute VA per row, so
+    // recover each module's base from its own rows and use it to normalise any
+    // row that only published a VA.
+    let mut image_bases: BTreeMap<String, u64> = BTreeMap::new();
     for item in patterns["patterns"].as_array().into_iter().flatten() {
-        json_record(
+        let module = item["module"].as_str().unwrap_or("");
+        if let (Some(rva), Some(va)) = (
+            item["rva"].as_u64(),
+            item["va"].as_u64().or_else(|| parse_addr(&display_json(&item["va"]))),
+        ) {
+            if va > rva && !module.is_empty() {
+                image_bases.insert(module.to_string(), va - rva);
+            }
+        }
+    }
+    for item in patterns["patterns"].as_array().into_iter().flatten() {
+        let name = item["name"].as_str().unwrap_or("");
+        let module = item["module"].as_str().unwrap_or("");
+        let rva = item["rva"]
+            .as_u64()
+            .or_else(|| parse_addr(&display_json(&item["rva"])));
+        let va = item["va"]
+            .as_u64()
+            .or_else(|| parse_addr(&display_json(&item["va"])));
+        let (rva, va) = address_pair(rva, va, image_bases.get(module).copied());
+        let aliases = item["aliases"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|alias| alias.as_str())
+            .filter(|alias| !alias.is_empty() && *alias != name)
+            .map(str::to_string)
+            .collect::<Vec<_>>();
+        // The value is the RVA, never the VA: a VA is build-specific and can
+        // never match across builds.
+        push_addr_record(
             &mut snapshot,
             "patterns",
-            item["name"].as_str().unwrap_or(""),
-            display_json(&item["rva"]),
-            item["module"].as_str().unwrap_or(""),
+            name,
+            &rva.map(|rva| rva.to_string()).unwrap_or_else(|| display_json(&item["rva"])),
+            module,
             item["prototype"].as_str().unwrap_or(""),
             "patterns/patterns.json",
+            0,
+            item["pattern"].as_str().unwrap_or(""),
+            rva,
+            va,
+            aliases,
         );
     }
 
     let offsets = read("offsets/offsets.json");
     for (module, values) in object_entries(&offsets) {
         for (name, value) in object_entries(values) {
-            json_record(
+            // `offsets.json` publishes module-relative addresses, so these are
+            // directly comparable RVAs (schemas field offsets below are not).
+            let rva = parse_addr(&display_json(value));
+            push_addr_record(
                 &mut snapshot,
                 "offsets",
                 name,
-                display_json(value),
+                &display_json(value),
                 module,
                 "",
                 "offsets/offsets.json",
+                0,
+                "",
+                rva,
+                None,
+                Vec::new(),
             );
             // Source1 exposed several subsystems as interfaces. Source2 moved
             // them to module globals; publish those globals in the interface
@@ -1139,14 +1204,19 @@ fn extract_cs2(root: &Path, errors: &mut Vec<String>) -> Snapshot {
                     | "dwCSGOInput"
                     | "dwViewRender"
             ) {
-                json_record(
+                push_addr_record(
                     &mut snapshot,
                     "interfaces",
                     name,
-                    display_json(value),
+                    &display_json(value),
                     module,
                     "Source2 global (replaces Source1 interface)",
                     "offsets/offsets.json",
+                    0,
+                    "",
+                    rva,
+                    None,
+                    Vec::new(),
                 );
             }
         }
@@ -1156,14 +1226,25 @@ fn extract_cs2(root: &Path, errors: &mut Vec<String>) -> Snapshot {
     for item in patterns["patterns"].as_array().into_iter().flatten() {
         let name = item["name"].as_str().unwrap_or("");
         if name == "pHudPanel" {
-            json_record(
+            let module = item["module"].as_str().unwrap_or("client.dll");
+            let (rva, va) = address_pair(
+                item["rva"].as_u64(),
+                item["va"].as_u64(),
+                image_bases.get(module).copied(),
+            );
+            push_addr_record(
                 &mut snapshot,
                 "interfaces",
                 name,
-                display_json(&item["rva"]),
-                item["module"].as_str().unwrap_or("client.dll"),
+                &rva.map(|rva| rva.to_string()).unwrap_or_else(|| display_json(&item["rva"])),
+                module,
                 "Source2 global (replaces Source1 HUD interface)",
                 "patterns/patterns.json",
+                0,
+                "",
+                rva,
+                va,
+                Vec::new(),
             );
         }
     }
@@ -1171,14 +1252,19 @@ fn extract_cs2(root: &Path, errors: &mut Vec<String>) -> Snapshot {
     let buttons = read("buttons.json");
     for (module, values) in object_entries(&buttons) {
         for (name, value) in object_entries(values) {
-            json_record(
+            push_addr_record(
                 &mut snapshot,
                 "buttons",
                 name,
-                display_json(value),
+                &display_json(value),
                 module,
                 "",
                 "buttons.json",
+                0,
+                "",
+                parse_addr(&display_json(value)),
+                None,
+                Vec::new(),
             );
         }
     }
@@ -1219,14 +1305,22 @@ fn extract_cs2(root: &Path, errors: &mut Vec<String>) -> Snapshot {
                     .unwrap_or_else(|| {
                         format!("{interface}::method_{}", display_json(&method["index"]))
                     });
-                json_record(
+                // The slot index identifies the method; the RVA says where the
+                // implementation landed in this build. Both matter, so keep the
+                // slot as the value and the RVA as the comparable address.
+                push_addr_record(
                     &mut snapshot,
                     "vtables",
                     &name,
-                    display_json(&method["index"]),
+                    &display_json(&method["index"]),
                     module,
                     interface,
                     "interfaces/vtables.json",
+                    0,
+                    "",
+                    method["rva"].as_u64(),
+                    None,
+                    Vec::new(),
                 );
             }
         }
@@ -1305,6 +1399,7 @@ fn extract_cs2(root: &Path, errors: &mut Vec<String>) -> Snapshot {
         );
     }
     dedupe_snapshot(&mut snapshot);
+    merge_duplicate_records(&mut snapshot);
     snapshot
 }
 
@@ -1536,7 +1631,70 @@ fn push_record(
             source: source.to_string(),
             line,
             raw: raw.to_string(),
+            rva: None,
+            va: None,
+            aliases: Vec::new(),
         });
+}
+
+/// Parse a dump address: `0x…` hex or plain decimal. Anything else (a hash,
+/// a prototype, a bit flag) yields `None` so it never enters address matching.
+fn parse_addr(value: &str) -> Option<u64> {
+    let value = value.trim();
+    let (digits, radix) = match value
+        .strip_prefix("0x")
+        .or_else(|| value.strip_prefix("0X"))
+    {
+        Some(rest) => (rest, 16),
+        None => (value, 10),
+    };
+    if digits.is_empty() || !digits.chars().all(|ch| ch.is_digit(radix)) {
+        return None;
+    }
+    u64::from_str_radix(digits, radix).ok()
+}
+
+/// The comparison unit is the RVA: a VA is meaningless across builds because
+/// every module is mapped at a different base (`client.dll` and `engine2.dll`
+/// share no base), so a raw VA comparison only ever produces false negatives.
+/// The dump carries both; prefer `rva`, and fall back to `va - image base`
+/// where only the VA is published.
+fn address_pair(rva: Option<u64>, va: Option<u64>, image_base: Option<u64>) -> (Option<u64>, Option<u64>) {
+    let base = image_base.filter(|base| *base != 0);
+    match (rva, va, base) {
+        (Some(rva), va, base) => {
+            let va = va.or_else(|| base.map(|base| base + rva));
+            (Some(rva), va)
+        }
+        (None, Some(va), Some(base)) if va > base => (Some(va - base), Some(va)),
+        (None, Some(va), _) => (None, Some(va)),
+        (None, None, _) => (None, None),
+    }
+}
+
+/// `push_record` plus the address/alias fields, for the categories whose dump
+/// output carries a module-relative address.
+#[allow(clippy::too_many_arguments)]
+fn push_addr_record(
+    snapshot: &mut Snapshot,
+    category: &str,
+    name: &str,
+    value: &str,
+    module: &str,
+    context: &str,
+    source: &str,
+    line: usize,
+    raw: &str,
+    rva: Option<u64>,
+    va: Option<u64>,
+    aliases: Vec<String>,
+) {
+    push_record(snapshot, category, name, value, module, context, source, line, raw);
+    if let Some(record) = snapshot.get_mut(category).and_then(|records| records.last_mut()) {
+        record.rva = rva;
+        record.va = va;
+        record.aliases = aliases;
+    }
 }
 
 fn json_record(
@@ -1565,6 +1723,84 @@ fn display_json(value: &Value) -> String {
         Value::Null => String::new(),
         Value::String(value) => value.clone(),
         other => other.to_string(),
+    }
+}
+
+/// Dedupe key for one record, or `None` when the row is already unique.
+///
+/// Only two Source1 categories publish the *same* logical entry under several
+/// rows, and each would otherwise match the same Source2 target once per row:
+/// a signature appears once as the obfuscated `constexpr` and again as its
+/// `MFUNC` binding, and one netvar is emitted once per access site
+/// (`CBasePlayer_m_vecViewOffset_0_`, `_1_`, `_2_`). Everything else is left
+/// alone on purpose — the same method name in two classes, or at two vtable
+/// slots, is genuinely two different entries.
+fn dedupe_key(category: &str, record: &Record) -> Option<String> {
+    match category {
+        "patterns" => Some(record.normalized.clone()),
+        "offsets" => Some(normalize_offset_name(&record.normalized)),
+        _ => None,
+    }
+}
+
+/// Fold the duplicate rows a dump emits for one logical entry into a single
+/// record. The survivor keeps the richer binding (an `MFUNC` row carries the
+/// resolved function name) and every folded name lands in `aliases`, so nothing
+/// is lost and one Source2 entry is no longer claimed by N Source1 rows.
+fn merge_duplicate_records(snapshot: &mut Snapshot) {
+    for (category, records) in snapshot.iter_mut() {
+        let mut order: Vec<String> = Vec::new();
+        let mut groups: BTreeMap<String, Vec<Record>> = BTreeMap::new();
+        let mut singles: Vec<Record> = Vec::new();
+        for record in records.drain(..) {
+            let Some(key) = dedupe_key(category, &record) else {
+                singles.push(record);
+                continue;
+            };
+            if !groups.contains_key(&key) {
+                order.push(key.clone());
+            }
+            groups.entry(key).or_default().push(record);
+        }
+        if groups.is_empty() {
+            *records = singles;
+            continue;
+        }
+        let mut merged = singles;
+        for key in order {
+            let mut group = groups.remove(&key).unwrap_or_default();
+            if group.len() == 1 {
+                merged.extend(group);
+                continue;
+            }
+            // Prefer a bound row (context set) over a bare hash/constexpr row.
+            group.sort_by_key(|record| (record.context.is_empty(), record.name.clone()));
+            let mut survivor = group.remove(0);
+            for other in group {
+                if survivor.rva.is_none() {
+                    survivor.rva = other.rva;
+                }
+                if survivor.va.is_none() {
+                    survivor.va = other.va;
+                }
+                for alias in std::iter::once(other.name.clone())
+                    .chain(other.aliases.iter().cloned())
+                    .chain(std::iter::once(other.value.clone()))
+                {
+                    // Obfuscated `0x…` hashes carry no name and no address, so
+                    // they are dropped rather than kept as aliases.
+                    let usable = !alias.is_empty()
+                        && alias != survivor.name
+                        && !alias.starts_with("0x")
+                        && !survivor.aliases.contains(&alias);
+                    if usable {
+                        survivor.aliases.push(alias);
+                    }
+                }
+            }
+            merged.push(survivor);
+        }
+        *records = merged;
     }
 }
 
@@ -1648,6 +1884,8 @@ fn compare(category: &str, csgo: &[Record], cs2: &[Record]) -> CategoryReport {
                     confidence,
                     source: target.source.clone(),
                     line: target.line,
+                    rva: target.rva,
+                    va: target.va,
                 })
                 .collect(),
         });
@@ -1668,8 +1906,27 @@ fn compare(category: &str, csgo: &[Record], cs2: &[Record]) -> CategoryReport {
     }
 }
 
+/// Address equivalence, in RVA terms. Two entries are the same symbol when
+/// they live at the same RVA of the same module; the same RVA in *another*
+/// module is a different symbol entirely, which is the whole reason the
+/// comparison cannot use absolute VAs.
+fn address_match(left: &Record, right: &Record) -> Option<u8> {
+    let (left_rva, right_rva) = (left.rva?, right.rva?);
+    if !left.module.is_empty() && !right.module.is_empty() && left.module != right.module {
+        return Some(0);
+    }
+    (left_rva == right_rva).then_some(99)
+}
+
 fn similarity(category: &str, left: &Record, right: &Record) -> u8 {
     if let Some(score) = known_equivalent(category, &left.normalized, &right.normalized) {
+        return score;
+    }
+    // Same name in a different module is not the same symbol.
+    if !left.module.is_empty() && !right.module.is_empty() && left.module != right.module {
+        return 0;
+    }
+    if let Some(score) = address_match(left, right) {
         return score;
     }
     if category == "patterns"
@@ -2139,6 +2396,26 @@ mod tests {
             source: String::new(),
             line: 0,
             raw: String::new(),
+            rva: None,
+            va: None,
+            aliases: Vec::new(),
+        }
+    }
+
+    /// Test-side helper: same fields as push_addr_record, as a Record.
+    fn addr_record(name: &str, module: &str, rva: Option<u64>, va: Option<u64>) -> Record {
+        Record {
+            name: name.into(),
+            normalized: normalize(name),
+            value: rva.map(|rva| rva.to_string()).unwrap_or_default(),
+            module: module.into(),
+            context: String::new(),
+            source: String::new(),
+            line: 0,
+            raw: String::new(),
+            rva,
+            va,
+            aliases: Vec::new(),
         }
     }
 
@@ -2146,6 +2423,76 @@ mod tests {
     fn normalizes_engine_naming_styles() {
         assert_eq!(normalize("sig_view_matrix"), "view matrix");
         assert_eq!(normalize("dwViewMatrix"), "view matrix");
+    }
+
+    #[test]
+    fn rva_is_the_comparison_unit_not_va() {
+        // Same module, equal RVA but different absolute VAs: the VA gap is a
+        // relocation artefact, not a mismatch.
+        let left = addr_record("CreateMove", "client.dll", Some(0xB64CA0), Some(0x7FFC_8A0D_0000 + 0xB64CA0));
+        let right = addr_record("CreateMove", "client.dll", Some(0xB64CA0), Some(0x7FFD_7DDC_0000 + 0xB64CA0));
+        assert_eq!(similarity("patterns", &left, &right), 99);
+        // Same name + same RVA in a *different* module is a different symbol.
+        let other = addr_record("CreateMove", "engine2.dll", Some(0xB64CA0), None);
+        assert_eq!(similarity("patterns", &left, &other), 0);
+    }
+
+    #[test]
+    fn duplicate_csgo_rows_merge_before_matching() {
+        let mut snapshot = empty_snapshot();
+        push_record(
+            &mut snapshot,
+            "patterns",
+            "sig_allocate_and_merge_bones",
+            "0xb21b578e0aaea1fb",
+            "",
+            "",
+            "misc\\offsets.h",
+            1,
+            "constexpr uint64_t sig_allocate_and_merge_bones = 0xb21b578e0aaea1fb;",
+        );
+        push_record(
+            &mut snapshot,
+            "patterns",
+            "sig_allocate_and_merge_bones",
+            "allocate_and_merge_bones",
+            "",
+            "MFUNC",
+            "sdk\\entity_classes.h",
+            2,
+            "MFUNC( allocate_and_merge_bones(), void(*)(), make_offset( \"client.dll\", sig_allocate_and_merge_bones ) )",
+        );
+        push_record(
+            &mut snapshot,
+            "offsets",
+            "CBasePlayer_m_vecViewOffset_0_",
+            "0x1",
+            "",
+            "",
+            "misc\\offsets.h",
+            3,
+            "constexpr uint64_t CBasePlayer_m_vecViewOffset_0_ = 0x1;",
+        );
+        push_record(
+            &mut snapshot,
+            "offsets",
+            "CBasePlayer_m_vecViewOffset_2_",
+            "0x1",
+            "",
+            "",
+            "misc\\offsets.h",
+            4,
+            "constexpr uint64_t CBasePlayer_m_vecViewOffset_2_ = 0x1;",
+        );
+        merge_duplicate_records(&mut snapshot);
+        assert_eq!(snapshot["patterns"].len(), 1);
+        // The bound row wins: it names the function the signature resolves to,
+        // which is the only part of an obfuscated Source1 signature that means
+        // anything. The opaque hash is dropped rather than kept as an alias.
+        assert_eq!(snapshot["patterns"][0].context, "MFUNC");
+        assert_eq!(snapshot["patterns"][0].value, "allocate_and_merge_bones");
+        assert!(snapshot["patterns"][0].aliases.is_empty());
+        assert_eq!(snapshot["offsets"].len(), 1);
     }
 
     #[test]
@@ -2199,13 +2546,20 @@ mod tests {
         fs::remove_dir_all(root).unwrap();
     }
 
+    // Full-refresh integration test: runs the real pipeline (CSGO crawl +
+    // release dump read + RVA/VA invariant check). Too slow for the default
+    // suite — run explicitly with:
+    //   cargo test --release -- --ignored refresh_regenerates_comparison
     #[test]
+    #[ignore]
     fn refresh_regenerates_comparison() {
         let project_root =
             Path::new(r"D:\projetos\abandonados\cheats\CHEATS\RAGE\cs2-universal-offsets");
-        let include = project_root.join("include");
+        // The release dump, never a stale `include/` beside the crate root:
+        // comparing against an old dump is what made the RVAs wrong.
+        let include = project_root.join("target/release/include");
         if !include.join("manifest.json").is_file() {
-            eprintln!("skipping: include/manifest.json missing");
+            eprintln!("skipping: target/release/include/manifest.json missing");
             return;
         }
         let path = refresh(project_root, &include).expect("refresh");
@@ -2220,6 +2574,44 @@ mod tests {
             report.errors
         );
         assert!(report.categories["vtables"].csgo_count > 1000);
+
+        // Every compared address must be an RVA, never the dumped VA: a VA is
+        // build-specific and can never match anything.
+        let dump = fs::read_to_string(include.join("patterns/patterns.json")).unwrap();
+        let dump: Value = serde_json::from_str(&dump).unwrap();
+        let mut bases: BTreeMap<String, u64> = BTreeMap::new();
+        for item in dump["patterns"].as_array().into_iter().flatten() {
+            let (module, rva, va) = (
+                item["module"].as_str().unwrap_or(""),
+                item["rva"].as_u64().unwrap_or(0),
+                item["va"].as_u64().unwrap_or(0),
+            );
+            if module.is_empty() || rva == 0 || va <= rva {
+                continue;
+            }
+            let base = va - rva;
+            if let Some(previous) = bases.insert(module.to_string(), base) {
+                assert_eq!(previous, base, "{module} has two image bases");
+            }
+        }
+        assert!(!bases.is_empty(), "no image bases recovered from the dump");
+        for candidate in report.categories["patterns"]
+            .rows
+            .iter()
+            .flat_map(|row| row.candidates.iter())
+        {
+            let rva = candidate.rva.expect("pattern candidate without an RVA");
+            assert!(
+                rva < 0x1_0000_0000,
+                "{} carries a VA where an RVA is required: {rva:#x}",
+                candidate.name
+            );
+            let base = bases
+                .get(&candidate.module)
+                .copied()
+                .unwrap_or_else(|| panic!("no image base for {}", candidate.module));
+            assert_eq!(candidate.va, Some(base + rva), "{} va/rva disagree", candidate.name);
+        }
     }
 
     #[test]

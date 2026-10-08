@@ -7,27 +7,11 @@
     "context": "",
     "source": "misc\\offsets.h",
     "line": 598,
-    "raw": "constexpr uint64_t CBasePlayer_m_vecViewOffset_0_ = 0xe454c0521bc4b4e6; //t.me/anonteam1337"
-  },
-  {
-    "name": "CBasePlayer_m_vecViewOffset_1_",
-    "normalized": "cbase player m vec view offset 1",
-    "value": "0x4e166988c46fc684",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 599,
-    "raw": "constexpr uint64_t CBasePlayer_m_vecViewOffset_1_ = 0x4e166988c46fc684; //t.me/anonteam1337"
-  },
-  {
-    "name": "CBasePlayer_m_vecViewOffset_2_",
-    "normalized": "cbase player m vec view offset 2",
-    "value": "0xbc73739b4bcbb982",
-    "module": "",
-    "context": "",
-    "source": "misc\\offsets.h",
-    "line": 600,
-    "raw": "constexpr uint64_t CBasePlayer_m_vecViewOffset_2_ = 0xbc73739b4bcbb982; //t.me/anonteam1337"
+    "raw": "constexpr uint64_t CBasePlayer_m_vecViewOffset_0_ = 0xe454c0521bc4b4e6; //t.me/anonteam1337",
+    "aliases": [
+      "CBasePlayer_m_vecViewOffset_1_",
+      "CBasePlayer_m_vecViewOffset_2_"
+    ]
   },
   {
     "name": "CBaseViewModel_m_bShouldIgnoreOffsetAndAccuracy",
