@@ -17,21 +17,51 @@ pub type ButtonMap = BTreeMap<String, umem>;
 pub type BindNames = Vec<String>;
 
 /// Input-event name table (current DLLs, python-located): 24 qword pointers
-/// at client.dll RVA 0x1C98E70 (names in .rdata, same 24-name order).
+/// at client.dll (names in .rdata, same 24-name order).
 /// Consumers sub_180D04CF0 / sub_180D04E50 validate +/-input-event names
 /// (V_stricmp_fast loop). 10 of the 24 are NOT KeyButtons
 /// (turnup/turndown/moveup/movedown/klook/strafe/yaw/pitch/forwardback/
 /// rightleft): registered into an interface, no +0x88 chain and no state
 /// field, so the KeyButton walker cannot see them by design.
+///
+/// The table RVA moves with every client.dll update (0x1C98E70 on the
+/// 2026-10-06 DLL, 0x1C95860 on the 2026-10-08 one), so it is re-derived
+/// here from the same `lea rdi,[rip+..]` reference the pattern database
+/// scans (`input_event_name_table`, RIPREL_3). A hardcoded RVA silently
+/// lands on unrelated data and the empty-guard below trips.
 pub fn bind_names<P: Process + MemoryView>(process: &mut P) -> Result<BindNames> {
-    const NAME_TABLE_RVA: u64 = 0x1C98E70;
+    /// Fallback when the signature scan finds nothing (never trusted blindly).
+    const NAME_TABLE_RVA: u64 = 0x1C95860;
     const NAME_TABLE_COUNT: u64 = 24;
 
     let module = process.module_by_name("client.dll")?;
     let mut out = BindNames::new();
 
+    // Re-anchor by signature on the module image, then rip-resolve the table.
+    let table_rva = {
+        let buf = process
+            .read_raw(module.base, module.size as _)
+            .data_part()?;
+        let view = PeView::from_bytes(&buf)?;
+        let mut save = [0; 2];
+        if view
+            .scanner()
+            .finds_code(pattern!("488D3D${'} 660F1F440000 488B37"), &mut save)
+            && save[1] != 0
+        {
+            debug!("input-event name table at RVA {:#X}", save[1]);
+            save[1] as u64
+        } else {
+            debug!(
+                "name-table signature not found; falling back to RVA {:#X}",
+                NAME_TABLE_RVA
+            );
+            NAME_TABLE_RVA
+        }
+    };
+
     for i in 0..NAME_TABLE_COUNT {
-        let addr = match process.read_addr64(module.base + NAME_TABLE_RVA + i * 8) {
+        let addr = match process.read_addr64(module.base + table_rva + i * 8) {
             Ok(a) if !a.is_null() => a,
             _ => continue,
         };
@@ -47,7 +77,7 @@ pub fn bind_names<P: Process + MemoryView>(process: &mut P) -> Result<BindNames>
     if out.is_empty() {
         bail!(
             "input-event name table looks empty (RVA {:#X})",
-            NAME_TABLE_RVA
+            table_rva
         );
     }
 

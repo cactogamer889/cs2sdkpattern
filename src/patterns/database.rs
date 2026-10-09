@@ -1033,8 +1033,9 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     // Input-event KeyButton linked-list walker (sub_180B7253B): loads the
     // static list head, walks node->next (+0x88) and indexes each node's
     // state dword (+0x30).  RIPREL resolves to the head global; verified
-    // byte-exact on current client.dll (python, 2026-10-06, n=1 @0xB72559,
-    // head RVA 0x255D330).  This is the state accessor every KeyButton row
+    // byte-exact on current client.dll (python, 2026-10-09, n=1 @0xB71899,
+    // head RVA 0x2557B98 on the 2026-10-08 DLL; @0xB72559 / 0x255D330 before
+    // the update).  This is the state accessor every KeyButton row
     // in buttons.json points at.
     Pattern {
         name: "button_list_walker",
@@ -1047,8 +1048,10 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     // Input-event name table reference (sub_180D044xx, the V_stricmp_fast
     // `-`-prefix loop that validates +/-input-event names): lea rdi,[rip+..]
     // -> the 24-qword name-pointer table.  RIPREL resolves to the table;
-    // verified byte-exact on current client.dll (python, 2026-10-06,
-    // n=1 @0xD04513, table RVA 0x1C98E70).
+    // verified byte-exact on current client.dll (python, 2026-10-09, n=1
+    // @0xD04013, table RVA 0x1C95860 on the 2026-10-08 DLL; @0xD04513 /
+    // 0x1C98E70 before the update — the table RVA moves every update, which
+    // is why analysis::buttons::bind_names re-anchors on this signature).
     Pattern {
         name: "input_event_name_table",
         module: "client.dll",
