@@ -1,5 +1,5 @@
 {
-  "generated_at": 1791425119,
+  "generated_at": 1791565990,
   "csgo_root": "D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\sources/CSGO/fatality-source-fixed",
   "cs2_root": "D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\cs2-universal-offsets\\target/release/include",
   "errors": [],
@@ -54,23 +54,21 @@
           "candidates": [
             {
               "name": "attack",
-              "value": "35856336",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831504,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35856336
+              "line": 0
             },
             {
               "name": "attack2",
-              "value": "35856480",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831648,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 55,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35856480
+              "line": 0
             }
           ]
         },
@@ -89,23 +87,21 @@
           "candidates": [
             {
               "name": "attack2",
-              "value": "35856480",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831648,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35856480
+              "line": 0
             },
             {
               "name": "attack",
-              "value": "35856336",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831504,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 55,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35856336
+              "line": 0
             }
           ]
         },
@@ -124,13 +120,12 @@
           "candidates": [
             {
               "name": "back",
-              "value": "35857056",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832224,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35857056
+              "line": 0
             }
           ]
         },
@@ -177,13 +172,12 @@
           "candidates": [
             {
               "name": "duck",
-              "value": "35857776",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832944,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35857776
+              "line": 0
             }
           ]
         },
@@ -202,13 +196,12 @@
           "candidates": [
             {
               "name": "forward",
-              "value": "35856912",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832080,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35856912
+              "line": 0
             }
           ]
         },
@@ -227,13 +220,12 @@
           "candidates": [
             {
               "name": "jump",
-              "value": "35857632",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832800,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35857632
+              "line": 0
             }
           ]
         },
@@ -252,13 +244,12 @@
           "candidates": [
             {
               "name": "left",
-              "value": "35857200",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832368,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35857200
+              "line": 0
             }
           ]
         },
@@ -291,23 +282,21 @@
           "candidates": [
             {
               "name": "right",
-              "value": "35857344",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832512,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35857344
+              "line": 0
             },
             {
               "name": "turnright",
-              "value": "35856768",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831936,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35856768
+              "line": 0
             }
           ]
         },
@@ -326,13 +315,12 @@
           "candidates": [
             {
               "name": "reload",
-              "value": "35856192",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831360,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35856192
+              "line": 0
             }
           ]
         },
@@ -351,23 +339,21 @@
           "candidates": [
             {
               "name": "right",
-              "value": "35857344",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832512,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35857344
+              "line": 0
             },
             {
               "name": "turnright",
-              "value": "35856768",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831936,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35856768
+              "line": 0
             }
           ]
         },
@@ -428,13 +414,12 @@
           "candidates": [
             {
               "name": "use",
-              "value": "35857488",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832656,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 35857488
+              "line": 0
             }
           ]
         },
@@ -495,13 +480,12 @@
           "candidates": [
             {
               "name": "zoom",
-              "value": "39288816",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":39265008,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
               "source": "buttons.json",
-              "line": 0,
-              "rva": 39288816
+              "line": 0
             }
           ]
         }
@@ -1095,7 +1079,7 @@
           "candidates": [
             {
               "name": "ff_damage_reduction_bullets",
-              "value": "0",
+              "value": "0.33",
               "module": "",
               "context": "convars",
               "confidence": 100,
@@ -1104,7 +1088,7 @@
             },
             {
               "name": "ff_damage_reduction_other",
-              "value": "0",
+              "value": "0.4",
               "module": "",
               "context": "convars",
               "confidence": 65,
@@ -1113,7 +1097,7 @@
             },
             {
               "name": "ff_damage_reduction_grenade",
-              "value": "0",
+              "value": "0.85",
               "module": "",
               "context": "convars",
               "confidence": 63,
@@ -1263,7 +1247,7 @@
           "candidates": [
             {
               "name": "game_mode",
-              "value": "0",
+              "value": "1",
               "module": "",
               "context": "convars",
               "confidence": 100,
@@ -1314,7 +1298,7 @@
             },
             {
               "name": "game_mode",
-              "value": "0",
+              "value": "1",
               "module": "",
               "context": "convars",
               "confidence": 51,
@@ -1572,7 +1556,7 @@
             },
             {
               "name": "mp_freezetime",
-              "value": "5",
+              "value": "15",
               "module": "",
               "context": "convars",
               "confidence": 43,
@@ -1581,7 +1565,7 @@
             },
             {
               "name": "mp_roundtime",
-              "value": "3",
+              "value": "1.92",
               "module": "",
               "context": "convars",
               "confidence": 43,
@@ -1605,7 +1589,7 @@
           "candidates": [
             {
               "name": "mp_solid_teammates",
-              "value": "2",
+              "value": "1",
               "module": "",
               "context": "convars",
               "confidence": 100,
@@ -3067,7 +3051,7 @@
     },
     "interfaces": {
       "csgo_count": 42,
-      "cs2_count": 8790,
+      "cs2_count": 8750,
       "exact": 2,
       "similar": 38,
       "missing": 2,
@@ -3105,7 +3089,7 @@
             },
             {
               "name": "MLEvent",
-              "value": "17",
+              "value": "19",
               "module": "client.dll",
               "context": "MLEvent",
               "confidence": 37,
@@ -3288,7 +3272,7 @@
           "candidates": [
             {
               "name": "CNETMsg_DebugOverlay",
-              "value": "19",
+              "value": "17",
               "module": "client.dll",
               "context": "CNETMsg_DebugOverlay",
               "confidence": 56,
@@ -3471,13 +3455,13 @@
           "candidates": [
             {
               "name": "dwEntityList",
-              "value": "0x2717828",
+              "value": "0x2711598",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 interface)",
               "confidence": 98,
               "source": "offsets/offsets.json",
               "line": 0,
-              "rva": 40990760
+              "rva": 40965528
             },
             {
               "name": "IEntityListener",
@@ -3640,13 +3624,13 @@
           "candidates": [
             {
               "name": "dwGameRules",
-              "value": "0x1BB2E80",
+              "value": "0x1BADC90",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 interface)",
               "confidence": 96,
               "source": "offsets/offsets.json",
               "line": 0,
-              "rva": 29044352
+              "rva": 29023376
             },
             {
               "name": "C_GameRulesProxy",
@@ -3683,13 +3667,13 @@
           "candidates": [
             {
               "name": "dwGlobalVars",
-              "value": "0x222DE98",
+              "value": "0x2228090",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 interface)",
               "confidence": 98,
               "source": "offsets/offsets.json",
               "line": 0,
-              "rva": 35839640
+              "rva": 35815568
             },
             {
               "name": "CGlobalState",
@@ -3717,13 +3701,13 @@
           "candidates": [
             {
               "name": "dwGlowManager",
-              "value": "0x255EE60",
+              "value": "0x2558BA0",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 interface)",
               "confidence": 96,
               "source": "offsets/offsets.json",
               "line": 0,
-              "rva": 39186016
+              "rva": 39160736
             },
             {
               "name": "CGlowManager",
@@ -3826,14 +3810,14 @@
           "candidates": [
             {
               "name": "pHudPanel",
-              "value": "39661432",
+              "value": "39637264",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 HUD interface)",
               "confidence": 96,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 39661432,
-              "va": 140722664255352
+              "rva": 39637264,
+              "va": 140704308449552
             }
           ]
         },
@@ -3870,13 +3854,13 @@
             },
             {
               "name": "dwCSGOInput",
-              "value": "0x2578160",
+              "value": "0x2572460",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 interface)",
               "confidence": 36,
               "source": "offsets/offsets.json",
               "line": 0,
-              "rva": 39289184
+              "rva": 39265376
             }
           ]
         },
@@ -4161,13 +4145,13 @@
             },
             {
               "name": "dwViewRender",
-              "value": "0x2568968",
+              "value": "0x2562698",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 interface)",
               "confidence": 51,
               "source": "offsets/offsets.json",
               "line": 0,
-              "rva": 39225704
+              "rva": 39200408
             }
           ]
         },
@@ -4237,14 +4221,14 @@
             },
             {
               "name": "pHudPanel",
-              "value": "39661432",
+              "value": "39637264",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 HUD interface)",
               "confidence": 38,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 39661432,
-              "va": 140722664255352
+              "rva": 39637264,
+              "va": 140704308449552
             },
             {
               "name": "CTexturePanel",
@@ -4356,13 +4340,13 @@
           "candidates": [
             {
               "name": "dwPrediction",
-              "value": "0x2562710",
+              "value": "0x255C2D0",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 interface)",
               "confidence": 100,
               "source": "offsets/offsets.json",
               "line": 0,
-              "rva": 39200528
+              "rva": 39174864
             },
             {
               "name": "Source2ClientPrediction001",
@@ -4399,13 +4383,13 @@
           "candidates": [
             {
               "name": "dwViewRender",
-              "value": "0x2568968",
+              "value": "0x2562698",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 interface)",
               "confidence": 92,
               "source": "offsets/offsets.json",
               "line": 0,
-              "rva": 39225704
+              "rva": 39200408
             },
             {
               "name": "RenderService_001",
@@ -4451,19 +4435,19 @@
             },
             {
               "name": "CDemoStringTables",
-              "value": "19",
-              "module": "client.dll",
+              "value": "17",
+              "module": "server.dll",
               "context": "CDemoStringTables",
               "confidence": 61,
               "source": "interfaces/vtables.json",
               "line": 0
             },
             {
-              "name": "CGameNetworkStringTables",
-              "value": "4",
+              "name": "CDemoStringTables",
+              "value": "21",
               "module": "client.dll",
-              "context": "CGameNetworkStringTables",
-              "confidence": 43,
+              "context": "CDemoStringTables",
+              "confidence": 61,
               "source": "interfaces/vtables.json",
               "line": 0
             }
@@ -4502,13 +4486,13 @@
             },
             {
               "name": "dwViewRender",
-              "value": "0x2568968",
+              "value": "0x2562698",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 interface)",
               "confidence": 43,
               "source": "offsets/offsets.json",
               "line": 0,
-              "rva": 39225704
+              "rva": 39200408
             }
           ]
         },
@@ -4574,13 +4558,13 @@
           "candidates": [
             {
               "name": "dwViewRender",
-              "value": "0x2568968",
+              "value": "0x2562698",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 interface)",
               "confidence": 100,
               "source": "offsets/offsets.json",
               "line": 0,
-              "rva": 39225704
+              "rva": 39200408
             },
             {
               "name": "RenderService_001",
@@ -4617,13 +4601,13 @@
           "candidates": [
             {
               "name": "dwViewRender",
-              "value": "0x2568968",
+              "value": "0x2562698",
               "module": "client.dll",
               "context": "Source2 global (replaces Source1 interface)",
               "confidence": 58,
               "source": "offsets/offsets.json",
               "line": 0,
-              "rva": 39225704
+              "rva": 39200408
             },
             {
               "name": "CViewRender",
@@ -4798,7 +4782,7 @@
     },
     "patterns": {
       "csgo_count": 201,
-      "cs2_count": 899,
+      "cs2_count": 898,
       "exact": 3,
       "similar": 93,
       "missing": 105,
@@ -4895,7 +4879,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 867104,
-              "va": 140726935042848
+              "va": 140704723122976
             }
           ]
         },
@@ -4928,14 +4912,14 @@
           "candidates": [
             {
               "name": "AG2DefSet",
-              "value": "9622672",
+              "value": "9618416",
               "module": "client.dll",
               "context": "",
               "confidence": 41,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9622672,
-              "va": 140722634216592
+              "rva": 9618416,
+              "va": 140704278430704
             }
           ]
         },
@@ -4954,36 +4938,36 @@
           "candidates": [
             {
               "name": "GetAnimLayers",
-              "value": "9634512",
+              "value": "9630256",
               "module": "client.dll",
               "context": "",
               "confidence": 64,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9634512,
-              "va": 140722634228432
+              "rva": 9630256,
+              "va": 140704278442544
             },
             {
               "name": "SetAnimLayers",
-              "value": "9636800",
+              "value": "9632544",
               "module": "client.dll",
               "context": "",
               "confidence": 64,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9636800,
-              "va": 140722634230720
+              "rva": 9632544,
+              "va": 140704278444832
             },
             {
               "name": "AnimLayerWorker",
-              "value": "24628480",
+              "value": "24608656",
               "module": "client.dll",
               "context": "",
               "confidence": 44,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 24628480,
-              "va": 140722649222400
+              "rva": 24608656,
+              "va": 140704293420944
             }
           ]
         },
@@ -5002,36 +4986,36 @@
           "candidates": [
             {
               "name": "AnimTickUpdate",
-              "value": "3517456",
+              "value": "3517248",
               "module": "client.dll",
               "context": "void __fastcall AnimTickUpdate(__int64 a1, unsigned int a2)",
               "confidence": 38,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 3517456,
-              "va": 140722628111376
+              "rva": 3517248,
+              "va": 140704272329536
             },
             {
               "name": "AnimFlagSetCE",
-              "value": "9786640",
+              "value": "9782384",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9786640,
-              "va": 140722634380560
+              "rva": 9782384,
+              "va": 140704278594672
             },
             {
               "name": "prediction_state",
-              "value": "39095232",
+              "value": "39069992",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 39095232,
-              "va": 140722663689152
+              "rva": 39069992,
+              "va": 140704307882280
             }
           ]
         },
@@ -5057,7 +5041,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2214928,
-              "va": 140730549324816
+              "va": 140704874220560
             }
           ]
         },
@@ -5139,7 +5123,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2356482,
-              "va": 140730549466370
+              "va": 140704874362114
             }
           ]
         },
@@ -5172,25 +5156,25 @@
           "candidates": [
             {
               "name": "OnVoteResult",
-              "value": "15537248",
+              "value": "15535984",
               "module": "client.dll",
               "context": "void __fastcall OnVoteResult(__int64 a1, int a2, const char *a3, int a4, __int64 a5)",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 15537248,
-              "va": 140722640131168
+              "rva": 15535984,
+              "va": 140704284348272
             },
             {
               "name": "CreateMovePre",
-              "value": "11950880",
+              "value": "11947616",
               "module": "client.dll",
               "context": "",
               "confidence": 35,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11950880,
-              "va": 140722636544800
+              "rva": 11947616,
+              "va": 140704280759904
             }
           ]
         },
@@ -5216,7 +5200,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 410320,
-              "va": 140730547520208
+              "va": 140704872415952
             }
           ]
         },
@@ -5235,25 +5219,25 @@
           "candidates": [
             {
               "name": "hud_death_notice_clear",
-              "value": "15173744",
+              "value": "15172464",
               "module": "client.dll",
               "context": "",
               "confidence": 94,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 15173744,
-              "va": 140722639767664
+              "rva": 15172464,
+              "va": 140704283984752
             },
             {
               "name": "ClearHUDWeaponIcon",
-              "value": "15368944",
+              "value": "15367664",
               "module": "client.dll",
               "context": "__int64 __fastcall ClearHUDWeaponIcon(__int64 a1, int a2, __int64 a3)",
               "confidence": 42,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 15368944,
-              "va": 140722639962864
+              "rva": 15367664,
+              "va": 140704284179952
             }
           ]
         },
@@ -5272,14 +5256,14 @@
           "candidates": [
             {
               "name": "ClearHUDWeaponIcon",
-              "value": "15368944",
+              "value": "15367664",
               "module": "client.dll",
               "context": "__int64 __fastcall ClearHUDWeaponIcon(__int64 a1, int a2, __int64 a3)",
               "confidence": 98,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 15368944,
-              "va": 140722639962864
+              "rva": 15367664,
+              "va": 140704284179952
             }
           ]
         },
@@ -5298,14 +5282,14 @@
           "candidates": [
             {
               "name": "SetPlayerModel",
-              "value": "8248857",
+              "value": "8244457",
               "module": "client.dll",
               "context": "void __fastcall SetPlayerModel(__int64 a1, const char *a2)",
               "confidence": 68,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8248857,
-              "va": 140722632842777
+              "rva": 8244457,
+              "va": 140704277056745
             },
             {
               "name": "ClientSidePredict",
@@ -5316,18 +5300,18 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 415200,
-              "va": 140730547525088
+              "va": 140704872420832
             },
             {
               "name": "Client_DispatchSpawn",
-              "value": "22981216",
+              "value": "22961744",
               "module": "client.dll",
               "context": "__int64 __fastcall Client_DispatchSpawn(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)",
               "confidence": 35,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 22981216,
-              "va": 140722647575136
+              "rva": 22961744,
+              "va": 140704291774032
             }
           ]
         },
@@ -5346,25 +5330,25 @@
           "candidates": [
             {
               "name": "CreateEconItemView",
-              "value": "18161440",
+              "value": "18149168",
               "module": "client.dll",
               "context": "__int64 __fastcall CreateEconItemView(__int64 a1, unsigned __int16 a2, unsigned int a3, unsigned __int8 a4, char a5)",
               "confidence": 63,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18161440,
-              "va": 140722642755360
+              "rva": 18149168,
+              "va": 140704286961456
             },
             {
               "name": "GetEconItemSystem",
-              "value": "18458448",
+              "value": "18440400",
               "module": "client.dll",
               "context": "__int64 GetEconItemSystem()",
               "confidence": 47,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18458448,
-              "va": 140722643052368
+              "rva": 18440400,
+              "va": 140704287252688
             },
             {
               "name": "GetResourceView",
@@ -5375,7 +5359,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 100272,
-              "va": 140730532661168
+              "va": 140704855656368
             }
           ]
         },
@@ -5394,14 +5378,14 @@
           "candidates": [
             {
               "name": "SetCollisionBounds",
-              "value": "8922256",
+              "value": "8917888",
               "module": "client.dll",
               "context": "__int64 __fastcall SetCollisionBounds(__int64 a1, __int64 *a2)",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8922256,
-              "va": 140722633516176
+              "rva": 8917888,
+              "va": 140704277730176
             }
           ]
         },
@@ -5434,36 +5418,36 @@
           "candidates": [
             {
               "name": "GetCommandContext",
-              "value": "9527040",
+              "value": "9530736",
               "module": "client.dll",
               "context": "",
               "confidence": 67,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9527040,
-              "va": 140722634120960
+              "rva": 9530736,
+              "va": 140704278343024
             },
             {
               "name": "CommandCloseOut",
-              "value": "11978432",
+              "value": "11975168",
               "module": "client.dll",
               "context": "",
               "confidence": 48,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11978432,
-              "va": 140722636572352
+              "rva": 11975168,
+              "va": 140704280787456
             },
             {
               "name": "CCSPlayer_RunCommand_Context",
-              "value": "10954432",
+              "value": "10951072",
               "module": "client.dll",
               "context": "void __fastcall CCSPlayer_RunCommand_Context(__int64 a1, __int64 a2)",
               "confidence": 46,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10954432,
-              "va": 140722635548352
+              "rva": 10951072,
+              "va": 140704279763360
             }
           ]
         },
@@ -5482,25 +5466,25 @@
           "candidates": [
             {
               "name": "ConstructInput",
-              "value": "13638416",
+              "value": "13637136",
               "module": "client.dll",
               "context": "",
               "confidence": 55,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 13638416,
-              "va": 140722638232336
+              "rva": 13637136,
+              "va": 140704282449424
             },
             {
               "name": "ConstructInputData",
-              "value": "14323056",
+              "value": "14321776",
               "module": "client.dll",
               "context": "",
               "confidence": 45,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 14323056,
-              "va": 140722638916976
+              "rva": 14321776,
+              "va": 140704283134064
             }
           ]
         },
@@ -5519,36 +5503,36 @@
           "candidates": [
             {
               "name": "CreateEconItemView",
-              "value": "18161440",
+              "value": "18149168",
               "module": "client.dll",
               "context": "__int64 __fastcall CreateEconItemView(__int64 a1, unsigned __int16 a2, unsigned int a3, unsigned __int8 a4, char a5)",
               "confidence": 68,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18161440,
-              "va": 140722642755360
+              "rva": 18149168,
+              "va": 140704286961456
             },
             {
               "name": "CreateSOSubclassEconItem",
-              "value": "17658256",
+              "value": "17656992",
               "module": "client.dll",
               "context": "",
               "confidence": 57,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 17658256,
-              "va": 140722642252176
+              "rva": 17656992,
+              "va": 140704286469280
             },
             {
               "name": "CreateMove",
-              "value": "11950880",
+              "value": "11947616",
               "module": "client.dll",
               "context": "bool __fastcall CreateMove(void* pthis, int nSlot, float flInputSampleTime, bool bActive)",
               "confidence": 42,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11950880,
-              "va": 140722636544800
+              "rva": 11947616,
+              "va": 140704280759904
             }
           ]
         },
@@ -5651,14 +5635,14 @@
           "candidates": [
             {
               "name": "hud_death_notice_clear",
-              "value": "15173744",
+              "value": "15172464",
               "module": "client.dll",
               "context": "",
               "confidence": 82,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 15173744,
-              "va": 140722639767664
+              "rva": 15172464,
+              "va": 140704283984752
             }
           ]
         },
@@ -5691,14 +5675,14 @@
           "candidates": [
             {
               "name": "UpdatePostProcessing",
-              "value": "16725088",
+              "value": "16723824",
               "module": "client.dll",
               "context": "void __fastcall UpdatePostProcessing(__int64 a1, _BYTE *a2)",
               "confidence": 95,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 16725088,
-              "va": 140722641319008
+              "rva": 16723824,
+              "va": 140704285536112
             },
             {
               "name": "DisablePvsAccessor",
@@ -5709,7 +5693,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2356482,
-              "va": 140730549466370
+              "va": 140704874362114
             }
           ]
         },
@@ -5742,36 +5726,36 @@
           "candidates": [
             {
               "name": "pEconItemSystem",
-              "value": "39784640",
+              "value": "39759464",
               "module": "client.dll",
               "context": "",
               "confidence": 42,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 39784640,
-              "va": 140722664378560
+              "rva": 39759464,
+              "va": 140704308571752
             },
             {
               "name": "EconItemViewSetAttribute",
-              "value": "18480208",
+              "value": "18462160",
               "module": "client.dll",
               "context": "__int64 __fastcall EconItemViewSetAttribute(__int64 a1)",
               "confidence": 40,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18480208,
-              "va": 140722643074128
+              "rva": 18462160,
+              "va": 140704287274448
             },
             {
               "name": "C_EconItemView_SetAttribute",
-              "value": "18480208",
+              "value": "18462160",
               "module": "client.dll",
               "context": "void __fastcall C_EconItemView_SetAttribute(__int64 a1)",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18480208,
-              "va": 140722643074128
+              "rva": 18462160,
+              "va": 140704287274448
             }
           ]
         },
@@ -5790,36 +5774,36 @@
           "candidates": [
             {
               "name": "GetEconItemSystem",
-              "value": "18458448",
+              "value": "18440400",
               "module": "client.dll",
               "context": "__int64 GetEconItemSystem()",
               "confidence": 96,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18458448,
-              "va": 140722643052368
+              "rva": 18440400,
+              "va": 140704287252688
             },
             {
               "name": "pEconItemSystem",
-              "value": "39784640",
+              "value": "39759464",
               "module": "client.dll",
               "context": "",
               "confidence": 76,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 39784640,
-              "va": 140722664378560
+              "rva": 39759464,
+              "va": 140704308571752
             },
             {
               "name": "pEntitySystem",
-              "value": "37455984",
+              "value": "37430600",
               "module": "client.dll",
               "context": "",
               "confidence": 45,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 37455984,
-              "va": 140722662049904
+              "rva": 37430600,
+              "va": 140704306242888
             }
           ]
         },
@@ -5838,14 +5822,14 @@
           "candidates": [
             {
               "name": "EmitPanoramaSound",
-              "value": "12620048",
+              "value": "12616784",
               "module": "client.dll",
               "context": "",
               "confidence": 50,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 12620048,
-              "va": 140722637213968
+              "rva": 12616784,
+              "va": 140704281429072
             },
             {
               "name": "play_sound",
@@ -5856,18 +5840,18 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2018032,
-              "va": 140730431949552
+              "va": 140704791579376
             },
             {
               "name": "EmitSoundByHandle",
-              "value": "12619456",
+              "value": "12616192",
               "module": "client.dll",
               "context": "__int64 __fastcall EmitSoundByHandle(__int64 a1, int a2, int a3, __int64 a4)",
               "confidence": 45,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 12619456,
-              "va": 140722637213376
+              "rva": 12616192,
+              "va": 140704281428480
             }
           ]
         },
@@ -5913,26 +5897,15 @@
           "status": "similar",
           "candidates": [
             {
-              "name": "GloveApply_PerTick",
-              "value": "12996864",
-              "module": "client.dll",
-              "context": "void __fastcall GloveApply_PerTick(__int64 a1)",
-              "confidence": 86,
-              "source": "patterns/patterns.json",
-              "line": 0,
-              "rva": 12996864,
-              "va": 140722637590784
-            },
-            {
               "name": "SetupMove",
-              "value": "14479200",
+              "value": "14477920",
               "module": "client.dll",
               "context": "__int64 __fastcall SetupMove(__int64 a1, int *a2)",
               "confidence": 35,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 14479200,
-              "va": 140722639073120
+              "rva": 14477920,
+              "va": 140704283290208
             }
           ]
         },
@@ -5965,25 +5938,25 @@
           "candidates": [
             {
               "name": "FindHudElement",
-              "value": "15196016",
+              "value": "15194736",
               "module": "client.dll",
               "context": "",
               "confidence": 92,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 15196016,
-              "va": 140722639789936
+              "rva": 15194736,
+              "va": 140704284007024
             },
             {
               "name": "FindUseEntity",
-              "value": "11258144",
+              "value": "11255872",
               "module": "server.dll",
               "context": "",
               "confidence": 45,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11258144,
-              "va": 140726726281504
+              "rva": 11255872,
+              "va": 140704323715136
             },
             {
               "name": "FindParameter",
@@ -5994,7 +5967,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 71600,
-              "va": 140730526603184
+              "va": 140704847108016
             }
           ]
         },
@@ -6020,18 +5993,18 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 71600,
-              "va": 140730526603184
+              "va": 140704847108016
             },
             {
               "name": "FindSOCache",
-              "value": "26969744",
+              "value": "26949920",
               "module": "client.dll",
               "context": "__int64 __fastcall FindSOCache(__int64 a1, int *a2, __int64 a3, __int64 a4)",
               "confidence": 35,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 26969744,
-              "va": 140722651563664
+              "rva": 26949920,
+              "va": 140704295762208
             }
           ]
         },
@@ -6050,14 +6023,14 @@
           "candidates": [
             {
               "name": "FlashOverlay",
-              "value": "10452640",
+              "value": "10449120",
               "module": "client.dll",
               "context": "void __fastcall FlashOverlay(__int64 a1, int a2)",
               "confidence": 43,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10452640,
-              "va": 140722635046560
+              "rva": 10449120,
+              "va": 140704279261408
             }
           ]
         },
@@ -6090,36 +6063,36 @@
           "candidates": [
             {
               "name": "GetSessionSettings",
-              "value": "16586976",
+              "value": "16585712",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 16586976,
-              "va": 140722641180896
+              "rva": 16585712,
+              "va": 140704285398000
             },
             {
               "name": "UpdateSessionSettings",
-              "value": "16758032",
+              "value": "16756768",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 16758032,
-              "va": 140722641351952
+              "rva": 16756768,
+              "va": 140704285569056
             },
             {
               "name": "game_event_get_int",
-              "value": "11471168",
+              "value": "11467904",
               "module": "client.dll",
               "context": "",
               "confidence": 38,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11471168,
-              "va": 140722636065088
+              "rva": 11467904,
+              "va": 140704280280192
             }
           ]
         },
@@ -6138,14 +6111,14 @@
           "candidates": [
             {
               "name": "GetClientSystem",
-              "value": "17901360",
+              "value": "17894704",
               "module": "client.dll",
               "context": "",
               "confidence": 69,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 17901360,
-              "va": 140722642495280
+              "rva": 17894704,
+              "va": 140704286706992
             },
             {
               "name": "pSceneSystem",
@@ -6156,18 +6129,18 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9567008,
-              "va": 140726943742752
+              "va": 140704731822880
             },
             {
               "name": "game_entity_system",
-              "value": "40990760",
+              "value": "40965528",
               "module": "client.dll",
               "context": "",
               "confidence": 41,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 40990760,
-              "va": 140722665584680
+              "rva": 40965528,
+              "va": 140704309777816
             }
           ]
         },
@@ -6200,14 +6173,14 @@
           "candidates": [
             {
               "name": "GetCUserCmdBySequenceNumber",
-              "value": "9717376",
+              "value": "9713120",
               "module": "client.dll",
               "context": "__int64 __fastcall GetCUserCmdBySequenceNumber(__int64 a1, int a2)",
               "confidence": 36,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9717376,
-              "va": 140722634311296
+              "rva": 9713120,
+              "va": 140704278525408
             }
           ]
         },
@@ -6240,36 +6213,36 @@
           "candidates": [
             {
               "name": "C_EconItemView_GetStaticData",
-              "value": "18411360",
+              "value": "18393312",
               "module": "client.dll",
               "context": "__int64 __fastcall C_EconItemView_GetStaticData(__int64 a1)",
               "confidence": 82,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18411360,
-              "va": 140722643005280
+              "rva": 18393312,
+              "va": 140704287205600
             },
             {
               "name": "CreateEconItemView",
-              "value": "18161440",
+              "value": "18149168",
               "module": "client.dll",
               "context": "__int64 __fastcall CreateEconItemView(__int64 a1, unsigned __int16 a2, unsigned int a3, unsigned __int8 a4, char a5)",
               "confidence": 67,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18161440,
-              "va": 140722642755360
+              "rva": 18149168,
+              "va": 140704286961456
             },
             {
               "name": "GetEconItemSystem",
-              "value": "18458448",
+              "value": "18440400",
               "module": "client.dll",
               "context": "__int64 GetEconItemSystem()",
               "confidence": 63,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18458448,
-              "va": 140722643052368
+              "rva": 18440400,
+              "va": 140704287252688
             }
           ]
         },
@@ -6288,36 +6261,36 @@
           "candidates": [
             {
               "name": "FollowEntity",
-              "value": "2200400",
+              "value": "2200192",
               "module": "client.dll",
               "context": "",
               "confidence": 94,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 2200400,
-              "va": 140722626794320
+              "rva": 2200192,
+              "va": 140704271012480
             },
             {
               "name": "GetBaseEntity",
-              "value": "10447712",
+              "value": "10443888",
               "module": "client.dll",
               "context": "__int64 __fastcall GetBaseEntity(__int64 a1, int a2)",
               "confidence": 54,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10447712,
-              "va": 140722635041632
+              "rva": 10443888,
+              "va": 140704279256176
             },
             {
               "name": "SetGroundEntity",
-              "value": "15264992",
+              "value": "15263264",
               "module": "server.dll",
               "context": "",
               "confidence": 43,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 15264992,
-              "va": 140726730288352
+              "rva": 15263264,
+              "va": 140704327722528
             }
           ]
         },
@@ -6336,36 +6309,36 @@
           "candidates": [
             {
               "name": "GetLocalController",
-              "value": "9874064",
+              "value": "9869808",
               "module": "client.dll",
               "context": "",
               "confidence": 51,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9874064,
-              "va": 140722634467984
+              "rva": 9869808,
+              "va": 140704278682096
             },
             {
               "name": "game_event_get_controller",
-              "value": "29558816",
+              "value": "29537824",
               "module": "client.dll",
               "context": "",
               "confidence": 47,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 29558816,
-              "va": 140722654152736
+              "rva": 29537824,
+              "va": 140704298350112
             },
             {
               "name": "GetEntityIndexFromController",
-              "value": "22931248",
+              "value": "22911776",
               "module": "client.dll",
               "context": "",
               "confidence": 41,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 22931248,
-              "va": 140722647525168
+              "rva": 22911776,
+              "va": 140704291724064
             }
           ]
         },
@@ -6384,36 +6357,36 @@
           "candidates": [
             {
               "name": "GetItemSchema",
-              "value": "18404416",
+              "value": "18386368",
               "module": "client.dll",
               "context": "__int64 GetItemSchema()",
               "confidence": 100,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18404416,
-              "va": 140722642998336
+              "rva": 18386368,
+              "va": 140704287198656
             },
             {
               "name": "GetEconItemSystem",
-              "value": "18458448",
+              "value": "18440400",
               "module": "client.dll",
               "context": "__int64 GetEconItemSystem()",
               "confidence": 45,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18458448,
-              "va": 140722643052368
+              "rva": 18440400,
+              "va": 140704287252688
             },
             {
               "name": "GetItems",
-              "value": "16661808",
+              "value": "16660544",
               "module": "client.dll",
               "context": "void __fastcall GetItems(__int64 a1, int *a2)",
               "confidence": 45,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 16661808,
-              "va": 140722641255728
+              "rva": 16660544,
+              "va": 140704285472832
             }
           ]
         },
@@ -6446,14 +6419,14 @@
           "candidates": [
             {
               "name": "GetPlayerModel",
-              "value": "16431920",
+              "value": "16430656",
               "module": "client.dll",
               "context": "char *__fastcall GetPlayerModel(__int64 a1, __int64 a2)",
               "confidence": 82,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 16431920,
-              "va": 140722641025840
+              "rva": 16430656,
+              "va": 140704285242944
             }
           ]
         },
@@ -6472,25 +6445,25 @@
           "candidates": [
             {
               "name": "GetGameModeName",
-              "value": "16357264",
+              "value": "16356000",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 16357264,
-              "va": 140722640951184
+              "rva": 16356000,
+              "va": 140704285168288
             },
             {
               "name": "CreateMovePre",
-              "value": "11950880",
+              "value": "11947616",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11950880,
-              "va": 140722636544800
+              "rva": 11947616,
+              "va": 140704280759904
             },
             {
               "name": "SendMovePacket",
@@ -6501,7 +6474,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 410320,
-              "va": 140730547520208
+              "va": 140704872415952
             }
           ]
         },
@@ -6520,36 +6493,36 @@
           "candidates": [
             {
               "name": "SetSequence",
-              "value": "10123488",
+              "value": "10119232",
               "module": "client.dll",
               "context": "void(__fastcall*)(void* prop, const char* seq, int loopMode)",
               "confidence": 38,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10123488,
-              "va": 140722634717408
+              "rva": 10119232,
+              "va": 140704278931520
             },
             {
               "name": "get_spread",
-              "value": "8181136",
+              "value": "8176736",
               "module": "client.dll",
               "context": "__m128 __fastcall get_spread(__int64 a1)",
               "confidence": 38,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8181136,
-              "va": 140722632775056
+              "rva": 8176736,
+              "va": 140704276989024
             },
             {
               "name": "get_usercmd_base",
-              "value": "9705584",
+              "value": "9701328",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9705584,
-              "va": 140722634299504
+              "rva": 9701328,
+              "va": 140704278513616
             }
           ]
         },
@@ -6568,36 +6541,36 @@
           "candidates": [
             {
               "name": "SetSequence",
-              "value": "10123488",
+              "value": "10119232",
               "module": "client.dll",
               "context": "void(__fastcall*)(void* prop, const char* seq, int loopMode)",
               "confidence": 50,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10123488,
-              "va": 140722634717408
+              "rva": 10119232,
+              "va": 140704278931520
             },
             {
               "name": "GetServerName",
-              "value": "16462624",
+              "value": "16461360",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 16462624,
-              "va": 140722641056544
+              "rva": 16461360,
+              "va": 140704285273648
             },
             {
               "name": "GetSurfaceData",
-              "value": "10368400",
+              "value": "10364576",
               "module": "client.dll",
               "context": "__int64 __fastcall GetSurfaceData(__int64 a1)",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10368400,
-              "va": 140722634962320
+              "rva": 10364576,
+              "va": 140704279176864
             }
           ]
         },
@@ -6623,29 +6596,29 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1243456,
-              "va": 140730448083264
+              "va": 140704803780928
             },
             {
               "name": "SetSequence",
-              "value": "10123488",
+              "value": "10119232",
               "module": "client.dll",
               "context": "void(__fastcall*)(void* prop, const char* seq, int loopMode)",
               "confidence": 46,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10123488,
-              "va": 140722634717408
+              "rva": 10119232,
+              "va": 140704278931520
             },
             {
               "name": "GetServerName",
-              "value": "16462624",
+              "value": "16461360",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 16462624,
-              "va": 140722641056544
+              "rva": 16461360,
+              "va": 140704285273648
             }
           ]
         },
@@ -6664,36 +6637,36 @@
           "candidates": [
             {
               "name": "GetSurfaceData",
-              "value": "10368400",
+              "value": "10364576",
               "module": "client.dll",
               "context": "__int64 __fastcall GetSurfaceData(__int64 a1)",
               "confidence": 57,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10368400,
-              "va": 140722634962320
+              "rva": 10364576,
+              "va": 140704279176864
             },
             {
               "name": "SetParticleData",
-              "value": "10559040",
+              "value": "10555504",
               "module": "client.dll",
               "context": "",
               "confidence": 47,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10559040,
-              "va": 140722635152960
+              "rva": 10555504,
+              "va": 140704279367792
             },
             {
               "name": "SetTraceData",
-              "value": "8706480",
+              "value": "8702080",
               "module": "client.dll",
               "context": "__int64 __fastcall SetTraceData(int *a1, _OWORD *a2)",
               "confidence": 44,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8706480,
-              "va": 140722633300400
+              "rva": 8702080,
+              "va": 140704277514368
             }
           ]
         },
@@ -6775,7 +6748,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 5418272,
-              "va": 140730452258080
+              "va": 140704807955744
             }
           ]
         },
@@ -6829,7 +6802,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1243456,
-              "va": 140730448083264
+              "va": 140704803780928
             },
             {
               "name": "CalcAutoplaySequences",
@@ -6840,7 +6813,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 4673040,
-              "va": 140730451512848
+              "va": 140704807210512
             }
           ]
         },
@@ -6859,36 +6832,36 @@
           "candidates": [
             {
               "name": "InitTraceData",
-              "value": "8908896",
+              "value": "8904528",
               "module": "client.dll",
               "context": "",
               "confidence": 41,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8908896,
-              "va": 140722633502816
+              "rva": 8904528,
+              "va": 140704277716816
             },
             {
               "name": "InitTraceInfo",
-              "value": "24609360",
+              "value": "24589536",
               "module": "client.dll",
               "context": "",
               "confidence": 41,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 24609360,
-              "va": 140722649203280
+              "rva": 24589536,
+              "va": 140704293401824
             },
             {
               "name": "InitFilter",
-              "value": "3483264",
+              "value": "3483056",
               "module": "client.dll",
               "context": "__int64 __fastcall InitFilter(__int64 a1, _DWORD *a2, __int64 a3, char a4, char a5)",
               "confidence": 40,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 3483264,
-              "va": 140722628077184
+              "rva": 3483056,
+              "va": 140704272295344
             }
           ]
         },
@@ -6921,14 +6894,14 @@
           "candidates": [
             {
               "name": "CGameSceneNode_PerformBatchedInvalidatePhysicsRecursive",
-              "value": "10282688",
+              "value": "10278512",
               "module": "client.dll",
               "context": "void __fastcall CGameSceneNode_PerformBatchedInvalidatePhysicsRecursive(char a1)",
               "confidence": 39,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10282688,
-              "va": 140722634876608
+              "rva": 10278512,
+              "va": 140704279090800
             }
           ]
         },
@@ -6947,36 +6920,36 @@
           "candidates": [
             {
               "name": "OnRemoveEntity",
-              "value": "10454656",
+              "value": "10451136",
               "module": "client.dll",
               "context": "",
               "confidence": 42,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10454656,
-              "va": 140722635048576
+              "rva": 10451136,
+              "va": 140704279263424
             },
             {
               "name": "remove_entity",
-              "value": "10598272",
+              "value": "10594768",
               "module": "client.dll",
               "context": "",
               "confidence": 40,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10598272,
-              "va": 140722635192192
+              "rva": 10594768,
+              "va": 140704279407056
             },
             {
               "name": "GetBaseEntity",
-              "value": "10447712",
+              "value": "10443888",
               "module": "client.dll",
               "context": "__int64 __fastcall GetBaseEntity(__int64 a1, int a2)",
               "confidence": 39,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10447712,
-              "va": 140722635041632
+              "rva": 10443888,
+              "va": 140704279256176
             }
           ]
         },
@@ -7023,25 +6996,25 @@
           "candidates": [
             {
               "name": "pEconItemSystem",
-              "value": "39784640",
+              "value": "39759464",
               "module": "client.dll",
               "context": "",
               "confidence": 52,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 39784640,
-              "va": 140722664378560
+              "rva": 39759464,
+              "va": 140704308571752
             },
             {
               "name": "GetEconItemSystem",
-              "value": "18458448",
+              "value": "18440400",
               "module": "client.dll",
               "context": "__int64 GetEconItemSystem()",
               "confidence": 48,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18458448,
-              "va": 140722643052368
+              "rva": 18440400,
+              "va": 140704287252688
             },
             {
               "name": "pSchemaSystem",
@@ -7052,7 +7025,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 485136,
-              "va": 140730631874320
+              "va": 140704850470672
             }
           ]
         },
@@ -7085,14 +7058,14 @@
           "candidates": [
             {
               "name": "LevelInit",
-              "value": "9804608",
+              "value": "9800352",
               "module": "client.dll",
               "context": "__int64 __fastcall LevelInit(__int64 a1)",
               "confidence": 45,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9804608,
-              "va": 140722634398528
+              "rva": 9800352,
+              "va": 140704278612640
             }
           ]
         },
@@ -7118,18 +7091,18 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 444928,
-              "va": 140730557516288
+              "va": 140704882412032
             },
             {
               "name": "Kv3Find",
-              "value": "22838928",
+              "value": "22819456",
               "module": "client.dll",
               "context": "",
               "confidence": 35,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 22838928,
-              "va": 140722647432848
+              "rva": 22819456,
+              "va": 140704291631744
             },
             {
               "name": "cvar_find_first",
@@ -7140,7 +7113,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 444608,
-              "va": 140730557515968
+              "va": 140704882411712
             }
           ]
         },
@@ -7159,14 +7132,14 @@
           "candidates": [
             {
               "name": "Kv3SetString",
-              "value": "22842784",
+              "value": "22823312",
               "module": "client.dll",
               "context": "",
               "confidence": 66,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 22842784,
-              "va": 140722647436704
+              "rva": 22823312,
+              "va": 140704291635600
             },
             {
               "name": "SetSettingString",
@@ -7177,18 +7150,18 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 992400,
-              "va": 140730548102288
+              "va": 140704872998032
             },
             {
               "name": "IGameEvent_SetString",
-              "value": "10565632",
+              "value": "10562096",
               "module": "client.dll",
               "context": "__int64 __fastcall IGameEvent_SetString(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
               "confidence": 45,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10565632,
-              "va": 140722635159552
+              "rva": 10562096,
+              "va": 140704279374384
             }
           ]
         },
@@ -7263,14 +7236,14 @@
           "candidates": [
             {
               "name": "UpdateSkybox",
-              "value": "2560976",
+              "value": "2560768",
               "module": "client.dll",
               "context": "__int64 __fastcall UpdateSkybox(__int64 a1)",
               "confidence": 92,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 2560976,
-              "va": 140722627154896
+              "rva": 2560768,
+              "va": 140704271373056
             }
           ]
         },
@@ -7289,14 +7262,14 @@
           "candidates": [
             {
               "name": "UTIL_SayTextFilter",
-              "value": "16664848",
+              "value": "16663104",
               "module": "server.dll",
               "context": "",
               "confidence": 43,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 16664848,
-              "va": 140726731688208
+              "rva": 16663104,
+              "va": 140704329122368
             },
             {
               "name": "LoadKeyValues",
@@ -7307,18 +7280,18 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1198304,
-              "va": 140730558269664
+              "va": 140704883165408
             },
             {
               "name": "UTIL_SayText2Filter",
-              "value": "16664240",
+              "value": "16662496",
               "module": "server.dll",
               "context": "",
               "confidence": 35,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 16664240,
-              "va": 140726731687600
+              "rva": 16662496,
+              "va": 140704329121760
             }
           ]
         },
@@ -7351,14 +7324,14 @@
           "candidates": [
             {
               "name": "LookupBone",
-              "value": "9775904",
+              "value": "9771648",
               "module": "client.dll",
               "context": "__int64 __fastcall LookupBone(__int64 a1, __int64 a2)",
               "confidence": 100,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9775904,
-              "va": 140722634369824
+              "rva": 9771648,
+              "va": 140704278583936
             }
           ]
         },
@@ -7384,29 +7357,29 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1243456,
-              "va": 140730448083264
+              "va": 140704803780928
             },
             {
               "name": "LookupSequenceByName",
-              "value": "9776000",
+              "value": "9771744",
               "module": "client.dll",
               "context": "",
               "confidence": 54,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9776000,
-              "va": 140722634369920
+              "rva": 9771744,
+              "va": 140704278584032
             },
             {
               "name": "LookupBone",
-              "value": "9775904",
+              "value": "9771648",
               "module": "client.dll",
               "context": "__int64 __fastcall LookupBone(__int64 a1, __int64 a2)",
               "confidence": 47,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9775904,
-              "va": 140722634369824
+              "rva": 9771648,
+              "va": 140704278583936
             }
           ]
         },
@@ -7425,14 +7398,14 @@
           "candidates": [
             {
               "name": "TraceCreate",
-              "value": "8926016",
+              "value": "8921648",
               "module": "client.dll",
               "context": "char __fastcall TraceCreate(__int64 a1, __int64 a2, int a3, __int64 a4, int a5, char a6)",
               "confidence": 46,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8926016,
-              "va": 140722633519936
+              "rva": 8921648,
+              "va": 140704277733936
             }
           ]
         },
@@ -7451,14 +7424,14 @@
           "candidates": [
             {
               "name": "GetBoneIndex",
-              "value": "24582288",
+              "value": "24562464",
               "module": "client.dll",
               "context": "__int64 __fastcall GetBoneIndex(__int64 a1, __int64 a2)",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 24582288,
-              "va": 140722649176208
+              "rva": 24562464,
+              "va": 140704293374752
             }
           ]
         },
@@ -7617,36 +7590,36 @@
           "candidates": [
             {
               "name": "PhysicsRunThink_Pawn",
-              "value": "12244960",
+              "value": "12241696",
               "module": "client.dll",
               "context": "char __fastcall PhysicsRunThink_Pawn(__int64 a1)",
               "confidence": 92,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 12244960,
-              "va": 140722636838880
+              "rva": 12241696,
+              "va": 140704281053984
             },
             {
               "name": "PhysicsRunThink_Ctrl",
-              "value": "9833952",
+              "value": "9829696",
               "module": "client.dll",
               "context": "__int64 __fastcall PhysicsRunThink_Ctrl(__int64 a1)",
               "confidence": 68,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9833952,
-              "va": 140722634427872
+              "rva": 9829696,
+              "va": 140704278641984
             },
             {
               "name": "PhysicsRunThink_Controller",
-              "value": "9833952",
+              "value": "9829696",
               "module": "client.dll",
               "context": "__int64 __fastcall PhysicsRunThink_Controller(__int64 a1)",
               "confidence": 58,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9833952,
-              "va": 140722634427872
+              "rva": 9829696,
+              "va": 140704278641984
             }
           ]
         },
@@ -7679,14 +7652,14 @@
           "candidates": [
             {
               "name": "PostProcessQuery",
-              "value": "3591872",
+              "value": "3591664",
               "module": "client.dll",
               "context": "void *__fastcall PostProcessQuery(void *state, void *out, unsigned int key, void *def)",
               "confidence": 86,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 3591872,
-              "va": 140722628185792
+              "rva": 3591664,
+              "va": 140704272403952
             },
             {
               "name": "SetPostProcessVector",
@@ -7697,18 +7670,18 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2386720,
-              "va": 140730549496608
+              "va": 140704874392352
             },
             {
               "name": "ProcessImpacts",
-              "value": "10903248",
+              "value": "10899888",
               "module": "client.dll",
               "context": "__int64 __fastcall ProcessImpacts(_QWORD *a1, __int64 a2, __int64 a3)",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10903248,
-              "va": 140722635497168
+              "rva": 10899888,
+              "va": 140704279712176
             }
           ]
         },
@@ -7755,36 +7728,36 @@
           "candidates": [
             {
               "name": "ProcessImpacts",
-              "value": "10903248",
+              "value": "10899888",
               "module": "client.dll",
               "context": "__int64 __fastcall ProcessImpacts(_QWORD *a1, __int64 a2, __int64 a3)",
               "confidence": 51,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10903248,
-              "va": 140722635497168
+              "rva": 10899888,
+              "va": 140704279712176
             },
             {
               "name": "ProcessMessages",
-              "value": "1264976",
+              "value": "1264992",
               "module": "networksystem.dll",
               "context": "__int64 __fastcall ProcessMessages(__int64 a1)",
               "confidence": 48,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 1264976,
-              "va": 140730460622160
+              "rva": 1264992,
+              "va": 140704816319840
             },
             {
               "name": "ProcessMovement",
-              "value": "10901824",
+              "value": "10898464",
               "module": "client.dll",
               "context": "__int64 __fastcall ProcessMovement(__int64 a1, __int64 a2)",
               "confidence": 48,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10901824,
-              "va": 140722635495744
+              "rva": 10898464,
+              "va": 140704279710752
             }
           ]
         },
@@ -7831,25 +7804,25 @@
           "candidates": [
             {
               "name": "SharedRandomFloat",
-              "value": "11294384",
+              "value": "11291120",
               "module": "client.dll",
               "context": "",
               "confidence": 57,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11294384,
-              "va": 140722635888304
+              "rva": 11291120,
+              "va": 140704280103408
             },
             {
               "name": "GetFloat",
-              "value": "12226112",
+              "value": "12222848",
               "module": "client.dll",
               "context": "__int64 __fastcall GetFloat(__int64 a1, _BYTE *a2)",
               "confidence": 40,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 12226112,
-              "va": 140722636820032
+              "rva": 12222848,
+              "va": 140704281035136
             }
           ]
         },
@@ -7882,25 +7855,25 @@
           "candidates": [
             {
               "name": "ComputeRandomSeed",
-              "value": "13775008",
+              "value": "13773728",
               "module": "client.dll",
               "context": "__int64 __fastcall ComputeRandomSeed(__int64 a1, __int64 a2, int a3)",
               "confidence": 54,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 13775008,
-              "va": 140722638368928
+              "rva": 13773728,
+              "va": 140704282586016
             },
             {
               "name": "pPredictionRandomSeed",
-              "value": "35394208",
+              "value": "35367928",
               "module": "client.dll",
               "context": "",
               "confidence": 42,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 35394208,
-              "va": 140722659988128
+              "rva": 35367928,
+              "va": 140704304180216
             }
           ]
         },
@@ -7919,36 +7892,36 @@
           "candidates": [
             {
               "name": "render_scope",
-              "value": "9312208",
+              "value": "9307936",
               "module": "client.dll",
               "context": "",
               "confidence": 51,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9312208,
-              "va": 140722633906128
+              "rva": 9307936,
+              "va": 140704278120224
             },
             {
               "name": "render_smoke",
-              "value": "13762176",
+              "value": "13760896",
               "module": "client.dll",
               "context": "",
               "confidence": 51,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 13762176,
-              "va": 140722638356096
+              "rva": 13760896,
+              "va": 140704282573184
             },
             {
               "name": "RenderView",
-              "value": "12679280",
+              "value": "12676016",
               "module": "client.dll",
               "context": "__int64 __fastcall RenderView(__int64 a1)",
               "confidence": 49,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 12679280,
-              "va": 140722637273200
+              "rva": 12676016,
+              "va": 140704281488304
             }
           ]
         },
@@ -7967,36 +7940,36 @@
           "candidates": [
             {
               "name": "RenderDecals",
-              "value": "18693328",
+              "value": "18673856",
               "module": "client.dll",
               "context": "",
               "confidence": 47,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18693328,
-              "va": 140722643287248
+              "rva": 18673856,
+              "va": 140704287486144
             },
             {
               "name": "RenderView",
-              "value": "12679280",
+              "value": "12676016",
               "module": "client.dll",
               "context": "__int64 __fastcall RenderView(__int64 a1)",
               "confidence": 43,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 12679280,
-              "va": 140722637273200
+              "rva": 12676016,
+              "va": 140704281488304
             },
             {
               "name": "render_scope",
-              "value": "9312208",
+              "value": "9307936",
               "module": "client.dll",
               "context": "",
               "confidence": 43,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9312208,
-              "va": 140722633906128
+              "rva": 9307936,
+              "va": 140704278120224
             }
           ]
         },
@@ -8015,14 +7988,14 @@
           "candidates": [
             {
               "name": "GetTransformsForHitboxList",
-              "value": "11209056",
+              "value": "11205792",
               "module": "client.dll",
               "context": "char __fastcall GetTransformsForHitboxList(__int64 a1, __int64 a2, int *a3)",
               "confidence": 90,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11209056,
-              "va": 140722635802976
+              "rva": 11205792,
+              "va": 140704280018080
             }
           ]
         },
@@ -8069,14 +8042,14 @@
           "candidates": [
             {
               "name": "AddStattrakEntity",
-              "value": "8398400",
+              "value": "8394000",
               "module": "client.dll",
               "context": "char __fastcall AddStattrakEntity(__int64 a1, __int64 a2)",
               "confidence": 84,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8398400,
-              "va": 140722632992320
+              "rva": 8394000,
+              "va": 140704277206288
             }
           ]
         },
@@ -8123,36 +8096,36 @@
           "candidates": [
             {
               "name": "DrawCrosshair",
-              "value": "10096144",
+              "value": "10091888",
               "module": "client.dll",
               "context": "",
               "confidence": 94,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10096144,
-              "va": 140722634690064
+              "rva": 10091888,
+              "va": 140704278904176
             },
             {
               "name": "ShouldDrawCrosshair",
-              "value": "8561408",
+              "value": "8557008",
               "module": "client.dll",
               "context": "bool __fastcall ShouldDrawCrosshair(_QWORD *a1)",
               "confidence": 56,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8561408,
-              "va": 140722633155328
+              "rva": 8557008,
+              "va": 140704277369296
             },
             {
               "name": "RenderCrosshair",
-              "value": "8561408",
+              "value": "8557008",
               "module": "client.dll",
               "context": "",
               "confidence": 45,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8561408,
-              "va": 140722633155328
+              "rva": 8557008,
+              "va": 140704277369296
             }
           ]
         },
@@ -8213,36 +8186,36 @@
           "candidates": [
             {
               "name": "CSkeletonInstance_PostDataUpdate",
-              "value": "11258880",
+              "value": "11255616",
               "module": "client.dll",
               "context": "char __fastcall CSkeletonInstance_PostDataUpdate(__int64 a1, __int64 a2, __int64 a3)",
               "confidence": 49,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11258880,
-              "va": 140722635852800
+              "rva": 11255616,
+              "va": 140704280067904
             },
             {
               "name": "CLoopModeGame_OnPostDataUpdate",
-              "value": "10743408",
+              "value": "10740048",
               "module": "client.dll",
               "context": "",
               "confidence": 43,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10743408,
-              "va": 140722635337328
+              "rva": 10740048,
+              "va": 140704279552336
             },
             {
               "name": "CEntitySystem_QueuePostDataUpdates",
-              "value": "22791088",
+              "value": "22771616",
               "module": "client.dll",
               "context": "",
               "confidence": 41,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 22791088,
-              "va": 140722647385008
+              "rva": 22771616,
+              "va": 140704291583904
             }
           ]
         },
@@ -8261,25 +8234,25 @@
           "candidates": [
             {
               "name": "PostNetworkDataReceived",
-              "value": "12486176",
+              "value": "12482912",
               "module": "client.dll",
               "context": "void __fastcall CPrediction::PostNetworkDataReceived(...)",
               "confidence": 98,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 12486176,
-              "va": 140722637080096
+              "rva": 12482912,
+              "va": 140704281295200
             },
             {
               "name": "C_BaseEntity_PostNetworkDataReceived",
-              "value": "12486176",
+              "value": "12482912",
               "module": "client.dll",
               "context": "__int64 __fastcall C_BaseEntity_PostNetworkDataReceived(__int64 a1)",
               "confidence": 59,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 12486176,
-              "va": 140722637080096
+              "rva": 12482912,
+              "va": 140704281295200
             }
           ]
         },
@@ -8298,25 +8271,25 @@
           "candidates": [
             {
               "name": "DrawScopeOverlay",
-              "value": "9312208",
+              "value": "9307936",
               "module": "client.dll",
               "context": "",
               "confidence": 90,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9312208,
-              "va": 140722633906128
+              "rva": 9307936,
+              "va": 140704278120224
             },
             {
               "name": "render_scope",
-              "value": "9312208",
+              "value": "9307936",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9312208,
-              "va": 140722633906128
+              "rva": 9307936,
+              "va": 140704278120224
             }
           ]
         },
@@ -8335,25 +8308,25 @@
           "candidates": [
             {
               "name": "DrawScopeOverlay",
-              "value": "9312208",
+              "value": "9307936",
               "module": "client.dll",
               "context": "",
               "confidence": 90,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9312208,
-              "va": 140722633906128
+              "rva": 9307936,
+              "va": 140704278120224
             },
             {
               "name": "render_scope",
-              "value": "9312208",
+              "value": "9307936",
               "module": "client.dll",
               "context": "",
               "confidence": 35,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9312208,
-              "va": 140722633906128
+              "rva": 9307936,
+              "va": 140704278120224
             }
           ]
         },
@@ -8372,14 +8345,14 @@
           "candidates": [
             {
               "name": "GetPlayerInterp",
-              "value": "9697232",
+              "value": "9692976",
               "module": "client.dll",
               "context": "float __fastcall GetPlayerInterp(__int64 a1)",
               "confidence": 72,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9697232,
-              "va": 140722634291152
+              "rva": 9692976,
+              "va": 140704278505264
             }
           ]
         },
@@ -8398,36 +8371,36 @@
           "candidates": [
             {
               "name": "trace_ray",
-              "value": "10591984",
+              "value": "10588480",
               "module": "client.dll",
               "context": "",
               "confidence": 96,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10591984,
-              "va": 140722635185904
+              "rva": 10588480,
+              "va": 140704279400768
             },
             {
               "name": "SetTraceData",
-              "value": "8706480",
+              "value": "8702080",
               "module": "client.dll",
               "context": "__int64 __fastcall SetTraceData(int *a1, _OWORD *a2)",
               "confidence": 40,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8706480,
-              "va": 140722633300400
+              "rva": 8702080,
+              "va": 140704277514368
             },
             {
               "name": "CreateTrace",
-              "value": "8926016",
+              "value": "8921648",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8926016,
-              "va": 140722633519936
+              "rva": 8921648,
+              "va": 140704277733936
             }
           ]
         },
@@ -8460,25 +8433,25 @@
           "candidates": [
             {
               "name": "SetSequence",
-              "value": "10123488",
+              "value": "10119232",
               "module": "client.dll",
               "context": "void(__fastcall*)(void* prop, const char* seq, int loopMode)",
               "confidence": 41,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10123488,
-              "va": 140722634717408
+              "rva": 10119232,
+              "va": 140704278931520
             },
             {
               "name": "GetUserCmdSequence",
-              "value": "9705584",
+              "value": "9701328",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9705584,
-              "va": 140722634299504
+              "rva": 9701328,
+              "va": 140704278513616
             }
           ]
         },
@@ -8511,14 +8484,14 @@
           "candidates": [
             {
               "name": "SequenceActivity",
-              "value": "24633392",
+              "value": "24613568",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 24633392,
-              "va": 140722649227312
+              "rva": 24613568,
+              "va": 140704293425856
             }
           ]
         },
@@ -8537,36 +8510,36 @@
           "candidates": [
             {
               "name": "SetViewAngles",
-              "value": "12061600",
+              "value": "12058336",
               "module": "client.dll",
               "context": "",
               "confidence": 60,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 12061600,
-              "va": 140722636655520
+              "rva": 12058336,
+              "va": 140704280870624
             },
             {
               "name": "SetLocalAngles",
-              "value": "10555168",
+              "value": "10551648",
               "module": "client.dll",
               "context": "",
               "confidence": 57,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10555168,
-              "va": 140722635149088
+              "rva": 10551648,
+              "va": 140704279363936
             },
             {
               "name": "GetViewAngles",
-              "value": "11564445",
+              "value": "11561181",
               "module": "client.dll",
               "context": "",
               "confidence": 48,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11564445,
-              "va": 140722636158365
+              "rva": 11561181,
+              "va": 140704280373469
             }
           ]
         },
@@ -8585,36 +8558,36 @@
           "candidates": [
             {
               "name": "SetAbsOrigin_Pawn",
-              "value": "2274256",
+              "value": "2274048",
               "module": "client.dll",
               "context": "__int64 __fastcall SetAbsOrigin_Pawn(__int64 a1, __int64 a2)",
               "confidence": 95,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 2274256,
-              "va": 140722626868176
+              "rva": 2274048,
+              "va": 140704271086336
             },
             {
               "name": "GetAbsOrigin",
-              "value": "2201568",
+              "value": "2201360",
               "module": "client.dll",
               "context": "",
               "confidence": 72,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 2201568,
-              "va": 140722626795488
+              "rva": 2201360,
+              "va": 140704271013648
             },
             {
               "name": "SetOrigin",
-              "value": "10555600",
+              "value": "10552080",
               "module": "client.dll",
               "context": "",
               "confidence": 62,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10555600,
-              "va": 140722635149520
+              "rva": 10552080,
+              "va": 140704279364368
             }
           ]
         },
@@ -8647,14 +8620,14 @@
           "candidates": [
             {
               "name": "SetModel",
-              "value": "9848224",
+              "value": "9843968",
               "module": "client.dll",
               "context": "__int64 __fastcall SetModel(__int64 a1, __int64 a2)",
               "confidence": 36,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9848224,
-              "va": 140722634442144
+              "rva": 9843968,
+              "va": 140704278656256
             },
             {
               "name": "set_postprocess_vec",
@@ -8665,7 +8638,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2386720,
-              "va": 140730549496608
+              "va": 140704874392352
             }
           ]
         },
@@ -8691,29 +8664,29 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 483264,
-              "va": 140730547593152
+              "va": 140704872488896
             },
             {
               "name": "GetMapName",
-              "value": "16402304",
+              "value": "16401040",
               "module": "client.dll",
               "context": "__int64 GetMapName()",
               "confidence": 39,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 16402304,
-              "va": 140722640996224
+              "rva": 16401040,
+              "va": 140704285213328
             },
             {
               "name": "GetServerName",
-              "value": "16462624",
+              "value": "16461360",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 16462624,
-              "va": 140722641056544
+              "rva": 16461360,
+              "va": 140704285273648
             }
           ]
         },
@@ -8732,36 +8705,36 @@
           "candidates": [
             {
               "name": "SetDynamicAttributeValue",
-              "value": "17692096",
+              "value": "17690160",
               "module": "client.dll",
               "context": "__int64 __fastcall SetDynamicAttributeValue(__int64 a1, __int64 a2, _DWORD *a3)",
               "confidence": 100,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 17692096,
-              "va": 140722642286016
+              "rva": 17690160,
+              "va": 140704286502448
             },
             {
               "name": "SetDynamicAttributeValue_raw",
-              "value": "18181884",
+              "value": "18168940",
               "module": "client.dll",
               "context": "",
               "confidence": 76,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 18181884,
-              "va": 140722642775804
+              "rva": 18168940,
+              "va": 140704286981228
             },
             {
               "name": "SetAttribute",
-              "value": "1485152",
+              "value": "1484944",
               "module": "client.dll",
               "context": "unsigned __int64 __fastcall SetAttribute(__m128i *a1, unsigned int a2, __int64 a3)",
               "confidence": 43,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 1485152,
-              "va": 140722626079072
+              "rva": 1484944,
+              "va": 140704270297232
             }
           ]
         },
@@ -8780,36 +8753,36 @@
           "candidates": [
             {
               "name": "SetPlayerModel",
-              "value": "8248857",
+              "value": "8244457",
               "module": "client.dll",
               "context": "void __fastcall SetPlayerModel(__int64 a1, const char *a2)",
               "confidence": 78,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8248857,
-              "va": 140722632842777
+              "rva": 8244457,
+              "va": 140704277056745
             },
             {
               "name": "SetModel",
-              "value": "9848224",
+              "value": "9843968",
               "module": "client.dll",
               "context": "__int64 __fastcall SetModel(__int64 a1, __int64 a2)",
               "confidence": 38,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9848224,
-              "va": 140722634442144
+              "rva": 9843968,
+              "va": 140704278656256
             },
             {
               "name": "SetMeshGroupMask",
-              "value": "11288464",
+              "value": "11285200",
               "module": "client.dll",
               "context": "",
               "confidence": 35,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11288464,
-              "va": 140722635882384
+              "rva": 11285200,
+              "va": 140704280097488
             }
           ]
         },
@@ -8828,25 +8801,25 @@
           "candidates": [
             {
               "name": "setup_bone_matrices",
-              "value": "24615964",
+              "value": "24596140",
               "module": "client.dll",
               "context": "",
               "confidence": 38,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 24615964,
-              "va": 140722649209884
+              "rva": 24596140,
+              "va": 140704293408428
             },
             {
               "name": "SetupMovementMoves",
-              "value": "19241103",
+              "value": "19221631",
               "module": "client.dll",
               "context": "__int64 __fastcall SetupMovementMoves(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
               "confidence": 36,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 19241103,
-              "va": 140722643835023
+              "rva": 19221631,
+              "va": 140704288033919
             }
           ]
         },
@@ -8879,14 +8852,14 @@
           "candidates": [
             {
               "name": "simulation_player",
-              "value": "9802256",
+              "value": "9798000",
               "module": "client.dll",
               "context": "",
               "confidence": 50,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9802256,
-              "va": 140722634396176
+              "rva": 9798000,
+              "va": 140704278610288
             }
           ]
         },
@@ -8996,7 +8969,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 6650984,
-              "va": 140730436582504
+              "va": 140704796212328
             }
           ]
         },
@@ -9022,18 +8995,18 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1318672,
-              "va": 140730558390032
+              "va": 140704883285776
             },
             {
               "name": "QueueSpawnEntity",
-              "value": "22791984",
+              "value": "22772512",
               "module": "client.dll",
               "context": "",
               "confidence": 35,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 22791984,
-              "va": 140722647385904
+              "rva": 22772512,
+              "va": 140704291584800
             }
           ]
         },
@@ -9108,14 +9081,14 @@
           "candidates": [
             {
               "name": "TraceHandleBulletPen",
-              "value": "9050736",
+              "value": "9046368",
               "module": "client.dll",
               "context": "char __fastcall TraceHandleBulletPen(__int64 a1, float *a2, __int64 a3, int a4, __int64 a5)",
               "confidence": 84,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9050736,
-              "va": 140722633644656
+              "rva": 9046368,
+              "va": 140704277858656
             }
           ]
         },
@@ -9141,18 +9114,18 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 738752,
-              "va": 140726884582848
+              "va": 140704622003648
             },
             {
               "name": "pUiEngine",
-              "value": "41094752",
+              "value": "41069504",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 41094752,
-              "va": 140722665688672
+              "rva": 41069504,
+              "va": 140704309881792
             }
           ]
         },
@@ -9178,18 +9151,18 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 483264,
-              "va": 140730547593152
+              "va": 140704872488896
             },
             {
               "name": "GetCommandContext",
-              "value": "9527040",
+              "value": "9530736",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 9527040,
-              "va": 140722634120960
+              "rva": 9530736,
+              "va": 140704278343024
             },
             {
               "name": "Engine_GetLevelNameShort",
@@ -9200,7 +9173,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 483360,
-              "va": 140730547593248
+              "va": 140704872488992
             }
           ]
         },
@@ -9226,7 +9199,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 738752,
-              "va": 140726884582848
+              "va": 140704622003648
             },
             {
               "name": "Engine_RunCommand",
@@ -9237,7 +9210,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 481488,
-              "va": 140730547591376
+              "va": 140704872487120
             }
           ]
         },
@@ -9256,36 +9229,36 @@
           "candidates": [
             {
               "name": "UpdateOnRemove",
-              "value": "22935424",
+              "value": "22915952",
               "module": "client.dll",
               "context": "",
               "confidence": 42,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 22935424,
-              "va": 140722647529344
+              "rva": 22915952,
+              "va": 140704291728240
             },
             {
               "name": "UpdateAimAngles",
-              "value": "12081792",
+              "value": "12078528",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 12081792,
-              "va": 140722636675712
+              "rva": 12078528,
+              "va": 140704280890816
             },
             {
               "name": "update_glow_scene",
-              "value": "11932016",
+              "value": "11928752",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11932016,
-              "va": 140722636525936
+              "rva": 11928752,
+              "va": 140704280741040
             }
           ]
         },
@@ -9304,25 +9277,25 @@
           "candidates": [
             {
               "name": "UpdateAimAngles",
-              "value": "12081792",
+              "value": "12078528",
               "module": "client.dll",
               "context": "",
               "confidence": 47,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 12081792,
-              "va": 140722636675712
+              "rva": 12078528,
+              "va": 140704280890816
             },
             {
               "name": "update_glow_scene",
-              "value": "11932016",
+              "value": "11928752",
               "module": "client.dll",
               "context": "",
               "confidence": 43,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11932016,
-              "va": 140722636525936
+              "rva": 11928752,
+              "va": 140704280741040
             },
             {
               "name": "UpdateParameter",
@@ -9333,7 +9306,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 72768,
-              "va": 140730526604352
+              "va": 140704847109184
             }
           ]
         },
@@ -9352,25 +9325,25 @@
           "candidates": [
             {
               "name": "UpdateSubClass",
-              "value": "2133024",
+              "value": "2132816",
               "module": "client.dll",
               "context": "void __fastcall UpdateSubClass(_QWORD *a1)",
               "confidence": 36,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 2133024,
-              "va": 140722626726944
+              "rva": 2132816,
+              "va": 140704270945104
             },
             {
               "name": "update_glow_scene",
-              "value": "11932016",
+              "value": "11928752",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 11932016,
-              "va": 140722636525936
+              "rva": 11928752,
+              "va": 140704280741040
             }
           ]
         },
@@ -9403,36 +9376,36 @@
           "candidates": [
             {
               "name": "UTIL_Remove",
-              "value": "12754288",
+              "value": "12752560",
               "module": "server.dll",
               "context": "",
               "confidence": 45,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 12754288,
-              "va": 140726727777648
+              "rva": 12752560,
+              "va": 140704325211824
             },
             {
               "name": "GameTraceLine",
-              "value": "10594448",
+              "value": "10590944",
               "module": "client.dll",
               "context": "__int64 __fastcall GameTraceLine(int a1, int a2, int a3, int a4, __int64 a5, __int64 a6, __int64 a7)",
               "confidence": 43,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 10594448,
-              "va": 140722635188368
+              "rva": 10590944,
+              "va": 140704279403232
             },
             {
               "name": "InitTraceInfo",
-              "value": "24609360",
+              "value": "24589536",
               "module": "client.dll",
               "context": "",
               "confidence": 39,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 24609360,
-              "va": 140722649203280
+              "rva": 24589536,
+              "va": 140704293401824
             }
           ]
         },
@@ -9493,14 +9466,14 @@
           "candidates": [
             {
               "name": "TraceToExit",
-              "value": "8926036",
+              "value": "8921668",
               "module": "client.dll",
               "context": "char __fastcall TraceToExit(__int64 a1, __int64 a2, int a3, __int64 a4, int a5, char a6)",
               "confidence": 35,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 8926036,
-              "va": 140722633519956
+              "rva": 8921668,
+              "va": 140704277733956
             }
           ]
         },
@@ -9596,7 +9569,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 350864,
-              "va": 140726934526608
+              "va": 140704722606736
             }
           ]
         },
@@ -9741,14 +9714,14 @@
           "candidates": [
             {
               "name": "SetItemItemIdFunction",
-              "value": "15051248",
+              "value": "15049968",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 15051248,
-              "va": 140722639645168
+              "rva": 15049968,
+              "va": 140704283862256
             }
           ]
         },
@@ -9774,7 +9747,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 6410216,
-              "va": 140730553520104
+              "va": 140704878415848
             }
           ]
         },
@@ -9814,7 +9787,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1700608,
-              "va": 140726935876352
+              "va": 140704723956480
             }
           ]
         },
@@ -9833,14 +9806,14 @@
           "candidates": [
             {
               "name": "Kv3SetString",
-              "value": "22842784",
+              "value": "22823312",
               "module": "client.dll",
               "context": "",
               "confidence": 37,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 22842784,
-              "va": 140722647436704
+              "rva": 22823312,
+              "va": 140704291635600
             }
           ]
         },
@@ -9943,25 +9916,25 @@
           "candidates": [
             {
               "name": "GetMatrixForView",
-              "value": "1445936",
+              "value": "1445728",
               "module": "client.dll",
               "context": "double __fastcall GetMatrixForView(__int64 a1, __int64 a2, __int64 a3)",
               "confidence": 36,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 1445936,
-              "va": 140722626039856
+              "rva": 1445728,
+              "va": 140704270258016
             },
             {
               "name": "pViewToProjectionMatrix",
-              "value": "39223136",
+              "value": "39197840",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
               "source": "patterns/patterns.json",
               "line": 0,
-              "rva": 39223136,
-              "va": 140722663817056
+              "rva": 39197840,
+              "va": 140704308010128
             }
           ]
         },
@@ -10244,7 +10217,7 @@
     },
     "schemas": {
       "csgo_count": 34,
-      "cs2_count": 15902,
+      "cs2_count": 15904,
       "exact": 0,
       "similar": 31,
       "missing": 3,
@@ -10931,7 +10904,7 @@
             },
             {
               "name": "m_fLastGivenDefuserTime",
-              "value": "5260",
+              "value": "5268",
               "module": "server.dll",
               "context": "CCSPlayerPawn",
               "confidence": 39,
@@ -11570,7 +11543,7 @@
     },
     "vtables": {
       "csgo_count": 1483,
-      "cs2_count": 329394,
+      "cs2_count": 329393,
       "exact": 0,
       "similar": 4,
       "missing": 1479,
@@ -32385,7 +32358,7 @@
     },
     "weapons": {
       "csgo_count": 8,
-      "cs2_count": 84,
+      "cs2_count": 83,
       "exact": 2,
       "similar": 6,
       "missing": 0,
@@ -32497,17 +32470,17 @@
               "line": 0
             },
             {
-              "name": "weapon_knife",
-              "value": "50",
+              "name": "weapon_bizon",
+              "value": "27",
               "module": "client.dll",
               "context": "damage",
-              "confidence": 57,
+              "confidence": 51,
               "source": "weapons/weapons.json",
               "line": 0
             },
             {
-              "name": "weapon_bizon",
-              "value": "27",
+              "name": "weapon_famas",
+              "value": "30",
               "module": "client.dll",
               "context": "damage",
               "confidence": 51,
@@ -32581,17 +32554,17 @@
               "line": 0
             },
             {
-              "name": "weapon_knife",
+              "name": "weapon_c4",
               "value": "50",
               "module": "client.dll",
               "context": "damage",
-              "confidence": 57,
+              "confidence": 51,
               "source": "weapons/weapons.json",
               "line": 0
             },
             {
-              "name": "weapon_c4",
-              "value": "50",
+              "name": "weapon_glock",
+              "value": "30",
               "module": "client.dll",
               "context": "damage",
               "confidence": 51,
