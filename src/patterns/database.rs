@@ -1358,7 +1358,11 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "GloveApply_PerTick",
         module: "client.dll",
-        needle: "40 55 56 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 48 8B B9 B0 00 00 00 48 8B F1 48 85 FF",
+        // current DLLs (python scan, 2026-10-08 build): n=1 @0xC64990 — push set + reg alloc
+        // changed (rdi/rsi -> r14/r15); body pins CEntitySpawner<C_WorldModelGloves>::Spawn
+        // (entityspawner.h / g_flWearAmount / econ_instance / "low-res gloves"), caller in
+        // per-tick spawner loop @0xC67B9B; old 0xC65110 prologue gone.
+        needle: "40 55 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B B1 B0 00 00 00 4C 8B F9 4D 85 F6",
         resolve: NONE,
         extra_off: 0,
         prototype: "void __fastcall sub_180BFBBD0(__int64 a1)",
@@ -5969,9 +5973,11 @@ Pattern {
     Pattern {
         name: "GetPlayerMVPs",
         module: "client.dll",
-        // current DLLs: script-binding registrar @0xFCEE88 names this fn "GetPlayerMVPs";
-        // n=1 @0xFABA80 (first import-call disp pinned: old F0 03 B0 masked generic dupes).
-        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 F0 03 B0 00 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ??",
+        // current DLLs (python scan, 2026-10-08 build): script-binding registrar
+        // lea rcx "GetPlayerMVPs" @0xFCE998; fn ptr lea rax,[rip-0x233f5] @0xFCE97E
+        // -> 0xFAB590 (old 0xFABA80 gone, delta -0x4F0); needle pinned new IAT disp,
+        // n=1 @0xFAB590.
+        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 E0 B8 AF 00 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ??",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6616,13 +6622,14 @@ Pattern {
     Pattern {
         name: "GetBonePositionInPanelSpace",
         module: "client.dll",
-        // current DLLs (python scan): n=1 @0xE3DF40 — prologue tail changed
-        // (stack frame 0xE9???? -> EC 50, float disp moved); needle extended to 48B tail.
-        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D ?? ?? ?? ?? 48 8B F1 0F 28 D1 48 8D 4C 24 60 49 8B E8 48 8B FA E8 5E C3",
+        // current DLLs (python scan, 2026-10-08 build): n=1 @0xE3DA40 (old 0xE3DF40, delta -0x500).
+        // sibling 0xE3E950 diverges only at movss float disp -> disp pinned (EC DE E8 00),
+        // callee call tail E8 8E C7 (old 5E C3 stale). Sibling GetPositionInPanelSpace n=1 @0xE3EA70.
+        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D EC DE E8 00 48 8B F1 0F 28 D1 48 8D 4C 24 60 49 8B E8 48 8B FA E8 8E C7",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
-        // n=1 @0xE3D540 — void*(__fastcall*)(void* panel, float* output_xy, const char* bone_name); bone-name variant (callee 0x9526f0 reads entity+0x330 skeleton then string lookup; sibling @0xE3E450 takes int id). needle pins rip-rel float disp of this build
+        // n=1 @0xE3DA40 — void*(__fastcall*)(void* panel, float* output_xy, const char* bone_name); bone-name variant (callee 0x951A80 reads entity+0x330 skeleton then string lookup; sibling @0xE3E950 takes int id)
     },
     Pattern {
         name: "PanoramaRunScript",
