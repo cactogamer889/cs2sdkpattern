@@ -1,12 +1,12 @@
 {
-  "generated_at": 1791565990,
+  "generated_at": 1791569400,
   "csgo_root": "D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\sources/CSGO/fatality-source-fixed",
   "cs2_root": "D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\cs2-universal-offsets\\target/release/include",
   "errors": [],
   "categories": {
     "buttons": {
       "csgo_count": 23,
-      "cs2_count": 16,
+      "cs2_count": 26,
       "exact": 11,
       "similar": 1,
       "missing": 11,
@@ -54,7 +54,7 @@
           "candidates": [
             {
               "name": "attack",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831504,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":2,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831504,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -63,7 +63,7 @@
             },
             {
               "name": "attack2",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831648,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":3,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831648,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 55,
@@ -87,7 +87,7 @@
           "candidates": [
             {
               "name": "attack2",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831648,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":3,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831648,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -96,7 +96,7 @@
             },
             {
               "name": "attack",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831504,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":2,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831504,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 55,
@@ -120,7 +120,7 @@
           "candidates": [
             {
               "name": "back",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832224,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":9,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832224,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -172,7 +172,7 @@
           "candidates": [
             {
               "name": "duck",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832944,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":17,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832944,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -196,10 +196,19 @@
           "candidates": [
             {
               "name": "forward",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832080,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":8,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832080,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
+              "source": "buttons.json",
+              "line": 0
+            },
+            {
+              "name": "forwardback",
+              "value": "{\"accessor\":\"input_event_name_table\",\"index\":22,\"pattern\":\"48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37\",\"resolve\":\"riprel\",\"rva\":null,\"target_va\":140704298784864}",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 41,
               "source": "buttons.json",
               "line": 0
             }
@@ -220,7 +229,7 @@
           "candidates": [
             {
               "name": "jump",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832800,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":16,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832800,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -244,7 +253,7 @@
           "candidates": [
             {
               "name": "left",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832368,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":10,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832368,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -282,7 +291,7 @@
           "candidates": [
             {
               "name": "right",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832512,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":11,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832512,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
@@ -291,7 +300,7 @@
             },
             {
               "name": "turnright",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831936,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":5,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831936,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
@@ -315,7 +324,7 @@
           "candidates": [
             {
               "name": "reload",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831360,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":1,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831360,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -339,7 +348,7 @@
           "candidates": [
             {
               "name": "right",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832512,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":11,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832512,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -347,8 +356,17 @@
               "line": 0
             },
             {
+              "name": "rightleft",
+              "value": "{\"accessor\":\"input_event_name_table\",\"index\":23,\"pattern\":\"48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37\",\"resolve\":\"riprel\",\"rva\":null,\"target_va\":140704298784864}",
+              "module": "client.dll",
+              "context": "",
+              "confidence": 36,
+              "source": "buttons.json",
+              "line": 0
+            },
+            {
               "name": "turnright",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831936,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":5,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831936,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
@@ -414,7 +432,7 @@
           "candidates": [
             {
               "name": "use",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832656,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":15,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832656,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -480,7 +498,7 @@
           "candidates": [
             {
               "name": "zoom",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":null,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":39265008,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":19,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":39265008,\"target_va\":140704307968920}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -4782,7 +4800,7 @@
     },
     "patterns": {
       "csgo_count": 201,
-      "cs2_count": 898,
+      "cs2_count": 901,
       "exact": 3,
       "similar": 93,
       "missing": 105,
@@ -5896,6 +5914,17 @@
           },
           "status": "similar",
           "candidates": [
+            {
+              "name": "GloveApply_PerTick",
+              "value": "12994960",
+              "module": "client.dll",
+              "context": "void __fastcall GloveApply_PerTick(__int64 a1)",
+              "confidence": 86,
+              "source": "patterns/patterns.json",
+              "line": 0,
+              "rva": 12994960,
+              "va": 140704281807248
+            },
             {
               "name": "SetupMove",
               "value": "14477920",
