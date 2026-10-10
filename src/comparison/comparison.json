@@ -1,5 +1,5 @@
 {
-  "generated_at": 1791569400,
+  "generated_at": 1791656586,
   "csgo_root": "D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\sources/CSGO/fatality-source-fixed",
   "cs2_root": "D:\\projetos\\abandonados\\cheats\\CHEATS\\RAGE\\cs2-universal-offsets\\target/release/include",
   "errors": [],
@@ -54,7 +54,7 @@
           "candidates": [
             {
               "name": "attack",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":2,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831504,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":2,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831504,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -63,7 +63,7 @@
             },
             {
               "name": "attack2",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":3,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831648,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":3,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831648,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 55,
@@ -87,7 +87,7 @@
           "candidates": [
             {
               "name": "attack2",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":3,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831648,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":3,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831648,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -96,7 +96,7 @@
             },
             {
               "name": "attack",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":2,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831504,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":2,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831504,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 55,
@@ -120,7 +120,7 @@
           "candidates": [
             {
               "name": "back",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":9,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832224,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":9,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832224,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -172,7 +172,7 @@
           "candidates": [
             {
               "name": "duck",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":17,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832944,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":17,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832944,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -196,7 +196,7 @@
           "candidates": [
             {
               "name": "forward",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":8,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832080,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":8,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832080,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -205,7 +205,7 @@
             },
             {
               "name": "forwardback",
-              "value": "{\"accessor\":\"input_event_name_table\",\"index\":22,\"pattern\":\"48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37\",\"resolve\":\"riprel\",\"rva\":null,\"target_va\":140704298784864}",
+              "value": "{\"accessor\":\"input_event_name_table\",\"index\":22,\"pattern\":\"48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37\",\"resolve\":\"riprel\",\"rva\":null,\"target_va\":140730201167968}",
               "module": "client.dll",
               "context": "",
               "confidence": 41,
@@ -229,7 +229,7 @@
           "candidates": [
             {
               "name": "jump",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":16,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832800,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":16,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832800,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -253,7 +253,7 @@
           "candidates": [
             {
               "name": "left",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":10,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832368,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":10,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832368,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -291,7 +291,7 @@
           "candidates": [
             {
               "name": "right",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":11,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832512,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":11,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832512,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
@@ -300,7 +300,7 @@
             },
             {
               "name": "turnright",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":5,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831936,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":5,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831936,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
@@ -324,7 +324,7 @@
           "candidates": [
             {
               "name": "reload",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":1,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831360,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":1,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831360,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -348,7 +348,7 @@
           "candidates": [
             {
               "name": "right",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":11,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832512,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":11,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832512,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -357,7 +357,7 @@
             },
             {
               "name": "rightleft",
-              "value": "{\"accessor\":\"input_event_name_table\",\"index\":23,\"pattern\":\"48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37\",\"resolve\":\"riprel\",\"rva\":null,\"target_va\":140704298784864}",
+              "value": "{\"accessor\":\"input_event_name_table\",\"index\":23,\"pattern\":\"48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37\",\"resolve\":\"riprel\",\"rva\":null,\"target_va\":140730201167968}",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
@@ -366,7 +366,7 @@
             },
             {
               "name": "turnright",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":5,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831936,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":5,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35831936,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 36,
@@ -432,7 +432,7 @@
           "candidates": [
             {
               "name": "use",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":15,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832656,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":15,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":35832656,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -498,7 +498,7 @@
           "candidates": [
             {
               "name": "zoom",
-              "value": "{\"accessor\":\"button_list_walker\",\"index\":19,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":39265008,\"target_va\":140704307968920}",
+              "value": "{\"accessor\":\"button_list_walker\",\"index\":19,\"pattern\":\"48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0\",\"resolve\":\"riprel\",\"rva\":39265008,\"target_va\":140730210352024}",
               "module": "client.dll",
               "context": "",
               "confidence": 100,
@@ -3835,7 +3835,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 39637264,
-              "va": 140704308449552
+              "va": 140730210832656
             }
           ]
         },
@@ -4246,7 +4246,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 39637264,
-              "va": 140704308449552
+              "va": 140730210832656
             },
             {
               "name": "CTexturePanel",
@@ -4897,7 +4897,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 867104,
-              "va": 140704723122976
+              "va": 140730360871712
             }
           ]
         },
@@ -4937,7 +4937,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9618416,
-              "va": 140704278430704
+              "va": 140730180813808
             }
           ]
         },
@@ -4963,7 +4963,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9630256,
-              "va": 140704278442544
+              "va": 140730180825648
             },
             {
               "name": "SetAnimLayers",
@@ -4974,7 +4974,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9632544,
-              "va": 140704278444832
+              "va": 140730180827936
             },
             {
               "name": "AnimLayerWorker",
@@ -4985,7 +4985,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 24608656,
-              "va": 140704293420944
+              "va": 140730195804048
             }
           ]
         },
@@ -5011,7 +5011,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 3517248,
-              "va": 140704272329536
+              "va": 140730174712640
             },
             {
               "name": "AnimFlagSetCE",
@@ -5022,7 +5022,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9782384,
-              "va": 140704278594672
+              "va": 140730180977776
             },
             {
               "name": "prediction_state",
@@ -5033,7 +5033,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 39069992,
-              "va": 140704307882280
+              "va": 140730210265384
             }
           ]
         },
@@ -5059,7 +5059,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2214928,
-              "va": 140704874220560
+              "va": 140730708642832
             }
           ]
         },
@@ -5141,7 +5141,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2356482,
-              "va": 140704874362114
+              "va": 140730708784386
             }
           ]
         },
@@ -5181,7 +5181,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 15535984,
-              "va": 140704284348272
+              "va": 140730186731376
             },
             {
               "name": "CreateMovePre",
@@ -5192,7 +5192,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11947616,
-              "va": 140704280759904
+              "va": 140730183143008
             }
           ]
         },
@@ -5218,7 +5218,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 410320,
-              "va": 140704872415952
+              "va": 140730706838224
             }
           ]
         },
@@ -5244,7 +5244,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 15172464,
-              "va": 140704283984752
+              "va": 140730186367856
             },
             {
               "name": "ClearHUDWeaponIcon",
@@ -5255,7 +5255,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 15367664,
-              "va": 140704284179952
+              "va": 140730186563056
             }
           ]
         },
@@ -5281,7 +5281,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 15367664,
-              "va": 140704284179952
+              "va": 140730186563056
             }
           ]
         },
@@ -5307,7 +5307,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8244457,
-              "va": 140704277056745
+              "va": 140730179439849
             },
             {
               "name": "ClientSidePredict",
@@ -5318,7 +5318,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 415200,
-              "va": 140704872420832
+              "va": 140730706843104
             },
             {
               "name": "Client_DispatchSpawn",
@@ -5329,7 +5329,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 22961744,
-              "va": 140704291774032
+              "va": 140730194157136
             }
           ]
         },
@@ -5355,7 +5355,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18149168,
-              "va": 140704286961456
+              "va": 140730189344560
             },
             {
               "name": "GetEconItemSystem",
@@ -5366,7 +5366,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18440400,
-              "va": 140704287252688
+              "va": 140730189635792
             },
             {
               "name": "GetResourceView",
@@ -5377,7 +5377,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 100272,
-              "va": 140704855656368
+              "va": 140730691979184
             }
           ]
         },
@@ -5403,7 +5403,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8917888,
-              "va": 140704277730176
+              "va": 140730180113280
             }
           ]
         },
@@ -5443,7 +5443,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9530736,
-              "va": 140704278343024
+              "va": 140730180726128
             },
             {
               "name": "CommandCloseOut",
@@ -5454,7 +5454,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11975168,
-              "va": 140704280787456
+              "va": 140730183170560
             },
             {
               "name": "CCSPlayer_RunCommand_Context",
@@ -5465,7 +5465,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10951072,
-              "va": 140704279763360
+              "va": 140730182146464
             }
           ]
         },
@@ -5491,7 +5491,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 13637136,
-              "va": 140704282449424
+              "va": 140730184832528
             },
             {
               "name": "ConstructInputData",
@@ -5502,7 +5502,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 14321776,
-              "va": 140704283134064
+              "va": 140730185517168
             }
           ]
         },
@@ -5528,7 +5528,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18149168,
-              "va": 140704286961456
+              "va": 140730189344560
             },
             {
               "name": "CreateSOSubclassEconItem",
@@ -5539,7 +5539,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 17656992,
-              "va": 140704286469280
+              "va": 140730188852384
             },
             {
               "name": "CreateMove",
@@ -5550,7 +5550,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11947616,
-              "va": 140704280759904
+              "va": 140730183143008
             }
           ]
         },
@@ -5660,7 +5660,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 15172464,
-              "va": 140704283984752
+              "va": 140730186367856
             }
           ]
         },
@@ -5700,7 +5700,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 16723824,
-              "va": 140704285536112
+              "va": 140730187919216
             },
             {
               "name": "DisablePvsAccessor",
@@ -5711,7 +5711,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2356482,
-              "va": 140704874362114
+              "va": 140730708784386
             }
           ]
         },
@@ -5751,7 +5751,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 39759464,
-              "va": 140704308571752
+              "va": 140730210954856
             },
             {
               "name": "EconItemViewSetAttribute",
@@ -5762,7 +5762,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18462160,
-              "va": 140704287274448
+              "va": 140730189657552
             },
             {
               "name": "C_EconItemView_SetAttribute",
@@ -5773,7 +5773,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18462160,
-              "va": 140704287274448
+              "va": 140730189657552
             }
           ]
         },
@@ -5799,7 +5799,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18440400,
-              "va": 140704287252688
+              "va": 140730189635792
             },
             {
               "name": "pEconItemSystem",
@@ -5810,7 +5810,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 39759464,
-              "va": 140704308571752
+              "va": 140730210954856
             },
             {
               "name": "pEntitySystem",
@@ -5821,7 +5821,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 37430600,
-              "va": 140704306242888
+              "va": 140730208625992
             }
           ]
         },
@@ -5847,7 +5847,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12616784,
-              "va": 140704281429072
+              "va": 140730183812176
             },
             {
               "name": "play_sound",
@@ -5858,7 +5858,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2018032,
-              "va": 140704791579376
+              "va": 140730425527024
             },
             {
               "name": "EmitSoundByHandle",
@@ -5869,7 +5869,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12616192,
-              "va": 140704281428480
+              "va": 140730183811584
             }
           ]
         },
@@ -5923,7 +5923,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12994960,
-              "va": 140704281807248
+              "va": 140730184190352
             },
             {
               "name": "SetupMove",
@@ -5934,7 +5934,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 14477920,
-              "va": 140704283290208
+              "va": 140730185673312
             }
           ]
         },
@@ -5974,7 +5974,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 15194736,
-              "va": 140704284007024
+              "va": 140730186390128
             },
             {
               "name": "FindUseEntity",
@@ -5985,7 +5985,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11255872,
-              "va": 140704323715136
+              "va": 140730226098240
             },
             {
               "name": "FindParameter",
@@ -5996,7 +5996,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 71600,
-              "va": 140704847108016
+              "va": 140730558846896
             }
           ]
         },
@@ -6022,7 +6022,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 71600,
-              "va": 140704847108016
+              "va": 140730558846896
             },
             {
               "name": "FindSOCache",
@@ -6033,7 +6033,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 26949920,
-              "va": 140704295762208
+              "va": 140730198145312
             }
           ]
         },
@@ -6059,7 +6059,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10449120,
-              "va": 140704279261408
+              "va": 140730181644512
             }
           ]
         },
@@ -6099,7 +6099,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 16585712,
-              "va": 140704285398000
+              "va": 140730187781104
             },
             {
               "name": "UpdateSessionSettings",
@@ -6110,7 +6110,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 16756768,
-              "va": 140704285569056
+              "va": 140730187952160
             },
             {
               "name": "game_event_get_int",
@@ -6121,7 +6121,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11467904,
-              "va": 140704280280192
+              "va": 140730182663296
             }
           ]
         },
@@ -6147,7 +6147,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 17894704,
-              "va": 140704286706992
+              "va": 140730189090096
             },
             {
               "name": "pSceneSystem",
@@ -6158,7 +6158,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9567008,
-              "va": 140704731822880
+              "va": 140730369571616
             },
             {
               "name": "game_entity_system",
@@ -6169,7 +6169,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 40965528,
-              "va": 140704309777816
+              "va": 140730212160920
             }
           ]
         },
@@ -6209,7 +6209,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9713120,
-              "va": 140704278525408
+              "va": 140730180908512
             }
           ]
         },
@@ -6249,7 +6249,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18393312,
-              "va": 140704287205600
+              "va": 140730189588704
             },
             {
               "name": "CreateEconItemView",
@@ -6260,7 +6260,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18149168,
-              "va": 140704286961456
+              "va": 140730189344560
             },
             {
               "name": "GetEconItemSystem",
@@ -6271,7 +6271,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18440400,
-              "va": 140704287252688
+              "va": 140730189635792
             }
           ]
         },
@@ -6297,7 +6297,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2200192,
-              "va": 140704271012480
+              "va": 140730173395584
             },
             {
               "name": "GetBaseEntity",
@@ -6308,7 +6308,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10443888,
-              "va": 140704279256176
+              "va": 140730181639280
             },
             {
               "name": "SetGroundEntity",
@@ -6319,7 +6319,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 15263264,
-              "va": 140704327722528
+              "va": 140730230105632
             }
           ]
         },
@@ -6345,7 +6345,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9869808,
-              "va": 140704278682096
+              "va": 140730181065200
             },
             {
               "name": "game_event_get_controller",
@@ -6356,7 +6356,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 29537824,
-              "va": 140704298350112
+              "va": 140730200733216
             },
             {
               "name": "GetEntityIndexFromController",
@@ -6367,7 +6367,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 22911776,
-              "va": 140704291724064
+              "va": 140730194107168
             }
           ]
         },
@@ -6393,7 +6393,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18386368,
-              "va": 140704287198656
+              "va": 140730189581760
             },
             {
               "name": "GetEconItemSystem",
@@ -6404,7 +6404,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18440400,
-              "va": 140704287252688
+              "va": 140730189635792
             },
             {
               "name": "GetItems",
@@ -6415,7 +6415,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 16660544,
-              "va": 140704285472832
+              "va": 140730187855936
             }
           ]
         },
@@ -6455,7 +6455,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 16430656,
-              "va": 140704285242944
+              "va": 140730187626048
             }
           ]
         },
@@ -6481,7 +6481,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 16356000,
-              "va": 140704285168288
+              "va": 140730187551392
             },
             {
               "name": "CreateMovePre",
@@ -6492,7 +6492,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11947616,
-              "va": 140704280759904
+              "va": 140730183143008
             },
             {
               "name": "SendMovePacket",
@@ -6503,7 +6503,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 410320,
-              "va": 140704872415952
+              "va": 140730706838224
             }
           ]
         },
@@ -6529,7 +6529,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10119232,
-              "va": 140704278931520
+              "va": 140730181314624
             },
             {
               "name": "get_spread",
@@ -6540,7 +6540,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8176736,
-              "va": 140704276989024
+              "va": 140730179372128
             },
             {
               "name": "get_usercmd_base",
@@ -6551,7 +6551,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9701328,
-              "va": 140704278513616
+              "va": 140730180896720
             }
           ]
         },
@@ -6577,7 +6577,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10119232,
-              "va": 140704278931520
+              "va": 140730181314624
             },
             {
               "name": "GetServerName",
@@ -6588,7 +6588,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 16461360,
-              "va": 140704285273648
+              "va": 140730187656752
             },
             {
               "name": "GetSurfaceData",
@@ -6599,7 +6599,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10364576,
-              "va": 140704279176864
+              "va": 140730181559968
             }
           ]
         },
@@ -6625,7 +6625,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1243456,
-              "va": 140704803780928
+              "va": 140730431830336
             },
             {
               "name": "SetSequence",
@@ -6636,7 +6636,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10119232,
-              "va": 140704278931520
+              "va": 140730181314624
             },
             {
               "name": "GetServerName",
@@ -6647,7 +6647,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 16461360,
-              "va": 140704285273648
+              "va": 140730187656752
             }
           ]
         },
@@ -6673,7 +6673,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10364576,
-              "va": 140704279176864
+              "va": 140730181559968
             },
             {
               "name": "SetParticleData",
@@ -6684,7 +6684,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10555504,
-              "va": 140704279367792
+              "va": 140730181750896
             },
             {
               "name": "SetTraceData",
@@ -6695,7 +6695,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8702080,
-              "va": 140704277514368
+              "va": 140730179897472
             }
           ]
         },
@@ -6777,7 +6777,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 5418272,
-              "va": 140704807955744
+              "va": 140730436005152
             }
           ]
         },
@@ -6831,7 +6831,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1243456,
-              "va": 140704803780928
+              "va": 140730431830336
             },
             {
               "name": "CalcAutoplaySequences",
@@ -6842,7 +6842,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 4673040,
-              "va": 140704807210512
+              "va": 140730435259920
             }
           ]
         },
@@ -6868,7 +6868,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8904528,
-              "va": 140704277716816
+              "va": 140730180099920
             },
             {
               "name": "InitTraceInfo",
@@ -6879,7 +6879,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 24589536,
-              "va": 140704293401824
+              "va": 140730195784928
             },
             {
               "name": "InitFilter",
@@ -6890,7 +6890,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 3483056,
-              "va": 140704272295344
+              "va": 140730174678448
             }
           ]
         },
@@ -6930,7 +6930,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10278512,
-              "va": 140704279090800
+              "va": 140730181473904
             }
           ]
         },
@@ -6956,7 +6956,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10451136,
-              "va": 140704279263424
+              "va": 140730181646528
             },
             {
               "name": "remove_entity",
@@ -6967,7 +6967,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10594768,
-              "va": 140704279407056
+              "va": 140730181790160
             },
             {
               "name": "GetBaseEntity",
@@ -6978,7 +6978,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10443888,
-              "va": 140704279256176
+              "va": 140730181639280
             }
           ]
         },
@@ -7032,7 +7032,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 39759464,
-              "va": 140704308571752
+              "va": 140730210954856
             },
             {
               "name": "GetEconItemSystem",
@@ -7043,7 +7043,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18440400,
-              "va": 140704287252688
+              "va": 140730189635792
             },
             {
               "name": "pSchemaSystem",
@@ -7054,7 +7054,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 485136,
-              "va": 140704850470672
+              "va": 140730732996368
             }
           ]
         },
@@ -7094,7 +7094,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9800352,
-              "va": 140704278612640
+              "va": 140730180995744
             }
           ]
         },
@@ -7120,7 +7120,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 444928,
-              "va": 140704882412032
+              "va": 140730716834304
             },
             {
               "name": "Kv3Find",
@@ -7131,7 +7131,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 22819456,
-              "va": 140704291631744
+              "va": 140730194014848
             },
             {
               "name": "cvar_find_first",
@@ -7142,7 +7142,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 444608,
-              "va": 140704882411712
+              "va": 140730716833984
             }
           ]
         },
@@ -7168,7 +7168,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 22823312,
-              "va": 140704291635600
+              "va": 140730194018704
             },
             {
               "name": "SetSettingString",
@@ -7179,7 +7179,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 992400,
-              "va": 140704872998032
+              "va": 140730707420304
             },
             {
               "name": "IGameEvent_SetString",
@@ -7190,7 +7190,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10562096,
-              "va": 140704279374384
+              "va": 140730181757488
             }
           ]
         },
@@ -7272,7 +7272,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2560768,
-              "va": 140704271373056
+              "va": 140730173756160
             }
           ]
         },
@@ -7298,7 +7298,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 16663104,
-              "va": 140704329122368
+              "va": 140730231505472
             },
             {
               "name": "LoadKeyValues",
@@ -7309,7 +7309,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1198304,
-              "va": 140704883165408
+              "va": 140730717587680
             },
             {
               "name": "UTIL_SayText2Filter",
@@ -7320,7 +7320,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 16662496,
-              "va": 140704329121760
+              "va": 140730231504864
             }
           ]
         },
@@ -7360,7 +7360,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9771648,
-              "va": 140704278583936
+              "va": 140730180967040
             }
           ]
         },
@@ -7386,7 +7386,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1243456,
-              "va": 140704803780928
+              "va": 140730431830336
             },
             {
               "name": "LookupSequenceByName",
@@ -7397,7 +7397,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9771744,
-              "va": 140704278584032
+              "va": 140730180967136
             },
             {
               "name": "LookupBone",
@@ -7408,7 +7408,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9771648,
-              "va": 140704278583936
+              "va": 140730180967040
             }
           ]
         },
@@ -7434,7 +7434,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8921648,
-              "va": 140704277733936
+              "va": 140730180117040
             }
           ]
         },
@@ -7460,7 +7460,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 24562464,
-              "va": 140704293374752
+              "va": 140730195757856
             }
           ]
         },
@@ -7626,7 +7626,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12241696,
-              "va": 140704281053984
+              "va": 140730183437088
             },
             {
               "name": "PhysicsRunThink_Ctrl",
@@ -7637,7 +7637,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9829696,
-              "va": 140704278641984
+              "va": 140730181025088
             },
             {
               "name": "PhysicsRunThink_Controller",
@@ -7648,7 +7648,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9829696,
-              "va": 140704278641984
+              "va": 140730181025088
             }
           ]
         },
@@ -7688,7 +7688,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 3591664,
-              "va": 140704272403952
+              "va": 140730174787056
             },
             {
               "name": "SetPostProcessVector",
@@ -7699,7 +7699,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2386720,
-              "va": 140704874392352
+              "va": 140730708814624
             },
             {
               "name": "ProcessImpacts",
@@ -7710,7 +7710,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10899888,
-              "va": 140704279712176
+              "va": 140730182095280
             }
           ]
         },
@@ -7764,7 +7764,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10899888,
-              "va": 140704279712176
+              "va": 140730182095280
             },
             {
               "name": "ProcessMessages",
@@ -7775,7 +7775,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1264992,
-              "va": 140704816319840
+              "va": 140730456755552
             },
             {
               "name": "ProcessMovement",
@@ -7786,7 +7786,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10898464,
-              "va": 140704279710752
+              "va": 140730182093856
             }
           ]
         },
@@ -7840,7 +7840,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11291120,
-              "va": 140704280103408
+              "va": 140730182486512
             },
             {
               "name": "GetFloat",
@@ -7851,7 +7851,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12222848,
-              "va": 140704281035136
+              "va": 140730183418240
             }
           ]
         },
@@ -7891,7 +7891,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 13773728,
-              "va": 140704282586016
+              "va": 140730184969120
             },
             {
               "name": "pPredictionRandomSeed",
@@ -7902,7 +7902,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 35367928,
-              "va": 140704304180216
+              "va": 140730206563320
             }
           ]
         },
@@ -7928,7 +7928,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9307936,
-              "va": 140704278120224
+              "va": 140730180503328
             },
             {
               "name": "render_smoke",
@@ -7939,7 +7939,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 13760896,
-              "va": 140704282573184
+              "va": 140730184956288
             },
             {
               "name": "RenderView",
@@ -7950,7 +7950,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12676016,
-              "va": 140704281488304
+              "va": 140730183871408
             }
           ]
         },
@@ -7976,7 +7976,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18673856,
-              "va": 140704287486144
+              "va": 140730189869248
             },
             {
               "name": "RenderView",
@@ -7987,7 +7987,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12676016,
-              "va": 140704281488304
+              "va": 140730183871408
             },
             {
               "name": "render_scope",
@@ -7998,7 +7998,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9307936,
-              "va": 140704278120224
+              "va": 140730180503328
             }
           ]
         },
@@ -8024,7 +8024,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11205792,
-              "va": 140704280018080
+              "va": 140730182401184
             }
           ]
         },
@@ -8078,7 +8078,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8394000,
-              "va": 140704277206288
+              "va": 140730179589392
             }
           ]
         },
@@ -8132,7 +8132,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10091888,
-              "va": 140704278904176
+              "va": 140730181287280
             },
             {
               "name": "ShouldDrawCrosshair",
@@ -8143,7 +8143,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8557008,
-              "va": 140704277369296
+              "va": 140730179752400
             },
             {
               "name": "RenderCrosshair",
@@ -8154,7 +8154,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8557008,
-              "va": 140704277369296
+              "va": 140730179752400
             }
           ]
         },
@@ -8222,7 +8222,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11255616,
-              "va": 140704280067904
+              "va": 140730182451008
             },
             {
               "name": "CLoopModeGame_OnPostDataUpdate",
@@ -8233,7 +8233,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10740048,
-              "va": 140704279552336
+              "va": 140730181935440
             },
             {
               "name": "CEntitySystem_QueuePostDataUpdates",
@@ -8244,7 +8244,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 22771616,
-              "va": 140704291583904
+              "va": 140730193967008
             }
           ]
         },
@@ -8270,7 +8270,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12482912,
-              "va": 140704281295200
+              "va": 140730183678304
             },
             {
               "name": "C_BaseEntity_PostNetworkDataReceived",
@@ -8281,7 +8281,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12482912,
-              "va": 140704281295200
+              "va": 140730183678304
             }
           ]
         },
@@ -8307,7 +8307,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9307936,
-              "va": 140704278120224
+              "va": 140730180503328
             },
             {
               "name": "render_scope",
@@ -8318,7 +8318,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9307936,
-              "va": 140704278120224
+              "va": 140730180503328
             }
           ]
         },
@@ -8344,7 +8344,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9307936,
-              "va": 140704278120224
+              "va": 140730180503328
             },
             {
               "name": "render_scope",
@@ -8355,7 +8355,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9307936,
-              "va": 140704278120224
+              "va": 140730180503328
             }
           ]
         },
@@ -8381,7 +8381,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9692976,
-              "va": 140704278505264
+              "va": 140730180888368
             }
           ]
         },
@@ -8407,7 +8407,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10588480,
-              "va": 140704279400768
+              "va": 140730181783872
             },
             {
               "name": "SetTraceData",
@@ -8418,7 +8418,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8702080,
-              "va": 140704277514368
+              "va": 140730179897472
             },
             {
               "name": "CreateTrace",
@@ -8429,7 +8429,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8921648,
-              "va": 140704277733936
+              "va": 140730180117040
             }
           ]
         },
@@ -8469,7 +8469,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10119232,
-              "va": 140704278931520
+              "va": 140730181314624
             },
             {
               "name": "GetUserCmdSequence",
@@ -8480,7 +8480,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9701328,
-              "va": 140704278513616
+              "va": 140730180896720
             }
           ]
         },
@@ -8520,7 +8520,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 24613568,
-              "va": 140704293425856
+              "va": 140730195808960
             }
           ]
         },
@@ -8546,7 +8546,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12058336,
-              "va": 140704280870624
+              "va": 140730183253728
             },
             {
               "name": "SetLocalAngles",
@@ -8557,7 +8557,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10551648,
-              "va": 140704279363936
+              "va": 140730181747040
             },
             {
               "name": "GetViewAngles",
@@ -8568,7 +8568,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11561181,
-              "va": 140704280373469
+              "va": 140730182756573
             }
           ]
         },
@@ -8594,7 +8594,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2274048,
-              "va": 140704271086336
+              "va": 140730173469440
             },
             {
               "name": "GetAbsOrigin",
@@ -8605,7 +8605,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2201360,
-              "va": 140704271013648
+              "va": 140730173396752
             },
             {
               "name": "SetOrigin",
@@ -8616,7 +8616,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10552080,
-              "va": 140704279364368
+              "va": 140730181747472
             }
           ]
         },
@@ -8656,7 +8656,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9843968,
-              "va": 140704278656256
+              "va": 140730181039360
             },
             {
               "name": "set_postprocess_vec",
@@ -8667,7 +8667,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2386720,
-              "va": 140704874392352
+              "va": 140730708814624
             }
           ]
         },
@@ -8693,7 +8693,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 483264,
-              "va": 140704872488896
+              "va": 140730706911168
             },
             {
               "name": "GetMapName",
@@ -8704,7 +8704,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 16401040,
-              "va": 140704285213328
+              "va": 140730187596432
             },
             {
               "name": "GetServerName",
@@ -8715,7 +8715,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 16461360,
-              "va": 140704285273648
+              "va": 140730187656752
             }
           ]
         },
@@ -8741,7 +8741,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 17690160,
-              "va": 140704286502448
+              "va": 140730188885552
             },
             {
               "name": "SetDynamicAttributeValue_raw",
@@ -8752,7 +8752,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 18168940,
-              "va": 140704286981228
+              "va": 140730189364332
             },
             {
               "name": "SetAttribute",
@@ -8763,7 +8763,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1484944,
-              "va": 140704270297232
+              "va": 140730172680336
             }
           ]
         },
@@ -8789,7 +8789,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8244457,
-              "va": 140704277056745
+              "va": 140730179439849
             },
             {
               "name": "SetModel",
@@ -8800,7 +8800,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9843968,
-              "va": 140704278656256
+              "va": 140730181039360
             },
             {
               "name": "SetMeshGroupMask",
@@ -8811,7 +8811,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11285200,
-              "va": 140704280097488
+              "va": 140730182480592
             }
           ]
         },
@@ -8837,7 +8837,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 24596140,
-              "va": 140704293408428
+              "va": 140730195791532
             },
             {
               "name": "SetupMovementMoves",
@@ -8848,7 +8848,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 19221631,
-              "va": 140704288033919
+              "va": 140730190417023
             }
           ]
         },
@@ -8888,7 +8888,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9798000,
-              "va": 140704278610288
+              "va": 140730180993392
             }
           ]
         },
@@ -8998,7 +8998,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 6650984,
-              "va": 140704796212328
+              "va": 140730430159976
             }
           ]
         },
@@ -9024,7 +9024,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1318672,
-              "va": 140704883285776
+              "va": 140730717708048
             },
             {
               "name": "QueueSpawnEntity",
@@ -9035,7 +9035,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 22772512,
-              "va": 140704291584800
+              "va": 140730193967904
             }
           ]
         },
@@ -9117,7 +9117,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9046368,
-              "va": 140704277858656
+              "va": 140730180241760
             }
           ]
         },
@@ -9143,7 +9143,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 738752,
-              "va": 140704622003648
+              "va": 140730260538816
             },
             {
               "name": "pUiEngine",
@@ -9154,7 +9154,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 41069504,
-              "va": 140704309881792
+              "va": 140730212264896
             }
           ]
         },
@@ -9180,7 +9180,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 483264,
-              "va": 140704872488896
+              "va": 140730706911168
             },
             {
               "name": "GetCommandContext",
@@ -9191,7 +9191,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 9530736,
-              "va": 140704278343024
+              "va": 140730180726128
             },
             {
               "name": "Engine_GetLevelNameShort",
@@ -9202,7 +9202,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 483360,
-              "va": 140704872488992
+              "va": 140730706911264
             }
           ]
         },
@@ -9228,7 +9228,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 738752,
-              "va": 140704622003648
+              "va": 140730260538816
             },
             {
               "name": "Engine_RunCommand",
@@ -9239,7 +9239,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 481488,
-              "va": 140704872487120
+              "va": 140730706909392
             }
           ]
         },
@@ -9265,7 +9265,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 22915952,
-              "va": 140704291728240
+              "va": 140730194111344
             },
             {
               "name": "UpdateAimAngles",
@@ -9276,7 +9276,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12078528,
-              "va": 140704280890816
+              "va": 140730183273920
             },
             {
               "name": "update_glow_scene",
@@ -9287,7 +9287,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11928752,
-              "va": 140704280741040
+              "va": 140730183124144
             }
           ]
         },
@@ -9313,7 +9313,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12078528,
-              "va": 140704280890816
+              "va": 140730183273920
             },
             {
               "name": "update_glow_scene",
@@ -9324,7 +9324,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11928752,
-              "va": 140704280741040
+              "va": 140730183124144
             },
             {
               "name": "UpdateParameter",
@@ -9335,7 +9335,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 72768,
-              "va": 140704847109184
+              "va": 140730558848064
             }
           ]
         },
@@ -9361,7 +9361,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 2132816,
-              "va": 140704270945104
+              "va": 140730173328208
             },
             {
               "name": "update_glow_scene",
@@ -9372,7 +9372,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 11928752,
-              "va": 140704280741040
+              "va": 140730183124144
             }
           ]
         },
@@ -9412,7 +9412,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 12752560,
-              "va": 140704325211824
+              "va": 140730227594928
             },
             {
               "name": "GameTraceLine",
@@ -9423,7 +9423,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 10590944,
-              "va": 140704279403232
+              "va": 140730181786336
             },
             {
               "name": "InitTraceInfo",
@@ -9434,7 +9434,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 24589536,
-              "va": 140704293401824
+              "va": 140730195784928
             }
           ]
         },
@@ -9502,7 +9502,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 8921668,
-              "va": 140704277733956
+              "va": 140730180117060
             }
           ]
         },
@@ -9598,7 +9598,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 350864,
-              "va": 140704722606736
+              "va": 140730360355472
             }
           ]
         },
@@ -9750,7 +9750,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 15049968,
-              "va": 140704283862256
+              "va": 140730186245360
             }
           ]
         },
@@ -9776,7 +9776,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 6410216,
-              "va": 140704878415848
+              "va": 140730712838120
             }
           ]
         },
@@ -9816,7 +9816,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1700608,
-              "va": 140704723956480
+              "va": 140730361705216
             }
           ]
         },
@@ -9842,7 +9842,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 22823312,
-              "va": 140704291635600
+              "va": 140730194018704
             }
           ]
         },
@@ -9952,7 +9952,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 1445728,
-              "va": 140704270258016
+              "va": 140730172641120
             },
             {
               "name": "pViewToProjectionMatrix",
@@ -9963,7 +9963,7 @@
               "source": "patterns/patterns.json",
               "line": 0,
               "rva": 39197840,
-              "va": 140704308010128
+              "va": 140730210393232
             }
           ]
         },
@@ -11571,11 +11571,11 @@
       ]
     },
     "vtables": {
-      "csgo_count": 1483,
+      "csgo_count": 1484,
       "cs2_count": 329393,
-      "exact": 0,
-      "similar": 4,
-      "missing": 1479,
+      "exact": 8,
+      "similar": 12,
+      "missing": 1464,
       "rows": [
         {
           "csgo": {
@@ -12073,7 +12073,7 @@
             "normalized": "alloc",
             "value": "1",
             "module": "",
-            "context": "",
+            "context": "IMemAlloc",
             "source": "sdk\\interfaces\\IMemAlloc.h",
             "line": 6,
             "raw": "VFUNC( 1, Alloc( size_t size ), void*( __thiscall* )( void*, size_t ) )( size )"
@@ -12381,7 +12381,7 @@
             "normalized": "begin render target allocation",
             "value": "94",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 154,
             "raw": "VFUNC( 94, BeginRenderTargetAllocation(), void( __thiscall* )( void* ) )( )"
@@ -12703,7 +12703,7 @@
             "normalized": "chat printf",
             "value": "26",
             "module": "",
-            "context": "",
+            "context": "CBaseHudChat",
             "source": "sdk\\interfaces\\IClientModeShared.h",
             "line": 6,
             "raw": "VFUNC( 26, ChatPrintf( int idx, int filter, const char* fmt, ... ), void( __cdecl* )( void*, int, int, const char*, ... ) )( idx, filter, fmt )"
@@ -13655,7 +13655,7 @@
             "normalized": "create material",
             "value": "83",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 146,
             "raw": "VFUNC( 83, CreateMaterial( const char* name, KeyValues* kv ), IMaterial* ( __thiscall* )( void*, const char*, KeyValues* ) )( name, kv )"
@@ -13697,7 +13697,7 @@
             "normalized": "create move",
             "value": "21",
             "module": "",
-            "context": "",
+            "context": "IBaseClientDll",
             "source": "sdk\\interfaces\\IBaseClientDll.h",
             "line": 9,
             "raw": "VFUNC( 21, CreateMove( int sequence_number, float frametime, bool active ), void( __thiscall* )( void*, int, float, bool ) )( sequence_number, frametime, active )"
@@ -13711,7 +13711,7 @@
             "normalized": "create named render target texture ex",
             "value": "97",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 158,
             "raw": "VFUNC( 97, CreateNamedRenderTargetTextureEx( const char* name, int w, int h, RenderTargetSizeMode_t size_mode, ImageFormat format, MaterialRenderTargetDepth_t depth = MATERIAL_RT_DEPTH_SHARED, unsigned int texture_flags = TEXTUREFLAGS_CLAMPS | TEXTUREFLAGS_CLAMPT, unsigned int render_target_flags = 0 ),"
@@ -13767,7 +13767,7 @@
             "normalized": "create renderable handle",
             "value": "0",
             "module": "",
-            "context": "",
+            "context": "IClientLeafSystem",
             "source": "sdk\\misc.h",
             "line": 32,
             "raw": "VFUNC( 0, CreateRenderableHandle( void* obj ), void( __thiscall* )( void*, int, int, char, int, int ) )( reinterpret_cast< uintptr_t >( obj ) + 0x4, 0, 0, 0xFFFFFFFF, 0xFFFFFFFF )"
@@ -14523,7 +14523,7 @@
             "normalized": "draw filled rect fade",
             "value": "123",
             "module": "",
-            "context": "",
+            "context": "ISurface",
             "source": "sdk\\interfaces\\ISurface.h",
             "line": 152,
             "raw": "VFUNC( 123, DrawFilledRectFade( int x0, int y0, int x1, int y1, size_t alpha0, size_t alpha1, bool horizontal ), void( __thiscall* )( void*, int, int, int, int, size_t, size_t, bool ) )( x0, y0, x1, y1, alpha0, alpha1, horizontal )"
@@ -14761,7 +14761,7 @@
             "normalized": "draw model execute",
             "value": "21",
             "module": "",
-            "context": "",
+            "context": "IVModelRender",
             "source": "sdk\\interfaces\\IVModelRender.h",
             "line": 145,
             "raw": "VFUNC( 21, DrawModelExecute( IMatRenderContext* context, const DrawModelState_t& state, const ModelRenderInfo_t& info, matrix3x4_t* pCustomBoneToWorld = nullptr ), void( __thiscall* )( void*, IMatRenderContext*, const DrawModelState_t&, const ModelRenderInfo_t&, matrix3x4_t* ) )( context, state, info, pCustomBoneToWorld )"
@@ -14775,7 +14775,7 @@
             "normalized": "draw model shadow",
             "value": "14",
             "module": "",
-            "context": "",
+            "context": "IVModelRender",
             "source": "sdk\\interfaces\\IVModelRender.h",
             "line": 144,
             "raw": "VFUNC( 14, DrawModelShadow( IClientRenderable* pRenderable, const DrawModelInfo_t& info, matrix3x4_t* pCustomBoneToWorld = nullptr ), void( __thiscall* )( void*, IClientRenderable*, const DrawModelInfo_t&, matrix3x4_t* ) )( pRenderable, info, pCustomBoneToWorld )"
@@ -14789,7 +14789,7 @@
             "normalized": "draw model shadow setup",
             "value": "13",
             "module": "",
-            "context": "",
+            "context": "IVModelRender",
             "source": "sdk\\interfaces\\IVModelRender.h",
             "line": 143,
             "raw": "VFUNC( 13, DrawModelShadowSetup( IClientRenderable* pRenderable, int body, int skin, DrawModelInfo_t* pInfo, matrix3x4_t* pCustomBoneToWorld = nullptr ), matrix3x4_t* ( __thiscall* )( void*, IClientRenderable*, int, int, DrawModelInfo_t*, matrix3x4_t* ) )( pRenderable, body, skin, pInfo, pCustomBoneToWorld )"
@@ -15657,7 +15657,7 @@
             "normalized": "end render target allocation",
             "value": "95",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 155,
             "raw": "VFUNC( 95, EndRenderTargetAllocation(), void( __thiscall* )( void* ) )( )"
@@ -15774,8 +15774,19 @@
             "line": 400,
             "raw": "virtual void                  ExecuteClientCmd( const char* szCmdString ) = 0; //108"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "exact",
+          "candidates": [
+            {
+              "name": "ExecuteClientCmd",
+              "value": "51",
+              "module": "engine2.dll",
+              "context": "Source2EngineToClient001",
+              "confidence": 100,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 481488
+            }
+          ]
         },
         {
           "csgo": {
@@ -15788,8 +15799,19 @@
             "line": 33,
             "raw": "virtual bool\t\t\tFileExists( const char* pFileName, const char* pPathID = 0 ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "FileExists",
+              "value": "21",
+              "module": "filesystem_stdio.dll",
+              "context": "VFileSystem017",
+              "confidence": 92,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 371280
+            }
+          ]
         },
         {
           "csgo": {
@@ -15881,7 +15903,7 @@
             "normalized": "find material",
             "value": "84",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 147,
             "raw": "VFUNC( 84, FindMaterial( const char* name, const char* texgroup, bool complain = true, const char* complainprefix = nullptr ), IMaterial* ( __thiscall* )( void*, const char*, const char*, bool, const char* ) )( name, texgroup, complain, complainprefix )"
@@ -15979,7 +16001,7 @@
             "normalized": "find texture",
             "value": "91",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 153,
             "raw": "VFUNC( 91, FindTexture( const char* name, const char* groupname, bool complain = true, int nAdditionalCreationFlags = 0 ), ITexture* ( __thiscall* )( void*, const char*, const char*, bool, int ) )( name, groupname, complain, nAdditionalCreationFlags )"
@@ -16063,7 +16085,7 @@
             "normalized": "finish move",
             "value": "21",
             "module": "",
-            "context": "",
+            "context": "IPrediction",
             "source": "sdk\\interfaces\\IPrediction.h",
             "line": 184,
             "raw": "VFUNC( 21, FinishMove( C_BasePlayer* player, CUserCmd* cmd, void* movedata ), void( __thiscall* )( void*, C_BasePlayer*, CUserCmd*, void* ) )( player, cmd, movedata )"
@@ -16091,7 +16113,7 @@
             "normalized": "finish render target allocation",
             "value": "136",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 156,
             "raw": "VFUNC( 136, FinishRenderTargetAllocation(), void( __thiscall* )( void* ) )( )"
@@ -16138,8 +16160,19 @@
             "line": 60,
             "raw": "virtual bool FireEventClientSide( IGameEvent* event ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "exact",
+          "candidates": [
+            {
+              "name": "FireEventClientSide",
+              "value": "7",
+              "module": "client.dll",
+              "context": "CGameEventManager",
+              "confidence": 100,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 10360848
+            }
+          ]
         },
         {
           "csgo": {
@@ -16189,7 +16222,7 @@
             "normalized": "first material",
             "value": "86",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 148,
             "raw": "VFUNC( 86, FirstMaterial(), MaterialHandle_t( __thiscall* )( void* ) )( )"
@@ -16292,8 +16325,19 @@
             "line": 30,
             "raw": "virtual void\t\t\tFlush( FileHandle_t file ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "Flush",
+              "value": "19",
+              "module": "filesystem_stdio.dll",
+              "context": "VFileSystem017",
+              "confidence": 80,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 366624
+            }
+          ]
         },
         {
           "csgo": {
@@ -16539,7 +16583,7 @@
             "normalized": "free",
             "value": "5",
             "module": "",
-            "context": "",
+            "context": "IMemAlloc",
             "source": "sdk\\interfaces\\IMemAlloc.h",
             "line": 8,
             "raw": "VFUNC( 5, Free( void *mem ), void( __thiscall* )( void*, void* ) )( mem )"
@@ -16721,7 +16765,7 @@
             "normalized": "get all classes",
             "value": "8",
             "module": "",
-            "context": "",
+            "context": "IBaseClientDll",
             "source": "sdk\\interfaces\\IBaseClientDll.h",
             "line": 7,
             "raw": "VFUNC( 8, GetAllClasses(), ClientClass*( __thiscall* )( void* ) )( )"
@@ -16987,7 +17031,7 @@
             "normalized": "get back buffer format",
             "value": "36",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 145,
             "raw": "VFUNC( 36, GetBackBufferFormat(), ImageFormat( __thiscall* )( void* ) )( )"
@@ -17547,7 +17591,7 @@
             "normalized": "get debug name",
             "value": "10",
             "module": "",
-            "context": "",
+            "context": "IInterpolatedVar",
             "source": "sdk\\misc.h",
             "line": 246,
             "raw": "VFUNC( 10, GetDebugName(), const char* ( __thiscall* )( void* ) )( );"
@@ -18434,14 +18478,14 @@
             "line": 344,
             "raw": "virtual char const* GetLevelName( void ) = 0;"
           },
-          "status": "similar",
+          "status": "exact",
           "candidates": [
             {
               "name": "GetLevelName",
               "value": "64",
               "module": "engine2.dll",
               "context": "Source2EngineToClient001",
-              "confidence": 98,
+              "confidence": 100,
               "source": "interfaces/vtables.json",
               "line": 0,
               "rva": 483264
@@ -18459,14 +18503,14 @@
             "line": 345,
             "raw": "virtual char const* GetLevelNameShort( void ) = 0;"
           },
-          "status": "similar",
+          "status": "exact",
           "candidates": [
             {
               "name": "GetLevelNameShort",
               "value": "65",
               "module": "engine2.dll",
               "context": "Source2EngineToClient001",
-              "confidence": 98,
+              "confidence": 100,
               "source": "interfaces/vtables.json",
               "line": 0,
               "rva": 483360
@@ -18577,7 +18621,7 @@
             "normalized": "get local view angles",
             "value": "12",
             "module": "",
-            "context": "",
+            "context": "IPrediction",
             "source": "sdk\\interfaces\\IPrediction.h",
             "line": 179,
             "raw": "VFUNC( 12, GetLocalViewAngles( QAngle& ang ), void( __thiscall* )( void*, QAngle& ) )( ang )"
@@ -18673,12 +18717,12 @@
           "csgo": {
             "name": "GetMaterial",
             "normalized": "get material",
-            "value": "89",
+            "value": "5",
             "module": "",
-            "context": "",
-            "source": "sdk\\interfaces\\IMaterialSystem.h",
-            "line": 151,
-            "raw": "VFUNC( 89, GetMaterial( MaterialHandle_t h ), IMaterial* ( __thiscall* )( void*, MaterialHandle_t ) )( h )"
+            "context": "IBrushSurface",
+            "source": "sdk\\interfaces\\IVRenderView.h",
+            "line": 69,
+            "raw": "virtual IMaterial* GetMaterial() = 0;"
           },
           "status": "missing",
           "candidates": []
@@ -18687,12 +18731,12 @@
           "csgo": {
             "name": "GetMaterial",
             "normalized": "get material",
-            "value": "5",
+            "value": "89",
             "module": "",
-            "context": "IBrushSurface",
-            "source": "sdk\\interfaces\\IVRenderView.h",
-            "line": 69,
-            "raw": "virtual IMaterial* GetMaterial() = 0;"
+            "context": "IMaterialSystem",
+            "source": "sdk\\interfaces\\IMaterialSystem.h",
+            "line": 151,
+            "raw": "VFUNC( 89, GetMaterial( MaterialHandle_t h ), IMaterial* ( __thiscall* )( void*, MaterialHandle_t ) )( h )"
           },
           "status": "missing",
           "candidates": []
@@ -19289,20 +19333,6 @@
           "csgo": {
             "name": "GetName",
             "normalized": "get name",
-            "value": "36",
-            "module": "",
-            "context": "",
-            "source": "sdk\\interfaces\\IVPanel.h",
-            "line": 6,
-            "raw": "VFUNC( 36, GetName( int panel ), const char*( __thiscall* )( void*, int ) )( panel )"
-          },
-          "status": "missing",
-          "candidates": []
-        },
-        {
-          "csgo": {
-            "name": "GetName",
-            "normalized": "get name",
             "value": "2",
             "module": "",
             "context": "IGameEvent",
@@ -19337,6 +19367,20 @@
             "source": "sdk\\interfaces\\IClientState.h",
             "line": 24,
             "raw": "virtual const char* GetName( void ) const = 0;\t// returns network message name, eg \"svc_serverinfo\""
+          },
+          "status": "missing",
+          "candidates": []
+        },
+        {
+          "csgo": {
+            "name": "GetName",
+            "normalized": "get name",
+            "value": "36",
+            "module": "",
+            "context": "IVPanel",
+            "source": "sdk\\interfaces\\IVPanel.h",
+            "line": 6,
+            "raw": "VFUNC( 36, GetName( int panel ), const char*( __thiscall* )( void*, int ) )( panel )"
           },
           "status": "missing",
           "candidates": []
@@ -19380,8 +19424,19 @@
             "line": 370,
             "raw": "virtual INetChannelInfo* GetNetChannelInfo( void ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "exact",
+          "candidates": [
+            {
+              "name": "GetNetChannelInfo",
+              "value": "41",
+              "module": "engine2.dll",
+              "context": "Source2EngineToClient001",
+              "confidence": 100,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 483488
+            }
+          ]
         },
         {
           "csgo": {
@@ -19487,7 +19542,7 @@
             "normalized": "get num materials",
             "value": "90",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 152,
             "raw": "VFUNC( 90, GetNumMaterials(), int( __thiscall* )( void* ) )( )"
@@ -20089,7 +20144,7 @@
             "normalized": "get render context",
             "value": "115",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 157,
             "raw": "VFUNC( 115, GetRenderContext(), IMatRenderContext* ( __thiscall* )( void* ) )( )"
@@ -21083,7 +21138,7 @@
             "normalized": "get user cmd",
             "value": "8",
             "module": "",
-            "context": "",
+            "context": "IInput",
             "source": "sdk\\interfaces\\IInput.h",
             "line": 24,
             "raw": "VFUNC( 8, GetUserCmd( int slot, int seq ), CUserCmd*( __thiscall* )( void*, int, int ) )( slot, seq )"
@@ -21293,7 +21348,7 @@
             "normalized": "get view setup",
             "value": "13",
             "module": "",
-            "context": "",
+            "context": "IViewRender",
             "source": "sdk\\interfaces\\IViewRender.h",
             "line": 34,
             "raw": "VFUNC( 13, GetViewSetup(), CViewSetup* const ( __thiscall* )( void* ) )( )"
@@ -21671,7 +21726,7 @@
             "normalized": "in key event",
             "value": "20",
             "module": "",
-            "context": "",
+            "context": "IBaseClientDll",
             "source": "sdk\\interfaces\\IBaseClientDll.h",
             "line": 8,
             "raw": "VFUNC( 20, IN_KeyEvent( int eventcode, int keynum, const char *pszCurrentBinding ), void( __thiscall* )( void*, int, int, const char* ) )( eventcode, keynum, pszCurrentBinding )"
@@ -21713,7 +21768,7 @@
             "normalized": "in prediction",
             "value": "14",
             "module": "",
-            "context": "",
+            "context": "IPrediction",
             "source": "sdk\\interfaces\\IPrediction.h",
             "line": 181,
             "raw": "VFUNC( 14, InPrediction(), bool( __thiscall* )( void* ) )( )"
@@ -21825,7 +21880,7 @@
             "normalized": "invalid material",
             "value": "88",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 150,
             "raw": "VFUNC( 88, InvalidMaterial(), MaterialHandle_t( __thiscall* )( void* ) )( )"
@@ -22331,14 +22386,14 @@
             "line": 318,
             "raw": "virtual bool                  IsInGame( void ) = 0;"
           },
-          "status": "similar",
+          "status": "exact",
           "candidates": [
             {
               "name": "IsInGame",
               "value": "39",
               "module": "engine2.dll",
               "context": "Source2EngineToClient001",
-              "confidence": 98,
+              "confidence": 100,
               "source": "interfaces/vtables.json",
               "line": 0,
               "rva": 483056
@@ -24017,7 +24072,7 @@
             "normalized": "next material",
             "value": "87",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 149,
             "raw": "VFUNC( 87, NextMaterial( MaterialHandle_t h ), MaterialHandle_t( __thiscall* )( void*, MaterialHandle_t ) )( h )"
@@ -24358,8 +24413,19 @@
             "line": 21,
             "raw": "virtual FileHandle_t\tOpen( const char* pFileName, const char* pOptions, const char* pathID = 0 ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "Open",
+              "value": "75",
+              "module": "filesystem_stdio.dll",
+              "context": "VFileSystem017",
+              "confidence": 80,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 360736
+            }
+          ]
         },
         {
           "csgo": {
@@ -24423,7 +24489,7 @@
             "normalized": "override config",
             "value": "21",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystem",
             "source": "sdk\\interfaces\\IMaterialSystem.h",
             "line": 144,
             "raw": "VFUNC( 21, OverrideConfig( const MaterialSystem_Config_t& cfg, bool b ), bool( __thiscall* )( void*, const MaterialSystem_Config_t&, bool ) )( cfg, b )"
@@ -25170,8 +25236,19 @@
             "line": 17,
             "raw": "virtual int\t\t\t\tRead( void* pOutput, int size, FileHandle_t file ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "Read",
+              "value": "76",
+              "module": "filesystem_stdio.dll",
+              "context": "VFileSystem017",
+              "confidence": 80,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 365280
+            }
+          ]
         },
         {
           "csgo": {
@@ -25263,7 +25340,7 @@
             "normalized": "realloc",
             "value": "3",
             "module": "",
-            "context": "",
+            "context": "IMemAlloc",
             "source": "sdk\\interfaces\\IMemAlloc.h",
             "line": 7,
             "raw": "VFUNC( 3, Realloc( void *mem, size_t size ), void*( __thiscall* )( void*, void*, size_t ) )( mem, size )"
@@ -25352,8 +25429,19 @@
             "line": 439,
             "raw": "virtual void                  RecordDemoCustomData( pfnDemoCustomDataCallback pCallback, const void* pData, size_t iDataLength ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "exact",
+          "candidates": [
+            {
+              "name": "RecordDemoCustomData",
+              "value": "103",
+              "module": "engine2.dll",
+              "context": "Source2EngineToClient001",
+              "confidence": 100,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 485312
+            }
+          ]
         },
         {
           "csgo": {
@@ -25669,7 +25757,7 @@
             "normalized": "remove renderable",
             "value": "1",
             "module": "",
-            "context": "",
+            "context": "IClientLeafSystem",
             "source": "sdk\\misc.h",
             "line": 33,
             "raw": "VFUNC( 1, RemoveRenderable( ClientRenderHandle_t handle ), void( __thiscall* )( void*, ClientRenderHandle_t ) )( handle )"
@@ -25744,8 +25832,19 @@
             "line": 24,
             "raw": "virtual void\t\tRenderView( const CViewSetup& view, int nClearFlags, int whatToDraw ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "exact",
+          "candidates": [
+            {
+              "name": "RenderView",
+              "value": "6",
+              "module": "client.dll",
+              "context": "CViewRender",
+              "confidence": 100,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 12676016
+            }
+          ]
         },
         {
           "csgo": {
@@ -25753,7 +25852,7 @@
             "normalized": "renderable changed",
             "value": "15",
             "module": "",
-            "context": "",
+            "context": "IClientLeafSystem",
             "source": "sdk\\misc.h",
             "line": 34,
             "raw": "VFUNC( 15, RenderableChanged( ClientRenderHandle_t handle ), void( __thiscall* )( void*, ClientRenderHandle_t ) )( handle )"
@@ -25893,7 +25992,7 @@
             "normalized": "restore to last networked",
             "value": "8",
             "module": "",
-            "context": "",
+            "context": "IInterpolatedVar",
             "source": "sdk\\misc.h",
             "line": 245,
             "raw": "VFUNC( 8, RestoreToLastNetworked(), void( __thiscall* )( void* ) )( );"
@@ -25935,7 +26034,7 @@
             "normalized": "run command",
             "value": "19",
             "module": "",
-            "context": "",
+            "context": "IPrediction",
             "source": "sdk\\interfaces\\IPrediction.h",
             "line": 182,
             "raw": "VFUNC( 19, RunCommand( C_BasePlayer* player, CUserCmd* cmd, IMoveHelper* movehelper ), void( __thiscall* )( void*, C_BasePlayer*, CUserCmd*, IMoveHelper* ) )( player, cmd, movehelper )"
@@ -26108,8 +26207,19 @@
             "line": 25,
             "raw": "virtual void\t\t\tSeek( FileHandle_t file, int pos, FileSystemSeek_t seekType ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "Seek",
+              "value": "15",
+              "module": "filesystem_stdio.dll",
+              "context": "VFileSystem017",
+              "confidence": 80,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 362944
+            }
+          ]
         },
         {
           "csgo": {
@@ -26145,7 +26255,7 @@
             "normalized": "send datagram",
             "value": "46",
             "module": "",
-            "context": "",
+            "context": "CNetChannel",
             "source": "sdk\\CNetChannel.h",
             "line": 155,
             "raw": "VFUNC( 46, SendDatagram(), int( __thiscall* )( CNetChannel*, uint32_t* ) )( nullptr )"
@@ -26160,6 +26270,20 @@
             "value": "40",
             "module": "",
             "context": "",
+            "source": "sdk\\INetChannelInfo.h",
+            "line": 60,
+            "raw": "VFUNC( 40, SendNetMsg( INetMessage* msg, bool bForceReliable, bool bVoice = false ), bool( __thiscall* )( void*, INetMessage*, bool, bool ) )( msg, bForceReliable, bVoice );"
+          },
+          "status": "missing",
+          "candidates": []
+        },
+        {
+          "csgo": {
+            "name": "SendNetMsg",
+            "normalized": "send net msg",
+            "value": "40",
+            "module": "",
+            "context": "CNetChannel",
             "source": "sdk\\CNetChannel.h",
             "line": 154,
             "raw": "VFUNC( 40, SendNetMsg( void* msg, bool bForceReliable = false, bool bVoice = false ), bool( __thiscall* )( void*, void*, bool, bool ) )( msg, bForceReliable, bVoice )"
@@ -26901,7 +27025,7 @@
             "normalized": "set hdrenabled",
             "value": "50",
             "module": "",
-            "context": "",
+            "context": "IMaterialSystemHardwareConfig",
             "source": "sdk\\interfaces\\IStudioRender.h",
             "line": 225,
             "raw": "VFUNC( 50, SetHDREnabled( bool bEnable ), void( __thiscall* )( void*, bool ) )( bEnable )"
@@ -26985,7 +27109,7 @@
             "normalized": "set interpolation amount",
             "value": "2",
             "module": "",
-            "context": "",
+            "context": "IInterpolatedVar",
             "source": "sdk\\misc.h",
             "line": 247,
             "raw": "VFUNC( 2, SetInterpolationAmount( const float seconds ), void( __thiscall* )( void*, float ) )( seconds );"
@@ -27111,7 +27235,7 @@
             "normalized": "set local view angles",
             "value": "13",
             "module": "",
-            "context": "",
+            "context": "IPrediction",
             "source": "sdk\\interfaces\\IPrediction.h",
             "line": 180,
             "raw": "VFUNC( 13, SetLocalViewAngles( QAngle& ang ), void( __thiscall* )( void*, QAngle& ) )( ang )"
@@ -28105,13 +28229,24 @@
             "normalized": "setup move",
             "value": "20",
             "module": "",
-            "context": "",
+            "context": "IPrediction",
             "source": "sdk\\interfaces\\IPrediction.h",
             "line": 183,
             "raw": "VFUNC( 20, SetupMove( C_BasePlayer* player, CUserCmd* cmd, IMoveHelper* movehelper, void* movedata ), void( __thiscall* )( void*, C_BasePlayer*, CUserCmd*, IMoveHelper*, void* ) )( player, cmd, movehelper, movedata )"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "SetupMove",
+              "value": "91",
+              "module": "client.dll",
+              "context": "CCSGO_QuickBuyRadial",
+              "confidence": 78,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 14477920
+            }
+          ]
         },
         {
           "csgo": {
@@ -28175,7 +28310,7 @@
             "normalized": "should collide",
             "value": "28",
             "module": "",
-            "context": "",
+            "context": "C_CSGameRulesProxy",
             "source": "sdk\\CCSGameRulesProxy.h",
             "line": 10,
             "raw": "VFUNC( 28, ShouldCollide( int collisionGroup0, int collisionGroup1 ), bool( __thiscall* )( void*, int, int ) )( collisionGroup0, collisionGroup0 )"
@@ -28474,8 +28609,29 @@
             "line": 27,
             "raw": "virtual unsigned int\tSize( FileHandle_t file ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "Size",
+              "value": "17",
+              "module": "filesystem_stdio.dll",
+              "context": "VFileSystem017",
+              "confidence": 80,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 363616
+            },
+            {
+              "name": "Size",
+              "value": "18",
+              "module": "filesystem_stdio.dll",
+              "context": "VFileSystem017",
+              "confidence": 80,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 363424
+            }
+          ]
         },
         {
           "csgo": {
@@ -28488,8 +28644,29 @@
             "line": 28,
             "raw": "virtual unsigned int\tSize( const char* pFileName, const char* pPathID = 0 ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "Size",
+              "value": "17",
+              "module": "filesystem_stdio.dll",
+              "context": "VFileSystem017",
+              "confidence": 80,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 363616
+            },
+            {
+              "name": "Size",
+              "value": "18",
+              "module": "filesystem_stdio.dll",
+              "context": "VFileSystem017",
+              "confidence": 80,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 363424
+            }
+          ]
         },
         {
           "csgo": {
@@ -28805,7 +28982,7 @@
             "normalized": "suppress engine lighting",
             "value": "24",
             "module": "",
-            "context": "",
+            "context": "IVModelRender",
             "source": "sdk\\interfaces\\IVModelRender.h",
             "line": 146,
             "raw": "VFUNC( 24, SuppressEngineLighting( bool bSuppress ), void( __thiscall* )( void*, bool ) )( bSuppress )"
@@ -28908,8 +29085,19 @@
             "line": 26,
             "raw": "virtual unsigned int\tTell( FileHandle_t file ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "Tell",
+              "value": "16",
+              "module": "filesystem_stdio.dll",
+              "context": "VFileSystem017",
+              "confidence": 80,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 363200
+            }
+          ]
         },
         {
           "csgo": {
@@ -29099,7 +29287,7 @@
             "normalized": "transmit",
             "value": "47",
             "module": "",
-            "context": "",
+            "context": "CNetChannel",
             "source": "sdk\\CNetChannel.h",
             "line": 156,
             "raw": "VFUNC( 47, Transmit( bool onlyreliable = false ), bool( __thiscall* )( void*, bool ) )( onlyreliable )"
@@ -29393,7 +29581,7 @@
             "normalized": "update",
             "value": "3",
             "module": "",
-            "context": "",
+            "context": "IPrediction",
             "source": "sdk\\interfaces\\IPrediction.h",
             "line": 185,
             "raw": "VFUNC( 3, Update( int startframe, bool validframe, int incoming_acknowledged, int outgoing_command ), void( __thiscall* )( void*, int, bool, int, int ) )( startframe, validframe, incoming_acknowledged, outgoing_command )"
@@ -29790,8 +29978,19 @@
             "line": 18,
             "raw": "virtual int\t\t\t\tWrite( void const* pInput, int size, FileHandle_t file ) = 0;"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "Write",
+              "value": "12",
+              "module": "filesystem_stdio.dll",
+              "context": "VFileSystem017",
+              "confidence": 80,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 365904
+            }
+          ]
         },
         {
           "csgo": {
@@ -29827,7 +30026,7 @@
             "normalized": "write usercmd delta to buffer",
             "value": "24",
             "module": "",
-            "context": "",
+            "context": "IBaseClientDll",
             "source": "sdk\\interfaces\\IBaseClientDll.h",
             "line": 10,
             "raw": "VFUNC( 24, WriteUsercmdDeltaToBuffer( int nSlot, void* buf, int from, int to, bool isNewCmd ), bool( __thiscall* )( void*, int, void*, int, int, bool ) )( nSlot, buf, from, to, isNewCmd )"
@@ -29841,7 +30040,7 @@
             "normalized": "update",
             "value": "24",
             "module": "",
-            "context": "",
+            "context": "IPrediction",
             "source": "sdk\\interfaces\\IPrediction.h",
             "line": 186,
             "raw": "VFUNC( 24, _Update( bool received_new_world_update, bool validframe, int incoming_acknowledged, int outgoing_command ), void( __thiscall* )( void*, int, bool, bool, int, int ) )( 0, received_new_world_update, validframe, incoming_acknowledged, outgoing_command )"
@@ -30233,7 +30432,7 @@
             "normalized": "alloc dlight",
             "value": "4",
             "module": "",
-            "context": "",
+            "context": "IVEffects",
             "source": "sdk\\interfaces\\IVEffects.h",
             "line": 67,
             "raw": "VFUNC( 4, alloc_dlight( int key ), dlight_t*( __thiscall* )( void*, int ) )( key )"
@@ -30247,7 +30446,7 @@
             "normalized": "alloc elight",
             "value": "5",
             "module": "",
-            "context": "",
+            "context": "IVEffects",
             "source": "sdk\\interfaces\\IVEffects.h",
             "line": 68,
             "raw": "VFUNC( 5, alloc_elight( int key ), dlight_t*( __thiscall* )( void*, int ) )( key )"
@@ -30261,7 +30460,7 @@
             "normalized": "allocate key values memory",
             "value": "2",
             "module": "",
-            "context": "",
+            "context": "KeyValuesSystem",
             "source": "sdk\\KeyValues.h",
             "line": 6,
             "raw": "VFUNC( 2, allocate_key_values_memory( int size ), void* ( __thiscall* )( void*, int ) )( size );"
@@ -30331,7 +30530,7 @@
             "normalized": "bone",
             "value": "1",
             "module": "",
-            "context": "",
+            "context": "C_CSRagdoll",
             "source": "sdk\\entity_classes.h",
             "line": 398,
             "raw": "VFUNC( 1, bone( C_BaseEntity* const ent, mstudiobone_t* const bones, int32_t count, bool* const simulated, CBoneAccessor* const accessor ),"
@@ -30373,7 +30572,7 @@
             "normalized": "calculate ik locks",
             "value": "193",
             "module": "",
-            "context": "",
+            "context": "C_BaseAnimating",
             "source": "sdk\\entity_classes.h",
             "line": 311,
             "raw": "VFUNC( 193, calculate_ik_locks( float time ), void( __thiscall* )( void*, float ) )( time )"
@@ -30415,7 +30614,7 @@
             "normalized": "construct",
             "value": "0",
             "module": "",
-            "context": "",
+            "context": "C_BaseEntity",
             "source": "sdk\\entity_classes.h",
             "line": 10,
             "raw": "VFUNC( 0, construct(), C_BaseEntity* ( __thiscall* )( void* ) )( )"
@@ -30639,7 +30838,7 @@
             "normalized": "eye angles virtual",
             "value": "170",
             "module": "",
-            "context": "",
+            "context": "C_CSPlayer",
             "source": "sdk\\entity_classes.h",
             "line": 502,
             "raw": "VFUNC( 170, eye_angles_virtual(), QAngle* ( __thiscall* )( void* ) )( )"
@@ -30667,7 +30866,7 @@
             "normalized": "frame advance",
             "value": "221",
             "module": "",
-            "context": "",
+            "context": "C_BaseAnimating",
             "source": "sdk\\entity_classes.h",
             "line": 318,
             "raw": "VFUNC( 221, frame_advance( float amt ), void( __thiscall* )( void*, float ) )( amt )"
@@ -30681,7 +30880,7 @@
             "normalized": "free key values memory",
             "value": "3",
             "module": "",
-            "context": "",
+            "context": "KeyValuesSystem",
             "source": "sdk\\KeyValues.h",
             "line": 7,
             "raw": "VFUNC( 3, free_key_values_memory( void* mem ), void ( __thiscall* )( void*, void* ) )( mem );"
@@ -30863,7 +31062,7 @@
             "normalized": "get abs angles",
             "value": "11",
             "module": "",
-            "context": "",
+            "context": "C_BaseEntity",
             "source": "sdk\\entity_classes.h",
             "line": 41,
             "raw": "VFUNC( 11, get_abs_angles(), QAngle& ( __thiscall* )( void* ) )( )"
@@ -30891,7 +31090,7 @@
             "normalized": "get base name",
             "value": "2",
             "module": "",
-            "context": "",
+            "context": "econ_item_definition",
             "source": "sdk\\econ_item.h",
             "line": 349,
             "raw": "VFUNC( 2, get_base_name(), const char* ( __thiscall* )( void* ) )( );"
@@ -30905,7 +31104,7 @@
             "normalized": "get creation time",
             "value": "166",
             "module": "",
-            "context": "",
+            "context": "C_BaseEntity",
             "source": "sdk\\entity_classes.h",
             "line": 45,
             "raw": "VFUNC( 166, get_creation_time(), bool( __thiscall* )( void* ) )( )"
@@ -30933,7 +31132,7 @@
             "normalized": "get elight",
             "value": "8",
             "module": "",
-            "context": "",
+            "context": "IVEffects",
             "source": "sdk\\interfaces\\IVEffects.h",
             "line": 69,
             "raw": "VFUNC( 8, get_elight( int key ), dlight_t*( __thiscall* )( void*, int ) )( key )"
@@ -30947,7 +31146,7 @@
             "normalized": "get float",
             "value": "12",
             "module": "",
-            "context": "",
+            "context": "ConVar",
             "source": "sdk\\ConVar.h",
             "line": 25,
             "raw": "VFUNC( 12, get_float(), float( __thiscall* )( void* ) )( );"
@@ -30961,7 +31160,7 @@
             "normalized": "get float",
             "value": "28",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 19,
             "raw": "VFUNC( 28, get_float(), float( __thiscall* )( void* ) )( )"
@@ -30975,7 +31174,7 @@
             "normalized": "get id",
             "value": "9",
             "module": "",
-            "context": "",
+            "context": "ui_panel_t",
             "source": "sdk\\panorama.h",
             "line": 96,
             "raw": "VFUNC( 9, get_id(), const char* ( __thiscall* )( void* ) )( );"
@@ -30989,13 +31188,44 @@
             "normalized": "get inaccuracy",
             "value": "483",
             "module": "",
-            "context": "",
+            "context": "C_BaseCombatWeapon",
             "source": "sdk\\entity_classes.h",
             "line": 347,
             "raw": "VFUNC( 483, get_inaccuracy(), float( __thiscall* )( void* ) )( )"
           },
-          "status": "missing",
-          "candidates": []
+          "status": "similar",
+          "candidates": [
+            {
+              "name": "GetInaccuracy",
+              "value": "415",
+              "module": "client.dll",
+              "context": "C_C4",
+              "confidence": 92,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 8435840
+            },
+            {
+              "name": "GetInaccuracy",
+              "value": "415",
+              "module": "client.dll",
+              "context": "C_AK47",
+              "confidence": 78,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 8435840
+            },
+            {
+              "name": "GetInaccuracy",
+              "value": "415",
+              "module": "client.dll",
+              "context": "C_BaseCSGrenade",
+              "confidence": 78,
+              "source": "interfaces/vtables.json",
+              "line": 0,
+              "rva": 8435840
+            }
+          ]
         },
         {
           "csgo": {
@@ -31003,7 +31233,7 @@
             "normalized": "get int",
             "value": "13",
             "module": "",
-            "context": "",
+            "context": "ConVar",
             "source": "sdk\\ConVar.h",
             "line": 26,
             "raw": "VFUNC( 13, get_int(), int( __thiscall* )( void* ) )( );"
@@ -31017,7 +31247,7 @@
             "normalized": "get int",
             "value": "27",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 18,
             "raw": "VFUNC( 27, get_int(), int( __thiscall* )( void* ) )( )"
@@ -31045,7 +31275,7 @@
             "normalized": "get isolate",
             "value": "129",
             "module": "",
-            "context": "",
+            "context": "ui_engine_t",
             "source": "sdk\\panorama.h",
             "line": 112,
             "raw": "VFUNC( 129, get_isolate(), v8::isolate_t* ( __thiscall* )( void* ) )( );"
@@ -31087,7 +31317,7 @@
             "normalized": "get item schema interface",
             "value": "0",
             "module": "",
-            "context": "",
+            "context": "econ_item_system",
             "source": "sdk\\econ_item.h",
             "line": 497,
             "raw": "VFUNC( 0, get_item_schema_interface(), econ_item_schema* ( __thiscall* )( void* ) )( );"
@@ -31115,7 +31345,7 @@
             "normalized": "get js context parent",
             "value": "218",
             "module": "",
-            "context": "",
+            "context": "ui_panel_t",
             "source": "sdk\\panorama.h",
             "line": 97,
             "raw": "VFUNC( 218, get_js_context_parent(), ui_panel_t* ( __thiscall* )( void* ) )( );"
@@ -31129,7 +31359,7 @@
             "normalized": "get layer sequence cycle rate",
             "value": "223",
             "module": "",
-            "context": "",
+            "context": "C_CSPlayer",
             "source": "sdk\\entity_classes.h",
             "line": 508,
             "raw": "VFUNC( 223, get_layer_sequence_cycle_rate( C_AnimationLayer* layer, int sequence ), float( __thiscall* )( void*, C_AnimationLayer*, int ) )( layer, sequence )"
@@ -31143,7 +31373,7 @@
             "normalized": "get max speed",
             "value": "442",
             "module": "",
-            "context": "",
+            "context": "C_BaseCombatWeapon",
             "source": "sdk\\entity_classes.h",
             "line": 351,
             "raw": "VFUNC( 442, get_max_speed(), float( __thiscall* )( void* ) )( )"
@@ -31155,12 +31385,12 @@
           "csgo": {
             "name": "get_name",
             "normalized": "get name",
-            "value": "0",
+            "value": "5",
             "module": "",
-            "context": "",
-            "source": "sdk\\interfaces\\IEngineClient.h",
-            "line": 180,
-            "raw": "VFUNC( 0, get_name( char* buf, size_t len ), const char* ( __thiscall* )( void*, char*, size_t ) )( buf, len )"
+            "context": "ConVar",
+            "source": "sdk\\ConVar.h",
+            "line": 20,
+            "raw": "VFUNC( 5, get_name(), char* ( __thiscall* )( void* ) )( );"
           },
           "status": "missing",
           "candidates": []
@@ -31169,12 +31399,12 @@
           "csgo": {
             "name": "get_name",
             "normalized": "get name",
-            "value": "5",
+            "value": "0",
             "module": "",
-            "context": "",
-            "source": "sdk\\ConVar.h",
-            "line": 20,
-            "raw": "VFUNC( 5, get_name(), char* ( __thiscall* )( void* ) )( );"
+            "context": "sfx_table",
+            "source": "sdk\\interfaces\\IEngineClient.h",
+            "line": 180,
+            "raw": "VFUNC( 0, get_name( char* buf, size_t len ), const char* ( __thiscall* )( void*, char*, size_t ) )( buf, len )"
           },
           "status": "missing",
           "candidates": []
@@ -31185,7 +31415,7 @@
             "normalized": "get old origin",
             "value": "101",
             "module": "",
-            "context": "",
+            "context": "C_BaseEntity",
             "source": "sdk\\entity_classes.h",
             "line": 43,
             "raw": "VFUNC( 101, get_old_origin(), Vector* ( __thiscall* )( void* ) )( )"
@@ -31199,7 +31429,7 @@
             "normalized": "get pred desc map",
             "value": "17",
             "module": "",
-            "context": "",
+            "context": "C_BaseEntity",
             "source": "sdk\\entity_classes.h",
             "line": 11,
             "raw": "VFUNC( 17, get_pred_desc_map(), datamap_t* ( __thiscall* )( void* ) )( )"
@@ -31227,7 +31457,7 @@
             "normalized": "get sequence cycle rate",
             "value": "222",
             "module": "",
-            "context": "",
+            "context": "C_BaseAnimating",
             "source": "sdk\\entity_classes.h",
             "line": 319,
             "raw": "VFUNC( 222, get_sequence_cycle_rate( CStudioHdr* hdr, int32_t seq ), float( __thiscall* )( void*, CStudioHdr*, int32_t ) )( hdr, seq )"
@@ -31241,7 +31471,7 @@
             "normalized": "get slot",
             "value": "264",
             "module": "",
-            "context": "",
+            "context": "C_CSPlayer",
             "source": "sdk\\entity_classes.h",
             "line": 514,
             "raw": "VFUNC( 264, get_slot( int32_t slot ), C_WeaponCSBaseGun* ( __thiscall* )( void*, int32_t ) )( slot )"
@@ -31255,7 +31485,7 @@
             "normalized": "get spread",
             "value": "453",
             "module": "",
-            "context": "",
+            "context": "C_BaseCombatWeapon",
             "source": "sdk\\entity_classes.h",
             "line": 348,
             "raw": "VFUNC( 453, get_spread(), float( __thiscall* )( void* ) )( )"
@@ -31269,7 +31499,7 @@
             "normalized": "get string",
             "value": "7",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 15,
             "raw": "VFUNC( 7, get_string(), const char* ( __thiscall* )( void* ) )( )"
@@ -31283,7 +31513,7 @@
             "normalized": "get symbol for string",
             "value": "4",
             "module": "",
-            "context": "",
+            "context": "KeyValuesSystem",
             "source": "sdk\\KeyValues.h",
             "line": 8,
             "raw": "VFUNC( 4, get_symbol_for_string( const char* name, bool create ), int( __thiscall* )( void*, const char*, bool ) )( name, create );"
@@ -31297,7 +31527,7 @@
             "normalized": "get symbol for string",
             "value": "5",
             "module": "",
-            "context": "",
+            "context": "KeyValuesSystem",
             "source": "sdk\\KeyValues.h",
             "line": 9,
             "raw": "VFUNC( 5, get_symbol_for_string( int symbol ), const char* ( __thiscall* )( void*, int ) )( symbol );"
@@ -31311,7 +31541,7 @@
             "normalized": "get tex value",
             "value": "1",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 6,
             "raw": "VFUNC( 1, get_tex_value(), ITexture* ( __thiscall* )( void* ) )( )"
@@ -31325,7 +31555,7 @@
             "normalized": "get ui engine",
             "value": "11",
             "module": "",
-            "context": "",
+            "context": "panorama_ui_engine_t",
             "source": "sdk\\panorama.h",
             "line": 125,
             "raw": "VFUNC( 11, get_ui_engine(), ui_engine_t* ( __thiscall* )( void* ) )( );"
@@ -31339,7 +31569,7 @@
             "normalized": "get vector",
             "value": "29",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 20,
             "raw": "VFUNC( 29, get_vector(), float* ( __thiscall* )( void* ) )( )"
@@ -31353,7 +31583,7 @@
             "normalized": "get vector size",
             "value": "31",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 21,
             "raw": "VFUNC( 31, get_vector_size(), int( __thiscall* )( void* ) )( )"
@@ -31367,7 +31597,7 @@
             "normalized": "get weapon type",
             "value": "455",
             "module": "",
-            "context": "",
+            "context": "C_BaseCombatWeapon",
             "source": "sdk\\entity_classes.h",
             "line": 352,
             "raw": "VFUNC( 455, get_weapon_type(), int( __thiscall* )( void* ) )( )"
@@ -31381,7 +31611,7 @@
             "normalized": "get wpn data",
             "value": "461",
             "module": "",
-            "context": "",
+            "context": "C_BaseCombatWeapon",
             "source": "sdk\\entity_classes.h",
             "line": 350,
             "raw": "VFUNC( 461, get_wpn_data(), CCSWeaponData* ( __thiscall* )( void* ) )( )"
@@ -31395,7 +31625,7 @@
             "normalized": "get zoom in sound",
             "value": "445",
             "module": "",
-            "context": "",
+            "context": "C_WeaponCSBaseGun",
             "source": "sdk\\entity_classes.h",
             "line": 381,
             "raw": "VFUNC( 445, get_zoom_in_sound(), const char* ( __thiscall* )( void* ) )( )"
@@ -31409,7 +31639,7 @@
             "normalized": "get zoom out sound",
             "value": "446",
             "module": "",
-            "context": "",
+            "context": "C_WeaponCSBaseGun",
             "source": "sdk\\entity_classes.h",
             "line": 382,
             "raw": "VFUNC( 446, get_zoom_out_sound(), const char* ( __thiscall* )( void* ) )( )"
@@ -31437,7 +31667,7 @@
             "normalized": "has pending reliable data",
             "value": "59",
             "module": "",
-            "context": "",
+            "context": "CNetChannel",
             "source": "sdk\\CNetChannel.h",
             "line": 157,
             "raw": "VFUNC( 59, has_pending_reliable_data(), bool( __thiscall* )( class CNetChannel* ) )( )"
@@ -31451,7 +31681,7 @@
             "normalized": "init as client ent",
             "value": "96",
             "module": "",
-            "context": "",
+            "context": "C_BaseEntity",
             "source": "sdk\\entity_classes.h",
             "line": 42,
             "raw": "VFUNC( 96, init_as_client_ent( const char* pszModelName, int renderGroup ), bool( __thiscall* )( void*, const char*, int ) )( pszModelName, renderGroup )"
@@ -31465,7 +31695,7 @@
             "normalized": "is base combat weapon",
             "value": "166",
             "module": "",
-            "context": "",
+            "context": "C_BaseEntity",
             "source": "sdk\\entity_classes.h",
             "line": 44,
             "raw": "VFUNC( 166, is_base_combat_weapon(), bool( __thiscall* )( void* ) )( )"
@@ -31549,7 +31779,7 @@
             "normalized": "is valid panel ptr",
             "value": "36",
             "module": "",
-            "context": "",
+            "context": "ui_engine_t",
             "source": "sdk\\panorama.h",
             "line": 110,
             "raw": "VFUNC( 36, is_valid_panel_ptr( void* panel ), bool( __thiscall* )( void*, void* ) )( panel );"
@@ -31759,7 +31989,7 @@
             "normalized": "owns this type",
             "value": "263",
             "module": "",
-            "context": "",
+            "context": "C_CSPlayer",
             "source": "sdk\\entity_classes.h",
             "line": 513,
             "raw": "VFUNC( 263, owns_this_type( const char* type ), C_WeaponCSBaseGun* ( __thiscall* )( void*, const char*, int32_t ) )( type, 0 )"
@@ -31857,7 +32087,7 @@
             "normalized": "reset latched",
             "value": "112",
             "module": "",
-            "context": "",
+            "context": "C_BaseAnimating",
             "source": "sdk\\entity_classes.h",
             "line": 316,
             "raw": "VFUNC( 112, reset_latched(), void( __thiscall* )( void* ) )( )"
@@ -31997,7 +32227,7 @@
             "normalized": "run script",
             "value": "113",
             "module": "",
-            "context": "",
+            "context": "ui_engine_t",
             "source": "sdk\\panorama.h",
             "line": 111,
             "raw": "VFUNC( 113, run_script( ui_panel_t* panel, const char* script ), void* ( __thiscall* )( void*, void*, const char*, const char*, int, int, int, bool ) )( panel, script, XOR_STR( \"panorama/layout/base.xml\" ), 8, 10, 0, false );"
@@ -32011,7 +32241,7 @@
             "normalized": "set float vaue",
             "value": "4",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 7,
             "raw": "VFUNC( 4, set_float_vaue( float val ), void( __thiscall* )( void*, float ) )( val )"
@@ -32025,7 +32255,7 @@
             "normalized": "set int value",
             "value": "5",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 8,
             "raw": "VFUNC( 5, set_int_value( int val ), void( __thiscall* )( void*, int ) )( val )"
@@ -32039,7 +32269,7 @@
             "normalized": "set matrix",
             "value": "20",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 16,
             "raw": "VFUNC( 20, set_matrix( VMatrix& matrix ), void( __thiscall* )( void*, VMatrix& ) )( matrix )"
@@ -32053,7 +32283,7 @@
             "normalized": "set model idx",
             "value": "75",
             "module": "",
-            "context": "",
+            "context": "C_BaseEntity",
             "source": "sdk\\entity_classes.h",
             "line": 49,
             "raw": "VFUNC( 75, set_model_idx( int index ), void( __thiscall* )( void*, int ) )( index )"
@@ -32067,7 +32297,7 @@
             "normalized": "set sequence",
             "value": "220",
             "module": "",
-            "context": "",
+            "context": "C_BaseAnimating",
             "source": "sdk\\entity_classes.h",
             "line": 317,
             "raw": "VFUNC( 220, set_sequence( int seq ), void( __thiscall* )( void*, int ) )( seq )"
@@ -32081,7 +32311,7 @@
             "normalized": "set string",
             "value": "6",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 14,
             "raw": "VFUNC( 6, set_string( const char* val ), void( __thiscall* )( void*, const char* ) )( val )"
@@ -32095,7 +32325,7 @@
             "normalized": "set string value",
             "value": "6",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 9,
             "raw": "VFUNC( 6, set_string_value( char const* val ), void( __thiscall* )( void*, char const* ) )( val )"
@@ -32109,7 +32339,7 @@
             "normalized": "set tex val",
             "value": "15",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 11,
             "raw": "VFUNC( 15, set_tex_val( ITexture* tex ), void( __thiscall* )( void*, ITexture* ) )( tex )"
@@ -32123,7 +32353,7 @@
             "normalized": "set value internal",
             "value": "14",
             "module": "",
-            "context": "",
+            "context": "ConVar",
             "source": "sdk\\ConVar.h",
             "line": 21,
             "raw": "VFUNC( 14, set_value_internal( const char* value ), void( __thiscall* )( void*, const char* ) )( value );"
@@ -32137,7 +32367,7 @@
             "normalized": "set value internal",
             "value": "15",
             "module": "",
-            "context": "",
+            "context": "ConVar",
             "source": "sdk\\ConVar.h",
             "line": 22,
             "raw": "VFUNC( 15, set_value_internal( float value ), void( __thiscall* )( void*, float ) )( value );"
@@ -32151,7 +32381,7 @@
             "normalized": "set value internal",
             "value": "16",
             "module": "",
-            "context": "",
+            "context": "ConVar",
             "source": "sdk\\ConVar.h",
             "line": 23,
             "raw": "VFUNC( 16, set_value_internal( int value ), void( __thiscall* )( void*, int ) )( value );"
@@ -32165,7 +32395,7 @@
             "normalized": "set value internal",
             "value": "17",
             "module": "",
-            "context": "",
+            "context": "ConVar",
             "source": "sdk\\ConVar.h",
             "line": 24,
             "raw": "VFUNC( 17, set_value_internal( Color value ), void( __thiscall* )( void*, Color ) )( value );"
@@ -32179,7 +32409,7 @@
             "normalized": "set vec component calue",
             "value": "26",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 12,
             "raw": "VFUNC( 26, set_vec_component_calue( float value, int component ), void( __thiscall* )( void*, float, int ) ) ( value, component )"
@@ -32193,7 +32423,7 @@
             "normalized": "set vec val",
             "value": "11",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 10,
             "raw": "VFUNC( 11, set_vec_val( float x, float y, float z ), void( __thiscall* )( void*, float, float, float ) )( x, y, z )"
@@ -32207,7 +32437,7 @@
             "normalized": "set vector component",
             "value": "26",
             "module": "",
-            "context": "",
+            "context": "IMaterialVar",
             "source": "sdk\\IMaterialVar.h",
             "line": 17,
             "raw": "VFUNC( 26, set_vector_component( const float val, const int comp ), void( __thiscall* )( void*, float, int ) )( val, comp )"
@@ -32221,7 +32451,7 @@
             "normalized": "should collide",
             "value": "173",
             "module": "",
-            "context": "",
+            "context": "C_BaseEntity",
             "source": "sdk\\entity_classes.h",
             "line": 51,
             "raw": "VFUNC( 173, should_collide( int collision_group, int contents_mask ), bool( __thiscall* )( void*, int, int ) )( collision_group, contents_mask )"
@@ -32333,7 +32563,7 @@
             "normalized": "update accuracy",
             "value": "484",
             "module": "",
-            "context": "",
+            "context": "C_BaseCombatWeapon",
             "source": "sdk\\entity_classes.h",
             "line": 349,
             "raw": "VFUNC( 484, update_accuracy(), void( __thiscall* )( void* ) )( )"
@@ -32347,7 +32577,7 @@
             "normalized": "update ik locks",
             "value": "192",
             "module": "",
-            "context": "",
+            "context": "C_BaseAnimating",
             "source": "sdk\\entity_classes.h",
             "line": 310,
             "raw": "VFUNC( 192, update_ik_locks( float time ), void( __thiscall* )( void*, float ) )( time )"

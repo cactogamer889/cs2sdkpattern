@@ -975,7 +975,9 @@ fn extract_csgo(root: &Path) -> Result<Snapshot> {
                     &name,
                     &value,
                     "",
-                    "",
+                    // Enclosing class: VFUNC macros live inside interface
+                    // bodies, and update_class_ctx runs after this line.
+                    class_ctx.as_deref().unwrap_or(""),
                     &relative,
                     line_number,
                     trimmed,
@@ -1297,6 +1299,7 @@ fn extract_cs2(root: &Path, errors: &mut Vec<String>) -> Snapshot {
                 info["rtti_class"].as_str().unwrap_or(""),
                 "interfaces/vtables.json",
             );
+            let rtti = info["rtti_class"].as_str().unwrap_or("").to_string();
             for method in info["methods"].as_array().into_iter().flatten() {
                 let name = method["name"]
                     .as_str()
@@ -1320,7 +1323,13 @@ fn extract_cs2(root: &Path, errors: &mut Vec<String>) -> Snapshot {
                     "",
                     method["rva"].as_u64(),
                     None,
-                    Vec::new(),
+                    // Carry the RTTI class so the matcher can compare CSGO
+                    // class names against CS2 classes, not only interfaces.
+                    if rtti.is_empty() {
+                        Vec::new()
+                    } else {
+                        vec![rtti.clone()]
+                    },
                 );
             }
         }
@@ -1955,17 +1964,14 @@ fn similarity(category: &str, left: &Record, right: &Record) -> u8 {
         return 0;
     }
     if category == "vtables" {
-        if let Some(score) = known_vtable_equivalent(
+        let known = known_vtable_equivalent(
             &left.context,
             &left.normalized,
             &right.context,
             &right.normalized,
-        ) {
-            return score;
-        }
-        // Equal generic method names (Init/Shutdown/Update) across unrelated
-        // interfaces are not evidence of equivalence.
-        return 0;
+        )
+        .unwrap_or(0);
+        return known.max(generic_vtable_score(left, right));
     }
     if left.normalized == right.normalized && !left.normalized.is_empty() {
         return 100;
@@ -1981,6 +1987,164 @@ fn similarity(category: &str, left: &Record, right: &Record) -> u8 {
     ((chars * 0.65 + tokens * 0.25 + context * 0.10) * 99.0)
         .round()
         .clamp(0.0, 99.0) as u8
+}
+
+/// Method names CS2's RTTI dump emits when it could not recover the symbol:
+/// `<iface>::method_<n>`, `...::vfunc_<n>`, or an empty base. They carry no
+/// identity, so they can never be evidence for or against equivalence.
+fn vtable_name_placeholder(name: &str) -> bool {
+    let base = name.rsplit("::").next().unwrap_or(name);
+    if base.is_empty() {
+        return true;
+    }
+    match base.rsplit_once('_') {
+        Some((prefix, digits)) => {
+            (prefix.ends_with("vfunc") || prefix.ends_with("method"))
+                && !digits.is_empty()
+                && digits.chars().all(|digit| digit.is_ascii_digit())
+        }
+        None => false,
+    }
+}
+
+/// Interface/class name -> token stems: strips one leading `I`/`C`/`V`,
+/// splits camelCase and letter/digit boundaries, drops digit-only tokens and
+/// version noise. `IEngineClient`, `CEngineClient`, `EngineClient001` all
+/// reduce to `{engine, client}`.
+fn interface_stems(name: &str) -> BTreeSet<String> {
+    let mut source = name.to_string();
+    let mut chars = source.chars();
+    if let (Some(first), Some(second)) = (chars.next(), chars.next()) {
+        if matches!(first, 'I' | 'C' | 'V') && second.is_uppercase() {
+            source = source[first.len_utf8()..].to_string();
+        }
+    }
+    let mut stems = BTreeSet::new();
+    let mut word = String::new();
+    let mut previous: Option<char> = None;
+    for current in source.chars() {
+        let boundary = match previous {
+            Some(prev) if !prev.is_alphanumeric() => true,
+            Some(prev) if prev.is_ascii_lowercase() && current.is_ascii_uppercase() => true,
+            Some(prev) if prev.is_ascii_alphabetic() && current.is_ascii_digit() => true,
+            Some(prev) if prev.is_ascii_digit() && current.is_ascii_alphabetic() => true,
+            _ => false,
+        };
+        if boundary && !word.is_empty() {
+            stems.insert(std::mem::take(&mut word));
+        }
+        if current.is_alphanumeric() {
+            word.push(current.to_ascii_lowercase());
+        } else if !word.is_empty() {
+            stems.insert(std::mem::take(&mut word));
+        }
+        previous = Some(current);
+    }
+    if !word.is_empty() {
+        stems.insert(word);
+    }
+    stems.retain(|token| {
+        !token.chars().all(|digit| digit.is_ascii_digit()) && token != "version" && token != "v"
+    });
+    stems
+}
+
+/// 0 = unrelated classes, 1 = one name is a subset of the other, 2 = same
+/// class/interface token set. Compared against both the CS2 interface key and
+/// its RTTI class (recorded as an alias).
+fn vtable_class_level(left_stems: &BTreeSet<String>, right: &Record) -> u8 {
+    if left_stems.is_empty() {
+        return 0;
+    }
+    let mut level = 0u8;
+    for candidate in std::iter::once(right.context.as_str())
+        .chain(right.aliases.iter().map(String::as_str))
+    {
+        if level == 2 || candidate.is_empty() {
+            continue;
+        }
+        let stems = interface_stems(candidate);
+        if stems.is_empty() {
+            continue;
+        }
+        if stems == *left_stems {
+            level = 2;
+        } else if left_stems.is_subset(&stems) || stems.is_subset(left_stems) {
+            level = level.max(1);
+        }
+    }
+    level
+}
+
+/// Method names that say nothing about which interface they belong to; an
+/// equal generic name across unrelated classes is not a match.
+const GENERIC_VTABLE_METHODS: &[&str] = &[
+    "init",
+    "shutdown",
+    "connect",
+    "disconnect",
+    "flush",
+    "read",
+    "write",
+    "open",
+    "seek",
+    "tell",
+    "size",
+    "execute",
+    "update",
+    "create",
+    "destroy",
+    "release",
+    "frame",
+    "render",
+    "draw",
+    "think",
+    "reset",
+    "level init",
+    "level shutdown",
+];
+
+/// Generic (no hand-written rules) vtable matching: equal method name scored
+/// by how well the CSGO class matches the CS2 interface/RTTI class, plus a
+/// fuzzy pass limited to class-equivalent interfaces.
+fn generic_vtable_score(left: &Record, right: &Record) -> u8 {
+    if vtable_name_placeholder(&right.name) || left.normalized.is_empty() {
+        return 0;
+    }
+    let right_name = normalize(right.name.rsplit("::").next().unwrap_or(&right.name));
+    if right_name.is_empty() {
+        return 0;
+    }
+    let left_stems = interface_stems(&left.context);
+    let level = vtable_class_level(&left_stems, right);
+    let distinct = left.normalized.len() >= 8
+        && !GENERIC_VTABLE_METHODS.contains(&left.normalized.as_str());
+    if left.normalized == right_name {
+        return match level {
+            2 => 100,
+            1 => {
+                if distinct {
+                    92
+                } else {
+                    80
+                }
+            }
+            _ => {
+                if distinct {
+                    78
+                } else {
+                    0
+                }
+            }
+        };
+    }
+    if level == 2
+        && right_name.len() >= 8
+        && normalized_similarity(&left.normalized, &right_name) >= 0.85
+    {
+        return 75;
+    }
+    0
 }
 
 fn known_vtable_equivalent(
