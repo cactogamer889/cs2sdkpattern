@@ -37541,75 +37541,81 @@
           },
           {
             "metadata": [],
-            "name": "m_fMolotovDamageTime",
+            "name": "m_flModifier0",
             "offset": 13584,
             "type": "float32"
           },
           {
             "metadata": [],
+            "name": "m_fMolotovDamageTime",
+            "offset": 13588,
+            "type": "float32"
+          },
+          {
+            "metadata": [],
             "name": "m_nPlayerInfernoBodyFx",
-            "offset": 13692,
+            "offset": 13696,
             "type": "ParticleIndex_t"
           },
           {
             "metadata": [],
             "name": "m_angEyeAngles",
-            "offset": 13808,
+            "offset": 13824,
             "type": "QAngle"
           },
           {
             "metadata": [],
             "name": "m_arrOldEyeAnglesTimes",
-            "offset": 13952,
+            "offset": 13968,
             "type": "GameTime_t[4]"
           },
           {
             "metadata": [],
             "name": "m_arrOldEyeAngles",
-            "offset": 13968,
+            "offset": 13984,
             "type": "QAngle[4]"
           },
           {
             "metadata": [],
             "name": "m_angEyeAnglesVelocity",
-            "offset": 14016,
+            "offset": 14032,
             "type": "QAngle"
           },
           {
             "metadata": [],
             "name": "m_iIDEntIndex",
-            "offset": 14028,
+            "offset": 14044,
             "type": "CEntityIndex"
           },
           {
             "metadata": [],
             "name": "m_delayTargetIDTimer",
-            "offset": 14032,
+            "offset": 14048,
             "type": "CountdownTimer"
           },
           {
             "metadata": [],
             "name": "m_iTargetItemEntIdx",
-            "offset": 14056,
+            "offset": 14072,
             "type": "CEntityIndex"
           },
           {
             "metadata": [],
             "name": "m_iOldIDEntIndex",
-            "offset": 14060,
+            "offset": 14076,
             "type": "CEntityIndex"
           },
           {
             "metadata": [],
             "name": "m_holdTargetIDTimer",
-            "offset": 14064,
+            "offset": 14080,
             "type": "CountdownTimer"
           }
         ],
         "metadata": [],
         "name": "C_CSPlayerPawn",
         "parent": "C_CSPlayerPawnBase",
-        "size": 14096
+        "size": 14112
       },
       {
         "fields": [],
@@ -44009,7 +44015,7 @@
         "metadata": [],
         "name": "C_CSGO_TeamPreviewModel",
         "parent": null,
-        "size": 14272
+        "size": 14288
       },
       {
         "fields": [],
@@ -50031,20 +50037,20 @@
           {
             "metadata": [],
             "name": "m_animgraphCharacterModeString",
-            "offset": 14096,
+            "offset": 14112,
             "type": "CGlobalSymbol"
           },
           {
             "metadata": [],
             "name": "m_flInitialModelScale",
-            "offset": 14104,
+            "offset": 14120,
             "type": "float32"
           }
         ],
         "metadata": [],
         "name": "C_CSGO_PreviewPlayer",
         "parent": "C_CSPlayerPawn",
-        "size": 14272
+        "size": 14288
       },
       {
         "fields": [
@@ -53490,7 +53496,7 @@
         "metadata": [],
         "name": "C_CSGO_PreviewPlayerAlias_csgo_player_previewmodel",
         "parent": null,
-        "size": 14272
+        "size": 14288
       },
       {
         "fields": [],
@@ -106673,650 +106679,656 @@
           {
             "metadata": [],
             "name": "m_pBulletServices",
-            "offset": 3624,
+            "offset": 3632,
             "type": "CCSPlayer_BulletServices*"
           },
           {
             "metadata": [],
             "name": "m_pHostageServices",
-            "offset": 3632,
+            "offset": 3640,
             "type": "CCSPlayer_HostageServices*"
           },
           {
             "metadata": [],
             "name": "m_pBuyServices",
-            "offset": 3640,
+            "offset": 3648,
             "type": "CCSPlayer_BuyServices*"
           },
           {
             "metadata": [],
             "name": "m_pActionTrackingServices",
-            "offset": 3648,
+            "offset": 3656,
             "type": "CCSPlayer_ActionTrackingServices*"
           },
           {
             "metadata": [],
             "name": "m_pAimPunchServices",
-            "offset": 3656,
+            "offset": 3664,
             "type": "CCSPlayer_AimPunchServices*"
           },
           {
             "metadata": [],
             "name": "m_pRadioServices",
-            "offset": 3664,
+            "offset": 3672,
             "type": "CCSPlayer_RadioServices*"
           },
           {
             "metadata": [],
             "name": "m_pDamageReactServices",
-            "offset": 3672,
+            "offset": 3680,
             "type": "CCSPlayer_DamageReactServices*"
           },
           {
             "metadata": [],
             "name": "m_nCharacterDefIndex",
-            "offset": 3680,
+            "offset": 3688,
             "type": "uint16"
           },
           {
             "metadata": [],
             "name": "m_bHasFemaleVoice",
-            "offset": 3682,
+            "offset": 3690,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_strVOPrefix",
-            "offset": 3688,
+            "offset": 3696,
             "type": "CUtlString"
           },
           {
             "metadata": [],
             "name": "m_szLastPlaceName",
-            "offset": 3696,
+            "offset": 3704,
             "type": "char[18]"
           },
           {
             "metadata": [],
             "name": "m_bInHostageResetZone",
-            "offset": 3936,
+            "offset": 3944,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_bInBuyZone",
-            "offset": 3937,
+            "offset": 3945,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_TouchingBuyZones",
-            "offset": 3944,
+            "offset": 3952,
             "type": "CUtlVector<CHandle<CBaseEntity>>"
           },
           {
             "metadata": [],
             "name": "m_bWasInBuyZone",
-            "offset": 3968,
+            "offset": 3976,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_bInHostageRescueZone",
-            "offset": 3969,
+            "offset": 3977,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_bInBombZone",
-            "offset": 3970,
+            "offset": 3978,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_bWasInHostageRescueZone",
-            "offset": 3971,
+            "offset": 3979,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_iRetakesOffering",
-            "offset": 3972,
+            "offset": 3980,
             "type": "int32"
           },
           {
             "metadata": [],
             "name": "m_iRetakesOfferingCard",
-            "offset": 3976,
-            "type": "int32"
-          },
-          {
-            "metadata": [],
-            "name": "m_bRetakesHasDefuseKit",
-            "offset": 3980,
-            "type": "bool"
-          },
-          {
-            "metadata": [],
-            "name": "m_bRetakesMVPLastRound",
-            "offset": 3981,
-            "type": "bool"
-          },
-          {
-            "metadata": [],
-            "name": "m_iRetakesMVPBoostItem",
             "offset": 3984,
             "type": "int32"
           },
           {
             "metadata": [],
-            "name": "m_RetakesMVPBoostExtraUtility",
+            "name": "m_bRetakesHasDefuseKit",
             "offset": 3988,
+            "type": "bool"
+          },
+          {
+            "metadata": [],
+            "name": "m_bRetakesMVPLastRound",
+            "offset": 3989,
+            "type": "bool"
+          },
+          {
+            "metadata": [],
+            "name": "m_iRetakesMVPBoostItem",
+            "offset": 3992,
+            "type": "int32"
+          },
+          {
+            "metadata": [],
+            "name": "m_RetakesMVPBoostExtraUtility",
+            "offset": 3996,
             "type": "loadout_slot_t"
           },
           {
             "metadata": [],
             "name": "m_flHealthShotBoostExpirationTime",
-            "offset": 3992,
+            "offset": 4000,
             "type": "GameTime_t"
           },
           {
             "metadata": [],
             "name": "m_flLandingTimeSeconds",
-            "offset": 3996,
+            "offset": 4004,
             "type": "float32"
           },
           {
             "metadata": [],
             "name": "m_bIsBuyMenuOpen",
-            "offset": 4000,
+            "offset": 4008,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_lastLandTime",
-            "offset": 4056,
+            "offset": 4064,
             "type": "GameTime_t"
           },
           {
             "metadata": [],
             "name": "m_bOnGroundLastTick",
-            "offset": 4060,
+            "offset": 4068,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_iPlayerLocked",
-            "offset": 4064,
+            "offset": 4072,
             "type": "int32"
           },
           {
             "metadata": [],
             "name": "m_flTimeOfLastInjury",
-            "offset": 4072,
+            "offset": 4080,
             "type": "GameTime_t"
           },
           {
             "metadata": [],
             "name": "m_flNextSprayDecalTime",
-            "offset": 4076,
+            "offset": 4084,
             "type": "GameTime_t"
           },
           {
             "metadata": [],
             "name": "m_bNextSprayDecalTimeExpedited",
-            "offset": 4080,
+            "offset": 4088,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_nRagdollDamageBone",
-            "offset": 4084,
+            "offset": 4092,
             "type": "int32"
           },
           {
             "metadata": [],
             "name": "m_vRagdollDamageForce",
-            "offset": 4088,
+            "offset": 4096,
             "type": "Vector"
           },
           {
             "metadata": [],
             "name": "m_szRagdollDamageWeaponName",
-            "offset": 4100,
+            "offset": 4108,
             "type": "char[64]"
           },
           {
             "metadata": [],
             "name": "m_bRagdollDamageHeadshot",
-            "offset": 4164,
+            "offset": 4172,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_vRagdollServerOrigin",
-            "offset": 4168,
+            "offset": 4176,
             "type": "VectorWS"
           },
           {
             "metadata": [],
             "name": "m_EconGloves",
-            "offset": 4184,
+            "offset": 4192,
             "type": "CEconItemView"
           },
           {
             "metadata": [],
             "name": "m_nEconGlovesChanged",
-            "offset": 5184,
+            "offset": 5192,
             "type": "uint8"
           },
           {
             "metadata": [],
             "name": "m_vecCurrentMinimapVolumes",
-            "offset": 5192,
+            "offset": 5200,
             "type": "CUtlVector<CHandle<CCSMinimapVolume>>"
           },
           {
             "metadata": [],
             "name": "m_hActiveMinimapVolume",
-            "offset": 5216,
+            "offset": 5224,
             "type": "CHandle<CCSMinimapVolume>"
           },
           {
             "metadata": [],
             "name": "m_qDeathEyeAngles",
-            "offset": 5220,
+            "offset": 5228,
             "type": "QAngle"
           },
           {
             "metadata": [],
             "name": "m_bLeftHanded",
-            "offset": 5232,
+            "offset": 5240,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_fSwitchedHandednessTime",
-            "offset": 5236,
+            "offset": 5244,
             "type": "GameTime_t"
           },
           {
             "metadata": [],
             "name": "m_flViewmodelOffsetX",
-            "offset": 5240,
-            "type": "float32"
-          },
-          {
-            "metadata": [],
-            "name": "m_flViewmodelOffsetY",
-            "offset": 5244,
-            "type": "float32"
-          },
-          {
-            "metadata": [],
-            "name": "m_flViewmodelOffsetZ",
             "offset": 5248,
             "type": "float32"
           },
           {
             "metadata": [],
-            "name": "m_flViewmodelFOV",
+            "name": "m_flViewmodelOffsetY",
             "offset": 5252,
             "type": "float32"
           },
           {
             "metadata": [],
-            "name": "m_bIsWalking",
+            "name": "m_flViewmodelOffsetZ",
             "offset": 5256,
-            "type": "bool"
+            "type": "float32"
           },
           {
             "metadata": [],
-            "name": "m_fLastGivenDefuserTime",
+            "name": "m_flViewmodelFOV",
             "offset": 5260,
             "type": "float32"
           },
           {
             "metadata": [],
-            "name": "m_fLastGivenBombTime",
+            "name": "m_bIsWalking",
             "offset": 5264,
-            "type": "float32"
+            "type": "bool"
           },
           {
             "metadata": [],
-            "name": "m_flDealtDamageToEnemyMostRecentTimestamp",
+            "name": "m_fLastGivenDefuserTime",
             "offset": 5268,
             "type": "float32"
           },
           {
             "metadata": [],
-            "name": "m_iDisplayHistoryBits",
+            "name": "m_fLastGivenBombTime",
             "offset": 5272,
-            "type": "uint32"
+            "type": "float32"
           },
           {
             "metadata": [],
-            "name": "m_flLastAttackedTeammate",
+            "name": "m_flDealtDamageToEnemyMostRecentTimestamp",
             "offset": 5276,
             "type": "float32"
           },
           {
             "metadata": [],
-            "name": "m_allowAutoFollowTime",
+            "name": "m_iDisplayHistoryBits",
             "offset": 5280,
+            "type": "uint32"
+          },
+          {
+            "metadata": [],
+            "name": "m_flLastAttackedTeammate",
+            "offset": 5284,
+            "type": "float32"
+          },
+          {
+            "metadata": [],
+            "name": "m_allowAutoFollowTime",
+            "offset": 5288,
             "type": "GameTime_t"
           },
           {
             "metadata": [],
             "name": "m_bResetArmorNextSpawn",
-            "offset": 5284,
+            "offset": 5292,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_nLastKillerIndex",
-            "offset": 5288,
+            "offset": 5296,
             "type": "CEntityIndex"
           },
           {
             "metadata": [],
             "name": "m_entitySpottedState",
-            "offset": 5296,
+            "offset": 5304,
             "type": "EntitySpottedState_t"
           },
           {
             "metadata": [],
             "name": "m_nSpotRules",
-            "offset": 5320,
+            "offset": 5328,
             "type": "int32"
           },
           {
             "metadata": [],
             "name": "m_bIsScoped",
-            "offset": 5324,
+            "offset": 5332,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_bResumeZoom",
-            "offset": 5325,
+            "offset": 5333,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_bIsDefusing",
-            "offset": 5326,
+            "offset": 5334,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_bIsGrabbingHostage",
-            "offset": 5327,
+            "offset": 5335,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_iBlockingUseActionInProgress",
-            "offset": 5328,
+            "offset": 5336,
             "type": "CSPlayerBlockingUseAction_t"
           },
           {
             "metadata": [],
             "name": "m_flEmitSoundTime",
-            "offset": 5332,
+            "offset": 5340,
             "type": "GameTime_t"
           },
           {
             "metadata": [],
             "name": "m_bInNoDefuseArea",
-            "offset": 5336,
+            "offset": 5344,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_iBombSiteIndex",
-            "offset": 5340,
+            "offset": 5348,
             "type": "CEntityIndex"
           },
           {
             "metadata": [],
             "name": "m_nWhichBombZone",
-            "offset": 5344,
-            "type": "int32"
-          },
-          {
-            "metadata": [],
-            "name": "m_bInBombZoneTrigger",
-            "offset": 5348,
-            "type": "bool"
-          },
-          {
-            "metadata": [],
-            "name": "m_bWasInBombZoneTrigger",
-            "offset": 5349,
-            "type": "bool"
-          },
-          {
-            "metadata": [],
-            "name": "m_iShotsFired",
             "offset": 5352,
             "type": "int32"
           },
           {
             "metadata": [],
-            "name": "m_flFlinchStack",
+            "name": "m_bInBombZoneTrigger",
             "offset": 5356,
+            "type": "bool"
+          },
+          {
+            "metadata": [],
+            "name": "m_bWasInBombZoneTrigger",
+            "offset": 5357,
+            "type": "bool"
+          },
+          {
+            "metadata": [],
+            "name": "m_iShotsFired",
+            "offset": 5360,
+            "type": "int32"
+          },
+          {
+            "metadata": [],
+            "name": "m_flFlinchStack",
+            "offset": 5364,
             "type": "float32"
           },
           {
             "metadata": [],
             "name": "m_flVelocityModifier",
-            "offset": 5360,
+            "offset": 5368,
             "type": "float32"
           },
           {
             "metadata": [],
             "name": "m_vecTotalBulletForce",
-            "offset": 5364,
+            "offset": 5372,
             "type": "Vector"
           },
           {
             "metadata": [],
             "name": "m_bWaitForNoAttack",
-            "offset": 5376,
-            "type": "bool"
-          },
-          {
-            "metadata": [],
-            "name": "m_ignoreLadderJumpTime",
-            "offset": 5380,
-            "type": "float32"
-          },
-          {
-            "metadata": [],
-            "name": "m_bKilledByHeadshot",
             "offset": 5384,
             "type": "bool"
           },
           {
             "metadata": [],
-            "name": "m_LastHitBox",
+            "name": "m_ignoreLadderJumpTime",
             "offset": 5388,
+            "type": "float32"
+          },
+          {
+            "metadata": [],
+            "name": "m_bKilledByHeadshot",
+            "offset": 5392,
+            "type": "bool"
+          },
+          {
+            "metadata": [],
+            "name": "m_LastHitBox",
+            "offset": 5396,
             "type": "int32"
           },
           {
             "metadata": [],
             "name": "m_pBot",
-            "offset": 5392,
+            "offset": 5400,
             "type": "CCSBot*"
           },
           {
             "metadata": [],
             "name": "m_bBotAllowActive",
-            "offset": 5400,
+            "offset": 5408,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_nLastPickupPriority",
-            "offset": 5404,
-            "type": "int32"
-          },
-          {
-            "metadata": [],
-            "name": "m_flLastPickupPriorityTime",
-            "offset": 5408,
-            "type": "float32"
-          },
-          {
-            "metadata": [],
-            "name": "m_ArmorValue",
             "offset": 5412,
             "type": "int32"
           },
           {
             "metadata": [],
-            "name": "m_unCurrentEquipmentValue",
+            "name": "m_flLastPickupPriorityTime",
             "offset": 5416,
+            "type": "float32"
+          },
+          {
+            "metadata": [],
+            "name": "m_ArmorValue",
+            "offset": 5420,
+            "type": "int32"
+          },
+          {
+            "metadata": [],
+            "name": "m_unCurrentEquipmentValue",
+            "offset": 5424,
             "type": "uint16"
           },
           {
             "metadata": [],
             "name": "m_unRoundStartEquipmentValue",
-            "offset": 5418,
+            "offset": 5426,
             "type": "uint16"
           },
           {
             "metadata": [],
             "name": "m_unFreezetimeEndEquipmentValue",
-            "offset": 5420,
+            "offset": 5428,
             "type": "uint16"
           },
           {
             "metadata": [],
             "name": "m_iLastWeaponFireUsercmd",
-            "offset": 5424,
+            "offset": 5432,
             "type": "int32"
           },
           {
             "metadata": [],
             "name": "m_bIsSpawning",
-            "offset": 5428,
+            "offset": 5436,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_iDeathFlags",
-            "offset": 5440,
+            "offset": 5448,
             "type": "int32"
           },
           {
             "metadata": [],
             "name": "m_bHasDeathInfo",
-            "offset": 5444,
+            "offset": 5452,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_flDeathInfoTime",
-            "offset": 5448,
+            "offset": 5456,
             "type": "float32"
           },
           {
             "metadata": [],
             "name": "m_vecDeathInfoOrigin",
-            "offset": 5452,
+            "offset": 5460,
             "type": "VectorWS"
           },
           {
             "metadata": [],
             "name": "m_vecPlayerPatchEconIndices",
-            "offset": 5464,
+            "offset": 5472,
             "type": "uint32[5]"
           },
           {
             "metadata": [],
             "name": "m_GunGameImmunityColor",
-            "offset": 5484,
+            "offset": 5492,
             "type": "Color"
           },
           {
             "metadata": [],
             "name": "m_grenadeParameterStashTime",
-            "offset": 5488,
+            "offset": 5496,
             "type": "GameTime_t"
           },
           {
             "metadata": [],
             "name": "m_bGrenadeParametersStashed",
-            "offset": 5492,
+            "offset": 5500,
             "type": "bool"
           },
           {
             "metadata": [],
             "name": "m_angStashedShootAngles",
-            "offset": 5496,
+            "offset": 5504,
             "type": "QAngle"
           },
           {
             "metadata": [],
             "name": "m_vecStashedGrenadeThrowPosition",
-            "offset": 5508,
+            "offset": 5516,
             "type": "VectorWS"
           },
           {
             "metadata": [],
             "name": "m_vecStashedGrenadeThrowPawnCenter",
-            "offset": 5520,
+            "offset": 5528,
             "type": "VectorWS"
           },
           {
             "metadata": [],
             "name": "m_vecStashedVelocity",
-            "offset": 5532,
+            "offset": 5540,
             "type": "Vector"
           },
           {
             "metadata": [],
             "name": "m_bCommittingSuicideOnTeamChange",
-            "offset": 5552,
-            "type": "bool"
-          },
-          {
-            "metadata": [],
-            "name": "m_wasNotKilledNaturally",
-            "offset": 5553,
-            "type": "bool"
-          },
-          {
-            "metadata": [],
-            "name": "m_fImmuneToGunGameDamageTime",
-            "offset": 5556,
-            "type": "GameTime_t"
-          },
-          {
-            "metadata": [],
-            "name": "m_bGunGameImmunity",
             "offset": 5560,
             "type": "bool"
           },
           {
             "metadata": [],
-            "name": "m_fMolotovDamageTime",
+            "name": "m_wasNotKilledNaturally",
+            "offset": 5561,
+            "type": "bool"
+          },
+          {
+            "metadata": [],
+            "name": "m_fImmuneToGunGameDamageTime",
             "offset": 5564,
+            "type": "GameTime_t"
+          },
+          {
+            "metadata": [],
+            "name": "m_bGunGameImmunity",
+            "offset": 5568,
+            "type": "bool"
+          },
+          {
+            "metadata": [],
+            "name": "m_flModifier0",
+            "offset": 5572,
+            "type": "float32"
+          },
+          {
+            "metadata": [],
+            "name": "m_fMolotovDamageTime",
+            "offset": 5576,
             "type": "float32"
           },
           {
             "metadata": [],
             "name": "m_angEyeAngles",
-            "offset": 5568,
+            "offset": 5580,
             "type": "QAngle"
           }
         ],
         "metadata": [],
         "name": "CCSPlayerPawn",
         "parent": "CCSPlayerPawnBase",
-        "size": 5584
+        "size": 5600
       },
       {
         "fields": [
@@ -146999,7 +147011,7 @@
           },
           {
             "metadata": [],
-            "name": "k_EGCMsgPreTestSetup",
+            "name": "k_EGCMsgPreTestSetup_DEPRECATED",
             "value": 69
           },
           {
@@ -148294,42 +148306,6 @@
           }
         ],
         "name": "Hull_t"
-      },
-      {
-        "alignment": 4,
-        "members": [
-          {
-            "metadata": [],
-            "name": "k_UnlockStyle_Succeeded",
-            "value": 0
-          },
-          {
-            "metadata": [],
-            "name": "k_UnlockStyle_Failed_PreReq",
-            "value": 1
-          },
-          {
-            "metadata": [],
-            "name": "k_UnlockStyle_Failed_CantAfford",
-            "value": 2
-          },
-          {
-            "metadata": [],
-            "name": "k_UnlockStyle_Failed_CantCommit",
-            "value": 3
-          },
-          {
-            "metadata": [],
-            "name": "k_UnlockStyle_Failed_CantLockCache",
-            "value": 4
-          },
-          {
-            "metadata": [],
-            "name": "k_UnlockStyle_Failed_CantAffordAttrib",
-            "value": 5
-          }
-        ],
-        "name": "EUnlockStyle"
       },
       {
         "alignment": 1,
@@ -154080,7 +154056,7 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCVerifyCacheSubscription",
+            "name": "k_EMsgGCVerifyCacheSubscription_DEPRECATED",
             "value": 1005
           },
           {
@@ -154100,27 +154076,27 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCPaintItem",
+            "name": "k_EMsgGCPaintItem_DEPRECATED",
             "value": 1009
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCPaintItemResponse",
+            "name": "k_EMsgGCPaintItemResponse_DEPRECATED",
             "value": 1010
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCGoldenWrenchBroadcast",
+            "name": "k_EMsgGCGoldenWrenchBroadcast_DEPRECATED",
             "value": 1011
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCMOTDRequest",
+            "name": "k_EMsgGCMOTDRequest_DEPRECATED",
             "value": 1012
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCMOTDRequestResponse",
+            "name": "k_EMsgGCMOTDRequestResponse_DEPRECATED",
             "value": 1013
           },
           {
@@ -154170,12 +154146,12 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCCustomizeItemTexture",
+            "name": "k_EMsgGCCustomizeItemTexture_DEPRECATED",
             "value": 1023
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCCustomizeItemTextureResponse",
+            "name": "k_EMsgGCCustomizeItemTextureResponse_DEPRECATED",
             "value": 1024
           },
           {
@@ -154200,52 +154176,52 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCRemoveItemPaint",
+            "name": "k_EMsgGCRemoveItemPaint_DEPRECATED",
             "value": 1031
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCGiftWrapItem",
+            "name": "k_EMsgGCGiftWrapItem_DEPRECATED",
             "value": 1032
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCGiftWrapItemResponse",
+            "name": "k_EMsgGCGiftWrapItemResponse_DEPRECATED",
             "value": 1033
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCDeliverGift",
+            "name": "k_EMsgGCDeliverGift_DEPRECATED",
             "value": 1034
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCDeliverGiftResponseGiver",
+            "name": "k_EMsgGCDeliverGiftResponseGiver_DEPRECATED",
             "value": 1035
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCDeliverGiftResponseReceiver",
+            "name": "k_EMsgGCDeliverGiftResponseReceiver_DEPRECATED",
             "value": 1036
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCUnwrapGiftRequest",
+            "name": "k_EMsgGCUnwrapGiftRequest_DEPRECATED",
             "value": 1037
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCUnwrapGiftResponse",
+            "name": "k_EMsgGCUnwrapGiftResponse_DEPRECATED",
             "value": 1038
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCSetItemStyle",
+            "name": "k_EMsgGCSetItemStyle_DEPRECATED",
             "value": 1039
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCUsedClaimCodeItem",
+            "name": "k_EMsgGCUsedClaimCodeItem_DEPRECATED",
             "value": 1040
           },
           {
@@ -154260,22 +154236,22 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCLookupAccount",
+            "name": "k_EMsgGCLookupAccount_DEPRECATED",
             "value": 1043
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCLookupAccountResponse",
+            "name": "k_EMsgGCLookupAccountResponse_DEPRECATED",
             "value": 1044
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCLookupAccountName",
+            "name": "k_EMsgGCLookupAccountName_DEPRECATED",
             "value": 1045
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCLookupAccountNameResponse",
+            "name": "k_EMsgGCLookupAccountNameResponse_DEPRECATED",
             "value": 1046
           },
           {
@@ -154285,32 +154261,32 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCRemoveCustomTexture",
+            "name": "k_EMsgGCRemoveCustomTexture_DEPRECATED",
             "value": 1051
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCRemoveCustomTextureResponse",
+            "name": "k_EMsgGCRemoveCustomTextureResponse_DEPRECATED",
             "value": 1052
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCRemoveMakersMark",
+            "name": "k_EMsgGCRemoveMakersMark_DEPRECATED",
             "value": 1053
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCRemoveMakersMarkResponse",
+            "name": "k_EMsgGCRemoveMakersMarkResponse_DEPRECATED",
             "value": 1054
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCRemoveUniqueCraftIndex",
+            "name": "k_EMsgGCRemoveUniqueCraftIndex_DEPRECATED",
             "value": 1055
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCRemoveUniqueCraftIndexResponse",
+            "name": "k_EMsgGCRemoveUniqueCraftIndexResponse_DEPRECATED",
             "value": 1056
           },
           {
@@ -154325,7 +154301,7 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCCollectItem",
+            "name": "k_EMsgGCCollectItem_DEPRECATED",
             "value": 1061
           },
           {
@@ -154350,7 +154326,7 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCApplyConsumableEffects",
+            "name": "k_EMsgGCApplyConsumableEffects_DEPRECATED",
             "value": 1069
           },
           {
@@ -154365,12 +154341,12 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCClientDisplayNotification",
+            "name": "k_EMsgGCClientDisplayNotification_DEPRECATED",
             "value": 1072
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCApplyStrangePart",
+            "name": "k_EMsgGCApplyStrangePart_DEPRECATED",
             "value": 1073
           },
           {
@@ -154385,7 +154361,7 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCApplyPennantUpgrade",
+            "name": "k_EMsgGCApplyPennantUpgrade_DEPRECATED",
             "value": 1076
           },
           {
@@ -154395,27 +154371,27 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCApplyEggEssence",
+            "name": "k_EMsgGCApplyEggEssence_DEPRECATED",
             "value": 1078
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCNameEggEssenceResponse",
+            "name": "k_EMsgGCNameEggEssenceResponse_DEPRECATED",
             "value": 1079
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCPaintKitItem",
+            "name": "k_EMsgGCPaintKitItem_DEPRECATED",
             "value": 1080
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCPaintKitBaseItem",
+            "name": "k_EMsgGCPaintKitBaseItem_DEPRECATED",
             "value": 1081
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCPaintKitItemResponse",
+            "name": "k_EMsgGCPaintKitItemResponse_DEPRECATED",
             "value": 1082
           },
           {
@@ -154425,12 +154401,12 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCUnlockItemStyle",
+            "name": "k_EMsgGCUnlockItemStyle_DEPRECATED",
             "value": 1084
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCUnlockItemStyleResponse",
+            "name": "k_EMsgGCUnlockItemStyleResponse_DEPRECATED",
             "value": 1085
           },
           {
@@ -154480,52 +154456,52 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCServerBrowser_FavoriteServer",
+            "name": "k_EMsgGCServerBrowser_FavoriteServer_DEPRECATED",
             "value": 1601
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCServerBrowser_BlacklistServer",
+            "name": "k_EMsgGCServerBrowser_BlacklistServer_DEPRECATED",
             "value": 1602
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCServerRentalsBase",
+            "name": "k_EMsgGCServerRentalsBase_DEPRECATED",
             "value": 1700
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCItemPreviewCheckStatus",
+            "name": "k_EMsgGCItemPreviewCheckStatus_DEPRECATED",
             "value": 1701
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCItemPreviewStatusResponse",
+            "name": "k_EMsgGCItemPreviewStatusResponse_DEPRECATED",
             "value": 1702
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCItemPreviewRequest",
+            "name": "k_EMsgGCItemPreviewRequest_DEPRECATED",
             "value": 1703
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCItemPreviewRequestResponse",
+            "name": "k_EMsgGCItemPreviewRequestResponse_DEPRECATED",
             "value": 1704
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCItemPreviewExpire",
+            "name": "k_EMsgGCItemPreviewExpire_DEPRECATED",
             "value": 1705
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCItemPreviewExpireNotification",
+            "name": "k_EMsgGCItemPreviewExpireNotification_DEPRECATED",
             "value": 1706
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCItemPreviewItemBoughtNotification",
+            "name": "k_EMsgGCItemPreviewItemBoughtNotification_DEPRECATED",
             "value": 1707
           },
           {
@@ -154540,7 +154516,7 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCDev_PaintKitDropItem",
+            "name": "k_EMsgGCDev_PaintKitDropItem_DEPRECATED",
             "value": 2003
           },
           {
@@ -154590,12 +154566,12 @@
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCStorePurchaseQueryTxn",
+            "name": "k_EMsgGCStorePurchaseQueryTxn_DEPRECATED",
             "value": 2508
           },
           {
             "metadata": [],
-            "name": "k_EMsgGCStorePurchaseQueryTxnResponse",
+            "name": "k_EMsgGCStorePurchaseQueryTxnResponse_DEPRECATED",
             "value": 2509
           },
           {

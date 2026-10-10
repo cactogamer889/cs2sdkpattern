@@ -1,4 +1,4 @@
-// cusercmdbasepb.h  ·  CS2 build 14189  ·  cs2-sdk.com
+// cusercmdbasepb.h  ·  CS2 build 14190  ·  cs2-sdk.com
 // Wrapper that holds a pointer to CBaseUserCmdPB. The outermost user-command envelope before CSGOUserCmdPB adds CS2-specific fields.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

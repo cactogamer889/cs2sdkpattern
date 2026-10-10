@@ -1,5 +1,5 @@
 {
-  "build_number": 14189,
+  "build_number": 14190,
   "note": "Non-schema client struct layouts + protobuf message definitions, reverse-engineered from client.dll. Offsets drift between builds.",
   "struct_count": 46,
   "structs": [
@@ -1552,7 +1552,7 @@
         {
           "name": "CreateMove",
           "pattern": "CreateMove",
-          "rva": "0xB65B20"
+          "rva": "0xB64E60"
         },
         {
           "name": "CreateMove_vtable5",
@@ -1572,12 +1572,12 @@
         {
           "name": "GetViewAngles",
           "pattern": "GetViewAngles",
-          "rva": "0xB0759D"
+          "rva": "0xB068DD"
         },
         {
           "name": "SetViewAngles",
           "pattern": "SetViewAngles",
-          "rva": "0xB80BA0"
+          "rva": "0xB7FEE0"
         },
         {
           "name": "GetUserCmd",
@@ -1587,7 +1587,7 @@
       ],
       "instance": "(CCSGOInput*)(client.dll + 0x23BA790) — static object embedded at this RVA; the init routine (sub_1800EA030) constructs it in place and its vtable is written to qword_1823BA790",
       "instance_pattern": "pCSGOInput",
-      "instance_rva": "0x223A320",
+      "instance_rva": "0x2233D10",
       "module": "client.dll",
       "name": "CCSGOInput",
       "size": null
@@ -1678,7 +1678,7 @@
         {
           "name": "OverrideView",
           "pattern": "OverrideView",
-          "rva": "0xD02810"
+          "rva": "0xD02310"
         }
       ],
       "instance": "received by OverrideView (client.dll + 0xC987F0) in rdx",
