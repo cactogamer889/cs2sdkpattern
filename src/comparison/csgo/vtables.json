@@ -354,7 +354,7 @@
     "normalized": "alloc",
     "value": "1",
     "module": "",
-    "context": "",
+    "context": "IMemAlloc",
     "source": "sdk\\interfaces\\IMemAlloc.h",
     "line": 6,
     "raw": "VFUNC( 1, Alloc( size_t size ), void*( __thiscall* )( void*, size_t ) )( size )"
@@ -364,7 +364,7 @@
     "normalized": "alloc dlight",
     "value": "4",
     "module": "",
-    "context": "",
+    "context": "IVEffects",
     "source": "sdk\\interfaces\\IVEffects.h",
     "line": 67,
     "raw": "VFUNC( 4, alloc_dlight( int key ), dlight_t*( __thiscall* )( void*, int ) )( key )"
@@ -374,7 +374,7 @@
     "normalized": "alloc elight",
     "value": "5",
     "module": "",
-    "context": "",
+    "context": "IVEffects",
     "source": "sdk\\interfaces\\IVEffects.h",
     "line": 68,
     "raw": "VFUNC( 5, alloc_elight( int key ), dlight_t*( __thiscall* )( void*, int ) )( key )"
@@ -394,7 +394,7 @@
     "normalized": "allocate key values memory",
     "value": "2",
     "module": "",
-    "context": "",
+    "context": "KeyValuesSystem",
     "source": "sdk\\KeyValues.h",
     "line": 6,
     "raw": "VFUNC( 2, allocate_key_values_memory( int size ), void* ( __thiscall* )( void*, int ) )( size );"
@@ -634,7 +634,7 @@
     "normalized": "begin render target allocation",
     "value": "94",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 154,
     "raw": "VFUNC( 94, BeginRenderTargetAllocation(), void( __thiscall* )( void* ) )( )"
@@ -744,7 +744,7 @@
     "normalized": "bone",
     "value": "1",
     "module": "",
-    "context": "",
+    "context": "C_CSRagdoll",
     "source": "sdk\\entity_classes.h",
     "line": 398,
     "raw": "VFUNC( 1, bone( C_BaseEntity* const ent, mstudiobone_t* const bones, int32_t count, bool* const simulated, CBoneAccessor* const accessor ),"
@@ -814,7 +814,7 @@
     "normalized": "calculate ik locks",
     "value": "193",
     "module": "",
-    "context": "",
+    "context": "C_BaseAnimating",
     "source": "sdk\\entity_classes.h",
     "line": 311,
     "raw": "VFUNC( 193, calculate_ik_locks( float time ), void( __thiscall* )( void*, float ) )( time )"
@@ -924,7 +924,7 @@
     "normalized": "chat printf",
     "value": "26",
     "module": "",
-    "context": "",
+    "context": "CBaseHudChat",
     "source": "sdk\\interfaces\\IClientModeShared.h",
     "line": 6,
     "raw": "VFUNC( 26, ChatPrintf( int idx, int filter, const char* fmt, ... ), void( __cdecl* )( void*, int, int, const char*, ... ) )( idx, filter, fmt )"
@@ -1384,7 +1384,7 @@
     "normalized": "construct",
     "value": "0",
     "module": "",
-    "context": "",
+    "context": "C_BaseEntity",
     "source": "sdk\\entity_classes.h",
     "line": 10,
     "raw": "VFUNC( 0, construct(), C_BaseEntity* ( __thiscall* )( void* ) )( )"
@@ -1644,7 +1644,7 @@
     "normalized": "create material",
     "value": "83",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 146,
     "raw": "VFUNC( 83, CreateMaterial( const char* name, KeyValues* kv ), IMaterial* ( __thiscall* )( void*, const char*, KeyValues* ) )( name, kv )"
@@ -1674,7 +1674,7 @@
     "normalized": "create move",
     "value": "21",
     "module": "",
-    "context": "",
+    "context": "IBaseClientDll",
     "source": "sdk\\interfaces\\IBaseClientDll.h",
     "line": 9,
     "raw": "VFUNC( 21, CreateMove( int sequence_number, float frametime, bool active ), void( __thiscall* )( void*, int, float, bool ) )( sequence_number, frametime, active )"
@@ -1684,7 +1684,7 @@
     "normalized": "create named render target texture ex",
     "value": "97",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 158,
     "raw": "VFUNC( 97, CreateNamedRenderTargetTextureEx( const char* name, int w, int h, RenderTargetSizeMode_t size_mode, ImageFormat format, MaterialRenderTargetDepth_t depth = MATERIAL_RT_DEPTH_SHARED, unsigned int texture_flags = TEXTUREFLAGS_CLAMPS | TEXTUREFLAGS_CLAMPT, unsigned int render_target_flags = 0 ),"
@@ -1734,7 +1734,7 @@
     "normalized": "create renderable handle",
     "value": "0",
     "module": "",
-    "context": "",
+    "context": "IClientLeafSystem",
     "source": "sdk\\misc.h",
     "line": 32,
     "raw": "VFUNC( 0, CreateRenderableHandle( void* obj ), void( __thiscall* )( void*, int, int, char, int, int ) )( reinterpret_cast< uintptr_t >( obj ) + 0x4, 0, 0, 0xFFFFFFFF, 0xFFFFFFFF )"
@@ -2314,7 +2314,7 @@
     "normalized": "draw filled rect fade",
     "value": "123",
     "module": "",
-    "context": "",
+    "context": "ISurface",
     "source": "sdk\\interfaces\\ISurface.h",
     "line": 152,
     "raw": "VFUNC( 123, DrawFilledRectFade( int x0, int y0, int x1, int y1, size_t alpha0, size_t alpha1, bool horizontal ), void( __thiscall* )( void*, int, int, int, int, size_t, size_t, bool ) )( x0, y0, x1, y1, alpha0, alpha1, horizontal )"
@@ -2484,7 +2484,7 @@
     "normalized": "draw model execute",
     "value": "21",
     "module": "",
-    "context": "",
+    "context": "IVModelRender",
     "source": "sdk\\interfaces\\IVModelRender.h",
     "line": 145,
     "raw": "VFUNC( 21, DrawModelExecute( IMatRenderContext* context, const DrawModelState_t& state, const ModelRenderInfo_t& info, matrix3x4_t* pCustomBoneToWorld = nullptr ), void( __thiscall* )( void*, IMatRenderContext*, const DrawModelState_t&, const ModelRenderInfo_t&, matrix3x4_t* ) )( context, state, info, pCustomBoneToWorld )"
@@ -2494,7 +2494,7 @@
     "normalized": "draw model shadow",
     "value": "14",
     "module": "",
-    "context": "",
+    "context": "IVModelRender",
     "source": "sdk\\interfaces\\IVModelRender.h",
     "line": 144,
     "raw": "VFUNC( 14, DrawModelShadow( IClientRenderable* pRenderable, const DrawModelInfo_t& info, matrix3x4_t* pCustomBoneToWorld = nullptr ), void( __thiscall* )( void*, IClientRenderable*, const DrawModelInfo_t&, matrix3x4_t* ) )( pRenderable, info, pCustomBoneToWorld )"
@@ -2504,7 +2504,7 @@
     "normalized": "draw model shadow setup",
     "value": "13",
     "module": "",
-    "context": "",
+    "context": "IVModelRender",
     "source": "sdk\\interfaces\\IVModelRender.h",
     "line": 143,
     "raw": "VFUNC( 13, DrawModelShadowSetup( IClientRenderable* pRenderable, int body, int skin, DrawModelInfo_t* pInfo, matrix3x4_t* pCustomBoneToWorld = nullptr ), matrix3x4_t* ( __thiscall* )( void*, IClientRenderable*, int, int, DrawModelInfo_t*, matrix3x4_t* ) )( pRenderable, body, skin, pInfo, pCustomBoneToWorld )"
@@ -3194,7 +3194,7 @@
     "normalized": "end render target allocation",
     "value": "95",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 155,
     "raw": "VFUNC( 95, EndRenderTargetAllocation(), void( __thiscall* )( void* ) )( )"
@@ -3294,7 +3294,7 @@
     "normalized": "eye angles virtual",
     "value": "170",
     "module": "",
-    "context": "",
+    "context": "C_CSPlayer",
     "source": "sdk\\entity_classes.h",
     "line": 502,
     "raw": "VFUNC( 170, eye_angles_virtual(), QAngle* ( __thiscall* )( void* ) )( )"
@@ -3374,7 +3374,7 @@
     "normalized": "find material",
     "value": "84",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 147,
     "raw": "VFUNC( 84, FindMaterial( const char* name, const char* texgroup, bool complain = true, const char* complainprefix = nullptr ), IMaterial* ( __thiscall* )( void*, const char*, const char*, bool, const char* ) )( name, texgroup, complain, complainprefix )"
@@ -3454,7 +3454,7 @@
     "normalized": "find texture",
     "value": "91",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 153,
     "raw": "VFUNC( 91, FindTexture( const char* name, const char* groupname, bool complain = true, int nAdditionalCreationFlags = 0 ), ITexture* ( __thiscall* )( void*, const char*, const char*, bool, int ) )( name, groupname, complain, nAdditionalCreationFlags )"
@@ -3514,7 +3514,7 @@
     "normalized": "finish move",
     "value": "21",
     "module": "",
-    "context": "",
+    "context": "IPrediction",
     "source": "sdk\\interfaces\\IPrediction.h",
     "line": 184,
     "raw": "VFUNC( 21, FinishMove( C_BasePlayer* player, CUserCmd* cmd, void* movedata ), void( __thiscall* )( void*, C_BasePlayer*, CUserCmd*, void* ) )( player, cmd, movedata )"
@@ -3534,7 +3534,7 @@
     "normalized": "finish render target allocation",
     "value": "136",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 156,
     "raw": "VFUNC( 136, FinishRenderTargetAllocation(), void( __thiscall* )( void* ) )( )"
@@ -3604,7 +3604,7 @@
     "normalized": "first material",
     "value": "86",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 148,
     "raw": "VFUNC( 86, FirstMaterial(), MaterialHandle_t( __thiscall* )( void* ) )( )"
@@ -3854,7 +3854,7 @@
     "normalized": "frame advance",
     "value": "221",
     "module": "",
-    "context": "",
+    "context": "C_BaseAnimating",
     "source": "sdk\\entity_classes.h",
     "line": 318,
     "raw": "VFUNC( 221, frame_advance( float amt ), void( __thiscall* )( void*, float ) )( amt )"
@@ -3864,7 +3864,7 @@
     "normalized": "free",
     "value": "5",
     "module": "",
-    "context": "",
+    "context": "IMemAlloc",
     "source": "sdk\\interfaces\\IMemAlloc.h",
     "line": 8,
     "raw": "VFUNC( 5, Free( void *mem ), void( __thiscall* )( void*, void* ) )( mem )"
@@ -3884,7 +3884,7 @@
     "normalized": "free key values memory",
     "value": "3",
     "module": "",
-    "context": "",
+    "context": "KeyValuesSystem",
     "source": "sdk\\KeyValues.h",
     "line": 7,
     "raw": "VFUNC( 3, free_key_values_memory( void* mem ), void ( __thiscall* )( void*, void* ) )( mem );"
@@ -4054,7 +4054,7 @@
     "normalized": "get abs angles",
     "value": "11",
     "module": "",
-    "context": "",
+    "context": "C_BaseEntity",
     "source": "sdk\\entity_classes.h",
     "line": 41,
     "raw": "VFUNC( 11, get_abs_angles(), QAngle& ( __thiscall* )( void* ) )( )"
@@ -4144,7 +4144,7 @@
     "normalized": "get all classes",
     "value": "8",
     "module": "",
-    "context": "",
+    "context": "IBaseClientDll",
     "source": "sdk\\interfaces\\IBaseClientDll.h",
     "line": 7,
     "raw": "VFUNC( 8, GetAllClasses(), ClientClass*( __thiscall* )( void* ) )( )"
@@ -4324,7 +4324,7 @@
     "normalized": "get back buffer format",
     "value": "36",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 145,
     "raw": "VFUNC( 36, GetBackBufferFormat(), ImageFormat( __thiscall* )( void* ) )( )"
@@ -4344,7 +4344,7 @@
     "normalized": "get base name",
     "value": "2",
     "module": "",
-    "context": "",
+    "context": "econ_item_definition",
     "source": "sdk\\econ_item.h",
     "line": 349,
     "raw": "VFUNC( 2, get_base_name(), const char* ( __thiscall* )( void* ) )( );"
@@ -4674,7 +4674,7 @@
     "normalized": "get creation time",
     "value": "166",
     "module": "",
-    "context": "",
+    "context": "C_BaseEntity",
     "source": "sdk\\entity_classes.h",
     "line": 45,
     "raw": "VFUNC( 166, get_creation_time(), bool( __thiscall* )( void* ) )( )"
@@ -4744,7 +4744,7 @@
     "normalized": "get debug name",
     "value": "10",
     "module": "",
-    "context": "",
+    "context": "IInterpolatedVar",
     "source": "sdk\\misc.h",
     "line": 246,
     "raw": "VFUNC( 10, GetDebugName(), const char* ( __thiscall* )( void* ) )( );"
@@ -4924,7 +4924,7 @@
     "normalized": "get elight",
     "value": "8",
     "module": "",
-    "context": "",
+    "context": "IVEffects",
     "source": "sdk\\interfaces\\IVEffects.h",
     "line": 69,
     "raw": "VFUNC( 8, get_elight( int key ), dlight_t*( __thiscall* )( void*, int ) )( key )"
@@ -5074,20 +5074,10 @@
     "normalized": "get float",
     "value": "12",
     "module": "",
-    "context": "",
+    "context": "ConVar",
     "source": "sdk\\ConVar.h",
     "line": 25,
     "raw": "VFUNC( 12, get_float(), float( __thiscall* )( void* ) )( );"
-  },
-  {
-    "name": "get_float",
-    "normalized": "get float",
-    "value": "28",
-    "module": "",
-    "context": "",
-    "source": "sdk\\IMaterialVar.h",
-    "line": 19,
-    "raw": "VFUNC( 28, get_float(), float( __thiscall* )( void* ) )( )"
   },
   {
     "name": "GetFloat",
@@ -5098,6 +5088,16 @@
     "source": "sdk\\interfaces\\IGameEventManager.h",
     "line": 17,
     "raw": "virtual float GetFloat( const char *keyName = NULL, float defaultValue = 0.0f ) = 0;"
+  },
+  {
+    "name": "get_float",
+    "normalized": "get float",
+    "value": "28",
+    "module": "",
+    "context": "IMaterialVar",
+    "source": "sdk\\IMaterialVar.h",
+    "line": 19,
+    "raw": "VFUNC( 28, get_float(), float( __thiscall* )( void* ) )( )"
   },
   {
     "name": "GetFogColor",
@@ -5324,7 +5324,7 @@
     "normalized": "get id",
     "value": "9",
     "module": "",
-    "context": "",
+    "context": "ui_panel_t",
     "source": "sdk\\panorama.h",
     "line": 96,
     "raw": "VFUNC( 9, get_id(), const char* ( __thiscall* )( void* ) )( );"
@@ -5344,7 +5344,7 @@
     "normalized": "get inaccuracy",
     "value": "483",
     "module": "",
-    "context": "",
+    "context": "C_BaseCombatWeapon",
     "source": "sdk\\entity_classes.h",
     "line": 347,
     "raw": "VFUNC( 483, get_inaccuracy(), float( __thiscall* )( void* ) )( )"
@@ -5364,20 +5364,10 @@
     "normalized": "get int",
     "value": "13",
     "module": "",
-    "context": "",
+    "context": "ConVar",
     "source": "sdk\\ConVar.h",
     "line": 26,
     "raw": "VFUNC( 13, get_int(), int( __thiscall* )( void* ) )( );"
-  },
-  {
-    "name": "get_int",
-    "normalized": "get int",
-    "value": "27",
-    "module": "",
-    "context": "",
-    "source": "sdk\\IMaterialVar.h",
-    "line": 18,
-    "raw": "VFUNC( 27, get_int(), int( __thiscall* )( void* ) )( )"
   },
   {
     "name": "GetInt",
@@ -5388,6 +5378,16 @@
     "source": "sdk\\interfaces\\IGameEventManager.h",
     "line": 15,
     "raw": "virtual int   GetInt( const char *keyName = NULL, int defaultValue = 0 ) = 0;"
+  },
+  {
+    "name": "get_int",
+    "normalized": "get int",
+    "value": "27",
+    "module": "",
+    "context": "IMaterialVar",
+    "source": "sdk\\IMaterialVar.h",
+    "line": 18,
+    "raw": "VFUNC( 27, get_int(), int( __thiscall* )( void* ) )( )"
   },
   {
     "name": "GetIntersectingSurfaces",
@@ -5414,7 +5414,7 @@
     "normalized": "get isolate",
     "value": "129",
     "module": "",
-    "context": "",
+    "context": "ui_engine_t",
     "source": "sdk\\panorama.h",
     "line": 112,
     "raw": "VFUNC( 129, get_isolate(), v8::isolate_t* ( __thiscall* )( void* ) )( );"
@@ -5444,7 +5444,7 @@
     "normalized": "get item schema interface",
     "value": "0",
     "module": "",
-    "context": "",
+    "context": "econ_item_system",
     "source": "sdk\\econ_item.h",
     "line": 497,
     "raw": "VFUNC( 0, get_item_schema_interface(), econ_item_schema* ( __thiscall* )( void* ) )( );"
@@ -5464,7 +5464,7 @@
     "normalized": "get js context parent",
     "value": "218",
     "module": "",
-    "context": "",
+    "context": "ui_panel_t",
     "source": "sdk\\panorama.h",
     "line": 97,
     "raw": "VFUNC( 218, get_js_context_parent(), ui_panel_t* ( __thiscall* )( void* ) )( );"
@@ -5504,7 +5504,7 @@
     "normalized": "get layer sequence cycle rate",
     "value": "223",
     "module": "",
-    "context": "",
+    "context": "C_CSPlayer",
     "source": "sdk\\entity_classes.h",
     "line": 508,
     "raw": "VFUNC( 223, get_layer_sequence_cycle_rate( C_AnimationLayer* layer, int sequence ), float( __thiscall* )( void*, C_AnimationLayer*, int ) )( layer, sequence )"
@@ -5624,7 +5624,7 @@
     "normalized": "get local view angles",
     "value": "12",
     "module": "",
-    "context": "",
+    "context": "IPrediction",
     "source": "sdk\\interfaces\\IPrediction.h",
     "line": 179,
     "raw": "VFUNC( 12, GetLocalViewAngles( QAngle& ang ), void( __thiscall* )( void*, QAngle& ) )( ang )"
@@ -5702,22 +5702,22 @@
   {
     "name": "GetMaterial",
     "normalized": "get material",
-    "value": "89",
-    "module": "",
-    "context": "",
-    "source": "sdk\\interfaces\\IMaterialSystem.h",
-    "line": 151,
-    "raw": "VFUNC( 89, GetMaterial( MaterialHandle_t h ), IMaterial* ( __thiscall* )( void*, MaterialHandle_t ) )( h )"
-  },
-  {
-    "name": "GetMaterial",
-    "normalized": "get material",
     "value": "5",
     "module": "",
     "context": "IBrushSurface",
     "source": "sdk\\interfaces\\IVRenderView.h",
     "line": 69,
     "raw": "virtual IMaterial* GetMaterial() = 0;"
+  },
+  {
+    "name": "GetMaterial",
+    "normalized": "get material",
+    "value": "89",
+    "module": "",
+    "context": "IMaterialSystem",
+    "source": "sdk\\interfaces\\IMaterialSystem.h",
+    "line": 151,
+    "raw": "VFUNC( 89, GetMaterial( MaterialHandle_t h ), IMaterial* ( __thiscall* )( void*, MaterialHandle_t ) )( h )"
   },
   {
     "name": "GetMaterialPage",
@@ -5804,7 +5804,7 @@
     "normalized": "get max speed",
     "value": "442",
     "module": "",
-    "context": "",
+    "context": "C_BaseCombatWeapon",
     "source": "sdk\\entity_classes.h",
     "line": 351,
     "raw": "VFUNC( 442, get_max_speed(), float( __thiscall* )( void* ) )( )"
@@ -6140,16 +6140,6 @@
     "raw": "virtual C_BasePlayer* GetMovingPlayer( void ) const = 0;"
   },
   {
-    "name": "get_name",
-    "normalized": "get name",
-    "value": "0",
-    "module": "",
-    "context": "",
-    "source": "sdk\\interfaces\\IEngineClient.h",
-    "line": 180,
-    "raw": "VFUNC( 0, get_name( char* buf, size_t len ), const char* ( __thiscall* )( void*, char*, size_t ) )( buf, len )"
-  },
-  {
     "name": "GetName",
     "normalized": "get name",
     "value": "1",
@@ -6160,21 +6150,11 @@
     "raw": "virtual const char* GetName( void ) const = 0;\t// get channel name"
   },
   {
-    "name": "GetName",
-    "normalized": "get name",
-    "value": "36",
-    "module": "",
-    "context": "",
-    "source": "sdk\\interfaces\\IVPanel.h",
-    "line": 6,
-    "raw": "VFUNC( 36, GetName( int panel ), const char*( __thiscall* )( void*, int ) )( panel )"
-  },
-  {
     "name": "get_name",
     "normalized": "get name",
     "value": "5",
     "module": "",
-    "context": "",
+    "context": "ConVar",
     "source": "sdk\\ConVar.h",
     "line": 20,
     "raw": "VFUNC( 5, get_name(), char* ( __thiscall* )( void* ) )( );"
@@ -6208,6 +6188,26 @@
     "source": "sdk\\interfaces\\IClientState.h",
     "line": 24,
     "raw": "virtual const char* GetName( void ) const = 0;\t// returns network message name, eg \"svc_serverinfo\""
+  },
+  {
+    "name": "GetName",
+    "normalized": "get name",
+    "value": "36",
+    "module": "",
+    "context": "IVPanel",
+    "source": "sdk\\interfaces\\IVPanel.h",
+    "line": 6,
+    "raw": "VFUNC( 36, GetName( int panel ), const char*( __thiscall* )( void*, int ) )( panel )"
+  },
+  {
+    "name": "get_name",
+    "normalized": "get name",
+    "value": "0",
+    "module": "",
+    "context": "sfx_table",
+    "source": "sdk\\interfaces\\IEngineClient.h",
+    "line": 180,
+    "raw": "VFUNC( 0, get_name( char* buf, size_t len ), const char* ( __thiscall* )( void*, char*, size_t ) )( buf, len )"
   },
   {
     "name": "GetNameByIndex",
@@ -6314,7 +6314,7 @@
     "normalized": "get num materials",
     "value": "90",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 152,
     "raw": "VFUNC( 90, GetNumMaterials(), int( __thiscall* )( void* ) )( )"
@@ -6374,7 +6374,7 @@
     "normalized": "get old origin",
     "value": "101",
     "module": "",
-    "context": "",
+    "context": "C_BaseEntity",
     "source": "sdk\\entity_classes.h",
     "line": 43,
     "raw": "VFUNC( 101, get_old_origin(), Vector* ( __thiscall* )( void* ) )( )"
@@ -6564,7 +6564,7 @@
     "normalized": "get pred desc map",
     "value": "17",
     "module": "",
-    "context": "",
+    "context": "C_BaseEntity",
     "source": "sdk\\entity_classes.h",
     "line": 11,
     "raw": "VFUNC( 17, get_pred_desc_map(), datamap_t* ( __thiscall* )( void* ) )( )"
@@ -6774,7 +6774,7 @@
     "normalized": "get render context",
     "value": "115",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 157,
     "raw": "VFUNC( 115, GetRenderContext(), IMatRenderContext* ( __thiscall* )( void* ) )( )"
@@ -6934,7 +6934,7 @@
     "normalized": "get sequence cycle rate",
     "value": "222",
     "module": "",
-    "context": "",
+    "context": "C_BaseAnimating",
     "source": "sdk\\entity_classes.h",
     "line": 319,
     "raw": "VFUNC( 222, get_sequence_cycle_rate( CStudioHdr* hdr, int32_t seq ), float( __thiscall* )( void*, CStudioHdr*, int32_t ) )( hdr, seq )"
@@ -7074,7 +7074,7 @@
     "normalized": "get slot",
     "value": "264",
     "module": "",
-    "context": "",
+    "context": "C_CSPlayer",
     "source": "sdk\\entity_classes.h",
     "line": 514,
     "raw": "VFUNC( 264, get_slot( int32_t slot ), C_WeaponCSBaseGun* ( __thiscall* )( void*, int32_t ) )( slot )"
@@ -7134,7 +7134,7 @@
     "normalized": "get spread",
     "value": "453",
     "module": "",
-    "context": "",
+    "context": "C_BaseCombatWeapon",
     "source": "sdk\\entity_classes.h",
     "line": 348,
     "raw": "VFUNC( 453, get_spread(), float( __thiscall* )( void* ) )( )"
@@ -7180,16 +7180,6 @@
     "raw": "virtual bool\t\tGetStreamProgress( int flow, int* received, int* total ) const = 0;  // TCP progress if transmitting"
   },
   {
-    "name": "get_string",
-    "normalized": "get string",
-    "value": "7",
-    "module": "",
-    "context": "",
-    "source": "sdk\\IMaterialVar.h",
-    "line": 15,
-    "raw": "VFUNC( 7, get_string(), const char* ( __thiscall* )( void* ) )( )"
-  },
-  {
     "name": "GetString",
     "normalized": "get string",
     "value": "10",
@@ -7198,6 +7188,16 @@
     "source": "sdk\\interfaces\\IGameEventManager.h",
     "line": 18,
     "raw": "virtual const char *GetString( const char *keyName = NULL, const char *defaultValue = \"\" ) = 0;"
+  },
+  {
+    "name": "get_string",
+    "normalized": "get string",
+    "value": "7",
+    "module": "",
+    "context": "IMaterialVar",
+    "source": "sdk\\IMaterialVar.h",
+    "line": 15,
+    "raw": "VFUNC( 7, get_string(), const char* ( __thiscall* )( void* ) )( )"
   },
   {
     "name": "GetString",
@@ -7294,7 +7294,7 @@
     "normalized": "get symbol for string",
     "value": "4",
     "module": "",
-    "context": "",
+    "context": "KeyValuesSystem",
     "source": "sdk\\KeyValues.h",
     "line": 8,
     "raw": "VFUNC( 4, get_symbol_for_string( const char* name, bool create ), int( __thiscall* )( void*, const char*, bool ) )( name, create );"
@@ -7304,7 +7304,7 @@
     "normalized": "get symbol for string",
     "value": "5",
     "module": "",
-    "context": "",
+    "context": "KeyValuesSystem",
     "source": "sdk\\KeyValues.h",
     "line": 9,
     "raw": "VFUNC( 5, get_symbol_for_string( int symbol ), const char* ( __thiscall* )( void*, int ) )( symbol );"
@@ -7344,7 +7344,7 @@
     "normalized": "get tex value",
     "value": "1",
     "module": "",
-    "context": "",
+    "context": "IMaterialVar",
     "source": "sdk\\IMaterialVar.h",
     "line": 6,
     "raw": "VFUNC( 1, get_tex_value(), ITexture* ( __thiscall* )( void* ) )( )"
@@ -7534,7 +7534,7 @@
     "normalized": "get ui engine",
     "value": "11",
     "module": "",
-    "context": "",
+    "context": "panorama_ui_engine_t",
     "source": "sdk\\panorama.h",
     "line": 125,
     "raw": "VFUNC( 11, get_ui_engine(), ui_engine_t* ( __thiscall* )( void* ) )( );"
@@ -7564,7 +7564,7 @@
     "normalized": "get user cmd",
     "value": "8",
     "module": "",
-    "context": "",
+    "context": "IInput",
     "source": "sdk\\interfaces\\IInput.h",
     "line": 24,
     "raw": "VFUNC( 8, GetUserCmd( int slot, int seq ), CUserCmd*( __thiscall* )( void*, int, int ) )( slot, seq )"
@@ -7644,7 +7644,7 @@
     "normalized": "get vector",
     "value": "29",
     "module": "",
-    "context": "",
+    "context": "IMaterialVar",
     "source": "sdk\\IMaterialVar.h",
     "line": 20,
     "raw": "VFUNC( 29, get_vector(), float* ( __thiscall* )( void* ) )( )"
@@ -7654,7 +7654,7 @@
     "normalized": "get vector size",
     "value": "31",
     "module": "",
-    "context": "",
+    "context": "IMaterialVar",
     "source": "sdk\\IMaterialVar.h",
     "line": 21,
     "raw": "VFUNC( 31, get_vector_size(), int( __thiscall* )( void* ) )( )"
@@ -7734,7 +7734,7 @@
     "normalized": "get view setup",
     "value": "13",
     "module": "",
-    "context": "",
+    "context": "IViewRender",
     "source": "sdk\\interfaces\\IViewRender.h",
     "line": 34,
     "raw": "VFUNC( 13, GetViewSetup(), CViewSetup* const ( __thiscall* )( void* ) )( )"
@@ -7794,7 +7794,7 @@
     "normalized": "get weapon type",
     "value": "455",
     "module": "",
-    "context": "",
+    "context": "C_BaseCombatWeapon",
     "source": "sdk\\entity_classes.h",
     "line": 352,
     "raw": "VFUNC( 455, get_weapon_type(), int( __thiscall* )( void* ) )( )"
@@ -7854,7 +7854,7 @@
     "normalized": "get wpn data",
     "value": "461",
     "module": "",
-    "context": "",
+    "context": "C_BaseCombatWeapon",
     "source": "sdk\\entity_classes.h",
     "line": 350,
     "raw": "VFUNC( 461, get_wpn_data(), CCSWeaponData* ( __thiscall* )( void* ) )( )"
@@ -7884,7 +7884,7 @@
     "normalized": "get zoom in sound",
     "value": "445",
     "module": "",
-    "context": "",
+    "context": "C_WeaponCSBaseGun",
     "source": "sdk\\entity_classes.h",
     "line": 381,
     "raw": "VFUNC( 445, get_zoom_in_sound(), const char* ( __thiscall* )( void* ) )( )"
@@ -7894,7 +7894,7 @@
     "normalized": "get zoom out sound",
     "value": "446",
     "module": "",
-    "context": "",
+    "context": "C_WeaponCSBaseGun",
     "source": "sdk\\entity_classes.h",
     "line": 382,
     "raw": "VFUNC( 446, get_zoom_out_sound(), const char* ( __thiscall* )( void* ) )( )"
@@ -7964,7 +7964,7 @@
     "normalized": "has pending reliable data",
     "value": "59",
     "module": "",
-    "context": "",
+    "context": "CNetChannel",
     "source": "sdk\\CNetChannel.h",
     "line": 157,
     "raw": "VFUNC( 59, has_pending_reliable_data(), bool( __thiscall* )( class CNetChannel* ) )( )"
@@ -8064,7 +8064,7 @@
     "normalized": "in key event",
     "value": "20",
     "module": "",
-    "context": "",
+    "context": "IBaseClientDll",
     "source": "sdk\\interfaces\\IBaseClientDll.h",
     "line": 8,
     "raw": "VFUNC( 20, IN_KeyEvent( int eventcode, int keynum, const char *pszCurrentBinding ), void( __thiscall* )( void*, int, int, const char* ) )( eventcode, keynum, pszCurrentBinding )"
@@ -8084,7 +8084,7 @@
     "normalized": "in prediction",
     "value": "14",
     "module": "",
-    "context": "",
+    "context": "IPrediction",
     "source": "sdk\\interfaces\\IPrediction.h",
     "line": 181,
     "raw": "VFUNC( 14, InPrediction(), bool( __thiscall* )( void* ) )( )"
@@ -8144,7 +8144,7 @@
     "normalized": "init as client ent",
     "value": "96",
     "module": "",
-    "context": "",
+    "context": "C_BaseEntity",
     "source": "sdk\\entity_classes.h",
     "line": 42,
     "raw": "VFUNC( 96, init_as_client_ent( const char* pszModelName, int renderGroup ), bool( __thiscall* )( void*, const char*, int ) )( pszModelName, renderGroup )"
@@ -8174,7 +8174,7 @@
     "normalized": "invalid material",
     "value": "88",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 150,
     "raw": "VFUNC( 88, InvalidMaterial(), MaterialHandle_t( __thiscall* )( void* ) )( )"
@@ -8234,7 +8234,7 @@
     "normalized": "is base combat weapon",
     "value": "166",
     "module": "",
-    "context": "",
+    "context": "C_BaseEntity",
     "source": "sdk\\entity_classes.h",
     "line": 44,
     "raw": "VFUNC( 166, is_base_combat_weapon(), bool( __thiscall* )( void* ) )( )"
@@ -9094,7 +9094,7 @@
     "normalized": "is valid panel ptr",
     "value": "36",
     "module": "",
-    "context": "",
+    "context": "ui_engine_t",
     "source": "sdk\\panorama.h",
     "line": 110,
     "raw": "VFUNC( 36, is_valid_panel_ptr( void* panel ), bool( __thiscall* )( void*, void* ) )( panel );"
@@ -9894,7 +9894,7 @@
     "normalized": "next material",
     "value": "87",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 149,
     "raw": "VFUNC( 87, NextMaterial( MaterialHandle_t h ), MaterialHandle_t( __thiscall* )( void*, MaterialHandle_t ) )( h )"
@@ -10234,7 +10234,7 @@
     "normalized": "override config",
     "value": "21",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystem",
     "source": "sdk\\interfaces\\IMaterialSystem.h",
     "line": 144,
     "raw": "VFUNC( 21, OverrideConfig( const MaterialSystem_Config_t& cfg, bool b ), bool( __thiscall* )( void*, const MaterialSystem_Config_t&, bool ) )( cfg, b )"
@@ -10274,7 +10274,7 @@
     "normalized": "owns this type",
     "value": "263",
     "module": "",
-    "context": "",
+    "context": "C_CSPlayer",
     "source": "sdk\\entity_classes.h",
     "line": 513,
     "raw": "VFUNC( 263, owns_this_type( const char* type ), C_WeaponCSBaseGun* ( __thiscall* )( void*, const char*, int32_t ) )( type, 0 )"
@@ -11144,7 +11144,7 @@
     "normalized": "realloc",
     "value": "3",
     "module": "",
-    "context": "",
+    "context": "IMemAlloc",
     "source": "sdk\\interfaces\\IMemAlloc.h",
     "line": 7,
     "raw": "VFUNC( 3, Realloc( void *mem, size_t size ), void*( __thiscall* )( void*, void*, size_t ) )( mem, size )"
@@ -11434,7 +11434,7 @@
     "normalized": "remove renderable",
     "value": "1",
     "module": "",
-    "context": "",
+    "context": "IClientLeafSystem",
     "source": "sdk\\misc.h",
     "line": 33,
     "raw": "VFUNC( 1, RemoveRenderable( ClientRenderHandle_t handle ), void( __thiscall* )( void*, ClientRenderHandle_t ) )( handle )"
@@ -11524,7 +11524,7 @@
     "normalized": "renderable changed",
     "value": "15",
     "module": "",
-    "context": "",
+    "context": "IClientLeafSystem",
     "source": "sdk\\misc.h",
     "line": 34,
     "raw": "VFUNC( 15, RenderableChanged( ClientRenderHandle_t handle ), void( __thiscall* )( void*, ClientRenderHandle_t ) )( handle )"
@@ -11604,7 +11604,7 @@
     "normalized": "reset latched",
     "value": "112",
     "module": "",
-    "context": "",
+    "context": "C_BaseAnimating",
     "source": "sdk\\entity_classes.h",
     "line": 316,
     "raw": "VFUNC( 112, reset_latched(), void( __thiscall* )( void* ) )( )"
@@ -11654,7 +11654,7 @@
     "normalized": "restore to last networked",
     "value": "8",
     "module": "",
-    "context": "",
+    "context": "IInterpolatedVar",
     "source": "sdk\\misc.h",
     "line": 245,
     "raw": "VFUNC( 8, RestoreToLastNetworked(), void( __thiscall* )( void* ) )( );"
@@ -11684,7 +11684,7 @@
     "normalized": "run command",
     "value": "19",
     "module": "",
-    "context": "",
+    "context": "IPrediction",
     "source": "sdk\\interfaces\\IPrediction.h",
     "line": 182,
     "raw": "VFUNC( 19, RunCommand( C_BasePlayer* player, CUserCmd* cmd, IMoveHelper* movehelper ), void( __thiscall* )( void*, C_BasePlayer*, CUserCmd*, IMoveHelper* ) )( player, cmd, movehelper )"
@@ -11764,7 +11764,7 @@
     "normalized": "run script",
     "value": "113",
     "module": "",
-    "context": "",
+    "context": "ui_engine_t",
     "source": "sdk\\panorama.h",
     "line": 111,
     "raw": "VFUNC( 113, run_script( ui_panel_t* panel, const char* script ), void* ( __thiscall* )( void*, void*, const char*, const char*, int, int, int, bool ) )( panel, script, XOR_STR( \"panorama/layout/base.xml\" ), 8, 10, 0, false );"
@@ -11894,7 +11894,7 @@
     "normalized": "send datagram",
     "value": "46",
     "module": "",
-    "context": "",
+    "context": "CNetChannel",
     "source": "sdk\\CNetChannel.h",
     "line": 155,
     "raw": "VFUNC( 46, SendDatagram(), int( __thiscall* )( CNetChannel*, uint32_t* ) )( nullptr )"
@@ -11905,6 +11905,16 @@
     "value": "40",
     "module": "",
     "context": "",
+    "source": "sdk\\INetChannelInfo.h",
+    "line": 60,
+    "raw": "VFUNC( 40, SendNetMsg( INetMessage* msg, bool bForceReliable, bool bVoice = false ), bool( __thiscall* )( void*, INetMessage*, bool, bool ) )( msg, bForceReliable, bVoice );"
+  },
+  {
+    "name": "SendNetMsg",
+    "normalized": "send net msg",
+    "value": "40",
+    "module": "",
+    "context": "CNetChannel",
     "source": "sdk\\CNetChannel.h",
     "line": 154,
     "raw": "VFUNC( 40, SendNetMsg( void* msg, bool bForceReliable = false, bool bVoice = false ), bool( __thiscall* )( void*, void*, bool, bool ) )( msg, bForceReliable, bVoice )"
@@ -12364,7 +12374,7 @@
     "normalized": "set float vaue",
     "value": "4",
     "module": "",
-    "context": "",
+    "context": "IMaterialVar",
     "source": "sdk\\IMaterialVar.h",
     "line": 7,
     "raw": "VFUNC( 4, set_float_vaue( float val ), void( __thiscall* )( void*, float ) )( val )"
@@ -12444,7 +12454,7 @@
     "normalized": "set hdrenabled",
     "value": "50",
     "module": "",
-    "context": "",
+    "context": "IMaterialSystemHardwareConfig",
     "source": "sdk\\interfaces\\IStudioRender.h",
     "line": 225,
     "raw": "VFUNC( 50, SetHDREnabled( bool bEnable ), void( __thiscall* )( void*, bool ) )( bEnable )"
@@ -12504,7 +12514,7 @@
     "normalized": "set int value",
     "value": "5",
     "module": "",
-    "context": "",
+    "context": "IMaterialVar",
     "source": "sdk\\IMaterialVar.h",
     "line": 8,
     "raw": "VFUNC( 5, set_int_value( int val ), void( __thiscall* )( void*, int ) )( val )"
@@ -12514,7 +12524,7 @@
     "normalized": "set interpolation amount",
     "value": "2",
     "module": "",
-    "context": "",
+    "context": "IInterpolatedVar",
     "source": "sdk\\misc.h",
     "line": 247,
     "raw": "VFUNC( 2, SetInterpolationAmount( const float seconds ), void( __thiscall* )( void*, float ) )( seconds );"
@@ -12594,7 +12604,7 @@
     "normalized": "set local view angles",
     "value": "13",
     "module": "",
-    "context": "",
+    "context": "IPrediction",
     "source": "sdk\\interfaces\\IPrediction.h",
     "line": 180,
     "raw": "VFUNC( 13, SetLocalViewAngles( QAngle& ang ), void( __thiscall* )( void*, QAngle& ) )( ang )"
@@ -12654,7 +12664,7 @@
     "normalized": "set matrix",
     "value": "20",
     "module": "",
-    "context": "",
+    "context": "IMaterialVar",
     "source": "sdk\\IMaterialVar.h",
     "line": 16,
     "raw": "VFUNC( 20, set_matrix( VMatrix& matrix ), void( __thiscall* )( void*, VMatrix& ) )( matrix )"
@@ -12744,7 +12754,7 @@
     "normalized": "set model idx",
     "value": "75",
     "module": "",
-    "context": "",
+    "context": "C_BaseEntity",
     "source": "sdk\\entity_classes.h",
     "line": 49,
     "raw": "VFUNC( 75, set_model_idx( int index ), void( __thiscall* )( void*, int ) )( index )"
@@ -13024,7 +13034,7 @@
     "normalized": "set sequence",
     "value": "220",
     "module": "",
-    "context": "",
+    "context": "C_BaseAnimating",
     "source": "sdk\\entity_classes.h",
     "line": 317,
     "raw": "VFUNC( 220, set_sequence( int seq ), void( __thiscall* )( void*, int ) )( seq )"
@@ -13070,16 +13080,6 @@
     "raw": "virtual void SetStencilState( const ShaderStencilState_t& state ) = 0;"
   },
   {
-    "name": "set_string",
-    "normalized": "set string",
-    "value": "6",
-    "module": "",
-    "context": "",
-    "source": "sdk\\IMaterialVar.h",
-    "line": 14,
-    "raw": "VFUNC( 6, set_string( const char* val ), void( __thiscall* )( void*, const char* ) )( val )"
-  },
-  {
     "name": "SetString",
     "normalized": "set string",
     "value": "16",
@@ -13088,6 +13088,16 @@
     "source": "sdk\\interfaces\\IGameEventManager.h",
     "line": 25,
     "raw": "virtual void SetString( const char *keyName, const char *value ) = 0;"
+  },
+  {
+    "name": "set_string",
+    "normalized": "set string",
+    "value": "6",
+    "module": "",
+    "context": "IMaterialVar",
+    "source": "sdk\\IMaterialVar.h",
+    "line": 14,
+    "raw": "VFUNC( 6, set_string( const char* val ), void( __thiscall* )( void*, const char* ) )( val )"
   },
   {
     "name": "SetStringChangedCallback",
@@ -13114,7 +13124,7 @@
     "normalized": "set string value",
     "value": "6",
     "module": "",
-    "context": "",
+    "context": "IMaterialVar",
     "source": "sdk\\IMaterialVar.h",
     "line": 9,
     "raw": "VFUNC( 6, set_string_value( char const* val ), void( __thiscall* )( void*, char const* ) )( val )"
@@ -13134,7 +13144,7 @@
     "normalized": "set tex val",
     "value": "15",
     "module": "",
-    "context": "",
+    "context": "IMaterialVar",
     "source": "sdk\\IMaterialVar.h",
     "line": 11,
     "raw": "VFUNC( 15, set_tex_val( ITexture* tex ), void( __thiscall* )( void*, ITexture* ) )( tex )"
@@ -13254,7 +13264,7 @@
     "normalized": "set value internal",
     "value": "14",
     "module": "",
-    "context": "",
+    "context": "ConVar",
     "source": "sdk\\ConVar.h",
     "line": 21,
     "raw": "VFUNC( 14, set_value_internal( const char* value ), void( __thiscall* )( void*, const char* ) )( value );"
@@ -13264,7 +13274,7 @@
     "normalized": "set value internal",
     "value": "15",
     "module": "",
-    "context": "",
+    "context": "ConVar",
     "source": "sdk\\ConVar.h",
     "line": 22,
     "raw": "VFUNC( 15, set_value_internal( float value ), void( __thiscall* )( void*, float ) )( value );"
@@ -13274,7 +13284,7 @@
     "normalized": "set value internal",
     "value": "16",
     "module": "",
-    "context": "",
+    "context": "ConVar",
     "source": "sdk\\ConVar.h",
     "line": 23,
     "raw": "VFUNC( 16, set_value_internal( int value ), void( __thiscall* )( void*, int ) )( value );"
@@ -13284,7 +13294,7 @@
     "normalized": "set value internal",
     "value": "17",
     "module": "",
-    "context": "",
+    "context": "ConVar",
     "source": "sdk\\ConVar.h",
     "line": 24,
     "raw": "VFUNC( 17, set_value_internal( Color value ), void( __thiscall* )( void*, Color ) )( value );"
@@ -13294,7 +13304,7 @@
     "normalized": "set vec component calue",
     "value": "26",
     "module": "",
-    "context": "",
+    "context": "IMaterialVar",
     "source": "sdk\\IMaterialVar.h",
     "line": 12,
     "raw": "VFUNC( 26, set_vec_component_calue( float value, int component ), void( __thiscall* )( void*, float, int ) ) ( value, component )"
@@ -13304,7 +13314,7 @@
     "normalized": "set vec val",
     "value": "11",
     "module": "",
-    "context": "",
+    "context": "IMaterialVar",
     "source": "sdk\\IMaterialVar.h",
     "line": 10,
     "raw": "VFUNC( 11, set_vec_val( float x, float y, float z ), void( __thiscall* )( void*, float, float, float ) )( x, y, z )"
@@ -13314,7 +13324,7 @@
     "normalized": "set vector component",
     "value": "26",
     "module": "",
-    "context": "",
+    "context": "IMaterialVar",
     "source": "sdk\\IMaterialVar.h",
     "line": 17,
     "raw": "VFUNC( 26, set_vector_component( const float val, const int comp ), void( __thiscall* )( void*, float, int ) )( val, comp )"
@@ -13444,7 +13454,7 @@
     "normalized": "setup move",
     "value": "20",
     "module": "",
-    "context": "",
+    "context": "IPrediction",
     "source": "sdk\\interfaces\\IPrediction.h",
     "line": 183,
     "raw": "VFUNC( 20, SetupMove( C_BasePlayer* player, CUserCmd* cmd, IMoveHelper* movehelper, void* movedata ), void( __thiscall* )( void*, C_BasePlayer*, CUserCmd*, IMoveHelper*, void* ) )( player, cmd, movehelper, movedata )"
@@ -13494,7 +13504,7 @@
     "normalized": "should collide",
     "value": "173",
     "module": "",
-    "context": "",
+    "context": "C_BaseEntity",
     "source": "sdk\\entity_classes.h",
     "line": 51,
     "raw": "VFUNC( 173, should_collide( int collision_group, int contents_mask ), bool( __thiscall* )( void*, int, int ) )( collision_group, contents_mask )"
@@ -13504,7 +13514,7 @@
     "normalized": "should collide",
     "value": "28",
     "module": "",
-    "context": "",
+    "context": "C_CSGameRulesProxy",
     "source": "sdk\\CCSGameRulesProxy.h",
     "line": 10,
     "raw": "VFUNC( 28, ShouldCollide( int collisionGroup0, int collisionGroup1 ), bool( __thiscall* )( void*, int, int ) )( collisionGroup0, collisionGroup0 )"
@@ -14024,7 +14034,7 @@
     "normalized": "suppress engine lighting",
     "value": "24",
     "module": "",
-    "context": "",
+    "context": "IVModelRender",
     "source": "sdk\\interfaces\\IVModelRender.h",
     "line": 146,
     "raw": "VFUNC( 24, SuppressEngineLighting( bool bSuppress ), void( __thiscall* )( void*, bool ) )( bSuppress )"
@@ -14234,7 +14244,7 @@
     "normalized": "transmit",
     "value": "47",
     "module": "",
-    "context": "",
+    "context": "CNetChannel",
     "source": "sdk\\CNetChannel.h",
     "line": 156,
     "raw": "VFUNC( 47, Transmit( bool onlyreliable = false ), bool( __thiscall* )( void*, bool ) )( onlyreliable )"
@@ -14464,7 +14474,7 @@
     "normalized": "update",
     "value": "24",
     "module": "",
-    "context": "",
+    "context": "IPrediction",
     "source": "sdk\\interfaces\\IPrediction.h",
     "line": 186,
     "raw": "VFUNC( 24, _Update( bool received_new_world_update, bool validframe, int incoming_acknowledged, int outgoing_command ), void( __thiscall* )( void*, int, bool, bool, int, int ) )( 0, received_new_world_update, validframe, incoming_acknowledged, outgoing_command )"
@@ -14474,7 +14484,7 @@
     "normalized": "update",
     "value": "3",
     "module": "",
-    "context": "",
+    "context": "IPrediction",
     "source": "sdk\\interfaces\\IPrediction.h",
     "line": 185,
     "raw": "VFUNC( 3, Update( int startframe, bool validframe, int incoming_acknowledged, int outgoing_command ), void( __thiscall* )( void*, int, bool, int, int ) )( startframe, validframe, incoming_acknowledged, outgoing_command )"
@@ -14484,7 +14494,7 @@
     "normalized": "update accuracy",
     "value": "484",
     "module": "",
-    "context": "",
+    "context": "C_BaseCombatWeapon",
     "source": "sdk\\entity_classes.h",
     "line": 349,
     "raw": "VFUNC( 484, update_accuracy(), void( __thiscall* )( void* ) )( )"
@@ -14544,7 +14554,7 @@
     "normalized": "update ik locks",
     "value": "192",
     "module": "",
-    "context": "",
+    "context": "C_BaseAnimating",
     "source": "sdk\\entity_classes.h",
     "line": 310,
     "raw": "VFUNC( 192, update_ik_locks( float time ), void( __thiscall* )( void*, float ) )( time )"
@@ -14824,7 +14834,7 @@
     "normalized": "write usercmd delta to buffer",
     "value": "24",
     "module": "",
-    "context": "",
+    "context": "IBaseClientDll",
     "source": "sdk\\interfaces\\IBaseClientDll.h",
     "line": 10,
     "raw": "VFUNC( 24, WriteUsercmdDeltaToBuffer( int nSlot, void* buf, int from, int to, bool isNewCmd ), bool( __thiscall* )( void*, int, void*, int, int, bool ) )( nSlot, buf, from, to, isNewCmd )"
