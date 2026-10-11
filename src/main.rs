@@ -797,6 +797,9 @@ fn list_loaded_module_names<P: Process + MemoryView>(process: &mut P) -> Vec<&'s
         // Steam root, not the CS2 game dirs.
         "steamclient64.dll",
         "tier0_s64.dll",
+        // Steam API / overlay (VAC-auth + overlay surface).
+        "steam_api64.dll",
+        "GameOverlayRenderer64.dll",
     ];
     MODULES
         .iter()

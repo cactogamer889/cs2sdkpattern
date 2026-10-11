@@ -7992,6 +7992,66 @@ Pattern {
         prototype: "",
     },
     // ============================================================================
+    // steam_api64.dll (game\bin\win64; VAC/auth surface — disk build 2026-09-02)
+    // All four are vtable tail-call thunks: `mov rax,[rcx]; jmp [rax+off]`.
+    // The displacement is what disambiguates the near-identical stubs, so the
+    // needle runs through the int3 padding into the next thunk.
+    // ============================================================================
+    Pattern {
+        name: "SteamAPI_ISteamApps_BIsVACBanned",
+        module: "steam_api64.dll",
+        needle: "48 8B 01 48 FF 60 18 CC CC CC CC CC CC CC CC",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    },
+    Pattern {
+        name: "SteamAPI_ISteamGameServer_BeginAuthSession",
+        module: "steam_api64.dll",
+        needle: "48 8B 01 48 FF A0 D0 00 00 00 CC CC CC CC CC",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    },
+    Pattern {
+        name: "SteamAPI_ISteamGameServer_CancelAuthTicket",
+        module: "steam_api64.dll",
+        needle: "48 8B 01 48 FF A0 E0 00 00 00 CC CC CC CC CC",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    },
+    Pattern {
+        name: "SteamAPI_ISteamGameServer_BSecure",
+        module: "steam_api64.dll",
+        needle: "48 8B 01 48 FF 60 48 CC CC CC CC CC CC CC CC",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    },
+    // ============================================================================
+    // GameOverlayRenderer64.dll (Steam root; overlay surface — disk 2026-09-02)
+    // OverlayHookD3D3: 16B prolog is generic (7x); the 24B form reaches the
+    // RCX setup and is unique.  IsOverlayEnabled is a 8-byte flag getter
+    // (movzx eax, byte [rip+..]; ret) — RIPREL-able but kept raw like siblings.
+    // ============================================================================
+    Pattern {
+        name: "OverlayHookD3D3",
+        module: "GameOverlayRenderer64.dll",
+        needle: "48 89 74 24 10 48 89 7C 24 18 41 56 48 83 EC 20 4C 8B F1 48 8B FA 48 8D",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    },
+    Pattern {
+        name: "IsOverlayEnabled",
+        module: "GameOverlayRenderer64.dll",
+        needle: "0F B6 05 1B CA 0C 00 C3 CC CC CC CC CC CC CC CC",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    },
+    // ============================================================================
     // tier0_s64.dll (machine-ID surface; Steam client runtime)
     // ============================================================================
     Pattern {
