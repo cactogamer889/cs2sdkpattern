@@ -7969,6 +7969,28 @@ Pattern {
         extra_off: 0,
         prototype: "",
     },
+    // VAC integration surface (static only; steamclient64.dll carries the
+    // shell, not the VAC engine).  IsVACBanned: n=1 prologue @0x80F300
+    // (caller `call` @0x985C77, string "IsVACBanned" @0x12F4790 xref lea
+    // @0x819384).  vac.drm.items: the key lives in .rdata but is stored as
+    // split tokens, so the needle is the .text LEA that loads it — RIPREL_3
+    // lands on the string @0x13F9750 (3x pointer-table registration).
+    Pattern {
+        name: "IsVACBanned",
+        module: "steamclient64.dll",
+        needle: "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 18 EC FF FF",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    },
+    Pattern {
+        name: "vac.drm.items",
+        module: "steamclient64.dll",
+        needle: "48 8D 05 A9 37 58 00 48 89 05 C2 D6 99 00",
+        resolve: RIPREL_3,
+        extra_off: 0,
+        prototype: "",
+    },
     // ============================================================================
     // tier0_s64.dll (machine-ID surface; Steam client runtime)
     // ============================================================================
