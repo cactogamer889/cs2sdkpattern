@@ -15,6 +15,9 @@ import struct
 ROOTS = [
     r"C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\bin\win64",
     r"C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive\game\bin\win64",
+    # Steam client runtime modules (steamclient64.dll, tier0_s64.dll) live in
+    # the Steam root, not the CS2 game dirs.
+    r"C:\Program Files (x86)\Steam",
 ]
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

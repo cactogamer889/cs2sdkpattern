@@ -793,6 +793,10 @@ fn list_loaded_module_names<P: Process + MemoryView>(process: &mut P) -> Vec<&'s
         "pulse_system.dll",
         "inputsystem.dll",
         "filesystem_stdio.dll",
+        // Steam client runtime modules (machine-ID surface); these live in the
+        // Steam root, not the CS2 game dirs.
+        "steamclient64.dll",
+        "tier0_s64.dll",
     ];
     MODULES
         .iter()
