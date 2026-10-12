@@ -802,6 +802,12 @@ fn list_loaded_module_names<P: Process + MemoryView>(process: &mut P) -> Vec<&'s
         "GameOverlayRenderer64.dll",
         // Steam networking (netauth surface; lives in game\bin\win64).
         "steamnetworkingsockets.dll",
+        // Game-dir runtimes (game\bin\win64): AMD AGS + Source video player.
+        "amd_ags_x64.dll",
+        "video64.dll",
+        // SteamInput / winmm proxy shims (Steam root).
+        "xinput1_4.dll",
+        "winmm_real.dll",
     ];
     MODULES
         .iter()
