@@ -7993,7 +7993,7 @@ Pattern {
     },
     // ============================================================================
     // steam_api64.dll (game\bin\win64; VAC/auth surface — disk build 2026-09-02)
-    // All four are vtable tail-call thunks: `mov rax,[rcx]; jmp [rax+off]`.
+    // All five are vtable tail-call thunks: `mov rax,[rcx]; jmp [rax+off]`.
     // The displacement is what disambiguates the near-identical stubs, so the
     // needle runs through the int3 padding into the next thunk.
     // ============================================================================
@@ -8029,6 +8029,14 @@ Pattern {
         extra_off: 0,
         prototype: "",
     },
+    Pattern {
+        name: "SteamAPI_ISteamUser_CancelAuthTicket",
+        module: "steam_api64.dll",
+        needle: "48 8B 01 48 FF A0 88 00 00 00 CC CC CC CC CC",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    },
     // ============================================================================
     // GameOverlayRenderer64.dll (Steam root; overlay surface — disk 2026-09-02)
     // OverlayHookD3D3: 16B prolog is generic (7x); the 24B form reaches the
@@ -8058,6 +8066,41 @@ Pattern {
         name: "GetLocalHostname",
         module: "tier0_s64.dll",
         needle: "48 81 EC C8 00 00 00 8B 0D ? ? ? ? 65 48 8B 04 25 58 00 00 00 BA 10 04 00 00 48 8B 04 C8 8B 04 02 39 05 ? ? ? ? 0F 8F E8 00 00 00",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    },
+    // ============================================================================
+    // steamnetworkingsockets.dll (game\bin\win64; Steam netauth surface — disk
+    // build 2026-09-02). All three are exported C names; the export directory
+    // maps each name to the exact RVA the needle pins (verified n=1 in .text).
+    // ============================================================================
+    Pattern {
+        name: "SteamNetworkingIdentity_ToString",
+        module: "steamnetworkingsockets.dll",
+        // Export @ RVA 0xC1C00. Generic "3 callee-saved + push rdi" prolog, so
+        // the needle runs 24 bytes deep into the body to stay unique.
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 4C 63 09 49",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    },
+    Pattern {
+        name: "SteamNetworkingSockets_SetLockAcquiredCallback",
+        module: "steamnetworkingsockets.dll",
+        // Export @ RVA 0xB4990: `mov [rip+disp],rcx; ret` store-callback
+        // thunk; the rip disp32 (callback slot) disambiguates it.
+        needle: "48 89 0D D9 93 33 00 C3 CC CC CC CC CC CC CC CC",
+        resolve: NONE,
+        extra_off: 0,
+        prototype: "",
+    },
+    Pattern {
+        name: "SteamNetworkingSockets_SetEnvironmentVariable",
+        module: "steamnetworkingsockets.dll",
+        // Export @ RVA 0x7F9A0: `jmp` tail thunk (rel32 target in .text)
+        // followed by int3 padding; unique at 16 bytes.
+        needle: "E9 DB 8F 0C 00 CC CC CC CC CC CC CC CC CC CC CC",
         resolve: NONE,
         extra_off: 0,
         prototype: "",

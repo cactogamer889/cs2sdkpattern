@@ -800,6 +800,8 @@ fn list_loaded_module_names<P: Process + MemoryView>(process: &mut P) -> Vec<&'s
         // Steam API / overlay (VAC-auth + overlay surface).
         "steam_api64.dll",
         "GameOverlayRenderer64.dll",
+        // Steam networking (netauth surface; lives in game\bin\win64).
+        "steamnetworkingsockets.dll",
     ];
     MODULES
         .iter()
