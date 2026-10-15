@@ -62,6 +62,9 @@ impl<D: Pod, const C: usize, K: Pod> UtlTsHash<D, C, K> {
         let used_count = self.entry_mem.blocks_allocated as usize;
 
         let mut elements = Vec::with_capacity(used_count);
+        // Cycle-safe bound: count every scanned node, not just pushed ones —
+        // a `next` cycle with null `data` fields never grows `elements`.
+        let mut scanned = 0usize;
 
         for bucket in &self.buckets {
             let mut node_ptr = bucket.first_uncommitted;
@@ -76,11 +79,16 @@ impl<D: Pod, const C: usize, K: Pod> UtlTsHash<D, C, K> {
                     elements.push(node.data);
                 }
 
-                if elements.len() >= used_count {
+                scanned += 1;
+                if scanned >= used_count {
                     break;
                 }
 
                 node_ptr = node.next;
+            }
+
+            if scanned >= used_count {
+                break;
             }
         }
 
@@ -91,6 +99,8 @@ impl<D: Pod, const C: usize, K: Pod> UtlTsHash<D, C, K> {
         let free_count = self.entry_mem.peak_allocated as usize;
 
         let mut elements = Vec::with_capacity(free_count);
+        // Cycle-safe bound (same as allocated_elements).
+        let mut scanned = 0usize;
 
         let mut blob_ptr = Pointer64::<UtlTsHashAllocatedBlob<D>>::from(
             self.entry_mem.free_blocks.head.next.address(),
@@ -106,7 +116,8 @@ impl<D: Pod, const C: usize, K: Pod> UtlTsHash<D, C, K> {
                 elements.push(blob.data);
             }
 
-            if elements.len() >= free_count {
+            scanned += 1;
+            if scanned >= free_count {
                 break;
             }
 

@@ -147,6 +147,10 @@ fn read_metadata_names(
         return Vec::new();
     }
 
+    // Defensive cap: a garbage count (layout drift) turns this into a
+    // multi-million-read loop that hangs the whole scan. Real counts are small.
+    let count = count.min(8192);
+
     let base = ptr.address().to_umem();
     let stride = core::mem::size_of::<SchemaMetadataEntryData>() as umem;
 
