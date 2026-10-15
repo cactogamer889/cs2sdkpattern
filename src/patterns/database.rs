@@ -679,7 +679,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "FirstPersonLegs",
         module: "client.dll",
-        needle: "4C 8B DC 55 53 56 57 41 57 49 8D AB 78 FB FF FF 48 81 EC 60 05 00 00 8B 42 24 4D 8B F9 F2 0F 10 42 1C 49 8B F8 89 44 24",
+        needle: "4C 8B DC 55 53 56 57 41 56 49 8D AB 78 FB FF FF 48 81 EC 60 05 00 00 8B 42 24 4D 8B F1 F2 0F 10 42 1C 49 8B F0 89 44 24",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -929,7 +929,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "DispatchEffect",
         module: "client.dll",
-        needle: "48 89 5C 24 ? 57 48 83 EC ? 48 8B F9 48 8B DA 48 8D 4C 24",
+        needle: "48 89 5C 24 ?? 57 48 83 EC ?? 48 8B F9 48 8B DA 48 8D 4C 24 20",
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall sub_18035A570(__int64 a1, __int64 a2)",
@@ -961,7 +961,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "DrawLegs",
         module: "client.dll",
-        needle: "4c 8b dc 55 53 56 57 41 57 49 8d ab ?? ?? ff ff 48 81 ec ?? ?? 00 00 8b 42 24 4d 8b f9 f2 0f 10 42 1c 49 8b f8",
+        needle: "4C 8B DC 55 53 56 57 41 56 49 8D AB ?? ?? FF FF 48 81 EC ?? ?? 00 00 8B 42 24 4D 8B F1 F2 0F 10 42 1C 49 8B F0",
         resolve: NONE,
         extra_off: 0,
         prototype: "void __fastcall sub_1810F0410(__int64 *a1, __int64 *a2, __int64 a3, __int64 a4, __int64 a5)",
@@ -1435,7 +1435,7 @@ Pattern {
     Pattern {
         name: "IsOverwatch",
         module: "client.dll",
-        needle: "48 83 EC 28 E8 ? ? ? ? 0F B6 40 72 48 83 C4",
+        needle: "48 83 EC 28 E8 ?? ?? ?? ?? 0F B6 80 82 00 00 00 48 83 C4 28 C3",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -2137,7 +2137,7 @@ Pattern {
     Pattern {
         name: "SpectatorInput",
         module: "client.dll",
-        needle: "48 89 5C 24 10 55 56 57 41 56 41 57 48 8B EC 48 83 EC ? 48 8B 01 41 8B F0 48 8B DA 48 8B F9 FF 90 F0 00 00 00 85 C0 0F",
+        needle: "48 89 5C 24 10 55 56 57 41 56 41 57 48 8B EC 48 83 EC ?? 48 8B 01 41 8B F8 48 8B DA 48 8B F1 FF 90 F0 00 00 00 85 C0 0F",
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall sub_1807D92E0(_DWORD *a1, __int64 a2, unsigned int a3)",
@@ -4319,7 +4319,7 @@ Pattern {
     Pattern {
         name: "draw_legs",
         module: "client.dll",
-        needle: "4C 8B DC 55 53 56 57 41 57 49 8D AB ?? FB FF FF",
+        needle: "4C 8B DC 55 53 56 57 41 56 49 8D AB ?? FB FF FF",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5273,7 +5273,7 @@ Pattern {
     Pattern {
         name: "GetICVarFactory",
         module: "tier0.dll",
-        needle: "E9 8B 63 1A 00 CC CC CC CC CC CC CC CC CC CC CC",
+        needle: "E9 ?? ?? ?? ?? CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 48",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5434,7 +5434,7 @@ Pattern {
     Pattern {
         name: "GetSessionSettings",
         module: "client.dll",
-        needle: "48 89 5C 24 ?? 55 48 8B EC 48 83 EC 30 48 8D 05 9C 41 FB FF",
+        needle: "48 89 5C 24 ?? 55 48 8B EC 48 83 EC 30 48 8D 05 3C 3F FB FF",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5977,7 +5977,7 @@ Pattern {
         // lea rcx "GetPlayerMVPs" @0xFCE998; fn ptr lea rax,[rip-0x233f5] @0xFCE97E
         // -> 0xFAB590 (old 0xFABA80 gone, delta -0x4F0); needle pinned new IAT disp,
         // n=1 @0xFAB590.
-        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 E0 B8 AF 00 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ??",
+        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 D0 C6 AF 00 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ??",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6559,7 +6559,7 @@ Pattern {
     Pattern {
         name: "MouseInputEnabled",
         module: "client.dll",
-        needle: "40 53 48 83 EC 20 80 B9 ?? ?? ?? ?? ?? 48 8B D9 75 78",
+        needle: "40 53 48 83 EC 20 80 B9 ?? ?? ?? ?? ?? 48 8B D9 0F 85 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8B 01",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6625,7 +6625,7 @@ Pattern {
         // current DLLs (python scan, 2026-10-08 build): n=1 @0xE3DA40 (old 0xE3DF40, delta -0x500).
         // sibling 0xE3E950 diverges only at movss float disp -> disp pinned (EC DE E8 00),
         // callee call tail E8 8E C7 (old 5E C3 stale). Sibling GetPositionInPanelSpace n=1 @0xE3EA70.
-        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D EC DE E8 00 48 8B F1 0F 28 D1 48 8D 4C 24 60 49 8B E8 48 8B FA E8 8E C7",
+        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D ?? ?? ?? ?? 48 8B F1 0F 28 D1 48 8D 4C 24 60 49 8B E8 48 8B FA E8 AE",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -7937,7 +7937,7 @@ Pattern {
     Pattern {
         name: "ComputeSHA1Hash",
         module: "steamclient64.dll",
-        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 81 EC 80 00 00 00 48 8B 05 ? ? ? ?",
+        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 81 EC 80 00 00 00 48 8B 05 ?? ?? ?? ?? 49 8B D8",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -7948,7 +7948,7 @@ Pattern {
     Pattern {
         name: "SetMachineID_BB3_Guid",
         module: "steamclient64.dll",
-        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 70 D8 5F 00 45 33 C9 41 B0 01",
+        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 30 B4 60 00 45 33 C9 41 B0 01",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -7956,7 +7956,7 @@ Pattern {
     Pattern {
         name: "SetMachineID_FF2_Mac",
         module: "steamclient64.dll",
-        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 A8 D8 5F 00 45 33 C9 41 B0 01",
+        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 68 B4 60 00 45 33 C9 41 B0 01",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -7964,7 +7964,7 @@ Pattern {
     Pattern {
         name: "SetMachineID_3B3_Disk",
         module: "steamclient64.dll",
-        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 04 D9 5F 00 45 33 C9 41 B0 01",
+        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 C4 B4 60 00 45 33 C9 41 B0 01",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -7986,7 +7986,7 @@ Pattern {
     Pattern {
         name: "vac.drm.items",
         module: "steamclient64.dll",
-        needle: "48 8D 05 A9 37 58 00 48 89 05 C2 D6 99 00",
+        needle: "48 8D 05 29 68 58 00 48 89 05 82 F9 9A 00",
         resolve: RIPREL_3,
         extra_off: 0,
         prototype: "",
@@ -8054,7 +8054,7 @@ Pattern {
     Pattern {
         name: "IsOverlayEnabled",
         module: "GameOverlayRenderer64.dll",
-        needle: "0F B6 05 1B CA 0C 00 C3 CC CC CC CC CC CC CC CC",
+        needle: "0F B6 05 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 85 C9 78 10",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
