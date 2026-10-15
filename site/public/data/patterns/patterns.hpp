@@ -275,7 +275,7 @@ namespace pattern {
         // Pattern: DrawFlashEffect; aliases: draw_flash_effect
         inline constexpr std::string_view DrawFlashEffect = "85 D2 0F 88 ? ? ? ? 48 89 4C 24 08 55 56 41";
         // Pattern: DrawLegs; aliases: FirstPersonLegs, draw_legs
-        inline constexpr std::string_view DrawLegs = "4C 8B DC 55 53 56 57 41 57 49 8D AB 78 FB FF FF";
+        inline constexpr std::string_view DrawLegs = "4C 8B DC 55 53 56 57 41 56 49 8D AB 78 FB FF FF";
         // Pattern: DrawOverhead; aliases: IsRenderingEnabledForSlot, draw_overhead
         inline constexpr std::string_view DrawOverhead = "40 53 48 83 EC 20 48 8B D9 83 FA FF 75 17 48 8B";
         // Pattern: DrawScopeOverlay; aliases: render_scope
@@ -295,7 +295,7 @@ namespace pattern {
         inline constexpr std::string_view FindSOCache = "48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B";
         inline constexpr std::string_view FireEventClientSide = "40 53 57 41 54 41 55 48 83 EC 38 48 8B 05 96 03";
         // Pattern: FirstPersonLegs; aliases: DrawLegs, draw_legs
-        inline constexpr std::string_view FirstPersonLegs = "4C 8B DC 55 53 56 57 41 57 49 8D AB 78 FB FF FF";
+        inline constexpr std::string_view FirstPersonLegs = "4C 8B DC 55 53 56 57 41 56 49 8D AB 78 FB FF FF";
         inline constexpr std::string_view FlashOverlay = "40 55 41 55 41 57 48 8D 6C 24 B9 48 81 EC B0 00";
         inline constexpr std::string_view FollowEntity = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 33 DB 48 8B F2 48 8B F9 45";
         inline constexpr std::string_view FootIK_Clamp = "F3 0F 10 0A F3 0F 10 41 2C 0F 2F C1 76 05 F3 0F 11 49 2C F3 0F 10 02 0F 2F 41 38 76 05 F3 0F 11 41 38 F3 0F 10 4A 04 F3 0F 10 41 30 0F 2F C1 76";
@@ -318,7 +318,7 @@ namespace pattern {
         inline constexpr std::string_view GetBonePosition = "48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 4D 8B F1";
         // Pattern: GetBonePositionByName; aliases: C_BaseEntity_GetBoneIdByName, LookupBone
         inline constexpr std::string_view GetBonePositionByName = "40 53 48 83 EC 20 48 8B 89 30 03 00 00 48 8B DA 48 8B 01 FF 50 68 48 8B";
-        inline constexpr std::string_view GetBonePositionInPanelSpace = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D EC DE E8 00";
+        inline constexpr std::string_view GetBonePositionInPanelSpace = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D FC 13 E9 00";
         inline constexpr std::string_view GetCUserCmdArray = "48 89 4C 24 08 41 56 41 57 48 83 EC 48 4C 63 FA";
         // Pattern: GetCUserCmdBySequenceNumber; aliases: AutoMakeUserCmd, GetControllerCmd, get_usercmd
         inline constexpr std::string_view GetCUserCmdBySequenceNumber = "40 53 48 83 EC 20 8B DA E8 ? ? ? ? 4C 8B C0";
@@ -383,7 +383,7 @@ namespace pattern {
         // Pattern: GetPlayerInterp; aliases: get_interp_amount, get_player_interp
         inline constexpr std::string_view GetPlayerInterp = "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08";
         inline constexpr std::string_view GetPlayerKills = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 50 BA AF 00";
-        inline constexpr std::string_view GetPlayerMVPs = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 E0 B8 AF 00";
+        inline constexpr std::string_view GetPlayerMVPs = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 D0 C6 AF 00";
         inline constexpr std::string_view GetPlayerModel = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 30 B8 AF 00";
         inline constexpr std::string_view GetPlayerMoney = "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 ? ? ? ? FF 48 8B C8 E8 B3 81 DA";
         inline constexpr std::string_view GetPlayerPawn = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D 6C 24 B0 48 81 EC 50 01 00 00 33 C0 C7 44";
@@ -402,7 +402,7 @@ namespace pattern {
         inline constexpr std::string_view GetRemovedAimpunch = "40 53 48 83 EC 20 48 8B 89 98 15 00 00 48 8B DA";
         inline constexpr std::string_view GetRotatingOfficialMapGroupCurrentState = "48 81 EC 38 04 00 00 48 8B CA 48 8D 15 9F CF BF";
         inline constexpr std::string_view GetServerName = "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 85 C9 74 35 E8 26 B2";
-        inline constexpr std::string_view GetSessionSettings = "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 ? ? ? ? 33 DB 48 89 45 F0 4C 8D 05 BF EF D1";
+        inline constexpr std::string_view GetSessionSettings = "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 ? ? ? ? 33 DB 48 89 45 F0 4C 8D 05 0F 01 D2";
         inline constexpr std::string_view GetSettingInfo = "40 55 56 57 41 54 41 55 41 56 41 57 48 81 EC B0";
         inline constexpr std::string_view GetSettingString = "40 53 48 83 EC 60 48 8D 4C 24 30 E8 ? ? ? ? 48 8B 54 24";
         // Pattern: GetSoCache; aliases: FindSOCache
@@ -491,7 +491,7 @@ namespace pattern {
         inline constexpr std::string_view IsInventoryUnlocked = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 48 8B E9 48";
         inline constexpr std::string_view IsLatched = "0F B6 81 20 02 00 00 C3 CC CC CC CC CC CC CC CC";
         inline constexpr std::string_view IsLocalPlayerWatchingOwnDemo = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 48 8B 0D 95";
-        inline constexpr std::string_view IsOverwatch = "48 83 EC 28 E8 ? ? ? ? 0F B6 40 72 48 83 C4";
+        inline constexpr std::string_view IsOverwatch = "48 83 EC 28 E8 ? ? ? ? 0F B6 80 82 00 00 00";
         inline constexpr std::string_view IsPartyMember = "48 89 5C 24 08 57 48 83 EC 20 48 85 D2 74 69 48";
         inline constexpr std::string_view IsPlayerAlive = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 20 AC AD 00";
         inline constexpr std::string_view IsPlayerConnected = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 80 AB AD 00";
@@ -772,7 +772,7 @@ namespace pattern {
         // Pattern: draw_flash_effect; aliases: DrawFlashEffect
         inline constexpr std::string_view draw_flash_effect = "85 D2 0F 88 ? ? ? ? 48 89 4C 24 08 55 56 41";
         // Pattern: draw_legs; aliases: DrawLegs, FirstPersonLegs
-        inline constexpr std::string_view draw_legs = "4C 8B DC 55 53 56 57 41 57 49 8D AB 78 FB FF FF";
+        inline constexpr std::string_view draw_legs = "4C 8B DC 55 53 56 57 41 56 49 8D AB 78 FB FF FF";
         // Pattern: draw_overhead; aliases: DrawOverhead, IsRenderingEnabledForSlot
         inline constexpr std::string_view draw_overhead = "40 53 48 83 EC 20 48 8B D9 83 FA FF 75 17 48 8B";
         // Pattern: dynamic_light_alloc; aliases: CDynamicLightManager_Alloc
