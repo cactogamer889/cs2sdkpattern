@@ -1,6 +1,6 @@
 // convars.hpp — CS2 ConVar / ConCommand catalogue (auto-generated)
-// build: 14190
-// 4120 convars, 1186 commands. Read-only snapshot of the tier0 CCvar registry.
+// build: 14191
+// 4121 convars, 1186 commands. Read-only snapshot of the tier0 CCvar registry.
 #pragma once
 
 // === ConVars ===
@@ -374,6 +374,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_debugviewangle                                         bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Plots view angles yaw at various stages of the frame/tick in Tracy.
 // cl_decryptdata_key                                        string                         FCVAR_RELEASE  // Key to decrypt encrypted GOTV messages
 // cl_decryptdata_key_pub                                    string                         FCVAR_RELEASE  // Key to decrypt public encrypted GOTV messages
+// cl_demo_freecam                                           bool     true                  FCVAR_CLIENTDLL|FCVAR_RELEASE  // During demo playback, roaming spectator movement runs on real time so it works while paused and at any playback rate.
 // cl_demo_predict                                           int32    1                     FCVAR_CLIENTDLL|FCVAR_RELEASE  // Enable 'TrueView' when watching a demo, which attempts to recreate the client's experience more accurately.  0=disable, 1=only if demo version match, 2=always
 // cl_demo_steadycam_blendframes                             int32    5                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // blend over this many frames
 // cl_demo_steadycam_deflection                              float32  5                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // if camera orientation changes this much update orientation
@@ -609,7 +610,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_prediction_savedata_postentitypacketreceived           bool     false                 FCVAR_CLIENTDLL|FCVAR_RELEASE  // Experimental optimization.  If you are reading this in 2026, please delete this convar.
 // cl_predictioncopy_runs                                    bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_prefer_lefthanded                                      bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Left handed preference
-// cl_promoted_settings_acknowledged                         string   1:1791638031425       FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// cl_promoted_settings_acknowledged                         string   1:1791682078562       FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // cl_quickinventory_filename                                string   radial_quickinvento…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // cl_quickinventory_lastinv                                 bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // cl_quickinventory_line_update_speed                       float32  65                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
@@ -965,7 +966,6 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // demo_highlight_seconds_after                              float32  2                     FCVAR_CLIENTDLL|FCVAR_RELEASE  // How many seconds after the actual highlight event to show when viewing highlights.
 // demo_highlight_seconds_before                             float32  6                     FCVAR_CLIENTDLL|FCVAR_RELEASE  // How many seconds before the actual highlight event to show when viewing highlights.
 // demo_max_consecutive_skip_packets                         int32    2500                  FCVAR_DEVELOPMENTONLY  // Don't skip more than N messages in a row when skipping in a demo file.
-// demo_mouse_enable_binding                                 string   drop                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Name of the binding to enable mouse on demo playback UI
 // demo_pause_at_end                                         bool     true                  FCVAR_CLIENTDLL|FCVAR_RELEASE  // Pause demo playback when the end of the file is reached, otherwise quit to main menu.
 // demo_playback_override_settings                           bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // demo_quitafterplayback                                    bool     false                 FCVAR_RELEASE  // Quits game after demo playback.
@@ -2487,6 +2487,7 @@ If the server is behind NAT, y
 // r_csgo_shader_perf_test                                   bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // r_csgo_shadow_map_allocation_failure_policy               int32    1                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL|FCVAR_CHEAT  // What happens when a shadow map fails allocation? 0 = don't render, 1 = render unshadowed
 // r_csgo_shadows_debug                                      int32    0                     FCVAR_CLIENTDLL|FCVAR_CHEAT
+// r_csgo_sky_occluder                                       bool     true                  FCVAR_CLIENTDLL|FCVAR_CHEAT
 // r_csgo_smoke_avoid_flat                                   bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // r_csgo_smoke_clip_sniper                                  bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // r_csgo_smoke_fullres_enhance                              bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Enhance edges of smokes to eliminate bad pixels

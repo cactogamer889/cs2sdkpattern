@@ -1,4 +1,4 @@
-// cnetmsg_debugoverlay.h  ·  CS2 build 14190  ·  cs2-sdk.com
+// cnetmsg_debugoverlay.h  ·  CS2 build 14191  ·  cs2-sdk.com
 // Debug overlay message carrying vectors, colors, dimensions, times, bools, uint64s, and strings for server-side debug drawing.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

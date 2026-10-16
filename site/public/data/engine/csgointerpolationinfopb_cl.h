@@ -1,4 +1,4 @@
-// csgointerpolationinfopb_cl.h  ·  CS2 build 14190  ·  cs2-sdk.com
+// csgointerpolationinfopb_cl.h  ·  CS2 build 14191  ·  cs2-sdk.com
 // Client-side interpolation info. Carries only the interpolation fraction (no tick pair — client derives ticks from render state).
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

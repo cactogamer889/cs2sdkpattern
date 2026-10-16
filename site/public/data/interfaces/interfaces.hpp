@@ -18,7 +18,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace ifc { inline constexpr std::uint32_t CS2_BUILD = 14190; }
+namespace ifc { inline constexpr std::uint32_t CS2_BUILD = 14191; }
 
 namespace ifc {
 
@@ -1727,7 +1727,7 @@ namespace ifc {
             static constexpr std::size_t kMethod146Slot = 146;
             static constexpr std::size_t kMethod147Slot = 147;
         };
-        // CEngineServiceMgr (iface: EngineServiceMgr001) | 82 methods
+        // CEngineServiceMgr (iface: EngineServiceMgr001) | 75 methods
         struct CEngineServiceMgr {
             template <typename Fn>
             Fn vfunc(std::size_t slot) {
@@ -1808,15 +1808,8 @@ namespace ifc {
             static constexpr std::size_t kMethod72Slot = 72;
             static constexpr std::size_t kMethod73Slot = 73;
             static constexpr std::size_t kMethod74Slot = 74;
-            static constexpr std::size_t kMethod75Slot = 75;
-            static constexpr std::size_t kMethod76Slot = 76;
-            static constexpr std::size_t kMethod77Slot = 77;
-            static constexpr std::size_t kMethod78Slot = 78;
-            static constexpr std::size_t kMethod79Slot = 79;
-            static constexpr std::size_t kMethod80Slot = 80;
-            static constexpr std::size_t kMethod81Slot = 81;
         };
-        // CGameEventSystem (iface: GameEventSystemClientV001, GameEventSystemServerV001) | 93 methods
+        // CGameEventSystem (iface: GameEventSystemClientV001, GameEventSystemServerV001) | 101 methods
         struct CGameEventSystem {
             template <typename Fn>
             Fn vfunc(std::size_t slot) {
@@ -1915,6 +1908,14 @@ namespace ifc {
             static constexpr std::size_t kMethod90Slot = 90;
             static constexpr std::size_t kMethod91Slot = 91;
             static constexpr std::size_t kMethod92Slot = 92;
+            static constexpr std::size_t kMethod93Slot = 93;
+            static constexpr std::size_t kMethod94Slot = 94;
+            static constexpr std::size_t kMethod95Slot = 95;
+            static constexpr std::size_t kMethod96Slot = 96;
+            static constexpr std::size_t kMethod97Slot = 97;
+            static constexpr std::size_t kMethod98Slot = 98;
+            static constexpr std::size_t kMethod99Slot = 99;
+            static constexpr std::size_t kMethod100Slot = 100;
         };
         // CGameResourceService (iface: GameResourceServiceClientV001, GameResourceServiceServerV001) | 89 methods
         struct CGameResourceService {
@@ -2089,7 +2090,7 @@ namespace ifc {
             static constexpr std::size_t kMethod38Slot = 38;
             static constexpr std::size_t kMethod39Slot = 39;
         };
-        // CHostStateMgr (iface: HostStateMgr001) | 27 methods
+        // CHostStateMgr (iface: HostStateMgr001) | 25 methods
         struct CHostStateMgr {
             template <typename Fn>
             Fn vfunc(std::size_t slot) {
@@ -2120,8 +2121,6 @@ namespace ifc {
             static constexpr std::size_t kMethod22Slot = 22;
             static constexpr std::size_t kMethod23Slot = 23;
             static constexpr std::size_t kMethod24Slot = 24;
-            static constexpr std::size_t kMethod25Slot = 25;
-            static constexpr std::size_t kMethod26Slot = 26;
         };
         // CInputService (iface: InputService_001) | 65 methods
         struct CInputService {
@@ -2260,7 +2259,7 @@ namespace ifc {
             static constexpr std::size_t kMethod32Slot = 32;
             static constexpr std::size_t kMethod33Slot = 33;
         };
-        // CLoopTypeSimpleService (iface: SimpleEngineLoopService_001) | 25 methods
+        // CLoopTypeSimpleService (iface: SimpleEngineLoopService_001) | 29 methods
         struct CLoopTypeSimpleService {
             template <typename Fn>
             Fn vfunc(std::size_t slot) {
@@ -2291,6 +2290,10 @@ namespace ifc {
             static constexpr std::size_t kMethod22Slot = 22;
             static constexpr std::size_t kMethod23Slot = 23;
             static constexpr std::size_t kMethod24Slot = 24;
+            static constexpr std::size_t kMethod25Slot = 25;
+            static constexpr std::size_t kMethod26Slot = 26;
+            static constexpr std::size_t kMethod27Slot = 27;
+            static constexpr std::size_t kMethod28Slot = 28;
         };
         // CMapListService (iface: MapListService_001) | 26 methods
         struct CMapListService {
@@ -2467,7 +2470,7 @@ namespace ifc {
             static constexpr std::size_t kMethod31Slot = 31;
             static constexpr std::size_t kMethod32Slot = 32;
         };
-        // CNetworkServerService (iface: NetworkServerService_001) | 78 methods
+        // CNetworkServerService (iface: NetworkServerService_001) | 88 methods
         struct CNetworkServerService {
             template <typename Fn>
             Fn vfunc(std::size_t slot) {
@@ -2551,6 +2554,16 @@ namespace ifc {
             static constexpr std::size_t kMethod75Slot = 75;
             static constexpr std::size_t kMethod76Slot = 76;
             static constexpr std::size_t kMethod77Slot = 77;
+            static constexpr std::size_t kMethod78Slot = 78;
+            static constexpr std::size_t kMethod79Slot = 79;
+            static constexpr std::size_t kMethod80Slot = 80;
+            static constexpr std::size_t kMethod81Slot = 81;
+            static constexpr std::size_t kMethod82Slot = 82;
+            static constexpr std::size_t kMethod83Slot = 83;
+            static constexpr std::size_t kMethod84Slot = 84;
+            static constexpr std::size_t kMethod85Slot = 85;
+            static constexpr std::size_t kMethod86Slot = 86;
+            static constexpr std::size_t kMethod87Slot = 87;
         };
         // CNetworkService (iface: NetworkService_001) | 24 methods
         struct CNetworkService {
@@ -2683,7 +2696,7 @@ namespace ifc {
             static constexpr std::size_t kMethod91Slot = 91;
             static constexpr std::size_t kMethod92Slot = 92;
         };
-        // CRenderService (iface: RenderService_001) | 39 methods
+        // CRenderService (iface: RenderService_001) | 42 methods
         struct CRenderService {
             template <typename Fn>
             Fn vfunc(std::size_t slot) {
@@ -2728,6 +2741,9 @@ namespace ifc {
             static constexpr std::size_t kMethod36Slot = 36;
             static constexpr std::size_t kMethod37Slot = 37;
             static constexpr std::size_t kMethod38Slot = 38;
+            static constexpr std::size_t kMethod39Slot = 39;
+            static constexpr std::size_t kMethod40Slot = 40;
+            static constexpr std::size_t kMethod41Slot = 41;
         };
         // CScreenshotService (iface: ScreenshotService001) | 119 methods
         struct CScreenshotService {
@@ -2949,7 +2965,7 @@ namespace ifc {
             static constexpr std::size_t kMethod41Slot = 41;
             static constexpr std::size_t kMethod42Slot = 42;
         };
-        // CStatsService (iface: StatsService_001) | 211 methods
+        // CStatsService (iface: StatsService_001) | 218 methods
         struct CStatsService {
             template <typename Fn>
             Fn vfunc(std::size_t slot) {
@@ -3166,6 +3182,13 @@ namespace ifc {
             static constexpr std::size_t kMethod208Slot = 208;
             static constexpr std::size_t kMethod209Slot = 209;
             static constexpr std::size_t kMethod210Slot = 210;
+            static constexpr std::size_t kMethod211Slot = 211;
+            static constexpr std::size_t kMethod212Slot = 212;
+            static constexpr std::size_t kMethod213Slot = 213;
+            static constexpr std::size_t kMethod214Slot = 214;
+            static constexpr std::size_t kMethod215Slot = 215;
+            static constexpr std::size_t kMethod216Slot = 216;
+            static constexpr std::size_t kMethod217Slot = 217;
         };
         // CToolService (iface: ToolService_001) | 91 methods
         struct CToolService {
@@ -6084,7 +6107,7 @@ namespace ifc {
             static constexpr std::size_t kMethod22Slot = 22;
             static constexpr std::size_t kMethod23Slot = 23;
         };
-        // CServerToolsInfo (iface: ServerToolsInfo_001) | 12 methods
+        // CServerToolsInfo (iface: ServerToolsInfo_001) | 13 methods
         struct CServerToolsInfo {
             template <typename Fn>
             Fn vfunc(std::size_t slot) {
@@ -6102,6 +6125,7 @@ namespace ifc {
             static constexpr std::size_t kMethod9Slot = 9;
             static constexpr std::size_t kMethod10Slot = 10;
             static constexpr std::size_t kMethod11Slot = 11;
+            static constexpr std::size_t kMethod12Slot = 12;
         };
         // CSource2GameClients (iface: Source2GameClients001) | 256 methods
         struct CSource2GameClients {

@@ -1,4 +1,4 @@
-// cnetmsg_stringcmd.h  ·  CS2 build 14190  ·  cs2-sdk.com
+// cnetmsg_stringcmd.h  ·  CS2 build 14191  ·  cs2-sdk.com
 // Raw console command string sent from client to server. Carries the command text and an optional prediction sync value.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

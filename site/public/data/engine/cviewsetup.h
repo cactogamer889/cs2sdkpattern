@@ -1,4 +1,4 @@
-// cviewsetup.h  ·  CS2 build 14190  ·  cs2-sdk.com
+// cviewsetup.h  ·  CS2 build 14191  ·  cs2-sdk.com
 // The camera/view description filled each frame (fov, world origin, view angles). Written by OverrideView; read by the renderer. Not a schema class.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
@@ -8,7 +8,7 @@
 namespace CViewSetup {
 
 // instance:  received by OverrideView (client.dll + 0xC987F0) in rdx
-inline constexpr std::ptrdiff_t kOverrideView_rva = 0xD02310; // pattern OverrideView
+inline constexpr std::ptrdiff_t kOverrideView_rva = 0xD02E30; // pattern OverrideView
 
 // --- fields ---
 inline constexpr std::ptrdiff_t m_flFov         = 0x498 ; // float — field of view

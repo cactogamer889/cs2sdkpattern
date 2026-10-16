@@ -1,4 +1,4 @@
-// cnetworkgameclient.h  ·  CS2 build 14190  ·  cs2-sdk.com
+// cnetworkgameclient.h  ·  CS2 build 14191  ·  cs2-sdk.com
 // Client-side network state singleton (engine2) — connection signon state, tick bookkeeping, local player slot, background-map flag. Not a schema class.
 // Reverse-engineered from engine2.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

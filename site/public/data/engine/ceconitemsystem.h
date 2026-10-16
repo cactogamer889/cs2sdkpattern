@@ -1,4 +1,4 @@
-// ceconitemsystem.h  ·  CS2 build 14190  ·  cs2-sdk.com
+// ceconitemsystem.h  ·  CS2 build 14191  ·  cs2-sdk.com
 // Economy item system singleton. Reached from CCSource2Client the same way skinchangers do; obscures the global item definition & paint-kit schemas.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

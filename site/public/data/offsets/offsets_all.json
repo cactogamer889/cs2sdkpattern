@@ -1,5 +1,5 @@
 {
-  "count": 238,
+  "count": 239,
   "modules": {
     "animationsystem.dll": [
       {
@@ -28,51 +28,51 @@
         "hpp_name": "button_list_walker",
         "kind": "signature",
         "name": "button_list_walker",
-        "rva": "0x2557B98"
+        "rva": "0x2560EE8"
       },
       {
         "hpp_name": "CInputPtrGlobal",
         "kind": "signature",
         "name": "CInputPtrGlobal",
-        "rva": "0x2233D10"
+        "rva": "0x223BD00"
       },
       {
         "deref": false,
         "hpp_name": "ClientBugBugServic001_Client",
         "kind": "interface",
         "name": "ClientBugBugServic001_Client",
-        "rva": "0x222B6E0"
+        "rva": "0x22336E0"
       },
       {
         "deref": false,
         "hpp_name": "ClientToolsInfo_001",
         "kind": "interface",
         "name": "ClientToolsInfo_001",
-        "rva": "0x222B6B0"
+        "rva": "0x22336B0"
       },
       {
         "hpp_name": "csgo_input",
         "kind": "signature",
         "name": "csgo_input",
-        "rva": "0x2572460"
+        "rva": "0x257B640"
       },
       {
         "hpp_name": "CSGOInput",
         "kind": "global",
         "name": "dwCSGOInput",
-        "rva": "0x2572460"
+        "rva": "0x257B640"
       },
       {
         "hpp_name": "EntityList",
         "kind": "global",
         "name": "dwEntityList",
-        "rva": "0x2711598"
+        "rva": "0x271A908"
       },
       {
         "hpp_name": "GameEntitySystem",
         "kind": "global",
         "name": "dwGameEntitySystem",
-        "rva": "0x2711598"
+        "rva": "0x271A908"
       },
       {
         "hpp_name": "GameEntitySystem_highestEntityIndex",
@@ -84,49 +84,49 @@
         "hpp_name": "GameRules",
         "kind": "global",
         "name": "dwGameRules",
-        "rva": "0x1BADC90"
+        "rva": "0x1BB3C50"
       },
       {
         "hpp_name": "GlobalVars",
         "kind": "global",
         "name": "dwGlobalVars",
-        "rva": "0x2228090"
+        "rva": "0x2230090"
       },
       {
         "hpp_name": "GlowManager",
         "kind": "global",
         "name": "dwGlowManager",
-        "rva": "0x2558BA0"
+        "rva": "0x2561EF0"
       },
       {
         "hpp_name": "LocalPlayerController",
         "kind": "global",
         "name": "dwLocalPlayerController",
-        "rva": "0x25338A8"
+        "rva": "0x253CB78"
       },
       {
         "hpp_name": "LocalPlayerPawn",
         "kind": "global",
         "name": "dwLocalPlayerPawn",
-        "rva": "0x255C3C8"
+        "rva": "0x2565718"
       },
       {
         "hpp_name": "PlantedC4",
         "kind": "global",
         "name": "dwPlantedC4",
-        "rva": "0x24C2248"
+        "rva": "0x24CB3C0"
       },
       {
         "hpp_name": "Prediction",
         "kind": "global",
         "name": "dwPrediction",
-        "rva": "0x255C2D0"
+        "rva": "0x2565620"
       },
       {
         "hpp_name": "Sensitivity",
         "kind": "global",
         "name": "dwSensitivity",
-        "rva": "0x25596C8"
+        "rva": "0x2562A18"
       },
       {
         "hpp_name": "Sensitivity_sensitivity",
@@ -138,488 +138,488 @@
         "hpp_name": "ViewAngles",
         "kind": "global",
         "name": "dwViewAngles",
-        "rva": "0x2572AE8"
+        "rva": "0x257BCC8"
       },
       {
         "hpp_name": "ViewMatrix",
         "kind": "global",
         "name": "dwViewMatrix",
-        "rva": "0x2561CD0"
+        "rva": "0x256B020"
       },
       {
         "hpp_name": "ViewRender",
         "kind": "global",
         "name": "dwViewRender",
-        "rva": "0x2562698"
+        "rva": "0x256B9E8"
       },
       {
         "hpp_name": "WeaponC4",
         "kind": "global",
         "name": "dwWeaponC4",
-        "rva": "0x24C0800"
+        "rva": "0x24C9B30"
       },
       {
         "hpp_name": "dynamic_light_manager",
         "kind": "signature",
         "name": "dynamic_light_manager",
-        "rva": "0x1C3F498"
+        "rva": "0x1C45488"
       },
       {
         "deref": false,
         "hpp_name": "EmptyWorldService001_Client",
         "kind": "interface",
         "name": "EmptyWorldService001_Client",
-        "rva": "0x220F100"
+        "rva": "0x22170F0"
       },
       {
         "hpp_name": "entity_list",
         "kind": "signature",
         "name": "entity_list",
-        "rva": "0x23B2548"
+        "rva": "0x23BB848"
       },
       {
         "hpp_name": "game_entity_system",
         "kind": "signature",
         "name": "game_entity_system",
-        "rva": "0x2711598"
+        "rva": "0x271A908"
       },
       {
         "hpp_name": "game_event_get_controller",
         "kind": "signature",
         "name": "game_event_get_controller",
-        "rva": "0x1C2B620"
+        "rva": "0x1C31640"
       },
       {
         "hpp_name": "game_event_get_pawn",
         "kind": "signature",
         "name": "game_event_get_pawn",
-        "rva": "0x1C2B628"
+        "rva": "0x1C31648"
       },
       {
         "hpp_name": "game_event_manager",
         "kind": "signature",
         "name": "game_event_manager",
-        "rva": "0x221EE00"
+        "rva": "0x2226E00"
       },
       {
         "hpp_name": "game_rules",
         "kind": "signature",
         "name": "game_rules",
-        "rva": "0x255BE80"
+        "rva": "0x25651D0"
       },
       {
         "hpp_name": "game_trace_manager",
         "kind": "signature",
         "name": "game_trace_manager",
-        "rva": "0x221F058"
+        "rva": "0x2227058"
       },
       {
         "deref": false,
         "hpp_name": "GameClientExports001",
         "kind": "interface",
         "name": "GameClientExports001",
-        "rva": "0x2228358"
+        "rva": "0x2230358"
       },
       {
         "hpp_name": "GetAbsOrigin",
         "kind": "signature",
         "name": "GetAbsOrigin",
-        "rva": "0x219710"
+        "rva": "0x219A80"
       },
       {
         "hpp_name": "GetBombsiteACenter",
         "kind": "signature",
         "name": "GetBombsiteACenter",
-        "rva": "0x8CBD60"
+        "rva": "0x8CCC20"
       },
       {
         "hpp_name": "GetBombsiteBCenter",
         "kind": "signature",
         "name": "GetBombsiteBCenter",
-        "rva": "0x8CBDC0"
+        "rva": "0x8CCC80"
       },
       {
         "hpp_name": "global_vars",
         "kind": "signature",
         "name": "global_vars",
-        "rva": "0x2228090"
+        "rva": "0x2230090"
       },
       {
         "hpp_name": "handle_view_angles",
         "kind": "signature",
         "name": "handle_view_angles",
-        "rva": "0x1C97B68"
+        "rva": "0x1C9DB60"
       },
       {
         "hpp_name": "hud",
         "kind": "signature",
         "name": "hud",
-        "rva": "0x25CD110"
+        "rva": "0x25D6460"
       },
       {
         "hpp_name": "input_event_name_table",
         "kind": "signature",
         "name": "input_event_name_table",
-        "rva": "0x1C95860"
+        "rva": "0x1C9B850"
       },
       {
         "deref": false,
         "hpp_name": "LegacyGameUI001",
         "kind": "interface",
         "name": "LegacyGameUI001",
-        "rva": "0x2238010"
+        "rva": "0x22400F0"
       },
       {
         "hpp_name": "level_initialization",
         "kind": "signature",
         "name": "level_initialization",
-        "rva": "0x1C62400"
+        "rva": "0x1C68420"
       },
       {
         "hpp_name": "local_player_controller",
         "kind": "signature",
         "name": "local_player_controller",
-        "rva": "0x25338A8"
+        "rva": "0x253CB78"
       },
       {
         "hpp_name": "ManageGlowSceneObject",
         "kind": "signature",
         "name": "ManageGlowSceneObject",
-        "rva": "0xB77100"
+        "rva": "0xB78090"
       },
       {
         "hpp_name": "material_manager",
         "kind": "signature",
         "name": "material_manager",
-        "rva": "0x2793C30"
+        "rva": "0x279CFB0"
       },
       {
         "hpp_name": "particle_manager",
         "kind": "signature",
         "name": "particle_manager",
-        "rva": "0x221F1D8"
+        "rva": "0x22271D8"
       },
       {
         "hpp_name": "pClientMode",
         "kind": "signature",
         "name": "pClientMode",
-        "rva": "0x25701C0"
+        "rva": "0x25793A0"
       },
       {
         "hpp_name": "pCSGOInput",
         "kind": "signature",
         "name": "pCSGOInput",
-        "rva": "0x2233D10"
+        "rva": "0x223BD00"
       },
       {
         "hpp_name": "pCSGOInputInstance",
         "kind": "signature",
         "name": "pCSGOInputInstance",
-        "rva": "0x2572460"
+        "rva": "0x257B640"
       },
       {
         "hpp_name": "pCSInventoryManager",
         "kind": "signature",
         "name": "pCSInventoryManager",
-        "rva": "0x24CF7D0"
+        "rva": "0x24D8AA0"
       },
       {
         "hpp_name": "pCvar",
         "kind": "signature",
         "name": "pCvar",
-        "rva": "0x27939D8"
+        "rva": "0x279CD58"
       },
       {
         "hpp_name": "pDynamicLightManager",
         "kind": "signature",
         "name": "pDynamicLightManager",
-        "rva": "0x2552D48"
+        "rva": "0x255C048"
       },
       {
         "hpp_name": "pEconItemSystem",
         "kind": "signature",
         "name": "pEconItemSystem",
-        "rva": "0x25EAE68"
+        "rva": "0x25F41C8"
       },
       {
         "hpp_name": "pEntityList",
         "kind": "signature",
         "name": "pEntityList",
-        "rva": "0x2711598"
+        "rva": "0x271A908"
       },
       {
         "hpp_name": "pEntitySystem",
         "kind": "signature",
         "name": "pEntitySystem",
-        "rva": "0x23B2548"
+        "rva": "0x23BB848"
       },
       {
         "hpp_name": "pGameEntitySystem",
         "kind": "signature",
         "name": "pGameEntitySystem",
-        "rva": "0x2711598"
+        "rva": "0x271A908"
       },
       {
         "hpp_name": "pGameEventManager",
         "kind": "signature",
         "name": "pGameEventManager",
-        "rva": "0x2793AE0"
+        "rva": "0x279CE60"
       },
       {
         "hpp_name": "pGameRules",
         "kind": "signature",
         "name": "pGameRules",
-        "rva": "0x255BE80"
+        "rva": "0x25651D0"
       },
       {
         "hpp_name": "pGameTraceManager",
         "kind": "signature",
         "name": "pGameTraceManager",
-        "rva": "0x221F058"
+        "rva": "0x2227058"
       },
       {
         "hpp_name": "pGetBBox",
         "kind": "signature",
         "name": "pGetBBox",
-        "rva": "0x255BE80"
+        "rva": "0x25651D0"
       },
       {
         "hpp_name": "pGlobalVariables",
         "kind": "signature",
         "name": "pGlobalVariables",
-        "rva": "0x2228090"
+        "rva": "0x2230090"
       },
       {
         "hpp_name": "pGlowManager",
         "kind": "signature",
         "name": "pGlowManager",
-        "rva": "0x2558BA0"
+        "rva": "0x2561EF0"
       },
       {
         "hpp_name": "pHudPanel",
         "kind": "signature",
         "name": "pHudPanel",
-        "rva": "0x25CD110"
+        "rva": "0x25D6460"
       },
       {
         "hpp_name": "pInterpolationPhase",
         "kind": "signature",
         "name": "pInterpolationPhase",
-        "rva": "0x21B7098"
+        "rva": "0x21BF098"
       },
       {
         "hpp_name": "pInventoryCategoryTree",
         "kind": "signature",
         "name": "pInventoryCategoryTree",
-        "rva": "0x25E9368"
+        "rva": "0x25F26C8"
       },
       {
         "hpp_name": "planted_c4",
         "kind": "signature",
         "name": "planted_c4",
-        "rva": "0x24C2248"
+        "rva": "0x24CB3C0"
       },
       {
         "hpp_name": "pLocalPlayerController",
         "kind": "signature",
         "name": "pLocalPlayerController",
-        "rva": "0x25338A8"
+        "rva": "0x253CB78"
       },
       {
         "hpp_name": "pMainMenuPanel",
         "kind": "signature",
         "name": "pMainMenuPanel",
-        "rva": "0x25C03A8"
+        "rva": "0x25C96F0"
       },
       {
         "hpp_name": "pMatchFramework",
         "kind": "signature",
         "name": "pMatchFramework",
-        "rva": "0x2793AF0"
+        "rva": "0x279CE70"
       },
       {
         "hpp_name": "pMatchmakingReservation",
         "kind": "signature",
         "name": "pMatchmakingReservation",
-        "rva": "0x2573968"
+        "rva": "0x257CB58"
       },
       {
         "hpp_name": "pMaterialManager",
         "kind": "signature",
         "name": "pMaterialManager",
-        "rva": "0x2793C30"
+        "rva": "0x279CFB0"
       },
       {
         "hpp_name": "pParticleManager",
         "kind": "signature",
         "name": "pParticleManager",
-        "rva": "0x221F1D8"
+        "rva": "0x22271D8"
       },
       {
         "hpp_name": "pPlantedC4s",
         "kind": "signature",
         "name": "pPlantedC4s",
-        "rva": "0x24C2248"
+        "rva": "0x24CB3C0"
       },
       {
         "hpp_name": "pPrediction",
         "kind": "signature",
         "name": "pPrediction",
-        "rva": "0x255C2D0"
+        "rva": "0x2565620"
       },
       {
         "hpp_name": "pPredictionPlayer",
         "kind": "signature",
         "name": "pPredictionPlayer",
-        "rva": "0x254D828"
+        "rva": "0x2556B28"
       },
       {
         "hpp_name": "pPredictionRandomSeed",
         "kind": "signature",
         "name": "pPredictionRandomSeed",
-        "rva": "0x21BABF8"
+        "rva": "0x21C2BF8"
       },
       {
         "hpp_name": "prediction_player",
         "kind": "signature",
         "name": "prediction_player",
-        "rva": "0x254D828"
+        "rva": "0x2556B28"
       },
       {
         "hpp_name": "prediction_state",
         "kind": "signature",
         "name": "prediction_state",
-        "rva": "0x2542928"
+        "rva": "0x254BC28"
       },
       {
         "hpp_name": "pRenderGameSystem",
         "kind": "signature",
         "name": "pRenderGameSystem",
-        "rva": "0x23B3E00"
+        "rva": "0x23BD0F0"
       },
       {
         "hpp_name": "pResourceSystem",
         "kind": "signature",
         "name": "pResourceSystem",
-        "rva": "0x2793AB0"
+        "rva": "0x279CE30"
       },
       {
         "hpp_name": "process_input_event",
         "kind": "signature",
         "name": "process_input_event",
-        "rva": "0x1C5AE20"
+        "rva": "0x1C60E30"
       },
       {
         "hpp_name": "pUiEngine",
         "kind": "signature",
         "name": "pUiEngine",
-        "rva": "0x272ABC0"
+        "rva": "0x2733F40"
       },
       {
         "hpp_name": "pUIInventory",
         "kind": "signature",
         "name": "pUIInventory",
-        "rva": "0x25222C8"
+        "rva": "0x252B598"
       },
       {
         "hpp_name": "pViewRender",
         "kind": "signature",
         "name": "pViewRender",
-        "rva": "0x2562698"
+        "rva": "0x256B9E8"
       },
       {
         "hpp_name": "pViewToProjectionMatrix",
         "kind": "signature",
         "name": "pViewToProjectionMatrix",
-        "rva": "0x2561C90"
+        "rva": "0x256AFE0"
       },
       {
         "hpp_name": "pVPhys2World",
         "kind": "signature",
         "name": "pVPhys2World",
-        "rva": "0x221F058"
+        "rva": "0x2227058"
       },
       {
         "hpp_name": "pWeaponC4",
         "kind": "signature",
         "name": "pWeaponC4",
-        "rva": "0x24C0800"
+        "rva": "0x24C9B30"
       },
       {
         "hpp_name": "pWeaponRecoilTable",
         "kind": "signature",
         "name": "pWeaponRecoilTable",
-        "rva": "0x22115F8"
+        "rva": "0x22195E8"
       },
       {
         "hpp_name": "pWorldToProjectionMatrix",
         "kind": "signature",
         "name": "pWorldToProjectionMatrix",
-        "rva": "0x2561CD0"
+        "rva": "0x256B020"
       },
       {
         "hpp_name": "render_game_system_storage",
         "kind": "signature",
         "name": "render_game_system_storage",
-        "rva": "0x23B3E00"
+        "rva": "0x23BD0F0"
       },
       {
         "hpp_name": "SetItemItemIdFunction",
         "kind": "signature",
         "name": "SetItemItemIdFunction",
-        "rva": "0xE5A4F0"
+        "rva": "0xE5D440"
       },
       {
         "hpp_name": "SetSceneObjectAttributeFloat4",
         "kind": "signature",
         "name": "SetSceneObjectAttributeFloat4",
-        "rva": "0x16AAB0"
+        "rva": "0x16AE20"
       },
       {
         "deref": false,
         "hpp_name": "Source2Client002",
         "kind": "interface",
         "name": "Source2Client002",
-        "rva": "0x25560E0"
+        "rva": "0x255F3E0"
       },
       {
         "deref": false,
         "hpp_name": "Source2ClientConfig001",
         "kind": "interface",
         "name": "Source2ClientConfig001",
-        "rva": "0x24B2C90"
+        "rva": "0x24BBF70"
       },
       {
         "deref": false,
         "hpp_name": "Source2ClientPrediction001",
         "kind": "interface",
         "name": "Source2ClientPrediction001",
-        "rva": "0x255C2D0"
+        "rva": "0x2565620"
       },
       {
         "deref": false,
         "hpp_name": "Source2ClientUI001",
         "kind": "interface",
         "name": "Source2ClientUI001",
-        "rva": "0x2236890"
+        "rva": "0x223E870"
       },
       {
         "hpp_name": "TransformScale3dVMT",
         "kind": "signature",
         "name": "TransformScale3dVMT",
-        "rva": "0x1CB7BD8"
+        "rva": "0x1CBE038"
       },
       {
         "hpp_name": "TransformTranslate3dVMT",
         "kind": "signature",
         "name": "TransformTranslate3dVMT",
-        "rva": "0x1CB7B98"
+        "rva": "0x1CBDFF8"
       },
       {
         "hpp_name": "weapon_recoil_data",
         "kind": "signature",
         "name": "weapon_recoil_data",
-        "rva": "0x22115F8"
+        "rva": "0x22195E8"
       }
     ],
     "engine2.dll": [
@@ -662,7 +662,7 @@
         "hpp_name": "BuildNumber",
         "kind": "global",
         "name": "dwBuildNumber",
-        "rva": "0x61CFE8"
+        "rva": "0x61CFEC"
       },
       {
         "hpp_name": "NetworkGameClient",
@@ -716,13 +716,13 @@
         "hpp_name": "WindowHeight",
         "kind": "global",
         "name": "dwWindowHeight",
-        "rva": "0x91F334"
+        "rva": "0x91F33C"
       },
       {
         "hpp_name": "WindowWidth",
         "kind": "global",
         "name": "dwWindowWidth",
-        "rva": "0x91F330"
+        "rva": "0x91F338"
       },
       {
         "deref": false,
@@ -852,7 +852,7 @@
         "hpp_name": "pBuildNumber",
         "kind": "signature",
         "name": "pBuildNumber",
-        "rva": "0x61CFE8"
+        "rva": "0x61CFEC"
       },
       {
         "hpp_name": "pFrameInputRingIndex",
@@ -876,13 +876,13 @@
         "hpp_name": "pWindowHeight",
         "kind": "signature",
         "name": "pWindowHeight",
-        "rva": "0x91F334"
+        "rva": "0x91F33C"
       },
       {
         "hpp_name": "pWindowWidth",
         "kind": "signature",
         "name": "pWindowWidth",
-        "rva": "0x91F330"
+        "rva": "0x91F338"
       },
       {
         "deref": false,
@@ -1388,70 +1388,70 @@
         "hpp_name": "customnavsystem001",
         "kind": "interface",
         "name": "customnavsystem001",
-        "rva": "0x1DA0528"
+        "rva": "0x1DA14E8"
       },
       {
         "deref": false,
         "hpp_name": "EmptyWorldService001_Server",
         "kind": "interface",
         "name": "EmptyWorldService001_Server",
-        "rva": "0x1E03070"
+        "rva": "0x1E04020"
       },
       {
         "deref": false,
         "hpp_name": "EntitySubclassUtilsV001",
         "kind": "interface",
         "name": "EntitySubclassUtilsV001",
-        "rva": "0x1DB2C20"
+        "rva": "0x1DB3BD0"
       },
       {
         "deref": false,
         "hpp_name": "NavGameTest001",
         "kind": "interface",
         "name": "NavGameTest001",
-        "rva": "0x1E4ACA8"
+        "rva": "0x1E4BCB8"
       },
       {
         "deref": false,
         "hpp_name": "ServerToolsInfo_001",
         "kind": "interface",
         "name": "ServerToolsInfo_001",
-        "rva": "0x1E29BC8"
+        "rva": "0x1E2ABC8"
       },
       {
         "deref": false,
         "hpp_name": "Source2GameClients001",
         "kind": "interface",
         "name": "Source2GameClients001",
-        "rva": "0x1E290F0"
+        "rva": "0x1E2A0F0"
       },
       {
         "deref": false,
         "hpp_name": "Source2GameDirector001",
         "kind": "interface",
         "name": "Source2GameDirector001",
-        "rva": "0x1F930F0"
+        "rva": "0x1F94370"
       },
       {
         "deref": false,
         "hpp_name": "Source2GameEntities001",
         "kind": "interface",
         "name": "Source2GameEntities001",
-        "rva": "0x1E29370"
+        "rva": "0x1E2A370"
       },
       {
         "deref": false,
         "hpp_name": "Source2Server001",
         "kind": "interface",
         "name": "Source2Server001",
-        "rva": "0x1E291B0"
+        "rva": "0x1E2A1B0"
       },
       {
         "deref": false,
         "hpp_name": "Source2ServerConfig001",
         "kind": "interface",
         "name": "Source2ServerConfig001",
-        "rva": "0x210E998"
+        "rva": "0x210FBF8"
       }
     ],
     "soundsystem.dll": [
@@ -1522,6 +1522,14 @@
         "kind": "interface",
         "name": "SteamAudio001",
         "rva": "0x35C1A0"
+      }
+    ],
+    "steamclient64.dll": [
+      {
+        "hpp_name": "vac_drm_items",
+        "kind": "signature",
+        "name": "vac.drm.items",
+        "rva": "0x141CB90"
       }
     ],
     "tier0.dll": [

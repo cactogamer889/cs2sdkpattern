@@ -1,6 +1,6 @@
 {
-  "build_number": 14190,
-  "generated_at": "2026-10-10T10:14:18.781216600-03:00",
+  "build_number": 14191,
+  "generated_at": "2026-10-15T19:31:18.514579800-03:00",
   "modules": [
     "client.dll",
     "engine2.dll",
@@ -20,31 +20,37 @@
     "resourcesystem.dll",
     "pulse_system.dll",
     "inputsystem.dll",
-    "filesystem_stdio.dll"
+    "filesystem_stdio.dll",
+    "steamclient64.dll",
+    "tier0_s64.dll",
+    "steam_api64.dll",
+    "steamnetworkingsockets.dll",
+    "amd_ags_x64.dll",
+    "video64.dll"
   ],
   "offsets_ok": true,
   "process": "cs2.exe",
   "signature_counts": {
-    "found": 932,
-    "total": 932
+    "found": 959,
+    "total": 963
   },
   "signatures_ok": false,
-  "snapshot_relations": 47178,
+  "snapshot_relations": 47945,
   "snapshot_schema_version": 1,
-  "snapshot_symbols": 46735,
+  "snapshot_symbols": 47511,
   "stages": [
     {
       "counts": {
-        "relations": 47178,
-        "symbols": 46735
+        "relations": 47945,
+        "symbols": 47511
       },
       "name": "analysis",
       "status": "passed"
     },
     {
       "counts": {
-        "found": 932,
-        "total": 932
+        "found": 959,
+        "total": 963
       },
       "name": "patterns",
       "status": "partial"

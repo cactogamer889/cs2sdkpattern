@@ -1,4 +1,4 @@
-// cmsgrgba.h  ·  CS2 build 14190  ·  cs2-sdk.com
+// cmsgrgba.h  ·  CS2 build 14191  ·  cs2-sdk.com
 // RGBA color protobuf message (4× int32). Used in CNETMsg_DebugOverlay.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

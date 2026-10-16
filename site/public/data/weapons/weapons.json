@@ -1,5 +1,5 @@
 {
-  "build_number": 14190,
+  "build_number": 14191,
   "weapon_count": 83,
   "note": "Values read live from CCSWeaponBaseVData weapons present in dumped session.",
   "weapons": [
@@ -27,8 +27,8 @@
       "inaccuracy_land": 0.000242,
       "inaccuracy_move": 0.17506,
       "recoil_magnitude": 30.0,
-      "address": "0x55B64692C00",
-      "vdata_ptr_offset": 5889540961864
+      "address": "0x2BBCBA0B200",
+      "vdata_ptr_offset": 3005574389320
     },
     {
       "name": "weapon_ak47_prefab",
@@ -54,8 +54,8 @@
       "inaccuracy_land": 0.000242,
       "inaccuracy_move": 0.17506,
       "recoil_magnitude": 30.0,
-      "address": "0x55B5899A800",
-      "vdata_ptr_offset": 5889540961408
+      "address": "0x2BBBD331000",
+      "vdata_ptr_offset": 3005574388864
     },
     {
       "name": "weapon_aug",
@@ -81,8 +81,8 @@
       "inaccuracy_land": 0.000208,
       "inaccuracy_move": 0.13545,
       "recoil_magnitude": 24.0,
-      "address": "0x55B64693600",
-      "vdata_ptr_offset": 5889540960112
+      "address": "0x2BBCBA0BC00",
+      "vdata_ptr_offset": 3005574387568
     },
     {
       "name": "weapon_aug_prefab",
@@ -108,8 +108,8 @@
       "inaccuracy_land": 0.000208,
       "inaccuracy_move": 0.13545,
       "recoil_magnitude": 24.0,
-      "address": "0x55B5899BC00",
-      "vdata_ptr_offset": 5889540956320
+      "address": "0x2BBCB237600",
+      "vdata_ptr_offset": 3005574383776
     },
     {
       "name": "weapon_awp",
@@ -135,8 +135,8 @@
       "inaccuracy_land": 0.000307,
       "inaccuracy_move": 0.17648,
       "recoil_magnitude": 78.0,
-      "address": "0x55B64694000",
-      "vdata_ptr_offset": 5889540957568
+      "address": "0x2BBCBA0C600",
+      "vdata_ptr_offset": 3005574385024
     },
     {
       "name": "weapon_awp_prefab",
@@ -162,8 +162,8 @@
       "inaccuracy_land": 0.000307,
       "inaccuracy_move": 0.17648,
       "recoil_magnitude": 78.0,
-      "address": "0x55B58999E00",
-      "vdata_ptr_offset": 5889540961144
+      "address": "0x2BBCB23EE00",
+      "vdata_ptr_offset": 3005574388600
     },
     {
       "name": "weapon_bizon",
@@ -189,8 +189,8 @@
       "inaccuracy_land": 0.00008,
       "inaccuracy_move": 0.02757,
       "recoil_magnitude": 18.0,
-      "address": "0x55B6469AE00",
-      "vdata_ptr_offset": 5889540956944
+      "address": "0x2BBCBEC3E00",
+      "vdata_ptr_offset": 3005574384400
     },
     {
       "name": "weapon_bizon_prefab",
@@ -216,8 +216,8 @@
       "inaccuracy_land": 0.00008,
       "inaccuracy_move": 0.02757,
       "recoil_magnitude": 18.0,
-      "address": "0x55B58999400",
-      "vdata_ptr_offset": 5889540959992
+      "address": "0x2BBBD331A00",
+      "vdata_ptr_offset": 3005574387448
     },
     {
       "name": "weapon_c4",
@@ -243,8 +243,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B646AA800",
-      "vdata_ptr_offset": 5889540960424
+      "address": "0x2BBCBEE3200",
+      "vdata_ptr_offset": 3005574387880
     },
     {
       "name": "weapon_cz75a",
@@ -270,8 +270,8 @@
       "inaccuracy_land": 0.00019,
       "inaccuracy_move": 0.01341,
       "recoil_magnitude": 31.0,
-      "address": "0x55B64691800",
-      "vdata_ptr_offset": 5889540960184
+      "address": "0x2BBCBA09E00",
+      "vdata_ptr_offset": 3005574387640
     },
     {
       "name": "weapon_cz75a_prefab",
@@ -297,8 +297,8 @@
       "inaccuracy_land": 0.00019,
       "inaccuracy_move": 0.01341,
       "recoil_magnitude": 31.0,
-      "address": "0x55B49D8C800",
-      "vdata_ptr_offset": 5889540961312
+      "address": "0x2BBCB9C5C00",
+      "vdata_ptr_offset": 3005574388768
     },
     {
       "name": "weapon_deagle",
@@ -324,8 +324,8 @@
       "inaccuracy_land": 0.000043,
       "inaccuracy_move": 0.0481,
       "recoil_magnitude": 48.2,
-      "address": "0x55B6468E600",
-      "vdata_ptr_offset": 5889540957448
+      "address": "0x2BBCBA07600",
+      "vdata_ptr_offset": 3005574384904
     },
     {
       "name": "weapon_deagle_prefab",
@@ -351,8 +351,8 @@
       "inaccuracy_land": 0.000043,
       "inaccuracy_move": 0.0481,
       "recoil_magnitude": 48.2,
-      "address": "0x55B49D8DC00",
-      "vdata_ptr_offset": 5889540959104
+      "address": "0x2BBCB9C7000",
+      "vdata_ptr_offset": 3005574386560
     },
     {
       "name": "weapon_decoy",
@@ -378,8 +378,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B646A8A00",
-      "vdata_ptr_offset": 5889540959224
+      "address": "0x2BBCBEE1400",
+      "vdata_ptr_offset": 3005574386680
     },
     {
       "name": "weapon_decoy_prefab",
@@ -405,8 +405,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B49D88C00",
-      "vdata_ptr_offset": 5889540959464
+      "address": "0x2BBCB9C2000",
+      "vdata_ptr_offset": 3005574386920
     },
     {
       "name": "weapon_elite",
@@ -432,8 +432,8 @@
       "inaccuracy_land": 0.000255,
       "inaccuracy_move": 0.01785,
       "recoil_magnitude": 27.0,
-      "address": "0x55B64690400",
-      "vdata_ptr_offset": 5889540960160
+      "address": "0x2BBCBA08A00",
+      "vdata_ptr_offset": 3005574387616
     },
     {
       "name": "weapon_elite_prefab",
@@ -459,8 +459,8 @@
       "inaccuracy_land": 0.000255,
       "inaccuracy_move": 0.01785,
       "recoil_magnitude": 27.0,
-      "address": "0x55B49D86400",
-      "vdata_ptr_offset": 5889540957832
+      "address": "0x2BBCA2DB800",
+      "vdata_ptr_offset": 3005574385288
     },
     {
       "name": "weapon_famas",
@@ -486,8 +486,8 @@
       "inaccuracy_land": 0.000205,
       "inaccuracy_move": 0.09934,
       "recoil_magnitude": 20.0,
-      "address": "0x55B64694A00",
-      "vdata_ptr_offset": 5889540957976
+      "address": "0x2BBCBA0D000",
+      "vdata_ptr_offset": 3005574385432
     },
     {
       "name": "weapon_famas_prefab",
@@ -513,8 +513,8 @@
       "inaccuracy_land": 0.000205,
       "inaccuracy_move": 0.09934,
       "recoil_magnitude": 20.0,
-      "address": "0x55B4311DC00",
-      "vdata_ptr_offset": 5889540957760
+      "address": "0x2BBCBBADE00",
+      "vdata_ptr_offset": 3005574385216
     },
     {
       "name": "weapon_fiveseven",
@@ -540,8 +540,8 @@
       "inaccuracy_land": 0.00019,
       "inaccuracy_move": 0.04,
       "recoil_magnitude": 25.0,
-      "address": "0x55B64690E00",
-      "vdata_ptr_offset": 5889540959752
+      "address": "0x2BBCBA09400",
+      "vdata_ptr_offset": 3005574387208
     },
     {
       "name": "weapon_fiveseven_prefab",
@@ -567,8 +567,8 @@
       "inaccuracy_land": 0.00019,
       "inaccuracy_move": 0.04,
       "recoil_magnitude": 25.0,
-      "address": "0x55B49D85000",
-      "vdata_ptr_offset": 5889540957496
+      "address": "0x2BBBCC5F600",
+      "vdata_ptr_offset": 3005574384952
     },
     {
       "name": "weapon_flashbang",
@@ -594,8 +594,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B646A6C00",
-      "vdata_ptr_offset": 5889540959128
+      "address": "0x2BBCBECF200",
+      "vdata_ptr_offset": 3005574386584
     },
     {
       "name": "weapon_flashbang_prefab",
@@ -621,8 +621,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B49D84600",
-      "vdata_ptr_offset": 5889540957520
+      "address": "0x2BBBCC5CE00",
+      "vdata_ptr_offset": 3005574384976
     },
     {
       "name": "weapon_g3sg1",
@@ -648,8 +648,8 @@
       "inaccuracy_land": 0.000262,
       "inaccuracy_move": 0.15048,
       "recoil_magnitude": 30.0,
-      "address": "0x55B64695400",
-      "vdata_ptr_offset": 5889540957904
+      "address": "0x2BBCBA0DA00",
+      "vdata_ptr_offset": 3005574385360
     },
     {
       "name": "weapon_g3sg1_prefab",
@@ -675,8 +675,8 @@
       "inaccuracy_land": 0.000262,
       "inaccuracy_move": 0.15048,
       "recoil_magnitude": 30.0,
-      "address": "0x55B4311BE00",
-      "vdata_ptr_offset": 5889540958048
+      "address": "0x2BBCBBAC000",
+      "vdata_ptr_offset": 3005574385504
     },
     {
       "name": "weapon_galilar",
@@ -702,8 +702,8 @@
       "inaccuracy_land": 0.000256,
       "inaccuracy_move": 0.12356,
       "recoil_magnitude": 21.0,
-      "address": "0x55B64695E00",
-      "vdata_ptr_offset": 5889540957736
+      "address": "0x2BBCBA0E400",
+      "vdata_ptr_offset": 3005574385192
     },
     {
       "name": "weapon_galilar_prefab",
@@ -729,8 +729,8 @@
       "inaccuracy_land": 0.000256,
       "inaccuracy_move": 0.12356,
       "recoil_magnitude": 21.0,
-      "address": "0x55B4311C800",
-      "vdata_ptr_offset": 5889540959680
+      "address": "0x2BBCBBACA00",
+      "vdata_ptr_offset": 3005574387136
     },
     {
       "name": "weapon_glock",
@@ -756,8 +756,8 @@
       "inaccuracy_land": 0.000185,
       "inaccuracy_move": 0.01,
       "recoil_magnitude": 18.0,
-      "address": "0x55B64692200",
-      "vdata_ptr_offset": 5889540956296
+      "address": "0x2BBCBA0A800",
+      "vdata_ptr_offset": 3005574383752
     },
     {
       "name": "weapon_glock_prefab",
@@ -783,8 +783,8 @@
       "inaccuracy_land": 0.000185,
       "inaccuracy_move": 0.01,
       "recoil_magnitude": 18.0,
-      "address": "0x55B5899C600",
-      "vdata_ptr_offset": 5889540959416
+      "address": "0x2BBBD333800",
+      "vdata_ptr_offset": 3005574386872
     },
     {
       "name": "weapon_hegrenade",
@@ -810,8 +810,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B646A5800",
-      "vdata_ptr_offset": 5889540961888
+      "address": "0x2BBCBECDE00",
+      "vdata_ptr_offset": 3005574389344
     },
     {
       "name": "weapon_hegrenade_prefab",
@@ -837,8 +837,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B49D85A00",
-      "vdata_ptr_offset": 5889540958768
+      "address": "0x2BBBCC5D800",
+      "vdata_ptr_offset": 3005574386224
     },
     {
       "name": "weapon_hkp2000",
@@ -864,8 +864,8 @@
       "inaccuracy_land": 0.000191,
       "inaccuracy_move": 0.013,
       "recoil_magnitude": 26.0,
-      "address": "0x55B6469EA00",
-      "vdata_ptr_offset": 5889540957472
+      "address": "0x2BBCBEC7A00",
+      "vdata_ptr_offset": 3005574384928
     },
     {
       "name": "weapon_hkp2000_prefab",
@@ -891,8 +891,8 @@
       "inaccuracy_land": 0.000191,
       "inaccuracy_move": 0.013,
       "recoil_magnitude": 26.0,
-      "address": "0x55B425ADA00",
-      "vdata_ptr_offset": 5889540960280
+      "address": "0x2BBBD335600",
+      "vdata_ptr_offset": 3005574387736
     },
     {
       "name": "weapon_incgrenade",
@@ -918,8 +918,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B646A8000",
-      "vdata_ptr_offset": 5889540962200
+      "address": "0x2BBCBEE0A00",
+      "vdata_ptr_offset": 3005574389656
     },
     {
       "name": "weapon_incgrenade_prefab",
@@ -945,8 +945,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B49D89600",
-      "vdata_ptr_offset": 5889540960064
+      "address": "0x2BBCB9C2A00",
+      "vdata_ptr_offset": 3005574387520
     },
     {
       "name": "weapon_m249",
@@ -972,8 +972,8 @@
       "inaccuracy_land": 0.000398,
       "inaccuracy_move": 0.15625,
       "recoil_magnitude": 25.0,
-      "address": "0x55B64696800",
-      "vdata_ptr_offset": 5889540958720
+      "address": "0x2BBCBA0EE00",
+      "vdata_ptr_offset": 3005574386176
     },
     {
       "name": "weapon_m249_prefab",
@@ -999,8 +999,8 @@
       "inaccuracy_land": 0.000398,
       "inaccuracy_move": 0.15625,
       "recoil_magnitude": 25.0,
-      "address": "0x55B4311D200",
-      "vdata_ptr_offset": 5889540959248
+      "address": "0x2BBCBBAD400",
+      "vdata_ptr_offset": 3005574386704
     },
     {
       "name": "weapon_m4a1",
@@ -1026,8 +1026,8 @@
       "inaccuracy_land": 0.000192,
       "inaccuracy_move": 0.13788,
       "recoil_magnitude": 23.0,
-      "address": "0x55B64697200",
-      "vdata_ptr_offset": 5889540957304
+      "address": "0x2BBCBEC0200",
+      "vdata_ptr_offset": 3005574384760
     },
     {
       "name": "weapon_m4a1_prefab",
@@ -1053,8 +1053,8 @@
       "inaccuracy_land": 0.000192,
       "inaccuracy_move": 0.13788,
       "recoil_magnitude": 23.0,
-      "address": "0x55B4311E600",
-      "vdata_ptr_offset": 5889540959200
+      "address": "0x2BBCBBAE800",
+      "vdata_ptr_offset": 3005574386656
     },
     {
       "name": "weapon_m4a1_silencer",
@@ -1080,8 +1080,8 @@
       "inaccuracy_land": 0.000197,
       "inaccuracy_move": 0.09288,
       "recoil_magnitude": 25.0,
-      "address": "0x55B64697C00",
-      "vdata_ptr_offset": 5889540959560
+      "address": "0x2BBCBEC0C00",
+      "vdata_ptr_offset": 3005574387016
     },
     {
       "name": "weapon_m4a1_silencer_prefab",
@@ -1107,8 +1107,8 @@
       "inaccuracy_land": 0.000197,
       "inaccuracy_move": 0.09288,
       "recoil_magnitude": 25.0,
-      "address": "0x55B49D8B400",
-      "vdata_ptr_offset": 5889540960400
+      "address": "0x2BBCB9C4800",
+      "vdata_ptr_offset": 3005574387856
     },
     {
       "name": "weapon_mac10",
@@ -1134,8 +1134,8 @@
       "inaccuracy_land": 0.000069,
       "inaccuracy_move": 0.01399,
       "recoil_magnitude": 18.0,
-      "address": "0x55B64698600",
-      "vdata_ptr_offset": 5889540959368
+      "address": "0x2BBCBEC1600",
+      "vdata_ptr_offset": 3005574386824
     },
     {
       "name": "weapon_mac10_prefab",
@@ -1161,8 +1161,8 @@
       "inaccuracy_land": 0.000069,
       "inaccuracy_move": 0.01399,
       "recoil_magnitude": 18.0,
-      "address": "0x55B4311F000",
-      "vdata_ptr_offset": 5889540958480
+      "address": "0x2BBCBBAF200",
+      "vdata_ptr_offset": 3005574385936
     },
     {
       "name": "weapon_mag7",
@@ -1188,8 +1188,8 @@
       "inaccuracy_land": 0.000103,
       "inaccuracy_move": 0.01599,
       "recoil_magnitude": 165.0,
-      "address": "0x55B6469B800",
-      "vdata_ptr_offset": 5889540959896
+      "address": "0x2BBCBEC4800",
+      "vdata_ptr_offset": 3005574387352
     },
     {
       "name": "weapon_mag7_prefab",
@@ -1215,8 +1215,8 @@
       "inaccuracy_land": 0.000103,
       "inaccuracy_move": 0.01599,
       "recoil_magnitude": 165.0,
-      "address": "0x55B5899DA00",
-      "vdata_ptr_offset": 5889540956992
+      "address": "0x2BBBD330600",
+      "vdata_ptr_offset": 3005574384448
     },
     {
       "name": "weapon_molotov",
@@ -1242,8 +1242,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B646A7600",
-      "vdata_ptr_offset": 5889540961672
+      "address": "0x2BBCBEE0000",
+      "vdata_ptr_offset": 3005574389128
     },
     {
       "name": "weapon_molotov_prefab",
@@ -1269,8 +1269,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B49D87800",
-      "vdata_ptr_offset": 5889540961816
+      "address": "0x2BBCB9C0C00",
+      "vdata_ptr_offset": 3005574389272
     },
     {
       "name": "weapon_mp5sd",
@@ -1296,8 +1296,8 @@
       "inaccuracy_land": 0.000115,
       "inaccuracy_move": 0.03,
       "recoil_magnitude": 16.0,
-      "address": "0x55B646A1200",
-      "vdata_ptr_offset": 5889540958216
+      "address": "0x2BBCBEC9800",
+      "vdata_ptr_offset": 3005574385672
     },
     {
       "name": "weapon_mp5sd_prefab",
@@ -1323,8 +1323,8 @@
       "inaccuracy_land": 0.000115,
       "inaccuracy_move": 0.03,
       "recoil_magnitude": 16.0,
-      "address": "0x55B58998A00",
-      "vdata_ptr_offset": 5889540957808
+      "address": "0x2BBBD339C00",
+      "vdata_ptr_offset": 3005574385264
     },
     {
       "name": "weapon_mp7",
@@ -1350,8 +1350,8 @@
       "inaccuracy_land": 0.000115,
       "inaccuracy_move": 0.01986,
       "recoil_magnitude": 16.0,
-      "address": "0x55B646A0800",
-      "vdata_ptr_offset": 5889540957424
+      "address": "0x2BBCBEC8E00",
+      "vdata_ptr_offset": 3005574384880
     },
     {
       "name": "weapon_mp7_prefab",
@@ -1377,8 +1377,8 @@
       "inaccuracy_land": 0.000115,
       "inaccuracy_move": 0.01986,
       "recoil_magnitude": 16.0,
-      "address": "0x55B588DE600",
-      "vdata_ptr_offset": 5889540959944
+      "address": "0x2BBBCC58800",
+      "vdata_ptr_offset": 3005574387400
     },
     {
       "name": "weapon_mp9",
@@ -1404,8 +1404,8 @@
       "inaccuracy_land": 0.000056,
       "inaccuracy_move": 0.02904,
       "recoil_magnitude": 21.0,
-      "address": "0x55B646A1C00",
-      "vdata_ptr_offset": 5889540956440
+      "address": "0x2BBCBECA200",
+      "vdata_ptr_offset": 3005574383896
     },
     {
       "name": "weapon_mp9_prefab",
@@ -1431,8 +1431,8 @@
       "inaccuracy_land": 0.000056,
       "inaccuracy_move": 0.02904,
       "recoil_magnitude": 21.0,
-      "address": "0x55B49D80000",
-      "vdata_ptr_offset": 5889540959152
+      "address": "0x2BBBCC59C00",
+      "vdata_ptr_offset": 3005574386608
     },
     {
       "name": "weapon_negev",
@@ -1458,8 +1458,8 @@
       "inaccuracy_land": 0.000409,
       "inaccuracy_move": 0.15914,
       "recoil_magnitude": 20.0,
-      "address": "0x55B6469C200",
-      "vdata_ptr_offset": 5889540957088
+      "address": "0x2BBCBEC5200",
+      "vdata_ptr_offset": 3005574384544
     },
     {
       "name": "weapon_negev_prefab",
@@ -1485,8 +1485,8 @@
       "inaccuracy_land": 0.000409,
       "inaccuracy_move": 0.15914,
       "recoil_magnitude": 20.0,
-      "address": "0x55B58998000",
-      "vdata_ptr_offset": 5889540960232
+      "address": "0x2BBBD332E00",
+      "vdata_ptr_offset": 3005574387688
     },
     {
       "name": "weapon_nova",
@@ -1512,8 +1512,8 @@
       "inaccuracy_land": 0.000236,
       "inaccuracy_move": 0.03675,
       "recoil_magnitude": 143.0,
-      "address": "0x55B646A2600",
-      "vdata_ptr_offset": 5889540960832
+      "address": "0x2BBCBECAC00",
+      "vdata_ptr_offset": 3005574388288
     },
     {
       "name": "weapon_nova_prefab",
@@ -1539,8 +1539,8 @@
       "inaccuracy_land": 0.000236,
       "inaccuracy_move": 0.03675,
       "recoil_magnitude": 143.0,
-      "address": "0x55B49D80A00",
-      "vdata_ptr_offset": 5889540956344
+      "address": "0x2BBBCC5C400",
+      "vdata_ptr_offset": 3005574383800
     },
     {
       "name": "weapon_p250",
@@ -1566,8 +1566,8 @@
       "inaccuracy_land": 0.00019,
       "inaccuracy_move": 0.02,
       "recoil_magnitude": 26.0,
-      "address": "0x55B646A3000",
-      "vdata_ptr_offset": 5889540958552
+      "address": "0x2BBCBECB600",
+      "vdata_ptr_offset": 3005574386008
     },
     {
       "name": "weapon_p250_prefab",
@@ -1593,8 +1593,8 @@
       "inaccuracy_land": 0.00019,
       "inaccuracy_move": 0.02,
       "recoil_magnitude": 26.0,
-      "address": "0x55B49D81400",
-      "vdata_ptr_offset": 5889540956392
+      "address": "0x2BBBCC59200",
+      "vdata_ptr_offset": 3005574383848
     },
     {
       "name": "weapon_p90",
@@ -1620,8 +1620,8 @@
       "inaccuracy_land": 0.000082,
       "inaccuracy_move": 0.031,
       "recoil_magnitude": 16.0,
-      "address": "0x55B64699000",
-      "vdata_ptr_offset": 5889540958864
+      "address": "0x2BBCBEC2000",
+      "vdata_ptr_offset": 3005574386320
     },
     {
       "name": "weapon_p90_prefab",
@@ -1647,8 +1647,8 @@
       "inaccuracy_land": 0.000082,
       "inaccuracy_move": 0.031,
       "recoil_magnitude": 16.0,
-      "address": "0x55B5899B200",
-      "vdata_ptr_offset": 5889540958624
+      "address": "0x2BBCB23C600",
+      "vdata_ptr_offset": 3005574386080
     },
     {
       "name": "weapon_revolver",
@@ -1674,8 +1674,8 @@
       "inaccuracy_land": 0.00013,
       "inaccuracy_move": 0.0065,
       "recoil_magnitude": 20.0,
-      "address": "0x55B6468F000",
-      "vdata_ptr_offset": 5889540961912
+      "address": "0x2BBCBA08000",
+      "vdata_ptr_offset": 3005574389368
     },
     {
       "name": "weapon_revolver_prefab",
@@ -1701,8 +1701,8 @@
       "inaccuracy_land": 0.00013,
       "inaccuracy_move": 0.0065,
       "recoil_magnitude": 20.0,
-      "address": "0x55B49D8D200",
-      "vdata_ptr_offset": 5889540960040
+      "address": "0x2BBCB9C6600",
+      "vdata_ptr_offset": 3005574387496
     },
     {
       "name": "weapon_sawedoff",
@@ -1728,8 +1728,8 @@
       "inaccuracy_land": 0.000108,
       "inaccuracy_move": 0.0168,
       "recoil_magnitude": 143.0,
-      "address": "0x55B6469CC00",
-      "vdata_ptr_offset": 5889540957952
+      "address": "0x2BBCBEC5C00",
+      "vdata_ptr_offset": 3005574385408
     },
     {
       "name": "weapon_sawedoff_prefab",
@@ -1755,8 +1755,8 @@
       "inaccuracy_land": 0.000108,
       "inaccuracy_move": 0.0168,
       "recoil_magnitude": 143.0,
-      "address": "0x55B5899EE00",
-      "vdata_ptr_offset": 5889540962296
+      "address": "0x2BBBD332400",
+      "vdata_ptr_offset": 3005574389752
     },
     {
       "name": "weapon_scar20",
@@ -1782,8 +1782,8 @@
       "inaccuracy_land": 0.000262,
       "inaccuracy_move": 0.15048,
       "recoil_magnitude": 31.0,
-      "address": "0x55B646A3A00",
-      "vdata_ptr_offset": 5889540957544
+      "address": "0x2BBCBECC000",
+      "vdata_ptr_offset": 3005574385000
     },
     {
       "name": "weapon_scar20_prefab",
@@ -1809,8 +1809,8 @@
       "inaccuracy_land": 0.000262,
       "inaccuracy_move": 0.15048,
       "recoil_magnitude": 31.0,
-      "address": "0x55B49D81E00",
-      "vdata_ptr_offset": 5889540961288
+      "address": "0x2BBBCC5EC00",
+      "vdata_ptr_offset": 3005574388744
     },
     {
       "name": "weapon_sg556",
@@ -1836,8 +1836,8 @@
       "inaccuracy_land": 0.000188,
       "inaccuracy_move": 0.13601,
       "recoil_magnitude": 28.0,
-      "address": "0x55B646A4400",
-      "vdata_ptr_offset": 5889540958408
+      "address": "0x2BBCBECCA00",
+      "vdata_ptr_offset": 3005574385864
     },
     {
       "name": "weapon_sg556_prefab",
@@ -1863,8 +1863,8 @@
       "inaccuracy_land": 0.000188,
       "inaccuracy_move": 0.13601,
       "recoil_magnitude": 28.0,
-      "address": "0x55B49D82800",
-      "vdata_ptr_offset": 5889540961336
+      "address": "0x2BBBCC57E00",
+      "vdata_ptr_offset": 3005574388792
     },
     {
       "name": "weapon_smokegrenade",
@@ -1890,8 +1890,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B646A6200",
-      "vdata_ptr_offset": 5889540957328
+      "address": "0x2BBCBECE800",
+      "vdata_ptr_offset": 3005574384784
     },
     {
       "name": "weapon_smokegrenade_prefab",
@@ -1917,8 +1917,8 @@
       "inaccuracy_land": 0.0,
       "inaccuracy_move": 0.0,
       "recoil_magnitude": 0.0,
-      "address": "0x55B49D86E00",
-      "vdata_ptr_offset": 5889540959536
+      "address": "0x2BBCB9C0200",
+      "vdata_ptr_offset": 3005574386992
     },
     {
       "name": "weapon_ssg08",
@@ -1944,8 +1944,8 @@
       "inaccuracy_land": 0.000215,
       "inaccuracy_move": 0.12345,
       "recoil_magnitude": 33.0,
-      "address": "0x55B646A4E00",
-      "vdata_ptr_offset": 5889540956488
+      "address": "0x2BBCBECD400",
+      "vdata_ptr_offset": 3005574383944
     },
     {
       "name": "weapon_ssg08_prefab",
@@ -1971,8 +1971,8 @@
       "inaccuracy_land": 0.000215,
       "inaccuracy_move": 0.12345,
       "recoil_magnitude": 33.0,
-      "address": "0x55B49D83200",
-      "vdata_ptr_offset": 5889540960208
+      "address": "0x2BBBCC5E200",
+      "vdata_ptr_offset": 3005574387664
     },
     {
       "name": "weapon_taser",
@@ -1998,8 +1998,8 @@
       "inaccuracy_land": 0.0001,
       "inaccuracy_move": 0.013,
       "recoil_magnitude": 0.0,
-      "address": "0x55B6469E000",
-      "vdata_ptr_offset": 5889540959728
+      "address": "0x2BBCBEC7000",
+      "vdata_ptr_offset": 3005574387184
     },
     {
       "name": "weapon_taser_prefab",
@@ -2025,8 +2025,8 @@
       "inaccuracy_land": 0.0001,
       "inaccuracy_move": 0.013,
       "recoil_magnitude": 0.0,
-      "address": "0x55B425A6C00",
-      "vdata_ptr_offset": 5889540957112
+      "address": "0x2BBBD339200",
+      "vdata_ptr_offset": 3005574384568
     },
     {
       "name": "weapon_tec9",
@@ -2052,8 +2052,8 @@
       "inaccuracy_land": 0.000211,
       "inaccuracy_move": 0.00381,
       "recoil_magnitude": 23.0,
-      "address": "0x55B6469D600",
-      "vdata_ptr_offset": 5889540961240
+      "address": "0x2BBCBEC6600",
+      "vdata_ptr_offset": 3005574388696
     },
     {
       "name": "weapon_tec9_prefab",
@@ -2079,8 +2079,8 @@
       "inaccuracy_land": 0.000211,
       "inaccuracy_move": 0.00381,
       "recoil_magnitude": 23.0,
-      "address": "0x55B425AD000",
-      "vdata_ptr_offset": 5889540956896
+      "address": "0x2BBBD334C00",
+      "vdata_ptr_offset": 3005574384352
     },
     {
       "name": "weapon_ump45",
@@ -2106,8 +2106,8 @@
       "inaccuracy_land": 0.000085,
       "inaccuracy_move": 0.02876,
       "recoil_magnitude": 23.0,
-      "address": "0x55B64699A00",
-      "vdata_ptr_offset": 5889540961840
+      "address": "0x2BBCBEC2A00",
+      "vdata_ptr_offset": 3005574389296
     },
     {
       "name": "weapon_ump45_prefab",
@@ -2133,8 +2133,8 @@
       "inaccuracy_land": 0.000085,
       "inaccuracy_move": 0.02876,
       "recoil_magnitude": 23.0,
-      "address": "0x55B49D88200",
-      "vdata_ptr_offset": 5889540956248
+      "address": "0x2BBCB9C1600",
+      "vdata_ptr_offset": 3005574383704
     },
     {
       "name": "weapon_usp_silencer",
@@ -2160,8 +2160,8 @@
       "inaccuracy_land": 0.000191,
       "inaccuracy_move": 0.01387,
       "recoil_magnitude": 29.0,
-      "address": "0x55B6469F400",
-      "vdata_ptr_offset": 5889540960592
+      "address": "0x2BBCBEC8400",
+      "vdata_ptr_offset": 3005574388048
     },
     {
       "name": "weapon_usp_silencer_prefab",
@@ -2187,8 +2187,8 @@
       "inaccuracy_land": 0.000191,
       "inaccuracy_move": 0.01387,
       "recoil_magnitude": 29.0,
-      "address": "0x55B49D8BE00",
-      "vdata_ptr_offset": 5889540959872
+      "address": "0x2BBCB9C5200",
+      "vdata_ptr_offset": 3005574387328
     },
     {
       "name": "weapon_xm1014",
@@ -2214,8 +2214,8 @@
       "inaccuracy_land": 0.000232,
       "inaccuracy_move": 0.03603,
       "recoil_magnitude": 80.0,
-      "address": "0x55B6469A400",
-      "vdata_ptr_offset": 5889540961984
+      "address": "0x2BBCBEC3400",
+      "vdata_ptr_offset": 3005574389440
     },
     {
       "name": "weapon_xm1014_prefab",
@@ -2241,8 +2241,8 @@
       "inaccuracy_land": 0.000232,
       "inaccuracy_move": 0.03603,
       "recoil_magnitude": 80.0,
-      "address": "0x55B58996200",
-      "vdata_ptr_offset": 5889540957928
+      "address": "0x2BBBD334200",
+      "vdata_ptr_offset": 3005574385384
     }
   ]
 }
