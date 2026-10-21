@@ -913,12 +913,97 @@ body::after {
 .side-tab.active .cnt { border-color: var(--accent-line); }
 
 .main-head { box-shadow: 0 1px 0 color-mix(in srgb, var(--line) 70%, transparent); }
-.global-search input {
-  height: 34px; width: 260px; border-radius: 999px;
-  background: var(--panel2); font-size: 12.5px;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+.global-search {
+  position: relative; z-index: 50;
 }
-.global-search input:focus { width: 320px; box-shadow: 0 0 0 3px var(--accent-soft); }
+.global-search input {
+  height: 38px; width: 300px; border-radius: 12px;
+  background: var(--panel2); font-size: 13px; font-weight: 500;
+  padding: 0 72px 0 38px; border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+  transition: width .2s ease, border-color .15s, box-shadow .15s, background .15s;
+}
+.global-search input:focus {
+  width: 380px; border-color: var(--accent-line);
+  background: var(--panel3);
+  box-shadow: 0 0 0 3px var(--accent-soft), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.global-search input[type="search"]::-webkit-search-cancel-button,
+.global-search input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+.global-search .gs-icon {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--ink-faint); pointer-events: none; z-index: 1;
+}
+.global-search:focus-within .gs-icon { color: var(--accent); }
+.global-search .kbd {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--ink-faint); font-size: 10px; font-family: var(--mono);
+  border: 1px solid var(--line); border-radius: 7px; padding: 2px 6px;
+  background: var(--panel); letter-spacing: .02em; pointer-events: none;
+}
+.global-search:focus-within .kbd,
+.global-search.has-query .kbd { display: none; }
+.gs-clear {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; border: none; border-radius: 7px;
+  background: var(--panel3); color: var(--ink-dim); cursor: pointer;
+  font-size: 14px; line-height: 1; display: grid; place-items: center;
+  z-index: 2; transition: background .12s, color .12s;
+}
+.gs-clear:hover { background: var(--accent-soft); color: var(--accent); }
+.gs-drop {
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px);
+  min-width: 420px; max-height: min(62vh, 480px); overflow-y: auto;
+  background: var(--panel-solid); border: 1px solid var(--line2);
+  border-radius: 14px; box-shadow: var(--shadow), 0 0 0 1px rgba(255,255,255,.03) inset;
+  padding: 6px; z-index: 80;
+  animation: fadeInScale .16s ease both;
+}
+.gs-drop[hidden] { display: none !important; }
+.gs-sec {
+  padding: 8px 10px 4px; font-size: 10px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint);
+}
+.gs-hit {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 9px 10px; border: none; border-radius: 10px;
+  background: none; color: var(--ink); cursor: pointer; text-align: left;
+  font-family: var(--sans); transition: background .1s;
+}
+.gs-hit:hover, .gs-hit.active {
+  background: var(--accent-soft);
+}
+.gs-hit .gs-title {
+  flex: 1; min-width: 0; font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gs-hit .gs-meta {
+  flex-shrink: 0; font-size: 10.5px; color: var(--ink-faint);
+  max-width: 42%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gs-hit .gs-tag {
+  flex-shrink: 0; font-size: 9.5px; font-weight: 700; letter-spacing: .06em;
+  text-transform: uppercase; padding: 2px 7px; border-radius: 999px;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line);
+}
+.gs-empty, .gs-foot {
+  padding: 14px 12px; font-size: 12px; color: var(--ink-faint); text-align: center;
+}
+.gs-foot {
+  padding: 8px 10px 6px; border-top: 1px solid var(--line); margin-top: 4px;
+  display: flex; justify-content: space-between; gap: 8px; font-size: 10.5px;
+}
+.gs-foot kbd {
+  height: 18px; padding: 0 5px; font-size: 10px;
+}
+.sidebar-search input {
+  height: 36px !important; border-radius: 10px !important; font-size: 12.5px !important;
+}
+@media (max-width: 860px) {
+  .global-search input { width: 160px; }
+  .global-search input:focus { width: 220px; }
+  .gs-drop { min-width: 0; left: auto; right: 0; width: min(92vw, 360px); }
+}
 .theme-toggle, .nav-burger, .brand-icon {
   border-radius: 10px; transition: transform .18s ease, color .15s, border-color .15s, background .15s;
 }
@@ -1064,10 +1149,12 @@ table.list tbody tr:nth-child(even):not(:hover) td { background: rgba(255,255,25
       <h1 id="page-title">Overview</h1>
       <span class="head-sub" id="page-sub"></span>
       <span class="spacer"></span>
-      <div class="global-search">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="gsearch" type="text" placeholder="Search all sections…  ⌘K" autocomplete="off">
+      <div class="global-search" id="gsearch-wrap">
+        <svg class="gs-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="gsearch" type="search" placeholder="Search patterns, offsets, classes…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gsearch-drop">
+        <button type="button" class="gs-clear" id="gsearch-clear" aria-label="Clear search" hidden>×</button>
         <span class="kbd">Ctrl K</span>
+        <div class="gs-drop" id="gsearch-drop" role="listbox" hidden></div>
       </div>
       <button class="theme-toggle" id="theme-toggle" title="Toggle dark / light theme" aria-label="Toggle theme"></button>
     </div>
@@ -1445,19 +1532,175 @@ function searchGroups() {
   return g;
 }
 
-// Auto-switch: when the query matches nothing in the current section, jump to
-// the first section (in nav order) that has a match. Keeps the query intact.
-function autoSwitch(q) {
-  const g = searchGroups();
-  const has = tab => (g[tab] || []).some(t => fuzzyMatch(q, t));
-  const current = g[state.tab];
-  if (current && has(state.tab)) return;
-  const hit = TABS.map(t => t.id).find(id => id !== state.tab && g[id] && has(id));
+const TAB_LABEL = Object.fromEntries(TABS.map(t => [t.id, t.label]));
+
+/* Global search dropdown — results appear under the input; navigate only on select. */
+let gsHits = [];
+let gsActive = -1;
+
+function collectSearchHits(q, limit = 24) {
+  q = String(q || '').trim();
+  if (q.length < 1) return [];
+  const out = [];
+  const push = (hit) => {
+    if (out.length >= limit) return false;
+    out.push(hit);
+    return true;
+  };
+  const want = (hay) => fuzzyMatch(q, hay);
+  const room = () => out.length < limit;
+
+  if (room()) for (const p of (patternsList || [])) {
+    if (!want(`${p.name} ${p.module} ${(p.aliases || []).join(' ')}`)) continue;
+    if (!push({ tab: 'signatures', title: p.name, meta: p.module, tag: 'pattern', patternDetail: p.name, item: p.module })) break;
+  }
+  if (room()) for (const r of offsetsAllRows()) {
+    if (!want(`${r.name} ${r.module}`)) continue;
+    if (!push({ tab: 'offsets', title: r.name, meta: r.module, tag: 'offset', query: r.name, item: r.module })) break;
+  }
+  if (room()) for (const [m, values] of Object.entries(BT || {})) {
+    for (const n of Object.keys(values || {})) {
+      if (!want(`${n} ${m}`)) continue;
+      if (!push({ tab: 'buttons', title: n, meta: m, tag: 'button', query: n, item: m })) return out;
+    }
+  }
+  if (room()) for (const [m, d] of Object.entries(SC || {})) {
+    for (const c of (d.classes || [])) {
+      if (!want(`${c.name} ${m}`)) continue;
+      if (!push({ tab: 'classes', title: c.name, meta: m, tag: 'class', query: c.name, item: m })) return out;
+    }
+  }
+  if (room()) for (const c of [...(CV.convars || []), ...(CV.commands || [])]) {
+    if (!want(`${c.name} ${c.description || ''}`)) continue;
+    if (!push({ tab: 'convars', title: c.name, meta: c.value ?? 'cmd', tag: 'convar', query: c.name })) break;
+  }
+  if (room()) for (const [m, msgs] of Object.entries(PB || {})) {
+    for (const n of Object.keys(msgs || {})) {
+      if (!want(`${n} ${m}`)) continue;
+      if (!push({ tab: 'netmessages', title: n, meta: m, tag: 'net', query: n, item: m })) return out;
+    }
+  }
+  if (room()) for (const w of (WP?.weapons || [])) {
+    if (!want(`${w.name} ${weaponTypeLabel(w.weapon_type)}`)) continue;
+    if (!push({ tab: 'weapons', title: w.name.replace(/^weapon_/, ''), meta: weaponTypeLabel(w.weapon_type), tag: 'weapon', query: w.name, item: w.name })) break;
+  }
+  if (room()) for (const ev of (GE.events || [])) {
+    if (!want(ev.name)) continue;
+    if (!push({ tab: 'gameevents', title: ev.name, meta: `${(ev.fields || []).length} fields`, tag: 'event', query: ev.name })) break;
+  }
+  if (room()) for (const ent of entityRows()) {
+    if (!want(`${ent.classname} ${entityKind(ent.classname)}`)) continue;
+    if (!push({ tab: 'entities', title: ent.classname, meta: entityKind(ent.classname), tag: 'entity', query: ent.classname, item: ent.classname })) break;
+  }
+  if (room()) for (const s of (EG.structs || [])) {
+    if (!want(`${s.name} ${s.module || ''} ${s.desc || ''}`)) continue;
+    if (!push({ tab: 'engine', title: s.name, meta: s.module || 'engine', tag: 'engine', query: s.name })) break;
+  }
+  if (room() && VT_INDEX) for (const it of VT_INDEX) {
+    if (!want(it.hay || `${it.cls} ${it.mod}`)) continue;
+    if (!push({ tab: it.syn ? 'vtsec' : 'vtables', title: it.cls, meta: it.mod, tag: it.syn ? 'vtable' : 'iface', query: it.cls, item: it.syn ? it.mod : `${it.mod}::${it.cls}` })) break;
+  }
+  if (room()) for (const [mname, m] of Object.entries(FN.modules || {})) {
+    for (const f of (m.functions || [])) {
+      if (!f.n || !want(`${f.n} ${mname}`)) continue;
+      if (!push({ tab: 'functions', title: f.n, meta: `${mname} · ${hex(f.r)}`, tag: 'fn', query: f.n, item: mname })) return out;
+    }
+  }
+  return out;
+}
+
+function hideSearchDrop() {
+  const drop = document.getElementById('gsearch-drop');
+  const input = document.getElementById('gsearch');
+  if (drop) { drop.hidden = true; drop.innerHTML = ''; }
+  if (input) input.setAttribute('aria-expanded', 'false');
+  gsHits = []; gsActive = -1;
+}
+
+function renderSearchDrop(q) {
+  const drop = document.getElementById('gsearch-drop');
+  const input = document.getElementById('gsearch');
+  const wrap = document.getElementById('gsearch-wrap');
+  const clear = document.getElementById('gsearch-clear');
+  if (!drop || !input) return;
+  const query = String(q || '').trim();
+  if (wrap) wrap.classList.toggle('has-query', !!query);
+  if (clear) clear.hidden = !query;
+  if (query.length < 1) { hideSearchDrop(); return; }
+
+  gsHits = collectSearchHits(query, 28);
+  gsActive = gsHits.length ? 0 : -1;
+
+  if (!gsHits.length) {
+    drop.innerHTML = `<div class="gs-empty">No results for “${esc(query)}”</div>
+      <div class="gs-foot"><span>Try another term</span><span><kbd>Esc</kbd> close</span></div>`;
+    drop.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    return;
+  }
+
+  const groups = new Map();
+  for (let i = 0; i < gsHits.length; i++) {
+    const h = gsHits[i];
+    const key = h.tab;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({ h, i });
+  }
+  let html = '';
+  for (const [tab, rows] of groups) {
+    html += `<div class="gs-sec">${esc(TAB_LABEL[tab] || tab)}</div>`;
+    for (const { h, i } of rows) {
+      html += `<button type="button" class="gs-hit${i === gsActive ? ' active' : ''}" role="option" data-gs="${i}">
+        <span class="gs-tag">${esc(h.tag)}</span>
+        <span class="gs-title">${esc(h.title)}</span>
+        <span class="gs-meta">${esc(h.meta || '')}</span>
+      </button>`;
+    }
+  }
+  html += `<div class="gs-foot"><span>${gsHits.length} result${gsHits.length === 1 ? '' : 's'}</span><span><kbd>↑↓</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd></span></div>`;
+  drop.innerHTML = html;
+  drop.hidden = false;
+  input.setAttribute('aria-expanded', 'true');
+  drop.querySelectorAll('[data-gs]').forEach(el => {
+    el.addEventListener('mousedown', e => { e.preventDefault(); goSearchHit(Number(el.dataset.gs)); });
+  });
+}
+
+function setGsActive(i) {
+  if (!gsHits.length) return;
+  gsActive = (i + gsHits.length) % gsHits.length;
+  const drop = document.getElementById('gsearch-drop');
+  if (!drop) return;
+  drop.querySelectorAll('.gs-hit').forEach((el, idx) => {
+    el.classList.toggle('active', Number(el.dataset.gs) === gsActive);
+    if (Number(el.dataset.gs) === gsActive) el.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+function goSearchHit(idx) {
+  const hit = gsHits[idx];
   if (!hit) return;
-  state.tab = hit; state.item = null; state.itemQ = ''; state.subtab = null; state.resolve = 'all';
-  state.page = 1; state.patternDetail = null;
+  hideSearchDrop();
+  state.tab = hit.tab;
+  state.item = hit.item ?? null;
+  state.subtab = null;
+  state.resolve = 'all';
+  state.page = 1;
+  state.patternDetail = hit.patternDetail || null;
+  state.q = hit.query || hit.title || '';
+  state.vtFilter = hit.tab === 'vtsec' || hit.tab === 'vtables' ? (hit.query || hit.title || '') : state.vtFilter;
+  const g = document.getElementById('gsearch');
+  if (g) g.value = hit.title;
+  const wrap = document.getElementById('gsearch-wrap');
+  const clear = document.getElementById('gsearch-clear');
+  if (wrap) wrap.classList.add('has-query');
+  if (clear) clear.hidden = false;
   document.getElementById('items-search').value = '';
-  renderSideTabs(); renderItems();
+  state.itemQ = '';
+  renderSideTabs(); renderItems(); renderMain();
+  if (hit.tab === 'vtsec' || hit.tab === 'vtables') ensureVTables();
+  if (hit.tab === 'functions') ensureFunctions();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function tabCount(id) {
@@ -3727,26 +3970,59 @@ function mountTilt(root) {
     if (e.key === 'Home' && t !== 'INPUT' && t !== 'TEXTAREA') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   });
 })();
-/* ---------- search ---------- */
-document.getElementById('gsearch').addEventListener('input', e => {
-  state.q = e.target.value; state.page = 1;
-  if (state.q.trim().length >= 2) autoSwitch(state.q);
-  if (window.requestAnimationFrame) requestAnimationFrame(renderMain); else renderMain();
-  setTimeout(() => ensureVTables(), 400); // warm the 32.1 MB vtables index in the background
-});
+/* ---------- search (dropdown under input — no auto-jump) ---------- */
+(() => {
+  const input = document.getElementById('gsearch');
+  const clear = document.getElementById('gsearch-clear');
+  let timer = 0;
+  input.addEventListener('input', e => {
+    const q = e.target.value;
+    clearTimeout(timer);
+    timer = setTimeout(() => renderSearchDrop(q), 60);
+  });
+  input.addEventListener('focus', () => {
+    if (input.value.trim()) renderSearchDrop(input.value);
+  });
+  input.addEventListener('keydown', e => {
+    const drop = document.getElementById('gsearch-drop');
+    const open = drop && !drop.hidden;
+    if (e.key === 'ArrowDown' && open) { e.preventDefault(); setGsActive(gsActive + 1); }
+    else if (e.key === 'ArrowUp' && open) { e.preventDefault(); setGsActive(gsActive - 1); }
+    else if (e.key === 'Enter' && open && gsActive >= 0) { e.preventDefault(); goSearchHit(gsActive); }
+    else if (e.key === 'Escape') {
+      if (open) { e.preventDefault(); hideSearchDrop(); }
+      else if (input.value) { input.value = ''; hideSearchDrop(); }
+    }
+  });
+  clear.addEventListener('click', () => {
+    input.value = ''; hideSearchDrop(); input.focus();
+  });
+  document.addEventListener('mousedown', e => {
+    const wrap = document.getElementById('gsearch-wrap');
+    if (wrap && !wrap.contains(e.target)) hideSearchDrop();
+  });
+})();
 document.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); document.getElementById('gsearch').focus(); }
-  if (e.key === '/' && document.activeElement !== document.getElementById('gsearch') && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); document.getElementById('gsearch').focus(); }
-  // Ctrl+/ = keyboard shortcuts modal
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    const g = document.getElementById('gsearch');
+    g.focus(); g.select();
+    if (g.value.trim()) renderSearchDrop(g.value);
+  }
+  if (e.key === '/' && document.activeElement !== document.getElementById('gsearch') && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+    e.preventDefault();
+    document.getElementById('gsearch').focus();
+  }
   if ((e.ctrlKey || e.metaKey) && e.key === '/') {
     e.preventDefault();
     toggleShortcutsModal();
   }
-  // Escape closes modal + clears focus
   if (e.key === 'Escape') {
+    const drop = document.getElementById('gsearch-drop');
+    if (drop && !drop.hidden) { hideSearchDrop(); return; }
     const modal = document.getElementById('shortcuts-modal');
     if (modal && modal.style.display !== 'none') { modal.style.display = 'none'; return; }
-    document.activeElement.blur();
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
 });
 
@@ -3765,7 +4041,8 @@ function toggleShortcutsModal() {
       </div>
       <table style="width:100%;border-collapse:collapse;font-size:13px">
         <tr><td style="padding:6px 0;color:var(--ink-dim)">Global search</td><td style="text-align:right"><kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>/</kbd></td></tr>
-        <tr><td style="padding:6px 0;color:var(--ink-dim)">Search filter</td><td style="text-align:right"><kbd>type in sidebar</kbd></td></tr>
+        <tr><td style="padding:6px 0;color:var(--ink-dim)">Navigate results</td><td style="text-align:right"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd></td></tr>
+        <tr><td style="padding:6px 0;color:var(--ink-dim)">Filter modules</td><td style="text-align:right"><kbd>sidebar search</kbd></td></tr>
         <tr><td style="padding:6px 0;color:var(--ink-dim)">Shortcuts</td><td style="text-align:right"><kbd>Ctrl</kbd> + <kbd>/</kbd></td></tr>
         <tr><td style="padding:6px 0;color:var(--ink-dim)">Clear focus / close</td><td style="text-align:right"><kbd>Esc</kbd></td></tr>
         <tr><td style="padding:6px 0;color:var(--ink-dim)">Copy RVA</td><td style="text-align:right"><kbd>click</kbd> copy btn</td></tr>
