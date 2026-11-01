@@ -1334,8 +1334,10 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "GetWeaponInAccuracyRecoveryTime",
         module: "client.dll",
-        needle: "E8 ? ? ? ? F3 0F 10 B7 ? ? ? ? F3 0F 5E F8",
-        resolve: REL32_1,
+        // 2026-11-01: the E8-prefixed call-site form is gone; needle is now the callee
+        // prologue itself (old 0x80D700 -> 0x80E5C0, confirmed via call @0x829624).
+        needle: "48 89 5C 24 08 57 48 83 EC 30 48 8B D9 E8 ?? ?? ?? ?? 48 8B F8 48 85 C0 75 13 F3 0F 10 05 ?? ?? ?? ?? 48 8B 5C 24 40 48 83 C4 30 5F C3",
+        resolve: NONE,
         extra_off: 0,
         prototype: "__m128 __fastcall sub_180796600(__int64 a1)",
     },
@@ -3966,15 +3968,21 @@ Pattern {
 Pattern {
         name: "pSoundChannels",
         module: "soundsystem.dll",
-        needle: "48 8B 15 ? ? ? ? 85 C9 78",
-        resolve: ResolveKind::RipRel { rel_off: 3 },
+        // 2026-11-01: old read-site form gone; needle walks the channel-register function,
+        // whose `mov rax,[rip+channels]` sits at needle index 35 -> 0x5CA728 (29 refs).
+        needle: "40 53 55 56 48 83 EC ?? 80 B9 C0 04 00 00 ?? 49 8B E8 8B F2 48 8B D9 75 17 C6 81 C0 04 00 00 ?? 48 8B 05 ?? ?? ?? ?? 8B 49 30",
+        resolve: ResolveKind::RipRel { rel_off: 35 },
         extra_off: 0,
         prototype: "",
     },
     Pattern {
         name: "pSoundSystem",
         module: "soundsystem.dll",
-        needle: "48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 83 EC 28 48 89 15 ? ? ? ? 4C 89 05 ? ? ? ?",
+        // 2026-11-01: the old getter+setter pair was split (the 2-store setter is gone module-wide).
+        // Re-anchored by the singleton profile: same standalone `lea rax,[&g]; ret` epilogue,
+        // 21 pointer reads + 22 address-takes, and .data shift -0x2FB0 vs pSoundChannels -0x3000
+        // (old 0x535350 -> 0x5323A0). Consumers call it via vtable (`mov rax,[g]; call [rax+0x90]`).
+        needle: "48 8D 05 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 20 57 48 81 EC 80 00 00 00",
         resolve: RIPREL_3,
         extra_off: 0,
         prototype: "__int64 (__fastcall ***sub_18005D880())()",
@@ -3982,7 +3990,7 @@ Pattern {
     Pattern {
         name: "SomeUtlSymbolFunc",
         module: "soundsystem.dll",
-        needle: "48 89 74 24 18 57 48 83 EC 20 48 63 F2 48 8B F9 3B 71 30",
+        needle: "48 89 74 24 18 57 48 83 EC 20 48 63 F2 48 8B F9 3B 71 68 0F 83 ?? ?? ?? ?? 48 89 5C 24 30 48 8D 59 78",
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall sub_1800B0740(__int64 a1, unsigned int a2)",
@@ -4174,7 +4182,9 @@ Pattern {
     Pattern {
         name: "C_EconItemView_GetBasePlayerWeaponVData",
         module: "client.dll",
-        needle: "48 81 EC ? ? ? ? 48 85 C9 75 ? 33 C0 48 81 C4 ? ? ? ? C3 48 89 9C 24",
+        // 2026-11-01: the guard now tests a schema global in rax (not rcx) and early-outs
+        // with -1; 0x108 frame + `mov [rsp+0x110],rbx` tail are unchanged -> n=1 @0xFB7F70.
+        needle: "48 81 EC 08 01 00 00 48 8B 05 ?? ?? ?? ?? 48 85 C0 75 0D B8 FF FF FF FF 48 81 C4 08 01 00 00 C3 48 89 9C 24 10 01 00 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall sub_180791CC0(__int64 a1)",
@@ -4388,7 +4398,7 @@ Pattern {
 Pattern {
         name: "filesystem_close",
         module: "filesystem_stdio.dll",
-        needle: "48 89 54 24 10 53 55 57 48 81 EC A0 00 00 00 48 8D 05 ?? ?? ?? ?? 48 C7 44 24 48 94 0D 00 00 48 89 44 24 40 4C 8D 44 24",
+        needle: "48 89 54 24 10 53 55 57 48 81 EC A0 00 00 00 48 8D 05 ?? ?? ?? ?? 48 C7 44 24 48 ?? ?? ?? ?? 48 89 44 24 40 4C 8D 44 24 60 0F 10 44 24 40 48 8D 05 ?? ?? ?? ?? 48 8B FA 48 89 44 24 50 48 8D 15",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5241,7 +5251,8 @@ Pattern {
     Pattern {
         name: "inventory_destroy",
         module: "client.dll",
-        needle: "85 D2 0F 88 ?? ?? ?? ?? 48 89 5C 24",
+        // 2026-11-01: extended past the 2nd incidental .text hit -> n=1 @0xEC4840.
+        needle: "85 D2 0F 88 ?? ?? ?? ?? 48 89 5C 24 20 57 48 83 EC 20 48 63 FA 48 8B D9",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5434,7 +5445,9 @@ Pattern {
     Pattern {
         name: "GetSessionSettings",
         module: "client.dll",
-        needle: "48 89 5C 24 ?? 55 48 8B EC 48 83 EC 30 48 8D 05 3C 3F FB FF",
+        // 2026-11-01: three structurally identical wrappers exist (0xFDA8E0 / 0x1097C60 /
+        // 0x1098C80); neighbours shifted +0x8FE0, which selects 0xFDA8E0 -> leading lea pinned.
+        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 1C 3E FB FF 33 DB 48 89 45 F0 4C 8D 05 ?? ?? ?? ?? 89 5D F8 48 8D 55 F0",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5973,11 +5986,10 @@ Pattern {
     Pattern {
         name: "GetPlayerMVPs",
         module: "client.dll",
-        // current DLLs (python scan, 2026-10-08 build): script-binding registrar
-        // lea rcx "GetPlayerMVPs" @0xFCE998; fn ptr lea rax,[rip-0x233f5] @0xFCE97E
-        // -> 0xFAB590 (old 0xFABA80 gone, delta -0x4F0); needle pinned new IAT disp,
-        // n=1 @0xFAB590.
-        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 D0 C6 AF 00 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ??",
+        // 2026-11-01 build: script-binding registrar, lea rcx "GetPlayerMVPs" @0x1CF6210
+        // (xref @0xFD7E68, fn ptr lea @0xFD7E4E) -> 0xFB49E0. 22 sibling bindings share the
+        // skeleton, so the IAT disp is pinned -> n=1 @0xFB49E0.
+        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 88 C4 AF 00 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ??",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6082,7 +6094,9 @@ Pattern {
     Pattern {
         name: "TraceBullet",
         module: "server.dll",
-        needle: "50 48 8B CF 48 89 5C 24 20 E8 ? ? ? ? F3 41 0F 10 56 FC 48 8D 4D D0 48 8B 7D 80 48 8B D6 0F 5A D2 E8 ? ? ? ? 41 B9 01 00 00 00",
+        // 2026-11-01: identical skeleton, rotates (movss r14-4 -> r15-4, rbp-0x30 -> rbp+0x20,
+        // mov rdi,[rbp-0x80] -> [rsp+0x58], mov rdx,rsi -> mov rdx,r14) -> n=1 @0x229D22.
+        needle: "50 48 8B CF 48 89 5C 24 20 E8 ?? ?? ?? ?? F3 41 0F 10 57 FC 48 8D 4D 20 48 8B 7C 24 58 49 8B D6 0F 5A D2 E8 ?? ?? ?? ?? 41 B9 01 00 00 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6604,7 +6618,7 @@ Pattern {
     Pattern {
         name: "AddSearchPath",
         module: "filesystem_stdio.dll",
-        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 40 8B 44 24 78 41 8B F9 8B 5C 24 70 49 8B F0 89 44 24 30 48 8B EA",
+        needle: "48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC 50 8B 84 24 98 00 00 00 41 8B E9 8B BC 24 90 00 00 00 4D 8B F0 89 44 24 30 4C 8B FA 89 7C 24 28 4C 8B E1",
         resolve: NONE,
         extra_off: 0,
         prototype: "void*(__fastcall*)(void* fs, const char* path, const char* pathID, int addType, int priority, int flags)",
@@ -6622,10 +6636,10 @@ Pattern {
     Pattern {
         name: "GetBonePositionInPanelSpace",
         module: "client.dll",
-        // current DLLs (python scan, 2026-10-08 build): n=1 @0xE3DA40 (old 0xE3DF40, delta -0x500).
-        // sibling 0xE3E950 diverges only at movss float disp -> disp pinned (EC DE E8 00),
-        // callee call tail E8 8E C7 (old 5E C3 stale). Sibling GetPositionInPanelSpace n=1 @0xE3EA70.
-        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D ?? ?? ?? ?? 48 8B F1 0F 28 D1 48 8D 4C 24 60 49 8B E8 48 8B FA E8 AE",
+        // 2026-11-01 build: n=1 @0xE42EC0 (old 0xE3DA40, delta +0xF480; twin +0xF10,
+        // twin -> sibling +0x120 keeps GetPositionInPanelSpace @0xE43EF0). The twin differs
+        // only at the movss float load, so that disp stays pinned (7C 30 E9 00).
+        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D 7C 30 E9 00 48 8B F1 0F 28 D1 48 8D 4C 24 60 49 8B E8 48 8B FA",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6861,7 +6875,9 @@ Pattern {
     Pattern {
         name: "C_CSWeaponBase_GetRecoilOffset",
         module: "client.dll",
-        needle: "44 89 44 24 18 55 57 41 55 41 56",
+        // 2026-11-01 build: shares the function resolved by weapon_get_recoil_offset
+        // (old 0x7CD820 -> 0x7CE760); needle is that prologue, n=1.
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 20 57 48 83 EC 20 48 8B D9 49 63 E8 48 8B CA 41 8B F1 E8 ?? ?? ?? ?? 48 8B C8 48 8B 10 FF 92 80 00 00 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "_DWORD *__fastcall C_CSWeaponBase_GetRecoilOffset(__int64 a1, __int64 a2, int a3, char a4, _DWORD *a5, _DWORD *a6)",
@@ -7518,7 +7534,9 @@ Pattern {
     Pattern {
         name: "pWeaponRecoilTable",
         module: "client.dll",
-        needle: "4C 8D 05 ? ? ? ? 66 89 3B",
+        // 2026-11-01 build: same global as weapon_recoil_data (0x2215728 -> 0x221D668);
+        // the registry-walk site is n=1 and the lea r8 keeps its position -> RIPREL_3 works.
+        needle: "4C 8D 05 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 8D 54 24 30 E8",
         resolve: RIPREL_3,
         extra_off: 0,
         prototype: "",
@@ -7948,7 +7966,7 @@ Pattern {
     Pattern {
         name: "SetMachineID_BB3_Guid",
         module: "steamclient64.dll",
-        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 30 B4 60 00 45 33 C9 41 B0 01",
+        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 B8 BC 60 00 45 33 C9 41 B0 01",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -7956,7 +7974,7 @@ Pattern {
     Pattern {
         name: "SetMachineID_FF2_Mac",
         module: "steamclient64.dll",
-        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 68 B4 60 00 45 33 C9 41 B0 01",
+        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 F0 BC 60 00 45 33 C9 41 B0 01",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -7964,7 +7982,7 @@ Pattern {
     Pattern {
         name: "SetMachineID_3B3_Disk",
         module: "steamclient64.dll",
-        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 C4 B4 60 00 45 33 C9 41 B0 01",
+        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 4C BD 60 00 45 33 C9 41 B0 01",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -7986,7 +8004,7 @@ Pattern {
     Pattern {
         name: "vac.drm.items",
         module: "steamclient64.dll",
-        needle: "48 8D 05 29 68 58 00 48 89 05 82 F9 9A 00",
+        needle: "48 8D 05 09 70 58 00 48 89 05 22 07 9B 00",
         resolve: RIPREL_3,
         extra_off: 0,
         prototype: "",
