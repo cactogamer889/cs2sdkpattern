@@ -1,4 +1,4 @@
-// cnetmsg_spawngroup_unload.h  ·  CS2 build 14191  ·  cs2-sdk.com
+// cnetmsg_spawngroup_unload.h  ·  CS2 build 14194  ·  cs2-sdk.com
 // Spawn-group unload notification.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

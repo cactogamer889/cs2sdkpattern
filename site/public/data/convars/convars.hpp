@@ -1,6 +1,6 @@
 // convars.hpp — CS2 ConVar / ConCommand catalogue (auto-generated)
-// build: 14191
-// 4121 convars, 1186 commands. Read-only snapshot of the tier0 CCvar registry.
+// build: 14194
+// 4131 convars, 1186 commands. Read-only snapshot of the tier0 CCvar registry.
 #pragma once
 
 // === ConVars ===
@@ -212,8 +212,8 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // c_thirdpersonshoulderdist                                 float32  40                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // c_thirdpersonshoulderheight                               float32  5                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // c_thirdpersonshoulderoffset                               float32  20                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE
-// cachedvalue_count_partybrowser                            int32    1791562769            FCVAR_CLIENTDLL|FCVAR_ARCHIVE
-// cachedvalue_count_teammates                               int32    1791562770            FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// cachedvalue_count_partybrowser                            int32    1793570310            FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// cachedvalue_count_teammates                               int32    1793570317            FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // cam_collision                                             int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // When in thirdperson and cam_collision is set to 1, an attempt is made to keep the camera from passing though walls.
 // cam_idealdelta                                            float32  4                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Controls the speed when matching offset to ideal angles in thirdperson view
 // cam_idealdist                                             float32  150                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE
@@ -807,6 +807,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_weapon_debug_show_accuracy                             int32    0                     FCVAR_CLIENTDLL|FCVAR_CHEAT|FCVAR_RELEASE  // Draws a circle representing the effective range with every shot.
 // cl_weapon_debug_show_accuracy_duration                    float32  10                    FCVAR_CLIENTDLL|FCVAR_CHEAT|FCVAR_RELEASE
 // cl_weapon_selection_rarity_color                          bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
+// cl_weapon_stealth_reload_toggle                           bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO|FCVAR_PER_USER  // Should the silent reload act like a toggle
 // cl_workshop_map_download_timeout                          float32  120                   FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_yawspeed                                               float32  210                   FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // clear_debug_flags_on_death                                bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL
@@ -4096,6 +4097,15 @@ If the server is behind NAT, y
 // voice_threshold_ramp_min_db                               float32  -60                   FCVAR_DEVELOPMENTONLY  // A dB floor of when to stop transmitting packets, the volume between this and voice_threshold will still transmit packets to allow for volume ramping.
 // voice_vox                                                 int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Voice chat uses a vox-style always on
 // voice_vox_current_peak                                    float32  0                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Current peak value (out of 64k) of the incoming voice stream
+// voice_webrtc_aec                                          bool     true                  FCVAR_ARCHIVE  // WebRTC: cancel game audio echoing from the speakers into the microphone (AEC3).
+// voice_webrtc_agc                                          bool     true                  FCVAR_ARCHIVE  // WebRTC: adaptive digital automatic gain control (AGC2).
+// voice_webrtc_apm                                          bool     false                 FCVAR_ARCHIVE  // Process in-process voice chat microphone audio with the WebRTC audio processing module (requires voice_in_process).
+// voice_webrtc_fixed_gain_db                                float32  0                     FCVAR_ARCHIVE  // WebRTC: fixed digital gain in dB applied to the microphone before the adaptive gain stage.
+// voice_webrtc_hpf                                          bool     true                  FCVAR_ARCHIVE  // WebRTC: high-pass filter to remove DC offset and low rumble.
+// voice_webrtc_ns                                           bool     true                  FCVAR_ARCHIVE  // WebRTC: noise suppression.
+// voice_webrtc_ns_level                                     int32    2                     FCVAR_ARCHIVE  // WebRTC: noise suppression aggressiveness, 0 (low) to 3 (very high).
+// voice_webrtc_stats                                        bool     false                 FCVAR_DEVELOPMENTONLY  // WebRTC: periodically print echo canceller statistics.
+// voice_webrtc_stream_delay_ms                              int32    -1                    FCVAR_DEVELOPMENTONLY  // WebRTC: speaker-to-microphone delay hint in ms for the echo canceller; -1 relies on AEC3's own delay estimation.
 // volume                                                    float32  0                     FCVAR_ARCHIVE  // Sound volume
 // volume_fog_debug_volumes                                  bool     false                 FCVAR_CHEAT
 // volume_fog_density_scale                                  float32  1                     FCVAR_DEVELOPMENTONLY|FCVAR_CHEAT  // Scale global volume fog density

@@ -1,4 +1,4 @@
-// ceconitemschema.h  ·  CS2 build 14191  ·  cs2-sdk.com
+// ceconitemschema.h  ·  CS2 build 14194  ·  cs2-sdk.com
 // Static definition of all economy items: the sorted item-definition map (every weapon/knife/glove/agent) and the paint-kit map used to enumerate finishes without a live entity. Offsets from the blegacyatt SDK.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

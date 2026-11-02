@@ -1,4 +1,4 @@
-// cnetworkgameclient.h  ·  CS2 build 14191  ·  cs2-sdk.com
+// cnetworkgameclient.h  ·  CS2 build 14194  ·  cs2-sdk.com
 // Client-side network state singleton (engine2) — connection signon state, tick bookkeeping, local player slot, background-map flag. Not a schema class.
 // Reverse-engineered from engine2.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
@@ -8,10 +8,10 @@
 namespace CNetworkGameClient {
 
 // instance:  (CNetworkGameClient*)(engine2.dll + 0x90D490) — resolved by the dwNetworkGameClient signature; also reachable via NetworkSystemService
-inline constexpr std::ptrdiff_t kInstance_rva = 0x91AFC0; // pattern pNetworkGameClient
-inline constexpr std::ptrdiff_t kClientSidePredict_rva = 0x655E0; // pattern ClientSidePredict
-inline constexpr std::ptrdiff_t kProcessTick_rva = 0x69CD0; // pattern CNetworkGameClient_ProcessTick
-inline constexpr std::ptrdiff_t kSetSignonState_rva = 0x60310; // pattern Engine_NetworkGameClient_SetSignonState
+inline constexpr std::ptrdiff_t kInstance_rva = 0x9B88C0; // pattern pNetworkGameClient
+inline constexpr std::ptrdiff_t kClientSidePredict_rva = 0x65A70; // pattern ClientSidePredict
+inline constexpr std::ptrdiff_t kProcessTick_rva = 0x6A160; // pattern CNetworkGameClient_ProcessTick
+inline constexpr std::ptrdiff_t kSetSignonState_rva = 0x607A0; // pattern Engine_NetworkGameClient_SetSignonState
 // kSendMoveInternal_rva unresolved (no pattern in database)
 
 // --- fields ---

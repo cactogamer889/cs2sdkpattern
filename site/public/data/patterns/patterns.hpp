@@ -6,6 +6,9 @@
 #include <string_view>
 
 namespace pattern {
+    namespace amd_ags_x64 {
+        inline constexpr std::string_view agsDriverExtensionsDX11_SetDiskShaderCacheEnabled = "48 83 EC 28 44 8B C2 48 85 C9 75 08 8D 41 02 48";
+    }
     namespace animationsystem {
         inline constexpr std::string_view AnimationSystem_Update = "40 53 48 81 EC 00 01 00 00 48 8B D9 48 85 C9 0F";
         // Pattern: CAnimationSystem_FrameUpdate; aliases: rawFrameUpdate
@@ -20,15 +23,15 @@ namespace pattern {
     namespace client {
         inline constexpr std::string_view AG2DefSet = "C6 81 98 06 00 00 01 C3 CC CC CC CC CC CC CC CC";
         inline constexpr std::string_view AG2PoseRecipe = "8B 50 44 89 91 94 06 00 00 C3 CC CC CC CC CC CC";
-        inline constexpr std::string_view ActionAbandonOngoingMatch = "40 57 48 83 EC 50 33 FF F6 05 41 93 5F 01 01 0F";
+        inline constexpr std::string_view ActionAbandonOngoingMatch = "40 57 48 83 EC 50 33 FF F6 05 C1 E1 5F 01 01 0F";
         inline constexpr std::string_view ActionAcknowledgePenalty = "E9 ? ? ? ? CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 10 48 89 74 24 18 57 48 81 EC 40 01";
         inline constexpr std::string_view ActionMatchmaking = "48 89 5C 24 18 55 57 41 56 48 81 EC 60 01 00 00";
-        inline constexpr std::string_view ActionReconnectToOngoingMatch = "48 83 EC 38 F6 05 65 84 5F 01 01 74 5F 48 8B 0D";
+        inline constexpr std::string_view ActionReconnectToOngoingMatch = "48 83 EC 38 F6 05 E5 D2 5F 01 01 74 5F 48 8B 0D";
         inline constexpr std::string_view AddInputHistoryEntry = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 40 4C 8B 51 38 45 0F";
         inline constexpr std::string_view AddKeychainEntity = "44 88 44 24 18 48 89 54 24 10 48 89 4C 24 08 55";
         // Pattern: AddNametagEntity; aliases: SpawnNameTagModule
         inline constexpr std::string_view AddNametagEntity = "40 55 53 56 48 8D AC 24 90 FC FF FF 48 81 EC 70";
-        inline constexpr std::string_view AddStattrakEntity = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 C0 48 81 EC 40 01 00 00 48 8B DA 4C";
+        inline constexpr std::string_view AddStattrakEntity = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 C0 48 81 EC";
         inline constexpr std::string_view AimCSTask_SetupSolver = "48 8B C4 55 53 57 48 8B EC 48 83 EC 60 49 8B D8";
         inline constexpr std::string_view AnimControllerUpdate = "48 89 6C 24 18 56 41 54 41 55 41 56 41 57 48 83 EC 20 44 0F";
         inline constexpr std::string_view AnimFlagSetCD = "C6 81 CD 00 00 00 01 C3 CC CC CC CC CC CC CC CC";
@@ -48,11 +51,11 @@ namespace pattern {
         inline constexpr std::string_view BulkRegenIterator = "40 56 48 83 EC 70 0F B6 F1 E8 ? ? ? ? 48 85";
         inline constexpr std::string_view CAM_Think = "40 55 53 56 57 41 57 48 8D AC 24 70 FE FF FF 48";
         // Pattern: CAM_ThinkReturn; aliases: ThinkReturn
-        inline constexpr std::string_view CAM_ThinkReturn = "BA 04 00 00 00 FF 15 C6 2D 76 01 84 C0 0F 84 C2";
+        inline constexpr std::string_view CAM_ThinkReturn = "BA 04 00 00 00 FF 15 56 C9 76 01 84 C0 0F 84 C2";
         inline constexpr std::string_view CAttributeStringFill = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 33 F6";
-        inline constexpr std::string_view CAttributeStringInit = "48 8B C2 48 83 C8 02 45 84 C0 48 0F 44 C2 48 89 41 08 48 8D 05 07 7F 56";
+        inline constexpr std::string_view CAttributeStringInit = "48 8B C2 48 83 C8 02 45 84 C0 48 0F 44 C2 48 89 41 08 48 8D 05 9F DC 56";
         // Pattern: CBaseEntity_ChangeModel; aliases: ChangeModel, SetModel, set_player_model
-        inline constexpr std::string_view CBaseEntity_ChangeModel = "40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D 4D";
+        inline constexpr std::string_view CBaseEntity_ChangeModel = "40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D 3D";
         // Pattern: CBaseEntity_TakeDamageOld; aliases: TakeDamageOld
         inline constexpr std::string_view CBaseEntity_TakeDamageOld = "40 55 53 56 57 41 54 48 8D 6C 24 90 48 81 EC 70";
         // Pattern: CBaseModelEntity_SetBodyGroup; aliases: SetBodyGroup, SetBodygroup
@@ -61,7 +64,7 @@ namespace pattern {
         inline constexpr std::string_view CBufferStringInit = "48 89 5C 24 10 57 48 83 EC 30 8B 41 04 48 8D 79";
         inline constexpr std::string_view CCSGOHudVote_OnVoteResult = "48 89 5C 24 08 48 89 74 24 20 55 57 41 56 48 8B EC 48 83 EC 50 48 8B 02";
         // Pattern: CCSGOInputHistoryEntryPB_New; aliases: history_field_alloc
-        inline constexpr std::string_view CCSGOInputHistoryEntryPB_New = "48 89 5C 24 10 57 48 83 EC 20 33 DB 48 8B F9 48 85 C9 75 2D B9 78 00 00 00 E8 62 02";
+        inline constexpr std::string_view CCSGOInputHistoryEntryPB_New = "48 89 5C 24 10 57 48 83 EC 20 33 DB 48 8B F9 48 85 C9 75 2D B9 78 00 00 00 E8 F2 09";
         // Pattern: CCSGOInput_ProcessInput; aliases: CCSGOInput::ProcessInput, ProcessInputEvent
         inline constexpr std::string_view CCSGOInput_ProcessInput = "85 D2 0F 85 ? ? ? ? 48 8B C4 55 53 41 57 48";
         // Pattern: CCSGO_HudChat_OnSayText2; aliases: HudChat_OnSayText2
@@ -77,7 +80,7 @@ namespace pattern {
         // Pattern: CCSPlayer_ProcessForceSubtickMoves; aliases: ProcessForceSubtickMoves
         inline constexpr std::string_view CCSPlayer_ProcessForceSubtickMoves = "40 55 53 48 8D AC 24 78 FF FF FF 48 81 EC 88 01 00 00 8B 15 ? ? ? ? 48 8B D9 65 48 8B 04 25 58 00 00 00 B9 68 00 00 00 48 8B 04 D0 8B 04 01";
         // Pattern: CCSPlayer_QueueForceSubtickMove; aliases: QueueForceSubtickMove
-        inline constexpr std::string_view CCSPlayer_QueueForceSubtickMove = "48 83 EC 28 8B 0D ? ? ? ? 65 48 8B 04 25 58 00 00 00 BA 68 00 00 00 48 8B 04 C8 8B 04 02 39 05 FB AA AE 01 0F 8F 82";
+        inline constexpr std::string_view CCSPlayer_QueueForceSubtickMove = "48 83 EC 28 8B 0D ? ? ? ? 65 48 8B 04 25 58 00 00 00 BA 68 00 00 00 48 8B 04 C8 8B 04 02 39 05 EB 59 AF 01 0F 8F 82";
         // Pattern: CCSPlayer_RunCommand_Context; aliases: MovementServices_RunCommand, RunCommand_Context
         inline constexpr std::string_view CCSPlayer_RunCommand_Context = "48 8B C4 48 81 EC C8 00 00 00 48 89 58 10 48 89";
         // Pattern: CCSPlayer_ThirdPersonReset; aliases: ThirdPersonReset
@@ -95,7 +98,7 @@ namespace pattern {
         // Pattern: CEconItemView_ConstructPaintKit; aliases: CEconItemView::ConstructPaintKit
         inline constexpr std::string_view CEconItemView_ConstructPaintKit = "48 89 5C 24 10 56 48 83 EC 20 48 8B 01 FF 50 18";
         // Pattern: CEconItemView_GetCustomPaintKitIndex; aliases: GetCustomPaintKitIndex
-        inline constexpr std::string_view CEconItemView_GetCustomPaintKitIndex = "48 89 5C 24 08 57 48 83 EC 40 8B 15 ? ? ? ? 48 8B F9 65 48 8B 04 25 58 00 00 00 B9 68 00 00 00 48 8B 04 D0 8B 04 01 39 05 BA 42 46 01 0F 8F";
+        inline constexpr std::string_view CEconItemView_GetCustomPaintKitIndex = "48 89 5C 24 08 57 48 83 EC 40 8B 15 ? ? ? ? 48 8B F9 65 48 8B 04 25 58 00 00 00 B9 68 00 00 00 48 8B 04 D0 8B 04 01 39 05 1A 7F 46 01 0F 8F";
         // Pattern: CEconItemView_UpdateSubclass; aliases: C_BaseEntity_UpdateSubclass, UpdateSubClass
         inline constexpr std::string_view CEconItemView_UpdateSubclass = "4C 8B DC 53 48 81 EC 90 01 00 00 48 8B 41 10 48";
         // Pattern: CEconItem_SerializeToProtoBufItem; aliases: SerializeToProtoBufItem
@@ -105,7 +108,7 @@ namespace pattern {
         // Pattern: CGCClientSystem_GetInstance; aliases: GetClientSystem
         inline constexpr std::string_view CGCClientSystem_GetInstance = "48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B FA 48 8B F1 45 84 C0";
         // Pattern: CGameEntitySystem_GetLocalPlayerController; aliases: GetLocalController, GetLocalPlayerController
-        inline constexpr std::string_view CGameEntitySystem_GetLocalPlayerController = "48 83 EC 28 83 F9 FF 75 17 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 8B 08 48 63 C1 48 8D 0D 8E 9E";
+        inline constexpr std::string_view CGameEntitySystem_GetLocalPlayerController = "48 83 EC 28 83 F9 FF 75 17 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 8B 08 48 63 C1 48 8D 0D CE 53";
         // Pattern: CGameSceneNode_BuildBoneMergeWork; aliases: BoneMerge, BuildBoneMergeWork
         inline constexpr std::string_view CGameSceneNode_BuildBoneMergeWork = "40 55 56 57 41 54 41 55 41 56 41 57 48 83 EC 50 48 8D 6C 24 50 80 A1 06";
         // Pattern: CGameSceneNode_PerformBatchedInvalidatePhysicsRecursive; aliases: PerformBatchedInvalidatePhysicsRecursive
@@ -115,14 +118,14 @@ namespace pattern {
         // Pattern: CGameTrace_TraceShape_Client; aliases: TraceShape, TraceShape_Client_Long, trace_ray
         inline constexpr std::string_view CGameTrace_TraceShape_Client = "48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 F0 DB FF FF";
         // Pattern: CGlowProperty_OnGlowTypeChanged; aliases: OnGlowTypeChanged
-        inline constexpr std::string_view CGlowProperty_OnGlowTypeChanged = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 05 5A D6";
-        inline constexpr std::string_view CInButtonStatePB_New = "48 89 5C 24 10 57 48 83 EC 20 33 FF 48 8B D9 48 85 C9 75 23 B9 30 00 00 00 E8 62 99";
+        inline constexpr std::string_view CGlowProperty_OnGlowTypeChanged = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 05 82 6E";
+        inline constexpr std::string_view CInButtonStatePB_New = "48 89 5C 24 10 57 48 83 EC 20 33 FF 48 8B D9 48 85 C9 75 23 B9 30 00 00 00 E8 12 AF";
         // Pattern: CInputPtrGlobal; aliases: pCSGOInput
         inline constexpr std::string_view CInputPtrGlobal = "48 8B 0D ? ? ? ? 4C 8D 47 14";
         // Pattern: CLoopModeGame_OnPostDataUpdate; aliases: OnPostDataUpdate
         inline constexpr std::string_view CLoopModeGame_OnPostDataUpdate = "48 89 5C 24 08 48 89 74 24 18 55 57 41 56 48 8B EC 48 83 EC 50 45 8B F1";
         inline constexpr std::string_view CNmClip_GetPose = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 40 8B 59 08 0F";
-        inline constexpr std::string_view CPanel_Constructor = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B F1 48 8B FA B9 50 00 00 00 E8 ? ? ? ? 48 8B D8 48 85 C0 74 68 4C";
+        inline constexpr std::string_view CPanel_Constructor = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B F1 48 8B FA B9 50 00 00 00 E8 C1";
         // Pattern: CPlantedC4_StartDefuse; aliases: StartDefuse
         inline constexpr std::string_view CPlantedC4_StartDefuse = "48 89 4C 24 08 55 56 41 54 41 55 41 56 48 8D 6C";
         inline constexpr std::string_view CPrediction_Update = "48 8B C4 89 50 10 48 89 48 08 55 53 56 57 41 56 48 8D A8 18";
@@ -161,26 +164,26 @@ namespace pattern {
         inline constexpr std::string_view C_BaseEntity_ProcessInterpolatedList = "4C 8B DC 49 89 5B 10 49 89 6B 18 49 89 73 20 57 41 54 41 57";
         inline constexpr std::string_view C_BaseEntity_RestoreData = "40 55 53 56 41 54 41 57 48 8D AC 24 20 FF FF FF";
         inline constexpr std::string_view C_BaseEntity_SaveData = "48 8B C4 55 56 57 41 56 41 57 48 8D A8 E8 FD FF";
-        inline constexpr std::string_view C_BaseEntity_StartParticleSystem = "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 E8 9E 38";
+        inline constexpr std::string_view C_BaseEntity_StartParticleSystem = "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 E8 0E 83";
         inline constexpr std::string_view C_BaseEntity_UpdateBodyGroupChoice = "48 8B C4 55 48 8B EC 48 83 EC 70 48 89 58 10 48 89 70 18 48";
         // Pattern: C_BaseEntity_UpdateSubclass; aliases: CEconItemView_UpdateSubclass, UpdateSubClass
         inline constexpr std::string_view C_BaseEntity_UpdateSubclass = "4C 8B DC 53 48 81 EC 90 01 00 00 48 8B 41 10 48";
-        inline constexpr std::string_view C_BaseModelEntity_SetBodygroupByName = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 41 8B F8 48 8B F2 48 8B D9 E8 93 A0 8B";
+        inline constexpr std::string_view C_BaseModelEntity_SetBodygroupByName = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 41 8B F8 48 8B F2 48 8B D9 E8 F3 7E 8B";
         // Pattern: C_BaseModelEntity_UpdateOnRemove; aliases: AutowallInit
         inline constexpr std::string_view C_BaseModelEntity_UpdateOnRemove = "40 53 48 83 EC 20 48 8B D9 48 81 C1 E8 0D 00 00";
         // Pattern: C_CSPlayerPawn_GetAimPunch; aliases: get_aim_punch
         inline constexpr std::string_view C_CSPlayerPawn_GetAimPunch = "48 89 5C 24 08 55 56 57 48 8D 6C 24 B9 48 81 EC";
         inline constexpr std::string_view C_CSPlayerPawn_GetAimPunchAtTick = "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 70 48 8B D9 44";
         // Pattern: C_CSPlayerPawn_GetInterpolatedShootPosition; aliases: InterpolateShootPosition, get_interpolated_shoot_position
-        inline constexpr std::string_view C_CSPlayerPawn_GetInterpolatedShootPosition = "40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 3D";
+        inline constexpr std::string_view C_CSPlayerPawn_GetInterpolatedShootPosition = "40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 65";
         // Pattern: C_CSWeaponBaseGun_GetInaccuracy; aliases: CCSWeaponBase_GetInaccuracy, GetInaccuracy, get_inaccuracy
         inline constexpr std::string_view C_CSWeaponBaseGun_GetInaccuracy = "48 89 5C 24 10 55 56 57 48 81 EC B0 00 00 00 44";
         inline constexpr std::string_view C_CSWeaponBaseGun_GetSpread = "48 63 91 00 1A 00 00 48 8B 81 88 03 00 00 85 D2 78 10 48 83 FA 02 73 0A F3 0F 10 84 90 50 07 00";
-        inline constexpr std::string_view C_CSWeaponBase_GetEconWpnData = "40 53 48 83 EC 40 48 8B D9 E8 ? ? ? ? 48 8B C8 E8 8A 27";
+        inline constexpr std::string_view C_CSWeaponBase_GetEconWpnData = "40 53 48 83 EC 40 48 8B D9 E8 ? ? ? ? 48 8B C8 E8 FA 25";
         // Pattern: C_CSWeaponBase_GetModelPath; aliases: WeaponGetModelPath
-        inline constexpr std::string_view C_CSWeaponBase_GetModelPath = "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D 67 0E 46";
+        inline constexpr std::string_view C_CSWeaponBase_GetModelPath = "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D BF 4A 46";
         // Pattern: C_CSWeaponBase_GetRecoilOffset; aliases: weapon_get_recoil_offset
-        inline constexpr std::string_view C_CSWeaponBase_GetRecoilOffset = "44 89 44 24 18 55 57 41 55 41 56 41 57 48 83 EC";
+        inline constexpr std::string_view C_CSWeaponBase_GetRecoilOffset = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 20 57 48 83 EC 20 48 8B D9 49";
         // Pattern: C_CSWeaponBase_GetViewModel; aliases: WeaponGetViewModel
         inline constexpr std::string_view C_CSWeaponBase_GetViewModel = "40 53 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 83 BB 88 03 00";
         inline constexpr std::string_view C_CSWeaponBase_ReloadCustomEconVisuals = "48 89 5C 24 20 55 48 8D 6C 24 A9 48 81 EC E0 00";
@@ -192,9 +195,9 @@ namespace pattern {
         inline constexpr std::string_view C_CSWeaponBase_UpdateCompositeMaterialSet = "40 55 56 41 57 48 8D 6C 24 B9 48 81 EC D0 00 00";
         inline constexpr std::string_view C_EconEntity_BuildLegacyWeaponSkinMaterial = "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ? ? ? ? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 0F 11 44 24 37 41 B8 03 00 00 00 BA FF FF";
         inline constexpr std::string_view C_EconEntity_BuildModernWeaponSkinMaterial = "48 85 C9 0F 84 ? ? ? ? 48 8B C4 48 89 50 10";
-        inline constexpr std::string_view C_EconItemView_GetBasePlayerWeaponVData = "48 81 EC 38 01 00 00 48 85 C9 75 0A 33 C0 48 81 C4 38 01 00 00 C3 48 89";
+        inline constexpr std::string_view C_EconItemView_GetBasePlayerWeaponVData = "48 81 EC 08 01 00 00 48 8B 05 ? ? ? ? 48 85";
         inline constexpr std::string_view C_EconItemView_GetCustomName = "48 89 5C 24 08 57 48 83 EC 20 48 83 B9 00 02 00 00 00 0F B6";
-        inline constexpr std::string_view C_EconItemView_GetStaticData = "40 56 48 83 EC 20 48 89 5C 24 30 48 8B F1 48 8B 1D 73 05 46";
+        inline constexpr std::string_view C_EconItemView_GetStaticData = "40 56 48 83 EC 20 48 89 5C 24 30 48 8B F1 48 8B 1D CB 41 46";
         // Pattern: C_EconItemView_InvalidateDescription; aliases: EconItemViewInvalidateDescription
         inline constexpr std::string_view C_EconItemView_InvalidateDescription = "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8D B9 00 02";
         // Pattern: C_EconItemView_RemoveAttribute; aliases: EconItemViewRemoveAttribute, econ_item_view_remove_attribute
@@ -203,7 +206,7 @@ namespace pattern {
         inline constexpr std::string_view C_EconItemView_SetAttribute = "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00";
         inline constexpr std::string_view C_Inferno_SynchronizeDrawables = "48 8B C4 53 55 57 41 57 48 81 EC 38 01 00 00 48";
         // Pattern: CacheParticleEffect; aliases: particle_create_effect
-        inline constexpr std::string_view CacheParticleEffect = "4C 8B DC 53 48 81 EC 90 00 00 00 F2 0F 10 05 1D";
+        inline constexpr std::string_view CacheParticleEffect = "4C 8B DC 53 48 81 EC 90 00 00 00 F2 0F 10 05 F5";
         // Pattern: CalcLocalPlayerView; aliases: DrawViewPunch2, hkGetFOV.Create
         inline constexpr std::string_view CalcLocalPlayerView = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 40 49 8B E9 49 8B F8";
         // Pattern: CalcSpread; aliases: weapon_calculate_spread
@@ -215,14 +218,14 @@ namespace pattern {
         // Pattern: CalculateInterpolation; aliases: GetCUserCmdTick, GetEntityIndexFromController, WeaponGetEntityIndex, calculate_interpolation
         inline constexpr std::string_view CalculateInterpolation = "48 83 EC 08 4C 8B 0D ? ? ? ? 4C 8B DA 48 8B";
         inline constexpr std::string_view CalculateShootPosition = "48 89 5C 24 18 48 89 6C 24 20 56 57 41 56 48 83 EC 60 44 8B";
-        inline constexpr std::string_view ChangeTeammateColor = "48 83 EC 28 8B 0D ? ? ? ? 65 48 8B 04 25 58 00 00 00 BA 68 00 00 00 48 8B 04 C8 8B 04 02 39 05 73 E3 65 01 7F 6E 48";
+        inline constexpr std::string_view ChangeTeammateColor = "48 83 EC 28 8B 0D ? ? ? ? 65 48 8B 04 25 58 00 00 00 BA 68 00 00 00 48 8B 04 C8 8B 04 02 39 05 43 27 66 01 7F 6E 48";
         inline constexpr std::string_view CheckParameters = "48 8B C4 55 53 56 57 41 56 41 57 48 8D 68 A1 48";
         // Pattern: ClearHUDWeaponIcon; aliases: inventory_update_weapon_rows
         inline constexpr std::string_view ClearHUDWeaponIcon = "4C 8B DC 55 57 48 83 EC 48 48 63 41 68 48 8B F9";
         inline constexpr std::string_view ClientModeCSNormal_OnEvent = "40 53 57 48 81 EC 78 02 00 00 48 8B CA 48 8B FA";
-        inline constexpr std::string_view ClientModeShared_LevelInit = "48 89 74 24 10 57 48 83 EC 30 48 8B 0D C7 B1 9A";
+        inline constexpr std::string_view ClientModeShared_LevelInit = "48 89 74 24 10 57 48 83 EC 30 48 8B 0D 6F 5E 9B";
         // Pattern: ClientModeShared_LevelShutdown; aliases: LevelShutdown
-        inline constexpr std::string_view ClientModeShared_LevelShutdown = "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 BE AD";
+        inline constexpr std::string_view ClientModeShared_LevelShutdown = "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 AE 26";
         // Pattern: Client_DispatchSpawn; aliases: DispatchSpawn_caller
         inline constexpr std::string_view Client_DispatchSpawn = "4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1";
         // Pattern: Client_GetParticleManager; aliases: ParticleManagerGetter
@@ -252,14 +255,14 @@ namespace pattern {
         // Pattern: CreateMovePre; aliases: CreateMove
         inline constexpr std::string_view CreateMovePre = "85 D2 0F 85 ? ? ? ? 48 8B C4 44 88 40 18 89";
         // Pattern: CreateNewSubtickMoveStep; aliases: CreateSubtickMoveStep, button_state_alloc
-        inline constexpr std::string_view CreateNewSubtickMoveStep = "48 89 5C 24 10 57 48 83 EC 20 33 DB 48 8B F9 48 85 C9 75 2D B9 38 00 00 00 E8 E2 98";
+        inline constexpr std::string_view CreateNewSubtickMoveStep = "48 89 5C 24 10 57 48 83 EC 20 33 DB 48 8B F9 48 85 C9 75 2D B9 38 00 00 00 E8 92 AE";
         // Pattern: CreateSOSubclassEconItem; aliases: CEconItemCreateInstance, CreateEconItem, CreateSharedObjectSubclassEconItem
         inline constexpr std::string_view CreateSOSubclassEconItem = "48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85";
         inline constexpr std::string_view CreateSession = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 70 48 8B F9 49 8B D9";
         // Pattern: CreateSharedObjectSubclassEconItem; aliases: CEconItemCreateInstance, CreateSOSubclassEconItem
         inline constexpr std::string_view CreateSharedObjectSubclassEconItem = "48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85";
         // Pattern: CreateSubtickMoveStep; aliases: CreateNewSubtickMoveStep, button_state_alloc
-        inline constexpr std::string_view CreateSubtickMoveStep = "48 89 5C 24 10 57 48 83 EC 20 33 DB 48 8B F9 48 85 C9 75 2D B9 38 00 00 00 E8 E2 98";
+        inline constexpr std::string_view CreateSubtickMoveStep = "48 89 5C 24 10 57 48 83 EC 20 33 DB 48 8B F9 48 85 C9 75 2D B9 38 00 00 00 E8 92 AE";
         // Pattern: CreateTrace; aliases: TraceCreate, oCreateTrace, trace_bullet_data_init, trace_to_exit
         inline constexpr std::string_view CreateTrace = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 F2 0F 10 02";
         inline constexpr std::string_view DamageFeedbackEmitter = "40 55 41 54 41 55 41 56 41 57 48 8D AC 24 F0 FE FF FF 48 81 EC 10 02 00 00 48 83 79 38 00 45 0F";
@@ -286,14 +289,14 @@ namespace pattern {
         inline constexpr std::string_view EconItemViewInvalidateDescription = "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8D B9 00 02";
         // Pattern: EconItemViewSetAttribute; aliases: C_EconItemView_SetAttribute, econ_item_view_set_attribute
         inline constexpr std::string_view EconItemViewSetAttribute = "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00";
-        inline constexpr std::string_view EmitPanoramaSound = "40 53 48 81 EC B0 00 00 00 0F 10 02 48 8B 05 FD";
+        inline constexpr std::string_view EmitPanoramaSound = "40 53 48 81 EC B0 00 00 00 0F 10 02 48 8B 05 3D";
         inline constexpr std::string_view EmitSoundByHandle = "40 53 48 83 EC 30 4C 89 4C 24 20 48 8B D9 45 8B";
         inline constexpr std::string_view ExecuteQueuedCreation = "48 89 5C 24 08 57 48 81 EC 00 01 00 00 FF 81 48";
         inline constexpr std::string_view FX_FireBullets = "4C 89 4C 24 20 55 53 57 41 54 41 55 48 8D AC 24";
         inline constexpr std::string_view FindHudElement = "40 53 48 83 EC 20 48 8B 05 ? ? ? ? 48 8B D9 48 85 C0 74 79 48 89 5C";
         // Pattern: FindSOCache; aliases: GetSoCache
         inline constexpr std::string_view FindSOCache = "48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B";
-        inline constexpr std::string_view FireEventClientSide = "40 53 57 41 54 41 55 48 83 EC 38 48 8B 05 96 03";
+        inline constexpr std::string_view FireEventClientSide = "40 53 57 41 54 41 55 48 83 EC 38 48 8B 05 86 B2";
         // Pattern: FirstPersonLegs; aliases: DrawLegs, draw_legs
         inline constexpr std::string_view FirstPersonLegs = "4C 8B DC 55 53 56 57 41 56 49 8D AB 78 FB FF FF";
         inline constexpr std::string_view FlashOverlay = "40 55 41 55 41 57 48 8D 6C 24 B9 48 81 EC B0 00";
@@ -307,18 +310,18 @@ namespace pattern {
         inline constexpr std::string_view GameEventManager_UnserializeEvent = "48 8B C4 48 89 50 10 55 41 54 41 55 41 56 48 8D";
         inline constexpr std::string_view GameTraceLine = "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 81 EC 80";
         inline constexpr std::string_view GenerateDirectChallengeCode = "48 83 EC 28 E8 ? ? ? ? 48 8B 05 ? ? ? ?";
-        inline constexpr std::string_view GetAbsOrigin = "40 53 48 83 EC 20 48 8B 99 30 03 00 00 90 80 BB 10 01 00 00 00 74 08 48 8B CB E8 C1";
+        inline constexpr std::string_view GetAbsOrigin = "40 53 48 83 EC 20 48 8B 99 30 03 00 00 90 80 BB 10 01 00 00 00 74 08 48 8B CB E8 61";
         inline constexpr std::string_view GetAnimLayers = "40 53 56 57 48 83 EC 50 33 F6 48 8B F9 41 83 F8";
         // Pattern: GetBaseEntity; aliases: GetEntityByIndex
         inline constexpr std::string_view GetBaseEntity = "4C 8D 49 10 81 FA FE 7F 00 00 77 47 8B CA C1 F9";
-        inline constexpr std::string_view GetBombsiteACenter = "48 89 5C 24 08 57 48 83 EC 20 48 8B F9 48 8B DA 48 8B 0D ? ? ? ? 48 85 C9 74 19 E8 0F D3 E9";
-        inline constexpr std::string_view GetBombsiteBCenter = "48 89 5C 24 08 57 48 83 EC 20 48 8B F9 48 8B DA 48 8B 0D ? ? ? ? 48 85 C9 74 19 E8 AF D2 E9";
+        inline constexpr std::string_view GetBombsiteACenter = "48 89 5C 24 08 57 48 83 EC 20 48 8B F9 48 8B DA 48 8B 0D 21";
+        inline constexpr std::string_view GetBombsiteBCenter = "48 89 5C 24 08 57 48 83 EC 20 48 8B F9 48 8B DA 48 8B 0D C1";
         // Pattern: GetBoneIndex; aliases: get_bone_index
         inline constexpr std::string_view GetBoneIndex = "44 8B 42 08 48 8B 12 E9 ? ? ? ? CC CC CC CC";
         inline constexpr std::string_view GetBonePosition = "48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 4D 8B F1";
         // Pattern: GetBonePositionByName; aliases: C_BaseEntity_GetBoneIdByName, LookupBone
         inline constexpr std::string_view GetBonePositionByName = "40 53 48 83 EC 20 48 8B 89 30 03 00 00 48 8B DA 48 8B 01 FF 50 68 48 8B";
-        inline constexpr std::string_view GetBonePositionInPanelSpace = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D FC 13 E9 00";
+        inline constexpr std::string_view GetBonePositionInPanelSpace = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D 7C 30 E9 00";
         inline constexpr std::string_view GetCUserCmdArray = "48 89 4C 24 08 41 56 41 57 48 83 EC 48 4C 63 FA";
         // Pattern: GetCUserCmdBySequenceNumber; aliases: AutoMakeUserCmd, GetControllerCmd, get_usercmd
         inline constexpr std::string_view GetCUserCmdBySequenceNumber = "40 53 48 83 EC 20 8B DA E8 ? ? ? ? 4C 8B C0";
@@ -328,15 +331,15 @@ namespace pattern {
         inline constexpr std::string_view GetChatObject = "48 8B 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 8B 05 ? ? ? ? 48";
         // Pattern: GetClientSystem; aliases: CGCClientSystem_GetInstance
         inline constexpr std::string_view GetClientSystem = "48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B FA 48 8B F1 45 84 C0";
-        inline constexpr std::string_view GetCommandContext = "40 55 41 56 48 83 EC 68 4C 8B F2 83 F9 06 0F 87 ? ? ? ? 48 63 C1 48 8D 15 72 92";
+        inline constexpr std::string_view GetCommandContext = "40 55 41 56 48 83 EC 68 4C 8B F2 83 F9 06 0F 87 ? ? ? ? 48 63 C1 48 8D 15 42 5C";
         inline constexpr std::string_view GetConfirmedMatchPlayerCount = "48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 48 83 C1";
         // Pattern: GetControllerCmd; aliases: AutoMakeUserCmd, GetCUserCmdBySequenceNumber, get_usercmd
         inline constexpr std::string_view GetControllerCmd = "40 53 48 83 EC 20 8B DA E8 ? ? ? ? 4C 8B C0";
         inline constexpr std::string_view GetCooldownReason = "8B 05 ? ? ? ? 48 8D 15 ? ? ? ? FF C8 83";
         inline constexpr std::string_view GetCooldownSecondsRemaining = "48 83 EC 58 8B 05 ? ? ? ? C1 E8 ? ? ? ?";
         inline constexpr std::string_view GetCooldownType = "8B 15 ? ? ? ? 8D 42 F8 83 F8 0C 77 14 4C 8D";
-        inline constexpr std::string_view GetCurrentDisplayMode = "40 55 56 48 8D 6C 24 B1 48 81 EC A8 00 00 00 48 8B 0D AA 00";
-        inline constexpr std::string_view GetDirectChallengeCode = "48 83 EC 28 F7 05 62 E9 ? ? ? ? FF 3F 75 05";
+        inline constexpr std::string_view GetCurrentDisplayMode = "40 55 56 48 8D 6C 24 B1 48 81 EC A8 00 00 00 48 8B 0D BA 44";
+        inline constexpr std::string_view GetDirectChallengeCode = "48 83 EC 28 F7 05 52 19 2B 01 FF FF FF 3F 75 05";
         inline constexpr std::string_view GetDirectChallengeCodeForClan = "48 81 EC A8 00 00 00 85 D2 75 0A 33 C0 48 81 C4";
         // Pattern: GetEconItemSystem; aliases: item_system
         inline constexpr std::string_view GetEconItemSystem = "48 83 EC 28 48 8B 05 ? ? ? ? 48 85 C0 0F 85 ? ? ? ? 48 89 5C 24 30 B9 10 00 00 00 48 89 7C 24 20 E8 ? ? ? ? 33 FF 48 8B D8 48 85 C0";
@@ -364,47 +367,47 @@ namespace pattern {
         inline constexpr std::string_view GetItemViewByID = "48 89 54 24 10 53 48 83 EC 20 48 8B D9 48 85 D2";
         inline constexpr std::string_view GetItems = "48 85 C9 0F 84 ? ? ? ? 57 41 57 48 83 EC 38";
         // Pattern: GetLocalController; aliases: CGameEntitySystem_GetLocalPlayerController
-        inline constexpr std::string_view GetLocalController = "48 83 EC 28 83 F9 FF 75 17 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 8B 08 48 63 C1 48 8D 0D 8E 9E";
+        inline constexpr std::string_view GetLocalController = "48 83 EC 28 83 F9 FF 75 17 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 8B 08 48 63 C1 48 8D 0D CE 53";
         // Pattern: GetLocalControllerById; aliases: GetLocalPawn
-        inline constexpr std::string_view GetLocalControllerById = "48 83 EC 28 83 F9 FF 75 17 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 8B 08 48 63 C1 4C 8D 05 4E 9E";
+        inline constexpr std::string_view GetLocalControllerById = "48 83 EC 28 83 F9 FF 75 17 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 8B 08 48 63 C1 4C 8D 05 8E 53";
         // Pattern: GetLocalPawn; aliases: GetLocalControllerById
-        inline constexpr std::string_view GetLocalPawn = "48 83 EC 28 83 F9 FF 75 17 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 8B 08 48 63 C1 4C 8D 05 4E 9E";
+        inline constexpr std::string_view GetLocalPawn = "48 83 EC 28 83 F9 FF 75 17 48 8B 0D ? ? ? ? 48 8D 54 24 30 48 8B 01 FF 90 10 03 00 00 8B 08 48 63 C1 4C 8D 05 8E 53";
         inline constexpr std::string_view GetLootListByName = "48 89 5C 24 10 57 48 83 EC 20 48 8B D9 48 89 54";
         inline constexpr std::string_view GetMapBspName = "48 8B 0D ? ? ? ? 48 8B 01 48 FF A0 08 02 00";
         inline constexpr std::string_view GetMapName = "48 83 EC 28 48 8B 0D ? ? ? ? 48 8B 01 FF 90 08 02 00 00";
-        inline constexpr std::string_view GetMapWaitTimeInSeconds = "48 83 EC 48 49 8B C0 4C 8B D2 48 85 D2 74 46 48 85 C0 74 41 48 8D 4C 24 58 41 B0 01 48 89 4C 24 20 4C 8D 4C 24 68 49 8B CA 48 8B D0 E8 FF 87 80";
+        inline constexpr std::string_view GetMapWaitTimeInSeconds = "48 83 EC 48 49 8B C0 4C 8B D2 48 85 D2 74 46 48 85 C0 74 41 48 8D 4C 24 58 41 B0 01 48 89 4C 24 20 4C 8D 4C 24 68 49 8B CA 48 8B D0 E8 FF 14 80";
         inline constexpr std::string_view GetMapsInCurrentMapGroup = "33 D2 E9 ? ? ? ? CC CC CC CC CC CC CC CC CC 40 53 55 48";
-        inline constexpr std::string_view GetMatchmakingStatusString = "40 53 48 83 EC 20 8B 15 ? ? ? ? 48 8B D9 65 48 8B 04 25 58 00 00 00 B9 68 00 00 00 48 8B 04 D0 8B 04 01 39 05 16 A9";
+        inline constexpr std::string_view GetMatchmakingStatusString = "40 53 48 83 EC 20 8B 15 ? ? ? ? 48 8B D9 65 48 8B 04 25 58 00 00 00 B9 68 00 00 00 48 8B 04 D0 8B 04 01 39 05 C6 EA";
         inline constexpr std::string_view GetMatrixForView = "40 53 48 83 EC 60 0F 29 74 24 50 0F 57 DB F3 0F";
         inline constexpr std::string_view GetPanelAttrStringSetter = "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 60 49 C7 43 C0 8D 09 00 00";
-        inline constexpr std::string_view GetPersonaLevel = "48 83 EC 28 8B 05 ? ? ? ? C1 E8 ? ? ? ? 0B 8B 05 BD";
-        inline constexpr std::string_view GetPlayerAssists = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 50 CE AF 00";
-        inline constexpr std::string_view GetPlayerDeaths = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 E0 BB AF 00";
+        inline constexpr std::string_view GetPersonaLevel = "48 83 EC 28 8B 05 ? ? ? ? C1 E8 ? ? ? ? 0B 8B 05 9D";
+        inline constexpr std::string_view GetPlayerAssists = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 F8 D9 AF 00";
+        inline constexpr std::string_view GetPlayerDeaths = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 88 C7 AF 00";
         // Pattern: GetPlayerInterp; aliases: get_interp_amount, get_player_interp
         inline constexpr std::string_view GetPlayerInterp = "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08";
-        inline constexpr std::string_view GetPlayerKills = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 50 BA AF 00";
-        inline constexpr std::string_view GetPlayerMVPs = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 D0 C6 AF 00";
-        inline constexpr std::string_view GetPlayerModel = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 30 B8 AF 00";
-        inline constexpr std::string_view GetPlayerMoney = "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 ? ? ? ? FF 48 8B C8 E8 B3 81 DA";
+        inline constexpr std::string_view GetPlayerKills = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 F8 C5 AF 00";
+        inline constexpr std::string_view GetPlayerMVPs = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 88 C4 AF 00";
+        inline constexpr std::string_view GetPlayerModel = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 D8 C3 AF 00";
+        inline constexpr std::string_view GetPlayerMoney = "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 ? ? ? ? FF 48 8B C8 E8 D3 40 DA";
         inline constexpr std::string_view GetPlayerPawn = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D 6C 24 B0 48 81 EC 50 01 00 00 33 C0 C7 44";
-        inline constexpr std::string_view GetPlayerPing = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 30 B3 AF 00";
+        inline constexpr std::string_view GetPlayerPing = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 D8 BE AF 00";
         inline constexpr std::string_view GetPlayerPremierRankStatsObject = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 48 8B 3A 48";
-        inline constexpr std::string_view GetPlayerRoundKills = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 A0 B0 AF 00";
+        inline constexpr std::string_view GetPlayerRoundKills = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 48 BC AF 00";
         inline constexpr std::string_view GetPlayerStatus = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 83 EC 20 4C 8B E2 4C";
         inline constexpr std::string_view GetPlayerTeamName = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 20 57 48 83 EC 30 48 8B CA 48";
         inline constexpr std::string_view GetPlayerVoiceVolume = "40 53 48 83 EC 20 48 8B 05 ? ? ? ? 48 8B 08 48 8B 99 40";
-        inline constexpr std::string_view GetPlayersInQueueForMap = "48 83 EC 48 49 8B C0 4C 8B D2 48 85 D2 74 46 48 85 C0 74 41 48 8D 4C 24 58 41 B0 01 48 89 4C 24 20 4C 8D 4C 24 68 49 8B CA 48 8B D0 E8 FF EA 7F";
+        inline constexpr std::string_view GetPlayersInQueueForMap = "48 83 EC 48 49 8B C0 4C 8B D2 48 85 D2 74 46 48 85 C0 74 41 48 8D 4C 24 58 41 B0 01 48 89 4C 24 20 4C 8D 4C 24 68 49 8B CA 48 8B D0 E8 6F 77 7F";
         inline constexpr std::string_view GetPositionInPanelSpace = "48 8B C4 48 89 58 08 57 48 81 EC B0 00 00 00 F3";
         inline constexpr std::string_view GetReachableDataCenters = "48 89 54 24 10 53 55 56 57 41 54 41 57 48 81 EC";
         // Pattern: GetRemovedAimPunch_E8; aliases: GetRemovedAimpunch
         inline constexpr std::string_view GetRemovedAimPunch_E8 = "40 53 48 83 EC 20 48 8B 89 98 15 00 00 48 8B DA";
         // Pattern: GetRemovedAimpunch; aliases: GetRemovedAimPunch_E8
         inline constexpr std::string_view GetRemovedAimpunch = "40 53 48 83 EC 20 48 8B 89 98 15 00 00 48 8B DA";
-        inline constexpr std::string_view GetRotatingOfficialMapGroupCurrentState = "48 81 EC 38 04 00 00 48 8B CA 48 8D 15 9F CF BF";
-        inline constexpr std::string_view GetServerName = "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 85 C9 74 35 E8 26 B2";
-        inline constexpr std::string_view GetSessionSettings = "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 ? ? ? ? 33 DB 48 89 45 F0 4C 8D 05 0F 01 D2";
+        inline constexpr std::string_view GetRotatingOfficialMapGroupCurrentState = "48 81 EC 38 04 00 00 48 8B CA 48 8D 15 DF DB BF";
+        inline constexpr std::string_view GetServerName = "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 85 C9 74 35 E8 06 37";
+        inline constexpr std::string_view GetSessionSettings = "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 ? ? ? ? 33 DB 48 89 45 F0 4C 8D 05 3F 04 D2";
         inline constexpr std::string_view GetSettingInfo = "40 55 56 57 41 54 41 55 41 56 41 57 48 81 EC B0";
-        inline constexpr std::string_view GetSettingString = "40 53 48 83 EC 60 48 8D 4C 24 30 E8 ? ? ? ? 48 8B 54 24";
+        inline constexpr std::string_view GetSettingString = "40 53 48 83 EC 60 48 8D 4C 24 30 E8 ? ? ? ?";
         // Pattern: GetSoCache; aliases: FindSOCache
         inline constexpr std::string_view GetSoCache = "48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B";
         inline constexpr std::string_view GetSpawnGroup = "8B 81 C0 1F 00 00 C3 CC CC CC CC CC CC CC CC CC";
@@ -412,7 +415,7 @@ namespace pattern {
         inline constexpr std::string_view GetTickBase = "8B 81 B8 06 00 00 C3 CC CC CC CC CC CC CC CC CC";
         inline constexpr std::string_view GetTimeSpentMatchmaking = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F9 48 8B F2 B9 1C 00";
         inline constexpr std::string_view GetTournamentStageCount = "40 53 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? 43 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 10 D1 E8 A8";
-        inline constexpr std::string_view GetTournamentStageNameByIndex = "40 53 48 83 EC 20 8B 05 ? ? ? ? C1 E8 ? ? ? ? A8 01 74 79 48 8B 05 EB BC 5B";
+        inline constexpr std::string_view GetTournamentStageNameByIndex = "40 53 48 83 EC 20 8B 05 ? ? ? ? C1 E8 ? ? ? ? A8 01 74 79 48 8B 05 8B FD 5B";
         inline constexpr std::string_view GetTournamentTeamCount = "40 53 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? 43 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 10 D1 E8 A8";
         // Pattern: GetTournamentTeamFlagByID; aliases: GetTournamentTeamFlagById
         inline constexpr std::string_view GetTournamentTeamFlagByID = "48 89 5C 24 08 57 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? A8 01 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85";
@@ -423,26 +426,26 @@ namespace pattern {
         inline constexpr std::string_view GetTournamentTeamNameByID = "48 89 5C 24 08 57 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? A8 01 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85";
         // Pattern: GetTournamentTeamNameById; aliases: GetTournamentTeamNameByID
         inline constexpr std::string_view GetTournamentTeamNameById = "48 89 5C 24 08 57 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? A8 01 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85";
-        inline constexpr std::string_view GetTournamentTeamNameByIndex = "40 53 48 83 EC 20 8B 05 ? ? ? ? C1 E8 ? ? ? ? A8 01 74 79 48 8B 05 8B B9 5B";
+        inline constexpr std::string_view GetTournamentTeamNameByIndex = "40 53 48 83 EC 20 8B 05 ? ? ? ? C1 E8 ? ? ? ? A8 01 74 79 48 8B 05 2B FA 5B";
         inline constexpr std::string_view GetTournamentTeamTagByID = "48 89 5C 24 08 57 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? A8 01 74 76";
         inline constexpr std::string_view GetTournamentTeamTagByIndex = "40 53 48 83 EC 20 8B 05 ? ? ? ? C1 E8 ? ? ? ? A8 01 74 75 48 8B";
         // Pattern: GetTraceInfo_v2; aliases: GetTraceInfo, TraceGetInfo, trace_bullet_update
         inline constexpr std::string_view GetTraceInfo_v2 = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 81 EC 80 00 00 00 48 8B E9 0F 29";
         // Pattern: GetTransformsForHitboxList; aliases: CSkeletonInstance_GetTransformsForHitboxList, get_transforms_for_hitbox_list
         inline constexpr std::string_view GetTransformsForHitboxList = "48 89 5C 24 20 55 56 57 41 54 41 55 48 81 EC D0";
-        inline constexpr std::string_view GetUserCmdManager = "41 56 41 57 48 83 EC 48 48 8D 54 24 68 E8 9E 64";
+        inline constexpr std::string_view GetUserCmdManager = "41 56 41 57 48 83 EC 48 48 8D 54 24 68 E8 2E DE";
         // Pattern: GetUserCmdSequence; aliases: SetupCmd, get_usercmd_base
         inline constexpr std::string_view GetUserCmdSequence = "48 83 EC 28 E8 ? ? ? ? 8B 80 10 59 00 00 48";
         // Pattern: GetViewAngles; aliases: oGetViewAngles
         inline constexpr std::string_view GetViewAngles = "8B 0D ? ? ? ? 8B D3 E8 ? ? ? ? F2 0F 10 00 F2 0F 11";
         // Pattern: GetViewModelOffsets; aliases: CalcViewmodel, get_viewmodel_offsets
         inline constexpr std::string_view GetViewModelOffsets = "40 55 53 56 41 56 41 57 48 8B EC 48 83 EC 20 4D";
-        inline constexpr std::string_view GetWeaponInAccuracyRecoveryTime = "48 89 5C 24 08 57 48 83 EC 30 48 8B D9 E8 FE 4A";
-        inline constexpr std::string_view GetWorldFovResolver = "40 53 48 83 EC 50 48 8B D9 E8 ? ? ? ? 48 85 C0 74 0D 48";
+        inline constexpr std::string_view GetWeaponInAccuracyRecoveryTime = "48 89 5C 24 08 57 48 83 EC 30 48 8B D9 E8 1E 51";
+        inline constexpr std::string_view GetWorldFovResolver = "40 53 48 83 EC 50 48 8B D9 E8 ? ? ? ? 48 85";
         // Pattern: GetWorldGroupHandle; aliases: get_world_group_handle
         inline constexpr std::string_view GetWorldGroupHandle = "40 55 48 8B EC 48 83 EC 60 85 D2 75 16 48 8B 0D";
         inline constexpr std::string_view GetWorldGroupId = "48 8B 41 30 48 85 C0 74 0D 48 8B 40 10 8B 48 38";
-        inline constexpr std::string_view GlobalLightUpdateState = "4C 8B DC 57 48 81 EC C0 00 00 00 48 8B 05 5E F2";
+        inline constexpr std::string_view GlobalLightUpdateState = "4C 8B DC 57 48 81 EC C0 00 00 00 48 8B 05 1E A1";
         inline constexpr std::string_view GloveApply_PerTick = "40 55 41 56 41 57 48 8D AC 24 00 FD FF FF 48 81";
         // Pattern: GlowManagerShouldGlow; aliases: IsGlowing, is_glowing
         inline constexpr std::string_view GlowManagerShouldGlow = "0F B6 41 51 C3 CC CC CC CC CC CC CC CC CC CC CC";
@@ -451,8 +454,8 @@ namespace pattern {
         inline constexpr std::string_view HandleBulletPenetration_v2 = "48 8B C4 44 89 48 20 48 89 50 10 48 89 48 08 55";
         inline constexpr std::string_view HandleEntityList = "8B 02 39 01 75 1D 48 8B 42 10 48 39 41 10 75 13";
         // Pattern: HandleTeamIntro; aliases: DrawTeamIntro
-        inline constexpr std::string_view HandleTeamIntro = "48 83 EC 28 45 0F B6 08 44 38 89 04 0F 00 00 74";
-        inline constexpr std::string_view HasOngoingMatch = "0F B6 05 99 9E 5B 01 24 01 C3 CC CC CC CC CC CC";
+        inline constexpr std::string_view HandleTeamIntro = "48 83 EC 28 45 0F B6 08 44 38 89 0C 0F 00 00 74";
+        inline constexpr std::string_view HasOngoingMatch = "0F B6 05 29 DF 5B 01 24 01 C3 CC CC CC CC CC CC";
         // Pattern: HudDeathNotice_ClearNotices; aliases: hud_death_notice_clear
         inline constexpr std::string_view HudDeathNotice_ClearNotices = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 71 60 33";
         inline constexpr std::string_view HudVoiceStatus_SetVoiceData = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 56 41 57 48 8D AC 24 A0 F0 FF FF";
@@ -466,7 +469,7 @@ namespace pattern {
         inline constexpr std::string_view IGameEvent_GetString = "48 83 EC 38 8B 02 48 83 C1 58 89 44 24 20 8B 42 04 89 44 24 24 48 8B 42 08 48 8D 54 24 20 48 89 44 24 28 E8 ? ? ? ? 48 83 C4 38 C3 CC CC CC";
         // Pattern: IGameEvent_SetString; aliases: GameEvent::SetString, SetString
         inline constexpr std::string_view IGameEvent_SetString = "48 83 EC 38 8B 02 48 83 C1 58 89 44 24 20 41 B1 1A 8B 42 04";
-        inline constexpr std::string_view InfoForResourceTypeCCompositeMaterial_TypeManager = "40 55 41 56 48 83 EC 68 48 8B EA 83 F9 06 0F 87 ? ? ? ? 48 63 C1 48 8D 15 C2 D3";
+        inline constexpr std::string_view InfoForResourceTypeCCompositeMaterial_TypeManager = "40 55 41 56 48 83 EC 68 48 8B EA 83 F9 06 0F 87 ? ? ? ? 48 63 C1 48 8D 15 22 34";
         // Pattern: InitFilter; aliases: TraceInitFilter, TraceInitFilter2
         inline constexpr std::string_view InitFilter = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 0F B6 41 39 33 FF 24 C9 C7";
         // Pattern: InitPlayerMovementTraceFilter; aliases: InitPlayerMovementTraceFilter2, oTraceInit
@@ -474,27 +477,27 @@ namespace pattern {
         // Pattern: InitTraceData; aliases: TraceInitData
         inline constexpr std::string_view InitTraceData = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8D 79 08 33";
         // Pattern: InitTraceInfo; aliases: TraceInitInfo, get_invalid_hitbox, oInitTraceInfo
-        inline constexpr std::string_view InitTraceInfo = "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D 4F 75 FB";
+        inline constexpr std::string_view InitTraceInfo = "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D FF AB FB";
         inline constexpr std::string_view InsecureEmitter = "48 89 5C 24 20 56 48 83 EC 20 48 8B D9 48 89 6C 24 30 48 8B E9 48 8B 0D";
         inline constexpr std::string_view InsertSubtickMoveStep = "48 83 EC 58 0F 57 C0 4C 8B C1 0F 2E C8 7A 06 0F";
         // Pattern: InterpolateShootPosition; aliases: C_CSPlayerPawn_GetInterpolatedShootPosition, get_interpolated_shoot_position
-        inline constexpr std::string_view InterpolateShootPosition = "40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 3D";
+        inline constexpr std::string_view InterpolateShootPosition = "40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 65";
         inline constexpr std::string_view InventoryCategoryTree_AddItem = "48 89 5C 24 10 48 89 6C 24 20 48 89 4C 24 08 56";
-        inline constexpr std::string_view InventoryCategoryTree_RemoveItem = "48 89 6C 24 20 56 48 83 EC 20 48 8B 05 27 84 DA";
+        inline constexpr std::string_view InventoryCategoryTree_RemoveItem = "48 89 6C 24 20 56 48 83 EC 20 48 8B 05 AF 41 DB";
         inline constexpr std::string_view InventoryUI_IsFilteredOut = "48 89 5C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 50 65";
         inline constexpr std::string_view InventoryUI_RebuildDisplayList = "48 89 54 24 10 53 55 56 57 41 54 41 55 41 56 48 83 EC 30 49";
         inline constexpr std::string_view IsDemoOrHltv = "48 83 EC 28 48 8B 0D ? ? ? ? 48 8B 01 FF 90 50 01 00 00 84 C0 75 0D";
-        inline constexpr std::string_view IsFakePlayer = "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 ? ? ? ? FF 48 8B C8 E8 C3 83 D8";
+        inline constexpr std::string_view IsFakePlayer = "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 ? ? ? ? FF 48 8B C8 E8 73 42 D8";
         // Pattern: IsGlowing; aliases: GlowManagerShouldGlow, is_glowing
         inline constexpr std::string_view IsGlowing = "0F B6 41 51 C3 CC CC CC CC CC CC CC CC CC CC CC";
         // Pattern: IsInventoryUnlocked; aliases: UnlockInventory
         inline constexpr std::string_view IsInventoryUnlocked = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 48 8B E9 48";
         inline constexpr std::string_view IsLatched = "0F B6 81 20 02 00 00 C3 CC CC CC CC CC CC CC CC";
-        inline constexpr std::string_view IsLocalPlayerWatchingOwnDemo = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 48 8B 0D 95";
+        inline constexpr std::string_view IsLocalPlayerWatchingOwnDemo = "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 48 8B 0D D5";
         inline constexpr std::string_view IsOverwatch = "48 83 EC 28 E8 ? ? ? ? 0F B6 80 82 00 00 00";
         inline constexpr std::string_view IsPartyMember = "48 89 5C 24 08 57 48 83 EC 20 48 85 D2 74 69 48";
-        inline constexpr std::string_view IsPlayerAlive = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 20 AC AD 00";
-        inline constexpr std::string_view IsPlayerConnected = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 80 AB AD 00";
+        inline constexpr std::string_view IsPlayerAlive = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 58 B7 AD 00";
+        inline constexpr std::string_view IsPlayerConnected = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 B8 B6 AD 00";
         inline constexpr std::string_view IsPlayerMuted = "40 53 48 83 EC 20 48 8B 0D ? ? ? ? 48 8B DA 48 8B 01 FF 90 38 01 00";
         // Pattern: IsRenderingEnabledForSlot; aliases: DrawOverHead, DrawOverhead, draw_overhead
         inline constexpr std::string_view IsRenderingEnabledForSlot = "40 53 48 83 EC 20 48 8B D9 83 FA FF 75 17 48 8B";
@@ -516,17 +519,17 @@ namespace pattern {
         // Pattern: LevelInit; aliases: hkLevelInit.Create
         inline constexpr std::string_view LevelInit = "40 55 56 41 56 48 8D 6C 24 90 48 81 EC 70 01 00";
         // Pattern: LevelShutdown; aliases: ClientModeShared_LevelShutdown, hkLevelShutdown.Create
-        inline constexpr std::string_view LevelShutdown = "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 BE AD";
+        inline constexpr std::string_view LevelShutdown = "48 83 EC 28 48 8B 0D ? ? ? ? 48 8D 15 AE 26";
         // Pattern: LookupBone; aliases: C_BaseEntity_GetBoneIdByName, GetBonePositionByName
         inline constexpr std::string_view LookupBone = "40 53 48 83 EC 20 48 8B 89 30 03 00 00 48 8B DA 48 8B 01 FF 50 68 48 8B";
         inline constexpr std::string_view LookupSequenceByName = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 89 30";
         // Pattern: ManageGlowSceneObject; aliases: ManageGlowSceneObjectPointer
         inline constexpr std::string_view ManageGlowSceneObject = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 60 48 8B F2 45 33 F6";
-        inline constexpr std::string_view MarkInterpLatchFlagsDirty = "40 53 56 57 48 83 EC 40 80 3D E5 D6 32 02 00 8B";
+        inline constexpr std::string_view MarkInterpLatchFlagsDirty = "40 53 56 57 48 83 EC 40 80 3D 4D A5 33 02 00 8B";
         inline constexpr std::string_view MatchFoundHandler = "48 85 D2 0F 84 ? ? ? ? 48 8B C4 55 53 56 57 48 8D A8 98";
         inline constexpr std::string_view Matchmaking_BuildPingSample = "48 8B C4 55 53 56 57 41 54 41 55 41 56 41 57 48 8D A8 68 F7";
         // Pattern: Matchmaking_GetSearchTime; aliases: StopMatchmaking
-        inline constexpr std::string_view Matchmaking_GetSearchTime = "40 53 48 83 EC 20 48 8B D9 FF 15 A9 FA AE 00 2B";
+        inline constexpr std::string_view Matchmaking_GetSearchTime = "40 53 48 83 EC 20 48 8B D9 FF 15 11 06 AF 00 2B";
         inline constexpr std::string_view Matchmaking_StopSearch = "48 8B 41 10 48 8D 15 ? ? ? ? 48 83 C1 10 48";
         inline constexpr std::string_view ModernSubtickJumpCheck = "48 89 5C 24 08 48 89 6C 24 10 57 48 83 EC 30 48";
         inline constexpr std::string_view ModulationUpdate = "48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8B D9 E8 ? ? ? ? 84 C0 0F 84";
@@ -538,7 +541,7 @@ namespace pattern {
         inline constexpr std::string_view MovementServices_SetupMove = "80 21 FE 44 08 09 41 0F B6 C1 83 F0 01 44 89 81";
         inline constexpr std::string_view MovementServices_ctor = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B D9 E8 ? ? ? ? 33 ED 48 8D";
         inline constexpr std::string_view NetUpdatePreStart = "40 53 57 41 54 41 55 41 57 48 83 EC 70 48 8D 05";
-        inline constexpr std::string_view NoClipOnChange = "8B 91 BC 06 00 00 83 FA FF 74 58 48 8B 0D 8E 1D";
+        inline constexpr std::string_view NoClipOnChange = "8B 91 BC 06 00 00 83 FA FF 74 58 48 8B 0D FE CB";
         // Pattern: NoSpread1; aliases: ComputeRandomSeed, SpreadSeedGen, get_tick_view_angles, spread_seed_gen
         inline constexpr std::string_view NoSpread1 = "48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10";
         inline constexpr std::string_view OnAddEntity = "48 89 74 24 10 57 48 83 EC 20 41 B9 FF 7F 00 00 41 8B C0 41 23 C1 48 8B F2 41 83 F8 FF 48 8B F9 44 0F 45 C8 41 81 F9 00 40 00 00 73 0D FF 81 20";
@@ -546,7 +549,7 @@ namespace pattern {
         inline constexpr std::string_view OnVoteResult = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 81 EC 90";
         inline constexpr std::string_view OverrideView = "40 53 57 48 83 EC 58 48 8B FA E8 ? ? ? ? 48";
         inline constexpr std::string_view PanoramaEvent = "40 56 57 41 57 48 83 EC 40 48 8B 3D ? ? ? ?";
-        inline constexpr std::string_view ParticleCollection = "48 89 5C 24 08 57 48 83 EC 20 0F 28 05 DF 57 51";
+        inline constexpr std::string_view ParticleCollection = "48 89 5C 24 08 57 48 83 EC 20 0F 28 05 FF 28 52";
         // Pattern: ParticleManagerGetter; aliases: Client_GetParticleManager
         inline constexpr std::string_view ParticleManagerGetter = "48 8B 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 89 5C 24 10 57 B8 40";
         // Pattern: Particles_SetControlPoint; aliases: SetParticleData, particle_set_control_point
@@ -567,14 +570,14 @@ namespace pattern {
         inline constexpr std::string_view PlayVSound_client = "48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 55 48 8D 6C 24 A9 48 81 EC 90 00 00 00 33 FF 48 8B";
         // Pattern: PointerToGetSpreadFunction; aliases: get_spread
         inline constexpr std::string_view PointerToGetSpreadFunction = "48 63 91 00 1A 00 00 48 8B 81 88 03 00 00 85 D2 78 10 48 83 FA 02 73 0A F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC";
-        inline constexpr std::string_view PooGetEntityList = "48 83 EC 28 48 8D 15 ? ? ? ? 48 8D 0D AE 90";
+        inline constexpr std::string_view PooGetEntityList = "48 83 EC 28 48 8D 15 ? ? ? ? 48 8D 0D BE 50";
         // Pattern: PostNetworkDataReceived; aliases: C_BaseEntity_PostNetworkDataReceived
         inline constexpr std::string_view PostNetworkDataReceived = "48 89 5C 24 10 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 00 FD FF";
-        inline constexpr std::string_view PostProcessQuery = "48 89 5C 24 08 66 41 0F 6E C8 48 8D 1D AF B3 F1";
+        inline constexpr std::string_view PostProcessQuery = "48 89 5C 24 08 66 41 0F 6E C8 48 8D 1D 0F 66 F2";
         inline constexpr std::string_view PostTakeoffClamp = "48 83 EC 38 48 8B 05 ? ? ? ? 80 78 58 00 75 61 0F 29 74";
         inline constexpr std::string_view PredictionErrorMaint = "48 8B C4 55 53 41 55 41 56 48 8D 6C 24 98 48 81";
         inline constexpr std::string_view PrepareCUserCmdBySequence = "48 89 5C 24 08 57 48 83 EC 20 8B FA E8 FF 04 FF";
-        inline constexpr std::string_view PressEdgeMachine = "40 53 48 83 EC 40 4C 8B 42 40 48 8D 1D 2F 0F 78";
+        inline constexpr std::string_view PressEdgeMachine = "40 53 48 83 EC 40 4C 8B 42 40 48 8D 1D 6F A9 78";
         inline constexpr std::string_view ProcessImpacts = "48 8B C4 53 56 41 55 48 81 EC E0 00 00 00 44 0F";
         // Pattern: ProcessInputEvent; aliases: CCSGOInput_ProcessInput
         inline constexpr std::string_view ProcessInputEvent = "85 D2 0F 85 ? ? ? ? 48 8B C4 55 53 41 57 48";
@@ -589,7 +592,7 @@ namespace pattern {
         inline constexpr std::string_view RegenerateWeaponSkins = "48 83 EC 78 E8 ? ? ? ? 48 85 C0 0F 84 3A 01";
         inline constexpr std::string_view RemoveLegs = "4C 8B DC 48 81 EC B8 00 00 00 33 C0 48 8D 0D ? ? ? ? 89 44 24 30 0F 57 C0 66 89 44 24 35 0F 57 C9 0F 11 44 24 37 BA FF FF FF FF 45 33 C0 0F";
         // Pattern: RenderCrosshair; aliases: ShouldDrawCrosshair
-        inline constexpr std::string_view RenderCrosshair = "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 E8 FE 7E";
+        inline constexpr std::string_view RenderCrosshair = "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 E8 CE 84";
         inline constexpr std::string_view RenderDecals = "44 88 4C 24 20 55 53 41 54 41 55 48 8D 6C 24 C1";
         // Pattern: RenderSmoke; aliases: RenderSmokeVolumes, render_smoke
         inline constexpr std::string_view RenderSmoke = "48 89 54 24 10 55 57 41 54 48 8D AC 24 40 F9 FF";
@@ -604,8 +607,8 @@ namespace pattern {
         inline constexpr std::string_view ResetPawnState = "48 8B 11 48 85 D2 74 13 80 6A 01 01 75 0D 48 8B";
         inline constexpr std::string_view ResetPredictionCommand = "48 83 EC 28 B9 FF FF FF FF E8 ? ? ? ? 48 C7";
         inline constexpr std::string_view RestoreEntityToPredSlot = "48 8B C4 44 89 40 18 55 48 8D A8 68 FE FF FF 48";
-        inline constexpr std::string_view SOCreated = "48 89 5C 24 08 48 89 74 24 18 57 48 83 EC 30 0F 10 02 48 8B DA 49 8B F8 48 8D 54 24 20 48 8B F1 0F 29 44 24 20 E8 86 F3";
-        inline constexpr std::string_view ScreenTransform = "48 89 74 24 10 57 48 83 EC 30 48 83 3D EE AF 79";
+        inline constexpr std::string_view SOCreated = "48 89 5C 24 08 48 89 74 24 18 57 48 83 EC 30 0F 10 02 48 8B DA 49 8B F8 48 8D 54 24 20 48 8B F1 0F 29 44 24 20 E8 76 6B";
+        inline constexpr std::string_view ScreenTransform = "48 89 74 24 10 57 48 83 EC 30 48 83 3D DE 5B 7A";
         // Pattern: SendChatMessage; aliases: HudChatPrintf, hud_chat_printf
         inline constexpr std::string_view SendChatMessage = "4C 89 44 24 18 4C 89 4C 24 20 53 B8 40 10 00 00";
         inline constexpr std::string_view SequenceActivity = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 8B DA 48 8B F1";
@@ -622,7 +625,7 @@ namespace pattern {
         // Pattern: SetBodygroup; aliases: CBaseModelEntity_SetBodyGroup, SetBodyGroup, set_bodygroup
         inline constexpr std::string_view SetBodygroup = "85 D2 0F 88 ? ? ? ? 55 56 57 48 83 EC 60 41";
         inline constexpr std::string_view SetCollisionBounds = "48 83 EC 38 F2 0F 10 02 8B 42 08 48 8D 54 24 20";
-        inline constexpr std::string_view SetDynamicAttributeValue = "48 89 6C 24 20 57 41 56 41 57 48 81 EC A0 00 00 00 48 8B FA C7 44 24 20 00 00 00 00 4D 8B F8 4C 8D 0D ? ? ? ? 48 8B E9 ? ? ? ? 9E 21 01";
+        inline constexpr std::string_view SetDynamicAttributeValue = "48 89 6C 24 20 57 41 56 41 57 48 81 EC A0 00 00 00 48 8B FA C7 44 24 20 00 00 00 00 4D 8B F8 4C 8D 0D ? ? ? ? 48 8B E9 ? ? ? ? C8 21 01";
         inline constexpr std::string_view SetDynamicAttributeValue_raw = "E9 ? ? ? ? CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 49 8B C0 48 8B CA 48 8B";
         inline constexpr std::string_view SetItemInLoadout = "48 8B C4 56 57 41 56 41 57 48 83 EC 48 0F B7 F2";
         inline constexpr std::string_view SetItemItemIdFunction = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55 41 56 41 57 48 8D AC 24 50 FF FF FF 48 81 EC B0 01 00 00 48 8B F1 4D 8B";
@@ -634,7 +637,7 @@ namespace pattern {
         // Pattern: SetMeshGroupMask; aliases: weapon_set_mesh_group_mask
         inline constexpr std::string_view SetMeshGroupMask = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8D 99 40 01";
         // Pattern: SetModel; aliases: CBaseEntity_ChangeModel, set_player_model
-        inline constexpr std::string_view SetModel = "40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D 4D";
+        inline constexpr std::string_view SetModel = "40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D 3D";
         inline constexpr std::string_view SetOrigin = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 48 8B D9 48 8B F2";
         // Pattern: SetParticleData; aliases: Particles_SetControlPoint, particle_set_control_point
         inline constexpr std::string_view SetParticleData = "48 83 EC 58 F3 41 0F 10 51 04 F3 41 0F 10 09 F3";
@@ -642,7 +645,7 @@ namespace pattern {
         // Pattern: SetPlayerReady; aliases: KickPlayer, SetLocalPlayerReady
         inline constexpr std::string_view SetPlayerReady = "40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF";
         inline constexpr std::string_view SetPlayerVoiceVolume = "40 53 48 83 EC 30 48 8B 05 ? ? ? ? 0F 29 74";
-        inline constexpr std::string_view SetPredictionCommand = "48 89 5C 24 08 57 48 83 EC 20 48 8B DA E8 4E 8F";
+        inline constexpr std::string_view SetPredictionCommand = "48 89 5C 24 08 57 48 83 EC 20 48 8B DA E8 6E 8F";
         // Pattern: SetPredictionPlayer; aliases: prediction_set_pawn
         inline constexpr std::string_view SetPredictionPlayer = "48 89 5C 24 08 57 48 83 EC 20 48 C7 01 00 00 00 00 48 8B FA 48 8B D9 48 85 D2 74 79";
         // Pattern: SetPredictionState; aliases: prediction_set_state
@@ -666,7 +669,7 @@ namespace pattern {
         inline constexpr std::string_view SetupMovementMoves = "48 8B CE E8 ? ? ? ? 48 8B 5C 24 50 48 8B 6C 24 58 48 83";
         inline constexpr std::string_view SharedRandomFloat = "4C 8B DC 49 89 5B 08 49 89 73 10 57 48 81 EC 00";
         // Pattern: ShouldDrawCrosshair; aliases: RenderCrosshair
-        inline constexpr std::string_view ShouldDrawCrosshair = "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 E8 FE 7E";
+        inline constexpr std::string_view ShouldDrawCrosshair = "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 E8 CE 84";
         inline constexpr std::string_view ShouldShowHudElements = "48 8B 05 ? ? ? ? 80 78 58 00 74 10 48 8B 05 ? ? ? ? 80 78 58 00 75 03 B0 01";
         inline constexpr std::string_view ShowFairPlayGuidelinesForCooldown = "8B 05 ? ? ? ? 32 D2 FF C8 83 F8 16 77 1F 4C";
         inline constexpr std::string_view ShowMessageBox = "44 88 4C 24 20 53 41 56 41 57 48 81 EC 60 02 00";
@@ -682,7 +685,7 @@ namespace pattern {
         inline constexpr std::string_view SpreadSeedGen = "48 89 5C 24 08 57 48 81 EC F0 00 00 00 F3 0F 10";
         inline constexpr std::string_view StartMatchmaking = "40 55 48 8D AC 24 70 FF FF FF 48 81 EC 90 01 00";
         // Pattern: StopMatchmaking; aliases: Matchmaking_GetSearchTime
-        inline constexpr std::string_view StopMatchmaking = "40 53 48 83 EC 20 48 8B D9 FF 15 A9 FA AE 00 2B";
+        inline constexpr std::string_view StopMatchmaking = "40 53 48 83 EC 20 48 8B D9 FF 15 11 06 AF 00 2B";
         inline constexpr std::string_view StorePredictionResults = "48 8B C4 48 81 EC 98 00 00 00 48 89 58 08 48 89 68 10 48 8B";
         inline constexpr std::string_view SubmitCommendation = "48 89 74 24 20 55 57 41 56 48 8D 6C 24 B9 48 81 EC E0 00 00";
         inline constexpr std::string_view SubmitPlayerReport = "48 89 5C 24 10 56 48 83 EC 50 48 8B CA 49 8B F0";
@@ -706,7 +709,7 @@ namespace pattern {
         // Pattern: TraceInitFilter; aliases: InitFilter, trace_filter_init
         inline constexpr std::string_view TraceInitFilter = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 0F B6 41 39 33 FF 24 C9 C7";
         // Pattern: TraceInitInfo; aliases: InitTraceInfo, get_invalid_hitbox
-        inline constexpr std::string_view TraceInitInfo = "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D 4F 75 FB";
+        inline constexpr std::string_view TraceInitInfo = "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D FF AB FB";
         inline constexpr std::string_view TracePlayerBBox = "48 89 74 24 18 55 57 41 54 41 55 41 56 48 8D AC";
         // Pattern: TraceShape; aliases: CGameTrace_TraceShape_Client, TraceShape_Client_Long, trace_ray
         inline constexpr std::string_view TraceShape = "48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 F0 DB FF FF";
@@ -716,7 +719,7 @@ namespace pattern {
         inline constexpr std::string_view TransformScale3dVMT = "48 8D 0D ? ? ? ? F3 0F 10 4B ? F3 0F 10 43";
         inline constexpr std::string_view TransformTranslate3dVMT = "00 00 80 00 48 8D 05 ? ? ? ? 48 C7 42 ? 00";
         inline constexpr std::string_view UnknownParticleFunction = "40 56 48 83 EC 20 41 8B F0 49 8B C1 45 33 C0 4C";
-        inline constexpr std::string_view UntrustedFlagSetter = "74 26 C6 05 6A 46 21 02 01 33 C0 83 F8 01 74 18";
+        inline constexpr std::string_view UntrustedFlagSetter = "74 26 C6 05 7A 16 22 02 01 33 C0 83 F8 01 74 18";
         // Pattern: UpdateAimAngles; aliases: angle_writer
         inline constexpr std::string_view UpdateAimAngles = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B EA 48 8D 59 20 48";
         inline constexpr std::string_view UpdateFovSensitivity = "48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 30 48 8B B9 28 13";
@@ -725,8 +728,8 @@ namespace pattern {
         inline constexpr std::string_view UpdateOnRemove = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05";
         inline constexpr std::string_view UpdatePlayerIdPanels = "48 89 4C 24 08 55 53 48 8D AC 24 E8 ? ? ? ?";
         inline constexpr std::string_view UpdatePostProcessing = "48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 08 57 48 83 EC 30 80";
-        inline constexpr std::string_view UpdateSessionSettings = "48 89 5C 24 08 57 48 83 EC 20 48 8B 0D BF 8A 79";
-        inline constexpr std::string_view UpdateSkybox = "48 89 5C 24 08 57 48 83 EC 30 48 8B F9 E8 2E C9";
+        inline constexpr std::string_view UpdateSessionSettings = "48 89 5C 24 08 57 48 83 EC 20 48 8B 0D 0F CB 79";
+        inline constexpr std::string_view UpdateSkybox = "48 89 5C 24 08 57 48 83 EC 30 48 8B F9 E8 CE EA";
         // Pattern: UpdateSubClass; aliases: CEconItemView_UpdateSubclass, C_BaseEntity_UpdateSubclass
         inline constexpr std::string_view UpdateSubClass = "4C 8B DC 53 48 81 EC 90 01 00 00 48 8B 41 10 48";
         inline constexpr std::string_view UpdateTurningInAccuracy = "40 56 48 83 EC 70 48 8B 05 ? ? ? ? 48 8B F1";
@@ -735,19 +738,19 @@ namespace pattern {
         inline constexpr std::string_view ValidateDirectChallengeCode = "40 53 57 48 83 EC 48 49 8B F8 48 8B DA 48 85 D2";
         // Pattern: ValidateInput; aliases: WriteSubtick, WriteSubtickFromEntry
         inline constexpr std::string_view ValidateInput = "48 89 5C 24 18 55 57 41 56 48 8D 6C 24 C9 48 81";
-        inline constexpr std::string_view ViewModelHideZoomed = "40 55 53 56 57 48 8B EC 48 83 EC 58 48 8D 05 ? ? ? ? 4C 89 A4 24 80 00 00 00 49 8B F0 48 8B DA 48 8B F9 4C 3B C0 75 39 48 83 BA 40 01 00 00";
+        inline constexpr std::string_view ViewModelHideZoomed = "40 55 53 56 57 48 8B EC 48 83 EC 58 48 8D 05 5D";
         inline constexpr std::string_view WalkMove = "48 8B C4 48 89 70 18 48 89 78 20 55 41 54 41 55";
         // Pattern: WeaponGetEntityIndex; aliases: CalculateInterpolation, GetCUserCmdTick, GetEntityIndexFromController
         inline constexpr std::string_view WeaponGetEntityIndex = "48 83 EC 08 4C 8B 0D ? ? ? ? 4C 8B DA 48 8B";
         // Pattern: WeaponGetModelPath; aliases: C_CSWeaponBase_GetModelPath, weapon_get_model_path
-        inline constexpr std::string_view WeaponGetModelPath = "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D 67 0E 46";
+        inline constexpr std::string_view WeaponGetModelPath = "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D BF 4A 46";
         // Pattern: WeaponGetViewModel; aliases: C_CSWeaponBase_GetViewModel, weapon_get_viewmodel
         inline constexpr std::string_view WeaponGetViewModel = "40 53 48 83 EC 20 48 8B D9 E8 ? ? ? ? 48 83 BB 88 03 00";
         // Pattern: WeaponUpdateAccuracy; aliases: C_CSWeaponBase_UpdateAccuracyPenalty, weapon_update_accuracy
         inline constexpr std::string_view WeaponUpdateAccuracy = "40 57 41 56 48 83 EC 68 48 8B F9 E8 ? ? ? ?";
         // Pattern: WeaponUpdateCompositeMaterial; aliases: C_CSWeaponBase_UpdateCompositeMaterial, UpdateComposite, weapon_update_composite_material
         inline constexpr std::string_view WeaponUpdateCompositeMaterial = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 56 41 57 48 83 EC 20 44 0F B6 F2";
-        inline constexpr std::string_view WeaponUpdateMesh = "48 83 EC 58 83 F9 01 0F 85 ? ? ? ? 48 89 5C 24 60 48 8D 05 17 5E 5E";
+        inline constexpr std::string_view WeaponUpdateMesh = "48 83 EC 58 83 F9 01 0F 85 ? ? ? ? 48 89 5C 24 60 48 8D 05 B7 71 5E";
         inline constexpr std::string_view WeaponUpdateSkin = "48 89 5C 24 08 48 89 7C 24 10 55 48 8B EC 48 83 EC 30 E8 49";
         // Pattern: WriteSubtick; aliases: ValidateInput, WriteSubtickFromEntry
         inline constexpr std::string_view WriteSubtick = "48 89 5C 24 18 55 57 41 56 48 8D 6C 24 C9 48 81";
@@ -758,7 +761,7 @@ namespace pattern {
         inline constexpr std::string_view button_flag_handler = "48 89 5C 24 08 66 44 89 44 24 18 57 48 83 EC 20";
         inline constexpr std::string_view button_list_walker = "48 8B 15 ? ? ? ? 48 85 D2 74 ? 48 8B 02 48 85 C0";
         // Pattern: button_state_alloc; aliases: CreateNewSubtickMoveStep, CreateSubtickMoveStep, subtick_move_alloc
-        inline constexpr std::string_view button_state_alloc = "48 89 5C 24 10 57 48 83 EC 20 33 DB 48 8B F9 48 85 C9 75 2D B9 38 00 00 00 E8 E2 98";
+        inline constexpr std::string_view button_state_alloc = "48 89 5C 24 10 57 48 83 EC 20 33 DB 48 8B F9 48 85 C9 75 2D B9 38 00 00 00 E8 92 AE";
         // Pattern: ccsgoinput_get_sample; aliases: get_view_angles
         inline constexpr std::string_view ccsgoinput_get_sample = "4C 8B C1 85 D2 74 08 48 8D 05 ? ? ? ? C3 8B";
         // Pattern: ccsgoinput_store_sample; aliases: SetViewAngle, SetViewAngles
@@ -784,7 +787,7 @@ namespace pattern {
         inline constexpr std::string_view econ_item_view_set_attribute = "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00";
         // Pattern: entity_list; aliases: pEntitySystem
         inline constexpr std::string_view entity_list = "48 8B 0D ?? ?? ?? ?? 8B FB C1 EB 0E";
-        inline constexpr std::string_view find_hud_element = "48 89 5C 24 10 57 48 83 EC 60 48 8B 1D 9F 59 75";
+        inline constexpr std::string_view find_hud_element = "48 89 5C 24 10 57 48 83 EC 60 48 8B 1D 07 CD 75";
         // Pattern: game_entity_system; aliases: pEntityList, pGameEntitySystem
         inline constexpr std::string_view game_entity_system = "48 8B 0D ?? ?? ?? ?? EB 02 8B C6";
         // Pattern: game_event_get_controller; aliases: GameEvent::GetPlayerController
@@ -816,9 +819,9 @@ namespace pattern {
         // Pattern: get_interp_amount; aliases: GetPlayerInterp, get_player_interp
         inline constexpr std::string_view get_interp_amount = "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08";
         // Pattern: get_interpolated_shoot_position; aliases: C_CSPlayerPawn_GetInterpolatedShootPosition, InterpolateShootPosition
-        inline constexpr std::string_view get_interpolated_shoot_position = "40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 3D";
+        inline constexpr std::string_view get_interpolated_shoot_position = "40 55 56 41 56 48 81 EC 20 01 00 00 48 8B 05 65";
         // Pattern: get_invalid_hitbox; aliases: InitTraceInfo, TraceInitInfo
-        inline constexpr std::string_view get_invalid_hitbox = "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D 4F 75 FB";
+        inline constexpr std::string_view get_invalid_hitbox = "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D FF AB FB";
         // Pattern: get_player_interp; aliases: GetPlayerInterp, get_interp_amount
         inline constexpr std::string_view get_player_interp = "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 83 C1 08";
         // Pattern: get_spread; aliases: GetSpread, PointerToGetSpreadFunction
@@ -846,7 +849,7 @@ namespace pattern {
         inline constexpr std::string_view hud_death_notice_clear = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 71 60 33";
         inline constexpr std::string_view hud_weapon_selection_update = "49 8B E3 5F C3 48 8B CB E8 ? ? ? ? 48 8B CB";
         inline constexpr std::string_view input_event_name_table = "48 8D 3D ? ? ? ? 66 0F 1F 44 00 00 48 8B 37";
-        inline constexpr std::string_view inventory_destroy = "85 D2 0F 88 ? ? ? ? 48 89 5C 24 40 48 89 7C";
+        inline constexpr std::string_view inventory_destroy = "85 D2 0F 88 ? ? ? ? 48 89 5C 24 20 57 48 83";
         // Pattern: inventory_update_weapon_rows; aliases: ClearHUDWeaponIcon
         inline constexpr std::string_view inventory_update_weapon_rows = "4C 8B DC 55 57 48 83 EC 48 48 63 41 68 48 8B F9";
         // Pattern: is_glowing; aliases: GlowManagerShouldGlow, IsGlowing
@@ -916,11 +919,11 @@ namespace pattern {
         inline constexpr std::string_view pViewToProjectionMatrix = "48 89 4C 24 ? 4C 8D 0D ? ? ? ? 48 8B 0D";
         inline constexpr std::string_view pWeaponC4 = "48 8B 15 ? ? ? ? 48 8B 5C 24 ? FF C0 89 05 ? ? ? ? 48 8B C6 48 89 34 EA 80 BE";
         // Pattern: pWeaponRecoilTable; aliases: weapon_recoil_data
-        inline constexpr std::string_view pWeaponRecoilTable = "4C 8D 05 ? ? ? ? 66 89 3B";
+        inline constexpr std::string_view pWeaponRecoilTable = "4C 8D 05 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 8D 54 24 30 E8";
         // Pattern: pWorldToProjectionMatrix; aliases: pViewMatrix, view_matrix, view_matrix_ptr
         inline constexpr std::string_view pWorldToProjectionMatrix = "48 8D 0D ? ? ? ? 48 C1 E0 06";
         // Pattern: particle_create_effect; aliases: CacheParticleEffect
-        inline constexpr std::string_view particle_create_effect = "4C 8B DC 53 48 81 EC 90 00 00 00 F2 0F 10 05 1D";
+        inline constexpr std::string_view particle_create_effect = "4C 8B DC 53 48 81 EC 90 00 00 00 F2 0F 10 05 F5";
         // Pattern: particle_destroy_effect; aliases: DestroyParticle
         inline constexpr std::string_view particle_destroy_effect = "83 FA FF 0F 84 ? ? ? ? 41 54 41 56 41 57 48";
         // Pattern: particle_manager; aliases: pParticleManager
@@ -953,19 +956,19 @@ namespace pattern {
         // Pattern: read_frame_input; aliases: ReadFrameInput
         inline constexpr std::string_view read_frame_input = "40 53 57 48 81 EC C8 00 00 00 80 B9 BD 0B 00 00";
         inline constexpr std::string_view remove_entity = "48 83 EC 28 48 85 C9 0F 84 ? ? ? ? 48 8B 51";
-        inline constexpr std::string_view render_decals = "40 53 55 56 41 56 41 57 48 83 EC 60 48 8D 05 3D";
+        inline constexpr std::string_view render_decals = "40 53 55 56 41 56 41 57 48 83 EC 60 48 8D 05 7D";
         // Pattern: render_game_system_storage; aliases: pRenderGameSystem
         inline constexpr std::string_view render_game_system_storage = "48 8B 0D ?? ?? ?? ?? 41 8B D6 E8 ?? ?? ?? ?? 41 8B 5F";
         // Pattern: render_scope; aliases: DrawScopeOverlay, RenderScope
         inline constexpr std::string_view render_scope = "48 8B C4 53 57 48 83 EC 68 48 8B FA 44 0F 29 40";
         // Pattern: render_smoke; aliases: RenderSmoke, RenderSmokeVolumes
         inline constexpr std::string_view render_smoke = "48 89 54 24 10 55 57 41 54 48 8D AC 24 40 F9 FF";
-        inline constexpr std::string_view render_view = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 70 48 8D 05 62 82";
+        inline constexpr std::string_view render_view = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8B EC 48 83 EC 70 48 8D 05 A2 10";
         // Pattern: serialize_move_crc; aliases: SerializeMoveCrc, oSetMessageData
         inline constexpr std::string_view serialize_move_crc = "48 89 5C 24 20 55 56 57 48 83 EC 30 49 8B C0 48";
         inline constexpr std::string_view set_glocals_handler = "48 89 15 ? ? ? ? 48 89 42 28 33 C0 49 3B C8";
         // Pattern: set_player_model; aliases: CBaseEntity_ChangeModel, SetModel
-        inline constexpr std::string_view set_player_model = "40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D 4D";
+        inline constexpr std::string_view set_player_model = "40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D 3D";
         // Pattern: set_shader_param; aliases: CS_SetShaderParam, SetAttribute
         inline constexpr std::string_view set_shader_param = "48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 66 0F 6E CA 49 8B F0 66 0F 70 C9 00 8B EA 48 8B F9 45 33 C9 48 8B C1 66 66 0F 1F 84 00 00 00 00 00";
         // Pattern: set_shader_param_i; aliases: CS_SetShaderParamI, SetShaderParamInt
@@ -989,7 +992,7 @@ namespace pattern {
         inline constexpr std::string_view trace_bullet_data_init = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 F2 0F 10 02";
         // Pattern: trace_bullet_update; aliases: GetTraceInfo_v2, TraceGetInfo
         inline constexpr std::string_view trace_bullet_update = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 81 EC 80 00 00 00 48 8B E9 0F 29";
-        inline constexpr std::string_view trace_filter_set_collision = "63 90 45 0F 28 6B 80 45 0F 28 B3 70 FF FF FF 49 8B E3 41 5F 41 5E 41 5D 41 5C 5D C3";
+        inline constexpr std::string_view trace_filter_set_collision = "28 4B C0 45 0F 28 53 B0 45 0F 28 5B A0 45 0F 28 63 90 45 0F 28 6B 80 45 0F 28 B3 70 FF FF FF 49 8B E3 41 5F 41 5E 41 5D 41 5C 5D C3 B0 01 C3 CC";
         inline constexpr std::string_view trace_hull = "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC D0 00 00 00 0F 29 70 D8 0F";
         // Pattern: trace_penetrate; aliases: HandleBulletPenetration_v2, TraceHandleBulletPen
         inline constexpr std::string_view trace_penetrate = "48 8B C4 44 89 48 20 48 89 50 10 48 89 48 08 55";
@@ -1004,7 +1007,7 @@ namespace pattern {
         // Pattern: weapon_calculate_spread; aliases: CalcSpread
         inline constexpr std::string_view weapon_calculate_spread = "48 8B C4 48 89 58 18 48 89 68 20 89 50 10 56 57";
         // Pattern: weapon_get_recoil_offset; aliases: C_CSWeaponBase_GetRecoilOffset
-        inline constexpr std::string_view weapon_get_recoil_offset = "44 89 44 24 18 55 57 41 55 41 56 41 57 48 83 EC";
+        inline constexpr std::string_view weapon_get_recoil_offset = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 20 57 48 83 EC 20 48 8B D9 49";
         // Pattern: weapon_recoil_data; aliases: pWeaponRecoilTable
         inline constexpr std::string_view weapon_recoil_data = "48 8D 0D ?? ?? ?? ?? 48 8D 84 24 ?? ?? ?? ?? 41 B8 01 00 00 00";
     }
@@ -1023,7 +1026,7 @@ namespace pattern {
         // Pattern: CInputService_ProcessConVar; aliases: ProcessConVar
         inline constexpr std::string_view CInputService_ProcessConVar = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55 41 54 41 55 41 56 41 57 48 8D AC 24 40 F3 FF FF";
         // Pattern: CNetworkGameClientBase_ForceDemoRecordingFullUpdateAfterNextDeltaPacket; aliases: ForceDemoRecordingFullUpdateAfterNextDeltaPacket
-        inline constexpr std::string_view CNetworkGameClientBase_ForceDemoRecordingFullUpdateAfterNextDeltaPacket = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 1D 6A 27";
+        inline constexpr std::string_view CNetworkGameClientBase_ForceDemoRecordingFullUpdateAfterNextDeltaPacket = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 1D 0A FC";
         // Pattern: CNetworkGameClient_InternalProcessPacketEntities; aliases: InternalProcessPacketEntities
         inline constexpr std::string_view CNetworkGameClient_InternalProcessPacketEntities = "40 55 56 41 56 41 57 48 8D AC 24 38 FF FF FF 48";
         inline constexpr std::string_view CNetworkGameClient_ProcessServerInfo = "48 89 5C 24 08 57 48 83 EC 30 48 8B FA 48 8B D9";
@@ -1043,7 +1046,7 @@ namespace pattern {
         inline constexpr std::string_view Connect = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 40 44 89 81 3C";
         inline constexpr std::string_view CreateResourceManifest = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 70 48 83 79 58 00 45 0F B6 F1 49 8B D8";
         // Pattern: Cvar_RegisterConCommand; aliases: Engine_RegisterConCommand
-        inline constexpr std::string_view Cvar_RegisterConCommand = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 39";
+        inline constexpr std::string_view Cvar_RegisterConCommand = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 19";
         inline constexpr std::string_view Cvar_RevertFlaggedCvars_OnSvCheatsChange = "40 53 48 83 EC 20 48 8B 41 08 48 8B D9 8B 50 30";
         inline constexpr std::string_view DestroyResourceManifest = "48 85 D2 74 4D 53 48 83 EC 20 48 8B 8A A0 00 00";
         // Pattern: DisablePvsAccessor; aliases: CRenderingWorldSession_OnLoopActivate
@@ -1066,7 +1069,7 @@ namespace pattern {
         inline constexpr std::string_view Engine_NetworkGameClient_SetSignonState = "44 89 44 24 18 89 54 24 10 55 53 56 57 41 55 41";
         inline constexpr std::string_view Engine_OnDisconnectReason = "48 89 5C 24 10 55 56 57 41 56 41 57 48 83 EC 30";
         // Pattern: Engine_RegisterConCommand; aliases: Cvar_RegisterConCommand
-        inline constexpr std::string_view Engine_RegisterConCommand = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 39";
+        inline constexpr std::string_view Engine_RegisterConCommand = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 19";
         // Pattern: Engine_RegisterConVar; aliases: Cvar_RegisterConVar
         inline constexpr std::string_view Engine_RegisterConVar = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 81 EC D0 00 00";
         // Pattern: Engine_RunCommand; aliases: ExecuteClientCmd
@@ -1119,7 +1122,7 @@ namespace pattern {
         inline constexpr std::string_view set_postprocess_vec = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 66 0F 6E CA 49 8B F8 66 0F 70 C9 00 8B F2 48 8B D9 45 33 C9 48 8B C1 66 66 0F 1F 84 00 00 00 00 00";
     }
     namespace filesystem_stdio {
-        inline constexpr std::string_view AddSearchPath = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 40 8B 44";
+        inline constexpr std::string_view AddSearchPath = "48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC 50 8B 84 24";
         inline constexpr std::string_view filesystem_close = "48 89 54 24 10 53 55 57 48 81 EC A0 00 00 00 48";
         inline constexpr std::string_view service_read = "00 48 89 07 48 8D 05 ?? ?? ?? ?? 48 89 87 E0 00 00 00";
     }
@@ -1254,7 +1257,7 @@ namespace pattern {
         // Pattern: SceneSystem_SortPrimitives; aliases: sort_primitives
         inline constexpr std::string_view SceneSystem_SortPrimitives = "45 85 C9 0F 84 ? ? ? ? 55 56 57 48 83 EC 30";
         inline constexpr std::string_view SceneSystem_Thread_RenderSceneDrawList = "4C 89 4C 24 20 4C 89 44 24 18 48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 F8 48 81 EC";
-        inline constexpr std::string_view SetupMapTone = "48 8B 05 ? ? ? ? 0F 57 C0 F3 0F 10 1D A6 2E";
+        inline constexpr std::string_view SetupMapTone = "48 8B 05 ? ? ? ? 0F 57 C0 F3 0F 10 1D E6 2E";
         // Pattern: SkyboxDrawArray; aliases: CSceneSkyBoxObject_DrawSkyboxArray, DrawSkyboxArray, draw_skybox_array
         inline constexpr std::string_view SkyboxDrawArray = "45 85 C9 0F 8E ? ? ? ? 4C 8B DC 55 41 56 49";
         inline constexpr std::string_view ToneMapUpdate = "40 53 48 81 EC 80 00 00 00 F2 0F 10 51 50 0F 57";
@@ -1317,7 +1320,7 @@ namespace pattern {
         inline constexpr std::string_view CBaseTrigger_StartTouch = "40 57 41 56 48 83 EC 28 48 8B 01 4C 8B F2 48 8B";
         inline constexpr std::string_view CCSGameRules_TerminateRound = "48 8B C4 4C 89 48 20 48 89 48 08 55 41 54 41 56";
         inline constexpr std::string_view CCSGameRules_Think = "40 55 53 41 55 41 57 48 8D 6C 24 C1 48 81 EC A8";
-        inline constexpr std::string_view CCSNavArea_IsValidNavMesh = "48 83 3D A0 E9 ? ? ? ? 95 C0 C3 CC CC CC CC";
+        inline constexpr std::string_view CCSNavArea_IsValidNavMesh = "48 83 3D 10 F8 56 01 00 0F 95 C0 C3 CC CC CC CC";
         // Pattern: CCSPlayerController_SwitchTeam; aliases: CCSPlayerPawnBase_SwitchTeam, SwitchTeam
         inline constexpr std::string_view CCSPlayerController_SwitchTeam = "40 53 57 48 81 EC 88 00 00 00 48 8B D9 8B FA 8B";
         inline constexpr std::string_view CCSPlayerPawnBase_PostThink = "40 56 48 81 EC A0 00 00 00 65 48 8B 04 25 58 00";
@@ -1355,7 +1358,7 @@ namespace pattern {
         inline constexpr std::string_view CheckTransmit = "48 8B C4 4C 89 48 20 48 89 50 10 48 89 48 08 55 48 8D A8 58";
         inline constexpr std::string_view ClientPrint = "48 85 C9 0F 84 ? ? ? ? 48 89 5C 24 20 55 56";
         // Pattern: CreateEntityByName; aliases: UTIL_CreateEntityByName
-        inline constexpr std::string_view CreateEntityByName = "48 83 EC 48 C6 44 24 30 00 4C 8B C1 48 8B 0D 05";
+        inline constexpr std::string_view CreateEntityByName = "48 83 EC 48 C6 44 24 30 00 4C 8B C1 48 8B 0D FD";
         inline constexpr std::string_view DispatchParticleEffect = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 4C 89 74 24 20 55 48 8D 6C 24 D1 48 81";
         inline constexpr std::string_view FindUseEntity = "4C 89 44 24 18 F3 0F 11 4C 24 10 55 53 56 57 41";
         inline constexpr std::string_view GameSystem_Think_CheckSteamBan = "48 89 54 24 10 55 53 57 41 54 41 55 48 8D 6C 24";
@@ -1367,11 +1370,11 @@ namespace pattern {
         // Pattern: IGameSystem_LoopDestroyAllSystems_s_GameSystems; aliases: LoopDestroyAllSystems_s_GameSystems
         inline constexpr std::string_view IGameSystem_LoopDestroyAllSystems_s_GameSystems = "8B 05 ? ? ? ? 83 E8 ? ? ? ? 0F 88 AD 00";
         // Pattern: IGameSystem_LoopPostInitAllSystems_pEventDispatcher; aliases: LoopPostInitAllSystems_pEventDispatcher
-        inline constexpr std::string_view IGameSystem_LoopPostInitAllSystems_pEventDispatcher = "48 39 1D 08 4E AA 01 74 4D 39 05 50 4D AA 01 7E";
+        inline constexpr std::string_view IGameSystem_LoopPostInitAllSystems_pEventDispatcher = "48 39 1D 88 5E AA 01 74 4D 39 05 B8 5D AA 01 7E";
         inline constexpr std::string_view ItemServices_CanAcquire = "44 89 44 24 18 48 89 54 24 10 48 89 4C 24 08 55 53 56 57 41 55 41 56 41";
         inline constexpr std::string_view LegacyGameEventListener = "40 56 48 83 EC 60 48 63 42 58 48 8B F2 85 C0 74";
         inline constexpr std::string_view NetworkStateChanged = "4C 8B C2 48 8B D1 48 8B 09 48 85 C9 74 35 48 8B";
-        inline constexpr std::string_view PostThink = "40 57 48 81 EC 50 01 00 00 80 3D F7 00 EB 01 00";
+        inline constexpr std::string_view PostThink = "40 57 48 81 EC 50 01 00 00 80 3D 55 6F EF 01 00";
         inline constexpr std::string_view ProcessUsercmds = "48 8B C4 44 88 48 20 44 89 40 18 48 89 50 10 53";
         inline constexpr std::string_view ServerMovementUnlock = "0F 86 ? ? ? ? 0F 57 C0 0F 2E C2 77 09 0F 57";
         // Pattern: SetGravityScale; aliases: CBaseEntity_SetGravityScale
@@ -1384,7 +1387,7 @@ namespace pattern {
         inline constexpr std::string_view TriggerPush_Touch = "48 89 5C 24 08 48 89 7C 24 10 55 48 8D 6C 24 A0 48 81 EC 60 01 00 00 48 8B 02 48 8B";
         inline constexpr std::string_view UTIL_ClientPrintAll = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 8B E9 49 8B";
         // Pattern: UTIL_CreateEntityByName; aliases: CreateEntityByName
-        inline constexpr std::string_view UTIL_CreateEntityByName = "48 83 EC 48 C6 44 24 30 00 4C 8B C1 48 8B 0D 05";
+        inline constexpr std::string_view UTIL_CreateEntityByName = "48 83 EC 48 C6 44 24 30 00 4C 8B C1 48 8B 0D FD";
         inline constexpr std::string_view UTIL_Remove = "48 85 C9 74 0F 48 8B D1 48 8B 0D ? ? ? ? E9";
         inline constexpr std::string_view UTIL_SayText2Filter = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 20 55 41 56 41 57 48 8D 6C 24 D9 48 81 EC";
         inline constexpr std::string_view UTIL_SayTextFilter = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 55 41 56 41 57 48 8D 6C 24 B9 48 81 EC B0 00 00 00";
@@ -1395,9 +1398,47 @@ namespace pattern {
         inline constexpr std::string_view PlayVSnd = "48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 55 48 8D 6C 24";
         inline constexpr std::string_view PlayVSound = "48 8B C4 48 89 58 08 57 48 81 EC A0 00 00 00 33";
         inline constexpr std::string_view SomeUtlSymbolFunc = "48 89 74 24 18 57 48 83 EC 20 48 63 F2 48 8B F9";
-        inline constexpr std::string_view pSoundChannels = "48 8B 15 ? ? ? ? 85 C9 78";
-        inline constexpr std::string_view pSoundSystem = "48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 83 EC 28 48 89 15 ? ? ? ? 4C 89 05 ? ? ? ?";
-        inline constexpr std::string_view play_sound = "4C 8B DC 55 41 55 41 56 41 57 49 8D AB 48 FF FF";
+        inline constexpr std::string_view pSoundChannels = "40 53 55 56 48 83 EC ?? 80 B9 C0 04 00 00 ?? 49 8B E8 8B F2 48 8B D9 75 17 C6 81 C0 04 00 00 ?? 48 8B 05 ?? ?? ?? ?? 8B 49 30";
+        inline constexpr std::string_view pSoundSystem = "48 8D 05 ?? ?? ?? ?? C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 20 57 48 81 EC 80 00 00 00";
+        inline constexpr std::string_view play_sound = "4C 8B DC 55 41 55 41 56 41 57 49 8D AB 38 FF FF";
+    }
+    namespace steam_api64 {
+        inline constexpr std::string_view SteamAPI_ISteamApps_BIsVACBanned = "48 8B 01 48 FF 60 18 CC CC CC CC CC CC CC CC CC";
+        inline constexpr std::string_view SteamAPI_ISteamGameServer_BSecure = "48 8B 01 48 FF 60 48 CC CC CC CC CC CC CC CC CC";
+        inline constexpr std::string_view SteamAPI_ISteamGameServer_BeginAuthSession = "48 8B 01 48 FF A0 D0 00 00 00 CC CC CC CC CC CC";
+        inline constexpr std::string_view SteamAPI_ISteamGameServer_CancelAuthTicket = "48 8B 01 48 FF A0 E0 00 00 00 CC CC CC CC CC CC";
+        inline constexpr std::string_view SteamAPI_ISteamUser_CancelAuthTicket = "48 8B 01 48 FF A0 88 00 00 00 CC CC CC CC CC CC";
+    }
+    namespace steamclient64 {
+        inline constexpr std::string_view ComputeSHA1Hash = "48 89 5C 24 08 48 89 74 24 10 57 48 81 EC 80 00 00 00 48 8B 05 B7 60 35";
+        inline constexpr std::string_view FillInMachineIDInfo = "48 8B C4 55 48 8D A8 68 FA FF FF 48 81 EC 90 06";
+        inline constexpr std::string_view GenerateSteamMachineID = "40 53 48 83 EC 50 48 8B D9 48 C7 44 24 24 01 00";
+        // Pattern: GetDiskSerial; aliases: GetDiskSerial_CallSite
+        inline constexpr std::string_view GetDiskSerial = "89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 08 F0 FF";
+        // Pattern: GetDiskSerial_CallSite; aliases: GetDiskSerial
+        inline constexpr std::string_view GetDiskSerial_CallSite = "89 54 24 10 48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 08 F0 FF";
+        // Pattern: GetMACAddress; aliases: GetMACAddress_CallSite
+        inline constexpr std::string_view GetMACAddress = "40 55 53 41 56 48 8D AC 24 F0 FD FF FF 48 81 EC";
+        // Pattern: GetMACAddressWMI; aliases: GetMACAddressWMI_CallSite
+        inline constexpr std::string_view GetMACAddressWMI = "40 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 E0 FE FF FF 48 81 EC 20 02 00 00 4C 8B";
+        // Pattern: GetMACAddressWMI_CallSite; aliases: GetMACAddressWMI
+        inline constexpr std::string_view GetMACAddressWMI_CallSite = "40 55 53 56 57 41 54 41 56 41 57 48 8D AC 24 E0 FE FF FF 48 81 EC 20 02 00 00 4C 8B";
+        // Pattern: GetMACAddress_CallSite; aliases: GetMACAddress
+        inline constexpr std::string_view GetMACAddress_CallSite = "40 55 53 41 56 48 8D AC 24 F0 FD FF FF 48 81 EC";
+        // Pattern: GetMachineGuid; aliases: GetMachineGuid_CallSite
+        inline constexpr std::string_view GetMachineGuid = "48 89 5C 24 08 57 48 83 EC 40 8B DA 48 C7 44 24";
+        // Pattern: GetMachineGuid_CallSite; aliases: GetMachineGuid
+        inline constexpr std::string_view GetMachineGuid_CallSite = "48 89 5C 24 08 57 48 83 EC 40 8B DA 48 C7 44 24";
+        inline constexpr std::string_view IsVACBanned = "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 18 EC FF";
+        inline constexpr std::string_view SetMachineID_3B3_Disk = "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 ? ? ? ? 45 33 C9 41 B0 01 E8 F1";
+        inline constexpr std::string_view SetMachineID_BB3_Guid = "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 ? ? ? ? 45 33 C9 41 B0 01 E8 61";
+        inline constexpr std::string_view SetMachineID_FF2_Mac = "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 ? ? ? ? 45 33 C9 41 B0 01 E8 91";
+        inline constexpr std::string_view vac_drm_items = "48 8D 05 09 70 58 00 48 89 05 22 07 9B 00";
+    }
+    namespace steamnetworkingsockets {
+        inline constexpr std::string_view SteamNetworkingIdentity_ToString = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 4C 63 09 49";
+        inline constexpr std::string_view SteamNetworkingSockets_SetEnvironmentVariable = "E9 ? ? ? ? CC CC CC CC CC CC CC CC CC CC CC 48 83 EC 28 83 E9 01 74";
+        inline constexpr std::string_view SteamNetworkingSockets_SetLockAcquiredCallback = "48 89 0D ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 89 0D D1";
     }
     namespace tier0 {
         // Pattern: CBufferString_Purge; aliases: UtlBuffer
@@ -1413,7 +1454,7 @@ namespace pattern {
         inline constexpr std::string_view LoadKV3 = "48 89 5C 24 08 57 48 83 EC 70 4C 8B D1 48 C7 C0";
         // Pattern: LoadKeyValues; aliases: kv3_load, oLoadKeyValues
         inline constexpr std::string_view LoadKeyValues = "48 89 5C 24 10 48 89 6C 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC 50 4D 8B F9";
-        inline constexpr std::string_view Plat_FloatTime = "48 83 EC 28 48 83 3D CC 24 29 00 00 75 05 E8 5D";
+        inline constexpr std::string_view Plat_FloatTime = "48 83 EC 28 48 83 3D 8C 23 29 00 00 75 05 E8 5D";
         inline constexpr std::string_view Plat_GetTime = "48 83 EC 28 48 8D 4C 24 30 E8 ? ? ? ? 48 8B";
         inline constexpr std::string_view Plat_MSTime = "40 53 48 83 EC 20 48 8B 1D ? ? ? ? 48 85 DB 75 0C E8 D9";
         // Pattern: cvar_find_first; aliases: CvarGetFirstIndex, fnGetFirstConvarIndex
@@ -1425,5 +1466,11 @@ namespace pattern {
         inline constexpr std::string_view log_internal = "4C 89 4C 24 20 44 89 44 24 18 89 54 24 10 55 53";
         inline constexpr std::string_view pCVar = "48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC E9";
         inline constexpr std::string_view pCvarRegistry = "48 8B 0D ? ? ? ? 48 85 C9 74 ? 48 8B 01 FF 90 48 01 00 00";
+    }
+    namespace tier0_s64 {
+        inline constexpr std::string_view GetLocalHostname = "48 81 EC C8 00 00 00 8B 0D ? ? ? ? 65 48 8B";
+    }
+    namespace video64 {
+        inline constexpr std::string_view VideoPlaybackRunFrame = "40 57 48 83 EC 30 48 83 3D 1A 75 3A 00 00 75 1D";
     }
 }

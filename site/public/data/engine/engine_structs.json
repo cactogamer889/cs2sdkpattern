@@ -1,5 +1,5 @@
 {
-  "build_number": 14191,
+  "build_number": 14194,
   "note": "Non-schema client struct layouts + protobuf message definitions, reverse-engineered from client.dll. Offsets drift between builds.",
   "struct_count": 46,
   "structs": [
@@ -1552,7 +1552,7 @@
         {
           "name": "CreateMove",
           "pattern": "CreateMove",
-          "rva": "0xB65DE0"
+          "rva": "0xB67540"
         },
         {
           "name": "CreateMove_vtable5",
@@ -1572,12 +1572,12 @@
         {
           "name": "GetViewAngles",
           "pattern": "GetViewAngles",
-          "rva": "0xB077BD"
+          "rva": "0xB08F1D"
         },
         {
           "name": "SetViewAngles",
           "pattern": "SetViewAngles",
-          "rva": "0xB80E70"
+          "rva": "0xB82710"
         },
         {
           "name": "GetUserCmd",
@@ -1587,7 +1587,7 @@
       ],
       "instance": "(CCSGOInput*)(client.dll + 0x23BA790) — static object embedded at this RVA; the init routine (sub_1800EA030) constructs it in place and its vtable is written to qword_1823BA790",
       "instance_pattern": "pCSGOInput",
-      "instance_rva": "0x223BD00",
+      "instance_rva": "0x223FC80",
       "module": "client.dll",
       "name": "CCSGOInput",
       "size": null
@@ -1678,7 +1678,7 @@
         {
           "name": "OverrideView",
           "pattern": "OverrideView",
-          "rva": "0xD02E30"
+          "rva": "0xD04E30"
         }
       ],
       "instance": "received by OverrideView (client.dll + 0xC987F0) in rdx",
@@ -1738,17 +1738,17 @@
         {
           "name": "ClientSidePredict",
           "pattern": "ClientSidePredict",
-          "rva": "0x655E0"
+          "rva": "0x65A70"
         },
         {
           "name": "ProcessTick",
           "pattern": "CNetworkGameClient_ProcessTick",
-          "rva": "0x69CD0"
+          "rva": "0x6A160"
         },
         {
           "name": "SetSignonState",
           "pattern": "Engine_NetworkGameClient_SetSignonState",
-          "rva": "0x60310"
+          "rva": "0x607A0"
         },
         {
           "name": "SendMoveInternal",
@@ -1758,7 +1758,7 @@
       ],
       "instance": "(CNetworkGameClient*)(engine2.dll + 0x90D490) — resolved by the dwNetworkGameClient signature; also reachable via NetworkSystemService",
       "instance_pattern": "pNetworkGameClient",
-      "instance_rva": "0x91AFC0",
+      "instance_rva": "0x9B88C0",
       "module": "engine2.dll",
       "name": "CNetworkGameClient",
       "size": null

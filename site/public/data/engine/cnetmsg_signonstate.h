@@ -1,4 +1,4 @@
-// cnetmsg_signonstate.h  ·  CS2 build 14191  ·  cs2-sdk.com
+// cnetmsg_signonstate.h  ·  CS2 build 14194  ·  cs2-sdk.com
 // Signon/connection state notification from server. Tracks which of the 7 SignonState_t phases the client is in, plus map name, player count, and addons.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

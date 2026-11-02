@@ -1,4 +1,4 @@
-// csgointerpolationinfopb.h  ·  CS2 build 14191  ·  cs2-sdk.com
+// csgointerpolationinfopb.h  ·  CS2 build 14194  ·  cs2-sdk.com
 // Server-side interpolation info. Carries source/destination ticks and interpolation fraction.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

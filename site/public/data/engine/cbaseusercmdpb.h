@@ -1,4 +1,4 @@
-// cbaseusercmdpb.h  ·  CS2 build 14191  ·  cs2-sdk.com
+// cbaseusercmdpb.h  ·  CS2 build 14194  ·  cs2-sdk.com
 // Base protobuf user command — carries the subtick move-step list, buttons protobuf, viewangles, and all input scalars (forwardmove, leftmove, upmove, impulse, weaponselect, mousedx/dy). The central struct in CS2's input pipeline. sizeof = 0x88.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
