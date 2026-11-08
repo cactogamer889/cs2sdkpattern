@@ -1786,7 +1786,7 @@ Pattern {
     Pattern {
         name: "pVPhys2World",
         module: "client.dll",
-        needle: "4C 8B 25 ? ? ? ? 24",
+        needle: "4C 8B 25 ? ? ? ? 24 C9 0C 49 66 0F 7F 45 B0 88 45 D9 48 8B CB 48 8D",
         resolve: RIPREL_3,
         extra_off: 0,
         prototype: "",
@@ -1946,7 +1946,7 @@ Pattern {
     Pattern {
         name: "WeaponUpdateAccuracy",
         module: "client.dll",
-        needle: "40 57 41 56 48 83 EC 68 48 8B F9 E8 ? ? ? ? 4C 8B F0 48 85 C0",
+        needle: "40 57 41 56 48 83 EC 78 48 8B F9 E8 ? ? ? ? 4C 8B F0 48 85 C0 0F 84",
         resolve: NONE,
         extra_off: 0,
         prototype: "char __fastcall sub_1807E97B0(__int64 a1)",
@@ -2331,7 +2331,7 @@ Pattern {
     Pattern {
         name: "UpdateTurningInAccuracy",
         module: "client.dll",
-        needle: "E8 ? ? ? ? F3 0F 10 87 ? ? ? ? 44 0F 2F C8",
+        needle: "E8 ? ? ? ? 0F B6 85 9B 01 00 00 F3 0F 10 85 8C 01 00 00 32 DB 44 0F 2F C8",
         resolve: REL32_1,
         extra_off: 0,
         prototype: "float *__fastcall sub_1807AFDA0(float *a1)",
@@ -3436,7 +3436,7 @@ Pattern {
     Pattern {
         name: "DrawLightScene",
         module: "scenesystem.dll",
-        needle: "? ? ? ? F2 0F 10 42 ? F2 0F 11 41 ? 8B 42 ? 89 41 ? F2 0F 10 42 ? F2 0F 11 41 ? 8B 42 ? 89 41 ? 8B 42 ? 89 41 ? 8B 42",
+        needle: "48 83 EC 38 33 C0 C7 41 38 FF FF FF FF 48 89 41 08 0F 57 C0 48 89 41 10 0F 57 C9 48",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5989,7 +5989,7 @@ Pattern {
         // 2026-11-01 build: script-binding registrar, lea rcx "GetPlayerMVPs" @0x1CF6210
         // (xref @0xFD7E68, fn ptr lea @0xFD7E4E) -> 0xFB49E0. 22 sibling bindings share the
         // skeleton, so the IAT disp is pinned -> n=1 @0xFB49E0.
-        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 88 C4 AF 00 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ??",
+        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 48 8D 05 ? ? ? ? 33 DB 48 89 45 F0 4C 8D 05 ? ? ? ? 89 5D F8 48 8D 55 F0 0F 28 45 F0 48 8D 0D ? ? ? ? 66 0F 7F 45 F0 E8 03 C1 F7",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6639,7 +6639,7 @@ Pattern {
         // 2026-11-01 build: n=1 @0xE42EC0 (old 0xE3DA40, delta +0xF480; twin +0xF10,
         // twin -> sibling +0x120 keeps GetPositionInPanelSpace @0xE43EF0). The twin differs
         // only at the movss float load, so that disp stays pinned (7C 30 E9 00).
-        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D 7C 30 E9 00 48 8B F1 0F 28 D1 48 8D 4C 24 60 49 8B E8 48 8B FA",
+        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D 9C 39 E9 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6904,7 +6904,7 @@ Pattern {
     Pattern {
         name: "C_CSWeaponBase_UpdateAccuracyPenalty",
         module: "client.dll",
-        needle: "40 57 41 56 48 83 EC 68 48 8B F9",
+        needle: "40 57 41 56 48 83 EC 38 48 8B F9 48 63 89 C8 00 00 00 44 8D 71 FF 45 85",
         resolve: NONE,
         extra_off: 0,
         prototype: "_DWORD *__fastcall C_CSWeaponBase_UpdateAccuracyPenalty(unsigned int *a1)",
