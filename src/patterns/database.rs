@@ -529,9 +529,12 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         prototype: "char __fastcall sub_180C44270(__int64 a1)",
     },
     Pattern {
+        // 2026-11-11 build: n=1 @0xBE8850. Proven as IPrediction vtable slot 11 (client .data
+        // 0x1C69680: 32 qwords, every one a .text fn start; this slot is the only one spilling
+        // edx -> [rax+0x10]). Prologue byte-identical to the old needle except the lea frame disp.
         name: "CPrediction_Update",
         module: "client.dll",
-        needle: "48 8B C4 89 50 10 48 89 48 08 55 53 56 57 41 56 48 8D A8 18 FF FF FF",
+        needle: "48 8B C4 89 50 10 48 89 48 08 55 53 56 57 41 56 48",
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall sub_180B4DA50(__int64 thisptr, int reason)",
@@ -775,19 +778,23 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         prototype: "",
     },
     Pattern {
+        // 2026-11-11 build: n=1 @0xC6430. Only site of the distinctive 10-byte prefix
+        // `48 8B C4 44 88 40 18 48 89 50 10 55 53` in networksystem.dll; frame 0x1D8 -> 0x198.
         name: "NetSystem_CNetChan_ProcessMessages",
         module: "networksystem.dll",
-        needle: "48 8B C4 44 88 40 18 48 89 50 10 55 53 48 8D A8 18 FF FF FF 48 81 EC D8 01 00 00",
+        needle: "48 8B C4 44 88 40 18 48 89 50 10 55 53 48 8D A8 58 FF FF FF 48 81 EC 98 01 00 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
     },
-    // current DLLs (python scan, no IDA for this module): n=1 @0xC3780 —
-    // `lea r11,[rcx+0x9000]` disp moved 0x8FD8 -> 0x9000, tail re-verified byte-exact.
+    // 2026-11-11 build: n=1 @0xCAB66 — same fn as CNetChan_SendNetMessage, proven by three
+    // in-fn strings: "CNetChan::SendNetMessage: Unable to send message %s, buffer is full!"
+    // (0x2330F0), "...invalid category..." (0x233140), "...Failed to serialize %s" (0x2332B8).
+    // The `lea rbx,[rcx+0x9xxx]` disp drifted 0x9000 -> 0x9088.
     Pattern {
         name: "NetSystem_CNetChan_SendNetMessage",
         module: "networksystem.dll",
-        needle: "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0 48 8D 99 00 90 00 00 4C 8B F2",
+        needle: "48 89 6C 24 68 48 8D 99 88 90 00 00 48 89 7C 24 78 41 0F B6 E8 4C 89 74 24 48 48 8B F9 4C 89 7C 24 40 4C 8B F2 FF 15 ?? ?? ?? ??",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -2735,9 +2742,13 @@ Pattern {
         prototype: "char sub_1800A1240(__int64 a1, int a2, __int64 a3, ...)",
     },
     Pattern {
+        // 2026-11-11 build: n=1 @0x2159F0. Proven by two strings inside the fn:
+        // "GameEvent:  Posting %s (id:%d group:'%s') from code" @0x61A410 (xref @0x215A7F) and
+        // "CGameEventSystem::SendRebroadcastMessage doesn't support more than %llu clients!"
+        // @0x61A450 (xref @0x215BA7 — PostEventAbstract is what rebroadcasts).
         name: "CGameEventSystem_PostEventAbstract",
         module: "engine2.dll",
-        needle: "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D 6C 24 F1 48 81 EC A0 00 00 00 4C 8B 65 67 4C 8B F1",
+        needle: "48 89 5C 24 10 48 89 74 24 18 55 57 41 54 41 56 41 57 48 8D 6C 24 F1",
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall sub_180215830(_BYTE *a1, unsigned int a2, char a3, int a4, __int64 *a5, __int64 a6, __int64 a7, __int64 a8, char a9)",
@@ -3188,9 +3199,10 @@ Pattern {
         prototype: "",
     },
     Pattern {
+        // 2026-11-11 build: n=1 @0xCAB66 (string-proven, see NetSystem_CNetChan_SendNetMessage).
         name: "CNetChan_SendNetMessage",
         module: "networksystem.dll",
-        needle: "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 40 41 0F B6 F0",
+        needle: "48 89 6C 24 68 48 8D 99 88 90 00 00 48 89 7C 24 78 41 0F B6 E8 4C 89 74",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -3211,11 +3223,14 @@ Pattern {
         extra_off: 0,
         prototype: "",
     },
-            // 2/10: disp is the final lea rcx (idx 31), not idx 3 -> global .data ptr.
+            // 2026-11-11 build: RipRel_3 -> .data global 0x2A0650 (n=1 @0xC3094). Proof: the
+            // CNetworkSystem ctor 0xF9DC0 loads the NetworkSystemVersion001 vtable (0x235BC0, 63
+            // slots) and stores the new object into 0x2A0650; that global has 126 static refs,
+            // the most of any networksystem global -> the pNetworkSystem pointer.
 Pattern {
         name: "pNetworkSystem",
         module: "networksystem.dll",
-        needle: "48 8D 0D ? ? ? ? 48 8B D7 E8 ? ? ? ? EB",
+        needle: "48 8B 0D ? ? ? ? 48 8D 54 24 50 44",
         resolve: ResolveKind::RipRel { rel_off: 3 },
         extra_off: 0,
         prototype: "",
@@ -3286,9 +3301,12 @@ Pattern {
     // rendersystemdx11.dll
     // ============================================================================
     Pattern {
+        // 2026-11-11 build: n=1 @0x187C0. Proven by the string @0x3EE2E0 ("...in
+        // CTextureManagerDx11::GetResourceView Texture: \"%s\"") -> single lea xref @0x18BD1.
+        // Prologue unchanged; only the r13 (=D3D11 device) load disp drifted -> pinned.
         name: "GetResourceView",
         module: "rendersystemdx11.dll",
-        needle: "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 48 89 4C 24 08 55 41 54 41 55 41 56 41 57 48 8D 6C 24 E0 48 81 EC 20 01 00 00 33 FF 4D 0F BE F8 89 7D 50 45 0F B6 E1 4C 8B 2D 73 FA",
+        needle: "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 48 89 4C 24 08 55 41 54 41 55 41 56 41 57 48 8D 6C 24 E0 48 81 EC 20 01 00 00 33 FF 4D 0F BE F8 89 7D 50 45 0F B6 E1 4C 8B 2D 6B FA 47 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -4190,9 +4208,13 @@ Pattern {
         prototype: "__int64 __fastcall sub_180791CC0(__int64 a1)",
     },
     Pattern {
+        // 2026-11-11 build: n=1 @0x7C7CC0. C_CSWeaponBase::GetSpread leaf — the spread index
+        // moved 0x1A00 -> 0x1A40, attribute offset 0x748 unchanged. The 0x750 copy is the
+        // separate C_CSWeaponBaseGun_GetSpread entry; this body is a vtable slot in 40+ weapon
+        // vtables, so it is the base-class implementation, not an inlined clone.
         name: "get_spread",
         module: "client.dll",
-        needle: "48 63 91 00 1A 00 00 48 8B 81 88 03 00 00 85 D2 78 ? 48 83 FA 02 73 ? F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC",
+        needle: "48 63 91 ?? ?? ?? ?? 48 8B 81 88 03 00 00 85 D2 78 ?? 48 83 FA 02 73 ?? F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC 48 8B 81 88",
         resolve: NONE,
         extra_off: 0,
         prototype: "__m128 __fastcall sub_1807CFBA0(__int64 a1)",
@@ -4884,9 +4906,11 @@ Pattern {
     Pattern {
         // CPrediction::PostNetworkDataReceived — string-evidenced; NOT the older
         // post_network_data_received entry (that one @0xB0A950 is a different function).
+        // 2026-11-11 build: n=1 @0xBDDD40 = IPrediction vtable slot 15 (the 32-slot dump at
+        // client .data 0x1C69680); only the lea frame disp moved, 0x200 -> 0x330.
         name: "PostNetworkDataReceived",
         module: "client.dll",
-        needle: "48 89 5C 24 10 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 00 FD FF FF",
+        needle: "48 89 5C 24 10 48 89 4C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 D0 FC",
         resolve: NONE,
         extra_off: 0,
         prototype: "void __fastcall CPrediction::PostNetworkDataReceived(...)",
@@ -5443,11 +5467,12 @@ Pattern {
         prototype: "",
     },
     Pattern {
+        // 2026-11-11 build: n=1 @0xFD1C90 (string "GetSessionSettings" @0x1CEEA28, single lea
+        // xref @0xFD1DD4). Sibling wrappers still share the skeleton; the leading string lea
+        // stays pinned, disp 0xFB3E1C -> 0xFB3D6C.
         name: "GetSessionSettings",
         module: "client.dll",
-        // 2026-11-01: three structurally identical wrappers exist (0xFDA8E0 / 0x1097C60 /
-        // 0x1098C80); neighbours shifted +0x8FE0, which selects 0xFDA8E0 -> leading lea pinned.
-        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 1C 3E FB FF 33 DB 48 89 45 F0 4C 8D 05 ?? ?? ?? ?? 89 5D F8 48 8D 55 F0",
+        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 6C 3D FB FF 33 DB 48 89 45 F0",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5628,7 +5653,10 @@ Pattern {
     Pattern {
         name: "CCSNavArea_IsValidNavMesh",
         module: "server.dll",
-        needle: "48 83 3D ? ? ? ? ? 0F 95 C0 C3 CC CC CC CC C2",
+        // 2026-11-11 build: n=1 @0xDC9950. Two `cmp qword [rip+g],0; setne al; ret` sites exist;
+        // this one tests global 0x232D2E7 (33 static refs, one inside navmesh code @0x108FF00).
+        // The other site (0xFB4EA0) tests 0x22010AF, referenced only by itself. disp pinned.
+        needle: "48 83 3D 90 39 56 01 00 0F 95 C0 C3 CC CC CC CC",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5984,12 +6012,12 @@ Pattern {
         prototype: "",
     },
     Pattern {
+        // 2026-11-11 build: n=1 @0xFCEEB0 — string "GetPlayerMVPs" @0x1CE9CE0 with a single lea
+        // xref @0xFCF218. 22 sibling script bindings share the skeleton, so the leading lea
+        // (StringRef) disp stays pinned: 0xFB.. -> 0xFFFFD70C.
         name: "GetPlayerMVPs",
         module: "client.dll",
-        // 2026-11-01 build: script-binding registrar, lea rcx "GetPlayerMVPs" @0x1CF6210
-        // (xref @0xFD7E68, fn ptr lea @0xFD7E4E) -> 0xFB49E0. 22 sibling bindings share the
-        // skeleton, so the IAT disp is pinned -> n=1 @0xFB49E0.
-        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 48 8D 05 ? ? ? ? 33 DB 48 89 45 F0 4C 8D 05 ? ? ? ? 89 5D F8 48 8D 55 F0 0F 28 45 F0 48 8D 0D ? ? ? ? 66 0F 7F 45 F0 E8 03 C1 F7",
+        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 48 8D 05 0C D7 FF FF 33 DB 48 89 45 F0",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6218,7 +6246,10 @@ Pattern {
     Pattern {
         name: "AimCSTask_SetupSolver",
         module: "client.dll",
-        needle: "48 8B C4 55 53 57 48 8B EC 48 83 EC 60 49 8B D8 48 8B F9 48 85 D2 0F 84",
+        // 2026-11-11 build: n=1 @0x1328D70. `48 8B C4 55 53 57 48 8B EC` (frame-pointer prologue,
+        // MSVC never emits it for ordinary fns) occurs exactly once in client.dll; the old
+        // 0x70F9C0 slot no longer starts with it. Frame 0x60 -> 0x50.
+        needle: "48 8B C4 55 53 57 48 8B EC 48 83 EC 50 48 89 70 08 48 8B DA 4C 89 60 18 48 8B F9",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6311,7 +6342,9 @@ Pattern {
     Pattern {
         name: "PointerToGetSpreadFunction",
         module: "client.dll",
-        needle: "48 63 91 00 1A 00 00 48 8B 81 88 03 00 00 85 D2 78 10 48 83 FA 02 73 0A F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC",
+        // 2026-11-11 build: n=1 @0x7C7CC0 — same leaf as get_spread (index 0x1A00 -> 0x1A40,
+        // attribute 0x748 kept); this window pins the index+attribute pair instead of wildcarding.
+        needle: "48 63 91 40 1A 00 00 48 8B 81 ?? ?? ?? ?? 85 D2 78 10 48 83 FA 02 73 0A F3 0F 10 84 90 48 07 00 00 C3 F3 0F 10 80 48 07 00 00 C3 CC CC CC CC CC 48 8B 81 88",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6634,12 +6667,13 @@ Pattern {
         // n=1 @0xE3E570 — void*(__fastcall*)(void* panel, float* output_xy, float x, float y, float z); panel-space projection (uc model-preview post)
     },
     Pattern {
+        // 2026-11-11 build: n=1 @0xE39960 (old 0xE42EC0). Twin stays exactly +0xF10 @0xE3A870 and
+        // its sibling +0x120 @0xE3A990 is still a fn start (GetPositionInPanelSpace neighbour), so
+        // this is the lower member of the pair. Twin differs only at the movss float load ->
+        // that disp re-pinned 0xE9399C -> 0xE9012C.
         name: "GetBonePositionInPanelSpace",
         module: "client.dll",
-        // 2026-11-01 build: n=1 @0xE42EC0 (old 0xE3DA40, delta +0xF480; twin +0xF10,
-        // twin -> sibling +0x120 keeps GetPositionInPanelSpace @0xE43EF0). The twin differs
-        // only at the movss float load, so that disp stays pinned (7C 30 E9 00).
-        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D 9C 39 E9 00",
+        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D 2C 01 E9 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -8106,9 +8140,9 @@ Pattern {
     Pattern {
         name: "SteamNetworkingSockets_SetLockAcquiredCallback",
         module: "steamnetworkingsockets.dll",
-        // Export @ RVA 0xB4990: `mov [rip+disp],rcx; ret` store-callback
-        // thunk; the rip disp32 (callback slot) disambiguates it.
-        needle: "48 89 0D D9 93 33 00 C3 CC CC CC CC CC CC CC CC",
+        // 2026-11-11 build: export table still maps this name -> RVA 0xAEE20 (was 0xB4990):
+        // `mov [rip+disp],rcx; ret` store-callback thunk; the callback-slot disp32 disambiguates.
+        needle: "48 89 0D D9 1E 34 00 C3 CC CC CC CC CC CC CC CC",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -8116,9 +8150,9 @@ Pattern {
     Pattern {
         name: "SteamNetworkingSockets_SetEnvironmentVariable",
         module: "steamnetworkingsockets.dll",
-        // Export @ RVA 0x7F9A0: `jmp` tail thunk (rel32 target in .text)
-        // followed by int3 padding; unique at 16 bytes.
-        needle: "E9 DB 8F 0C 00 CC CC CC CC CC CC CC CC CC CC CC",
+        // 2026-11-11 build: export table maps this name -> RVA 0x7FC50 (was 0x7F9A0):
+        // `jmp` tail thunk (rel32 target in .text) followed by int3 padding; unique at 16 bytes.
+        needle: "E9 4B 72 0C 00 CC CC CC CC CC CC CC CC CC CC CC",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
