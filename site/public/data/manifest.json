@@ -31,7 +31,7 @@
   "offsets_ok": true,
   "process": "cs2.exe",
   "signature_counts": {
-    "found": 959,
+    "found": 963,
     "total": 963
   },
   "signatures_ok": false,

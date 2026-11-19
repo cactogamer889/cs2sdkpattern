@@ -5472,7 +5472,7 @@ Pattern {
         // stays pinned, disp 0xFB3E1C -> 0xFB3D6C.
         name: "GetSessionSettings",
         module: "client.dll",
-        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 6C 3D FB FF 33 DB 48 89 45 F0",
+        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 0C 3C FB FF",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5656,7 +5656,7 @@ Pattern {
         // 2026-11-11 build: n=1 @0xDC9950. Two `cmp qword [rip+g],0; setne al; ret` sites exist;
         // this one tests global 0x232D2E7 (33 static refs, one inside navmesh code @0x108FF00).
         // The other site (0xFB4EA0) tests 0x22010AF, referenced only by itself. disp pinned.
-        needle: "48 83 3D 90 39 56 01 00 0F 95 C0 C3 CC CC CC CC",
+        needle: "48 83 3D 10 36 56 01 00 0F 95 C0 C3",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6673,7 +6673,7 @@ Pattern {
         // that disp re-pinned 0xE9399C -> 0xE9012C.
         name: "GetBonePositionInPanelSpace",
         module: "client.dll",
-        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D 2C 01 E9 00",
+        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D 0C 0A E9 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -8000,7 +8000,7 @@ Pattern {
     Pattern {
         name: "SetMachineID_BB3_Guid",
         module: "steamclient64.dll",
-        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 B8 BC 60 00 45 33 C9 41 B0 01",
+        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 60 1D 61 00 45 33 C9 41 B0 01",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -8008,7 +8008,7 @@ Pattern {
     Pattern {
         name: "SetMachineID_FF2_Mac",
         module: "steamclient64.dll",
-        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 F0 BC 60 00 45 33 C9 41 B0 01",
+        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 98 1D 61 00 45 33 C9 41 B0 01",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -8016,7 +8016,7 @@ Pattern {
     Pattern {
         name: "SetMachineID_3B3_Disk",
         module: "steamclient64.dll",
-        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 4C BD 60 00 45 33 C9 41 B0 01",
+        needle: "40 53 48 83 EC 20 48 8B 49 08 48 8B DA 48 8D 15 F4 1D 61 00 45 33 C9 41 B0 01",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -8030,7 +8030,7 @@ Pattern {
     Pattern {
         name: "IsVACBanned",
         module: "steamclient64.dll",
-        needle: "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 18 EC FF FF",
+        needle: "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 18 F1 FF FF",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -8038,7 +8038,7 @@ Pattern {
     Pattern {
         name: "vac.drm.items",
         module: "steamclient64.dll",
-        needle: "48 8D 05 09 70 58 00 48 89 05 22 07 9B 00",
+        needle: "48 8D 05 9D F5 21 00 48 89 05 ? ? ? ? 48 8B 05 ? ? ? ? 48 85 C0 74 55 48 89 5C 24 20 48 8B C8 48 8B D8 E8 ? ? ? ? 48 8B 05",
         resolve: RIPREL_3,
         extra_off: 0,
         prototype: "",
