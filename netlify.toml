@@ -1,0 +1,23 @@
+[build]
+  base = "site"
+  # next build only: scripts/copy-data.js regenerates site/public/data and is
+  # destructive, so it must never run on a CI deploy.
+  command = "next build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--no-audit --no-fund"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/data/Patterns/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
