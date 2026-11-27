@@ -190,7 +190,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "CalcViewmodel",
         module: "client.dll",
-        needle: "40 55 53 56 41 56 41 57 48 8B EC",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 49 8B E8 48 8B F2 48 8B F9 E8",
         resolve: NONE,
         extra_off: 0,
         prototype: "void __fastcall sub_18084F430(__int64 a1, float *a2, float *a3)",
@@ -1333,7 +1333,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         // the clamps. Verified IDA build 14160 (RVA 0x84EE40).
         name: "GetViewModelOffsets",
         module: "client.dll",
-        needle: "40 55 53 56 41 56 41 57 48 8B EC 48 83 EC 20 4D 8B F8 4C 8B F2 48 8B F1 E8",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 49 8B E8 48 8B F2",
         resolve: NONE,
         extra_off: 0,
         prototype: "void __fastcall sub_18084EE40(__int64 viewmodel, float *outOffsets, float *outFov)",
@@ -2788,7 +2788,7 @@ Pattern {
     Pattern {
         name: "CNetworkGameClient_InternalProcessPacketEntities",
         module: "engine2.dll",
-        needle: "40 55 56 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 65 48 8B 04 25 58 00 00 00 48 8B F1",
+        needle: "40 55 56 41 56 41 57 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 65 48 8B 04 25 58 00 00 00 4C 8B F1",
         resolve: NONE,
         extra_off: 0,
         prototype: "char __fastcall sub_180047CB0(__int64 a1, __int64 a2)",
@@ -3558,7 +3558,7 @@ Pattern {
     Pattern {
         name: "CBaseModelEntity_SetModel",
         module: "server.dll",
-        needle: "40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D ? ? ? ? 48 8D 54 24 40 48 8B 01 FF 50 60 48 8B 54 24 40 48 8B CB E8 A5 20 00 00",
+        needle: "40 53 48 83 EC 20 48 8B D9 4C 8B C2 48 8B 0D ? ? ? ? 48 8D 54 24 40 48 8B 01 FF 50 60 48 8B 54 24 40 48 8B CB E8 45 20 00 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall sub_180B31010(__int64 a1, __int64 a2)",
@@ -3582,7 +3582,10 @@ Pattern {
     Pattern {
         name: "CBasePlayerPawn_RemovePlayerItem",
         module: "server.dll",
-        needle: "48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 ? 57 48 83 EC ? 48 8B DA 48 8B F9 E8",
+        // 2026-11 build TS 0x6B04A8CE: n=1 @0xB01CF0. Two hits before the tail: 0xB01CF0 is the
+        // CBasePlayerPawn method (same skeleton as the old 0xAFDB90 build, disp 0x20A5 -> 0x2045,
+        // .pdata start); 0xCEB370 is the weapon-services clone. Tail `48 3B C3` pins the right one.
+        needle: "48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 ? 57 48 83 EC ? 48 8B DA 48 8B F9 E8 ? ? ? ? 48 3B C3",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -4411,7 +4414,11 @@ Pattern {
     Pattern {
         name: "entity_list",
         module: "client.dll",
-        needle: "48 8B 0D ?? ?? ?? ?? 8B FB C1 EB 0E",
+        // 2026-11 build TS 0x6B04B843: n=1 @0xA099C8 -> global 0x23B46C8. The second raw site
+        // 0x7A4EF0 reads the same global; the survivor is the one whose enclosing .pdata fn
+        // (0xA097A0, 1034 bytes) and in-fn offset (+0x228) match the old build exactly.
+        // disp pinned to the entity-list global itself.
+        needle: "48 8B 0D F9 AC 9A 01 8B FB C1 EB 0E",
         resolve: RIPREL_3,
         extra_off: 0,
         prototype: "",
@@ -5653,10 +5660,11 @@ Pattern {
     Pattern {
         name: "CCSNavArea_IsValidNavMesh",
         module: "server.dll",
-        // 2026-11-11 build: n=1 @0xDC9950. Two `cmp qword [rip+g],0; setne al; ret` sites exist;
-        // this one tests global 0x232D2E7 (33 static refs, one inside navmesh code @0x108FF00).
-        // The other site (0xFB4EA0) tests 0x22010AF, referenced only by itself. disp pinned.
-        needle: "48 83 3D 10 36 56 01 00 0F 95 C0 C3",
+        // 2026-11 build TS 0x6B04A8CE: n=1 @0xDD0460. Two `cmp qword [rip+g],0; setne al; ret`
+        // sites exist; this one tests global 0x2335447 (33 static refs) and is the lower
+        // member of the pair (the twin @0xFBAA20 tests 0x22091FF, 1 ref, and sits in a
+        // block that is not a .pdata function). disp pinned.
+        needle: "48 83 3D E0 4F 56 01 00 0F 95 C0 C3",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6156,7 +6164,7 @@ Pattern {
     Pattern {
         name: "get_viewmodel_offsets",
         module: "client.dll",
-        needle: "40 55 53 56 41 56 41 57 48 8B EC 48 83 EC 20 4D",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 49 8B E8 48 8B F2 48 8B F9",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6667,13 +6675,13 @@ Pattern {
         // n=1 @0xE3E570 — void*(__fastcall*)(void* panel, float* output_xy, float x, float y, float z); panel-space projection (uc model-preview post)
     },
     Pattern {
-        // 2026-11-11 build: n=1 @0xE39960 (old 0xE42EC0). Twin stays exactly +0xF10 @0xE3A870 and
-        // its sibling +0x120 @0xE3A990 is still a fn start (GetPositionInPanelSpace neighbour), so
-        // this is the lower member of the pair. Twin differs only at the movss float load ->
-        // that disp re-pinned 0xE9399C -> 0xE9012C.
+        // 2026-11 build TS 0x6B04B843: n=1 @0xE40310 (lower member of the pair). Twin stays
+        // exactly +0xF10 @0xE41220 and the twin's sibling +0x120 @0xE41340 is still a .pdata
+        // fn start, so the pair order is unchanged. Twin differs only at the movss float
+        // load -> that disp re-pinned 0xE9012C -> 0xE9174C.
         name: "GetBonePositionInPanelSpace",
         module: "client.dll",
-        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D 0C 0A E9 00",
+        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D 4C 17 E9 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -7127,11 +7135,12 @@ Pattern {
     Pattern {
         name: "HudDeathNotice_ClearNotices",
         module: "client.dll",
-        needle: "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B 71 60",
+        needle: "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 B8 00 00 00 00 FF FF FF FF 48 8B E9 48 89 41 48",
         resolve: NONE,
         extra_off: 0,
         prototype: "__int64 __fastcall HudDeathNotice_ClearNotices(__int64 a1)",
-        // verified disk 14188: raw=0xE78880 final=0xE78880 n=1
+        // verified build TS 0x6B04B843: raw=0xE7DA30 final=0xE7DA30 n=1; clears the notice
+        // list then drops the 'player_death' listener (game-event vtable +0x18).
     },
     Pattern {
         name: "HudVoiceStatus_SetVoiceData",
