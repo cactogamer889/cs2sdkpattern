@@ -566,7 +566,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "CreateMove",
         module: "client.dll",
-        needle: "85 D2 0F 85 ? ? ? ? 48 8B C4 44 88 40 18",
+        needle: "48 8B C4 4C 89 40 18 48 89 48 08 55 53 57 41 55",
         resolve: NONE,
         extra_off: 0,
         prototype: "double __fastcall sub_180C5E7F0(__int64 a1, unsigned int a2, __int64 a3)",
