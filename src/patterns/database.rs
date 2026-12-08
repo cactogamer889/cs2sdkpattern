@@ -5479,7 +5479,7 @@ Pattern {
         // stays pinned, disp 0xFB3E1C -> 0xFB3D6C.
         name: "GetSessionSettings",
         module: "client.dll",
-        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 0C 3C FB FF",
+        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 1C 3B FB FF 33 DB 48 89 45 F0 4C 8D 05 BF DD D1 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "",

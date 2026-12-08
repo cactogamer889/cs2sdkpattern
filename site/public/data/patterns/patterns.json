@@ -140,7 +140,7 @@
    "va": 6450974832,
    "rva": 8523888,
    "pattern": "48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8B D9 E8 ? ? ? ? 48 8B CB E8 ? ? ? ? 48 85 C0",
-   "bytes": "48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8B D9 E8 2C 2F 94 00 48 8B CB E8",
+   "bytes": "48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8B D9 E8 1C 30 94 00 48 8B CB E8",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 8B FA 48 8B D9 E8 ? ? ? ? 48 8B CB E8 ? ? ? ? 48 85 C0 74",
    "prototype": "__int64 __fastcall ApplyEconCustomization(__int64 a1, char a2)",
    "aliases": [],
@@ -182,7 +182,7 @@
    "va": 6450853952,
    "rva": 8403008,
    "pattern": "40 56 48 83 EC 70 0F B6 F1 E8 ? ? ? ? 48 85 C0 0F 84",
-   "bytes": "40 56 48 83 EC 70 0F B6 F1 E8 A2 3F CD 00 48 85 C0 0F 84 3B 01 00 00 48",
+   "bytes": "40 56 48 83 EC 70 0F B6 F1 E8 92 40 CD 00 48 85 C0 0F 84 3B 01 00 00 48",
    "pattern_synth": "40 56 48 83 EC 70 0F B6 F1 E8 ? ? ? ? 48 85",
    "prototype": "__int64 __fastcall BulkRegenIterator(char a1)",
    "aliases": [],
@@ -224,7 +224,7 @@
    "va": 6457522448,
    "rva": 15071504,
    "pattern": "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 E8 ? ? ? ? 48 8D 05 ? ? ? ? 33 DB 48 8D 15",
-   "bytes": "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 E8 FE 81 95 00 48 8D 05 07 7F FE",
+   "bytes": "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 E8 EE 82 95 00 48 8D 05 07 7F FE",
    "pattern_synth": "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 E8 9E 38",
    "prototype": "",
    "aliases": [],
@@ -238,7 +238,7 @@
    "va": 6450885232,
    "rva": 8434288,
    "pattern": "40 53 48 83 EC 40 48 8B D9 E8 ? ? ? ? 48 8B C8 E8 ? ? ? ? 48 85 C0 75 ? 48 8B 43 10",
-   "bytes": "40 53 48 83 EC 40 48 8B D9 E8 72 7B 92 00 48 8B C8 E8 2A 22 FC FF 48 85",
+   "bytes": "40 53 48 83 EC 40 48 8B D9 E8 62 7C 92 00 48 8B C8 E8 2A 22 FC FF 48 85",
    "pattern_synth": "40 53 48 83 EC 40 48 8B D9 E8 ? ? ? ? 48 8B C8 E8 8A 27",
    "prototype": "__int64 __fastcall C_CSWeaponBase_GetEconWpnData(__int64 a1)",
    "aliases": [],
@@ -295,10 +295,10 @@
    "name": "CalculateInterpolation",
    "module": "client.dll",
    "resolve": "rel32",
-   "va": 6465392448,
-   "rva": 22941504,
+   "va": 6465392688,
+   "rva": 22941744,
    "pattern": "E8 ? ? ? ? 8B 45 ? 3B 45 60 75 04 32 D2 EB 09 BA 01 00 00 00 41 0F 4C D5 C0 EA 07 84 D2 0F 85 87",
-   "bytes": "48 83 EC 08 4C 8B 0D 65 36 13 01 4C 8B DA 48 8B 49 10 49 83 C1 10 48 85",
+   "bytes": "48 83 EC 08 4C 8B 0D 75 35 13 01 4C 8B DA 48 8B 49 10 49 83 C1 10 48 85",
    "pattern_synth": "48 83 EC 08 4C 8B 0D ? ? ? ? 4C 8B DA 48 8B",
    "prototype": "int *__fastcall CalculateInterpolation(__int64 a1, int *a2)",
    "aliases": [
@@ -331,15 +331,15 @@
    "name": "CalcViewmodelTransform_v2",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460057408,
-   "rva": 17606464,
+   "va": 6460057648,
+   "rva": 17606704,
    "pattern": "40 55 56 41 56 48 8B EC 48 83 EC 70 44 8B 89 20 05 00 00 4D 8B F0 48 8B F2 41 83 F9 FF 0F 84",
    "bytes": "40 55 56 41 56 48 8B EC 48 83 EC 70 44 8B 89 20 05 00 00 4D 8B F0 48 8B",
    "pattern_synth": "40 55 56 41 56 48 8B EC 48 83 EC 70 44 8B 89 20",
    "prototype": "void __fastcall CalcViewmodelTransform_v2(__int64 a1, float *a2, __int64 a3)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 17606464
+   "match_rva": 17606704
   },
   {
    "name": "CalcViewmodelView",
@@ -383,7 +383,7 @@
    "prototype": "__int64 __fastcall CAttributeStringFill(__int64 a1, __int64 a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 19143717
+   "match_rva": 19143957
   },
   {
    "name": "CAttributeStringInit",
@@ -397,7 +397,7 @@
    "prototype": "_QWORD *__fastcall CAttributeStringInit(_QWORD *a1, __int64 a2, char a3)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 17722625
+   "match_rva": 17722865
   },
   {
    "name": "CBaseEntity_ChangeModel",
@@ -454,8 +454,8 @@
    "name": "CBufferStringInit",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6469181472,
-   "rva": 26730528,
+   "va": 6469181712,
+   "rva": 26730768,
    "pattern": "48 89 5C 24 ? 57 48 83 EC ? 8B 41 ? 48 8D 79",
    "bytes": "48 89 5C 24 10 57 48 83 EC 30 8B 41 04 48 8D 79 08 48 8B D9 A9 FF FF FF",
    "pattern_synth": "48 89 5C 24 10 57 48 83 EC 30 8B 41 04 48 8D 79",
@@ -465,14 +465,14 @@
     "init_particle_path_buffer_alt"
    ],
    "matches": 1,
-   "match_rva": 26730528
+   "match_rva": 26730768
   },
   {
    "name": "CCSGO_HudChat_OnSayText2",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460973712,
-   "rva": 18522768,
+   "va": 6460973952,
+   "rva": 18523008,
    "pattern": "48 89 5C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 70 F3 FF FF 48 81 EC 90 0D 00 00 81 A5 DC 0C 00 00 FF FF 0F FF 33 F6 8B 5A 6C 48 8B",
    "bytes": "48 89 5C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 70 F3 FF FF",
    "pattern_synth": "48 89 5C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 70 F3 FF FF",
@@ -481,7 +481,7 @@
     "HudChat_OnSayText2"
    ],
    "matches": 1,
-   "match_rva": 18522768
+   "match_rva": 18523008
   },
   {
    "name": "CCSGOHudVote_OnVoteResult",
@@ -634,10 +634,10 @@
    "name": "CEconItemCreateInstance",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460138528,
-   "rva": 17687584,
+   "va": 6460138768,
+   "rva": 17687824,
    "pattern": "48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85 C0",
-   "bytes": "48 83 EC 28 B9 48 00 00 00 E8 A2 EB B4 FF 48 85 C0 74 3E 48 8D 0D 9E 18",
+   "bytes": "48 83 EC 28 B9 48 00 00 00 E8 B2 EA B4 FF 48 85 C0 74 3E 48 8D 0D AE 17",
    "pattern_synth": "48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85",
    "prototype": "uintptr_t __cdecl CEconItemCreateInstance()",
    "aliases": [
@@ -645,16 +645,16 @@
     "CreateSharedObjectSubclassEconItem"
    ],
    "matches": 1,
-   "match_rva": 17687584
+   "match_rva": 17687824
   },
   {
    "name": "CEconItemSchema_GetAttributeDefinitionByName",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460475664,
-   "rva": 18024720,
+   "va": 6460475904,
+   "rva": 18024960,
    "pattern": "48 89 5C 24 10 48 89 6C 24 18 57 41 56 41 57 48 83 EC 60 48 8D 05",
-   "bytes": "48 89 5C 24 10 48 89 6C 24 18 57 41 56 41 57 48 83 EC 60 48 8D 05 36 C2",
+   "bytes": "48 89 5C 24 10 48 89 6C 24 18 57 41 56 41 57 48 83 EC 60 48 8D 05 46 C1",
    "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 57 41 56 41 57 48 83 EC 60 48",
    "prototype": "__int64 __fastcall CEconItemSchema_GetAttributeDefinitionByName(__int64 a1, unsigned __int8 *a2)",
    "aliases": [
@@ -662,30 +662,30 @@
     "GetAttributeDefinitionByName"
    ],
    "matches": 1,
-   "match_rva": 18024720
+   "match_rva": 18024960
   },
   {
    "name": "CEconItemView_GetCustomPaintKitIndex",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460861680,
-   "rva": 18410736,
+   "va": 6460861920,
+   "rva": 18410976,
    "pattern": "48 89 5C 24 ? 57 48 83 EC ? 8B 15 ? ? ? ? 48 8B F9 65 48 8B 04 25 ? ? ? ? B9 ? ? ? ? 48 8B 04 D0 8B 04 01 39 05 ? ? ? ? 0F 8F ? ? ? ? E8 ? ? ? ? 8B 58 ? 39 1D ? ? ? ? 74 ? E8 ? ? ? ? 48 8B 15 ? ? ? ? 48 8B C8 E8 ? ? ? ? 48 89 05 ? ? ? ? 89 1D ? ? ? ? EB ? 48 8B 05 ? ? ? ? 48 85 C0 74",
-   "bytes": "48 89 5C 24 08 57 48 83 EC 40 8B 15 D8 98 60 01 48 8B F9 65 48 8B 04 25",
+   "bytes": "48 89 5C 24 08 57 48 83 EC 40 8B 15 E8 97 60 01 48 8B F9 65 48 8B 04 25",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 40 8B 15 ? ? ? ? 48 8B F9 65 48 8B 04 25 58 00 00 00 B9 68 00 00 00 48 8B 04 D0 8B 04 01 39 05 BA 42 46 01 0F 8F",
    "prototype": "__int64 __fastcall CEconItemView_GetCustomPaintKitIndex(__int64 *a1)",
    "aliases": [
     "GetCustomPaintKitIndex"
    ],
    "matches": 1,
-   "match_rva": 18410736
+   "match_rva": 18410976
   },
   {
    "name": "CEntitySystem_QueuePostDataUpdates",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465252288,
-   "rva": 22801344,
+   "va": 6465252528,
+   "rva": 22801584,
    "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 80 B9 ? ? ? ? 00",
    "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 80 B9 62 0C 00 00 00 49 8B",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 80 B9 62 0C 00",
@@ -694,7 +694,7 @@
     "QueuePostDataUpdates"
    ],
    "matches": 1,
-   "match_rva": 22801344
+   "match_rva": 22801584
   },
   {
    "name": "PlayParticleEffect",
@@ -764,17 +764,17 @@
    "name": "CEconItemView_ConstructPaintKit",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460861520,
-   "rva": 18410576,
+   "va": 6460861760,
+   "rva": 18410816,
    "pattern": "48 89 5C 24 ? 56 48 83 EC ? 48 8B 01 FF 50 18 48 8B 1D ? ? ? ? 8B F0 48 85 DB",
-   "bytes": "48 89 5C 24 10 56 48 83 EC 20 48 8B 01 FF 50 18 48 8B 1D 71 F1 45 01 8B",
+   "bytes": "48 89 5C 24 10 56 48 83 EC 20 48 8B 01 FF 50 18 48 8B 1D 81 F0 45 01 8B",
    "pattern_synth": "48 89 5C 24 10 56 48 83 EC 20 48 8B 01 FF 50 18",
    "prototype": "char __fastcall CEconItemView_ConstructPaintKit(__int64 a1)",
    "aliases": [
     "CEconItemView::ConstructPaintKit"
    ],
    "matches": 1,
-   "match_rva": 18410576
+   "match_rva": 18410816
   },
   {
    "name": "CGameTrace_TraceShape_Client",
@@ -846,8 +846,8 @@
    "name": "Client_DispatchSpawn",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465442416,
-   "rva": 22991472,
+   "va": 6465442656,
+   "rva": 22991712,
    "pattern": "4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1 48 85 ED 0F 84 72 01 00 00 49 89 5B 08 49 8D 4B",
    "bytes": "4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1 48 85 ED 0F 84 72 01 00",
    "pattern_synth": "4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1",
@@ -856,7 +856,7 @@
     "DispatchSpawn_caller"
    ],
    "matches": 1,
-   "match_rva": 22991472
+   "match_rva": 22991712
   },
   {
    "name": "ClientModeCSNormal_OnEvent",
@@ -946,15 +946,15 @@
    "name": "ConvarGet",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6469382572,
-   "rva": 26931628,
+   "va": 6469382812,
+   "rva": 26931868,
    "pattern": "FF 24 ? CC 4C 8B 49 08 49 8B 49 30 4D 8D 41 58 48 0F BA E1 0F 72 08 85 D2 7F 4A",
    "bytes": "FF 24 00 CC 4C 8B 49 08 49 8B 49 30 4D 8D 41 58 48 0F BA E1 0F 72 08 85",
    "pattern_synth": "FF 24 00 CC 4C 8B 49 08 49 8B 49 30 4D 8D 41 58",
    "prototype": "__int64 __fastcall ConvarGet(__int64 a1, int a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 26931628
+   "match_rva": 26931868
   },
   {
    "name": "CPanel_Constructor",
@@ -1004,15 +1004,15 @@
    "name": "CreateBaseTypeCache",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465684288,
-   "rva": 23233344,
+   "va": 6465684528,
+   "rva": 23233584,
    "pattern": "40 57 48 83 EC ? 4C 8B 49 ? 44 8B D2 4C 63 41 ? 48 8B F9 4F 8D 1C C1 49 8B C3",
    "bytes": "40 57 48 83 EC 20 4C 8B 49 18 44 8B D2 4C 63 41 10 48 8B F9 4F 8D 1C C1",
    "pattern_synth": "40 57 48 83 EC 20 4C 8B 49 18 44 8B D2 4C 63 41",
    "prototype": "__int64 __fastcall CreateBaseTypeCache(__int64 a1, unsigned int a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 23233344
+   "match_rva": 23233584
   },
   {
    "name": "CreateEntityByClassName",
@@ -1032,15 +1032,15 @@
    "name": "CreateInterface",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6469509632,
-   "rva": 27058688,
+   "va": 6469509872,
+   "rva": 27058928,
    "pattern": "4C 8B 0D ? ? ? ? 4C 8B D2 4C 8B D9 4D 85 C9 74 ? 49 8B 41 08",
-   "bytes": "4C 8B 0D 81 95 DC 00 4C 8B D2 4C 8B D9 4D 85 C9 74 2E 49 8B 41 08 4D 8B",
+   "bytes": "4C 8B 0D 91 94 DC 00 4C 8B D2 4C 8B D9 4D 85 C9 74 2E 49 8B 41 08 4D 8B",
    "pattern_synth": "4C 8B 0D ? ? ? ? 4C 8B D2 4C 8B D9 4D 85 C9",
    "prototype": "__int64 __fastcall CreateInterface(__int64 a1, _DWORD *a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 27058688
+   "match_rva": 27058928
   },
   {
    "name": "CreateMove",
@@ -1207,10 +1207,10 @@
    "name": "CreateSOSubclassEconItem",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460138528,
-   "rva": 17687584,
+   "va": 6460138768,
+   "rva": 17687824,
    "pattern": "48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85",
-   "bytes": "48 83 EC 28 B9 48 00 00 00 E8 A2 EB B4 FF 48 85 C0 74 3E 48 8D 0D 9E 18",
+   "bytes": "48 83 EC 28 B9 48 00 00 00 E8 B2 EA B4 FF 48 85 C0 74 3E 48 8D 0D AE 17",
    "pattern_synth": "48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85",
    "prototype": "",
    "aliases": [
@@ -1219,7 +1219,7 @@
     "CreateSharedObjectSubclassEconItem"
    ],
    "matches": 1,
-   "match_rva": 17687584
+   "match_rva": 17687824
   },
   {
    "name": "CSkeletonInstance_CalcWorldSpaceBones",
@@ -1228,7 +1228,7 @@
    "va": 6453570496,
    "rva": 11119552,
    "pattern": "48 89 4C 24 ? 55 53 56 57 41 54 41 55 41 56 41 57 B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 48 8D 6C 24 ? 48 8B 81",
-   "bytes": "48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 B8 98 42 00 00 E8 E5",
+   "bytes": "48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 B8 98 42 00 00 E8 D5",
    "pattern_synth": "48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 B8 98 42",
    "prototype": "",
    "aliases": [
@@ -1275,8 +1275,8 @@
    "name": "FirstPersonLegs",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6461171904,
-   "rva": 18720960,
+   "va": 6461172144,
+   "rva": 18721200,
    "pattern": "4C 8B DC 55 53 56 57 41 56 49 8D AB 78 FB FF FF 48 81 EC 60 05 00 00 8B 42 24 4D 8B F1 F2 0F 10 42 1C 49 8B F0 89 44 24",
    "bytes": "4C 8B DC 55 53 56 57 41 56 49 8D AB 78 FB FF FF 48 81 EC 60 05 00 00 8B",
    "pattern_synth": "4C 8B DC 55 53 56 57 41 56 49 8D AB 78 FB FF FF",
@@ -1286,7 +1286,7 @@
     "draw_legs"
    ],
    "matches": 1,
-   "match_rva": 18720960
+   "match_rva": 18721200
   },
   {
    "name": "GetEntityByIndex",
@@ -1338,8 +1338,8 @@
    "name": "SendChatMessage",
    "module": "client.dll",
    "resolve": "rel32",
-   "va": 6460962768,
-   "rva": 18511824,
+   "va": 6460963008,
+   "rva": 18512064,
    "pattern": "E8 ? ? ? ? 49 8B 4E 20 BA ? ? ? ?",
    "bytes": "4C 89 44 24 18 4C 89 4C 24 20 53 B8 40 10 00 00 E8 DB 45 85 00 48 2B E0",
    "pattern_synth": "4C 89 44 24 18 4C 89 4C 24 20 53 B8 40 10 00 00",
@@ -1355,15 +1355,15 @@
    "name": "SetDynamicAttributeValue_raw",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460650988,
-   "rva": 18200044,
+   "va": 6460651228,
+   "rva": 18200284,
    "pattern": "E9 ? ? ? ? CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 49 8B C0 48 8B CA 48 8B D0",
    "bytes": "E9 BF AF F8 FF CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 49 8B C0 48",
    "pattern_synth": "E9 ? ? ? ? CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 49 8B C0 48 8B CA 48 8B",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 18200044
+   "match_rva": 18200284
   },
   {
    "name": "SetMeshGroupMask",
@@ -1433,8 +1433,8 @@
    "name": "Engine_RegisterConVar",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6446658160,
-   "rva": 4207216,
+   "va": 6446658256,
+   "rva": 4207312,
    "pattern": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 81 EC D0 00 00",
    "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56",
    "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 81 EC D0 00 00",
@@ -1443,7 +1443,7 @@
     "Cvar_RegisterConVar"
    ],
    "matches": 1,
-   "match_rva": 4207216
+   "match_rva": 4207312
   },
   {
    "name": "pPVSManager",
@@ -1457,7 +1457,7 @@
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 2351794
+   "match_rva": 2351890
   },
   {
    "name": "NetSystem_CNetChan_ProcessMessages",
@@ -1543,15 +1543,15 @@
    "name": "CSBaseGunFireData",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465518400,
-   "rva": 23067456,
+   "va": 6465518640,
+   "rva": 23067696,
    "pattern": "48 8B C4 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 68 A8 48 81 EC ? ? ? ? 4C 8B 69",
    "bytes": "48 8B C4 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 68 A8 48 81 EC 18 01",
    "pattern_synth": "48 8B C4 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 68 A8 48",
    "prototype": "void __fastcall CSBaseGunFireData(__int64 a1)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 23067456
+   "match_rva": 23067696
   },
   {
    "name": "CSkeletonInstance_GetTransformsForHitboxList",
@@ -1746,22 +1746,22 @@
    "name": "DispatchEffect",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6461511216,
-   "rva": 19060272,
+   "va": 6461511456,
+   "rva": 19060512,
    "pattern": "48 89 5C 24 ?? 57 48 83 EC ?? 48 8B F9 48 8B DA 48 8D 4C 24 20",
-   "bytes": "48 89 5C 24 08 57 48 83 EC 40 48 8B F9 48 8B DA 48 8D 4C 24 20 E8 C6 DE",
+   "bytes": "48 89 5C 24 08 57 48 83 EC 40 48 8B F9 48 8B DA 48 8D 4C 24 20 E8 D6 DD",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 40 48 8B F9 48 8B DA 48 8D 4C 24",
    "prototype": "__int64 __fastcall DispatchEffect(__int64 a1, __int64 a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 19060272
+   "match_rva": 19060512
   },
   {
    "name": "DispatchSpawn_caller",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465442416,
-   "rva": 22991472,
+   "va": 6465442656,
+   "rva": 22991712,
    "pattern": "4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1 48 85 ED 0F 84 72 01 00 00",
    "bytes": "4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1 48 85 ED 0F 84 72 01 00",
    "pattern_synth": "4C 8B DC 55 56 48 83 EC 78 49 8B 68 08 48 8B F1",
@@ -1770,21 +1770,21 @@
     "Client_DispatchSpawn"
    ],
    "matches": 1,
-   "match_rva": 22991472
+   "match_rva": 22991712
   },
   {
    "name": "DispatchUpdateOnRemove",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465432848,
-   "rva": 22981904,
+   "va": 6465433088,
+   "rva": 22982144,
    "pattern": "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 56 41 57 48 8B EC 48 83 EC 60 48 8D B9 80 00 00 00 45 33 FF 4D 8B F0",
    "bytes": "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 56 41 57 48 8B EC 48",
    "pattern_synth": "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 56 41 57 48 8B EC 48 83 EC 60 48 8D B9 80 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 22981904
+   "match_rva": 22982144
   },
   {
    "name": "DrawCrosshair",
@@ -1804,8 +1804,8 @@
    "name": "DrawLegs",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6461171904,
-   "rva": 18720960,
+   "va": 6461172144,
+   "rva": 18721200,
    "pattern": "4C 8B DC 55 53 56 57 41 56 49 8D AB ?? ?? FF FF 48 81 EC ?? ?? 00 00 8B 42 24 4D 8B F1 F2 0F 10 42 1C 49 8B F0",
    "bytes": "4C 8B DC 55 53 56 57 41 56 49 8D AB 78 FB FF FF 48 81 EC 60 05 00 00 8B",
    "pattern_synth": "4C 8B DC 55 53 56 57 41 56 49 8D AB 78 FB FF FF",
@@ -1815,7 +1815,7 @@
     "draw_legs"
    ],
    "matches": 1,
-   "match_rva": 18720960
+   "match_rva": 18721200
   },
   {
    "name": "DrawScopeOverlay",
@@ -1893,8 +1893,8 @@
    "name": "FindSOCache",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6469432000,
-   "rva": 26981056,
+   "va": 6469432240,
+   "rva": 26981296,
    "pattern": "48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B D9 8B 0A",
    "bytes": "48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B D9 8B 0A 49 8B F9 44 8B",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B",
@@ -1903,7 +1903,7 @@
     "GetSoCache"
    ],
    "matches": 1,
-   "match_rva": 26981056
+   "match_rva": 26981296
   },
   {
    "name": "FlashOverlay",
@@ -2113,10 +2113,10 @@
    "name": "GetChatObject",
    "module": "client.dll",
    "resolve": "rel32",
-   "va": 6460972400,
-   "rva": 18521456,
+   "va": 6460972640,
+   "rva": 18521696,
    "pattern": "E8 ? ? ? ? 48 8B E8 48 85 C0 0F 84 ? ? ? ? 4C 8D 05",
-   "bytes": "48 8B 05 79 52 44 01 C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 57 48 83",
+   "bytes": "48 8B 05 89 51 44 01 C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 57 48 83",
    "pattern_synth": "48 8B 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 8B 05 ? ? ? ? 48",
    "prototype": "__int64 GetChatObject()",
    "aliases": [
@@ -2129,17 +2129,17 @@
    "name": "GetClientSystem",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460376592,
-   "rva": 17925648,
+   "va": 6460376832,
+   "rva": 17925888,
    "pattern": "48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B FA",
-   "bytes": "48 8D 05 19 3D 4D 01 C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74",
+   "bytes": "48 8D 05 29 3C 4D 01 C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74",
    "pattern_synth": "48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B FA 48 8B F1 45 84 C0",
    "prototype": "",
    "aliases": [
     "CGCClientSystem_GetInstance"
    ],
    "matches": 1,
-   "match_rva": 17925648
+   "match_rva": 17925888
   },
   {
    "name": "GetControllerCmd",
@@ -2163,17 +2163,17 @@
    "name": "GetEconItemSystem",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460922784,
-   "rva": 18471840,
+   "va": 6460923024,
+   "rva": 18472080,
    "pattern": "48 83 EC 28 48 8B 05 ?? ?? ?? ?? 48 85 C0 0F 85 81",
-   "bytes": "48 83 EC 28 48 8B 05 2D 02 45 01 48 85 C0 0F 85 81 00 00 00 48 89 5C 24",
+   "bytes": "48 83 EC 28 48 8B 05 3D 01 45 01 48 85 C0 0F 85 81 00 00 00 48 89 5C 24",
    "pattern_synth": "48 83 EC 28 48 8B 05 ? ? ? ? 48 85 C0 0F 85 ? ? ? ? 48 89 5C 24 30 B9 10 00 00 00 48 89 7C 24 20 E8 ? ? ? ? 33 FF 48 8B D8 48 85 C0",
    "prototype": "__int64 GetEconItemSystem()",
    "aliases": [
     "item_system"
    ],
    "matches": 1,
-   "match_rva": 18471840
+   "match_rva": 18472080
   },
   {
    "name": "GetEntityHandle",
@@ -2210,7 +2210,7 @@
    "va": 6453623408,
    "rva": 11172464,
    "pattern": "40 53 48 83 EC 20 48 83 79 10 00 48 8B D9 74 16 E8 ?? ?? ?? ?? 84 C0 75 0D 48 8B 43 10 8B 40 38",
-   "bytes": "40 53 48 83 EC 20 48 83 79 10 00 48 8B D9 74 16 E8 EB 2E CD 00 84 C0 75",
+   "bytes": "40 53 48 83 EC 20 48 83 79 10 00 48 8B D9 74 16 E8 DB 2F CD 00 84 C0 75",
    "pattern_synth": "40 53 48 83 EC 20 48 83 79 10 00 48 8B D9 74 16",
    "prototype": "__int64 __fastcall GetHitGroup(__int64 a1)",
    "aliases": [],
@@ -2231,21 +2231,21 @@
     "CCSInventoryManager_Get"
    ],
    "matches": 1,
-   "match_rva": 18376030
+   "match_rva": 18376270
   },
   {
    "name": "GetItemViewByID",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460488352,
-   "rva": 18037408,
+   "va": 6460488592,
+   "rva": 18037648,
    "pattern": "48 89 54 24 ? 53 48 83 EC ? 48 8B D9 48 85 D2 75 ? 33 C0 48 83 C4 ? 5B C3 48 83 C1 38 48 8D",
    "bytes": "48 89 54 24 10 53 48 83 EC 20 48 8B D9 48 85 D2 75 08 33 C0 48 83 C4 20",
    "pattern_synth": "48 89 54 24 10 53 48 83 EC 20 48 8B D9 48 85 D2",
    "prototype": "uintptr_t __fastcall GetItemViewByID(uintptr_t, uint64_t)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 18037408
+   "match_rva": 18037648
   },
   {
    "name": "GetLocalControllerById",
@@ -2283,15 +2283,15 @@
    "name": "GetMapName",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458881232,
-   "rva": 16430288,
+   "va": 6458881472,
+   "rva": 16430528,
    "pattern": "48 83 EC ? 48 8B 0D ? ? ? ? ? ? ? FF 90 ? ? ? ? 48 8B C8 48 83 C4",
-   "bytes": "48 83 EC 28 48 8B 0D F5 EB 5A 01 48 8B 01 FF 90 08 02 00 00 48 8B C8 48",
+   "bytes": "48 83 EC 28 48 8B 0D 05 EB 5A 01 48 8B 01 FF 90 08 02 00 00 48 8B C8 48",
    "pattern_synth": "48 83 EC 28 48 8B 0D ? ? ? ? 48 8B 01 FF 90 08 02 00 00",
    "prototype": "__int64 GetMapName()",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16430288
+   "match_rva": 16430528
   },
   {
    "name": "GetMatrixForView",
@@ -2328,15 +2328,15 @@
    "name": "GetPlayerTeamName",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458920768,
-   "rva": 16469824,
+   "va": 6458921008,
+   "rva": 16470064,
    "pattern": "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B CA 48 8B EA",
    "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 20 57 48 83 EC 30 48 8B CA 48",
    "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 20 57 48 83 EC 30 48 8B CA 48",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16469824
+   "match_rva": 16470064
   },
   {
    "name": "GetRemovedAimpunch",
@@ -2374,15 +2374,15 @@
    "name": "GetServerName",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458941968,
-   "rva": 16491024,
+   "va": 6458942208,
+   "rva": 16491264,
    "pattern": "40 53 48 83 EC ? 48 8B D9 48 8B 0D ? ? ? ? 48 85 C9 74 ? E8 ? ? ? ? 48 85 C0",
-   "bytes": "40 53 48 83 EC 20 48 8B D9 48 8B 0D D8 41 5A 01 48 85 C9 74 35 E8 F6 2F",
+   "bytes": "40 53 48 83 EC 20 48 8B D9 48 8B 0D E8 40 5A 01 48 85 C9 74 35 E8 06 2F",
    "pattern_synth": "40 53 48 83 EC 20 48 8B D9 48 8B 0D ? ? ? ? 48 85 C9 74 35 E8 26 B2",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16491024
+   "match_rva": 16491264
   },
   {
    "name": "GetSurfaceData",
@@ -2419,7 +2419,7 @@
    "va": 6452168768,
    "rva": 9717824,
    "pattern": "41 56 41 57 48 83 EC ? 48 8D 54 24",
-   "bytes": "41 56 41 57 48 83 EC 48 48 8D 54 24 68 E8 EE C6 C9 00 8B 44 24 68 83 F8",
+   "bytes": "41 56 41 57 48 83 EC 48 48 8D 54 24 68 E8 DE C7 C9 00 8B 44 24 68 83 F8",
    "pattern_synth": "41 56 41 57 48 83 EC 48 48 8D 54 24 68 E8 9E 64",
    "prototype": "__int64 __fastcall GetUserCmdManager(__int64 a1)",
    "aliases": [],
@@ -2517,29 +2517,29 @@
    "name": "HandleEntityList",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6468470448,
-   "rva": 26019504,
+   "va": 6468470688,
+   "rva": 26019744,
    "pattern": "8B 02 39 01 75 ? 48 8B 42 10",
    "bytes": "8B 02 39 01 75 1D 48 8B 42 10 48 39 41 10 75 13 48 8B 49 08 48 85 C9 74",
    "pattern_synth": "8B 02 39 01 75 1D 48 8B 42 10 48 39 41 10 75 13",
    "prototype": "__int64 __fastcall HandleEntityList(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, int a6, int a7)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 26019504
+   "match_rva": 26019744
   },
   {
    "name": "InfoForResourceTypeCCompositeMaterial_TypeManager",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6464380992,
-   "rva": 21930048,
+   "va": 6464381232,
+   "rva": 21930288,
    "pattern": "40 55 41 56 48 83 EC 68 48 8B EA 83 F9 06 0F 87 B4 02 00 00",
    "bytes": "40 55 41 56 48 83 EC 68 48 8B EA 83 F9 06 0F 87 B4 02 00 00 48 63 C1 48",
    "pattern_synth": "40 55 41 56 48 83 EC 68 48 8B EA 83 F9 06 0F 87 ? ? ? ? 48 63 C1 48 8D 15 C2 D3",
    "prototype": "__int64 __fastcall InfoForResourceTypeCCompositeMaterial_TypeManager(int a1, __int64 a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 21930048
+   "match_rva": 21930288
   },
   {
    "name": "InitFilter",
@@ -2593,43 +2593,43 @@
    "name": "IsDemoOrHltv",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459042208,
-   "rva": 16591264,
+   "va": 6459042448,
+   "rva": 16591504,
    "pattern": "48 83 EC ? 48 8B 0D ? ? ? ? ? ? ? FF 90 ? ? ? ? 84 C0 75 ? 38 05",
-   "bytes": "48 83 EC 28 48 8B 0D 25 77 58 01 48 8B 01 FF 90 50 01 00 00 84 C0 75 0D",
+   "bytes": "48 83 EC 28 48 8B 0D 35 76 58 01 48 8B 01 FF 90 50 01 00 00 84 C0 75 0D",
    "pattern_synth": "48 83 EC 28 48 8B 0D ? ? ? ? 48 8B 01 FF 90 50 01 00 00 84 C0 75 0D",
    "prototype": "char IsDemoOrHltv()",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16591264
+   "match_rva": 16591504
   },
   {
    "name": "IsLocalPlayerWatchingOwnDemo",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459044816,
-   "rva": 16593872,
+   "va": 6459045056,
+   "rva": 16594112,
    "pattern": "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 8B 0D ? ? ? ? 48 8B 01",
-   "bytes": "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 48 8B 0D E5",
+   "bytes": "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 48 8B 0D F5",
    "pattern_synth": "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 20 48 8B 0D 95",
    "prototype": "char __fastcall IsLocalPlayerWatchingOwnDemo()",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16593872
+   "match_rva": 16594112
   },
   {
    "name": "IsOverwatch",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459045376,
-   "rva": 16594432,
+   "va": 6459045616,
+   "rva": 16594672,
    "pattern": "48 83 EC 28 E8 ?? ?? ?? ?? 0F B6 80 82 00 00 00 48 83 C4 28 C3",
-   "bytes": "48 83 EC 28 E8 47 12 D6 FF 0F B6 80 82 00 00 00 48 83 C4 28 C3 CC CC CC",
+   "bytes": "48 83 EC 28 E8 57 11 D6 FF 0F B6 80 82 00 00 00 48 83 C4 28 C3 CC CC CC",
    "pattern_synth": "48 83 EC 28 E8 ? ? ? ? 0F B6 80 82 00 00 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16594432
+   "match_rva": 16594672
   },
   {
    "name": "KillFeedbackEmitter",
@@ -2881,7 +2881,7 @@
     "pGameEntitySystem"
    ],
    "matches": 1,
-   "match_rva": 22799001
+   "match_rva": 22799241
   },
   {
    "name": "pEntitySystem",
@@ -3062,15 +3062,15 @@
    "name": "PlayVSound_client",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465675680,
-   "rva": 23224736,
+   "va": 6465675920,
+   "rva": 23224976,
    "pattern": "48 89 5C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 55 48 8D 6C 24 ? 48 81 EC ? ? ? ? 33 FF",
    "bytes": "48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 55 48 8D 6C 24 A9 48 81 EC",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 55 48 8D 6C 24 A9 48 81 EC 90 00 00 00 33 FF 48 8B",
    "prototype": "__int64 __fastcall PlayVSound_client(__int64 a1)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 23224736
+   "match_rva": 23224976
   },
   {
    "name": "pLocalPlayerController",
@@ -3232,7 +3232,7 @@
     "Panorama_UiEnginePtr"
    ],
    "matches": 1,
-   "match_rva": 24676384
+   "match_rva": 24676624
   },
   {
    "name": "pViewRender",
@@ -3350,7 +3350,7 @@
    "va": 6451011152,
    "rva": 8560208,
    "pattern": "48 83 EC ? E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 8B 10",
-   "bytes": "48 83 EC 78 E8 97 D9 CA 00 48 85 C0 0F 84 3A 01 00 00 48 8B 10 48 8B C8",
+   "bytes": "48 83 EC 78 E8 87 DA CA 00 48 85 C0 0F 84 3A 01 00 00 48 8B 10 48 8B C8",
    "pattern_synth": "48 83 EC 78 E8 ? ? ? ? 48 85 C0 0F 84 3A 01",
    "prototype": "__int64 RegenerateWeaponSkins()",
    "aliases": [],
@@ -3361,22 +3361,22 @@
    "name": "RenderDecals",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6461158144,
-   "rva": 18707200,
+   "va": 6461158384,
+   "rva": 18707440,
    "pattern": "44 88 4C 24 20 55 53 41 54 41 55",
    "bytes": "44 88 4C 24 20 55 53 41 54 41 55 48 8D 6C 24 C1 48 81 EC C8 00 00 00 4C",
    "pattern_synth": "44 88 4C 24 20 55 53 41 54 41 55 48 8D 6C 24 C1",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 18707200
+   "match_rva": 18707440
   },
   {
    "name": "RepeatedPtrField_AddAllocatedForParse",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6461539808,
-   "rva": 19088864,
+   "va": 6461540048,
+   "rva": 19089104,
    "pattern": "48 89 5C 24 ? 57 48 83 EC ? 48 8B D9 48 8B FA 48 8B 49 ? 48 85 C9 74 ? 8B 01",
    "bytes": "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 48 8B FA 48 8B 49 10 48 85 C9 74",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 48 8B FA 48 8B 49 10",
@@ -3386,7 +3386,7 @@
     "utl_vector_push"
    ],
    "matches": 1,
-   "match_rva": 19088864
+   "match_rva": 19089104
   },
   {
    "name": "ReportHit",
@@ -3500,8 +3500,8 @@
    "name": "WeaponUpdateCompositeMaterial",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6464376816,
-   "rva": 21925872,
+   "va": 6464377056,
+   "rva": 21926112,
    "pattern": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 56 41 57 48 83 EC 20 44 0F B6 F2 48 8B F9",
    "bytes": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 56 41 57 48 83 EC 20",
    "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 56 41 57 48 83 EC 20 44 0F B6 F2",
@@ -3512,14 +3512,14 @@
     "weapon_update_composite_material"
    ],
    "matches": 1,
-   "match_rva": 21925872
+   "match_rva": 21926112
   },
   {
    "name": "EconItemViewSetAttribute",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460944640,
-   "rva": 18493696,
+   "va": 6460944880,
+   "rva": 18493936,
    "pattern": "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00 E8 ? ? ? ? 48 8B CB 48 83 C4 20 5B E9 ? ? ? ?",
    "bytes": "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00 E8 1B FC FF FF 48 8B CB",
    "pattern_synth": "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00",
@@ -3529,14 +3529,14 @@
     "econ_item_view_set_attribute"
    ],
    "matches": 1,
-   "match_rva": 18493696
+   "match_rva": 18493936
   },
   {
    "name": "EconItemViewInvalidateDescription",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460926928,
-   "rva": 18475984,
+   "va": 6460927168,
+   "rva": 18476224,
    "pattern": "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 8D B9 ? ? ? ? 48 8B F1",
    "bytes": "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8D B9 00 02 00 00 48 8B",
    "pattern_synth": "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8D B9 00 02",
@@ -3546,16 +3546,16 @@
     "econ_item_view_invalidate_description"
    ],
    "matches": 1,
-   "match_rva": 18475984
+   "match_rva": 18476224
   },
   {
    "name": "WeaponGetModelPath",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460873408,
-   "rva": 18422464,
+   "va": 6460873648,
+   "rva": 18422704,
    "pattern": "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D ? ? ? ?",
-   "bytes": "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D 07 C3 45 01 48 8B F1 48 85 DB 75",
+   "bytes": "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D 17 C2 45 01 48 8B F1 48 85 DB 75",
    "pattern_synth": "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D 67 0E 46",
    "prototype": "const char *__fastcall WeaponGetModelPath(__int64 a1)",
    "aliases": [
@@ -3563,7 +3563,7 @@
     "weapon_get_model_path"
    ],
    "matches": 1,
-   "match_rva": 18422464
+   "match_rva": 18422704
   },
   {
    "name": "WeaponGetViewModel",
@@ -3617,10 +3617,10 @@
    "name": "WeaponGetEntityIndex",
    "module": "client.dll",
    "resolve": "rel32",
-   "va": 6465392448,
-   "rva": 22941504,
+   "va": 6465392688,
+   "rva": 22941744,
    "pattern": "E8 ? ? ? ? 44 8B 85 A0 01 00 00 48 8D 15 ? ? ? ? 4C 8B CF 48 8D 4D 28",
-   "bytes": "48 83 EC 08 4C 8B 0D 65 36 13 01 4C 8B DA 48 8B 49 10 49 83 C1 10 48 85",
+   "bytes": "48 83 EC 08 4C 8B 0D 75 35 13 01 4C 8B DA 48 8B 49 10 49 83 C1 10 48 85",
    "pattern_synth": "48 83 EC 08 4C 8B 0D ? ? ? ? 4C 8B DA 48 8B",
    "prototype": "int __fastcall WeaponGetEntityIndex(__int64 a1)",
    "aliases": [
@@ -3663,15 +3663,15 @@
    "name": "SetDynamicAttributeValue",
    "module": "client.dll",
    "resolve": "rel32",
-   "va": 6460171696,
-   "rva": 17720752,
+   "va": 6460171936,
+   "rva": 17720992,
    "pattern": "E9 ? ? ? ? CC CC CC CC CC CC CC CC CC CC CC CC CC CC CC 49 8B C0 48 8B CA 48 8B D0",
    "bytes": "48 89 6C 24 20 57 41 56 41 57 48 81 EC A0 00 00 00 48 8B FA C7 44 24 20",
    "pattern_synth": "48 89 6C 24 20 57 41 56 41 57 48 81 EC A0 00 00 00 48 8B FA C7 44 24 20 00 00 00 00 4D 8B F8 4C 8D 0D ? ? ? ? 48 8B E9 ? ? ? ? 9E 21 01",
    "prototype": "__int64 __fastcall SetDynamicAttributeValue(__int64 a1, __int64 a2, _DWORD *a3)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 18200044
+   "match_rva": 18200284
   },
   {
    "name": "SetItemItemIdFunction",
@@ -3708,10 +3708,10 @@
    "name": "SetPlayerReady",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459188208,
-   "rva": 16737264,
+   "va": 6459188448,
+   "rva": 16737504,
    "pattern": "40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF 15 ? ? ? ? 85 C0 75 14 BA",
-   "bytes": "40 53 48 83 EC 20 48 8B DA 48 8D 15 58 10 D0 00 48 8B CB FF 15 E7 95 AB",
+   "bytes": "40 53 48 83 EC 20 48 8B DA 48 8D 15 68 0F D0 00 48 8B CB FF 15 F7 94 AB",
    "pattern_synth": "40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF",
    "prototype": "char __fastcall SetPlayerReady(__int64 a1, __int64 a2)",
    "aliases": [
@@ -3719,7 +3719,7 @@
     "SetLocalPlayerReady"
    ],
    "matches": 1,
-   "match_rva": 16737264
+   "match_rva": 16737504
   },
   {
    "name": "SetSceneObjectAttributeFloat4",
@@ -3767,15 +3767,15 @@
    "name": "SetTypeKV3",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6469413264,
-   "rva": 26962320,
+   "va": 6469413504,
+   "rva": 26962560,
    "pattern": "40 53 48 83 EC 30 80 FA 06 0F B6 C2 41 B9 16 00 00 00 48 8B D9 44 0F 45 C8",
    "bytes": "40 53 48 83 EC 30 80 FA 06 0F B6 C2 41 B9 16 00 00 00 48 8B D9 44 0F 45",
    "pattern_synth": "40 53 48 83 EC 30 80 FA 06 0F B6 C2 41 B9 16 00",
    "prototype": "unsigned __int64 *__fastcall SetTypeKV3(unsigned __int64 *a1, unsigned __int8 a2, unsigned __int8 a3)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 26962320
+   "match_rva": 26962560
   },
   {
    "name": "SetupMapInfo",
@@ -3809,15 +3809,15 @@
    "name": "SetupMovementMoves",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6461702431,
-   "rva": 19251487,
+   "va": 6461702671,
+   "rva": 19251727,
    "pattern": "48 8B ? E8 ? ? ? ? 48 8B 5C 24 ? 48 8B 6C 24 ? 48 83 C4 30",
    "bytes": "48 8B CE E8 89 8D FF FF 48 8B 5C 24 50 48 8B 6C 24 58 48 83 C4 30 41 5E",
    "pattern_synth": "48 8B CE E8 ? ? ? ? 48 8B 5C 24 50 48 8B 6C 24 58 48 83",
    "prototype": "__int64 __fastcall SetupMovementMoves(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 19251487
+   "match_rva": 19251727
   },
   {
    "name": "SetViewAngle",
@@ -3874,15 +3874,15 @@
    "name": "ShouldShowHudElements",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459192688,
-   "rva": 16741744,
+   "va": 6459192928,
+   "rva": 16741984,
    "pattern": "48 8B 05 ? ? ? ? 80 78 58 00 74 ? 48 8B 05 ? ? ? ? 80 78 58 00 75 ? B0 01 C3",
-   "bytes": "48 8B 05 01 32 56 01 80 78 58 00 74 10 48 8B 05 34 AA 57 01 80 78 58 00",
+   "bytes": "48 8B 05 11 31 56 01 80 78 58 00 74 10 48 8B 05 44 A9 57 01 80 78 58 00",
    "pattern_synth": "48 8B 05 ? ? ? ? 80 78 58 00 74 10 48 8B 05 ? ? ? ? 80 78 58 00 75 03 B0 01",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16741744
+   "match_rva": 16741984
   },
   {
    "name": "ShowMessageBox",
@@ -3979,29 +3979,29 @@
    "name": "SubmitCommendation",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459215024,
-   "rva": 16764080,
+   "va": 6459215264,
+   "rva": 16764320,
    "pattern": "48 89 74 24 ? 55 57 41 56 48 8D 6C 24 ? 48 81 EC ? ? ? ? 48 8B CA",
    "bytes": "48 89 74 24 20 55 57 41 56 48 8D 6C 24 B9 48 81 EC E0 00 00 00 48 8B CA",
    "pattern_synth": "48 89 74 24 20 55 57 41 56 48 8D 6C 24 B9 48 81 EC E0 00 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16764080
+   "match_rva": 16764320
   },
   {
    "name": "SubmitPlayerReport",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459216112,
-   "rva": 16765168,
+   "va": 6459216352,
+   "rva": 16765408,
    "pattern": "48 89 5C 24 ? 56 48 83 EC ? 48 8B CA",
-   "bytes": "48 89 5C 24 10 56 48 83 EC 50 48 8B CA 49 8B F0 FF 15 7A 1D AB 00 48 8B",
+   "bytes": "48 89 5C 24 10 56 48 83 EC 50 48 8B CA 49 8B F0 FF 15 8A 1C AB 00 48 8B",
    "pattern_synth": "48 89 5C 24 10 56 48 83 EC 50 48 8B CA 49 8B F0",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16765168
+   "match_rva": 16765408
   },
   {
    "name": "TestSurfaces",
@@ -4142,10 +4142,10 @@
    "name": "TraceInitInfo",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6467069712,
-   "rva": 24618768,
+   "va": 6467069952,
+   "rva": 24619008,
    "pattern": "40 55 41 55 41 57 48 83 EC 30",
-   "bytes": "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D BF 33 FB 00 45 33 ED 48 8B E9 4D",
+   "bytes": "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D CF 32 FB 00 45 33 ED 48 8B E9 4D",
    "pattern_synth": "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D 4F 75 FB",
    "prototype": "__int64 __fastcall TraceInitInfo(__int64 a1)",
    "aliases": [
@@ -4153,7 +4153,7 @@
     "get_invalid_hitbox"
    ],
    "matches": 1,
-   "match_rva": 24618768
+   "match_rva": 24619008
   },
   {
    "name": "TracePlayerBBox",
@@ -4260,29 +4260,29 @@
    "name": "UpdateOnRemove",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465396624,
-   "rva": 22945680,
+   "va": 6465396864,
+   "rva": 22945920,
    "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05 ? ? ? ? 01 48 8B 49",
-   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05 DF 27 13 01",
+   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05 EF 26 13 01",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 40 48 8B D9 C6 05",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 22945680
+   "match_rva": 22945920
   },
   {
    "name": "UpdatePostProcessing",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459205648,
-   "rva": 16754704,
+   "va": 6459205888,
+   "rva": 16754944,
    "pattern": "48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 08 57 48 83 EC ? 80 3A 00 48 8B DA 48 8B F9 0F 84 ? ? ? ?",
    "bytes": "48 85 D2 0F 84 57 01 00 00 48 89 5C 24 08 57 48 83 EC 30 80 3A 00 48 8B",
    "pattern_synth": "48 85 D2 0F 84 ? ? ? ? 48 89 5C 24 08 57 48 83 EC 30 80",
    "prototype": "void __fastcall UpdatePostProcessing(__int64 a1, _BYTE *a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16754704
+   "match_rva": 16754944
   },
   {
    "name": "UpdateSkybox",
@@ -4364,10 +4364,10 @@
    "name": "InitTraceInfo",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6467069712,
-   "rva": 24618768,
+   "va": 6467069952,
+   "rva": 24619008,
    "pattern": "40 55 41 55 41 57 48 83 EC",
-   "bytes": "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D BF 33 FB 00 45 33 ED 48 8B E9 4D",
+   "bytes": "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D CF 32 FB 00 45 33 ED 48 8B E9 4D",
    "pattern_synth": "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D 4F 75 FB",
    "prototype": "",
    "aliases": [
@@ -4376,7 +4376,7 @@
     "oInitTraceInfo"
    ],
    "matches": 1,
-   "match_rva": 24618768
+   "match_rva": 24619008
   },
   {
    "name": "GetTraceInfo_v2",
@@ -4420,29 +4420,29 @@
    "name": "GetPlayerModel",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458911168,
-   "rva": 16460224,
+   "va": 6458911408,
+   "rva": 16460464,
    "pattern": "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC ? 48 8B CA FF 15 ? ? ? ? 48 8B 1D ? ? ? ? 33 C9 48 8B F0 33 FF 8B 5B ? 0F 1F 80 ? ? ? ? 3B CB 74 ? 8B CF E8 ? ? ? ? 48 85 C0 74 ? 8B 88 ? ? ? ? C1 E9 ? F6 C1 ? 74 ? 48 63 C7 EB ? 48 8B C8 E8 ? ? ? ? 48 3B C6 74 ? 8D 4F ? 8B F9 EB ? BF ? ? ? ? 8B CF E8 ? ? ? ? 48 8B D8 48 85 C0 74 ? 48 8B C8 E8 ? ? ? ? 48 85 C0 48 0F 45 D8 48 8B CB E8 ? ? ? ? 0F B7 D8 E8 ? ? ? ? 8B D3 45 33 C0 48 8B C8 E8 ? ? ? ? 48 8B D8",
-   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 A8 C4 AF 00",
+   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 B8 C3 AF 00",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 30 B8 AF 00",
    "prototype": "char *__fastcall GetPlayerModel(__int64 a1, __int64 a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16460224
+   "match_rva": 16460464
   },
   {
    "name": "IsLatched",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459044448,
-   "rva": 16593504,
+   "va": 6459044688,
+   "rva": 16593744,
    "pattern": "0F B6 81 ? ? ? ? C3 ? ? ? ? ? ? ? ? 48 83 EC ? 33 C9",
    "bytes": "0F B6 81 20 02 00 00 C3 CC CC CC CC CC CC CC CC 48 83 EC 28 33 C9 4C 8D",
    "pattern_synth": "0F B6 81 20 02 00 00 C3 CC CC CC CC CC CC CC CC",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16593504
+   "match_rva": 16593744
   },
   {
    "name": "SetAttribute",
@@ -4464,15 +4464,15 @@
    "name": "HasOngoingMatch",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458967824,
-   "rva": 16516880,
+   "va": 6458968064,
+   "rva": 16517120,
    "pattern": "0F B6 05 ? ? ? ? 24 01",
-   "bytes": "0F B6 05 B9 4B 5B 01 24 01 C3 CC CC CC CC CC CC 8B 51 40 33 C0 85 D2 7E",
+   "bytes": "0F B6 05 C9 4A 5B 01 24 01 C3 CC CC CC CC CC CC 8B 51 40 33 C0 85 D2 7E",
    "pattern_synth": "0F B6 05 99 9E 5B 01 24 01 C3 CC CC CC CC CC CC",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16516880
+   "match_rva": 16517120
   },
   {
    "name": "ActionReconnectToOngoingMatch",
@@ -4590,145 +4590,145 @@
    "name": "ShowFairPlayGuidelinesForCooldown",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459192816,
-   "rva": 16741872,
+   "va": 6459193056,
+   "rva": 16742112,
    "pattern": "8B 05 ? ? ? ? 32 D2",
-   "bytes": "8B 05 72 DD 57 01 32 D2 FF C8 83 F8 16 77 1F 4C 8D 05 FA 89 00 FF 41 0F",
+   "bytes": "8B 05 82 DC 57 01 32 D2 FF C8 83 F8 16 77 1F 4C 8D 05 0A 89 00 FF 41 0F",
    "pattern_synth": "8B 05 ? ? ? ? 32 D2 FF C8 83 F8 16 77 1F 4C",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16741872
+   "match_rva": 16742112
   },
   {
    "name": "GetTournamentTeamCount",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458960304,
-   "rva": 16509360,
+   "va": 6458960544,
+   "rva": 16509600,
    "pattern": "40 53 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? A8 ? 74 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 0F 44 1D ? ? ? ? 8B C3 48 83 C4 ? 5B C3 48 89 5C 24",
-   "bytes": "40 53 48 83 EC 20 8B 05 14 69 5B 01 33 DB C1 E8 05 A8 01 74 43 48 8B 05",
+   "bytes": "40 53 48 83 EC 20 8B 05 24 68 5B 01 33 DB C1 E8 05 A8 01 74 43 48 8B 05",
    "pattern_synth": "40 53 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? 43 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 10 D1 E8 A8",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16509360
+   "match_rva": 16509600
   },
   {
    "name": "GetTournamentTeamNameByIndex",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458961008,
-   "rva": 16510064,
+   "va": 6458961248,
+   "rva": 16510304,
    "pattern": "40 53 48 83 EC ? 8B 05 ? ? ? ? C1 E8 ? 49 63 D8 A8 ? 74 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 00 74 ? FF 15 ? ? ? ? 85 C0 75 ? 85 DB 78 ? 3B 1D ? ? ? ? 7D ? 48 8B 05 ? ? ? ? 48 8B 54 D8 ? 8B 42 ? C1 E8 ? A8 ? 74 ? 48 8B 42 ? 48 83 E0 ? 48 83 78 ? ? 76 ? ? ? ? 48 83 C4 ? 5B C3 48 8D 05 ? ? ? ? 48 83 C4 ? 5B C3 ? ? ? ? 48 89 5C 24",
-   "bytes": "40 53 48 83 EC 20 8B 05 54 66 5B 01 C1 E8 05 49 63 D8 A8 01 74 79 48 8B",
+   "bytes": "40 53 48 83 EC 20 8B 05 64 65 5B 01 C1 E8 05 49 63 D8 A8 01 74 79 48 8B",
    "pattern_synth": "40 53 48 83 EC 20 8B 05 ? ? ? ? C1 E8 ? ? ? ? A8 01 74 79 48 8B 05 8B B9 5B",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16510064
+   "match_rva": 16510304
   },
   {
    "name": "GetTournamentTeamTagByIndex",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458961376,
-   "rva": 16510432,
+   "va": 6458961616,
+   "rva": 16510672,
    "pattern": "40 53 48 83 EC ? 8B 05 ? ? ? ? C1 E8 ? 49 63 D8 A8 ? 74 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 00 74 ? FF 15 ? ? ? ? 85 C0 75 ? 85 DB 78 ? 3B 1D ? ? ? ? 7D ? 48 8B 05 ? ? ? ? 48 8B 44 D8",
-   "bytes": "40 53 48 83 EC 20 8B 05 E4 64 5B 01 C1 E8 05 49 63 D8 A8 01 74 75 48 8B",
+   "bytes": "40 53 48 83 EC 20 8B 05 F4 63 5B 01 C1 E8 05 49 63 D8 A8 01 74 75 48 8B",
    "pattern_synth": "40 53 48 83 EC 20 8B 05 ? ? ? ? C1 E8 ? ? ? ? A8 01 74 75 48 8B",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16510432
+   "match_rva": 16510672
   },
   {
    "name": "GetTournamentTeamFlagByIndex",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458960624,
-   "rva": 16509680,
+   "va": 6458960864,
+   "rva": 16509920,
    "pattern": "40 53 48 83 EC ? 8B 05 ? ? ? ? C1 E8 ? 49 63 D8 A8 ? 74 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 00 74 ? FF 15 ? ? ? ? 85 C0 75 ? 85 DB 78 ? 3B 1D ? ? ? ? 7D ? 48 8B 05 ? ? ? ? 48 8B 54 D8 ? 8B 42 ? ? ? A8",
-   "bytes": "40 53 48 83 EC 20 8B 05 D4 67 5B 01 C1 E8 05 49 63 D8 A8 01 74 78 48 8B",
+   "bytes": "40 53 48 83 EC 20 8B 05 E4 66 5B 01 C1 E8 05 49 63 D8 A8 01 74 78 48 8B",
    "pattern_synth": "40 53 48 83 EC 20 8B 05 ? ? ? ? C1 E8 ? ? ? ? A8 01 74 78 48 8B",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16509680
+   "match_rva": 16509920
   },
   {
    "name": "GetTournamentTeamNameByID",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458960784,
-   "rva": 16509840,
+   "va": 6458961024,
+   "rva": 16510080,
    "pattern": "48 89 5C 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? 41 8B F8 A8 ? 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 75 ? 48 63 05 ? ? ? ? 85 C0 7E ? 4C 8B 15 ? ? ? ? 4C 8B C8 48 8B CB 49 8D 52 ? 66 0F 1F 44 00 ? ? ? ? 41 8B 40 ? C1 E8",
-   "bytes": "48 89 5C 24 08 57 48 83 EC 20 8B 05 30 67 5B 01 33 DB C1 E8 05 41 8B F8",
+   "bytes": "48 89 5C 24 08 57 48 83 EC 20 8B 05 40 66 5B 01 33 DB C1 E8 05 41 8B F8",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? A8 01 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85",
    "prototype": "",
    "aliases": [
     "GetTournamentTeamNameById"
    ],
    "matches": 1,
-   "match_rva": 16509840
+   "match_rva": 16510080
   },
   {
    "name": "GetTournamentTeamTagByID",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458961168,
-   "rva": 16510224,
+   "va": 6458961408,
+   "rva": 16510464,
    "pattern": "48 89 5C 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? 41 8B F8 A8 ? 74",
-   "bytes": "48 89 5C 24 08 57 48 83 EC 20 8B 05 B0 65 5B 01 33 DB C1 E8 05 41 8B F8",
+   "bytes": "48 89 5C 24 08 57 48 83 EC 20 8B 05 C0 64 5B 01 33 DB C1 E8 05 41 8B F8",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? A8 01 74 76",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16510224
+   "match_rva": 16510464
   },
   {
    "name": "GetTournamentTeamFlagByID",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458960400,
-   "rva": 16509456,
+   "va": 6458960640,
+   "rva": 16509696,
    "pattern": "48 89 5C 24 ? 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? 41 8B F8 A8 ? 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 75 ? 48 63 05 ? ? ? ? 85 C0 7E ? 4C 8B 15 ? ? ? ? 4C 8B C8 48 8B CB 49 8D 52 ? 66 0F 1F 44 00 ? ? ? ? 41 8B 40 ? ? ? A8",
-   "bytes": "48 89 5C 24 08 57 48 83 EC 20 8B 05 B0 68 5B 01 33 DB C1 E8 05 41 8B F8",
+   "bytes": "48 89 5C 24 08 57 48 83 EC 20 8B 05 C0 67 5B 01 33 DB C1 E8 05 41 8B F8",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? A8 01 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85",
    "prototype": "",
    "aliases": [
     "GetTournamentTeamFlagById"
    ],
    "matches": 1,
-   "match_rva": 16509456
+   "match_rva": 16509696
   },
   {
    "name": "GetTournamentStageCount",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458960048,
-   "rva": 16509104,
+   "va": 6458960288,
+   "rva": 16509344,
    "pattern": "40 53 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 ? A8 ? 74 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 74 ? FF 15 ? ? ? ? 85 C0 0F 44 1D ? ? ? ? 8B C3 48 83 C4 ? 5B C3 40 53",
-   "bytes": "40 53 48 83 EC 20 8B 05 14 6A 5B 01 33 DB C1 E8 05 A8 01 74 43 48 8B 05",
+   "bytes": "40 53 48 83 EC 20 8B 05 24 69 5B 01 33 DB C1 E8 05 A8 01 74 43 48 8B 05",
    "pattern_synth": "40 53 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? 43 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 10 D1 E8 A8",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16509104
+   "match_rva": 16509344
   },
   {
    "name": "GetTournamentStageNameByIndex",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458960144,
-   "rva": 16509200,
+   "va": 6458960384,
+   "rva": 16509440,
    "pattern": "40 53 48 83 EC ? 8B 05 ? ? ? ? C1 E8 ? 49 63 D8 A8 ? 74 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85 C0 48 0F 45 C8 8B 41 ? ? ? A8 ? 74 ? 48 8B 49 ? 48 83 E1 ? 48 83 79 ? ? 76 ? ? ? ? ? ? 00 74 ? FF 15 ? ? ? ? 85 C0 75 ? 85 DB 78 ? 3B 1D ? ? ? ? 7D ? 48 8B 05 ? ? ? ? 48 8B 54 D8 ? 8B 42 ? C1 E8 ? A8 ? 74 ? 48 8B 42 ? 48 83 E0 ? 48 83 78 ? ? 76 ? ? ? ? 48 83 C4 ? 5B C3 48 8D 05 ? ? ? ? 48 83 C4 ? 5B C3 ? ? ? ? 40 53",
-   "bytes": "40 53 48 83 EC 20 8B 05 B4 69 5B 01 C1 E8 05 49 63 D8 A8 01 74 79 48 8B",
+   "bytes": "40 53 48 83 EC 20 8B 05 C4 68 5B 01 C1 E8 05 49 63 D8 A8 01 74 79 48 8B",
    "pattern_synth": "40 53 48 83 EC 20 8B 05 ? ? ? ? C1 E8 ? ? ? ? A8 01 74 79 48 8B 05 EB BC 5B",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16509200
+   "match_rva": 16509440
   },
   {
    "name": "GetDirectChallengeCode",
@@ -4737,7 +4737,7 @@
    "va": 6458821744,
    "rva": 16370800,
    "pattern": "48 83 EC ? F7 05",
-   "bytes": "48 83 EC 28 F7 05 82 BC 2A 01 FF FF FF 3F 75 05 E8 DB 80 02 00 48 8B 05",
+   "bytes": "48 83 EC 28 F7 05 82 BC 2A 01 FF FF FF 3F 75 05 E8 CB 81 02 00 48 8B 05",
    "pattern_synth": "48 83 EC 28 F7 05 62 E9 ? ? ? ? FF 3F 75 05",
    "prototype": "",
    "aliases": [],
@@ -4765,7 +4765,7 @@
    "va": 6458793808,
    "rva": 16342864,
    "pattern": "48 83 EC ? E8 ? ? ? ? 48 8B 05",
-   "bytes": "48 83 EC 28 E8 07 EE 02 00 48 8B 05 A4 29 2B 01 0F BA E0 1E 73 0C 48 8D",
+   "bytes": "48 83 EC 28 E8 F7 EE 02 00 48 8B 05 A4 29 2B 01 0F BA E0 1E 73 0C 48 8D",
    "pattern_synth": "48 83 EC 28 E8 ? ? ? ? 48 8B 05 ? ? ? ?",
    "prototype": "",
    "aliases": [],
@@ -4776,43 +4776,43 @@
    "name": "ValidateDirectChallengeCode",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459240944,
-   "rva": 16790000,
+   "va": 6459241184,
+   "rva": 16790240,
    "pattern": "40 53 57 48 83 EC 48 49 8B F8",
-   "bytes": "40 53 57 48 83 EC 48 49 8B F8 48 8B DA 48 85 D2 74 39 48 8D 15 F7 CD FF",
+   "bytes": "40 53 57 48 83 EC 48 49 8B F8 48 8B DA 48 85 D2 74 39 48 8D 15 07 CD FF",
    "pattern_synth": "40 53 57 48 83 EC 48 49 8B F8 48 8B DA 48 85 D2",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16790000
+   "match_rva": 16790240
   },
   {
    "name": "GetRotatingOfficialMapGroupCurrentState",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458937712,
-   "rva": 16486768,
+   "va": 6458937952,
+   "rva": 16487008,
    "pattern": "48 81 EC ? ? ? ? 48 8B CA 48 8D 15",
-   "bytes": "48 81 EC 38 04 00 00 48 8B CA 48 8D 15 BF C5 BF 00 E8 6A 1A A5 00 85 C0",
+   "bytes": "48 81 EC 38 04 00 00 48 8B CA 48 8D 15 CF C4 BF 00 E8 6A 1A A5 00 85 C0",
    "pattern_synth": "48 81 EC 38 04 00 00 48 8B CA 48 8D 15 9F CF BF",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16486768
+   "match_rva": 16487008
   },
   {
    "name": "GetBonePosition",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465403173,
-   "rva": 22952229,
+   "va": 6465403413,
+   "rva": 22952469,
    "pattern": "48 89 6C 24 ? 48 89 74 24 ? 48 89 7C 24 ? 41 56 48 83 EC ? 4D 8B F1 49 8B E8",
    "bytes": "48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 4D 8B F1",
    "pattern_synth": "48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 4D 8B F1",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 22952229
+   "match_rva": 22952469
   },
   {
    "name": "ValidateInput",
@@ -4835,10 +4835,10 @@
    "name": "GetEntityIndexFromController",
    "module": "client.dll",
    "resolve": "rel32",
-   "va": 6465392448,
-   "rva": 22941504,
+   "va": 6465392688,
+   "rva": 22941744,
    "pattern": "E8 ? ? ? ? 8B 8D ? ? ? ? 8D 51",
-   "bytes": "48 83 EC 08 4C 8B 0D 65 36 13 01 4C 8B DA 48 8B 49 10 49 83 C1 10 48 85",
+   "bytes": "48 83 EC 08 4C 8B 0D 75 35 13 01 4C 8B DA 48 8B 49 10 49 83 C1 10 48 85",
    "pattern_synth": "48 83 EC 08 4C 8B 0D ? ? ? ? 4C 8B DA 48 8B",
    "prototype": "",
    "aliases": [
@@ -5034,15 +5034,15 @@
    "name": "CCommand_Tokenize",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6446664144,
-   "rva": 4213200,
+   "va": 6446664240,
+   "rva": 4213296,
    "pattern": "48 89 6C 24 20 4C 89 44 24 18 56 57 41 54 41 56 41 57 48 83 EC 70 48 8B F2 49 8B E8 8B 51 08 4C",
    "bytes": "48 89 6C 24 20 4C 89 44 24 18 56 57 41 54 41 56 41 57 48 83 EC 70 48 8B",
    "pattern_synth": "48 89 6C 24 20 4C 89 44 24 18 56 57 41 54 41 56",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 4213200
+   "match_rva": 4213296
   },
   {
    "name": "CGameClient_ClientCommand",
@@ -5064,8 +5064,8 @@
    "name": "CGameEventSystem_PostEventAbstract",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6444637888,
-   "rva": 2186944,
+   "va": 6444637984,
+   "rva": 2187040,
    "pattern": "48 89 5C 24 10 48 89 74 24 18 55 57 41 54 41 56 41 57 48 8D 6C 24 F1",
    "bytes": "48 89 5C 24 10 48 89 74 24 18 55 57 41 54 41 56 41 57 48 8D 6C 24 F1 48",
    "pattern_synth": "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D 6C 24 F1 48 81 EC",
@@ -5074,7 +5074,7 @@
     "PostEventAbstract"
    ],
    "matches": 1,
-   "match_rva": 2186944
+   "match_rva": 2187040
   },
   {
    "name": "CHLTVClient_SendSnapshot",
@@ -5112,8 +5112,8 @@
    "name": "CHostStateMgr_HostStateRequest_Start",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6444650368,
-   "rva": 2199424,
+   "va": 6444650464,
+   "rva": 2199520,
    "pattern": "40 53 48 83 EC 40 8B 01 48 8B D9 C6 41 18 01 83 F8 02 74 07 83 F8 04 75 21 EB 0D 8B 49 20 83 E9 06 74 17 83 F9 01 74 12",
    "bytes": "40 53 48 83 EC 40 8B 01 48 8B D9 C6 41 18 01 83 F8 02 74 07 83 F8 04 75",
    "pattern_synth": "40 53 48 83 EC 40 8B 01 48 8B D9 C6 41 18 01 83",
@@ -5122,7 +5122,7 @@
     "HostStateRequest_Start"
    ],
    "matches": 1,
-   "match_rva": 2199424
+   "match_rva": 2199520
   },
   {
    "name": "CInputService_ProcessConVar",
@@ -5266,17 +5266,17 @@
    "name": "Cvar_RegisterConCommand",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6446662960,
-   "rva": 4212016,
+   "va": 6446663056,
+   "rva": 4212112,
    "pattern": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 ? ? ? ? 48 8B D9 65 48",
-   "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 79",
+   "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 19",
    "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 39",
    "prototype": "_QWORD *__fastcall Cvar_RegisterConCommand(_QWORD *a1, __int64 a2, __int128 *a3, __int64 a4, __int64 a5, __int128 *a6)",
    "aliases": [
     "Engine_RegisterConCommand"
    ],
    "matches": 1,
-   "match_rva": 4212016
+   "match_rva": 4212112
   },
   {
    "name": "Cvar_RevertFlaggedCvars_OnSvCheatsChange",
@@ -5296,17 +5296,17 @@
    "name": "DisablePvsAccessor",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6444802738,
-   "rva": 2351794,
+   "va": 6444802834,
+   "rva": 2351890,
    "pattern": "48 8D 0D ? ? ? ? 33 D2 FF 50",
-   "bytes": "48 8D 0D 57 AE 47 00 33 D2 FF 50 30 48 8B CF C7 87 E8 00 00 00 00 00 20",
+   "bytes": "48 8D 0D F7 AD 47 00 33 D2 FF 50 30 48 8B CF C7 87 E8 00 00 00 00 00 20",
    "pattern_synth": "48 8D 0D ? ? ? ? 33 D2 FF 50 30 48 8B CF C7",
    "prototype": "__int64 __fastcall DisablePvsAccessor(_DWORD *a1, __int64 a2, int a3, char a4)",
    "aliases": [
     "CRenderingWorldSession_OnLoopActivate"
    ],
    "matches": 1,
-   "match_rva": 2351794
+   "match_rva": 2351890
   },
   {
    "name": "Engine_Disconnect_main",
@@ -5329,7 +5329,7 @@
    "va": 6442926016,
    "rva": 475072,
    "pattern": "48 83 EC ? E8 ? ? ? ? 84 C0 74 ? 48 8D 05 ? ? ? ? 48 83 C4 ? C3 48 8B 0D ? ? ? ? 48 85 C9 74 ? 83 B9 ? ? ? ? ? 7C ? 48 8B 89 ? ? ? ? 48 8D 05 ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 ? C3 48 8D 05 ? ? ? ? 48 83 C4 ? C3 ? ? ? ? ? ? ? ? ? ? ? ? 48 83 EC",
-   "bytes": "48 83 EC 28 E8 77 8B 3A 00 84 C0 74 0C 48 8D 05 0C DA 55 00 48 83 C4 28",
+   "bytes": "48 83 EC 28 E8 D7 8B 3A 00 84 C0 74 0C 48 8D 05 0C DA 55 00 48 83 C4 28",
    "pattern_synth": "48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D 05 ? ? ? ? 48 83 C4 28 C3 48 8B 0D ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B",
    "prototype": "",
    "aliases": [
@@ -5345,7 +5345,7 @@
    "va": 6442926112,
    "rva": 475168,
    "pattern": "48 83 EC 28 E8 ? ? ? ? 84 C0 74 ? 48 8D 05 ? ? ? ? 48 83 C4 28 C3 48 8B 0D ? ? ? ? 48 85 C9 74 ? 83 B9 ? ? ? ? 02 7C ? 48 8B 89 ? ? ? ? 48 8D 05 ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 28 C3 48 8D 05 ? ? ? ? 48 83 C4 28 C3 CC CC CC CC CC CC CC CC CC CC CC CC 48 8B 0D",
-   "bytes": "48 83 EC 28 E8 17 8B 3A 00 84 C0 74 0C 48 8D 05 DC D8 55 00 48 83 C4 28",
+   "bytes": "48 83 EC 28 E8 77 8B 3A 00 84 C0 74 0C 48 8D 05 DC D8 55 00 48 83 C4 28",
    "pattern_synth": "48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D 05 ? ? ? ? 48 83 C4 28 C3 48 8B 0D ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B",
    "prototype": "",
    "aliases": [
@@ -5358,15 +5358,15 @@
    "name": "Engine_HostStateMgr_QueueNewRequest",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6444659008,
-   "rva": 2208064,
+   "va": 6444659104,
+   "rva": 2208160,
    "pattern": "48 89 6C 24 18 48 89 7C 24 20 41 56 48 83 EC 30 48 8B EA 48 8B F9 8B 0D ? ? ? ? BA 02 00 00",
    "bytes": "48 89 6C 24 18 48 89 7C 24 20 41 56 48 83 EC 30 48 8B EA 48 8B F9 8B 0D",
    "pattern_synth": "48 89 6C 24 18 48 89 7C 24 20 41 56 48 83 EC 30 48 8B EA 48",
    "prototype": "__int64 __fastcall Engine_HostStateMgr_QueueNewRequest(__int64 a1, __int64 a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 2208064
+   "match_rva": 2208160
   },
   {
    "name": "Engine_IsConnected",
@@ -5460,17 +5460,17 @@
    "name": "Engine_RegisterConCommand",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6446662960,
-   "rva": 4212016,
+   "va": 6446663056,
+   "rva": 4212112,
    "pattern": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15",
-   "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 79",
+   "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 19",
    "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 60 44 8B 15 39",
    "prototype": "_QWORD *__fastcall Engine_RegisterConCommand(_QWORD *a1, __int64 a2, __int128 *a3, __int64 a4, __int64 a5, __int128 *a6)",
    "aliases": [
     "Cvar_RegisterConCommand"
    ],
    "matches": 1,
-   "match_rva": 4212016
+   "match_rva": 4212112
   },
   {
    "name": "GetFreeClient",
@@ -5506,29 +5506,29 @@
    "name": "Host_FilterTime",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6444618528,
-   "rva": 2167584,
+   "va": 6444618624,
+   "rva": 2167680,
    "pattern": "48 89 5C 24 10 48 89 74 24 18 48 89 4C 24 08 57 48 81 EC A0 00 00 00 48 8B BC 24 D0 00 00 00",
    "bytes": "48 89 5C 24 10 48 89 74 24 18 48 89 4C 24 08 57 48 81 EC A0 00 00 00 48",
    "pattern_synth": "48 89 5C 24 10 48 89 74 24 18 48 89 4C 24 08 57 48 81 EC A0",
    "prototype": "bool __fastcall Host_FilterTime(__int64 a1, float *a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 2167584
+   "match_rva": 2167680
   },
   {
    "name": "HostStateRequest",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6444658592,
-   "rva": 2207648,
+   "va": 6444658688,
+   "rva": 2207744,
    "pattern": "48 89 74 24 ? 57 48 83 EC ? 33 F6 48 8B FA 48 39 35",
-   "bytes": "48 89 74 24 10 57 48 83 EC 30 33 F6 48 8B FA 48 39 35 2A E0 49 00 74 67",
+   "bytes": "48 89 74 24 10 57 48 83 EC 30 33 F6 48 8B FA 48 39 35 CA DF 49 00 74 67",
    "pattern_synth": "48 89 74 24 10 57 48 83 EC 30 33 F6 48 8B FA 48",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 2207648
+   "match_rva": 2207744
   },
   {
    "name": "IsHearingClient",
@@ -5562,15 +5562,15 @@
    "name": "pBuildNumber",
    "module": "engine2.dll",
    "resolve": "riprel",
-   "va": 6449474844,
-   "rva": 7023900,
+   "va": 6449474840,
+   "rva": 7023896,
    "pattern": "89 05 ? ? ? ? 48 8D 0D ? ? ? ? FF 15 ? ? ? ? 48 8B 0D",
    "bytes": null,
    "pattern_synth": "89 05 ? ? ? ? 48 8D 0D ? ? ? ? FF 15 ? ? ? ? 48 8B 0D",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 2122100
+   "match_rva": 2122196
   },
   {
    "name": "pNetworkGameClient",
@@ -5598,7 +5598,7 @@
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 2163151
+   "match_rva": 2163247
   },
   {
    "name": "pWindowWidth",
@@ -5612,7 +5612,7 @@
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 2163143
+   "match_rva": 2163239
   },
   {
    "name": "ReplyConnection",
@@ -7483,7 +7483,7 @@
    "va": 6442926016,
    "rva": 475072,
    "pattern": "48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D ? ? ? ? ? 48 83 C4 28 C3 48 8B ? ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B 89 10 02 00 00 48 8D ? ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 28 C3 48 8D ? ? ? ? ? 48 83 C4 28 C3",
-   "bytes": "48 83 EC 28 E8 77 8B 3A 00 84 C0 74 0C 48 8D 05 0C DA 55 00 48 83 C4 28",
+   "bytes": "48 83 EC 28 E8 D7 8B 3A 00 84 C0 74 0C 48 8D 05 0C DA 55 00 48 83 C4 28",
    "pattern_synth": "48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D 05 ? ? ? ? 48 83 C4 28 C3 48 8B 0D ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B",
    "prototype": "const char *GetLevelName()",
    "aliases": [
@@ -7499,7 +7499,7 @@
    "va": 6442926112,
    "rva": 475168,
    "pattern": "48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D ? ? ? ? ? 48 83 C4 28 C3 48 8B ? ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B 89 18 02 00 00 48 8D ? ? ? ? ? 48 85 C9 48 0F 45 C1 48 83 C4 28 C3 48 8D ? ? ? ? ? 48 83 C4 28 C3",
-   "bytes": "48 83 EC 28 E8 17 8B 3A 00 84 C0 74 0C 48 8D 05 DC D8 55 00 48 83 C4 28",
+   "bytes": "48 83 EC 28 E8 77 8B 3A 00 84 C0 74 0C 48 8D 05 DC D8 55 00 48 83 C4 28",
    "pattern_synth": "48 83 EC 28 E8 ? ? ? ? 84 C0 74 0C 48 8D 05 ? ? ? ? 48 83 C4 28 C3 48 8B 0D ? ? ? ? 48 85 C9 74 23 83 B9 30 02 00 00 02 7C 1A 48 8B",
    "prototype": "const char *GetLevelNameShort()",
    "aliases": [
@@ -7545,10 +7545,10 @@
    "name": "CreateSharedObjectSubclassEconItem",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460138528,
-   "rva": 17687584,
+   "va": 6460138768,
+   "rva": 17687824,
    "pattern": "48 83 EC ? B9 ? ? ? ? E8 ? ? ? ? 48 85 C0 74 ? 48 8D 0D ? ? ? ? C7 40",
-   "bytes": "48 83 EC 28 B9 48 00 00 00 E8 A2 EB B4 FF 48 85 C0 74 3E 48 8D 0D 9E 18",
+   "bytes": "48 83 EC 28 B9 48 00 00 00 E8 B2 EA B4 FF 48 85 C0 74 3E 48 8D 0D AE 17",
    "pattern_synth": "48 83 EC 28 B9 48 00 00 00 E8 ? ? ? ? 48 85",
    "prototype": "__int64 CreateSharedObjectSubclassEconItem()",
    "aliases": [
@@ -7556,14 +7556,14 @@
     "CreateSOSubclassEconItem"
    ],
    "matches": 1,
-   "match_rva": 17687584
+   "match_rva": 17687824
   },
   {
    "name": "CEconItemSchema_GetAttributeDefinitionInterface",
    "module": "client.dll",
    "resolve": "rel32",
-   "va": 6460475632,
-   "rva": 18024688,
+   "va": 6460475872,
+   "rva": 18024928,
    "pattern": "E8 ? ? ? ? 48 85 C0 74 ? E8 ? ? ? ? 0F B7 14 3B 48 8B C8 E8 ? ? ? ? 0F B6 48",
    "bytes": "85 D2 78 17 3B 91 50 01 00 00 7D 0F 48 8B 81 58 01 00 00 48 63 D2 48 8B",
    "pattern_synth": "85 D2 78 17 3B 91 50 01 00 00 7D 0F 48 8B 81 58",
@@ -7572,7 +7572,7 @@
     "GetAttributeDefinitionInterface"
    ],
    "matches": 1,
-   "match_rva": 17268815
+   "match_rva": 17269055
   },
   {
    "name": "IGameEvent_GetName",
@@ -7676,15 +7676,15 @@
    "name": "C_EconItemView_GetStaticData",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460875696,
-   "rva": 18424752,
+   "va": 6460875936,
+   "rva": 18424992,
    "pattern": "40 56 48 83 EC ? 48 89 5C 24 ? 48 8B F1 48 8B 1D ? ? ? ? 48 85 DB 75 ? B9 ? ? ? ? 48 89 7C 24 ? E8 ? ? ? ? 33 FF 48 8B D8 48 85 C0 74 ? 48 8D 05 ? ? ? ? 48 89 7B ? B9 ? ? ? ? 48 89 03 E8 ? ? ? ? 48 85 C0 74 ? 48 8B C8 E8 ? ? ? ? 48 8B F8 48 8D 05 ? ? ? ? 48 89 7B ? 48 89 03 EB ? 48 8B DF 48 8B 7C 24 ? 48 89 1D ? ? ? ? 48 8B 4B ? 48 8B 5C 24 ? 48 85 C9 75",
-   "bytes": "40 56 48 83 EC 20 48 89 5C 24 30 48 8B F1 48 8B 1D 13 BA 45 01 48 85 DB",
+   "bytes": "40 56 48 83 EC 20 48 89 5C 24 30 48 8B F1 48 8B 1D 23 B9 45 01 48 85 DB",
    "pattern_synth": "40 56 48 83 EC 20 48 89 5C 24 30 48 8B F1 48 8B 1D 73 05 46",
    "prototype": "__int64 __fastcall C_EconItemView_GetStaticData(__int64 a1)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 18424752
+   "match_rva": 18424992
   },
   {
    "name": "C_BaseEntity_GetBoneIdByName",
@@ -7707,15 +7707,15 @@
    "name": "C_EconItemView_GetBasePlayerWeaponVData",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458924704,
-   "rva": 16473760,
+   "va": 6458924944,
+   "rva": 16474000,
    "pattern": "48 81 EC 08 01 00 00 48 8B 05 ?? ?? ?? ?? 48 85 C0 75 0D B8 FF FF FF FF 48 81 C4 08 01 00 00 C3 48 89 9C 24 10 01 00 00",
-   "bytes": "48 81 EC 08 01 00 00 48 8B 05 9A F8 5B 01 48 85 C0 75 0D B8 FF FF FF FF",
+   "bytes": "48 81 EC 08 01 00 00 48 8B 05 AA F7 5B 01 48 85 C0 75 0D B8 FF FF FF FF",
    "pattern_synth": "48 81 EC 38 01 00 00 48 85 C9 75 0A 33 C0 48 81 C4 38 01 00 00 C3 48 89",
    "prototype": "__int64 __fastcall C_EconItemView_GetBasePlayerWeaponVData(__int64 a1)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16473760
+   "match_rva": 16474000
   },
   {
    "name": "get_spread",
@@ -7738,10 +7738,10 @@
    "name": "SetLocalPlayerReady",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459188208,
-   "rva": 16737264,
+   "va": 6459188448,
+   "rva": 16737504,
    "pattern": "40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF",
-   "bytes": "40 53 48 83 EC 20 48 8B DA 48 8D 15 58 10 D0 00 48 8B CB FF 15 E7 95 AB",
+   "bytes": "40 53 48 83 EC 20 48 8B DA 48 8D 15 68 0F D0 00 48 8B CB FF 15 F7 94 AB",
    "pattern_synth": "40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF",
    "prototype": "char __fastcall SetLocalPlayerReady(__int64 a1, __int64 a2)",
    "aliases": [
@@ -7749,7 +7749,7 @@
     "SetPlayerReady"
    ],
    "matches": 1,
-   "match_rva": 16737264
+   "match_rva": 16737504
   },
   {
    "name": "ScreenTransform",
@@ -7769,8 +7769,8 @@
    "name": "C_CSWeaponBase_UpdateCompositeMaterial",
    "module": "client.dll",
    "resolve": "rel32",
-   "va": 6464376816,
-   "rva": 21925872,
+   "va": 6464377056,
+   "rva": 21926112,
    "pattern": "E8 ? ? ? ? 48 8D 8B ? ? ? ? 48 89 BC 24",
    "bytes": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 56 41 57 48 83 EC 20",
    "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 56 41 57 48 83 EC 20 44 0F B6 F2",
@@ -7785,10 +7785,10 @@
    "name": "GetCUserCmdTick",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465392448,
-   "rva": 22941504,
+   "va": 6465392688,
+   "rva": 22941744,
    "pattern": "48 83 EC ? 4C 8B 0D ? ? ? ? 4C 8B DA",
-   "bytes": "48 83 EC 08 4C 8B 0D 65 36 13 01 4C 8B DA 48 8B 49 10 49 83 C1 10 48 85",
+   "bytes": "48 83 EC 08 4C 8B 0D 75 35 13 01 4C 8B DA 48 8B 49 10 49 83 C1 10 48 85",
    "pattern_synth": "48 83 EC 08 4C 8B 0D ? ? ? ? 4C 8B DA 48 8B",
    "prototype": "int *__fastcall GetCUserCmdTick(__int64 a1, int *a2)",
    "aliases": [
@@ -7798,7 +7798,7 @@
     "WeaponGetEntityIndex"
    ],
    "matches": 1,
-   "match_rva": 22941504
+   "match_rva": 22941744
   },
   {
    "name": "GetCUserCmdArray",
@@ -7864,8 +7864,8 @@
    "name": "CEconItem_SerializeToProtoBufItem",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460774240,
-   "rva": 18323296,
+   "va": 6460774480,
+   "rva": 18323536,
    "pattern": "40 55 56 48 83 EC ? 48 8B 41 ? 48 8B F2",
    "bytes": "40 55 56 48 83 EC 38 48 8B 41 10 48 8B F2 83 4A 10 08 48 8B E9 8B 52 10",
    "pattern_synth": "40 55 56 48 83 EC 38 48 8B 41 10 48 8B F2 83 4A",
@@ -7874,7 +7874,7 @@
     "SerializeToProtoBufItem"
    ],
    "matches": 1,
-   "match_rva": 18323296
+   "match_rva": 18323536
   },
   {
    "name": "C_BaseEntity_GetHitBoxSet",
@@ -7978,8 +7978,8 @@
    "name": "draw_flash_effect",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6461181840,
-   "rva": 18730896,
+   "va": 6461182080,
+   "rva": 18731136,
    "pattern": "85 D2 0F 88 ?? ?? ?? ?? 48 89 4C 24 ?? 55 56",
    "bytes": "85 D2 0F 88 5F 04 00 00 48 89 4C 24 08 55 56 41 55 41 56 41 57 48 8D AC",
    "pattern_synth": "85 D2 0F 88 ? ? ? ? 48 89 4C 24 08 55 56 41",
@@ -7988,14 +7988,14 @@
     "DrawFlashEffect"
    ],
    "matches": 1,
-   "match_rva": 18730896
+   "match_rva": 18731136
   },
   {
    "name": "draw_legs",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6461171904,
-   "rva": 18720960,
+   "va": 6461172144,
+   "rva": 18721200,
    "pattern": "4C 8B DC 55 53 56 57 41 56 49 8D AB ?? FB FF FF",
    "bytes": "4C 8B DC 55 53 56 57 41 56 49 8D AB 78 FB FF FF 48 81 EC 60 05 00 00 8B",
    "pattern_synth": "4C 8B DC 55 53 56 57 41 56 49 8D AB 78 FB FF FF",
@@ -8005,7 +8005,7 @@
     "FirstPersonLegs"
    ],
    "matches": 1,
-   "match_rva": 18720960
+   "match_rva": 18721200
   },
   {
    "name": "draw_overhead",
@@ -8090,8 +8090,8 @@
    "name": "engine_client_cmd",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6445860912,
-   "rva": 3409968,
+   "va": 6445861008,
+   "rva": 3410064,
    "pattern": "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC D0 00 00 00 0F 29 70 D8",
    "bytes": "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC D0",
    "pattern_synth": "48 8B C4 48 89 58 08 48 89 68 10 48 89 70 18 57 41 56 41 57 48 81 EC D0",
@@ -8100,7 +8100,7 @@
     "EngineClientCmd"
    ],
    "matches": 1,
-   "match_rva": 3409968
+   "match_rva": 3410064
   },
   {
    "name": "entity_list",
@@ -8176,7 +8176,7 @@
     "pFrameInputRingIndex"
    ],
    "matches": 1,
-   "match_rva": 2259315
+   "match_rva": 2259411
   },
   {
    "name": "game_entity_system",
@@ -8298,7 +8298,7 @@
    "va": 6453570496,
    "rva": 11119552,
    "pattern": "E8 ?? ?? ?? ?? 8B 85 2C 85 01 00",
-   "bytes": "48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 B8 98 42 00 00 E8 E5",
+   "bytes": "48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 B8 98 42 00 00 E8 D5",
    "pattern_synth": "48 89 4C 24 08 55 53 56 57 41 54 41 55 41 56 41 57 B8 98 42",
    "prototype": "",
    "aliases": [
@@ -8314,7 +8314,7 @@
    "va": 6453568208,
    "rva": 11117264,
    "pattern": "E8 ?? ?? ?? ?? 40 84 ED 74 17",
-   "bytes": "40 55 56 57 41 54 41 55 41 56 41 57 B8 F0 10 00 00 E8 DA 1A F6 00 48 2B",
+   "bytes": "40 55 56 57 41 54 41 55 41 56 41 57 B8 F0 10 00 00 E8 CA 1B F6 00 48 2B",
    "pattern_synth": "40 55 56 57 41 54 41 55 41 56 41 57 B8 F0 10 00",
    "prototype": "",
    "aliases": [
@@ -8362,8 +8362,8 @@
    "name": "get_bone_index",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6467042640,
-   "rva": 24591696,
+   "va": 6467042880,
+   "rva": 24591936,
    "pattern": "44 8B 42 ?? 48 8B 12 E9",
    "bytes": "44 8B 42 08 48 8B 12 E9 14 00 00 00 CC CC CC CC 8B 52 34 48 81 C1 30 01",
    "pattern_synth": "44 8B 42 08 48 8B 12 E9 ? ? ? ? CC CC CC CC",
@@ -8372,7 +8372,7 @@
     "GetBoneIndex"
    ],
    "matches": 1,
-   "match_rva": 24591696
+   "match_rva": 24591936
   },
   {
    "name": "get_glow_color",
@@ -9138,8 +9138,8 @@
    "name": "prediction_set_state",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465273184,
-   "rva": 22822240,
+   "va": 6465273424,
+   "rva": 22822480,
    "pattern": "8B 81 ?? ?? ?? ?? 84 D2 74 ?? FF C0 89 81 ?? ?? ?? ?? C3 83 E8 01 89 81 ?? ?? ?? ?? 75 ?? 80 B9",
    "bytes": "8B 81 54 0C 00 00 84 D2 74 09 FF C0 89 81 54 0C 00 00 C3 83 E8 01 89 81",
    "pattern_synth": "8B 81 54 0C 00 00 84 D2 74 09 FF C0 89 81 54 0C",
@@ -9148,7 +9148,7 @@
     "SetPredictionState"
    ],
    "matches": 1,
-   "match_rva": 22822240
+   "match_rva": 22822480
   },
   {
    "name": "prediction_setup_move",
@@ -9346,8 +9346,8 @@
    "name": "serialize_move_crc",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6461538448,
-   "rva": 19087504,
+   "va": 6461538688,
+   "rva": 19087744,
    "pattern": "48 89 5C 24 ?? 55 56 57 48 83 EC 30 49 8B C0 48 8B FA 48 8B F1 48 8B 09 F6 C1 03",
    "bytes": "48 89 5C 24 20 55 56 57 48 83 EC 30 49 8B C0 48 8B FA 48 8B F1 48 8B 09",
    "pattern_synth": "48 89 5C 24 20 55 56 57 48 83 EC 30 49 8B C0 48",
@@ -9357,7 +9357,7 @@
     "oSetMessageData"
    ],
    "matches": 1,
-   "match_rva": 19087504
+   "match_rva": 19087744
   },
   {
    "name": "service_read",
@@ -9408,8 +9408,8 @@
    "name": "set_postprocess_vec",
    "module": "engine2.dll",
    "resolve": "rel32",
-   "va": 6444832976,
-   "rva": 2382032,
+   "va": 6444833072,
+   "rva": 2382128,
    "pattern": "E8 ?? ?? ?? ?? 44 0F 28 94 24",
    "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 66 0F 6E CA 49 8B F8 66 0F",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 66 0F 6E CA 49 8B F8 66 0F 70 C9 00 8B F2 48 8B D9 45 33 C9 48 8B C1 66 66 0F 1F 84 00 00 00 00 00",
@@ -9418,7 +9418,7 @@
     "SetPostProcessVector"
    ],
    "matches": 1,
-   "match_rva": 2364041
+   "match_rva": 2364137
   },
   {
    "name": "set_shader_param",
@@ -9526,7 +9526,7 @@
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 20985619
+   "match_rva": 20985859
   },
   {
    "name": "trace_bullet",
@@ -9643,8 +9643,8 @@
    "name": "utl_vector_push",
    "module": "client.dll",
    "resolve": "rel32",
-   "va": 6461539808,
-   "rva": 19088864,
+   "va": 6461540048,
+   "rva": 19089104,
    "pattern": "E8 ?? ?? ?? ?? 4C 8B D0 45 8B 4A 10",
    "bytes": "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 48 8B FA 48 8B 49 10 48 85 C9 74",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 48 8B FA 48 8B 49 10",
@@ -9707,8 +9707,8 @@
    "name": "econ_item_view_set_attribute",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460944640,
-   "rva": 18493696,
+   "va": 6460944880,
+   "rva": 18493936,
    "pattern": "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00",
    "bytes": "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00 E8 1B FC FF FF 48 8B CB",
    "pattern_synth": "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00",
@@ -9718,16 +9718,16 @@
     "EconItemViewSetAttribute"
    ],
    "matches": 1,
-   "match_rva": 18493696
+   "match_rva": 18493936
   },
   {
    "name": "get_invalid_hitbox",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6467069712,
-   "rva": 24618768,
+   "va": 6467069952,
+   "rva": 24619008,
    "pattern": "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D ? ? ? ?",
-   "bytes": "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D BF 33 FB 00 45 33 ED 48 8B E9 4D",
+   "bytes": "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D CF 32 FB 00 45 33 ED 48 8B E9 4D",
    "pattern_synth": "40 55 41 55 41 57 48 83 EC 30 4C 8B 3D 4F 75 FB",
    "prototype": "",
    "aliases": [
@@ -9735,7 +9735,7 @@
     "TraceInitInfo"
    ],
    "matches": 1,
-   "match_rva": 24618768
+   "match_rva": 24619008
   },
   {
    "name": "inventory_destroy",
@@ -9849,38 +9849,38 @@
    "name": "CRenderingWorldSession_OnLoopActivate",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6444802738,
-   "rva": 2351794,
+   "va": 6444802834,
+   "rva": 2351890,
    "pattern": "48 8D 0D ? ? ? ? 33 ? FF 50",
-   "bytes": "48 8D 0D 57 AE 47 00 33 D2 FF 50 30 48 8B CF C7 87 E8 00 00 00 00 00 20",
+   "bytes": "48 8D 0D F7 AD 47 00 33 D2 FF 50 30 48 8B CF C7 87 E8 00 00 00 00 00 20",
    "pattern_synth": "48 8D 0D ? ? ? ? 33 D2 FF 50 30 48 8B CF C7",
    "prototype": "",
    "aliases": [
     "DisablePvsAccessor"
    ],
    "matches": 1,
-   "match_rva": 2351794
+   "match_rva": 2351890
   },
   {
    "name": "protobuf_serialize_to_array",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6461638128,
-   "rva": 19187184,
+   "va": 6461638368,
+   "rva": 19187424,
    "pattern": "48 89 5C 24 18 55 56 57 48 81 EC 90",
-   "bytes": "48 89 5C 24 18 55 56 57 48 81 EC 90 00 00 00 48 8B 05 7A E1 05 01 48 33",
+   "bytes": "48 89 5C 24 18 55 56 57 48 81 EC 90 00 00 00 48 8B 05 8A E0 05 01 48 33",
    "pattern_synth": "48 89 5C 24 18 55 56 57 48 81 EC 90 00 00 00 48",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 19187184
+   "match_rva": 19187424
   },
   {
    "name": "setup_bone_matrices",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6467076316,
-   "rva": 24625372,
+   "va": 6467076556,
+   "rva": 24625612,
    "pattern": "E8 ? ? ? ? 41 0F 10 14 3F",
    "bytes": "E8 5F B5 FF FF 41 0F 10 14 3F 41 0F 10 5C 3F 10 85 C0 79 21 41 0F 10 4C",
    "pattern_synth": "E8 ? ? ? ? 41 0F 10 14 3F 41 0F 10 5C 3F 10",
@@ -9889,7 +9889,7 @@
     "oGetBoneParent"
    ],
    "matches": 1,
-   "match_rva": 24625372
+   "match_rva": 24625612
   },
   {
    "name": "ccsgoinput_store_sample",
@@ -10005,15 +10005,15 @@
    "name": "GetSettingInfo",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458943152,
-   "rva": 16492208,
+   "va": 6458943392,
+   "rva": 16492448,
    "pattern": "40 55 56 57 41 54 41 55 41 56 41 57 48 81 EC ? ? ? ? 48 8D 6C 24 ? 83 7A ? 00",
    "bytes": "40 55 56 57 41 54 41 55 41 56 41 57 48 81 EC B0 00 00 00 48 8D 6C 24 30",
    "pattern_synth": "40 55 56 57 41 54 41 55 41 56 41 57 48 81 EC B0",
    "prototype": "void __fastcall GetSettingInfo(__int64 a1, int *out)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16492208
+   "match_rva": 16492448
   },
   {
    "name": "SetSettingString",
@@ -10033,29 +10033,29 @@
    "name": "GetSettingString",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458944720,
-   "rva": 16493776,
+   "va": 6458944960,
+   "rva": 16494016,
    "pattern": "40 53 48 83 EC ? 48 8D 4C 24 30 E8 ? ? ? ? 48 8B 54 24 40 48 8D 44 24 48 48 85 D2 48 0F 45 C2 48 8B 40 08 48 85 C0",
    "bytes": "40 53 48 83 EC 60 48 8D 4C 24 30 E8 00 B4 00 00 48 8B 54 24 40 48 8D 44",
    "pattern_synth": "40 53 48 83 EC 60 48 8D 4C 24 30 E8 ? ? ? ? 48 8B 54 24",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16493776
+   "match_rva": 16494016
   },
   {
    "name": "CreateSession",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459206016,
-   "rva": 16755072,
+   "va": 6459206256,
+   "rva": 16755312,
    "pattern": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 70 48 8B F9 49 8B D9 48 8B 0D ?? ?? ?? ?? 49 8B E8 4C 8B F2 48 8B 01",
    "bytes": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 70 48 8B F9 49 8B D9",
    "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 70 48 8B F9 49 8B D9",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16755072
+   "match_rva": 16755312
   },
   {
    "name": "StartMatchmaking",
@@ -10089,29 +10089,29 @@
    "name": "UpdateSessionSettings",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459237824,
-   "rva": 16786880,
+   "va": 6459238064,
+   "rva": 16787120,
    "pattern": "48 89 5C 24 08 57 48 83 EC 20 48 8B 0D ?? ?? ?? ?? 48 8B DA 48 8B 01",
-   "bytes": "48 89 5C 24 08 57 48 83 EC 20 48 8B 0D DF 45 79 01 48 8B DA 48 8B 01 FF",
+   "bytes": "48 89 5C 24 08 57 48 83 EC 20 48 8B 0D EF 44 79 01 48 8B DA 48 8B 01 FF",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 48 8B 0D BF 8A 79",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16786880
+   "match_rva": 16787120
   },
   {
    "name": "GetSessionSettings",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459066656,
-   "rva": 16615712,
-   "pattern": "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 0C 3C FB FF",
-   "bytes": "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 0C 3C FB FF 33 DB 48 89",
+   "va": 6459066896,
+   "rva": 16615952,
+   "pattern": "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 1C 3B FB FF 33 DB 48 89 45 F0 4C 8D 05 BF DD D1 00",
+   "bytes": "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 1C 3B FB FF 33 DB 48 89",
    "pattern_synth": "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 ? ? ? ? 33 DB 48 89 45 F0 4C 8D 05 0F 01 D2",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16615712
+   "match_rva": 16615952
   },
   {
    "name": "LaunchTrainingMap",
@@ -10145,52 +10145,52 @@
    "name": "GetMapWaitTimeInSeconds",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458881264,
-   "rva": 16430320,
+   "va": 6458881504,
+   "rva": 16430560,
    "pattern": "48 83 EC ? 49 8B C0 4C 8B D2 48 85 D2 74 ? 48 85 C0 74 ? 48 8D 4C 24 ? 41 B0 ? 48 89 4C 24 ? 4C 8D 4C 24 ? 49 8B CA 48 8B D0 E8 ? ? ? ? 84 C0 74 ? 8B 54 24 ? 4C 8D 4C 24 ? 8B 4C 24 ? 4C 8D 44 24 ? E8 ? ? ? ? 8B 44 24 ? 48 83 C4 ? C3 33 C0 48 83 C4 ? C3 ? ? ? ? 83 3D ? ? ? ? 00",
    "bytes": "48 83 EC 48 49 8B C0 4C 8B D2 48 85 D2 74 46 48 85 C0 74 41 48 8D 4C 24",
    "pattern_synth": "48 83 EC 48 49 8B C0 4C 8B D2 48 85 D2 74 46 48 85 C0 74 41 48 8D 4C 24 58 41 B0 01 48 89 4C 24 20 4C 8D 4C 24 68 49 8B CA 48 8B D0 E8 FF 87 80",
    "prototype": "int __fastcall GetMapWaitTimeInSeconds(__int64 a1, const char *map, const char *mode)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16430320
+   "match_rva": 16430560
   },
   {
    "name": "GetPlayersInQueueForMap",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458921776,
-   "rva": 16470832,
+   "va": 6458922016,
+   "rva": 16471072,
    "pattern": "48 83 EC ? 49 8B C0 4C 8B D2 48 85 D2 74 ? 48 85 C0 74 ? 48 8D 4C 24 ? 41 B0 ? 48 89 4C 24 ? 4C 8D 4C 24 ? 49 8B CA 48 8B D0 E8 ? ? ? ? 84 C0 74 ? 8B 54 24 ? 4C 8D 4C 24 ? 8B 4C 24 ? 4C 8D 44 24 ? E8 ? ? ? ? 8B 44 24 ? 48 83 C4 ? C3 33 C0 48 83 C4 ? C3 ? ? ? ? 48 89 5C 24",
    "bytes": "48 83 EC 48 49 8B C0 4C 8B D2 48 85 D2 74 46 48 85 C0 74 41 48 8D 4C 24",
    "pattern_synth": "48 83 EC 48 49 8B C0 4C 8B D2 48 85 D2 74 46 48 85 C0 74 41 48 8D 4C 24 58 41 B0 01 48 89 4C 24 20 4C 8D 4C 24 68 49 8B CA 48 8B D0 E8 FF EA 7F",
    "prototype": "int __fastcall GetPlayersInQueueForMap(__int64 a1, const char *map, const char *mode)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16470832
+   "match_rva": 16471072
   },
   {
    "name": "IsPartyMember",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459045408,
-   "rva": 16594464,
+   "va": 6459045648,
+   "rva": 16594704,
    "pattern": "48 89 5C 24 08 57 48 83 EC 20 48 85 D2 74 69 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8B F8 48 8B 11 FF 52 78",
-   "bytes": "48 89 5C 24 08 57 48 83 EC 20 48 85 D2 74 69 48 8B CA FF 15 E0 B2 AD 00",
+   "bytes": "48 89 5C 24 08 57 48 83 EC 20 48 85 D2 74 69 48 8B CA FF 15 F0 B1 AD 00",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 48 85 D2 74 69 48",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16594464
+   "match_rva": 16594704
   },
   {
    "name": "KickPlayer",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459188208,
-   "rva": 16737264,
+   "va": 6459188448,
+   "rva": 16737504,
    "pattern": "40 53 48 83 EC 20 48 8B DA 48 8D 15 ?? ?? ?? ?? 48 8B CB FF 15 ?? ?? ?? ?? 85 C0 75 14 BA 02 00",
-   "bytes": "40 53 48 83 EC 20 48 8B DA 48 8D 15 58 10 D0 00 48 8B CB FF 15 E7 95 AB",
+   "bytes": "40 53 48 83 EC 20 48 8B DA 48 8D 15 68 0F D0 00 48 8B CB FF 15 F7 94 AB",
    "pattern_synth": "40 53 48 83 EC 20 48 8B DA 48 8D 15 ? ? ? ? 48 8B CB FF",
    "prototype": "",
    "aliases": [
@@ -10198,37 +10198,37 @@
     "SetPlayerReady"
    ],
    "matches": 1,
-   "match_rva": 16737264
+   "match_rva": 16737504
   },
   {
    "name": "StopMatchmaking",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458959680,
-   "rva": 16508736,
+   "va": 6458959920,
+   "rva": 16508976,
    "pattern": "40 53 48 83 EC 20 48 8B D9 FF 15 ?? ?? ?? ?? 2B 43 1C 8B C8 48 B8 77 BE 9F 1A 2F DD 24 06",
-   "bytes": "40 53 48 83 EC 20 48 8B D9 FF 15 C1 06 AF 00 2B 43 1C 8B C8 48 B8 77 BE",
+   "bytes": "40 53 48 83 EC 20 48 8B D9 FF 15 D1 05 AF 00 2B 43 1C 8B C8 48 B8 77 BE",
    "pattern_synth": "40 53 48 83 EC 20 48 8B D9 FF 15 A9 FA AE 00 2B",
    "prototype": "",
    "aliases": [
     "Matchmaking_GetSearchTime"
    ],
    "matches": 1,
-   "match_rva": 16508736
+   "match_rva": 16508976
   },
   {
    "name": "GetTimeSpentMatchmaking",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458893344,
-   "rva": 16442400,
+   "va": 6458893584,
+   "rva": 16442640,
    "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F9 48 8B F2 B9 1C 00 00 00 FF 15 ?? ?? ?? ??",
    "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F9 48 8B F2 B9 1C 00",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F9 48 8B F2 B9 1C 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16442400
+   "match_rva": 16442640
   },
   {
    "name": "GetHostSteamId",
@@ -10262,15 +10262,15 @@
    "name": "GetReachableDataCenters",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458935056,
-   "rva": 16484112,
+   "va": 6458935296,
+   "rva": 16484352,
    "pattern": "48 89 54 24 10 53 55 56 57 41 54 41 57 48 81 EC 68 02 00 00 48 8B F9 48 8B F2 B9 1C 00 00 00 FF 15 ?? ?? ?? ?? 48 85 C0",
    "bytes": "48 89 54 24 10 53 55 56 57 41 54 41 57 48 81 EC 68 02 00 00 48 8B F9 48",
    "pattern_synth": "48 89 54 24 10 53 55 56 57 41 54 41 57 48 81 EC",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16484112
+   "match_rva": 16484352
   },
   {
    "name": "Engine_RunCommand",
@@ -10487,17 +10487,17 @@
    "name": "CGCClientSystem_GetInstance",
    "module": "client.dll",
    "resolve": "rel32",
-   "va": 6460376592,
-   "rva": 17925648,
+   "va": 6460376832,
+   "rva": 17925888,
    "pattern": "E8 ? ? ? ? 48 8B C8 E8 ? ? ? ? 8B D8 85 C0 74 34 E8",
-   "bytes": "48 8D 05 19 3D 4D 01 C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74",
+   "bytes": "48 8D 05 29 3C 4D 01 C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74",
    "pattern_synth": "48 8D 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B FA 48 8B F1 45 84 C0",
    "prototype": "",
    "aliases": [
     "GetClientSystem"
    ],
    "matches": 1,
-   "match_rva": 17207453
+   "match_rva": 17207693
   },
   {
    "name": "TraceShape_Client_Long",
@@ -10521,15 +10521,15 @@
    "name": "GetPanelAttrStringSetter",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6467313520,
-   "rva": 24862576,
+   "va": 6467313760,
+   "rva": 24862816,
    "pattern": "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 60 49 C7 43 C0 8D 09 00 00 48 8D 05 ? ? ? ? 49 89 43 B8",
    "bytes": "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 60 49 C7 43 C0",
    "pattern_synth": "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 60 49 C7 43 C0 8D 09 00 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 24862576
+   "match_rva": 24862816
   },
   {
    "name": "SpawnNameTagModule",
@@ -10701,15 +10701,15 @@
    "name": "GetMapBspName",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458871040,
-   "rva": 16420096,
+   "va": 6458871280,
+   "rva": 16420336,
    "pattern": "48 8B 0D ? ? ? ? ? ? ? 48 FF A0 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? 48 89 5C 24 ? 57 48 83 EC ? 41 8B D8",
-   "bytes": "48 8B 0D C9 13 5B 01 48 8B 01 48 FF A0 08 02 00 00 CC CC CC CC CC CC CC",
+   "bytes": "48 8B 0D D9 12 5B 01 48 8B 01 48 FF A0 08 02 00 00 CC CC CC CC CC CC CC",
    "pattern_synth": "48 8B 0D ? ? ? ? 48 8B 01 48 FF A0 08 02 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16420096
+   "match_rva": 16420336
   },
   {
    "name": "GetAspectRatio",
@@ -10844,8 +10844,8 @@
    "name": "GetSoCache",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6469432000,
-   "rva": 26981056,
+   "va": 6469432240,
+   "rva": 26981296,
    "pattern": "48 89 5C 24 ? 57 48 83 EC ? 4C 8B 52",
    "bytes": "48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B D9 8B 0A 49 8B F9 44 8B",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 30 4C 8B 52 08 48 8B",
@@ -10854,67 +10854,67 @@
     "FindSOCache"
    ],
    "matches": 1,
-   "match_rva": 26981056
+   "match_rva": 26981296
   },
   {
    "name": "GetTournamentTeamNameById",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458960784,
-   "rva": 16509840,
+   "va": 6458961024,
+   "rva": 16510080,
    "pattern": "48 89 5C 24 08 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 05 41 8B F8 A8 01 0F 84 82 00 00 00 48 8B 05 ? ? ? ? 48",
-   "bytes": "48 89 5C 24 08 57 48 83 EC 20 8B 05 30 67 5B 01 33 DB C1 E8 05 41 8B F8",
+   "bytes": "48 89 5C 24 08 57 48 83 EC 20 8B 05 40 66 5B 01 33 DB C1 E8 05 41 8B F8",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? A8 01 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85",
    "prototype": "",
    "aliases": [
     "GetTournamentTeamNameByID"
    ],
    "matches": 1,
-   "match_rva": 16509840
+   "match_rva": 16510080
   },
   {
    "name": "GetTournamentTeamFlagById",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458960400,
-   "rva": 16509456,
+   "va": 6458960640,
+   "rva": 16509696,
    "pattern": "48 89 5C 24 08 57 48 83 EC ? 8B 05 ? ? ? ? 33 DB C1 E8 05 41 8B F8 A8 01 0F 84 81 00 00 00 48 8B 05 ? ? ? ? 48",
-   "bytes": "48 89 5C 24 08 57 48 83 EC 20 8B 05 B0 68 5B 01 33 DB C1 E8 05 41 8B F8",
+   "bytes": "48 89 5C 24 08 57 48 83 EC 20 8B 05 C0 67 5B 01 33 DB C1 E8 05 41 8B F8",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 8B 05 ? ? ? ? 33 DB C1 E8 ? ? ? ? A8 01 0F 84 ? ? ? ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 48 85",
    "prototype": "",
    "aliases": [
     "GetTournamentTeamFlagByID"
    ],
    "matches": 1,
-   "match_rva": 16509456
+   "match_rva": 16509696
   },
   {
    "name": "IsSessionActive",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459048432,
-   "rva": 16597488,
+   "va": 6459048672,
+   "rva": 16597728,
    "pattern": "48 83 EC ? 48 8B 0D ? ? ? ? ? ? ? FF 50 ? 48 85 C0 0F 95 C0 48 83 C4 ? C3 CC CC CC CC 48 89 5C 24 18 48 89 74 24 20 41 56",
-   "bytes": "48 83 EC 28 48 8B 0D B5 29 7C 01 48 8B 01 FF 50 78 48 85 C0 0F 95 C0 48",
+   "bytes": "48 83 EC 28 48 8B 0D C5 28 7C 01 48 8B 01 FF 50 78 48 85 C0 0F 95 C0 48",
    "pattern_synth": "48 83 EC 28 48 8B 0D ? ? ? ? 48 8B 01 FF 50 78 48 85 C0 0F 95 C0 48 83 C4 28 C3 CC CC CC CC 48 89 5C 24 18 48 89 74",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16597488
+   "match_rva": 16597728
   },
   {
    "name": "GetMatchmakingStatusString",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458893664,
-   "rva": 16442720,
+   "va": 6458893904,
+   "rva": 16442960,
    "pattern": "40 53 48 83 EC 20 8B 15 ?? ?? ?? ?? 48 8B D9 65 48 8B 04 25 58 00 00 00 B9 68 00 00 00 48 8B 04 D0 8B 04 01 39 05 ?? ?? ?? ?? 7F 38",
-   "bytes": "40 53 48 83 EC 20 8B 15 6C A0 7E 01 48 8B D9 65 48 8B 04 25 58 00 00 00",
+   "bytes": "40 53 48 83 EC 20 8B 15 7C 9F 7E 01 48 8B D9 65 48 8B 04 25 58 00 00 00",
    "pattern_synth": "40 53 48 83 EC 20 8B 15 ? ? ? ? 48 8B D9 65 48 8B 04 25 58 00 00 00 B9 68 00 00 00 48 8B 04 D0 8B 04 01 39 05 16 A9",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16442720
+   "match_rva": 16442960
   },
   {
    "name": "ChangeTeammateColor",
@@ -10934,211 +10934,211 @@
    "name": "IsFakePlayer",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459042592,
-   "rva": 16591648,
+   "va": 6459042832,
+   "rva": 16591888,
    "pattern": "48 89 5C 24 ? 55 48 83 EC ? 48 8B DA 48 8B E9 E8 ? ? ? ? 48 8B C8 E8 ? ? ? ? 83 F8 ? 0F 84 ? ? ? ? 48 83 3D ? ? ? ? 00 0F 84 ? ? ? ? 48 89 74 24 ? 48 8B CB 48 89 7C 24 ? FF 15 ? ? ? ? 48 8B 3D ? ? ? ? 33 DB",
-   "bytes": "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 E8 9B 23 D8 FF 48 8B C8",
+   "bytes": "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 E8 AB 22 D8 FF 48 8B C8",
    "pattern_synth": "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 ? ? ? ? FF 48 8B C8 E8 C3 83 D8",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16591648
+   "match_rva": 16591888
   },
   {
    "name": "GetPlayerStatus",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458919552,
-   "rva": 16468608,
+   "va": 6458919792,
+   "rva": 16468848,
    "pattern": "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 41 54 41 55 41 56 41 57 48 83 EC ? 4C 8B E2",
    "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57",
    "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 54 41 55 41 56 41 57 48 83 EC 20 4C 8B E2 4C",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16468608
+   "match_rva": 16468848
   },
   {
    "name": "GetPlayerPremierRankStatsObject",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458912624,
-   "rva": 16461680,
+   "va": 6458912864,
+   "rva": 16461920,
    "pattern": "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? ? ? ? 48 8B DA 48 8B 7F",
    "bytes": "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 48 8B 3A 48",
    "pattern_synth": "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 48 8B 3A 48",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16461680
+   "match_rva": 16461920
   },
   {
    "name": "IsPlayerConnected",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459045872,
-   "rva": 16594928,
+   "va": 6459046112,
+   "rva": 16595168,
    "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 3E",
-   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 78 B6 AD 00",
+   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 88 B5 AD 00",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 80 AB AD 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16594928
+   "match_rva": 16595168
   },
   {
    "name": "IsPlayerAlive",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459045712,
-   "rva": 16594768,
+   "va": 6459045952,
+   "rva": 16595008,
    "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 8B C8",
-   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 18 B7 AD 00",
+   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 28 B6 AD 00",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 20 AC AD 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16594768
+   "match_rva": 16595008
   },
   {
    "name": "GetPlayerPing",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458912448,
-   "rva": 16461504,
+   "va": 6458912688,
+   "rva": 16461744,
    "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 17 48 8B C8 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ?? 48 8B 5C 24 30 B8 FF FF FF FF 48 8B 74 24 38 48 83 C4 20 5F C3 CC CC CC CC CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 6C",
-   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 A8 BF AF 00",
+   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 B8 BE AF 00",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 30 B3 AF 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16461504
+   "match_rva": 16461744
   },
   {
    "name": "GetPlayerKills",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458910624,
-   "rva": 16459680,
+   "va": 6458910864,
+   "rva": 16459920,
    "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 48 8B 88 28 08 00 00 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ?? 48 8B 5C 24 30 B8 FF FF FF FF 48 8B 74 24 38 48 83 C4 20 5F C3 CC CC CC CC CC CC CC CC 40",
-   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 C8 C6 AF 00",
+   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 D8 C5 AF 00",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 50 BA AF 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16459680
+   "match_rva": 16459920
   },
   {
    "name": "GetPlayerRoundKills",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458913104,
-   "rva": 16462160,
+   "va": 6458913344,
+   "rva": 16462400,
    "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 48 8B 88 28 08 00 00 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ?? 48 8B 5C 24 30 B8 FF FF FF FF 48 8B 74 24 38 48 83 C4 20 5F C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 74",
-   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 18 BD AF 00",
+   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 28 BC AF 00",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 A0 B0 AF 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16462160
+   "match_rva": 16462400
   },
   {
    "name": "GetPlayerAssists",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458905504,
-   "rva": 16454560,
+   "va": 6458905744,
+   "rva": 16454800,
    "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 48 8B 88 28 08 00 00 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ?? 48 8B 5C 24 30 B8 FF FF FF FF 48 8B 74 24 38 48 83 C4 20 5F C3 CC CC CC CC CC CC CC CC 48 89 5C 24 08 48 89 6C",
-   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 C8 DA AF 00",
+   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 D8 D9 AF 00",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 50 CE AF 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16454560
+   "match_rva": 16454800
   },
   {
    "name": "GetPlayerDeaths",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458910224,
-   "rva": 16459280,
+   "va": 6458910464,
+   "rva": 16459520,
    "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 33 C9 48 8B F0 33 FF 8B 5B 10 0F 1F 80 00 00 00 00 3B CB 74 33 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 8B 88 F4 03 00 00 C1 E9 08 F6 C1 01 74 05 48 63 C7 EB 08 48 8B C8 E8 ?? ?? ?? ?? 48 3B C6 74 0C 8D 4F 01 8B F9 EB C9 BF FF FF FF FF 8B CF E8 ?? ?? ?? ?? 48 85 C0 74 1B 48 8B 88 28 08 00 00 48 8B 5C 24 30 48 8B 74 24 38 48 83 C4 20 5F E9 ?? ?? ?? ?? 48 8B 5C 24 30 B8 FF FF FF FF 48 8B 74 24 38 48 83 C4 20 5F C3 CC CC CC CC CC CC CC CC 48 83",
-   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 58 C8 AF 00",
+   "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 68 C7 AF 00",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 E0 BB AF 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16459280
+   "match_rva": 16459520
   },
   {
    "name": "GetPlayerMVPs",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459054912,
-   "rva": 16603968,
+   "va": 6459055152,
+   "rva": 16604208,
    "pattern": "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 48 8D 05 0C D7 FF FF 33 DB 48 89 45 F0",
    "bytes": "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 48 8D 05 0C D7 FF FF 33 DB 48 89",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B CA FF 15 D0 C6 AF 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16603968
+   "match_rva": 16604208
   },
   {
    "name": "GetPlayerMoney",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458911664,
-   "rva": 16460720,
+   "va": 6458911904,
+   "rva": 16460960,
    "pattern": "48 89 5C 24 ? 55 48 83 EC ? 48 8B DA 48 8B E9 E8 ? ? ? ? 48 8B C8 E8 ? ? ? ? 83 F8 ? 0F 84 ? ? ? ? 48 83 3D ? ? ? ? 00 0F 84 ? ? ? ? 48 89 74 24 ? 48 8B CB 48 89 7C 24 ? FF 15 ? ? ? ? 48 8B 3D ? ? ? ? 33 C9",
-   "bytes": "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 E8 0B 23 DA FF 48 8B C8",
+   "bytes": "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 E8 1B 22 DA FF 48 8B C8",
    "pattern_synth": "48 89 5C 24 18 55 48 83 EC 20 48 8B DA 48 8B E9 ? ? ? ? FF 48 8B C8 E8 B3 81 DA",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16460720
+   "match_rva": 16460960
   },
   {
    "name": "GetPlayerVoiceVolume",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458921168,
-   "rva": 16470224,
+   "va": 6458921408,
+   "rva": 16470464,
    "pattern": "40 53 48 83 EC ? 48 8B 05 ? ? ? ? ? ? ? 48 8B 99",
-   "bytes": "40 53 48 83 EC 20 48 8B 05 43 1B 7E 01 48 8B 08 48 8B 99 40 02 00 00 48",
+   "bytes": "40 53 48 83 EC 20 48 8B 05 53 1A 7E 01 48 8B 08 48 8B 99 40 02 00 00 48",
    "pattern_synth": "40 53 48 83 EC 20 48 8B 05 ? ? ? ? 48 8B 08 48 8B 99 40",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16470224
+   "match_rva": 16470464
   },
   {
    "name": "SetPlayerVoiceVolume",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459189168,
-   "rva": 16738224,
+   "va": 6459189408,
+   "rva": 16738464,
    "pattern": "40 53 48 83 EC ? 48 8B 05 ? ? ? ? 0F 29 74 24",
-   "bytes": "40 53 48 83 EC 30 48 8B 05 63 04 7A 01 0F 29 74 24 20 0F 28 F2 48 8B 08",
+   "bytes": "40 53 48 83 EC 30 48 8B 05 73 03 7A 01 0F 29 74 24 20 0F 28 F2 48 8B 08",
    "pattern_synth": "40 53 48 83 EC 30 48 8B 05 ? ? ? ? 0F 29 74",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16738224
+   "match_rva": 16738464
   },
   {
    "name": "GetMapsInCurrentMapGroup",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458881536,
-   "rva": 16430592,
+   "va": 6458881776,
+   "rva": 16430832,
    "pattern": "33 D2 E9 ? ? ? ? ? ? ? ? ? ? ? ? ? 40 53 55",
    "bytes": "33 D2 E9 09 00 00 00 CC CC CC CC CC CC CC CC CC 40 53 55 48 83 EC 38 48",
    "pattern_synth": "33 D2 E9 ? ? ? ? CC CC CC CC CC CC CC CC CC 40 53 55 48",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16430592
+   "match_rva": 16430832
   },
   {
    "name": "DrawAggregateSceneObject",
@@ -11384,15 +11384,15 @@
    "name": "button_flag_handler",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6467277744,
-   "rva": 24826800,
+   "va": 6467277984,
+   "rva": 24827040,
    "pattern": "48 89 5C 24 ? 66 44 89 44 24 ? 57 48 83 EC 20 48 8B D9 49 8B F9 48 8B 49 08 48 8B 01 FF 90 28 07 00 00",
    "bytes": "48 89 5C 24 08 66 44 89 44 24 18 57 48 83 EC 20 48 8B D9 49 8B F9 48 8B",
    "pattern_synth": "48 89 5C 24 08 66 44 89 44 24 18 57 48 83 EC 20",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 24826800
+   "match_rva": 24827040
   },
   {
    "name": "pixelsurf_assist",
@@ -11440,15 +11440,15 @@
    "name": "AnimLayerWorker",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6467088832,
-   "rva": 24637888,
+   "va": 6467089072,
+   "rva": 24638128,
    "pattern": "4C 89 44 24 18 53 56 57 48 81 EC 10 01 00 00 F3 0F 10 41 10 48 8B F1 0F 2E 41 14",
    "bytes": "4C 89 44 24 18 53 56 57 48 81 EC 10 01 00 00 F3 0F 10 41 10 48 8B F1 0F",
    "pattern_synth": "4C 89 44 24 18 53 56 57 48 81 EC 10 01 00 00 F3",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 24637888
+   "match_rva": 24638128
   },
   {
    "name": "GetAnimLayers",
@@ -11482,15 +11482,15 @@
    "name": "AimCSTask_SetupSolver",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6462575312,
-   "rva": 20124368,
+   "va": 6462575552,
+   "rva": 20124608,
    "pattern": "48 8B C4 55 53 57 48 8B EC 48 83 EC 50 48 89 70 08 48 8B DA 4C 89 60 18 48 8B F9",
    "bytes": "48 8B C4 55 53 57 48 8B EC 48 83 EC 50 48 89 70 08 48 8B DA 4C 89 60 18",
    "pattern_synth": "48 8B C4 55 53 57 48 8B EC 48 83 EC 60 49 8B D8",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 20124368
+   "match_rva": 20124608
   },
   {
    "name": "MovementServices_ctor",
@@ -11510,15 +11510,15 @@
    "name": "SequenceActivity",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6467093744,
-   "rva": 24642800,
+   "va": 6467093984,
+   "rva": 24643040,
    "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 8B DA 48 8B F1 E8 ?? ?? ?? ?? BA 00 10 00 00 48 8B",
    "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 8B DA 48 8B F1 E8 17 72 FF",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 8B DA 48 8B F1",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 24642800
+   "match_rva": 24643040
   },
   {
    "name": "CBoneSetup_AccumulatePose",
@@ -11862,85 +11862,85 @@
    "name": "Kv3Ctor",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465295312,
-   "rva": 22844368,
+   "va": 6465295552,
+   "rva": 22844608,
    "pattern": "48 89 5C 24 08 57 48 83 EC 20 33 FF 48 8B D9 48 89 79 28 48 89 79 30 44 88 41 25",
    "bytes": "48 89 5C 24 08 57 48 83 EC 20 33 FF 48 8B D9 48 89 79 28 48 89 79 30 44",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 33 FF 48 8B D9 48 89 79 28 48",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 22844368
+   "match_rva": 22844608
   },
   {
    "name": "Kv3Dtor",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465295552,
-   "rva": 22844608,
+   "va": 6465295792,
+   "rva": 22844848,
    "pattern": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 79 08 48 8B D9 48 85 FF 74 27",
    "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 79 08",
    "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B 79 08 48 8B D9 48",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 22844608
+   "match_rva": 22844848
   },
   {
    "name": "Kv3Find",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465300128,
-   "rva": 22849184,
+   "va": 6465300368,
+   "rva": 22849424,
    "pattern": "48 83 EC 38 8B 02 45 33 C0 89 44 24 20 8B 42 04 89 44 24 24 48 8B 42 08 48 8D 54 24 20 48 89 44 24 28 E8 ?? ?? ?? ?? 48 83 C4 38 C3",
    "bytes": "48 83 EC 38 8B 02 45 33 C0 89 44 24 20 8B 42 04 89 44 24 24 48 8B 42 08",
    "pattern_synth": "48 83 EC 38 8B 02 45 33 C0 89 44 24 20 8B 42 04",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 22849184
+   "match_rva": 22849424
   },
   {
    "name": "Kv3SetString",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465303984,
-   "rva": 22853040,
+   "va": 6465304224,
+   "rva": 22853280,
    "pattern": "48 89 5C 24 10 48 89 6C 24 18 56 48 83 EC 20 48 83 39 00 49 8B F0 48 8B EA 48 8B D9",
    "bytes": "48 89 5C 24 10 48 89 6C 24 18 56 48 83 EC 20 48 83 39 00 49 8B F0 48 8B",
    "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 56 48 83 EC 20 48 83 39 00 49",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 22853040
+   "match_rva": 22853280
   },
   {
    "name": "QueueSpawnEntity",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465253184,
-   "rva": 22802240,
+   "va": 6465253424,
+   "rva": 22802480,
    "pattern": "40 56 57 41 56 48 83 EC 30 F7 42 30 00 08 00 00 49 8B F0 4C 8B F2 48 8B F9",
    "bytes": "40 56 57 41 56 48 83 EC 30 F7 42 30 00 08 00 00 49 8B F0 4C 8B F2 48 8B",
    "pattern_synth": "40 56 57 41 56 48 83 EC 30 F7 42 30 00 08 00 00",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 22802240
+   "match_rva": 22802480
   },
   {
    "name": "ExecuteQueuedCreation",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465217920,
-   "rva": 22766976,
+   "va": 6465218160,
+   "rva": 22767216,
    "pattern": "48 89 5C 24 08 57 48 81 EC 00 01 00 00 FF 81 48 0C 00 00 48 8D 44 24 28",
    "bytes": "48 89 5C 24 08 57 48 81 EC 00 01 00 00 FF 81 48 0C 00 00 48 8D 44 24 28",
    "pattern_synth": "48 89 5C 24 08 57 48 81 EC 00 01 00 00 FF 81 48",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 22766976
+   "match_rva": 22767216
   },
   {
    "name": "SetOrigin",
@@ -11960,8 +11960,8 @@
    "name": "GetSpawnGroup",
    "module": "client.dll",
    "resolve": "rel32",
-   "va": 6465229424,
-   "rva": 22778480,
+   "va": 6465229664,
+   "rva": 22778720,
    "pattern": "48 8B 0D ?? ?? ?? ?? 48 85 C9 74 0E E8 ?? ?? ?? ?? 48 8B 0D",
    "bytes": "8B 81 C0 1F 00 00 C3 CC CC CC CC CC CC CC CC CC 40 53 55 41 56 48 83 EC",
    "pattern_synth": "8B 81 C0 1F 00 00 C3 CC CC CC CC CC CC CC CC CC",
@@ -11988,15 +11988,15 @@
    "name": "CNmClip_GetPose",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6462993968,
-   "rva": 20543024,
+   "va": 6462994208,
+   "rva": 20543264,
    "pattern": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 40 8B 59 08 0F 57 C0 FF CB 66 0F 6E CA",
    "bytes": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 40 8B 59 08 0F",
    "pattern_synth": "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 40 8B 59 08 0F",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 20543024
+   "match_rva": 20543264
   },
   {
    "name": "pResourceSystem",
@@ -12285,7 +12285,7 @@
    "va": 6452245728,
    "rva": 9794784,
    "pattern": "C6 41 54 01 48 81 C1 58 04 00 00 E9 ? ? ? ?",
-   "bytes": "C6 41 54 01 48 81 C1 58 04 00 00 E9 F0 46 99 00 48 89 5C 24 08 57 48 83",
+   "bytes": "C6 41 54 01 48 81 C1 58 04 00 00 E9 E0 47 99 00 48 89 5C 24 08 57 48 83",
    "pattern_synth": "C6 41 54 01 48 81 C1 58 04 00 00 E9 ? ? ? ?",
    "prototype": "",
    "aliases": [],
@@ -12324,15 +12324,15 @@
    "name": "CreateByName",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465204928,
-   "rva": 22753984,
+   "va": 6465205168,
+   "rva": 22754224,
    "pattern": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 50 49 8B F8 44 8B F2 33 DB",
    "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83",
    "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 50 49 8B F8 44 8B F2",
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 22753984
+   "match_rva": 22754224
   },
   {
    "name": "AddInputHistoryEntry",
@@ -12366,15 +12366,15 @@
    "name": "BuildTemplateMaterialFromFile",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6464264912,
-   "rva": 21813968,
+   "va": 6464265152,
+   "rva": 21814208,
    "pattern": "48 89 4C 24 08 55 53 41 55 41 56 48 8D AC 24 ? ? ? ? 48 81 EC ? ? ? ? 4C 8B F1",
    "bytes": "48 89 4C 24 08 55 53 41 55 41 56 48 8D AC 24 08 F9 FF FF 48 81 EC F8 07",
    "pattern_synth": "48 89 4C 24 08 55 53 41 55 41 56 48 8D AC 24 08",
    "prototype": "CKeyValues_Data *__fastcall BuildTemplateMaterialFromFile(const char *a1)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 21813968
+   "match_rva": 21814208
   },
   {
    "name": "CCSGOInputHistoryEntryPB_New",
@@ -12520,17 +12520,17 @@
    "name": "C_CSWeaponBase_GetModelPath",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460873408,
-   "rva": 18422464,
+   "va": 6460873648,
+   "rva": 18422704,
    "pattern": "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D",
-   "bytes": "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D 07 C3 45 01 48 8B F1 48 85 DB 75",
+   "bytes": "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D 17 C2 45 01 48 8B F1 48 85 DB 75",
    "pattern_synth": "48 89 5C 24 10 56 48 83 EC 20 48 8B 1D 67 0E 46",
    "prototype": "__int64 __fastcall C_CSWeaponBase_GetModelPath(__int64 a1)",
    "aliases": [
     "WeaponGetModelPath"
    ],
    "matches": 1,
-   "match_rva": 18422464
+   "match_rva": 18422704
   },
   {
    "name": "C_CSWeaponBase_GetRecoilOffset",
@@ -12582,8 +12582,8 @@
    "name": "C_CSWeaponBase_UpdateAccuracyPenalty",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459929200,
-   "rva": 17478256,
+   "va": 6459929440,
+   "rva": 17478496,
    "pattern": "40 57 41 56 48 83 EC 38 48 8B F9 48 63 89 C8 00 00 00 44 8D 71 FF 45 85",
    "bytes": "40 57 41 56 48 83 EC 38 48 8B F9 48 63 89 C8 00 00 00 44 8D 71 FF 45 85",
    "pattern_synth": "40 57 41 56 48 83 EC 68 48 8B F9 E8 ? ? ? ?",
@@ -12592,28 +12592,28 @@
     "WeaponUpdateAccuracy"
    ],
    "matches": 1,
-   "match_rva": 17478256
+   "match_rva": 17478496
   },
   {
    "name": "C_EconItemView_GetCustomName",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460868560,
-   "rva": 18417616,
+   "va": 6460868800,
+   "rva": 18417856,
    "pattern": "48 89 5C 24 08 57 48 83 EC 20 48 83 B9 ? ? ? ? 00 0F B6 FA",
    "bytes": "48 89 5C 24 08 57 48 83 EC 20 48 83 B9 00 02 00 00 00 0F B6 FA 48 8B D9",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 48 83 B9 00 02 00 00 00 0F B6",
    "prototype": "__int64 __fastcall C_EconItemView_GetCustomName(__int64 a1, unsigned __int8 a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 18417616
+   "match_rva": 18417856
   },
   {
    "name": "C_EconItemView_InvalidateDescription",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460926928,
-   "rva": 18475984,
+   "va": 6460927168,
+   "rva": 18476224,
    "pattern": "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8D B9",
    "bytes": "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8D B9 00 02 00 00 48 8B",
    "pattern_synth": "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8D B9 00 02",
@@ -12622,14 +12622,14 @@
     "EconItemViewInvalidateDescription"
    ],
    "matches": 1,
-   "match_rva": 18475984
+   "match_rva": 18476224
   },
   {
    "name": "C_EconItemView_SetAttribute",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460944640,
-   "rva": 18493696,
+   "va": 6460944880,
+   "rva": 18493936,
    "pattern": "40 53 48 83 EC 20 48 8B D9 48 81 C1 ? ? ? ? E8 ? ? ? ? 48 8B CB 48 83 C4 20",
    "bytes": "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00 E8 1B FC FF FF 48 8B CB",
    "pattern_synth": "40 53 48 83 EC 20 48 8B D9 48 81 C1 08 02 00 00",
@@ -12639,7 +12639,7 @@
     "econ_item_view_set_attribute"
    ],
    "matches": 1,
-   "match_rva": 18493696
+   "match_rva": 18493936
   },
   {
    "name": "C_Inferno_SynchronizeDrawables",
@@ -12689,22 +12689,22 @@
    "name": "CreateEconItemView",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460631216,
-   "rva": 18180272,
+   "va": 6460631456,
+   "rva": 18180512,
    "pattern": "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 40 0F B7 FA",
    "bytes": "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57",
    "pattern_synth": "48 89 5C 24 08 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 40 0F B7 FA 4C",
    "prototype": "__int64 __fastcall CreateEconItemView(__int64 a1, unsigned __int16 a2, unsigned int a3, unsigned __int8 a4, char a5)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 18180272
+   "match_rva": 18180512
   },
   {
    "name": "GetBoneIndex",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6467042640,
-   "rva": 24591696,
+   "va": 6467042880,
+   "rva": 24591936,
    "pattern": "44 8B 42 08 48 8B 12 E9",
    "bytes": "44 8B 42 08 48 8B 12 E9 14 00 00 00 CC CC CC CC 8B 52 34 48 81 C1 30 01",
    "pattern_synth": "44 8B 42 08 48 8B 12 E9 ? ? ? ? CC CC CC CC",
@@ -12713,7 +12713,7 @@
     "get_bone_index"
    ],
    "matches": 1,
-   "match_rva": 24591696
+   "match_rva": 24591936
   },
   {
    "name": "GetFloat",
@@ -12767,24 +12767,24 @@
    "name": "GetItemDefinitionByIndex",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460488864,
-   "rva": 18037920,
+   "va": 6460489104,
+   "rva": 18038160,
    "pattern": "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 89 54 24 38",
    "bytes": "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 89 54 24 38 48 81 C1 D8 00 00 00",
    "pattern_synth": "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 89 54 24",
    "prototype": "__int64 __fastcall GetItemDefinitionByIndex(__int64 a1, int a2, char a3)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 18037920
+   "match_rva": 18038160
   },
   {
    "name": "GetItemSchema",
    "module": "client.dll",
    "resolve": "rel32",
-   "va": 6460868752,
-   "rva": 18417808,
+   "va": 6460868992,
+   "rva": 18418048,
    "pattern": "E8 ? ? ? ? 45 33 E4 41 BD",
-   "bytes": "48 83 EC 28 48 8B 05 3D D5 45 01 48 85 C0 0F 85 87 00 00 00 48 89 5C 24",
+   "bytes": "48 83 EC 28 48 8B 05 4D D4 45 01 48 85 C0 0F 85 87 00 00 00 48 89 5C 24",
    "pattern_synth": "48 83 EC 28 48 8B 05 ? ? ? ? 48 85 C0 0F 85 ? ? ? ? 48 89 5C 24 30 B9 10 00 00 00 48 89 7C 24 20 E8 ? ? ? ? 33 FF 48 8B D8 48 85 C0",
    "prototype": "__int64 GetItemSchema()",
    "aliases": [],
@@ -12795,43 +12795,43 @@
    "name": "GetItems",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459141760,
-   "rva": 16690816,
+   "va": 6459142000,
+   "rva": 16691056,
    "pattern": "48 85 C9 0F 84 ? ? ? ? 57 41 57",
    "bytes": "48 85 C9 0F 84 C2 02 00 00 57 41 57 48 83 EC 38 48 8B 01 48 8B FA 4C 89",
    "pattern_synth": "48 85 C9 0F 84 ? ? ? ? 57 41 57 48 83 EC 38",
    "prototype": "void __fastcall GetItems(__int64 a1, int *a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16690816
+   "match_rva": 16691056
   },
   {
    "name": "GetLootListByName",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460495504,
-   "rva": 18044560,
+   "va": 6460495744,
+   "rva": 18044800,
    "pattern": "48 89 5C 24 10 57 48 83 EC 20 48 8B D9 48 89 54 24 30",
    "bytes": "48 89 5C 24 10 57 48 83 EC 20 48 8B D9 48 89 54 24 30 48 81 C1 08 02 00",
    "pattern_synth": "48 89 5C 24 10 57 48 83 EC 20 48 8B D9 48 89 54",
    "prototype": "__int64 __fastcall GetLootListByName(__int64 a1, __int64 a2, int *a3)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 18044560
+   "match_rva": 18044800
   },
   {
    "name": "GetPersonaLevel",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459705824,
-   "rva": 17254880,
+   "va": 6459706064,
+   "rva": 17255120,
    "pattern": "48 83 EC 28 8B 05 ? ? ? ? C1 E8 0D",
-   "bytes": "48 83 EC 28 8B 05 E6 08 50 01 C1 E8 0D A8 01 74 0B 8B 05 7D 09 50 01 48",
+   "bytes": "48 83 EC 28 8B 05 F6 07 50 01 C1 E8 0D A8 01 74 0B 8B 05 8D 08 50 01 48",
    "pattern_synth": "48 83 EC 28 8B 05 ? ? ? ? C1 E8 ? ? ? ? 0B 8B 05 BD",
    "prototype": "__int64 GetPersonaLevel()",
    "aliases": [],
    "matches": 1,
-   "match_rva": 17254880
+   "match_rva": 17255120
   },
   {
    "name": "GetPlayerPawn",
@@ -12970,15 +12970,15 @@
    "name": "InventoryUI_RebuildDisplayList",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459185552,
-   "rva": 16734608,
+   "va": 6459185792,
+   "rva": 16734848,
    "pattern": "48 89 54 24 10 53 55 56 57 41 54 41 55 41 56 48 83 EC 30",
    "bytes": "48 89 54 24 10 53 55 56 57 41 54 41 55 41 56 48 83 EC 30 49 8B F8 48 8B",
    "pattern_synth": "48 89 54 24 10 53 55 56 57 41 54 41 55 41 56 48 83 EC 30 49",
    "prototype": "__int64 __fastcall InventoryUI_RebuildDisplayList(__int64 a1, __int64 a2, __int64 a3, __int64 a4)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16734608
+   "match_rva": 16734848
   },
   {
    "name": "IsGlowing",
@@ -13001,29 +13001,29 @@
    "name": "IsPlayerMuted",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459047664,
-   "rva": 16596720,
+   "va": 6459047904,
+   "rva": 16596960,
    "pattern": "40 53 48 83 EC 20 48 8B 0D ? ? ? ? 48 8B DA 48 8B 01 FF 90 ? ? ? ? 84 C0",
-   "bytes": "40 53 48 83 EC 20 48 8B 0D D3 61 58 01 48 8B DA 48 8B 01 FF 90 38 01 00",
+   "bytes": "40 53 48 83 EC 20 48 8B 0D E3 60 58 01 48 8B DA 48 8B 01 FF 90 38 01 00",
    "pattern_synth": "40 53 48 83 EC 20 48 8B 0D ? ? ? ? 48 8B DA 48 8B 01 FF 90 38 01 00",
    "prototype": "char __fastcall IsPlayerMuted(__int64 a1, __int64 a2)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16596720
+   "match_rva": 16596960
   },
   {
    "name": "IsReportCategoryEnabled",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459046864,
-   "rva": 16595920,
+   "va": 6459047104,
+   "rva": 16596160,
    "pattern": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B CA 49 8B E8",
    "bytes": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B CA 49",
    "pattern_synth": "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 48 8B CA 49",
    "prototype": "bool __fastcall IsReportCategoryEnabled(__int64 a1, __int64 a2, __int64 a3)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16595920
+   "match_rva": 16596160
   },
   {
    "name": "Matchmaking_BuildPingSample",
@@ -13043,31 +13043,31 @@
    "name": "Matchmaking_GetSearchTime",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6458959680,
-   "rva": 16508736,
+   "va": 6458959920,
+   "rva": 16508976,
    "pattern": "40 53 48 83 EC 20 48 8B D9 FF 15 ? ? ? ? 2B 43 1C",
-   "bytes": "40 53 48 83 EC 20 48 8B D9 FF 15 C1 06 AF 00 2B 43 1C 8B C8 48 B8 77 BE",
+   "bytes": "40 53 48 83 EC 20 48 8B D9 FF 15 D1 05 AF 00 2B 43 1C 8B C8 48 B8 77 BE",
    "pattern_synth": "40 53 48 83 EC 20 48 8B D9 FF 15 A9 FA AE 00 2B",
    "prototype": "__int64 __fastcall Matchmaking_GetSearchTime(__int64 a1)",
    "aliases": [
     "StopMatchmaking"
    ],
    "matches": 1,
-   "match_rva": 16508736
+   "match_rva": 16508976
   },
   {
    "name": "Matchmaking_StopSearch",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459214896,
-   "rva": 16763952,
+   "va": 6459215136,
+   "rva": 16764192,
    "pattern": "48 8B 41 10 48 8D 15 ? ? ? ? 48 83 C1 10",
-   "bytes": "48 8B 41 10 48 8D 15 E1 E7 C9 00 48 83 C1 10 48 FF 60 18 CC CC CC CC CC",
+   "bytes": "48 8B 41 10 48 8D 15 F1 E6 C9 00 48 83 C1 10 48 FF 60 18 CC CC CC CC CC",
    "pattern_synth": "48 8B 41 10 48 8D 15 ? ? ? ? 48 83 C1 10 48",
    "prototype": "__int64 __fastcall Matchmaking_StopSearch(__int64 a1)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16763952
+   "match_rva": 16764192
   },
   {
    "name": "MovementServices_SetupMove",
@@ -13245,8 +13245,8 @@
    "name": "SerializeMoveCrc",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6461538448,
-   "rva": 19087504,
+   "va": 6461538688,
+   "rva": 19087744,
    "pattern": "48 89 5C 24 20 55 56 57 48 83 EC 30 49 8B C0",
    "bytes": "48 89 5C 24 20 55 56 57 48 83 EC 30 49 8B C0 48 8B FA 48 8B F1 48 8B 09",
    "pattern_synth": "48 89 5C 24 20 55 56 57 48 83 EC 30 49 8B C0 48",
@@ -13255,7 +13255,7 @@
     "serialize_move_crc"
    ],
    "matches": 1,
-   "match_rva": 19087504
+   "match_rva": 19087744
   },
   {
    "name": "SetItemInLoadout",
@@ -13275,15 +13275,15 @@
    "name": "SetItemSessionPropertyValue",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459187488,
-   "rva": 16736544,
+   "va": 6459187728,
+   "rva": 16736784,
    "pattern": "48 85 D2 0F 84 ? ? ? ? 56 41 56",
    "bytes": "48 85 D2 0F 84 2C 01 00 00 56 41 56 41 57 48 83 EC 30 48 8B F1 4D 8B F1",
    "pattern_synth": "48 85 D2 0F 84 ? ? ? ? 56 41 56 41 57 48 83",
    "prototype": "void __fastcall SetItemSessionPropertyValue(__int64 a1, __int64 a2, __int64 a3, const char *a4)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16736544
+   "match_rva": 16736784
   },
   {
    "name": "SetPredictionPlayer",
@@ -13305,8 +13305,8 @@
    "name": "SetPredictionState",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6465273184,
-   "rva": 22822240,
+   "va": 6465273424,
+   "rva": 22822480,
    "pattern": "8B 81 ? ? ? ? 84 D2 74 ? FF C0 89 81 ? ? ? ? C3 83 E8 01 89 81 ? ? ? ? 75 ? 80 B9 ? ? ? ? 00",
    "bytes": "8B 81 54 0C 00 00 84 D2 74 09 FF C0 89 81 54 0C 00 00 C3 83 E8 01 89 81",
    "pattern_synth": "8B 81 54 0C 00 00 84 D2 74 09 FF C0 89 81 54 0C",
@@ -13315,7 +13315,7 @@
     "prediction_set_state"
    ],
    "matches": 1,
-   "match_rva": 22822240
+   "match_rva": 22822480
   },
   {
    "name": "SetShaderParamInt",
@@ -13340,7 +13340,7 @@
    "va": 6453568208,
    "rva": 11117264,
    "pattern": "40 55 56 57 41 54 41 55 41 56 41 57 B8 ? ? ? ? E8 ? ? ? ? 48 2B E0 48 8D 6C 24 30",
-   "bytes": "40 55 56 57 41 54 41 55 41 56 41 57 B8 F0 10 00 00 E8 DA 1A F6 00 48 2B",
+   "bytes": "40 55 56 57 41 54 41 55 41 56 41 57 B8 F0 10 00 00 E8 CA 1B F6 00 48 2B",
    "pattern_synth": "40 55 56 57 41 54 41 55 41 56 41 57 B8 F0 10 00",
    "prototype": "__int64 __fastcall SetSkeleton(__int64 a1, int a2)",
    "aliases": [
@@ -13411,29 +13411,29 @@
    "name": "UseTool",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459240240,
-   "rva": 16789296,
+   "va": 6459240480,
+   "rva": 16789536,
    "pattern": "48 85 D2 0F 84 ? ? ? ? 53 41 57",
    "bytes": "48 85 D2 0F 84 4C 01 00 00 53 41 57 48 83 EC 28 49 8B D8 4C 8B F9 48 85",
    "pattern_synth": "48 85 D2 0F 84 ? ? ? ? 53 41 57 48 83 EC 28",
    "prototype": "void __fastcall UseTool(__int64 a1, __int64 a2, __int64 a3)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16789296
+   "match_rva": 16789536
   },
   {
    "name": "UseToolWithIntArg",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6459240592,
-   "rva": 16789648,
+   "va": 6459240832,
+   "rva": 16789888,
    "pattern": "48 85 D2 0F 84 ? ? ? ? 53 41 54 41 57",
    "bytes": "48 85 D2 0F 84 56 01 00 00 53 41 54 41 57 48 83 EC 30 49 8B D8 45 8B E1",
    "pattern_synth": "48 85 D2 0F 84 ? ? ? ? 53 41 54 41 57 48 83",
    "prototype": "void __fastcall UseToolWithIntArg(__int64 a1, __int64 a2, __int64 a3, unsigned int a4)",
    "aliases": [],
    "matches": 1,
-   "match_rva": 16789648
+   "match_rva": 16789888
   },
   {
    "name": "pCSGOInputInstance",
@@ -13491,7 +13491,7 @@
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 18400341
+   "match_rva": 18400581
   },
   {
    "name": "pInterpolationPhase",
@@ -13519,7 +13519,7 @@
    "prototype": "",
    "aliases": [],
    "matches": 1,
-   "match_rva": 17779393
+   "match_rva": 17779633
   },
   {
    "name": "pMatchFramework",
@@ -13693,8 +13693,8 @@
    "name": "SetPostProcessVector",
    "module": "engine2.dll",
    "resolve": "raw",
-   "va": 6444832976,
-   "rva": 2382032,
+   "va": 6444833072,
+   "rva": 2382128,
    "pattern": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 66 0F 6E CA 49 8B F8 66 0F 70 C9 00 8B F2 48 8B D9 45 33 C9 48 8B C1 66 66 0F 1F 84 00 00 00 00 00 66 0F 6F C1 4C 8D 15 ? ? ? ? 66 0F 76 00 0F 50 C8 85 C9 75 ? 41 FF C1 48 83 C0 10 41 83 F9 02",
    "bytes": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 66 0F 6E CA 49 8B F8 66 0F",
    "pattern_synth": "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 66 0F 6E CA 49 8B F8 66 0F 70 C9 00 8B F2 48 8B D9 45 33 C9 48 8B C1 66 66 0F 1F 84 00 00 00 00 00",
@@ -13703,7 +13703,7 @@
     "set_postprocess_vec"
    ],
    "matches": 1,
-   "match_rva": 2382032
+   "match_rva": 2382128
   },
   {
    "name": "SetSignonState",
@@ -13733,7 +13733,7 @@
     "frame_input_ring_idx"
    ],
    "matches": 1,
-   "match_rva": 2259315
+   "match_rva": 2259411
   },
   {
    "name": "ApplyMaterialVarsForBatch",
@@ -14080,8 +14080,8 @@
    "name": "C_EconItemView_RemoveAttribute",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6460937024,
-   "rva": 18486080,
+   "va": 6460937264,
+   "rva": 18486320,
    "pattern": "40 53 48 83 EC 20 48 63 81 ? ? ? ? 44 0F B7 CA",
    "bytes": "40 53 48 83 EC 20 48 63 81 10 02 00 00 44 0F B7 CA 33 D2 48 8B D9 85 C0",
    "pattern_synth": "40 53 48 83 EC 20 48 63 81 10 02 00 00 44 0F B7",
@@ -14091,7 +14091,7 @@
     "econ_item_view_remove_attribute"
    ],
    "matches": 1,
-   "match_rva": 18486080
+   "match_rva": 18486320
   },
   {
    "name": "CalcLocalPlayerView",
@@ -14114,8 +14114,8 @@
    "name": "DrawFlashEffect",
    "module": "client.dll",
    "resolve": "raw",
-   "va": 6461181840,
-   "rva": 18730896,
+   "va": 6461182080,
+   "rva": 18731136,
    "pattern": "85 D2 0F 88 ? ? ? ? 48 89 4C 24 08 55 56",
    "bytes": "85 D2 0F 88 5F 04 00 00 48 89 4C 24 08 55 56 41 55 41 56 41 57 48 8D AC",
    "pattern_synth": "85 D2 0F 88 ? ? ? ? 48 89 4C 24 08 55 56 41",
@@ -14124,7 +14124,7 @@
     "draw_flash_effect"
    ],
    "matches": 1,
-   "match_rva": 18730896
+   "match_rva": 18731136
   },
   {
    "name": "GetFloatParam",
