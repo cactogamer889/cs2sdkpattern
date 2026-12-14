@@ -4,22 +4,22 @@
 #include <cstdint>
 
 namespace button {
-    constexpr std::ptrdiff_t attack = 0x2237F50;
-    constexpr std::ptrdiff_t attack2 = 0x2237FE0;
-    constexpr std::ptrdiff_t back = 0x2238220;
-    constexpr std::ptrdiff_t duck = 0x22384F0;
-    constexpr std::ptrdiff_t forward = 0x2238190;
-    constexpr std::ptrdiff_t jump = 0x2238460;
-    constexpr std::ptrdiff_t left = 0x22382B0;
-    constexpr std::ptrdiff_t lookatweapon = 0x257F8A0;
-    constexpr std::ptrdiff_t reload = 0x2237EC0;
-    constexpr std::ptrdiff_t right = 0x2238340;
-    constexpr std::ptrdiff_t showscores = 0x257F780;
-    constexpr std::ptrdiff_t sprint = 0x2237E30;
-    constexpr std::ptrdiff_t turnleft = 0x2238070;
-    constexpr std::ptrdiff_t turnright = 0x2238100;
-    constexpr std::ptrdiff_t use = 0x22383D0;
-    constexpr std::ptrdiff_t zoom = 0x257F810;
+    constexpr std::ptrdiff_t attack = 0x222E980;
+    constexpr std::ptrdiff_t attack2 = 0x222EA10;
+    constexpr std::ptrdiff_t back = 0x222EC50;
+    constexpr std::ptrdiff_t duck = 0x222EF20;
+    constexpr std::ptrdiff_t forward = 0x222EBC0;
+    constexpr std::ptrdiff_t jump = 0x222EE90;
+    constexpr std::ptrdiff_t left = 0x222ECE0;
+    constexpr std::ptrdiff_t lookatweapon = 0x2574480;
+    constexpr std::ptrdiff_t reload = 0x222E8F0;
+    constexpr std::ptrdiff_t right = 0x222ED70;
+    constexpr std::ptrdiff_t showscores = 0x2574360;
+    constexpr std::ptrdiff_t sprint = 0x222E860;
+    constexpr std::ptrdiff_t turnleft = 0x222EAA0;
+    constexpr std::ptrdiff_t turnright = 0x222EB30;
+    constexpr std::ptrdiff_t use = 0x222EE00;
+    constexpr std::ptrdiff_t zoom = 0x25743F0;
     // turnup — stateless input event
     // turndown — stateless input event
     // moveup — stateless input event

@@ -651,11 +651,11 @@
   }
   .ov-hero-title { font-size: 24px; letter-spacing: -.02em; color: var(--ink); }
   /* 3D signature globe (pure canvas, no deps) */
-  .ov-3d-wrap { position: relative; width: 170px; height: 170px; margin: 0 auto; }
+  .ov-3d-wrap { position: relative; width: 220px; height: 220px; margin: 0 auto; }
   .ov-3d-wrap canvas { width: 100%; height: 100%; display: block; }
   /* number inside the globe: sits on top, globe stains the glass behind it */
-  .ov-3d-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 700; font-size: 34px; color: var(--ink); text-shadow: 0 0 16px rgba(239,68,68,.45), 0 2px 8px rgba(0,0,0,.6); pointer-events: none; }
-  .ov-3d-num span { font-size: 15px; color: var(--accent); margin-left: 2px; }
+  .ov-3d-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 700; font-size: 44px; color: var(--ink); text-shadow: 0 0 16px rgba(239,68,68,.45), 0 2px 8px rgba(0,0,0,.6); pointer-events: none; }
+  .ov-3d-num span { font-size: 19px; color: var(--accent); margin-left: 2px; }
   .ov-3d-cap { font-size: 10px; color: var(--ink-faint); text-align: center; letter-spacing: .06em; text-transform: uppercase; margin: 2px 0 10px; }
   .ov-hero-kpis { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .ov-hero-kpis .kpi {
@@ -1097,8 +1097,38 @@ table.list tbody tr:nth-child(even):not(:hover) td { background: rgba(255,255,25
 
 .legend i.g, .legend i.y, .legend i.r { box-shadow: none; }
 .side-tab:hover, .side-item:hover { transform: none; }
-.side-tab:hover { background: var(--hover); }
-.cmp-pill.on { box-shadow: none; }
+  .side-tab:hover { background: var(--hover); }
+  .cmp-pill.on { box-shadow: none; }
+
+  /* engine struct cards — dedicated design, distinct from schema/class cards */
+  .eng-card { background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .2s; }
+  .eng-card:hover { border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow); }
+  .eng-hd { display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,var(--panel2),var(--panel3));border-bottom:1px solid var(--line); }
+  .eng-ico { width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:8px;background:var(--accent-line);color:var(--accent);font-family:var(--mono);font-size:12px;font-weight:700; }
+  .eng-name { font-family:var(--mono);font-size:13.5px;font-weight:700;color:var(--ink); }
+  .eng-modtag { font-family:var(--mono);font-size:10px;color:var(--accent);background:var(--accent-line);border:1px solid var(--accent-line);border-radius:999px;padding:2px 8px; }
+  .eng-sz { font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-left:auto; }
+  .eng-body { padding:10px 14px; }
+  .eng-line { display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--ink-dim);margin-bottom:6px; }
+  .eng-line b { color:var(--ink);font-family:var(--mono); }
+  .eng-open { font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-top:8px; }
+  .eng-card .pill svg, .filters .pill svg { width:13px;height:13px;vertical-align:-2px;margin-right:4px; }
+
+  /* full-screen code editor modal */
+  .code-modal { position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px; }
+  .code-win { width:min(1100px,96vw);height:min(820px,92vh);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius-lg);box-shadow:0 24px 80px rgba(0,0,0,.6);overflow:hidden; }
+  .code-top { display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line); }
+  .code-dots { display:flex;gap:6px; }
+  .code-dots i { width:11px;height:11px;border-radius:50%;display:block; }
+  .code-file { font-family:var(--mono);font-size:12.5px;color:var(--ink);font-weight:600; }
+  .code-meta { font-size:10.5px;color:var(--ink-faint); }
+  .code-x { margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink-dim);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:16px;line-height:1; }
+  .code-x:hover { background:var(--accent);color:#fff;border-color:var(--accent); }
+  .code-scroll { flex:1;overflow:auto;background:#0d0f15; }
+  .code-scroll pre { margin:0;padding:18px 20px;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#d7dae0;white-space:pre; }
+  .code-scroll .kw { color:#c792ea; }
+  .code-scroll .cm { color:#6b7280;font-style:italic; }
+  .code-foot { display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--panel2);border-top:1px solid var(--line); }
 
 @media (max-width: 860px) {
   .ov-wrap { padding: 14px; }
@@ -1394,7 +1424,7 @@ const TABS = [
   { id: 'download', label: 'Download' },
 ];
 
-let state = { tab: 'overview', item: null, subtab: null, resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'patterns', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all', comparisonMode: 'dumper', engineMod: '', vtFilter: '', vtFilterFocus: false };
+let state = { tab: 'overview', item: null, subtab: null, clsSeg: 'schema', resolve: 'all', q: '', itemQ: '', page: 1, comparisonCategory: 'patterns', comparisonStatus: 'all', comparisonConfidence: 'all', comparisonSelected: null, patternDetail: null, logFilter: 'all', comparisonMode: 'dumper', engineMod: '', vtFilter: '', vtFilterFocus: false };
 const PAGE_SIZE = 100;
 
 function paged(list) {
@@ -2243,8 +2273,8 @@ function init3D() {
   ov3d.cv = cv;
 
   const ctx = cv.getContext('2d');
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const size = 170;
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const size = 220;
   cv.width = size * dpr;
   cv.height = size * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2268,7 +2298,7 @@ function init3D() {
   const colOf = p => p.err ? (v('--red') || '#ef4444') : (pal[modIdx.get(p.m) % pal.length] || '#ff4d5e');
 
   // Faint wireframe globe: latitude rings + longitude arcs.
-  const R = 62, CX = size / 2, CY = size / 2, FOV = 3.1;
+  const R = 82, CX = size / 2, CY = size / 2, FOV = 3.1;
   const ring = (latDeg, steps) => {
     const lat = latDeg * Math.PI / 180, rr = Math.cos(lat), yy = Math.sin(lat);
     const out = [];
@@ -2653,6 +2683,7 @@ function gotoClass(name, mod) {
 }
 
 function renderClasses() {
+  if (state.clsSeg === 'protobuf') return renderProtoClasses();
   setTitle('Classes', state.item ? `module: ${state.item}` : `${countClasses()} classes · build ${M.build_number || '?'}`);
   const q = state.q.trim();
   const modCounts = [];
@@ -2676,6 +2707,10 @@ function renderClasses() {
   $body.innerHTML = `
     <div class="toolbar">
       <div class="count"><b>${cards.length.toLocaleString()}</b> of ${scopeTotal.toLocaleString()} classes${q ? ` · match <b>${esc(q)}</b>` : ''}</div>
+      <div class="filters" style="margin-bottom:6px"><span class="f-lbl">view</span>
+        <button class="pill on" data-cls-seg="schema">Schemas</button>
+        <button class="pill" data-cls-seg="protobuf">Protobufs</button>
+      </div>
       <div class="filters"><span class="f-lbl">module</span>
         <button class="pill ${!state.item ? 'on' : ''}" data-cls-mod="">all (${total})</button>
         ${modCounts.map(([m, n]) => `<button class="pill ${state.item === m ? 'on' : ''}" data-cls-mod="${esc(m)}">${esc(m)} (${n})</button>`).join('')}
@@ -2721,6 +2756,8 @@ function renderClasses() {
     }).join('') || '<div class="empty">No classes.</div>'}</div>
     ${pagerHTML(p)}`;
   $body.querySelector('.toolbar').addEventListener('click', e => {
+    const seg = e.target.closest('[data-cls-seg]');
+    if (seg) { state.clsSeg = seg.dataset.clsSeg; state.page = 1; renderMain(); return; }
     const b = e.target.closest('[data-cls-mod]');
     if (!b) return;
     state.item = b.dataset.clsMod || null; state.page = 1; renderItems(); renderMain();
@@ -2729,6 +2766,44 @@ function renderClasses() {
     e.stopPropagation();
     gotoClass(b.dataset.gotoCls, b.dataset.gotoMod);
   }));
+  bindCards($body);
+  bindPager($body);
+}
+
+/* ---------- protobuf messages (Classes → Protobufs) ---------- */
+function renderProtoClasses() {
+  setTitle('Classes', 'Protobuf messages');
+  const modules = Object.keys(PB || {}).sort();
+  let rows = [];
+  for (const mod of modules) {
+    for (const [name, m] of Object.entries(PB[mod] || {})) {
+      const fields = Object.entries(m.fields || {}).map(([fn, fd]) => ({
+        name: fn, offset: fd.offset, number: fd.number, has_bit: fd.has_bit, type: fd.type, label: fd.label,
+      }));
+      rows.push({ mod, name, size: m.size, has_bits: m.has_bits_offset, fields });
+    }
+  }
+  const q = (state.q || '').trim().toLowerCase();
+  const toks = q ? q.split(/\s+/) : [];
+  if (q) rows = rows.filter(r => toks.every(t => `${r.name} ${r.mod} ${r.fields.map(f => f.name).join(' ')}`.toLowerCase().includes(t)));
+  const p = paged(rows);
+  $body.innerHTML = `
+    <div class="toolbar">
+      <div class="count"><b>${rows.length.toLocaleString()}</b> protobuf messages</div>
+      <div class="filters"><span class="f-lbl">view</span>
+        <button class="pill" data-cls-seg="schema">Schemas</button>
+        <button class="pill on" data-cls-seg="protobuf">Protobufs</button>
+      </div>
+    </div>
+    <div class="grid2">${p.rows.map(r => `<div class="card" data-card>
+      <div class="card-head"><span>${esc(r.name)}</span><span class="meta">${r.size != null ? `<span class="mono">${hex(r.size)}</span> · ` : ''}${r.fields.length} fields<span class="modtag" style="margin-left:8px">${esc(r.mod)}</span></span></div>
+      <div class="card-body"><table class="fields"><thead><tr><th>Field</th><th>Offset</th><th>#</th><th>Bit</th><th>Type</th></tr></thead><tbody>
+      ${r.fields.map(f => `<tr><td>${esc(f.name)}</td><td class="f-off">${f.offset != null ? hex(f.offset) : ''}</td><td>${f.number}</td><td>${f.has_bit}</td><td class="f-type">${esc(f.type)}</td></tr>`).join('') || '<tr><td class="empty" colspan="5">no fields</td></tr>'}
+      </tbody></table></div></div>`).join('') || '<div class="empty">No protobuf messages.</div>'}</div>${pagerHTML(p)}`;
+  $body.querySelector('.toolbar').addEventListener('click', e => {
+    const b = e.target.closest('[data-cls-seg]');
+    if (b) { state.clsSeg = b.dataset.clsSeg; state.page = 1; renderMain(); }
+  });
   bindCards($body);
   bindPager($body);
 }
@@ -3330,55 +3405,94 @@ function renderEntities() {
 }
 
 /* ---------- engine structs ---------- */
-const ENGINE_OPEN_KEY = 'cs2sdk:engine:open';
-let ENGINE_OPEN = null;
-function engineOpenSet(structs) {
-  if (ENGINE_OPEN) return ENGINE_OPEN;
-  let set = null;
-  try { const raw = localStorage.getItem(ENGINE_OPEN_KEY); if (raw) set = new Set(JSON.parse(raw)); } catch {}
-  if (!set) set = structs.length <= 3 ? new Set(structs.map(s => s.name)) : new Set();
-  ENGINE_OPEN = set;
-  return set;
+/* ---------- engine structs (dedicated design + full-code editor) ---------- */
+/* Full header source: every constant, every field and every function, with the
+   full IDA needle resolved by pattern name from patterns.json. */
+function enginePattern(s, fn) {
+  const list = patternsList || [];
+  const name = String(fn.name || '');
+  const hit = list.find(p => p.name === name)
+    || list.find(p => p.name === `${s.name}_${name}`)
+    || list.find(p => p.name && p.name.endsWith('_' + name));
+  return hit && (hit.pattern || hit.pattern_synth) ? String(hit.pattern || hit.pattern_synth) : null;
 }
-function enginePersistOpen() {
-  try { localStorage.setItem(ENGINE_OPEN_KEY, JSON.stringify([...ENGINE_OPEN])); } catch {}
-}
-/* constexpr header snippet in the spirit of upstream's include/engine/*.h */
-function engineCpp(s) {
-  const v = x => String(x ?? '');
-  const L = [`// ${s.name} - CS2 build ${EG.build_number ?? '?'} - engine struct`];
+function engineCppFull(s) {
+  const L = [];
+  L.push(`// ${s.name}.h  —  CS2 build ${EG.build_number ?? '?'}  —  full engine struct`);
+  L.push(`// ${s.desc || ''}`);
+  L.push(`// Reverse-engineered from ${s.module || 'engine'}; offsets drift between builds.`);
+  L.push('');
   L.push(`namespace ${s.name} {`);
-  if (s.size) L.push(`    inline constexpr std::size_t kSize = ${v(s.size)};`);
-  if (s.instance_rva) L.push(`    inline constexpr std::ptrdiff_t kInstance_rva = ${v(s.instance_rva)};${s.instance ? ` // ${v(s.instance)}` : ''}`);
-  for (const fn of (s.functions || [])) {
-    const id = v(fn.name).replace(/[^A-Za-z0-9_]/g, '_');
-    L.push(`    inline constexpr std::ptrdiff_t k${id}_rva = ${v(fn.rva)};${fn.pattern ? ` // pattern ${v(fn.pattern)}` : ''}`);
+  if (s.size) L.push(`    inline constexpr std::size_t kSize = ${s.size};`);
+  L.push('');
+  if (s.instance_rva) {
+    L.push(`    // instance: ${s.instance || ''}`);
+    L.push(`    inline constexpr std::ptrdiff_t kInstance_rva = ${s.instance_rva};`);
+    L.push('');
   }
-  for (const f of (s.fields || [])) {
-    const note = [f.type, f.note].filter(Boolean).join(' - ');
-    L.push(`    inline constexpr std::ptrdiff_t ${v(f.name)} = ${v(f.offset)};${note ? ` // ${note}` : ''}`);
+  const fns = s.functions || [];
+  if (fns.length) {
+    L.push('    // ---- functions (RVA from this dump; full IDA needle inline) ----');
+    for (const fn of fns) {
+      const id = String(fn.name || '').replace(/[^A-Za-z0-9_]/g, '_');
+      const pat = enginePattern(s, fn);
+      L.push(`    inline constexpr std::ptrdiff_t k${id}_rva = ${fn.rva ?? 'null'};${pat ? ` // pattern: ${pat}` : ' // unresolved'}`);
+    }
+    L.push('');
   }
-  L.push('}');
+  if ((s.fields || []).length) {
+    L.push('    // ---- fields ----');
+    const w = Math.max(...s.fields.map(f => String(f.name || '').length));
+    for (const f of s.fields) {
+      const note = [f.type, f.note].filter(Boolean).join(' — ');
+      L.push(`    inline constexpr std::ptrdiff_t ${String(f.name).padEnd(w)} = ${f.offset || ''};${note ? ` // ${note}` : ''}`);
+    }
+    L.push('');
+  }
+  L.push(`} // namespace ${s.name}`);
   return L.join('\n');
 }
-/* resolve a struct function to its IDA pattern: fn.pattern when the dump ships one,
-   otherwise a patterns.json lookup by (unqualified) function name. */
-const isBytePattern = v => /^\s*([0-9A-Fa-f?]{2})(\s+[0-9A-Fa-f?]{2})*\s*$/.test(String(v || ''));
-function enginePatternTxt(s, fn) {
-  // fn.pattern is a byte pattern for a few structs but a bare NAME for most — only
-  // treat it as a pattern when it actually parses as one.
-  if (fn.pattern && isBytePattern(fn.pattern)) return { txt: fn.pattern, bytes: true };
-  const list = patternsList || [];
-  const hit = list.find(p => p.name === fn.name)
-    || list.find(p => p.name === `${s.name}_${fn.name}`)
-    || list.find(p => p.name && p.name.endsWith('_' + fn.name));
-  // The FULL IDA needle, never the shortened synthesized variant (pattern_synth).
-  if (hit && hit.pattern) return { txt: hit.pattern, bytes: true, synth: hit.pattern_synth || null };
-  if (hit && hit.pattern_synth) return { txt: hit.pattern_synth, bytes: true };
-  return { txt: fn.name, bytes: false };
+function highlightCpp(src) {
+  return esc(src)
+    .replace(/(\/\/.*)$/gm, '<span class="cm">$1</span>')
+    .replace(/\b(inline|constexpr|namespace|std|size_t|ptrdiff_t)\b/g, '<span class="kw">$1</span>');
+}
+function openEngineEditor(name) {
+  const s = (EG.structs || []).find(x => x.name === name);
+  if (!s) return;
+  const src = engineCppFull(s);
+  const code = highlightCpp(src);
+  const fieldN = (s.fields || []).length, fnN = (s.functions || []).length;
+  const old = document.getElementById('engine-code-modal');
+  if (old) old.remove();
+  const modal = document.createElement('div');
+  modal.id = 'engine-code-modal';
+  modal.className = 'code-modal';
+  modal.innerHTML = `
+    <div class="code-win">
+      <div class="code-top">
+        <span class="code-dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
+        <span class="code-file">${esc(s.name.toLowerCase())}.h</span>
+        <span class="code-meta">${esc(s.module || 'engine')} · ${fieldN} fields · ${fnN} functions · build ${EG.build_number ?? '?'}</span>
+        <button class="code-x" id="code-x" title="Close (Esc)" aria-label="Close">✕</button>
+      </div>
+      <div class="code-scroll"><pre>${code}</pre></div>
+      <div class="code-foot">
+        ${copyBtn(src, 'copy all code')}
+        <span class="code-meta">Click ✕, press Esc or click outside to close</span>
+      </div>
+    </div>`;
+  const close = () => { const m = document.getElementById('engine-code-modal'); if (m) m.remove(); };
+  modal.querySelector('#code-x').addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  modal._close = close;
+  document.body.appendChild(modal);
+  modal.querySelector('#code-x').focus();
 }
 function renderEngine() {
-  const structs = EG.structs || [];
+  const all = EG.structs || [];
+  /* protobuf structs live under Classes → Protobufs; Engine shows only engine structs. */
+  const structs = all.filter(s => (s.module || '') !== 'protobuf' && s.name !== 'CUserCmd');
   const modOf = s => s.module || 'unspecified';
   const mod = state.engineMod || '';
   const mods = [...new Set(structs.map(modOf))].sort();
@@ -3386,56 +3500,51 @@ function renderEngine() {
   const toks = q ? q.split(/\s+/) : [];
   const hay = s => [s.name, s.module, s.desc,
     ...(s.fields || []).map(f => `${f.name} ${f.type || ''} ${f.note || ''}`),
-    ...(s.functions || []).map(f => `${f.name} ${f.rva || ''}`)].join(' ').toLowerCase();
-  const cards = structs.filter(s =>
-    (!mod || modOf(s) === mod) && (!q || toks.every(t => hay(s).includes(t))));
-  const open = engineOpenSet(structs);
+    ...(s.functions || []).map(f => f.name)].join(' ').toLowerCase();
+  const cards = structs.filter(s => (!mod || modOf(s) === mod) && (!q || toks.every(t => hay(s).includes(t))));
   const p = paged(cards);
   const fieldTotal = cards.reduce((n, s) => n + (s.fields || []).length, 0);
-  setTitle('Engine', `${cards.length} of ${structs.length} structs`);
+  setTitle('Engine', `${cards.length} of ${structs.length} engine structs`);
   $body.innerHTML = `
     <div class="toolbar">
-      <div class="count"><b>${cards.length}</b> / ${structs.length} structs · <b>${fieldTotal}</b> fields${EG.build_number ? ` · build ${EG.build_number}` : ''}</div>
+      <div class="count"><b>${cards.length}</b> / ${structs.length} engine structs · <b>${fieldTotal}</b> fields${EG.build_number ? ` · build ${EG.build_number}` : ''}</div>
       <div class="filters">
         <span class="f-lbl">module</span>
-        <button class="pill ${mod === '' ? 'on' : ''}" data-eng-mod="">all</button>
-        ${mods.map(m => `<button class="pill ${mod === m ? 'on' : ''}" data-eng-mod="${esc(m)}">${esc(m)} (${structs.filter(s => modOf(s) === m).length})</button>`).join('')}
+        <button class="pill ${mod === '' ? 'on' : ''}" data-eng-mod="">${ICONS.engine} all</button>
+        ${mods.map(m => `<button class="pill ${mod === m ? 'on' : ''}" data-eng-mod="${esc(m)}">${ICONS.engine} ${esc(m)} (${structs.filter(s => modOf(s) === m).length})</button>`).join('')}
       </div>
     </div>
-    <div class="grid2">${p.rows.map(s => engineCard(s, open.has(s.name))).join('') || '<div class="empty">no structs</div>'}</div>${pagerHTML(p)}`;
+    <div class="grid2">${p.rows.map(s => {
+      const fnN = (s.functions || []).length, fldN = (s.fields || []).length;
+      const resolved = (s.functions || []).filter(f => f.rva).length;
+      return `<div class="eng-card" data-eng-open="${esc(s.name)}">
+        <div class="eng-hd">
+          <span class="eng-ico">&lt;/&gt;</span>
+          <span class="eng-name">${esc(s.name)}</span>
+          <span class="eng-modtag">${esc(s.module || 'engine')}</span>
+          ${s.size ? `<span class="eng-sz">size ${esc(s.size)}</span>` : ''}
+        </div>
+        <div class="eng-body">
+          <div class="eng-line"><b>${fldN}</b> fields <span class="dim">·</span> <b>${fnN}</b> functions <span class="dim">·</span> <b>${resolved}</b> resolved</div>
+          ${s.desc ? `<div class="eng-line dim" style="line-height:1.5">${esc(s.desc)}</div>` : ''}
+          ${s.instance ? `<div class="eng-line" style="color:var(--yellow)">▸ ${esc(s.instance)}${s.instance_rva ? ` <b>${esc(s.instance_rva)}</b>` : ''}</div>` : ''}
+          <div class="eng-open">open full source →</div>
+        </div>
+      </div>`;
+    }).join('') || '<div class="empty">no engine structs</div>'}</div>${pagerHTML(p)}`;
   $body.querySelectorAll('[data-eng-mod]').forEach(b => b.addEventListener('click', () => {
     state.engineMod = b.dataset.engMod || ''; state.page = 1; renderMain();
   }));
-  bindCards(document);
-  $body.querySelectorAll('[data-struct] .card-head').forEach(head => head.addEventListener('click', () => {
-    const name = head.closest('[data-struct]').dataset.struct;
-    if (open.has(name)) open.delete(name); else open.add(name);
-    enginePersistOpen();
-  }));
+  $body.querySelectorAll('[data-eng-open]').forEach(c => c.addEventListener('click', () => openEngineEditor(c.dataset.engOpen)));
   bindPager($body);
-  // per-struct header downloads removed — one total zip (engine-headers.zip) in Downloads
 }
-function engineCard(s, isOpen) {
-  const base = s.name.toLowerCase() + '.h';
-  const hasHdr = ENGINE_HDRS.includes('/data/engine/' + base);
-  return `
-    <div class="card${isOpen ? ' open' : ''}" data-card data-struct="${esc(s.name)}">
-      <div class="card-head">${esc(s.name)}<span class="meta">${esc(s.module || '')}${s.size ? ` · ${esc(s.size)}` : ''}</span></div>
-      <div class="card-body"${isOpen ? ' style="max-height:none"' : ''}>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line)">
-          ${copyBtn(engineCpp(s), 'copy as C++')}
-          ${hasHdr ? `<span class="dim" style="font-size:11px">header included in <span class="mono">engine-headers.zip</span></span>` : ''}
-          ${s.instance_rva ? `<span class="dim" style="margin-left:auto;font-size:11px">instance <span class="addr">${esc(s.instance_rva)}</span></span>` : ''}
-        </div>
-        ${s.desc ? `<div class="dim" style="padding:8px 12px;font-size:11.5px;border-bottom:1px solid var(--line);line-height:1.5">${esc(s.desc)}</div>` : ''}
-        ${s.instance ? `<div class="mono" style="padding:8px 12px;font-size:11px;color:var(--yellow);border-bottom:1px solid var(--line)">▸ ${esc(s.instance)}</div>` : ''}
-        <table class="fields"><thead><tr><th>Field</th><th>Offset</th><th>Type</th><th>Note</th></tr></thead><tbody>
-        ${(s.fields || []).map(f => `<tr><td>${esc(f.name)}</td><td class="f-off">${esc(f.offset || '')}</td><td class="f-type">${esc(f.type || '')}</td><td class="dim" style="font-family:var(--sans)">${esc(f.note || '')}</td></tr>`).join('') || '<tr><td class="empty" colspan="4">no fields</td></tr>'}
-        </tbody></table>
-        ${(s.functions && s.functions.length) ? `<div style="padding:6px 12px;border-top:1px solid var(--line)"><span class="f-lbl" style="font-size:10.5px;letter-spacing:.06em">FUNCTIONS</span> ${s.functions.map(fn => { const pt = enginePatternTxt(s, fn); return `<span class="chip" style="border-color:var(--accent-line);color:var(--accent)" title="${esc(pt.txt)}">${esc(fn.name)} ${esc(fn.rva ?? '')}</span>${copyBtn(pt.txt, pt.bytes ? 'copy pattern' : 'copy name')}`; }).join(' ')}</div>` : ''}
-      </div>
-    </div>`;
-}
+/* Esc closes the full-code editor (X / backdrop handled in openEngineEditor). */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const m = document.getElementById('engine-code-modal');
+    if (m && m._close) { e.preventDefault(); m._close(); }
+  }
+});
 
 /* ---------- CSGO / CS2 comparison ---------- */
 const COMPARISON_TABS = [

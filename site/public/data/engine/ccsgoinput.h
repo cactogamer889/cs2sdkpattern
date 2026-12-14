@@ -1,4 +1,4 @@
-// ccsgoinput.h  ·  CS2 build 14194  ·  cs2-sdk.com
+// ccsgoinput.h  ·  CS2 build 14201  ·  cs2-sdk.com
 // Client input singleton — turns raw mouse/keyboard state into the per-tick CUserCmd sent to the server. Not a schema (networked) class.
 // Reverse-engineered from client.dll; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
@@ -8,13 +8,13 @@
 namespace CCSGOInput {
 
 // instance:  (CCSGOInput*)(client.dll + 0x23BA790) — static object embedded at this RVA; the init routine (sub_1800EA030) constructs it in place and its vtable is written to qword_1823BA790
-inline constexpr std::ptrdiff_t kInstance_rva = 0x223FC80; // pattern pCSGOInput
-inline constexpr std::ptrdiff_t kCreateMove_rva = 0xB67540; // pattern CreateMove
+inline constexpr std::ptrdiff_t kInstance_rva = 0x2237210; // pattern pCSGOInput
+inline constexpr std::ptrdiff_t kCreateMove_rva = 0xCFF7A0; // pattern CreateMove
 // kCreateMove_vtable5_rva unresolved (no pattern in database)
 // kMouseInputEnabled_vtable23_rva unresolved (no pattern in database)
 // kEnableCursor_vtable76_rva unresolved (no pattern in database)
-inline constexpr std::ptrdiff_t kGetViewAngles_rva = 0xB08F1D; // pattern GetViewAngles
-inline constexpr std::ptrdiff_t kSetViewAngles_rva = 0xB82710; // pattern SetViewAngles
+inline constexpr std::ptrdiff_t kGetViewAngles_rva = 0xB0297D; // pattern GetViewAngles
+inline constexpr std::ptrdiff_t kSetViewAngles_rva = 0xB7B990; // pattern SetViewAngles
 // kGetUserCmd_rva unresolved (no pattern in database)
 
 // --- fields ---

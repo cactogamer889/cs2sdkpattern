@@ -1,4 +1,4 @@
-// cmsg_cvars.h  ·  CS2 build 14194  ·  cs2-sdk.com
+// cmsg_cvars.h  ·  CS2 build 14201  ·  cs2-sdk.com
 // Container of console-variable key/value pairs. Carried by CNETMsg_SetConVar.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
