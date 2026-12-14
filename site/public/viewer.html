@@ -1211,6 +1211,7 @@ const ENDPOINTS = {
   weapons: '/data/weapons/weapons.json', engine: '/data/engine/engine_structs.json',
   functions: '/data/functions.json',
   comparison: '/data/comparison.json',
+  engineSrc: '/data/engine/engine_src_index.json',
 };
 
 /* Root-relative paths also work in an iframe rendered with srcDoc. Resolve
@@ -1264,7 +1265,7 @@ function derive() {
   P = DATA.patterns || {}; O = DATA.offsets || {}; PB = DATA.protobufs || {}; BT = DATA.buttons || {};
   M = DATA.manifest || {}; LG = DATA.log || ''; CV = DATA.convars || {}; GE = DATA.gameevents || {};
   VT = VT_RAW || DATA.vtables || { modules: {} }; SC = DATA.schemas || {}; EN = DATA.entities || {};
-  WP = DATA.weapons; EG = DATA.engine || {}; CMP = DATA.comparison || { categories: {}, errors: [] };
+  WP = DATA.weapons; EG = DATA.engine || {}; EGSRC = DATA.engineSrc || { map: {} }; CMP = DATA.comparison || { categories: {}, errors: [] };
   FN = DATA.functions || FN_RAW || { modules: {} }; // all-functions table (lazy: ensureFunctions)
 
   MISSING = new Map();
@@ -3452,15 +3453,28 @@ function engineCppFull(s) {
   L.push(`} // namespace ${s.name}`);
   return L.join('\n');
 }
+let EGSRC = { map: {} };
+const SRC_CACHE = {};
+async function engineSource(s) {
+  if (SRC_CACHE[s.name]) return SRC_CACHE[s.name];
+  const rel = (EGSRC.map || {})[s.name];
+  if (rel) {
+    try {
+      const r = await fetch(dataUrl('/data/engine/src/' + rel), { cache: 'no-store' });
+      if (r.ok) { const txt = await r.text(); SRC_CACHE[s.name] = txt; return txt; }
+    } catch {}
+  }
+  return engineCppFull(s);
+}
 function highlightCpp(src) {
   return esc(src)
     .replace(/(\/\/.*)$/gm, '<span class="cm">$1</span>')
     .replace(/\b(inline|constexpr|namespace|std|size_t|ptrdiff_t)\b/g, '<span class="kw">$1</span>');
 }
-function openEngineEditor(name) {
+async function openEngineEditor(name) {
   const s = (EG.structs || []).find(x => x.name === name);
   if (!s) return;
-  const src = engineCppFull(s);
+  const src = await engineSource(s);
   const code = highlightCpp(src);
   const fieldN = (s.fields || []).length, fnN = (s.functions || []).length;
   const old = document.getElementById('engine-code-modal');
@@ -3473,7 +3487,7 @@ function openEngineEditor(name) {
       <div class="code-top">
         <span class="code-dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
         <span class="code-file">${esc(s.name.toLowerCase())}.h</span>
-        <span class="code-meta">${esc(s.module || 'engine')} · ${fieldN} fields · ${fnN} functions · build ${EG.build_number ?? '?'}</span>
+        <span class="code-meta">${esc(s.module || 'engine')} · ${fieldN} fields · ${fnN} functions · build ${EG.build_number ?? '?'}${(EGSRC.map || {})[s.name] ? ' · literal source' : ' · generated from dump'}</span>
         <button class="code-x" id="code-x" title="Close (Esc)" aria-label="Close">✕</button>
       </div>
       <div class="code-scroll"><pre>${code}</pre></div>
@@ -3492,7 +3506,7 @@ function openEngineEditor(name) {
 function renderEngine() {
   const all = EG.structs || [];
   /* protobuf structs live under Classes → Protobufs; Engine shows only engine structs. */
-  const structs = all.filter(s => (s.module || '') !== 'protobuf' && s.name !== 'CUserCmd');
+  const structs = all.filter(s => (s.module || '') !== 'protobuf');
   const modOf = s => s.module || 'unspecified';
   const mod = state.engineMod || '';
   const mods = [...new Set(structs.map(modOf))].sort();
