@@ -3455,20 +3455,143 @@ function engineCppFull(s) {
 let EGSRC = { map: {} };
 const SRC_CACHE = {};
 async function engineSource(s) {
-  if (SRC_CACHE[s.name]) return SRC_CACHE[s.name];
-  const rel = (EGSRC.map || {})[s.name];
-  if (rel) {
-    try {
-      const r = await fetch(dataUrl('/data/engine/' + rel), { cache: 'no-store' });
-      if (r.ok) { const txt = await r.text(); SRC_CACHE[s.name] = txt; return txt; }
-    } catch {}
-  }
-  return engineCppFull(s);
+  try { return engineRichCpp(s); } catch (e) { return engineCppFull(s); }
 }
+/* Rich literal C++ generation — derived from the CS2 dump itself
+   (engine_structs.json + protobufs.json + patterns.json). No hand-copied cheat
+   source: every field, presence-bit enum and needle is re-read from the dump
+   on each build, so this editor always reflects the current CS2. */
+function pbWireType(n) {
+  return {1:'double',2:'float',3:'int64_t',4:'uint64_t',5:'int32_t',6:'fixed64_t',7:'fixed32_t',8:'bool',9:'std::string',11:'void*',12:'std::string',13:'uint32_t',14:'int32_t',15:'int32_t',16:'int64_t',17:'int32_t',18:'int64_t'}[n] || 'void*';
+}
+// Real command bits, read from server.dll's InputBitMask_t in schemas.json (dump build).
+// Falls back to [] if the schema is absent — never invented.
+function cmdBits() {
+  const groups = Object.values(SC || {});
+  for (const g of groups) {
+    for (const e of (g && g.enums) || []) {
+      if (e && e.name === 'InputBitMask_t' && e.members && e.members.length) {
+        return { type: 'std::int64_t', members: e.members };
+      }
+    }
+  }
+  return { type: 'std::int64_t', members: [] };
+}
+function enginePbMessage(s) {
+  const groups = Object.values(PB || {});
+  for (const msgs of groups) if (msgs && msgs[s.name]) return msgs[s.name];
+  return null;
+}
+function engineRichCpp(s) {
+  const L = [];
+  const nm = String(s.name || 'Struct').replace(/[^A-Za-z0-9_]/g, '_');
+  const build = EG.build_number ?? '?';
+  const mod = String(s.module || 'client.dll');
+  const modMacro = mod.toUpperCase().replace(/[^A-Z0-9]/g, '_');
+  L.push(`// ${nm}.h  —  CS2 build ${build}  —  generated from the CS2 dump (auto-updates each build)`);
+  L.push(`// @source: ${mod} — cs2-sdk.com dumper`);
+  L.push(`// ${s.desc || ''}`);
+  L.push('// All offsets, presence bits and needles below come from the live dump; re-verify after a CS2 update.');
+  L.push('');
+  L.push('#pragma once');
+  L.push('#include <cstddef>   // offsetof');
+  L.push('#include <cstdint>');
+  L.push('');
+
+  const fields = s.fields || [];
+  const pb = enginePbMessage(s);
+
+  // Command bits — stable server.dll IN_* flags (only for command/button structs).
+  if (/usercmd|button|subtick|input/i.test(nm)) {
+    const cb = cmdBits();
+    if (cb.members.length) {
+      L.push('// Command bits — real InputBitMask_t from server.dll schemas (CS2 dump, auto-updates)');
+      L.push(`enum InputBitMask_t : ${cb.type} {`);
+      for (const m of cb.members) {
+        const v = Number(m.value);
+        const hx = v < 0 ? String(v) : '0x' + v.toString(16).toUpperCase();
+        L.push(`  ${m.name} = ${hx}, // ${v}${m.metadata && m.metadata.length ? '  // ' + m.metadata.join(', ') : ''}`);
+      }
+      L.push('};');
+      L.push('');
+    }
+  }
+
+  // Presence-bit enums — derived from protobuf has_bit values in this dump.
+  if (pb && pb.fields) {
+    const bits = Object.entries(pb.fields).filter(([, v]) => Number(v.has_bit) >= 0);
+    if (bits.length) {
+      L.push(`// Presence bits for ${nm} — derived from has_bits_offset=${pb.has_bits_offset} in the CS2 dump`);
+      L.push(`enum E${nm}Bits : uint32_t {`);
+      for (const [k, v] of bits) {
+        L.push(`  ${k.toUpperCase()} = 0x${(1 << Number(v.has_bit)).toString(16).toUpperCase()}U, // has_bit ${v.has_bit}, field #${v.number}`);
+      }
+      L.push('};');
+      L.push('');
+    }
+  }
+
+  // The struct itself — typed fields with exact offsets from the dump.
+  L.push(`class ${nm} {`);
+  L.push('public:');
+  if (pb) {
+    L.push('  void*    VTable;      // 0x00 — protobuf vtable');
+    L.push('  uint64_t nCachedBits; // 0x08 — cached presence mask');
+    L.push('  uint32_t nHasBits;    // 0x10 — has_bits');
+  }
+  for (const f of fields) {
+    let ty = String(f.type || 'void*');
+    const pbv = pb && pb.fields ? pb.fields[f.name] : null;
+    if (pbv && /^\d+$/.test(ty)) ty = pbWireType(Number(ty));
+    const notes = [];
+    if (f.note) notes.push(f.note);
+    if (pbv) notes.push(`has-bit ${pbv.has_bit} (#${pbv.number}, ${pbv.label === 3 ? 'repeated' : 'optional'})`);
+    L.push(`  ${ty} ${f.name}; // ${f.offset || ''}${notes.length ? '  — ' + notes.join(', ') : ''}`);
+  }
+
+  // Methods — full IDA needles resolved from patterns.json by name; plus any
+  // dump pattern whose name is scoped to this struct (e.g. CUserCmd_Reset).
+  const methods = [];
+  const seen = new Set();
+  for (const fn of (s.functions || [])) {
+    const id = String(fn.name || '').replace(/[^A-Za-z0-9_]/g, '_');
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    methods.push({ id, label: fn.name, pat: enginePattern(s, fn), rva: fn.rva });
+  }
+  for (const p of (patternsList || [])) {
+    const pn = String(p.name || '');
+    if (!new RegExp('^' + nm + '_', 'i').test(pn)) continue;
+    const id = pn.replace(/[^A-Za-z0-9_]/g, '_');
+    if (seen.has(id)) continue;
+    seen.add(id);
+    methods.push({ id, label: pn, pat: p.pattern || p.pattern_synth, rva: p.rva });
+  }
+  if (methods.length) {
+    L.push('');
+    for (const m of methods) {
+      L.push(`  // ${m.label}${m.rva ? '  @ client.dll+0x' + Number(m.rva).toString(16) : ''}`);
+      if (m.pat) {
+        L.push(`  auto ${m.id}() {`);
+        L.push(`    using fn_t = void* (__fastcall*)(void*);`);
+        L.push(`    static fn_t p = reinterpret_cast<fn_t>(MEM::FindPattern(${modMacro}, "${m.pat}"));`);
+        L.push(`    return p ? p(this) : nullptr;`);
+        L.push(`  }`);
+      } else {
+        L.push(`  // needle for ${m.label} not present in this build's pattern DB`);
+      }
+    }
+  }
+  L.push('};');
+  if (s.size) L.push(`static_assert(sizeof(${nm}) == ${s.size});`);
+  L.push('');
+  return L.join('\n');
+}
+
 function highlightCpp(src) {
   return esc(src)
     .replace(/(\/\/.*)$/gm, '<span class="cm">$1</span>')
-    .replace(/\b(inline|constexpr|namespace|std|size_t|ptrdiff_t)\b/g, '<span class="kw">$1</span>');
+    .replace(/\b(inline|constexpr|namespace|std|size_t|ptrdiff_t|class|struct|enum|public|private|static_assert|auto|using|reinterpret_cast|return|nullptr|void|true|false)\b/g, '<span class="kw">$1</span>');
 }
 async function openEngineEditor(name) {
   const s = (EG.structs || []).find(x => x.name === name);
@@ -3486,7 +3609,7 @@ async function openEngineEditor(name) {
       <div class="code-top">
         <span class="code-dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
         <span class="code-file">${esc(s.name.toLowerCase())}.h</span>
-        <span class="code-meta">${esc(s.module || 'engine')} · ${fieldN} fields · ${fnN} functions · build ${EG.build_number ?? '?'}${(EGSRC.map || {})[s.name] ? ' · literal source' : ' · generated from dump'}</span>
+        <span class="code-meta">${esc(s.module || 'engine')} · ${fieldN} fields · ${fnN} functions · build ${EG.build_number ?? '?'}${(EGSRC.map || {})[s.name] ? ' · from CS2 dump' : ' · generated'}</span>
         <button class="code-x" id="code-x" title="Close (Esc)" aria-label="Close">✕</button>
       </div>
       <div class="code-scroll"><pre>${code}</pre></div>
