@@ -3459,7 +3459,7 @@ async function engineSource(s) {
   const rel = (EGSRC.map || {})[s.name];
   if (rel) {
     try {
-      const r = await fetch(dataUrl('/data/engine/src/' + rel), { cache: 'no-store' });
+      const r = await fetch(dataUrl('/data/engine/' + rel), { cache: 'no-store' });
       if (r.ok) { const txt = await r.text(); SRC_CACHE[s.name] = txt; return txt; }
     } catch {}
   }
