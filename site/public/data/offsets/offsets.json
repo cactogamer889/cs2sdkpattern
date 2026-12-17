@@ -1,14 +1,15 @@
 {
   "client.dll": {
     "dwCSGOInput": "0x2574560",
-    "dwEntityList": "0x27145B0",
-    "dwGameEntitySystem": "0x27145B0",
+    "dwEntityList": "0x2714590",
+    "dwGameEntitySystem": "0x2714590",
     "dwGameEntitySystem_highestEntityIndex": "0x2120",
-    "dwGameRules": "0x1BB4648",
+    "dwGameRules": "0x1BB4640",
     "dwGlobalVars": "0x222AAD0",
     "dwGlowManager": "0x255B110",
     "dwLocalPlayerController": "0x2536300",
     "dwLocalPlayerPawn": "0x255EAB8",
+    "dwPlantedC4": "0x24C4F68",
     "dwPrediction": "0x255E9C0",
     "dwSensitivity": "0x255BC48",
     "dwSensitivity_sensitivity": "0x58",
@@ -27,8 +28,8 @@
     "dwNetworkGameClient_maxClients": "0x240",
     "dwNetworkGameClient_serverTickCount": "0x24C",
     "dwNetworkGameClient_signOnState": "0x230",
-    "dwWindowHeight": "0x9B42D4",
-    "dwWindowWidth": "0x9B42D0"
+    "dwWindowHeight": "0x9B42DC",
+    "dwWindowWidth": "0x9B42D8"
   },
   "inputsystem.dll": {
     "dwInputSystem": "0x46BC0"
@@ -37,7 +38,7 @@
     "dwGameTypes": "0x1AEFC0"
   },
   "soundsystem.dll": {
-    "dwSoundSystem": "0x532470",
+    "dwSoundSystem": "0x532440",
     "dwSoundSystem_engineViewData": "0x74"
   }
 }

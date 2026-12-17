@@ -3301,12 +3301,14 @@ Pattern {
     // rendersystemdx11.dll
     // ============================================================================
     Pattern {
-        // 2026-11-11 build: n=1 @0x187C0. Proven by the string @0x3EE2E0 ("...in
-        // CTextureManagerDx11::GetResourceView Texture: \"%s\"") -> single lea xref @0x18BD1.
-        // Prologue unchanged; only the r13 (=D3D11 device) load disp drifted -> pinned.
+        // 2026-12 build: n=1 @0x187C0. String @0x3EE2E0 ("Texture missing shader resource
+        // view ... CTextureManagerDx11::GetResourceView Texture: \"%s\"") has a single lea
+        // xref @0x18BD1 inside this function; the twin @0x18D00 references the
+        // GetResourceViewForMipLevel string instead. Prologue unchanged; r13 load disp
+        // re-pinned 0x47FA6B -> 0x47FA63.
         name: "GetResourceView",
         module: "rendersystemdx11.dll",
-        needle: "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 48 89 4C 24 08 55 41 54 41 55 41 56 41 57 48 8D 6C 24 E0 48 81 EC 20 01 00 00 33 FF 4D 0F BE F8 89 7D 50 45 0F B6 E1 4C 8B 2D 6B FA 47 00",
+        needle: "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 48 89 4C 24 08 55 41 54 41 55 41 56 41 57 48 8D 6C 24 E0 48 81 EC 20 01 00 00 33 FF 4D 0F BE F8 89 7D 50 45 0F B6 E1 4C 8B 2D 63 FA 47 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5474,12 +5476,12 @@ Pattern {
         prototype: "",
     },
     Pattern {
-        // 2026-11-11 build: n=1 @0xFD1C90 (string "GetSessionSettings" @0x1CEEA28, single lea
-        // xref @0xFD1DD4). Sibling wrappers still share the skeleton; the leading string lea
-        // stays pinned, disp 0xFB3E1C -> 0xFB3D6C.
+        // 2026-12 build: n=1 @0xFD9AE0. Proven by string "GetSessionSettings" @0x1CF6A98 with
+        // a single lea xref @0xFD9C24 -> .pdata fn start 0xFD9AE0. Leading StringRef lea disp
+        // re-pinned 0xFFFB3D1C; sibling wrappers share the skeleton but not this disp.
         name: "GetSessionSettings",
         module: "client.dll",
-        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 1C 3B FB FF 33 DB 48 89 45 F0 4C 8D 05 BF DD D1 00",
+        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 30 48 8D 05 1C 3D FB FF 33 DB 48 89 45 F0 4C 8D 05 7F CD D1 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5660,11 +5662,10 @@ Pattern {
     Pattern {
         name: "CCSNavArea_IsValidNavMesh",
         module: "server.dll",
-        // 2026-11 build TS 0x6B04A8CE: n=1 @0xDD0460. Two `cmp qword [rip+g],0; setne al; ret`
-        // sites exist; this one tests global 0x2335447 (33 static refs) and is the lower
-        // member of the pair (the twin @0xFBAA20 tests 0x22091FF, 1 ref, and sits in a
-        // block that is not a .pdata function). disp pinned.
-        needle: "48 83 3D E0 4F 56 01 00 0F 95 C0 C3",
+        // 2026-12 build: n=1 @0xDD0490. Two `cmp qword [rip+g],0; setne al; ret` sites:
+        // this one tests global 0x2335427 (33 static RIP-relative refs in .text); the twin
+        // @0xFBAA50 tests 0x22091EF (1 ref, itself only). Semantic pick = high-ref global.
+        needle: "48 83 3D 90 4F 56 01 00 0F 95 C0 C3",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -5713,7 +5714,11 @@ Pattern {
     Pattern {
         name: "GetPanelAttrStringSetter",
         module: "client.dll",
-        needle: "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 60 49 C7 43 C0 8D 09 00 00 48 8D 05 ? ? ? ? 49 89 43 B8",
+        // 2026-12 build: n=1 @0x17B6A60. Among 9 source-locator siblings, this is the string
+        // setter: lea @0x17B6AB1 -> "CPanel2D::SetDialogVariable - char *" @0x1E138D0 (the
+        // int/time/uint64 siblings point to their own variant strings). Line imm 0x98D -> 0x98B,
+        // file lea disp re-pinned 0x65C35D.
+        needle: "4C 8B DC 49 89 5B 08 49 89 6B 10 49 89 73 18 57 48 83 EC 60 49 C7 43 C0 8B 09 00 00 48 8D 05 5D C3 65 00 49 89 43 B8",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6020,12 +6025,12 @@ Pattern {
         prototype: "",
     },
     Pattern {
-        // 2026-11-11 build: n=1 @0xFCEEB0 — string "GetPlayerMVPs" @0x1CE9CE0 with a single lea
-        // xref @0xFCF218. 22 sibling script bindings share the skeleton, so the leading lea
-        // (StringRef) disp stays pinned: 0xFB.. -> 0xFFFFD70C.
+        // 2026-12 build: n=1 @0xFD6D00 — string "GetPlayerMVPs" @0x1CF1D50 with a single lea
+        // xref @0xFD7068 -> .pdata fn start 0xFD6D00. Sibling script bindings share the
+        // skeleton; leading StringRef lea disp re-pinned 0xFFFFD67C.
         name: "GetPlayerMVPs",
         module: "client.dll",
-        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 48 8D 05 0C D7 FF FF 33 DB 48 89 45 F0",
+        needle: "48 89 5C 24 08 55 48 8B EC 48 83 EC 40 48 8D 05 7C D6 FF FF 33 DB 48 89 45 F0",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
@@ -6675,13 +6680,13 @@ Pattern {
         // n=1 @0xE3E570 — void*(__fastcall*)(void* panel, float* output_xy, float x, float y, float z); panel-space projection (uc model-preview post)
     },
     Pattern {
-        // 2026-11 build TS 0x6B04B843: n=1 @0xE40310 (lower member of the pair). Twin stays
-        // exactly +0xF10 @0xE41220 and the twin's sibling +0x120 @0xE41340 is still a .pdata
-        // fn start, so the pair order is unchanged. Twin differs only at the movss float
-        // load -> that disp re-pinned 0xE9012C -> 0xE9174C.
+        // 2026-12 build: n=1 @0xE40360 (lower member of the pair). Twin stays exactly +0xF10
+        // @0xE41270; the twin's sibling +0x120 @0xE41390 is a .pdata fn start (the lower
+        // member's +0x120 @0xE40480 is not), so pair order is unchanged. Lower member's
+        // movss disp re-pinned 0xE9174C -> 0xE9171C.
         name: "GetBonePositionInPanelSpace",
         module: "client.dll",
-        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D 4C 17 E9 00",
+        needle: "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 48 83 EC 50 F3 0F 10 0D 1C 17 E9 00",
         resolve: NONE,
         extra_off: 0,
         prototype: "",

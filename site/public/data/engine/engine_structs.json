@@ -1,5 +1,5 @@
 {
-  "build_number": 14201,
+  "build_number": 14202,
   "note": "Non-schema client struct layouts + protobuf message definitions, reverse-engineered from client.dll. Offsets drift between builds.",
   "struct_count": 46,
   "structs": [
@@ -1552,7 +1552,7 @@
         {
           "name": "CreateMove",
           "pattern": "CreateMove",
-          "rva": "0xCFF7A0"
+          "rva": "0xCFF7D0"
         },
         {
           "name": "CreateMove_vtable5",
@@ -1577,7 +1577,7 @@
         {
           "name": "SetViewAngles",
           "pattern": "SetViewAngles",
-          "rva": "0xB7B990"
+          "rva": "0xB7B9C0"
         },
         {
           "name": "GetUserCmd",
@@ -1678,7 +1678,7 @@
         {
           "name": "OverrideView",
           "pattern": "OverrideView",
-          "rva": "0xD004A0"
+          "rva": "0xD004D0"
         }
       ],
       "instance": "received by OverrideView (client.dll + 0xC987F0) in rdx",
@@ -1738,17 +1738,17 @@
         {
           "name": "ClientSidePredict",
           "pattern": "ClientSidePredict",
-          "rva": "0x642A0"
+          "rva": "0x64250"
         },
         {
           "name": "ProcessTick",
           "pattern": "CNetworkGameClient_ProcessTick",
-          "rva": "0x68D30"
+          "rva": "0x68CE0"
         },
         {
           "name": "SetSignonState",
           "pattern": "Engine_NetworkGameClient_SetSignonState",
-          "rva": "0x5EDF0"
+          "rva": "0x5EDA0"
         },
         {
           "name": "SendMoveInternal",
@@ -1818,7 +1818,7 @@
       ],
       "instance": "(ICvar*)(tier0.dll + 0x3A44F0) — the VEngineCvar007 interface object; Find() walks registry entries",
       "instance_pattern": "pCvarRegistry",
-      "instance_rva": "0x3A9568",
+      "instance_rva": "0x4C0928",
       "module": "tier0.dll",
       "name": "CConVar",
       "size": null

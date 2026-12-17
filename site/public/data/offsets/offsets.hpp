@@ -19,11 +19,11 @@ namespace offsets {
         constexpr std::ptrdiff_t ClientBugBugServic001_Client = 0x222E190;
         constexpr std::ptrdiff_t ClientToolsInfo_001 = 0x222E160;
         constexpr std::ptrdiff_t EmptyWorldService001_Client = 0x2211EA0;
-        constexpr std::ptrdiff_t EntityList = 0x27145B0;
+        constexpr std::ptrdiff_t EntityList = 0x2714590;
         constexpr std::ptrdiff_t GameClientExports001 = 0x222AE08;
-        constexpr std::ptrdiff_t GameEntitySystem = 0x27145B0;
+        constexpr std::ptrdiff_t GameEntitySystem = 0x2714590;
         constexpr std::ptrdiff_t GameEntitySystem_highestEntityIndex = 0x2120;
-        constexpr std::ptrdiff_t GameRules = 0x1BB4648;
+        constexpr std::ptrdiff_t GameRules = 0x1BB4640;
         constexpr std::ptrdiff_t GetAbsOrigin = 0x219560;
         constexpr std::ptrdiff_t GetBombsiteACenter = 0x8CD0B0;
         constexpr std::ptrdiff_t GetBombsiteBCenter = 0x8CD110;
@@ -32,76 +32,77 @@ namespace offsets {
         constexpr std::ptrdiff_t LegacyGameUI001 = 0x223C1A0;
         constexpr std::ptrdiff_t LocalPlayerController = 0x2536300;
         constexpr std::ptrdiff_t LocalPlayerPawn = 0x255EAB8;
-        constexpr std::ptrdiff_t ManageGlowSceneObject = 0xB72AD0;
+        constexpr std::ptrdiff_t ManageGlowSceneObject = 0xB72B00;
+        constexpr std::ptrdiff_t PlantedC4 = 0x24C4F68;
         constexpr std::ptrdiff_t Prediction = 0x255E9C0;
         constexpr std::ptrdiff_t Sensitivity = 0x255BC48;
         constexpr std::ptrdiff_t Sensitivity_sensitivity = 0x58;
-        constexpr std::ptrdiff_t SetItemItemIdFunction = 0xE5CDC0;
+        constexpr std::ptrdiff_t SetItemItemIdFunction = 0xE5CE10;
         constexpr std::ptrdiff_t SetSceneObjectAttributeFloat4 = 0x16A960;
         constexpr std::ptrdiff_t Source2Client002 = 0x2558600;
         constexpr std::ptrdiff_t Source2ClientConfig001 = 0x24B5080;
         constexpr std::ptrdiff_t Source2ClientPrediction001 = 0x255E9C0;
         constexpr std::ptrdiff_t Source2ClientUI001 = 0x22392A0;
-        constexpr std::ptrdiff_t TransformScale3dVMT = 0x1CBDC38;
-        constexpr std::ptrdiff_t TransformTranslate3dVMT = 0x1CBDBF8;
+        constexpr std::ptrdiff_t TransformScale3dVMT = 0x1CBDC48;
+        constexpr std::ptrdiff_t TransformTranslate3dVMT = 0x1CBDC08;
         constexpr std::ptrdiff_t ViewAngles = 0x2574BE8;
         constexpr std::ptrdiff_t ViewMatrix = 0x25643D0;
         constexpr std::ptrdiff_t ViewRender = 0x2564D98;
         constexpr std::ptrdiff_t WeaponC4 = 0x24C2C00;
         constexpr std::ptrdiff_t button_list_walker = 0x255A0E0;
         constexpr std::ptrdiff_t csgo_input = 0x2574560;
-        constexpr std::ptrdiff_t dynamic_light_manager = 0x1C454C8;
+        constexpr std::ptrdiff_t dynamic_light_manager = 0x1C454D0;
         constexpr std::ptrdiff_t entity_list = 0x23B46C8;
         constexpr std::ptrdiff_t entity_spawner_vtable = 0x1AD8718;
-        constexpr std::ptrdiff_t game_entity_system = 0x27145B0;
+        constexpr std::ptrdiff_t game_entity_system = 0x2714590;
         constexpr std::ptrdiff_t game_event_get_controller = 0x1C31DD0;
         constexpr std::ptrdiff_t game_event_get_pawn = 0x1C31DD8;
         constexpr std::ptrdiff_t game_event_manager = 0x2221B70;
         constexpr std::ptrdiff_t game_rules = 0x255E3F8;
         constexpr std::ptrdiff_t game_trace_manager = 0x2221B10;
         constexpr std::ptrdiff_t global_vars = 0x222AAD0;
-        constexpr std::ptrdiff_t handle_view_angles = 0x1C9D4F0;
+        constexpr std::ptrdiff_t handle_view_angles = 0x1C9D500;
         constexpr std::ptrdiff_t hud = 0x25CF6C8;
-        constexpr std::ptrdiff_t input_event_name_table = 0x1C9B980;
-        constexpr std::ptrdiff_t input_system_cursor_owner = 0x2796B98;
+        constexpr std::ptrdiff_t input_event_name_table = 0x1C9B990;
+        constexpr std::ptrdiff_t input_system_cursor_owner = 0x2796B78;
         constexpr std::ptrdiff_t item_panel_pick_hit = 0x2253B08;
-        constexpr std::ptrdiff_t keychain_tool_offset = 0x25EE210;
+        constexpr std::ptrdiff_t keychain_tool_offset = 0x25EE1F0;
         constexpr std::ptrdiff_t level_initialization = 0x1C67DD0;
         constexpr std::ptrdiff_t local_player_controller = 0x2536300;
-        constexpr std::ptrdiff_t material_manager = 0x2796CF0;
+        constexpr std::ptrdiff_t material_manager = 0x2796CD0;
         constexpr std::ptrdiff_t pCSGOInput = 0x2237210;
         constexpr std::ptrdiff_t pCSGOInputInstance = 0x2574560;
         constexpr std::ptrdiff_t pCSInventoryManager = 0x24D1BB0;
         constexpr std::ptrdiff_t pClientMode = 0x25722C0;
-        constexpr std::ptrdiff_t pCvar = 0x2796A98;
+        constexpr std::ptrdiff_t pCvar = 0x2796A78;
         constexpr std::ptrdiff_t pDynamicLightManager = 0x2552EE8;
-        constexpr std::ptrdiff_t pEconItemSystem = 0x25EDDD8;
-        constexpr std::ptrdiff_t pEntityList = 0x27145B0;
+        constexpr std::ptrdiff_t pEconItemSystem = 0x25EDDB8;
+        constexpr std::ptrdiff_t pEntityList = 0x2714590;
         constexpr std::ptrdiff_t pEntitySystem = 0x23B46C8;
-        constexpr std::ptrdiff_t pGameEntitySystem = 0x27145B0;
-        constexpr std::ptrdiff_t pGameEventManager = 0x2796BA0;
+        constexpr std::ptrdiff_t pGameEntitySystem = 0x2714590;
+        constexpr std::ptrdiff_t pGameEventManager = 0x2796B80;
         constexpr std::ptrdiff_t pGameRules = 0x255E3F8;
         constexpr std::ptrdiff_t pGameTraceManager = 0x2221B10;
         constexpr std::ptrdiff_t pGetBBox = 0x255E3F8;
         constexpr std::ptrdiff_t pGlobalVariables = 0x222AAD0;
         constexpr std::ptrdiff_t pGlowManager = 0x255B110;
         constexpr std::ptrdiff_t pHudPanel = 0x25CF6C8;
-        constexpr std::ptrdiff_t pInterpolationPhase = 0x21BA088;
-        constexpr std::ptrdiff_t pInventoryCategoryTree = 0x25ECB10;
+        constexpr std::ptrdiff_t pInterpolationPhase = 0x21BA090;
+        constexpr std::ptrdiff_t pInventoryCategoryTree = 0x25ECAF0;
         constexpr std::ptrdiff_t pLocalPlayerController = 0x2536300;
         constexpr std::ptrdiff_t pMainMenuPanel = 0x25C2938;
-        constexpr std::ptrdiff_t pMatchFramework = 0x2796BB0;
+        constexpr std::ptrdiff_t pMatchFramework = 0x2796B90;
         constexpr std::ptrdiff_t pMatchmakingReservation = 0x2575748;
-        constexpr std::ptrdiff_t pMaterialManager = 0x2796CF0;
+        constexpr std::ptrdiff_t pMaterialManager = 0x2796CD0;
         constexpr std::ptrdiff_t pParticleManager = 0x2221EF8;
         constexpr std::ptrdiff_t pPlantedC4s = 0x24C4F68;
         constexpr std::ptrdiff_t pPrediction = 0x255E9C0;
-        constexpr std::ptrdiff_t pPredictionPlayer = 0x25510F8;
+        constexpr std::ptrdiff_t pPredictionPlayer = 0x25510F0;
         constexpr std::ptrdiff_t pPredictionRandomSeed = 0x21BE008;
         constexpr std::ptrdiff_t pRenderGameSystem = 0x23B5F60;
-        constexpr std::ptrdiff_t pResourceSystem = 0x2796B70;
+        constexpr std::ptrdiff_t pResourceSystem = 0x2796B50;
         constexpr std::ptrdiff_t pUIInventory = 0x25246A0;
-        constexpr std::ptrdiff_t pUiEngine = 0x272DC60;
+        constexpr std::ptrdiff_t pUiEngine = 0x272DC40;
         constexpr std::ptrdiff_t pVPhys2World = 0x2221B10;
         constexpr std::ptrdiff_t pViewRender = 0x2564D98;
         constexpr std::ptrdiff_t pViewToProjectionMatrix = 0x2564390;
@@ -110,14 +111,14 @@ namespace offsets {
         constexpr std::ptrdiff_t pWorldToProjectionMatrix = 0x25643D0;
         constexpr std::ptrdiff_t particle_manager = 0x2221EF8;
         constexpr std::ptrdiff_t planted_c4 = 0x24C4F68;
-        constexpr std::ptrdiff_t prediction_player = 0x25510F8;
+        constexpr std::ptrdiff_t prediction_player = 0x25510F0;
         constexpr std::ptrdiff_t prediction_state = 0x2544CE0;
         constexpr std::ptrdiff_t process_input_event = 0x1C606C0;
         constexpr std::ptrdiff_t render_game_system_storage = 0x23B5F60;
         constexpr std::ptrdiff_t sticker_tool_index = 0x223F998;
-        constexpr std::ptrdiff_t sticker_tool_offset = 0x25EDF6C;
-        constexpr std::ptrdiff_t sticker_tool_rotation = 0x25EDF74;
-        constexpr std::ptrdiff_t sticker_tool_scale = 0x25EDF78;
+        constexpr std::ptrdiff_t sticker_tool_offset = 0x25EDF4C;
+        constexpr std::ptrdiff_t sticker_tool_rotation = 0x25EDF54;
+        constexpr std::ptrdiff_t sticker_tool_scale = 0x25EDF58;
         constexpr std::ptrdiff_t sticker_tool_slot = 0x2210D60;
         constexpr std::ptrdiff_t weapon_recoil_data = 0x2214398;
     }
@@ -165,16 +166,16 @@ namespace offsets {
         constexpr std::ptrdiff_t ToolService_001 = 0x6B8E20;
         constexpr std::ptrdiff_t VENGINE_GAMEUIFUNCS_VERSION005 = 0x6B64C0;
         constexpr std::ptrdiff_t VProfService_001 = 0x6B8E60;
-        constexpr std::ptrdiff_t WindowHeight = 0x9B42D4;
-        constexpr std::ptrdiff_t WindowWidth = 0x9B42D0;
+        constexpr std::ptrdiff_t WindowHeight = 0x9B42DC;
+        constexpr std::ptrdiff_t WindowWidth = 0x9B42D8;
         constexpr std::ptrdiff_t frame_input_ring_base = 0x9B1F90;
         constexpr std::ptrdiff_t frame_input_ring_idx = 0x9B194C;
         constexpr std::ptrdiff_t pBuildNumber = 0x6B2D18;
         constexpr std::ptrdiff_t pFrameInputRingIndex = 0x9B194C;
         constexpr std::ptrdiff_t pNetworkGameClient = 0x9AFB70;
         constexpr std::ptrdiff_t pPVSManager = 0x6B9110;
-        constexpr std::ptrdiff_t pWindowHeight = 0x9B42D4;
-        constexpr std::ptrdiff_t pWindowWidth = 0x9B42D0;
+        constexpr std::ptrdiff_t pWindowHeight = 0x9B42DC;
+        constexpr std::ptrdiff_t pWindowWidth = 0x9B42D8;
     }
     namespace filesystem_stdio {
         constexpr std::ptrdiff_t VAsyncFileSystem2_001 = 0x214610;
@@ -210,11 +211,11 @@ namespace offsets {
         constexpr std::ptrdiff_t MATCHFRAMEWORK_001 = 0x1B7080;
     }
     namespace materialsystem2 {
-        constexpr std::ptrdiff_t FontManager_001 = 0x1638E0;
-        constexpr std::ptrdiff_t MaterialUtils_001 = 0x14BD30;
-        constexpr std::ptrdiff_t PostProcessingSystem_001 = 0x14BC60;
-        constexpr std::ptrdiff_t TextLayout_001 = 0x14BCC0;
-        constexpr std::ptrdiff_t VMaterialSystem2_001 = 0x163530;
+        constexpr std::ptrdiff_t FontManager_001 = 0x183910;
+        constexpr std::ptrdiff_t MaterialUtils_001 = 0x16BD30;
+        constexpr std::ptrdiff_t PostProcessingSystem_001 = 0x16BC60;
+        constexpr std::ptrdiff_t TextLayout_001 = 0x16BCC0;
+        constexpr std::ptrdiff_t VMaterialSystem2_001 = 0x183560;
     }
     namespace meshsystem {
         constexpr std::ptrdiff_t MeshSystem001 = 0x180AB0;
@@ -237,11 +238,11 @@ namespace offsets {
         constexpr std::ptrdiff_t PanoramaTextServices001 = 0x2BA9D0;
     }
     namespace panoramauiclient {
-        constexpr std::ptrdiff_t PanoramaUIClient001 = 0x270710;
+        constexpr std::ptrdiff_t PanoramaUIClient001 = 0x26F710;
     }
     namespace particles {
-        constexpr std::ptrdiff_t GetParticleManager = 0x5FD8A8;
-        constexpr std::ptrdiff_t ParticleSystemMgr003 = 0x65AEE0;
+        constexpr std::ptrdiff_t GetParticleManager = 0x5FD888;
+        constexpr std::ptrdiff_t ParticleSystemMgr003 = 0x65AEC0;
     }
     namespace pulse_system {
         constexpr std::ptrdiff_t IPulseSystem_001 = 0x238120;
@@ -252,20 +253,20 @@ namespace offsets {
         constexpr std::ptrdiff_t VRenderDeviceMgrBackdoor001 = 0x434390;
     }
     namespace resourcesystem {
-        constexpr std::ptrdiff_t ResourceSystem013 = 0x89230;
+        constexpr std::ptrdiff_t ResourceSystem013 = 0x89240;
     }
     namespace scenefilecache {
         constexpr std::ptrdiff_t ResponseRulesCache001 = 0x11D350;
         constexpr std::ptrdiff_t SceneFileCache002 = 0x11D478;
     }
     namespace scenesystem {
-        constexpr std::ptrdiff_t RenderingPipelines_001 = 0x675A00;
-        constexpr std::ptrdiff_t SceneSystem_002 = 0x91FB20;
-        constexpr std::ptrdiff_t SceneUtils_001 = 0x676760;
+        constexpr std::ptrdiff_t RenderingPipelines_001 = 0x6759E0;
+        constexpr std::ptrdiff_t SceneSystem_002 = 0x91FAE0;
+        constexpr std::ptrdiff_t SceneUtils_001 = 0x676740;
         constexpr std::ptrdiff_t draw_scene_object = 0x5E4670;
-        constexpr std::ptrdiff_t light_data_queue = 0x921A28;
-        constexpr std::ptrdiff_t pSceneLightDataQueue = 0x921A28;
-        constexpr std::ptrdiff_t pSceneSystem = 0x91FB20;
+        constexpr std::ptrdiff_t light_data_queue = 0x9219E8;
+        constexpr std::ptrdiff_t pSceneLightDataQueue = 0x9219E8;
+        constexpr std::ptrdiff_t pSceneSystem = 0x91FAE0;
     }
     namespace schemasystem {
         constexpr std::ptrdiff_t SchemaSystem_001 = 0x76710;
@@ -285,15 +286,15 @@ namespace offsets {
         constexpr std::ptrdiff_t server_entity_system = 0x1F40CC8;
     }
     namespace soundsystem {
-        constexpr std::ptrdiff_t SoundBugBugService001_Client = 0x532C90;
-        constexpr std::ptrdiff_t SoundOpSystem001 = 0x532B70;
-        constexpr std::ptrdiff_t SoundOpSystemEdit001 = 0x532A80;
-        constexpr std::ptrdiff_t SoundSystem = 0x532470;
-        constexpr std::ptrdiff_t SoundSystem001 = 0x532470;
+        constexpr std::ptrdiff_t SoundBugBugService001_Client = 0x532C60;
+        constexpr std::ptrdiff_t SoundOpSystem001 = 0x532B40;
+        constexpr std::ptrdiff_t SoundOpSystemEdit001 = 0x532A50;
+        constexpr std::ptrdiff_t SoundSystem = 0x532440;
+        constexpr std::ptrdiff_t SoundSystem001 = 0x532440;
         constexpr std::ptrdiff_t SoundSystem_engineViewData = 0x74;
         constexpr std::ptrdiff_t VMixEditTool001 = 0x5941BBF;
-        constexpr std::ptrdiff_t pSoundChannels = 0x5CA788;
-        constexpr std::ptrdiff_t pSoundSystem = 0x5323F0;
+        constexpr std::ptrdiff_t pSoundChannels = 0x5CA748;
+        constexpr std::ptrdiff_t pSoundSystem = 0x5323C0;
     }
     namespace steamaudio {
         constexpr std::ptrdiff_t SteamAudio001 = 0x35C1A0;
@@ -302,12 +303,12 @@ namespace offsets {
         constexpr std::ptrdiff_t vac_drm_items = 0x13CA0F8;
     }
     namespace tier0 {
-        constexpr std::ptrdiff_t TestScriptMgr001 = 0x3A1960;
-        constexpr std::ptrdiff_t VEngineCvar007 = 0x3AC670;
-        constexpr std::ptrdiff_t VProcessUtils002 = 0x3A1820;
-        constexpr std::ptrdiff_t VStringTokenSystem001 = 0x3D3300;
-        constexpr std::ptrdiff_t pCVar = 0x3AC670;
-        constexpr std::ptrdiff_t pCvarRegistry = 0x3A9568;
+        constexpr std::ptrdiff_t TestScriptMgr001 = 0x4B89A0;
+        constexpr std::ptrdiff_t VEngineCvar007 = 0x4C7270;
+        constexpr std::ptrdiff_t VProcessUtils002 = 0x4B8860;
+        constexpr std::ptrdiff_t VStringTokenSystem001 = 0x4EDF00;
+        constexpr std::ptrdiff_t pCVar = 0x4C7270;
+        constexpr std::ptrdiff_t pCvarRegistry = 0x4C0928;
     }
     namespace v8system {
         constexpr std::ptrdiff_t Source2V8System001 = 0x34790;
@@ -319,6 +320,6 @@ namespace offsets {
         constexpr std::ptrdiff_t VScriptManager010 = 0x13E430;
     }
     namespace worldrenderer {
-        constexpr std::ptrdiff_t WorldRendererMgr001 = 0x236D40;
+        constexpr std::ptrdiff_t WorldRendererMgr001 = 0x236D60;
     }
 }

@@ -1,4 +1,4 @@
-// cnetmsg_spawngroup_loadcompleted.h  ·  CS2 build 14201  ·  cs2-sdk.com
+// cnetmsg_spawngroup_loadcompleted.h  ·  CS2 build 14202  ·  cs2-sdk.com
 // Spawn-group load completion acknowledgment.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once

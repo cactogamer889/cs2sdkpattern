@@ -88,7 +88,10 @@ pattern_map! {
         "dwGlobalVars" => pattern!("488915${'} 488942") => None,
         "dwGlowManager" => pattern!("488b05${'} c3 cccccccccccccccc 8b41") => None,
         "dwLocalPlayerController" => pattern!("488b05${'} 4189be") => None,
-        "dwPlantedC4" => pattern!("488b1d${'} 4532f6") => None,
+        // 2026-12-16 build 14202: old `48 8B 1D <disp> 45 32 F6` gone. The planted-C4
+        // entity global is 0x24C4F68 (proven: pPlantedC4s RIP-rel at 0xCA7F38 resolves to it,
+        // 17 static refs). Unique tail @0xCAFCAA pins that global — n=1 in client.dll.
+        "dwPlantedC4" => pattern!("488b1d${'} 48896c24504032ed") => None,
         "dwPrediction" => pattern!("488d05${'} c3 cccccccccccccccc 405356 4154") => Some(|view, map, rva| {
             let mut save = [0; 2];
 

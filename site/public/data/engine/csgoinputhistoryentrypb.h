@@ -1,4 +1,4 @@
-// csgoinputhistoryentrypb.h  ·  CS2 build 14201  ·  cs2-sdk.com
+// csgoinputhistoryentrypb.h  ·  CS2 build 14202  ·  cs2-sdk.com
 // One input history entry in CSGOUserCmdPB.input_history. Records the view angle, shoot position, target positions for aimbot validation, render/player tick timing, and interpolation state. sizeof = 0x78.
 // Reverse-engineered from protobuf; offsets drift between builds — re-verify after a CS2 update.
 #pragma once
