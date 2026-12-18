@@ -1,0 +1,54 @@
+name: deploy-pages
+
+# Publishes the viewer + data/ as a static GitHub Pages site from main.
+# The site is pure static (JSON fetched via /data/...), no Next.js server needed.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble static site
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp site/public/viewer.html _site/index.html
+          cp -r site/public/data _site/data
+          cp -r site/public/assets _site/assets
+          # viewer is served at repo root -> /data/... resolves correctly.
+          # placeholder must be replaced with null so fetch() loads /data/*.
+          sed -i 's/const EMBEDDED = __DATA__;/const EMBEDDED = null;/' _site/index.html
+          # static host has no /log route -> empty log.
+          sed -i "s|log: '/log'|log: '/data/cs2-sdk.log'|" _site/index.html
+          touch _site/.nojekyll
+          du -sh _site && find _site -type f | wc -l
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
