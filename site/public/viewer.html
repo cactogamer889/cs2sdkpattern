@@ -1209,7 +1209,7 @@ let XG = null;
 const ENDPOINTS = {
   patterns: '/data/patterns/patterns.json', offsets: '/data/offsets/offsets.json',
   protobufs: '/data/protobufs/protobufs.json', buttons: '/data/buttons.json',
-  manifest: '/data/manifest.json', log: '/log',
+  manifest: '/data/manifest.json', log: '/data/cs2-sdk.log',
   convars: '/data/convars/convars.json', gameevents: '/data/gameevents/gameevents.json',
   vtables: '/data/interfaces/vtables.json', schemas: '/data/schemas/schemas.json',
   entities: '/data/entities/entities.json',
@@ -1224,7 +1224,10 @@ const ENDPOINTS = {
    both receive a real same-origin URL. */
 const dataUrl = (file) => {
   const canonical = file.startsWith('/data/') ? file : `/data/${file.replace(/^data\//, '')}`;
-  try { return new URL(canonical, document.baseURI).href; } catch { return canonical; }
+  // Strip the leading slash so /data/* resolves against the embed's base URI,
+  // which may be a repo subpath on GitHub Pages (/cs2sdkpattern/).
+  const rel = canonical.replace(/^\//, '');
+  try { return new URL(rel, document.baseURI).href; } catch { return canonical; }
 };
 const downloadName = (file) => file.split('/').pop();
 const fmtBytes = (n) => {
@@ -1259,7 +1262,7 @@ async function loadData() {
   const entries = await Promise.all(Object.entries(ENDPOINTS).map(async ([key, url]) => {
     if (key === 'vtables') return [key, null]; // 31.8 MB — lazy-loaded once by ensureVTables()
     if (key === 'functions') return [key, null]; // all-DLL function table — lazy via ensureFunctions()
-    try { const r = await fetch(url); if (!r.ok) return [key, null]; const t = await r.text(); return [key, key === 'log' ? t : JSON.parse(t)]; }
+    try { const r = await fetch(dataUrl(url)); if (!r.ok) return [key, null]; const t = await r.text(); return [key, key === 'log' ? t : JSON.parse(t)]; }
     catch { return [key, null]; }
   }));
   entries.forEach(([k, v]) => out[k] = v);
@@ -1328,7 +1331,7 @@ function ensureVTables() {
   if (!VT_P) {
     VT_P = (async () => {
       try {
-        const r = await fetch(ENDPOINTS.vtables);
+        const r = await fetch(dataUrl(ENDPOINTS.vtables));
         if (!r.ok) throw new Error('HTTP ' + r.status);
         VT_RAW = JSON.parse(await r.text());
         buildVtIndex();
@@ -1349,7 +1352,7 @@ function ensureFunctions() {
   if (!FN_P) {
     FN_P = (async () => {
       try {
-        const r = await fetch(ENDPOINTS.functions);
+        const r = await fetch(dataUrl(ENDPOINTS.functions));
         if (!r.ok) throw new Error('HTTP ' + r.status);
         FN_RAW = JSON.parse(await r.text());
         FN = FN_RAW;

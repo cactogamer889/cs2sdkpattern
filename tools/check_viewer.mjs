@@ -80,7 +80,7 @@ if (!tabBlock) {
 const markers = [
   ['/* ---------- download ---------- */', 'download section start marker'],
   ['function countOffsetEntries', 'countOffsetEntries after download section'],
-  ['new URL(canonical, document.baseURI).href', 'dataUrl canonical resolution'],
+  ['new URL(rel, document.baseURI).href', 'dataUrl baseURI resolution (subpath-safe)'],
   ['method: \'HEAD\', cache: \'no-store\'', 'HEAD probe for unverified downloads'],
   ['if (f.available === false)', 'unavailable downloads must not render as links'],
 ];

@@ -29,11 +29,9 @@ jobs:
           cp site/public/viewer.html _site/index.html
           cp -r site/public/data _site/data
           cp -r site/public/assets _site/assets
-          # viewer is served at repo root -> /data/... resolves correctly.
-          # placeholder must be replaced with null so fetch() loads /data/*.
+          # placeholder must be replaced with null so fetch() loads /data/*
+          # relative to the repo subpath (viewer resolves dataUrl via baseURI).
           sed -i 's/const EMBEDDED = __DATA__;/const EMBEDDED = null;/' _site/index.html
-          # static host has no /log route -> empty log.
-          sed -i "s|log: '/log'|log: '/data/cs2-sdk.log'|" _site/index.html
           touch _site/.nojekyll
           du -sh _site && find _site -type f | wc -l
 

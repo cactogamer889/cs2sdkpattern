@@ -41,7 +41,7 @@ check(urls.size > 0, 'No /data/ download URLs found');
 check(!/data\/Patterns/.test(source), 'Legacy data/Patterns path remains');
 check(!/file\s*:\s*['"]data\//.test(section), 'Relative data/ download path remains');
 check(!/href\s*=\s*['"]data\//.test(section), 'Relative data/ href remains');
-check(source.includes('new URL(canonical, document.baseURI).href'), 'dataUrl must resolve canonical paths against document.baseURI');
+check(source.includes('new URL(rel, document.baseURI).href'), 'dataUrl must resolve canonical paths against document.baseURI (subpath-safe)');
 check(source.includes('if (f.available === false)'), 'Unavailable downloads must not render as links');
 check(source.includes("method: 'HEAD', cache: 'no-store'") && source.includes('if (response.status === 200 && target.isConnected)'), 'Unverified downloads must be enabled only after a successful HEAD request');
 check(section.includes('available: f.probe ? false : (!f.dataKey || DATA[f.dataKey] != null)'), 'Optional JSON downloads must follow fetched-data availability');
