@@ -37,11 +37,10 @@ pub fn render_json(map: &VTableMap) -> Result<String> {
                                 }
                             }
                             // Slots whose schema name misleads users (input
-                            // stack: CreateMovePre / ConstructInput) — emit
-                            // plain vfunc_N instead of the custom name.
+                            // stack: CreateMovePre) — emit plain vfunc_N.
                             if let Some(n) = &name {
                                 let bare = n.rsplit("::").next().unwrap_or(n);
-                                if bare == "CreateMovePre" || bare == "ConstructInput" {
+                                if bare == "CreateMovePre" {
                                     name = Some(format!(
                                         "{}::vfunc_{}",
                                         info.rtti_class.as_deref().unwrap_or(iface_name),

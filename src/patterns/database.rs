@@ -603,14 +603,6 @@ pub static CS2_PATTERNS: &[Pattern] = &[
         extra_off: 0,
         prototype: "",
     },
-    Pattern {
-        name: "ConstructInput",
-        module: "client.dll",
-        needle: "48 8B C4 4C 89 40 18 48 89 48 08 55 53 57 41 55 48 8D A8 08 FF FF FF 48 81 EC D8 01 00 00 48 89 70 10 4D 8B E8 4C 89 60 D8 8B DA 4C 89 70 D0 45",
-        resolve: NONE,
-        extra_off: 0,
-        prototype: "",
-    },
     // 14184: stale lea-disp byte (9E) masked + smart-grown n=1 @0x4F240. Template is a family of
     // 14 identical CRT dynamic-init twins (published needle structure preserved); twin identity vs
     // 14183 is not recoverable from the single stale byte, first-in-code twin kept.
@@ -7974,11 +7966,13 @@ Pattern {
         extra_off: 0,
         prototype: "",
     },
-    // Call site: E8 rel32 @0xE74794 -> GetMACAddressWMI (0xE74BD0).
+    // Call site: E8 rel32 + test/je/test pattern; two sites, only one targets GetMACAddressWMI.
+    // Anchor by the resolved target: keep only the site whose rel32 lands on GetMACAddressWMI (0xF89980).
+    // 0xF89544 -> 0xF89980 (GetMACAddressWMI, n=1); 0x1185050 -> 0x112D510 (unrelated), drop.
     Pattern {
         name: "GetMACAddressWMI_CallSite",
         module: "steamclient64.dll",
-        needle: "E8 ? ? ? ? 85 C0 74 2C 48 85 DB",
+        needle: "E8 37 04 00 00 85 C0 74 2C 48 85 DB",
         resolve: REL32_1,
         extra_off: 0,
         prototype: "",
