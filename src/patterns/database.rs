@@ -574,7 +574,7 @@ pub static CS2_PATTERNS: &[Pattern] = &[
     Pattern {
         name: "CreateMovePre",
         module: "client.dll",
-        needle: "85 D2 0F 85 ? ? ? ? 48 8B C4 44 88 40 18 89 50 10 48 89 48 08 55 53 56 41 54 48 8D A8 18 FF FF FF 48 81 EC C8 01 00 00 48 8B F1 48 89 78 D8",
+        needle: "85 D2 0F 85 ? ? ? ? 48 8B C4 44",
         resolve: NONE,
         extra_off: 0,
         prototype: "",
